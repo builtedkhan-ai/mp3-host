@@ -170,6 +170,8 @@ input.nm{width:100%;height:54px;border-radius:5px;border:1px solid var(--line);b
 body.trailer #hud,body.trailer #banner,body.trailer #combo,body.trailer #toast{display:none!important}
 #mDepth{background:linear-gradient(180deg,#1b2a3a,#0f1822);border-color:#3f6c8f;color:#bfe9ff}
 #mDepth.lock{opacity:.5}
+#mUber{background:linear-gradient(180deg,#3a1414,#200b0b);border-color:#8f3f3f;color:#ffc9b8}
+#mUber.lock{opacity:.5}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" type="image/png" href="../icon-192.png"><meta name="theme-color" content="#0e0f12"><style>:root.nlb{--sab:calc(env(safe-area-inset-bottom,0px) + 74px)}</style></head>
 <body>
@@ -204,6 +206,7 @@ body.trailer #hud,body.trailer #banner,body.trailer #combo,body.trailer #toast{d
     <button class="btn" id="mNote">Notebook <span id="spDot"></span></button>
     <button class="btn" id="mShop">Market</button>
     <button class="btn" id="mBag">Satchel</button>
+<button class="btn ub" id="mUber">Ubers</button>
 <button class="btn" id="mSet">Settings</button>
   </div>
 </div>
@@ -15643,7 +15646,7 @@ function refreshHub(){
   $('hRk').textContent='E-';
   $('hName').textContent=P.name+' Vey';
   $('hTitle').textContent=(P.rn?fmt(DT.rn,{n:P.rn})+' · ':'')+(P.titles.length?'E-minus on paper · Ring-name "'+P.titles[P.titles.length-1]+'"':'E-minus · Projectile · Negligible');
-  {const n=bReady();$('btDot').innerHTML=n?'<span class="dot">'+n+'</span>':'';$('mDepth').classList.toggle('lock',!dOpen())}
+  {const n=bReady();$('btDot').innerHTML=n?'<span class="dot">'+n+'</span>':'';$('mDepth').classList.toggle('lock',!dOpen());$('mUber').classList.toggle('lock',!P||P.lv<30)}
   $('hLv').textContent=P.lv;$('hHp').textContent=maxHp();$('hAtk').textContent=atk();$('hGold').textContent=P.gold;
   $('hXp').style.width=(P.lv>=MAXLV?100:P.xp/need(P.lv)*100)+'%';
   $('spDot').innerHTML=P.sp>0?'<span class="dot">'+P.sp+'</span>':'';
@@ -16121,7 +16124,8 @@ function spellApi(){
 }
 function banner(b,s,dur){B.banner={b,s,t:dur||1.8};$('bnB').textContent=b;$('bnS').textContent=s||'';$('banner').style.opacity=1}
 function waveList(){const ws=B.q.waves;return Array.isArray(ws)?ws:[]}
-function spawnGroup(w){let delay=0;for(const it of (Array.isArray(w)?w:[])){if(!Array.isArray(it))continue;const [type,count,el]=it;const big=el!=='elite'&&!B.cont,n=Math.round((big?Math.round((count|0)*1.5):(count|0))*(el==='elite'?1:dmv('count',1)));for(let k=0;k<n;k++){const e=spawnAtEdge(type,B.q.tier,delay,el==='elite');if(e&&big&&!e.elite){e.hp*=.7;e.max=e.hp;e.xp*=.75;e.gold*=.75}delay+=.09}}}
+function spawnGroup(w){let delay=0,first=null;for(const it of (Array.isArray(w)?w:[])){if(!Array.isArray(it))continue;const [type,count,el]=it;if(!first&&EN[type])first=type;const big=el!=='elite'&&!B.cont,n=Math.round((big?Math.round((count|0)*1.5):(count|0))*(el==='elite'?1:dmv('count',1)));for(let k=0;k<n;k++){const e=spawnAtEdge(type,B.q.tier,delay,el==='elite');if(e&&big&&!e.elite){e.hp*=.7;e.max=e.hp;e.xp*=.75;e.gold*=.75}delay+=.09}}
+  if(first&&packOK()&&Math.random()<packP())spawnPack(first,B.q.tier,delay+.3)}
 function nextWave(){
   if(!B||B.ended)return;
   const ws=waveList();
@@ -16146,9 +16150,10 @@ function spawnAtEdge(type,tier,delay,elite){
   return spawn(type,tier,x,y,delay,elite);
 }
 function spawn(type,tier,x,y,delay,forceElite){
-  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||(Math.random()<.06+dmv('eliteP',0)&&tier>1);
+  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||(Math.random()<.03+dmv('eliteP',0)&&tier>1);
   const e={type,d,x,y,vx:0,vy:0,hp:d.hp*m.hp*(elite?2.6:1),max:0,dmg:d.dmg*m.dmg*(elite?1.3:1),spd:d.spd,r:d.r*(elite?1.25:1),s:d.s*(elite?1.25:1),xp:d.xp*m.xp*(elite?3:1),gold:d.gold*m.gold*(elite?3:1),
     st:'move',t:rnd(.2,1),cd:rnd(1,2.5),ph:rnd(0,6),face:1,flash:0,spawnT:delay||0,elite,alpha:1,tier,stun:0};
+  if(elite)eliteAff(e,tier>=8?2:1);
   if(B.prot&&Math.random()<.45)e.tg=B.prot;
   if(DM()){e.hp*=dmv('hp',1);e.dmg*=dmv('dmg',1);e.spd*=dmv('spd',1)}
   e.max=e.hp;B.en.push(e);return e;
@@ -16157,7 +16162,7 @@ function spawnBoss(id){
   const d=BOSS[id];if(!d){B.bossDone=1;if(!B.cont)win();return}
   const tier=B.q.tier||1;const mul=Math.max(1,1+.66*(tier-3))*(B.q.duel?1.25:1);
   const b={boss:1,id,d,type:d.draw,x:AW/2,y:Math.max(160,B.p.y-420),vx:0,vy:0,hp:(d.hp||500)*mul,max:0,dmg:(d.dmg||12)*(1+.04*tier),spd:d.spd||100,r:d.r||30,s:d.s||2,st:'idle',t:1.4,pi:0,pat:null,ps:0,pt:0,face:1,flash:0,ph:0,alpha:1,enr:0,sa:0,tier,xp:90*tier,gold:30*tier,spawnT:0,stun:0};
-  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}b.max=b.hp;B.boss=b;B.en.push(b);
+  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}if(B.q.uber){b.hp*=B.q.uber.hp;b.dmg*=B.q.uber.dmg;b.uber=1;b.uph=0;B.ubT=0}b.max=b.hp;B.boss=b;B.en.push(b);
   $('bN').textContent=fillN(d.name||'?');$('bT').textContent=fillN(d.title||'');$('boss').classList.remove('hide');
   banner(fillN(d.name||''),fillN(d.title||''),2);au.sfx('bossRoar');au.music('boss');B.shake=.5;
 }
@@ -16201,6 +16206,7 @@ function asOn(){return (B&&B.witness&&!B.seen)?{}:(GB().as||{})}
 function hitEnemy(e,dmg,a,kb,crit){
   if(e.hp<=0||e.spawnT>0)return;
   const ab=GB().ab||{};if(e&&e.boss&&GB().boss)dmg*=1+GB().boss/100;if(GB().dmg)dmg*=1+GB().dmg/100;if(ab.execute&&e.hp<e.max*.2)dmg*=3;if(ab.frenzy&&B.fz)dmg*=1+.06*B.fz;{const as=asOn();if(as.last&&B.p.hp<B.p.max*.5)dmg*=1.35;if(as.tally){dmg*=1+.03*(e.tl||0);e.tl=Math.min(10,(e.tl||0)+1)}}if(crit===undefined)crit=Math.random()<.12+GB().crit/100;dmg=Math.max(1,Math.round(dmg*(crit?1.8:1)*rnd(.92,1.08)));
+  if(e.shOn>0){e.flash=.08;if(B.t-(e.shN||0)>.4){e.shN=B.t;addNum(e.x,e.y-e.r*1.6-14,UB.blocked,'#9fe6ff')}return}if(e.arm)dmg=Math.max(1,Math.round(dmg*.6));
   e.hp-=dmg;e.flash=.12;if(GB().leech&&B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+dmg*GB().leech/100);
   const k=(e.boss?.12:1)*(kb||60);e.vx+=Math.cos(a)*k;e.vy+=Math.sin(a)*k;
   addNum(e.x+rnd(-8,8),e.y-e.r*1.6-14,dmg,crit?'#ffe08a':'#ffffff',crit);
@@ -16212,6 +16218,7 @@ function hitEnemy(e,dmg,a,kb,crit){
   if(e.hp<=0)kill(e);
 }
 function kill(e){
+  if(e.aff&&e.aff.includes('volatile'))tele({k:'circle',x:e.x,y:e.y,r:80+e.r,max:.9,dmg:e.dmg*2.2,col:'#ffb14a'});
   e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);onKillFeel(e);au.sfx('enemyDie');
   B.kills++;B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
   if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a'});
@@ -16406,7 +16413,8 @@ function updateBattle(rdt){
   if(B.helper)helperAI(B.helper,dt);
   if(B.prot)protAI(B.prot,dt);
   // enemies
-  for(const e of B.en){
+  if(B.q.uber)uberTick(dt);
+  for(const e of B.en){if(e.aff&&e.hp>0&&e.spawnT<=0)affTick(e,dt);
     if(e.hp<=0)continue;
     if(e.spawnT>0){e.spawnT-=dt;continue}
     e.flash=Math.max(0,e.flash-dt);
@@ -16472,7 +16480,7 @@ function hudUpdate(){
   const p=B.p;const hp=p.hp/p.max*100;setW('hpF',hp);setW('hpG',hp);setT('hpT',Math.ceil(p.hp)+' / '+p.max);
   const ws=waveList();let obj='';
   if(B.cont){if(B.mission==='escape')obj=B.open?'Get to the exit':'Hold out '+fmtT(Math.max(0,B.timer));else obj=(MISSION_TXT[B.mission]||'')+' '+fmtT(Math.max(0,B.timer))+(B.mission==='hold'&&!B.holding?' · get back in':'')}
-  else if(B.boss)obj=B.prot?'Keep them alive':'';
+  else if(B.boss)obj=B.prot?'Keep them alive':(B.q.uber&&B.boss.hp>0?(B.boss.enr2?UB.enrNow:fmt(UB.enrIn,{t:fmtT(Math.max(0,B.q.uber.enrage-(B.ubT||0)))})):'');
   else if(ws.length)obj='Wave '+Math.min(ws.length,B.wave+1)+' of '+ws.length;
   setT('wav',obj);
   if(B.boss){const bh=Math.max(0,B.boss.hp/B.boss.max*100);setW('bF',bh);setW('bG',bh)}
@@ -16605,6 +16613,8 @@ function drawBattle(){
     if(e.boss&&e.d.draw==='person'){tryDraw(()=>art.person(g,e.x,e.y,e.s,lookOf(e.d.cast),{t:T,face:e.face,walk:Math.hypot(e.vx,e.vy)>30?T*12:0,swing:e.st==='attack'?(T*3)%1:-1,hurt:o.hurt,alpha:e.alpha,aura:e.enr?(e.d.bul||'#ff3a5a'):undefined}))}
     else tryDraw(()=>art.enemy(g,e.d.draw||e.type,e.x,e.y,e.s,o));
     if(!e.boss&&e.hp<e.max){const w=e.r*2;g.fillStyle='rgba(0,0,0,.6)';g.fillRect(e.x-w/2,e.y-e.r*2.4-12,w,4);g.fillStyle=e.elite?'#ffcf4a':'#e8645a';g.fillRect(e.x-w/2,e.y-e.r*2.4-12,w*e.hp/e.max,4)}
+    if(e.affL){g.save();g.font='600 12px "Barlow Condensed",sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(e.affL,e.x,e.y-e.r*2.4-18);g.fillStyle='#ffd27a';g.fillText(e.affL,e.x,e.y-e.r*2.4-18);g.restore()}
+    if(e.shOn>0){g.save();g.globalAlpha=.55+.25*Math.sin(T*12);g.strokeStyle='#9fe6ff';g.lineWidth=3;g.beginPath();g.ellipse(e.x,e.y-e.r,e.r*1.7,e.r*1.9,0,0,6.283);g.stroke();g.restore()}
   }
   try{B.S.drawWorld(g)}catch(e){if(warned++<5)console.warn(e)}
   // enemy bullets
@@ -16767,6 +16777,66 @@ function dFloor(f,m){
   },{retry:null});
 }
 
+/* ---- Elite packs and Uber bosses ----
+   Elites (champions) roll powers you can read above their heads. Packs: a champion leader with
+   minions of its kind. Ubers: story bosses fought again far stronger, with phases and an enrage timer. */
+/*UB*/const UB={blocked:'Shielded',enrIn:'Enrage in {t}',enrNow:'ENRAGED',enr:'Enraged',enrS:'It hits much harder now. Finish it.',ph:'Phase {n}',phS:'Its champions answer the call.',
+ menu:'Ubers',title:'Uber bosses',intro:'Bosses from the story, back much stronger. Phases, champions, and a timer: if it runs out, the boss goes berserk. Big rewards, every kill.',
+ locked:'Reach level 30 to face the Ubers.',hidden:'??? Finish more of the story to unlock.',need:'Needs level {n}',fight:'Fight',kills:'Kills {n}',best:'Best {t}',never:'Not beaten yet',
+ tier:'Uber · Tier {n}',tip:'Watch the timer. Break the champions fast.',won:'Uber down! +{g} coin, +{d} Seam Dust, {b}',first:'First kill bonus: an extra gilded cache!',lost:'The Uber won this time. Come back stronger.',
+ gild:'gilded cache',gild2:'2 gilded caches',
+ a_hasty:'Hasty',a_armored:'Armored',a_shielded:'Shielding',a_vampiric:'Vampiric',a_volatile:'Volatile',a_warping:'Warping'};/*UBEND*/
+const EAF=['hasty','armored','shielded','vampiric','volatile','warping'];
+function eliteAff(e,n){const pool=EAF.slice();e.aff=[];while(e.aff.length<n&&pool.length)e.aff.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+  if(e.aff.includes('hasty'))e.spd*=1.45;if(e.aff.includes('armored'))e.arm=1;e.shCd=rnd(2,5);e.wpCd=rnd(3,5);
+  e.affL=e.aff.map(a=>UB['a_'+a]).join(' · ')}
+function affTick(e,dt){const a=e.aff;
+  if(a.includes('shielded')){if(e.shOn>0)e.shOn-=dt;else if((e.shCd-=dt)<=0){e.shOn=2;e.shCd=7;ring(e.x,e.y-e.r,'#9fe6ff',e.r*2)}}
+  if(a.includes('vampiric')&&e.hp<e.max)e.hp=Math.min(e.max,e.hp+e.max*.025*dt);
+  if(a.includes('warping')&&(e.wpCd-=dt)<=0){e.wpCd=5;const p=B.p;if(Math.hypot(p.x-e.x,p.y-e.y)>190){puff(e.x,e.y-e.r,'#c9a8ff',10);const an=Math.random()*6.283;
+    e.x=clamp(p.x+Math.cos(an)*120,30,AW-30);e.y=clamp(p.y+Math.sin(an)*120,30,AH-30);e.vx=e.vy=0;puff(e.x,e.y-e.r,'#c9a8ff',10);au.sfx('blink')}}}
+const packOK=()=>B&&!B.q.duel&&!B.q.uber&&!TR&&(B.q.tier||1)>=2;
+const packP=()=>Math.min(.75,.3+dmv('eliteP',0)*1.5);
+function spawnPack(type,tier,delay){const L=spawnAtEdge(type,tier,delay,true);if(!L)return;
+  if(L.aff.length<2&&tier>=5)eliteAff(L,2);
+  const n=2+Math.floor(Math.random()*2)+(tier>=8?1:0);
+  for(let i=0;i<n;i++){const m=spawn(type,tier,clamp(L.x+rnd(-50,50),30,AW-30),clamp(L.y+rnd(-50,50),30,AH-30),delay+.15+i*.08,false);if(m){m.hp*=1.3;m.max=m.hp;m.dmg*=1.15}}}
+// hpm/enr tuned on a level-50 test build: about 1, 1.3, 1.7 and 2 minutes of flawless damage; real fights run longer
+const UBL=[{id:'a1_copperjack',lv:30,t:0,hpm:19.5,enr:180},{id:'a2_breaker',lv:38,t:3,hpm:14,enr:200},{id:'a3_crest',lv:45,t:6,hpm:7.5,enr:220},{id:'a4_last',lv:50,t:9,hpm:6,enr:240}];
+const UBADD=['wraith','golem','spider','knight','ogre'];
+let _ubCh=null;
+function ubChapter(id){if(!_ubCh){_ubCh={};CHAP.forEach((c,i)=>{let j='';try{j=JSON.stringify(c)}catch(e){}for(const u of UBL)if(_ubCh[u.id]==null&&j.includes('"'+u.id+'"'))_ubCh[u.id]=i})}return _ubCh[id]}
+function ubSeen(id){const c=ubChapter(id);if(c!=null&&P.ch>c)return true;
+  for(const j of JOBS)if(j&&j.boss===id&&P.jd&&P.jd[j.id])return true;return false} // story chapter finished, or the side job that has this boss done
+function ubTier(u){return Math.max(8,Math.round(P.lv*.32)+u.t)}
+function uberTick(dt){const b=B.boss;if(!b||b.hp<=0||!b.uber)return;B.ubT=(B.ubT||0)+dt;B.q.ubT=B.ubT;const f=b.hp/b.max;
+  if(b.uph<2&&f<(b.uph?.33:.66)){b.uph++;banner(fmt(UB.ph,{n:b.uph+1}),UB.phS,1.8);au.sfx('bossRoar');B.shake=.5;
+    for(let k=0;k<2;k++)spawnPack(UBADD[Math.floor(Math.random()*UBADD.length)],B.q.tier,.4+k*.6)}
+  if(!b.enr2&&B.ubT>B.q.uber.enrage){b.enr2=1;b.dmg*=2.2;b.spd*=1.3;banner(UB.enr,UB.enrS,2);au.sfx('bossRoar');B.shake=.6}}
+function openUbers(){
+  if(P.lv<30){sheet(UB.title,`<p style="font-style:italic;color:var(--dim)">${esc(UB.locked)}</p>`);return}
+  P.ub=P.ub||{};
+  sheet(UB.title,`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">${esc(UB.intro)}</p>`+UBL.map((u,i)=>{const d=BOSS[u.id];if(!d)return '';
+    if(!ubSeen(u.id))return `<div class="card"><div class="tx"><b>???</b><small>${esc(UB.hidden)}</small></div></div>`;
+    const r=P.ub[u.id]||{k:0,best:0},ok=P.lv>=u.lv;
+    return `<div class="card"><div class="tx"><b>${esc(fillN(d.name||'?'))}</b><small>${esc(fmt(UB.tier,{n:ubTier(u)}))} · ${r.k?esc(fmt(UB.kills,{n:r.k}))+' · '+esc(fmt(UB.best,{t:fmtT(r.best)})):esc(UB.never)}</small></div>${ok?`<button class="btn p" data-ub="${i}">${esc(UB.fight)}</button>`:`<span class="tagp">${esc(fmt(UB.need,{n:u.lv}))}</span>`}</div>`}).join(''),
+    b=>b.querySelectorAll('[data-ub]').forEach(x=>x.addEventListener('click',()=>{sheetLock=null;closeSheet();ubFight(UBL[+x.dataset.ub])})));
+}
+function ubFight(u){const d=BOSS[u.id];if(!d)return;
+  SC=null;if(mode!=='hub'){setMode('hub');au.music('hub')}
+  const q={name:fillN(d.name||'Uber'),area:D_AREAS[(UBL.indexOf(u)*2+4)%D_AREAS.length],tier:ubTier(u),mission:'boss',canLose:1,waves:[],boss:u.id,
+    uber:{hp:u.hpm,dmg:1.6,enrage:u.enr},tip:UB.tip};
+  startBattle(q,won=>{
+    P.ub=P.ub||{};const r=P.ub[u.id]=P.ub[u.id]||{k:0,best:0};
+    if(!won){save();toHub(UB.lost);return}
+    const tm=Math.round(q.ubT||0),first=!r.k;r.k++;r.best=r.best?Math.min(r.best,tm):tm;
+    const g=800+P.lv*60+UBL.indexOf(u)*400,dd=60+UBL.indexOf(u)*30,bx=first?2:1;
+    P.gold+=g;P.dust=(P.dust||0)+dd;P.box=P.box||{};P.box.gild=(P.box.gild||0)+bx;bty('boss');
+    save();au.sfx('rankup');toHub(fmt(UB.won,{g,d:dd,b:bx>1?UB.gild2:UB.gild}));if(first)setTimeout(()=>toast(UB.first),2600)
+  },{retry:null});
+}
+$('mUber').addEventListener('click',()=>{au.sfx('ui');openUbers()});
+
 /* ---- bounties ---- */
 const BK=[['kill',l=>120+l*5,1],['elite',l=>5+Math.round(l/6),1],['boss',()=>2,1],['streak',l=>l<15?15:30,1],['floor',()=>5,0],['job',()=>3,1],['cache',()=>2,1],['coin',l=>300+l*40,1],['crit',l=>60+l*2,1],['skill',()=>25,1]];
 const dayKey=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
@@ -16914,7 +16984,7 @@ function loop(now){
 }
 toTitle();
 requestAnimationFrame(loop);
-ASC.dbg={get P(){return P},set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,
+ASC.dbg={get P(){return P},set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
   next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}}};
 })();
 

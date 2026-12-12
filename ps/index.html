@@ -8994,5 +8994,10 @@ ASC.dbg={get P(){return P},set P(v){P=v},get B(){return B},get SC(){return SC},g
 
 
 </script>
-<script>(function(){function chk(){var f=document.getElementById('nl-badge-frame');document.documentElement.classList.toggle('nlb',!!(f&&f.offsetHeight>0&&getComputedStyle(f).display!=='none'))}try{new MutationObserver(chk).observe(document.body,{childList:true})}catch(e){}setInterval(chk,2000);chk()})()</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
+<script>(function(){function chk(){var f=document.getElementById('nl-badge-frame');document.documentElement.classList.toggle('nlb',!!(f&&f.offsetHeight>0&&getComputedStyle(f).display!=='none'))}try{new MutationObserver(chk).observe(document.body,{childList:true})}catch(e){}setInterval(chk,2000);chk()})()</script><script>(function(){if(!('serviceWorker' in navigator))return;var had=!!navigator.serviceWorker.controller,done=false;
+function safe(){try{var m=window.ASC&&ASC.dbg&&ASC.dbg.mode;return !m||m==='title'||m==='hub'}catch(e){return true}}
+function go(){if(done)return;if(safe()){done=true;location.reload()}else setTimeout(go,1500)}
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(had)go();had=true});
+addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){
+var up=function(){try{r.update()}catch(e){}};up();document.addEventListener('visibilitychange',function(){if(!document.hidden)up()});setInterval(up,30*60*1000)}).catch(function(){})})})()</script></body>
 </html>

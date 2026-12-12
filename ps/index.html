@@ -7955,18 +7955,21 @@ function openSettings(){
 }
 
 /* ---- credits: the character sprites are LPC art and their licences ask for the artists to be named ---- */
-/*ADX*/const ADX={up:'له دې وروسته سخته',down:'لږ نرمه',upD:'راتلونکې جګړې به ډېر او پیاوړي دښمنان راولېږي.',downD:'راتلونکې جګړې به لږ نرمې شي.',surge:'دوی ځان برابروي',surgeD:'دا څپه ډېره ژر ولوېده. بله څپه به سخته راشي.',spread:'دوی کشول زده کړل',spreadD:'اوس له یو بل لرې پاتې کېږي او له څنګونو درځي.',thr:'خطر',
+/*ADX*/const ADX={up:'له دې وروسته سخته',down:'لږ نرمه',upD:'راتلونکې جګړې به ډېر او پیاوړي دښمنان راولېږي.',downD:'راتلونکې جګړې به لږ نرمې شي.',surge:'دوی ځان برابروي',surgeD:'دا څپه ډېره ژر ولوېده. بله څپه به سخته راشي.',spread:'دوی کشول زده کړل',spreadD:'اوس له یو بل لرې پاتې کېږي او له څنګونو درځي.',thr:'خطر',pw:'دوی پوه شول',pwD:'دلته شیان ډېر ژر مري. اوس پیاوړي راځي، او ډېر یې ځانګړي جنګیالي دي.',
 mythT:'تړلې صندوقچه',mythD:'ستا دروازې ته پرېښودل شوې، بې له یادښته. دننه یوه اساطیري ټوټه ده. د ازموینې لپاره.',mythC:'واخله',mythOk:'صندوقچه درکړل شوه. له خپلې کڅوړې یې پرانیزه.',
 board:'اوډېل اوس تا ته سخت کارونه درکوي.',
 fast:{odile:"اوډېل، د تختې سره: «د پولې یوه ډله پر دې ټوله ماسپښین تېروي. تا {t} ونیول. مزدوري زیاتوم. او خطر هم.»",pia:"پیا: «د ویالې په کوڅه کې خلک وايي چې هلته لاندې چوپتیا شوه. هېڅوک نه ګڼي چې دا ته وې. همداسې یې پرېږده.»",maren:"مارېن: «ته په وچو بوټونو کور ته راغلې. له پولو څوک په وچو بوټونو نه راځي.»",bran:"بران: «ورو شه. د دوی لپاره نه. د هغه چا لپاره چې شمېري یې.»",wex:"وېکس: «یو چا وپوښتل چې ته څه کاروې. ما وویل هېڅ. بیا مې بیې لوړې کړې.»"},
 slow:{odile:"اوډېل: «یو څه وخت واړه کارونه واخله. تخته چېرته نه ځي.»",pia:"پیا: «ډېر ستړی ښکارې. کېنه، مخکې له دې چې ولوېږې.»",bran:"بران: «داسې وجنګېدې لکه یوازې چې یې. یوازې نه وې.»"}};/*ADXEND*/
 function adR(){return (P&&P.adp&&P.adp.r)||1}
-function adMul(){return adR()*(1+((B&&B.ad&&B.ad.surge)||0))}
+function adMul(){return adR()*(1+((B&&B.ad&&B.ad.surge)||0))*((B&&B.ad&&B.ad.pw)||1)}
 function adOn(){return !!(B&&B.ad&&!(B.q&&B.q.uber))}
-function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.adp||{r:1,n:0};const hpf=B.p.max?B.p.hp/B.p.max:0;let d=0;
+/* live power check: time how long each normal monster lives; if they die too fast, new ones come stronger and more often elite */
+function adTick(dt){if(!adOn()||B.ended)return;const a=B.ad;a.pt=(a.pt||0)+dt;const L=a.tt||[];if(a.pt>=8&&L.length<3){a.pt=0;a.tt=[];const ag=B.en.filter(e=>e.hp>0&&!e.boss).map(e=>B.t-e.born).sort((x,y)=>x-y);if(ag.length&&ag[ag.length>>1]>5)a.pw=clamp(Math.round((a.pw-.12)*100)/100,.85,3);return}if(!(L.length>=6||(a.pt>=4&&L.length>=4)))return;a.pt=0;const s=L.slice(-10).sort((x,y)=>x-y),m=s[s.length>>1];let d=0;if(m<.9)d=.2;else if(m<1.5)d=.12;else if(m<2.2)d=.05;else if(m>4.5)d=-.08;a.tt=[];if(!d)return;const o=a.pw;a.pw=clamp(Math.round((a.pw+d)*100)/100,.85,3);if(a.pw>o&&a.pw>=1.25&&!a.pwB){a.pwB=1;banner(ADX.pw,ADX.pwD,1.6)}}
+function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.adp||{r:1,n:0};const hpf=B.p.max?B.p.hp/B.p.max:0;P.adp.pw=Math.round(((B.ad.pw||1)-(won?(hpf<.25?.25:0):.5))*100)/100;let d=0;
   if(won){const per=B.cont?(B.kills?B.t/(B.kills/5):99):B.t/Math.max(1,B.wave+1);
-    if(per<5.5&&hpf>.5)d=.2;else if(per<9&&hpf>.55)d=.12;else if(per<14&&hpf>.4)d=.04;else if(hpf<.25)d=-.06}
+    if(per<5.5&&hpf>.5)d=.25;else if(per<9&&hpf>.55)d=.12;else if(per<14&&hpf>.4)d=.04;else if(hpf<.25)d=-.06}
   else if(!lostOk)d=-.15;
+  if(won&&(B.ad.pw||1)>=1.3&&hpf>.35)d=Math.min(.35,Math.max(d,0)+.08);
   P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,3.5);P.adp.n++;
   let who=null,kind=d>=.12?'fast':d<0?'slow':null;
   if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(P.ch>=2&&pool.wex)c.push('wex')}
@@ -8208,7 +8211,7 @@ function startBattle(q,onEnd,opt){
   B={q,onEnd,opt,mission,cont,t:0,en:[],live:[],eb:[],fx:[],loot:[],lootFx:[],tele:[],num:[],wave:-1,boss:null,ended:0,endT:0,slow:1,slowF:1,slowT:0,hitstop:0,shake:0,kills:0,xp:0,gold:0,maxCombo:0,combo:0,comboT:0,
     timer:cont?(q.time||60):0,susp:0,witness:q.witness||null,reason:'',hitSfx:0,spawnCd:0,
     p:{x:AW/2,y:mission==='escape'?AH-160:AH/2,vx:0,vy:0,hp:mh,max:mh,face:-Math.PI/2,dir:1,inv:0,castT:0,walk:0,slowT:0,lastMove:-Math.PI/2},
-    cam:{x:AW/2,y:AH/2},decor:[],paused:false,banner:null,tipI:0,ad:{wt0:0,surge:0,pulls:0,spread:0,fast:0,hit:0,kt:0,k0:0}};
+    cam:{x:AW/2,y:AH/2},decor:[],paused:false,banner:null,tipI:0,ad:{wt0:0,surge:0,pulls:0,spread:0,fast:0,hit:0,kt:0,k0:0,tt:[],pt:0,pw:(P&&P.adp&&P.adp.pw)?Math.max(1,1+(P.adp.pw-1)*.6):1}};
   if(mission==='hold')B.zone={x:AW/2,y:AH/2,r:190};
   if(mission==='escape')B.exit={x:AW/2,y:110,r:95};
   if(q.ally&&CAST[q.ally])B.helper={id:q.ally,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0};
@@ -8294,20 +8297,20 @@ function spawnAtEdge(type,tier,delay,elite){
   return spawn(type,tier,x,y,delay,elite);
 }
 function spawn(type,tier,x,y,delay,forceElite){
-  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||(Math.random()<.03+dmv('eliteP',0)+(adOn()?Math.min(.12,(adR()-1)*.06):0)&&tier>1);
+  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||(Math.random()<.03+dmv('eliteP',0)+(adOn()?Math.min(.3,(adMul()-1)*.1):0)&&(tier>1||(adOn()&&adMul()>=1.3)));
   const e={type,d,x,y,vx:0,vy:0,hp:d.hp*m.hp*(elite?2.6:1),max:0,dmg:d.dmg*m.dmg*(elite?1.3:1),spd:d.spd,r:d.r*(elite?1.25:1),s:d.s*(elite?1.25:1),xp:d.xp*m.xp*(elite?3:1),gold:d.gold*m.gold*(elite?3:1),
     st:'move',t:rnd(.2,1),cd:rnd(1,2.5),ph:rnd(0,6),face:1,flash:0,spawnT:delay||0,elite,alpha:1,tier,stun:0};
   if(elite)eliteAff(e,tier>=8?2:1);
   if(B.prot&&Math.random()<.45)e.tg=B.prot;
   if(DM()){e.hp*=dmv('hp',1);e.dmg*=dmv('dmg',1);e.spd*=dmv('spd',1)}
-  if(adOn()){const r=adMul();e.hp*=r;e.dmg*=1+(r-1)*.45;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
+  e.born=B.t+(delay||0);if(adOn()){const r=adMul();e.hp*=r;e.dmg*=1+(r-1)*.45;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
   e.max=e.hp;B.en.push(e);return e;
 }
 function spawnBoss(id){
   const d=BOSS[id];if(!d){B.bossDone=1;if(!B.cont)win();return}
   const tier=B.q.tier||1;const mul=Math.max(1,1+.66*(tier-3))*(B.q.duel?1.25:1);
   const b={boss:1,id,d,type:d.draw,x:AW/2,y:Math.max(160,B.p.y-420),vx:0,vy:0,hp:(d.hp||500)*mul,max:0,dmg:(d.dmg||12)*(1+.04*tier),spd:d.spd||100,r:d.r||30,s:d.s||2,st:'idle',t:1.4,pi:0,pat:null,ps:0,pt:0,face:1,flash:0,ph:0,alpha:1,enr:0,sa:0,tier,xp:90*tier,gold:30*tier,spawnT:0,stun:0};
-  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}if(adOn()){const r=adMul();b.hp*=r;b.dmg*=1+(r-1)*.4}if(B.q.uber){b.hp*=B.q.uber.hp;b.dmg*=B.q.uber.dmg;b.uber=1;b.uph=0;B.ubT=0}b.max=b.hp;B.boss=b;B.en.push(b);
+  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}if(adOn()){const r=adR()*(1+B.ad.surge)*Math.min(1.5,B.ad.pw||1);b.hp*=r;b.dmg*=1+(r-1)*.4}if(B.q.uber){b.hp*=B.q.uber.hp;b.dmg*=B.q.uber.dmg;b.uber=1;b.uph=0;B.ubT=0}b.max=b.hp;B.boss=b;B.en.push(b);
   $('bN').textContent=fillN(d.name||'?');$('bT').textContent=fillN(d.title||'');$('boss').classList.remove('hide');
   banner(fillN(d.name||''),fillN(d.title||''),2);au.sfx('bossRoar');au.music('boss');B.shake=.5;
 }
@@ -8365,7 +8368,7 @@ function hitEnemy(e,dmg,a,kb,crit){
 function kill(e){
   if(e.aff&&e.aff.includes('volatile'))tele({k:'circle',x:e.x,y:e.y,r:80+e.r,max:.9,dmg:e.dmg*2.2,col:'#ffb14a'});
   e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);onKillFeel(e);au.sfx('enemyDie');
-  B.kills++;B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
+  B.kills++;if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
   if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a'});
   if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):e.type;
     const dr=(ASC.loot.luckB=GB().luck+dmv('luck',0)+(B.q.depth?dmv('r',0)/2:0),ASC.loot.drops)(ty,e.boss?(B.q.tier||1):(e.tier||1),e.boss?'boss':(e.elite?'elite':'n'),e.boss?fillN(e.d.name||'مشر'):'');
@@ -8589,7 +8592,7 @@ function updateBattle(rdt){
   updateFx(dt);
   B.comboT-=rdt;if(B.comboT<=0)B.combo=0;
   // suspicion cools slowly
-  updateFeel(dt);
+  updateFeel(dt);adTick(dt);
   if(B.fzT>0){B.fzT-=dt;if(B.fzT<=0)B.fz=0}if(B.wardCd>0)B.wardCd-=dt;if(B.nasT>0){B.nasT-=dt;if(B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+B.nasH*dt);if(Math.random()<dt*4)puff(B.p.x+rnd(-14,14),B.p.y-30,'#8fbf5a',2)}if(B.qkT>0){B.qkT-=dt;if(B.qkT<=0)B.qk=0}if(B.awT>0)B.awT-=dt;
   if(GB().regen&&B.p.hp>0&&!B.ended)B.p.hp=Math.min(B.p.max,B.p.hp+GB().regen*dt);
   if(B.witness&&!B.seen&&B.susp>0)B.susp=Math.max(0,B.susp-dt*2.2);
@@ -8646,7 +8649,7 @@ function showResult(){
   const before=P.lv;P.gold+=gold+got.sold;const ups=gainXP(xp);const adx=adUpdate(won,lostOk);save();
   $('rH').textContent=won?'بشپړ':(B.reason?'ونیول شوې':'ولوېدې');$('rH').style.color=won?'#eee6d6':'var(--red)';
   $('rSub').textContent=won?fillN(q.name||''):(lostOk?'دا یوه باید درد کړی وای.':(B.reason||'نیمه مزدوري دې وساتله.'));
-  $('rRows').innerHTML=[['غورځول شوي',B.kills],['اوږد لړۍ',B.maxCombo+' ګوزارونه'],['وخت',fmtT(B.t)],['تجربه','+'+xp],['سکې','+'+gold]].concat(adx?[[ADX.thr,'×'+adx.r.toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':'')]]:[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('rRows').innerHTML=[['غورځول شوي',B.kills],['اوږد لړۍ',B.maxCombo+' ګوزارونه'],['وخت',fmtT(B.t)],['تجربه','+'+xp],['سکې','+'+gold]].concat(adx?[[ADX.thr,'×'+(adx.r*Math.max(1,P.adp.pw||1)).toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':'')]]:[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
   $('rLv').innerHTML=(adx&&adx.kind?`<div class="note" style="text-align:left"><b>${adx.kind==='fast'?ADX.up:ADX.down}.</b> ${adx.kind==='fast'?ADX.upD:ADX.downD}${adx.line?`<br><i>${esc(adx.line)}</i>`:''}</div>`:'')+(ups.length?`<div class="lvup">کچه ${before} ← ${P.lv} · +${ups.length} ټکي د کتابچې لپاره</div>`:'')+lootHtml(got);
   if(ups.length)setTimeout(()=>au.sfx('levelup'),400);
   const retry=!won&&!lostOk&&B.opt&&B.opt.retry;

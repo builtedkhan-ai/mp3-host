@@ -1097,14 +1097,26 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
     if (wWait[k + name]) return true;
     try { wWait[k + name] = 1; W.postMessage({ k: k, name: name }); return true; } catch (e) { W = null; return false; }
   }
+  var trackLoad = {};
+  // base64 -> bytes without a slow per-byte loop on the main thread
+  function b64(str, mime) {
+    if (typeof fetch === 'function') return fetch('data:' + mime + ';base64,' + str).then(function (r) { return r.arrayBuffer(); });
+    return new Promise(function (ok) { var bin = atob(str), u8 = new Uint8Array(bin.length); for (var q = 0; q < bin.length; q++) u8[q] = bin.charCodeAt(q); ok(u8.buffer); });
+  }
   function buildTrack(name) {
     if (trackUrls[name]) return trackUrls[name];
     try {
       var mr = window.ASC && ASC.MUSREC && ASC.MUSREC[name];
       if (mr) {
-        var bin = atob(mr), u8 = new Uint8Array(bin.length);
-        for (var q = 0; q < bin.length; q++) u8[q] = bin.charCodeAt(q);
-        return (trackUrls[name] = URL.createObjectURL(new Blob([u8], { type: 'audio/mp4' })));
+        // unpack in the background (a byte loop over a 1 MB track froze iPhones for a moment)
+        if (!trackLoad[name]) {
+          trackLoad[name] = 1;
+          b64(mr, 'audio/mp4').then(function (ab) {
+            trackUrls[name] = URL.createObjectURL(new Blob([ab], { type: 'audio/mp4' }));
+            if (cur === name) playMusic();
+          }).catch(function () { trackLoad[name] = 0; });
+        }
+        return null;
       }
     } catch (e) { }
     if (!TRACKS[name]) return null;
@@ -1153,11 +1165,11 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
     var rec = REC(name);
     if (rec) {
       try {
-        var bin = atob(rec), u8 = new Uint8Array(bin.length);
-        for (var q = 0; q < bin.length; q++) u8[q] = bin.charCodeAt(q);
-        var rurl = URL.createObjectURL(new Blob([u8], { type: 'audio/mpeg' }));
-        setPool(pl, rurl); return;
-      } catch (e) { }
+        pl.dec = true;
+        b64(rec, 'audio/mpeg').then(function (ab) { pl.dec = false; setPool(pl, URL.createObjectURL(new Blob([ab], { type: 'audio/mpeg' }))); })
+          .catch(function () { pl.dec = false; pl.built = false; });
+        return;
+      } catch (e) { pl.dec = false; }
     }
     if (!SFX[name]) return;
     if (wReq('s', name)) return;
@@ -1170,7 +1182,7 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
   /* iPhone smoothness: sound effects play through Web Audio (one shared mixer, decoded once),
      not through dozens of <audio> elements that each pause/seek/play per hit and stall Safari.
      <audio> elements stay only as a fallback when Web Audio is missing or a decode fails. */
-  var AC = null, GAIN = null;
+  var AC = null, GAIN = null, firstQ = [];
   function mkEls(pl, url) {
     if (!pl.els.length) for (var k = 0; k < (pl.n || 2); k++) { var el = new Audio(); el.preload = 'auto'; pl.els.push(el); }
     for (var j = 0; j < pl.els.length; j++) pl.els[j].src = url;
@@ -1213,10 +1225,12 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
           }
           pools[name] = { els: pool, i: 0, built: false, n: def[1], live: 0, last: 0 };
           // short/common sounds are synthesized now; long rare ones (LAZY) in the background
-          if (!LAZY[name]) buildSfx(name);
+          if (!LAZY[name]) firstQ.push(name);
           for (k = 0; k < pool.length; k++) unlock(pool[k]);
         } catch (e) { }
       }
+      // build the common sounds a few at a time so the tap that starts audio never stalls the screen
+      (function step() { for (var c = 0; c < 3 && firstQ.length; c++) { var n = firstQ.shift(); if (pools[n] && !pools[n].built) buildSfx(n); } if (firstQ.length) setTimeout(step, 30); })();
       musicEl = new Audio(); musicEl.preload = 'auto'; musicEl.loop = true; musicEl.src = silent;
       unlock(musicEl);
       try {
@@ -5885,7 +5899,7 @@ window.ASC.art = ART;
   var CFG = { handY: -24, handR: 14, bodyY: -22, ghostH: 64, shoulderX: 26, shoulderY: -50 };
 
   var LIST = [
-    { id: 'skip', name: 'Flicker', tier: 1, cd: 2.2, desc: 'A short blink in the direction you are moving. Leaves an afterimage.' },
+    { id: 'skip', name: 'Flicker', tier: 1, cd: 2.2, desc: 'Blink through danger. Cuts and shoves everything on the line, and your bolts hit 50% harder for a moment.' },
     { id: 'volley', name: 'Hornet Ring', tier: 2, cd: 7, desc: 'A ring of darts bursts out, hangs for a breath, then snaps onto targets.' },
     { id: 'needle', name: 'Lancet', tier: 3, cd: 6, desc: 'Charge for a moment, then a lance of light crosses the whole room. Pierces everything on the line.' },
     { id: 'halo', name: 'Wasp Crown', tier: 4, cd: 14, desc: 'A crown of motes circles you for 8s, firing on their own and eating incoming shots.' },
@@ -6028,7 +6042,7 @@ window.ASC.art = ART;
 
     var cds = {}, cdMax = {};
     LIST.forEach(function (s) { cds[s.id] = 0; cdMax[s.id] = s.cd; });
-    var fireT = 0, palmSig = 0, shoulderA = 0, shoulderKick = 0, castPulse = 0, castHold = 0, castRot = 0, castAim = 0, castN = 0;
+    var fireT = 0, palmSig = 0, shoulderA = 0, shoulderKick = 0, castPulse = 0, castHold = 0, castRot = 0, castAim = 0, castN = 0, blinkBuff = 0;
     var needle = null, halo = null, star = null, thou = null;
     var scr = { flash: 0, flashMax: 0.001, flashA: 0, flashW: 1, dim: 0, dimT: 0, spd: 0, spdX: 0.5, spdY: 0.5, vig: 0, bars: 0, barsT: 0 };
     var sfxLast = {};
@@ -6177,7 +6191,7 @@ window.ASC.art = ART;
       var aim = tgt ? Math.atan2(tgt.y - (p.y + CFG.handY), tgt.x - p.x) : (p.lastMove || 0);
       p.face = aim; p.dir = Math.cos(aim) >= 0 ? 1 : -1; p.castT = 0.18;
       palm(PALM);
-      var atk = api.atk(), dps = atk * (1.6 + 0.5 * ct);
+      var atk = api.atk() * (blinkBuff > 0 ? 1.5 : 1), dps = atk * (1.6 + 0.5 * ct);
       var nTot = row[1] + (ct >= 7 ? 4 : 0);
       var share = ct >= 5 ? 0.8 : 1;
       var dmg = dps / row[0] / nTot * share;
@@ -6356,12 +6370,29 @@ window.ASC.art = ART;
 
     /* ---------------- SKIP */
     function doSkip() {
-      var p = P(), a = p.lastMove || 0, x0 = p.x, y0 = p.y, D = 150;
+      var p = P(), a = p.lastMove || 0, x0 = p.x, y0 = p.y, D = 220;
       var tx = clamp(x0 + Math.cos(a) * D, 24, api.bounds.w - 24), ty = clamp(y0 + Math.sin(a) * D, 24, api.bounds.h - 24);
       api.teleport(tx, ty);
       var x1 = p.x, y1 = p.y, flip = Math.cos(a) < 0;
-      p.inv = Math.max(p.inv || 0, 0.25);
+      p.inv = Math.max(p.inv || 0, 0.55); // long enough to blink straight through a hit
       var by = CFG.bodyY;
+      // the blink tears through whatever stands on the line: damage, a shove sideways, a short stagger
+      var sdx = x1 - x0, sdy = y1 - y0, sl2 = Math.max(1, sdx * sdx + sdy * sdy), cutD = api.atk() * 1.6 * lvMul('skip'), cutN = 0;
+      for (var ei = 0; ei < enemies.length; ei++) {
+        var ce = enemies[ei]; if (!alive(ce)) continue;
+        var u = clamp(((ce.x - x0) * sdx + (ce.y - y0) * sdy) / sl2, 0, 1), qx = x0 + sdx * u, qy = y0 + sdy * u;
+        var ox = ce.x - qx, oy = ce.y - qy, od = Math.sqrt(ox * ox + oy * oy);
+        if (od > 40 + (ce.r || 14)) continue;
+        var sn = od > 1 ? 1 / od : 0;
+        hitE(ce, cutD, Math.random() < 0.25, ox * sn * 260, oy * sn * 260, 0.45);
+        sparks(ce.x, ce.y + by * 0.5, 3, Math.atan2(oy, ox), 1.2, 120, 300, 0.25, 1.2, 0);
+        cutN++;
+      }
+      if (cutN) hitstop(0.04);
+      // empowered hand: the next bolts after a blink hit harder
+      blinkBuff = 2.5;
+      // the arcane circle belongs to the blink: one where he left, one where he lands
+      decal(1, x0, y0, 96, 0.8, Math.random() * TAU, 0.9); decal(1, x1, y1, 116, 0.9, Math.random() * TAU, 1);
       // afterimages along the path, oldest brightest at origin
       for (var k = 0; k < 4; k++) { var f = k / 4; ghost(lerp(x0, x1, f), lerp(y0, y1, f), 0.42 - k * 0.07, 0.6 - k * 0.12, flip); }
       line(x0, y0 + by, x1, y1 + by, 0.26, 16, 0.6);
@@ -6373,7 +6404,6 @@ window.ASC.art = ART;
       }
       glow(x0, y0 + by, 70, 0.25, 1, 0.8, 20); ring(x0, y0 + by, 30, 6, 0.25, 2.5, 0, 0.9);
       glow(x1, y1 + by, 60, 0.2, 1, 0.9, 20); ring(x1, y1 + by, 6, 44, 0.3, 2.5, 0, 1);
-      decal(1, x0, y0, 40, 0.7, Math.random() * TAU, 0.8);
       scr.spd = Math.max(scr.spd, 0.18); toScreen(lerp(x0, x1, 0.5), lerp(y0, y1, 0.5) + by);
       sfx('blink', 0.05);
       if (tierNow() >= 6) { // the afterimage stays a moment and fires a burst of motes
@@ -6763,7 +6793,7 @@ window.ASC.art = ART;
         if (fireT <= 0) { var ct = clamp((api.castTier ? api.castTier() : api.tier()) | 0, 0, 8); fireBasic(); fireT += 1 / BT[ct][0] / (api.castMul ? api.castMul() : 1); if (fireT < 0) fireT = 0; }
       } else fireT = Math.max(0, fireT - dt);
       palmSig = Math.max(0, palmSig - dt); shoulderA += dt * 1.6; shoulderKick = Math.max(0, shoulderKick - dt * 5);
-      castPulse = Math.max(0, castPulse - dt * 4.5); castHold = Math.max(0, castHold - dt); castRot += dt * (1.1 + castPulse * 7);
+      castPulse = Math.max(0, castPulse - dt * 4.5); castHold = Math.max(0, castHold - dt); blinkBuff = Math.max(0, blinkBuff - dt); castRot += dt * (1.1 + castPulse * 7);
       if (needle) updNeedle(dt);
       if (halo) updHalo(dt);
       if (star) updStar(dt);
@@ -6855,10 +6885,11 @@ window.ASC.art = ART;
       }
       // halo: ground ring
       var p = P();
-      if (castHold > 0 && !thou) { // the casting circle under his feet: swells on every dart
-        var ca = Math.min(1, castHold / 0.15) * (0.42 + 0.5 * castPulse), cs = (70 + tierNow() * 7) * (1 + 0.22 * eOut(castPulse));
-        g.save(); g.translate(p.x, p.y + 2); g.scale(1, 0.42);
-        g.globalAlpha = ca * 0.5; g.drawImage(SPR[3], -cs * 0.75, -cs * 0.75, cs * 1.5, cs * 1.5);
+      if (castHold > 0 && !thou) { // the casting sigil at his hand, turned toward the aim: swells on every dart
+        var ca = Math.min(1, castHold / 0.15) * (0.5 + 0.5 * castPulse), cs = (26 + tierNow() * 2.5) * (1 + 0.28 * eOut(castPulse));
+        var hr = CFG.handR + 7, hx = p.x + Math.cos(castAim) * hr, hy = p.y + CFG.handY + Math.sin(castAim) * hr * 0.7;
+        g.save(); g.translate(hx, hy); g.rotate(castAim); g.scale(0.38, 1);
+        g.globalAlpha = ca * 0.45; g.drawImage(SPR[3], -cs * 0.8, -cs * 0.8, cs * 1.6, cs * 1.6);
         g.globalAlpha = ca; g.rotate(castRot); g.drawImage(SPR.sigA, -cs / 2, -cs / 2, cs, cs);
         g.rotate(-castRot * 2.6); g.globalAlpha = ca * 0.85; var c2 = cs * 0.62; g.drawImage(SPR.sigB, -c2 / 2, -c2 / 2, c2, c2);
         g.restore();
@@ -16835,19 +16866,11 @@ $('tTrl').addEventListener('click',()=>{au.init();au.sfx('select');playTrailer()
 $('trSkip').addEventListener('click',e=>{e.stopPropagation();endTrailer()});
 
 /* ================= LOOP ================= */
-let last=performance.now(),perfA=0,perfN=0,perfGood=0,perfC=0;
+let last=performance.now();
 function loop(now){
   const raw=(now-last)/1000;const dt=Math.min(.05,raw);last=now;T+=dt;
-  if(mode==='battle'&&!document.hidden&&raw<.5){perfA+=raw;if(raw>.031&&raw<.0365)perfC++;perfN++;if(perfN>=60||perfA>=1.2){const avg=perfA/perfN,steady=perfC/perfN;perfA=0;perfN=0;perfC=0;
-    /* the phone itself can cap frames (iPhone Low Power Mode = 30 fps): then our own work per frame is small,
-       and cutting resolution only blurs the picture without adding a single frame, so leave quality alone.
-       A cap ticks at a steady 30 fps (most frames 31-36 ms, the odd hitch aside); real overload is slower or uneven. */
-    const capped=steady>=.7;
-    if(Q>qTop()){Q=qTop();resize()}
-    else if(capped){perfGood=0}
-    else if(avg>1/50&&Q>1){Q=Math.max(1,Q-.25);resize()}
-    else if(avg>1/34&&(Q>.5||!LOWFX)){if(!LOWFX){LOWFX=1;Q=Math.min(Q,avg>1/24?.7:.85);toast(STX.auto)}else Q=Math.max(.5,Q-.1);resize()}
-    else if(avg<1/57&&Q<qTop()&&++perfGood>=10){perfGood=0;Q=Math.min(qTop(),Q+.25);resize()}}}
+  /* full detail always: the game never lowers quality on its own (Smooth mode in Settings is the player's choice only) */
+  if(Q!==qTop()){Q=qTop();resize()}
   g.setTransform(DPR,0,0,DPR,0,0);
   g.fillStyle='#0e0f12';g.fillRect(0,0,W,H); // wipe every frame so an old frame can never show through
   try{

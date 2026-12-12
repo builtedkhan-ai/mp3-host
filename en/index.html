@@ -1088,7 +1088,7 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
       if (!d.blob) { W = null; try { if (d.k === 't' && cur === d.name) { delete trackUrls[d.name]; playMusic(); } } catch (e) { } return; }
       var url = URL.createObjectURL(d.blob);
       if (d.k === 't') { trackUrls[d.name] = url; if (cur === d.name) playMusic(); }
-      else { var pl = pools[d.name]; if (pl) { pl.ready = true; for (var k = 0; k < pl.els.length; k++) pl.els[k].src = url; } }
+      else { var pl = pools[d.name]; if (pl) setPool(pl, url); }
     };
     W.onerror = function () { W = null; wWait = {}; try { if (cur) playMusic(); } catch (e) { } };
   } catch (e) { W = null; }
@@ -1156,8 +1156,7 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
         var bin = atob(rec), u8 = new Uint8Array(bin.length);
         for (var q = 0; q < bin.length; q++) u8[q] = bin.charCodeAt(q);
         var rurl = URL.createObjectURL(new Blob([u8], { type: 'audio/mpeg' }));
-        for (var k2 = 0; k2 < pl.els.length; k2++) pl.els[k2].src = rurl;
-        pl.ready = true; return;
+        setPool(pl, rurl); return;
       } catch (e) { }
     }
     if (!SFX[name]) return;
@@ -1165,9 +1164,28 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
     pl.ready = true;
     try {
       var def = SFX[name], url = URL.createObjectURL(wav(finish(def[2](), def[0], 4)));
-      for (var k = 0; k < pl.els.length; k++) pl.els[k].src = url;
+      setPool(pl, url);
     } catch (e) { }
   }
+  /* iPhone smoothness: sound effects play through Web Audio (one shared mixer, decoded once),
+     not through dozens of <audio> elements that each pause/seek/play per hit and stall Safari.
+     <audio> elements stay only as a fallback when Web Audio is missing or a decode fails. */
+  var AC = null, GAIN = null;
+  function mkEls(pl, url) {
+    if (!pl.els.length) for (var k = 0; k < (pl.n || 2); k++) { var el = new Audio(); el.preload = 'auto'; pl.els.push(el); }
+    for (var j = 0; j < pl.els.length; j++) pl.els[j].src = url;
+    pl.ready = true;
+  }
+  function setPool(pl, url) {
+    if (!AC) { mkEls(pl, url); return; }
+    pl.ready = false; pl.dec = true;
+    try {
+      fetch(url).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+        return new Promise(function (ok, no) { var pr = AC.decodeAudioData(ab, ok, no); if (pr && pr.then) pr.then(ok, no); });
+      }).then(function (buf) { pl.buf = buf; pl.ready = true; pl.dec = false; }).catch(function () { pl.dec = false; mkEls(pl, url); });
+    } catch (e) { pl.dec = false; mkEls(pl, url); }
+  }
+  function wake() { try { if (AC && AC.state !== 'running' && !(typeof document !== 'undefined' && document.hidden)) AC.resume(); } catch (e) { } }
 
   function init() {
     if (inited) return;
@@ -1175,16 +1193,25 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
     try {
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
       silent = silentUrl();
+      try {
+        var ACC = window.AudioContext || window.webkitAudioContext;
+        if (ACC) {
+          AC = new ACC({ latencyHint: 'interactive' }); GAIN = AC.createGain(); GAIN.gain.value = 1; GAIN.connect(AC.destination);
+          ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, wake, true); });
+          document.addEventListener('visibilitychange', function () { try { if (document.hidden) AC.suspend(); else wake(); } catch (e) { } });
+          wake();
+        }
+      } catch (e) { AC = null; }
       var names = Object.keys(SFX), rk = Object.keys((window.ASC && ASC.SFXREC) || {});
       for (var ri = 0; ri < rk.length; ri++) if (names.indexOf(rk[ri]) < 0) names.push(rk[ri]);
       for (var ni = 0; ni < names.length; ni++) {
         var name = names[ni];
         try {
           var def = SFX[name] || [1, POOLN[name] || 2], pool = [];
-          for (var k = 0; k < def[1]; k++) {
+          if (!AC) for (var k = 0; k < def[1]; k++) {
             var el = new Audio(); el.preload = 'auto'; el.src = silent; pool.push(el);
           }
-          pools[name] = { els: pool, i: 0, built: false };
+          pools[name] = { els: pool, i: 0, built: false, n: def[1], live: 0, last: 0 };
           // short/common sounds are synthesized now; long rare ones (LAZY) in the background
           if (!LAZY[name]) buildSfx(name);
           for (k = 0; k < pool.length; k++) unlock(pool[k]);
@@ -1208,8 +1235,19 @@ window.ASC=window.ASC||{};ASC.MUSREC={"title":"AAAAHGZ0eXBNNEEgAAACAE00QSBpc29ta
     try {
       if (!sfxOn || !pools[name]) return;
       var pl = pools[name];
-      if (!pl.built || (!pl.ready && !W)) { pl.built = false; buildSfx(name); }
+      if (!pl.built || (!pl.ready && !W && !pl.dec)) { pl.built = false; buildSfx(name); }
       if (!pl.ready) return;
+      if (pl.buf && AC) {
+        wake();
+        var now = AC.currentTime;
+        if (now - pl.last < 0.03 || pl.live >= (pl.n || 2) + 1) return;
+        pl.last = now; pl.live++;
+        var src = AC.createBufferSource(); src.buffer = pl.buf; src.connect(GAIN);
+        src.onended = function () { pl.live = Math.max(0, pl.live - 1); try { src.disconnect(); } catch (e) { } };
+        src.start(0);
+        return;
+      }
+      if (!pl.els.length) return;
       var el = pl.els[pl.i];
       pl.i = (pl.i + 1) % pl.els.length;
       el._claimed = true; el.muted = false;
@@ -16797,11 +16835,16 @@ $('tTrl').addEventListener('click',()=>{au.init();au.sfx('select');playTrailer()
 $('trSkip').addEventListener('click',e=>{e.stopPropagation();endTrailer()});
 
 /* ================= LOOP ================= */
-let last=performance.now(),perfA=0,perfN=0,perfGood=0;
+let last=performance.now(),perfA=0,perfN=0,perfGood=0,perfC=0;
 function loop(now){
   const raw=(now-last)/1000;const dt=Math.min(.05,raw);last=now;T+=dt;
-  if(mode==='battle'&&!document.hidden&&raw<.5){perfA+=raw;perfN++;if(perfN>=60||perfA>=1.2){const avg=perfA/perfN;perfA=0;perfN=0;
+  if(mode==='battle'&&!document.hidden&&raw<.5){perfA+=raw;if(raw>.031&&raw<.0365)perfC++;perfN++;if(perfN>=60||perfA>=1.2){const avg=perfA/perfN,steady=perfC/perfN;perfA=0;perfN=0;perfC=0;
+    /* the phone itself can cap frames (iPhone Low Power Mode = 30 fps): then our own work per frame is small,
+       and cutting resolution only blurs the picture without adding a single frame, so leave quality alone.
+       A cap ticks at a steady 30 fps (most frames 31-36 ms, the odd hitch aside); real overload is slower or uneven. */
+    const capped=steady>=.7;
     if(Q>qTop()){Q=qTop();resize()}
+    else if(capped){perfGood=0}
     else if(avg>1/50&&Q>1){Q=Math.max(1,Q-.25);resize()}
     else if(avg>1/34&&(Q>.5||!LOWFX)){if(!LOWFX){LOWFX=1;Q=Math.min(Q,avg>1/24?.7:.85);toast(STX.auto)}else Q=Math.max(.5,Q-.1);resize()}
     else if(avg<1/57&&Q<qTop()&&++perfGood>=10){perfGood=0;Q=Math.min(qTop(),Q+.25);resize()}}}

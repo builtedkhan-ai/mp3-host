@@ -19099,7 +19099,7 @@ function cineEnd(){const d=CN&&CN.done;CN=null;d&&d()}
 function cineTL(){const big=!!CN.big,mv=big?1.1:CN.show?1.5:3;const a={raise:.9,fly:1.5,hit:1.5+mv};a.stamp=a.hit+(big?1.6:1.1);a.mark=a.stamp+.45;a.crowd=a.mark+1.3;a.end=a.crowd+(CN.lines||[]).length*1.35+.9;return a}
 function cineSkip(){const a=cineTL(),t=CN.t;const ks=[a.fly,a.hit,a.stamp,a.mark,a.crowd];for(const k of ks)if(t<k-.05){CN.t=k;return}const L=(CN.lines||[]).length;for(let i=0;i<L;i++){const k=a.crowd+i*1.35+.05;if(t<k){CN.t=k;return}}CN.t=a.end;CN.ready=true}
 function updateCine(dt){const a=cineTL(),p=CN.t;CN.t+=dt;const t=CN.t;if(CN.shk>0)CN.shk-=dt;
-  if(p<a.raise&&t>=a.raise&&CN.show)au.sfx('sigil');if(p<a.fly&&t>=a.fly&&CN.show)au.sfx(CN.show==='comet'?'dash':CN.show==='aegis'?'halo':'blink');if(p<a.hit&&t>=a.hit){if(CN.big||CN.show){CN.shk=CN.show?.45:.6;au.sfx(CN.show==='blade'?'tslam':'explode')}else au.sfx('mote')}
+  if(p<a.raise&&t>=a.raise&&CN.show)au.sfx('sigil');if(p<a.fly&&t>=a.fly&&CN.show)au.sfx(CN.show==='comet'?'dash':CN.show==='aegis'?'halo':'blink');if(CN.show==='blade'&&p<a.fly+.9&&t>=a.fly+.9)au.sfx('streak');if(p<a.hit&&t>=a.hit){if(CN.big||CN.show){CN.shk=CN.show?.45:.6;au.sfx(CN.show==='blade'?'tslam':'explode')}else au.sfx('mote')}
   if(p<a.mark&&t>=a.mark){CN.shk=Math.max(CN.shk,CN.big?.5:.25);au.sfx(CN.big?'rankup':'slam')}
   const L=CN.lines||[];for(let i=0;i<L.length;i++){const k=a.crowd+i*1.35;if(p<k&&t>=k)au.sfx('text')}
   if(t>=a.end)CN.ready=true}
@@ -19147,15 +19147,49 @@ function drawCine(){const C=CN,t=C.t,a=cineTL(),big=!!C.big;g.save();
   // captions
   const cap=(C.caps||[]).map(c=>[a[c[0]]+c[1],c[2]]).filter(c=>t>=c[0]).pop();if(cap&&t<a.mark+.3){const al=clamp((t-cap[0])/.3,0,1);g.globalAlpha=al;g.fillStyle='rgba(6,5,8,.7)';g.fillRect(0,H*.06,W,46);g.fillStyle='#e8dcc4';g.textAlign='center';g.font=`italic ${Math.min(19,W*.042)}px Spectral,Georgia,serif`;g.fillText(cap[1],W/2,H*.06+29);g.globalAlpha=1}
   g.restore();if(t<.6){g.fillStyle=`rgba(0,0,0,${1-t/.6})`;g.fillRect(0,0,W,H)}$('tapc').style.opacity=C.ready?1:0}
+/* the sword reveal on the measuring stage: circles fold into the hand, the sword forms, lightning climbs it, one swing, the wave splits the felt */
+function cineBlade(t,a,s,sum,end,rx,feet,mx0,my0,mx1,my1,fx,fw,fh,fyT){const d=t-a.fly,hr=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},A=Math.atan2(my1-my0,mx1-mx0),PI2=Math.PI/2,lerp=(x,y,f)=>x+(y-x)*f,eo=f=>1-Math.pow(1-f,3),SW=.9,WL=1.0,cy=fyT+fh*.5;
+  if(t>a.raise&&end>0){
+    // 1 · the circles turn at the hand, then fold into it
+    if(d<.3){const fold=d>0?eo(d/.3):0,al=Math.min(1,sum*3)*(1-fold*.9),sc=1-fold;
+      kitRune(mx0,my0,(s*30*(1-.6*sum)+8)*sc+2,T*8,'#9fe0ff',al,1);kitRune(mx0,my0,(s*6+s*22*sum)*sc+2,-T*6,'#e8fbff',al,1);kitRune(rx,feet,s*34,T*2,'#5fc8ff',.6*al,.38);
+      if(sum>.15)vfxDraw('rad',0,(T*24|0)%2,mx0,my0,T*4,.12+.3*sum*(1-fold),.8*al);
+      if(d>0&&d<.12){const f=d/.12,gr=g.createRadialGradient(mx0,my0,0,mx0,my0,s*30);gr.addColorStop(0,hexA('#ffffff',.9*(1-f)));gr.addColorStop(.35,hexA('#9fe0ff',.5*(1-f)));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(mx0,my0,s*30,0,6.283);g.fill()}}
+    // 2 · the sword: forms, rises, charges, swings once, then breaks into light
+    if(d>0){const grow=eo(clamp(d/.22,0,1)),rz=clamp((d-.18)/.45,0,1),er=1-Math.pow(1-rz,2),sw=clamp((d-SW)/.14,0,1),es=sw*sw*(3-2*sw),UP=-2.05,DN=A+1.05,
+        ba=sw>0?lerp(UP,DN,es):lerp(-.55,UP,er),hx=rx+s*8+s*3*es,hy=feet-s*31-s*3*er*(1-es),len=s*42*grow,dis=d>1.2?clamp(1-(d-1.2)/.32,0,1):1,al=end*dis;
+      if(sw>0&&sw<1)for(let j=4;j>=1;j--)kitBlade(hx,hy,lerp(UP,DN,Math.max(0,es-j*.09)),len,al*.22*(1-j/5));
+      if(al>0)kitBlade(hx,hy,ba,len,al);
+      const tx=hx+Math.cos(ba)*len,ty=hy+Math.sin(ba)*len;
+      if(d>.3&&d<SW+.05){const ch=clamp((d-.3)/.5,0,1);g.strokeStyle=hexA('#e8fbff',.55+.4*ch);g.lineWidth=1.6;for(let n=0;n<1+(ch*3|0);n++)rlZig(hx,hy,tx+rnd(-6,6),ty+rnd(-6,6),6+8*ch,7);
+        vfxDraw('rad',0,(T*28|0)%2,tx,ty,T*5,.14+.22*ch,.5+.5*ch);
+        const gr=g.createRadialGradient(hx,hy,0,hx,hy,s*26*ch+4);gr.addColorStop(0,hexA('#bfeaff',.35*ch));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(hx,hy,s*26*ch+4,0,6.283);g.fill()}
+      if(dis<1&&dis>0){const k2=1-dis;for(let i=0;i<18;i++){const u=hr(i),px=hx+Math.cos(ba)*len*u+(hr(i+40)-.5)*s*10*k2,py=hy+Math.sin(ba)*len*u-s*(10+26*hr(i+80))*k2;g.fillStyle=hexA(i%3?'#9fe0ff':'#ffffff',dis);g.fillRect(px-1.5,py-1.5,3,3)}}}
+    // 3 · the swing itself, in slash art
+    if(d>SW-.02&&d<SW+.34){const f=(d-SW+.02)/.36,fr=f*6,cx=rx+s*8+Math.cos(A)*s*22,cy2=feet-s*36+Math.sin(A)*s*22;
+      vfxDraw('sl',2,fr,cx,cy2,A-PI2,s*.95,1);vfxDraw('sl',2,fr,cx,cy2,A-PI2,s*.95,.8);vfxDraw('sl',1,fr,cx,cy2,A-PI2,s*.7,.6)}
+    // 4 · the wave crosses the hall
+    if(d>WL&&t<a.hit){const f=clamp((d-WL)/(a.hit-a.fly-WL),0,1),e=f*f*(1.6-.6*f),sx0=rx+s*22,sy0=feet-s*42,P2=u=>[sx0+(mx1-sx0)*u,sy0+(my1-sy0)*u],sc=s*(.55+.4*f);
+      const [qx,qy]=P2(Math.max(0,e-.35)),[wx,wy]=P2(e),gl=g.createLinearGradient(qx,qy,wx,wy);gl.addColorStop(0,'rgba(0,0,0,0)');gl.addColorStop(1,hexA('#9fe0ff',.45));g.strokeStyle=gl;g.lineWidth=s*10;g.lineCap='round';g.beginPath();g.moveTo(qx,qy);g.lineTo(wx,wy);g.stroke();
+      for(let j=5;j>=1;j--){const [gx,gy]=P2(Math.max(0,e-j*.045));vfxDraw('sl',1,2,gx,gy,A-PI2,sc*(1-j*.06),.5*(1-j/6))}
+      vfxDraw('sl',1,2+((T*30|0)%2),wx,wy,A-PI2,sc,1);vfxDraw('sl',1,2,wx,wy,A-PI2,sc*.85,.9);vfxDraw('rad',0,(T*30|0)%2,wx+Math.cos(A)*s*8,wy,T*6,.25+.2*f,.7);
+      g.strokeStyle=hexA('#ffffff',.85);g.lineWidth=1.6;for(let n=0;n<2;n++){const ra=A+PI2*(n?1:-1)+rnd(-.5,.5);rlZig(wx,wy,wx+Math.cos(ra)*s*rnd(14,26),wy+Math.sin(ra)*s*rnd(14,26),5,5)}
+      for(let i=0;i<20;i++){const u=hr(i)*e,age=e-u;if(age>.3)continue;const [px,py]=P2(u),o=(hr(i+30)-.5)*s*22,dr=age*s*30;g.fillStyle=hexA(i%4?'#9fe0ff':'#ffffff',1-age/.3);g.fillRect(px-Math.sin(A)*o-1.5,py+Math.cos(A)*o+dr-1.5,3,3)}}}
+  // 5 · the hit: flash, burst, an X through the felt, the cut stays
+  if(t>a.hit){const h=t-a.hit,X1=[fx-fw*.42,fyT+fh*.1,fx+fw*.42,fyT+fh*.9],X2=[fx+fw*.42,fyT+fh*.1,fx-fw*.42,fyT+fh*.9];
+    if(h<.25){g.fillStyle=hexA('#dff6ff',.32*(1-h/.25));g.fillRect(-60,-60,W+120,H+120)}
+    if(h<.5){const k3=1-h/.5;vfxDraw('rad',0,(h*28|0)%2,mx1,my1,1.1,s*.32*(1+h*2.2),k3);vfxDraw('rad',0,((h*28|0)+1)%2,mx1,my1,2.4,s*.24*(1+h*2.6),k3*.8)}
+    if(h<.45){const f=h/.45,fr=f*6,sc=fh/150*1.15;vfxDraw('sl',4,fr,fx,cy,-.42,sc,1.3*(1-f*.6));vfxDraw('sl',4,Math.max(0,fr-.8),fx,cy,.42,sc,1.3*(1-f*.6),1)}
+    if(h<.4){const f=h/.4,R=s*14+f*W*.45;g.strokeStyle=hexA('#bfeaff',.8*(1-f));g.lineWidth=3*(1-f)+1;g.beginPath();g.ellipse(mx1,my1,R,R*.55,0,0,6.283);g.stroke()}
+    if(h<.9)for(let i=0;i<28;i++){const an=Math.PI+(hr(i)-.5)*3.6,v=s*(50+150*hr(i+60)),px=mx1+Math.cos(an)*v*h,py=my1+Math.sin(an)*v*h+s*90*h*h,al=1-h/.9;g.strokeStyle=hexA(i%3?'#9fe0ff':'#ffffff',al);g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(px-Math.cos(an)*6,py-Math.sin(an)*6-s*4*h);g.stroke()}
+    g.save();g.globalCompositeOperation='source-over';g.strokeStyle='rgba(8,12,10,.9)';g.lineWidth=5;g.lineCap='round';for(const L of [X1,X2]){g.beginPath();g.moveTo(L[0],L[1]);g.lineTo(L[2],L[3]);g.stroke()}g.restore();
+    const hot=Math.max(0,1-h/1.6),warm=Math.max(.25,1-h/3);for(const L of [X1,X2]){g.strokeStyle=hexA(hot>.3?'#bfeaff':'#ffb060',.7*warm);g.lineWidth=4;g.beginPath();g.moveTo(L[0],L[1]);g.lineTo(L[2],L[3]);g.stroke();g.strokeStyle=hexA('#ffffff',hot);g.lineWidth=1.6;g.stroke()}}}
 function cineShow(){const k=KITK.indexOf(P&&P.kit)>=0?P.kit:'blade';const fly={blade:'Two circles of light turn at his hand, and a sword comes out of them.',aegis:'Four shields of light come up around him and start to turn.',comet:'He jumps. He goes up a lot higher than a person should.'}[k];
   return {rank:'E-',sub:'PROJECTILE · NEGLIGIBLE',show:k,caps:[['raise',0,'He does not send the mote.'],['fly',0,fly],['hit',0,'The plates hum, then go quiet. They only know how to read motes.'],['stamp',0,'Quill looks at the felt for a long time. Then he stamps anyway.']],
    lines:[['Ticket ninety-three','That wasn\'t a mote.'],['Somewhere at the back','Is that allowed? Is anyone going to say if that\'s allowed?'],['Ticket eighty-eight','I got a D for lighting a candle.'],['The girl in the borrowed coat','…forty-one Cistern Street. Forty-one…'],['Proctor Quill','The plates read motes, Mr Vey. Only motes. Sit down.']]}}
 function cineShowFx(C,t,a,s,mx0,my0,mx1,my1,tY,th,fx,fw,fh,fyT){const k=C.show,rx=W*.17,feet=tY+th+s*18;g.save();g.globalCompositeOperation='lighter';
   const sum=clamp((t-a.raise)/(a.fly-a.raise),0,1),end=t>a.stamp+.6?clamp(1-(t-a.stamp-.6)/.5,0,1):1;
-  if(k==='blade'){if(t>a.raise&&end>0){if(t<a.fly+.3){const al=Math.min(1,sum*3)*(t>a.fly?1-(t-a.fly)/.3:1);kitRune(mx0,my0,s*30*(1-.6*sum)+8,T*8,'#9fe0ff',al,1);kitRune(mx0,my0,s*6+s*22*sum,-T*6,'#e8fbff',al,1);kitRune(rx,feet,s*34,T*2,'#5fc8ff',.6*al,.38)}
-      const sw=clamp((t-a.fly)/.35,0,1),e2=1-Math.pow(1-sw,3),ang=-2.3+2.6*e2,len=s*40*Math.min(1,sum*1.4);kitBlade(mx0,my0,ang,len,end);
-      if(t>a.fly+.15&&t<a.hit){const f=clamp((t-a.fly-.15)/(a.hit-a.fly-.15),0,1),cx=mx0+(mx1-mx0)*f,cy=my0+(my1-my0)*f,R=s*16;g.fillStyle=hexA('#bfeaff',.85);g.beginPath();g.arc(cx-R*.5,cy,R,-1.1,1.1);g.arc(cx-R*.85,cy,R*1.02,1.0,-1.0,true);g.closePath();g.fill();g.strokeStyle=hexA('#ffffff',.9);g.lineWidth=2;rlZig(cx+Math.cos(-1.1)*R*.5,cy-R*.9,cx,cy+R*.9,8,5)}}
-    if(t>a.hit){const al=Math.max(.35,1-(t-a.hit)/1.5);g.strokeStyle=hexA('#9fe0ff',.6*al);g.lineWidth=8;g.beginPath();g.moveTo(fx-fw*.4,fyT+fh*.15);g.lineTo(fx+fw*.4,fyT+fh*.85);g.stroke();g.strokeStyle=hexA('#ffffff',al);g.lineWidth=2.5;g.stroke()}}
+  if(k==='blade')cineBlade(t,a,s,sum,end,rx,feet,mx0,my0,mx1,my1,fx,fw,fh,fyT);
   if(k==='aegis'&&t>a.raise&&end>0){const al=Math.min(1,sum*2.5)*end,cy=feet-s*30;kitRune(rx,feet,s*38,T*1.5,'#ffe9a8',.7*al,.38);if(t<a.fly+.4)kitRune(rx,cy,s*40*(1-.5*sum)+10,-T*5,'#fff4c0',al*(t>a.fly?1-(t-a.fly)/.4:1),1);
     const sp=clamp((t-a.fly)/.4,0,1);for(let i=0;i<4;i++){const an=T*3.6+i*1.5708,x=rx+Math.cos(an)*s*28*sp,y=cy+Math.sin(an)*s*18*sp,h=s*9,sx=.55+.45*Math.abs(Math.cos(an));if(sp<=0)break;g.save();g.translate(x,y);g.scale(sx,1);g.fillStyle=hexA('#ffe08a',.75*al);g.strokeStyle=hexA('#ffffff',al);g.lineWidth=2;g.beginPath();g.moveTo(0,-h);g.lineTo(h*.7,-h*.55);g.lineTo(h*.6,h*.35);g.lineTo(0,h);g.lineTo(-h*.6,h*.35);g.lineTo(-h*.7,-h*.55);g.closePath();g.fill();g.stroke();g.restore()}}
   if(k==='comet'&&t>a.raise){const al=Math.min(1,sum*2.5);if(t<a.hit)kitRune(rx,feet,s*36*(.4+.6*sum),T*6,'#ffb35a',al,.38);

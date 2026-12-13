@@ -7429,9 +7429,7 @@ chapters:[
 ["nar","It reaches the felt. It touches the felt. It goes out. The felt does not mark."],
 ["nar","Somewhere on the benches, someone has the decency not to laugh."],
 ["quill","Again, please."],
-["nar","Same mote. Same pace. Halfway across it dips, as if it's remembered something, then carries on."],
-["nar","Quill writes. He doesn't look up. He reaches for the stamp, finds the pad nearly dry, breathes on it, and stamps."],
-["quill","E-minus. Projectile. Negligible."],
+{"cine": "measure"}, ["quill","E-minus. Projectile. Negligible."],
 ["me","Negligible is a category?"],
 ["quill","It's a descriptor."],
 ["me","Of the spell, or of me?"],
@@ -14671,6 +14669,2656 @@ pits:[
 
 </script>
 <script>
+/* MEASURED - part a5: Act VI, chapters 29-36. Generated from a5.py. */
+(function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
+"id": "a5",
+"cast": {},
+"bosses": {
+"a5_choir": {
+"name": "The Well Choir",
+"title": "Readings nobody came back for",
+"draw": "wraith",
+"hp": 10400,
+"dmg": 64,
+"spd": 95,
+"r": 36,
+"s": 2.4,
+"col": "#506070",
+"bul": "#c8e0ff",
+"pat": [
+"ring",
+"summon:wraith",
+"spiral",
+"fan",
+"summon:bat",
+"ring"
+]
+},
+"a5_index": {
+"name": "The Index",
+"title": "Every drawer at once",
+"draw": "spider",
+"hp": 11200,
+"dmg": 66,
+"spd": 125,
+"r": 36,
+"s": 2.5,
+"col": "#5a4a30",
+"bul": "#f0e0b0",
+"pat": [
+"lunge",
+"summon:spider",
+"fan",
+"rain",
+"lunge",
+"spiral"
+]
+},
+"a5_sea": {
+"name": "The October Sea",
+"title": "It comes every autumn",
+"draw": "drake",
+"hp": 12000,
+"dmg": 70,
+"spd": 115,
+"r": 42,
+"s": 2.9,
+"col": "#2a5a70",
+"bul": "#a0e8ff",
+"pat": [
+"rain",
+"slam",
+"beam",
+"summon:wraith",
+"spiral",
+"rain"
+]
+},
+"a5_crowd": {
+"name": "The Unclaimed",
+"title": "Two hundred years, one word each",
+"draw": "golem",
+"hp": 13600,
+"dmg": 74,
+"spd": 70,
+"r": 44,
+"s": 3.0,
+"col": "#8a8a9a",
+"bul": "#ffffff",
+"pat": [
+"beam",
+"summon:wraith",
+"spiral",
+"slam",
+"ring",
+"summon:knight",
+"rain",
+"teleport"
+]
+}
+},
+"chapters": [
+{
+"id": "c29",
+"act": 6,
+"title": "Walk-ins",
+"req": 47,
+"blurb": "Plates and felt, no lamp. Three hundred people a week ask to be read lower. The floor under the Hall is humming again.",
+"steps": [
+{
+"title": "Walk-ins"
+},
+{
+"bg": "hall"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "quill"
+},
+[
+"nar",
+"A month after the lamps cracked, the Measurement Hall is open again, the way a shop is open after a fire. Same door. Smaller sign."
+],
+[
+"nar",
+"The brass lamp is under a sheet at the top of the steps. Nobody has taken it away. Nobody is sure whose job that is."
+],
+[
+"nar",
+"Proctor Quill has gone back to the old way. A long table, four brass plates, and a board of green felt at the far end. The plates do not keep anything. They only listen."
+],
+{
+"if": "official",
+"then": [
+[
+"quill",
+"Mr Vey. You were in last week. The felt still has your mark on it. I have put a chair in front of it so people stop touching it."
+]
+],
+"else": [
+[
+"quill",
+"Mr Vey. If you have come to be read, there is a chair. There is always a chair now. Any day but Sunday."
+]
+]
+},
+[
+"me",
+"How many came in this week?"
+],
+[
+"quill",
+"Three hundred and twelve. I would like you to guess what they asked for."
+],
+[
+"me",
+"Higher."
+],
+[
+"quill",
+"Lower."
+],
+[
+"nar",
+"He turns the ledger round. Down the margin, in his small square hand: \"asks to be read down.\" \"Asks to be read down.\" \"Asks down, mentions knee.\""
+],
+[
+"quill",
+"The autumn Levy is drawn from papers. The papers say what the lamps said. The lamps are cracked. So everyone who thinks a lamp read them high is here, holding their elbow, asking me to look again."
+],
+[
+"think",
+"Nobody comes in to be read higher. Higher goes to the wall."
+],
+{
+"L": "me",
+"R": "bran"
+},
+[
+"nar",
+"Bran is fourth in the queue. He has his cap in both hands, and he is standing on the bad knee, a little, so that it shows."
+],
+[
+"bran",
+"Hm."
+],
+[
+"me",
+"Your knee is fine."
+],
+[
+"bran",
+"My knee is a C. Stone-skin, considerable. Eleven autumns on the wall. It would like a rest. So would the rest of me."
+],
+[
+"me",
+"You want a D."
+],
+[
+"bran",
+"I want a Thursday off. A D is how you get one."
+],
+[
+"nar",
+"He puts his hand flat on the first plate. The plates hum. Under the table, the floor hums back, half a note lower. Plates do not do that."
+],
+[
+"quill",
+"That is not me."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c29b1",
+"name": "The Hall, Again",
+"area": "hall",
+"tier": 17,
+"mission": "protect",
+"protect": "quill",
+"waves": [
+[
+[
+"wraith",
+14
+],
+[
+"bat",
+12
+]
+],
+[
+[
+"spider",
+12
+],
+[
+"wraith",
+10
+]
+],
+[
+[
+"golem",
+4
+],
+[
+"wraith",
+12
+]
+]
+],
+"tip": "Something came up through the old crack under the lamp. Keep Quill alive. He will not leave his ledger."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "quill"
+},
+[
+"nar",
+"What came up was small. Thin threads of light, like the ones that went home in the spring. These did not go home. They went round and round under the floor, looking, and found the plates."
+],
+[
+"quill",
+"The plates listen. That is all they do. Something down there wanted very badly to be listened to."
+],
+[
+"me",
+"Whose are they?"
+],
+[
+"quill",
+"I imagine that is the question."
+],
+{
+"L": "me",
+"R": "bran"
+},
+[
+"nar",
+"Bran's reading is on the felt. A scorch the size of a hand, and a crack in the board behind it from where he put his shoulder into a wraith."
+],
+[
+"quill",
+"C. Stone-skin. Considerable. I am sorry, Bran."
+],
+[
+"bran",
+"Hm."
+],
+[
+"bran",
+"Worth asking."
+],
+{
+"bg": "office"
+},
+{
+"L": "me",
+"R": "calloway"
+},
+[
+"nar",
+"Deputy Registrar Calloway is waiting in Quill's back office in the darned cardigan, with eight weeks of calendar pinned to the wall and a red line through the first one."
+],
+[
+"calloway",
+"Mr Vey. Sit, if you like. I won't."
+],
+[
+"calloway",
+"The autumn Levy is drawn from the roll in eight weeks. The roll is drawn from papers. The papers were written by lamps that kept a little of everyone, and the lamps are broken. I can't trust a single page, and I have to use all of them."
+],
+[
+"calloway",
+"The Saltgate needs nineteen hundred people this October. The roll gives me twelve hundred I would send. Commander Penhallow is doing the subtraction as we speak. He enjoys it less than people think."
+],
+[
+"me",
+"Why tell me?"
+],
+[
+"calloway",
+"Because three hundred people came in this week to be read down. And one person on Lantern Row could walk in and be read up, and the whole city would know by supper. I am not asking. I am showing you the sum."
+],
+{
+"choice": [
+{
+"t": "\"Ask people. Tell them the truth about the wall, and ask.\"",
+"set": {
+"a5_ask": 1
+},
+"note": "Calloway wrote it down. She underlined \"ask\".",
+"steps": [
+[
+"calloway",
+"Asking is slow."
+],
+[
+"me",
+"You told me the wall was short four hundred people once, because nobody knew who could hold it."
+],
+[
+"calloway",
+"Yes."
+],
+[
+"me",
+"Nobody asked them either."
+]
+]
+},
+{
+"t": "\"I'll be read. When I'm ready. Not as an example.\"",
+"set": {
+"a5_ready": 1
+},
+"note": "Your reading is yours. You said so out loud.",
+"steps": [
+[
+"calloway",
+"That is the correct answer, and I dislike it."
+],
+[
+"me",
+"Which part?"
+],
+[
+"calloway",
+"The part where it's correct."
+]
+]
+},
+{
+"t": "\"Read the people already on the wall first.\"",
+"set": {
+"a5_wall": 1
+},
+"note": "Calloway is going to read the Breakwater Company first.",
+"steps": [
+[
+"me",
+"There are people on that wall with papers that say E. You've seen them hold it. Read them first."
+],
+[
+"calloway",
+"The Fraud Company."
+],
+[
+"me",
+"The Breakwater Company. They changed the name."
+],
+[
+"calloway",
+"So they did. I signed it."
+]
+]
+}
+]
+},
+{
+"gain": {
+"gold": 600,
+"xp": 2600
+}
+},
+[
+"log",
+"Quill reads people at the old table now. Plates, felt, no lamp. Almost everybody asks to be read lower."
+],
+[
+"log",
+"Something under the Hall wanted to be listened to. Calloway has eight weeks, and a red line through one of them."
+],
+{
+"if": "!official",
+"then": [
+[
+"log",
+"The chair at the Measurement Hall is free whenever I want it. Whatever the plates say, everyone will know."
+]
+]
+}
+]
+},
+{
+"id": "c30",
+"act": 6,
+"title": "Left Over",
+"req": 47,
+"blurb": "Hanne has a new column in her seam log. The old wells under the Row are full of light.",
+"steps": [
+{
+"title": "Left Over"
+},
+{
+"bg": "sewer"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"Hanne has kept seam logs for nine years, in pencil, with a pencil so short she holds it in two fingers. Since the spring she has kept a new column. It is headed \"Left over.\""
+],
+[
+"hanne",
+"Everything the lamp kept went home in the spring. Most of it. A thread goes to a hand. The hand takes it. Done."
+],
+[
+"hanne",
+"Some threads had no hand to go to."
+],
+[
+"me",
+"People who moved away."
+],
+[
+"hanne",
+"People who died. Two hundred years of readings, and the lamp kept a little of everybody. Most of everybody is dead."
+],
+[
+"nar",
+"She shows him the column. Under the Row there are old wells, bricked over when the canal came. Her pencil marks gather round them like coins round a drain."
+],
+[
+"hanne",
+"They go where water goes. Down. Then they sit, and fill up, and wait for someone to come and get them."
+],
+{
+"L": "me",
+"R": "marrow"
+},
+[
+"marrow",
+"Company's going down Well Street tonight. Breakwater Company. Fraud Company. Whatever we're called this week. Teo's coming. He's been quiet."
+],
+[
+"me",
+"Teo is always quiet."
+],
+[
+"marrow",
+"Quieter."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c30b1",
+"name": "Under Well Street",
+"area": "sewer",
+"tier": 17,
+"mission": "hold",
+"ally": "teo",
+"time": 60,
+"waves": [
+[
+[
+"bat",
+16
+],
+[
+"slime",
+10
+]
+],
+[
+[
+"wraith",
+14
+],
+[
+"spider",
+8
+]
+],
+[
+[
+"wraith",
+16
+],
+[
+"mage",
+4
+]
+]
+],
+"tip": "The old well is filling. Hold the junction with Teo until the Company has the grate up."
+}
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"The well at the end of Well Street is round and wide and dry, and full of light to the brim, the way a bowl is full of milk."
+],
+[
+"nar",
+"It is not one light. It is thousands of small ones, close together, each about the size of a pea. Nobody's best moment. Everybody's Tuesday."
+],
+[
+"teo",
+"My nan's in there."
+],
+[
+"me",
+"How do you know?"
+],
+[
+"teo",
+"She used to do a thing with her hands. Make the stove go. It's that colour."
+],
+[
+"nar",
+"Teo holds his hand out over the well. One of the lights comes up to it, and stops, and does not go in. He is not who it is looking for."
+],
+[
+"teo",
+"It doesn't know me. I was four."
+],
+[
+"nar",
+"Then the light in the well does what water does when too much of it is in too small a place."
+],
+{
+"music": "boss"
+},
+{
+"battle": {
+"id": "c30b2",
+"name": "The Well Choir",
+"area": "sewer",
+"tier": 17,
+"mission": "boss",
+"ally": "marrow",
+"boss": "a5_choir",
+"waves": [
+[
+[
+"wraith",
+12
+],
+[
+"bat",
+10
+]
+]
+],
+"tip": "Too many small lights in too small a place. They have pushed into one shape. Break it up so they can spread out."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"When the shape breaks, the lights do not go out. They spread, the way they wanted to, along the old culvert, down to the canal, and out."
+],
+[
+"nar",
+"Teo watches one of them go past at the height of his knee, the colour of a stove. He doesn't reach for it."
+],
+[
+"teo",
+"Where will they go?"
+],
+{
+"R": "hanne"
+},
+[
+"hanne",
+"The river. Then the sea."
+],
+[
+"teo",
+"Then where?"
+],
+[
+"hanne",
+"I don't log the sea."
+],
+{
+"choice": [
+{
+"t": "Sit with Teo a while.",
+"set": {
+"a5_teo": 1
+},
+"note": "You sat with Teo by the canal until the last light went under the bridge.",
+"steps": [
+{
+"R": "teo"
+},
+[
+"nar",
+"They sit on the canal wall with their boots over the water. Neither of them says anything for a long time. For Teo, this is a conversation."
+],
+[
+"teo",
+"Thanks."
+],
+[
+"me",
+"For what?"
+],
+[
+"teo",
+"Not saying anything."
+]
+]
+},
+{
+"t": "\"Log the sea anyway, Hanne.\"",
+"set": {
+"a5_hanne": 1
+},
+"note": "Hanne has started a new column. It is headed \"Sea\".",
+"steps": [
+[
+"hanne",
+"The sea is not a seam."
+],
+[
+"me",
+"Neither was the Hall floor."
+],
+[
+"nar",
+"She writes \"Sea\" at the top of a clean page and looks at it like it owes her money."
+]
+]
+},
+{
+"t": "Follow the lights down to the river mouth.",
+"set": {
+"a5_river": 1
+},
+"note": "You walked them to the river mouth. They went out on the tide.",
+"steps": [
+[
+"nar",
+"He walks the canal path beside them in the dark, as far as the river mouth, where the water goes wide and grey and the lights go out into it one by one, one at a time, like people leaving a hall after a long meeting."
+],
+[
+"think",
+"Somebody should see them off. That's all. Somebody should."
+]
+]
+}
+]
+},
+{
+"gain": {
+"gold": 620,
+"xp": 2700
+}
+},
+[
+"log",
+"Not everything went home. The readings of people who died had nowhere to go. They pooled in the old wells under the Row."
+],
+[
+"log",
+"They went to the river. Hanne says then the sea. She does not log the sea."
+]
+]
+},
+{
+"id": "c31",
+"act": 6,
+"title": "Arithmetic",
+"req": 48,
+"blurb": "Commander Penhallow comes to Lantern Row on foot, with a sum that won't come out.",
+"steps": [
+{
+"title": "Arithmetic"
+},
+{
+"bg": "city"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"nar",
+"Commander Aldous Penhallow comes to Lantern Row on a Wednesday, alone, on foot, in a coat that has been let out twice."
+],
+[
+"nar",
+"The street notices. People stop sweeping their steps and keep holding the brooms."
+],
+[
+"penhallow",
+"Mr Vey. I am not here to take you anywhere. I would like that clear before Mrs Marsh throws something."
+],
+{
+"L": "odile",
+"R": "penhallow"
+},
+[
+"odile",
+"I wasn't going to throw it. I was going to drop it. From a height."
+],
+[
+"penhallow",
+"Noted, ma'am."
+],
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"penhallow",
+"Walk with me. I have a sum that won't come out."
+],
+{
+"bg": "wall"
+},
+[
+"nar",
+"The Saltgate is the oldest part of the sea wall: a mile of black stone with the city on one side and nothing on the other. In spring, on a calm day, it looks like it could not possibly need nineteen hundred people."
+],
+[
+"penhallow",
+"Nineteen hundred to hold it in October. Twelve hundred on paper that I trust. Seven hundred short."
+],
+[
+"penhallow",
+"Every year before the Levy, the wall was short, and somebody drowned for it. Every year since, we have been full. I know what that cost. I did the costing."
+],
+[
+"penhallow",
+"Now half the city wants to be read down, and the other half doesn't believe the readings. I am a wall, son. I hold up what is put on me. I can't hold up a rumour."
+],
+{
+"if": "official",
+"then": [
+[
+"penhallow",
+"Your papers came across my desk. Quill's hand. {RK}. I read it twice. I don't do that."
+]
+],
+"else": [
+[
+"penhallow",
+"Your papers still say E-minus. We both know what happened on that roof. I won't say it out loud. It is your sum, not mine."
+]
+]
+},
+[
+"nar",
+"Down the wall, something hits the stone from the sea side, hard enough to shake the gulls off it."
+],
+[
+"penhallow",
+"They have been doing that since the spring. Small ones. Not storms. Something in the water that wants to come in."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c31b1",
+"name": "The Saltgate, in Spring",
+"area": "wall",
+"tier": 18,
+"mission": "clear",
+"witness": "penhallow",
+"waves": [
+[
+[
+"wraith",
+14
+],
+[
+"spider",
+10
+]
+],
+[
+[
+"knight",
+6
+],
+[
+"wraith",
+12
+]
+],
+[
+[
+"drake",
+3
+],
+[
+"mage",
+6
+],
+[
+"wraith",
+8
+]
+]
+],
+"tip": "Penhallow is watching how you work. He is not the kind of man who looks away."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "penhallow"
+},
+{
+"if": "seen_penhallow",
+"then": [
+[
+"penhallow",
+"There it is."
+],
+[
+"penhallow",
+"I could put you on the roll tomorrow, on what I just saw. The law lets me."
+],
+[
+"me",
+"Will you?"
+],
+[
+"penhallow",
+"No. Then it would be my sum again. I would like it to be yours."
+]
+],
+"else": [
+[
+"penhallow",
+"Neat. Very neat. You hold back like a man carrying soup."
+],
+[
+"me",
+"Is that bad?"
+],
+[
+"penhallow",
+"It's tiring to watch."
+]
+]
+},
+[
+"penhallow",
+"Here is what I would like. I would like you to go to the Hall and be read in front of the queue. Not for me. For the twelve hundred."
+],
+[
+"penhallow",
+"When people see someone walk in and get read up, and walk out, and not get put on a boat, they stop being frightened of the plates."
+],
+{
+"choice": [
+{
+"t": "\"I'll go when I'm ready. I'm not a poster.\"",
+"set": {
+"a5_notposter": 1
+},
+"note": "Penhallow nodded, slowly, the way a wall would nod.",
+"steps": [
+[
+"penhallow",
+"Fair. Posters get wet."
+]
+]
+},
+{
+"t": "\"Put the Breakwater Company on the roll first. On full pay.\"",
+"set": {
+"a5_pay": 1
+},
+"note": "Penhallow said he would try. He does not usually say \"try\".",
+"steps": [
+[
+"penhallow",
+"With what money?"
+],
+[
+"me",
+"The Collegium's. Varga has the ledgers."
+],
+[
+"penhallow",
+"I'll try."
+],
+[
+"nar",
+"From his face, he has not said \"try\" in thirty years and does not like the taste of it."
+]
+]
+},
+{
+"t": "\"Count the volunteers before you draw the roll.\"",
+"set": {
+"a5_vol": 1
+},
+"note": "Penhallow is taking a volunteer count to Calloway.",
+"steps": [
+[
+"penhallow",
+"Volunteers. For the wall. In October."
+],
+[
+"me",
+"Count them. You might be surprised."
+],
+[
+"penhallow",
+"I am never surprised. It's why they keep me."
+],
+[
+"nar",
+"He writes it down anyway, in a small book, with a pencil much too small for his hand."
+]
+]
+}
+]
+},
+{
+"gain": {
+"gold": 650,
+"xp": 2800
+}
+},
+[
+"log",
+"Penhallow walked me along the Saltgate. Nineteen hundred needed, twelve hundred trusted. Something in the sea keeps hitting the wall."
+],
+[
+"log",
+"He wants me read in front of the queue, so people stop being afraid of the plates."
+]
+]
+},
+{
+"id": "c32",
+"act": 6,
+"title": "Kindling",
+"req": 48,
+"blurb": "Wex has a job and tells everyone. A chimney on Coal Street has not been swept for nine years.",
+"steps": [
+{
+"title": "Kindling"
+},
+{
+"bg": "rooftop"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "wex"
+},
+[
+"nar",
+"Wex has a job. He would like everyone to know he has a job. He tells people about it in the queue for bread."
+],
+[
+"wex",
+"Brazier-keeper. Saltgate, nights. Four braziers. Lit at dusk, kept till dawn. Sustained. It's in the name."
+],
+[
+"me",
+"Is it hard?"
+],
+[
+"wex",
+"It's very easy. That's the problem. I keep wanting to do something to it."
+],
+[
+"nar",
+"He holds his hand out. A flame sits on his palm the size of an egg. It does not get bigger, it does not go out, and it does not seem to need him at all."
+],
+{
+"L": "me",
+"R": "pia"
+},
+[
+"pia",
+"Show him the other thing."
+],
+[
+"wex",
+"There isn't another thing."
+],
+[
+"pia",
+"There is. The lights."
+],
+{
+"L": "pia",
+"R": "wex"
+},
+[
+"nar",
+"Wex closes his hand and opens it again. Round the flame, very faint, three or four pale threads are turning slowly, like moths too polite to land."
+],
+[
+"wex",
+"They come to it. Every night on the wall. Little ones, off the sea. I don't mind. I talk to them."
+],
+[
+"pia",
+"What do you say?"
+],
+[
+"wex",
+"Prices, mostly."
+],
+{
+"bg": "city"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"The fire starts at the top of Coal Street at ten past nine, in a chimney Mrs Quarrie has been meaning to have swept for nine years."
+],
+[
+"nar",
+"It should be a small fire. Then the threads come up off the canal, hundreds of them, toward the warm, and every one that touches the flame makes it a little bigger."
+],
+[
+"pia",
+"It's eating them. No. They're feeding it. They think it's somebody."
+],
+[
+"me",
+"Go home."
+],
+[
+"pia",
+"No."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c32b1",
+"name": "Coal Street Burning",
+"area": "city",
+"tier": 18,
+"mission": "protect",
+"protect": "pia",
+"waves": [
+[
+[
+"bat",
+18
+],
+[
+"wraith",
+10
+]
+],
+[
+[
+"mage",
+6
+],
+[
+"wraith",
+12
+]
+],
+[
+[
+"ogre",
+3
+],
+[
+"bat",
+14
+],
+[
+"wraith",
+8
+]
+]
+],
+"tip": "The fire is pulling lost lights in from the canal, and they are coming in hot. Keep Pia close. She will not go home."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "a4_haig"
+},
+[
+"nar",
+"On the stairs at number nine, where the smoke is worst, an old man in a Collegium coat stands very straight with his palm held out flat. The light coming off it is exactly the size of a kitchen."
+],
+[
+"a4_haig",
+"This way. Mind the fourth step. It has never been right."
+],
+[
+"nar",
+"Eleven people come down past him in the light. He counts them out loud, slowly, the way Isolde taught him."
+],
+{
+"L": "me",
+"R": "wex"
+},
+[
+"nar",
+"The fire is out by midnight. It goes out because Wex walks into the middle of Coal Street and holds his hand up, and the threads leave the chimneys and come to him instead. All of them. They sit round his flame and go quiet."
+],
+[
+"wex",
+"Sustained. See? It's in the name."
+],
+[
+"me",
+"Are you all right?"
+],
+[
+"wex",
+"I'm going to be sick in a minute. After that, yes."
+],
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia has a spark on her palm that isn't hers. She knows. She is getting quick at knowing."
+],
+[
+"pia",
+"This one's from the canal. It's old. It's somebody's grandad."
+],
+{
+"if": "a4_pia",
+"then": [
+[
+"pia",
+"I'm still not asking Quill. I'm telling you so you stop looking at me like that."
+]
+],
+"else": [
+[
+"pia",
+"Don't tell Quill. He'll want to write it down."
+]
+]
+},
+[
+"nar",
+"She lets it go. It goes up past the chimneys, toward the hill, where the Collegium lamps used to be."
+],
+{
+"choice": [
+{
+"t": "\"You did well.\"",
+"set": {
+"a5_pia_well": 1
+},
+"note": "Pia already knew. She wanted to hear it.",
+"steps": [
+[
+"pia",
+"I know. I wanted you to say it."
+]
+]
+},
+{
+"t": "\"Stay home next time.\"",
+"set": {
+"a5_pia_home": 1
+},
+"note": "Pia said no, nicely, which was worse.",
+"steps": [
+[
+"pia",
+"No. I'll stand behind you. That's not home. But it's not in front, either."
+],
+[
+"me",
+"That's not how it works."
+],
+[
+"pia",
+"It is now."
+]
+]
+},
+{
+"t": "\"Wex. Teach her how to hold one.\"",
+"set": {
+"a5_pia_wex": 1
+},
+"note": "Wex is teaching Pia to hold a light. He charges in buttons.",
+"steps": [
+{
+"R": "wex"
+},
+[
+"wex",
+"One button a lesson."
+],
+[
+"pia",
+"Two lessons a button."
+],
+[
+"wex",
+"Done."
+],
+[
+"nar",
+"Neither of them is sure who won."
+]
+]
+}
+]
+},
+{
+"gain": {
+"gold": 680,
+"xp": 2900
+}
+},
+[
+"log",
+"Lost lights go to warmth. A chimney on Coal Street became a fire because they thought it was somebody."
+],
+[
+"log",
+"Wex called them off it. Haig held the stairs. Pia gave back a spark that was somebody's grandad."
+]
+]
+},
+{
+"id": "c33",
+"act": 6,
+"title": "Window Three",
+"req": 49,
+"blurb": "Mrs Fenn has a tin of biscuits and three thousand forms. The night porter says the lights are reading.",
+"steps": [
+{
+"title": "Window Three"
+},
+{
+"bg": "office"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "a1_clerk"
+},
+[
+"nar",
+"Mrs Fenn has been at Window Three of Licensing for twenty-six years. There is a tin of biscuits under the counter that is older than some of the clerks."
+],
+[
+"a1_clerk",
+"You again. Biscuit?"
+],
+[
+"me",
+"Thank you."
+],
+[
+"a1_clerk",
+"They're from the spring. They were always from the spring."
+],
+[
+"nar",
+"Behind her, the office is full to the ceiling with brown boxes. Every reading Quill has done by hand since the lamps cracked has to be copied three times, filed twice, and posted once."
+],
+[
+"a1_clerk",
+"Three thousand and some since the thaw. I do them in pencil first. Ink is for when I'm sure."
+],
+{
+"if": "official",
+"then": [
+[
+"a1_clerk",
+"Yours is in here somewhere. I did it myself. I had to look up how to spell the new word. I've never had to write it before, love, not at this window."
+]
+]
+},
+[
+"a1_clerk",
+"And something keeps getting into the archive at night. The night porter says it's lights. He says they're reading."
+],
+[
+"me",
+"Reading what?"
+],
+[
+"a1_clerk",
+"The old files. The dead ones. They go along the shelves and stop at a name and stay there. He found one this morning sitting on the drawer marked \"Abernathy to Ablett\" like a cat on a warm step."
+],
+[
+"think",
+"They go to their names. When there is no hand left to go home to, they go to the paper."
+],
+{
+"L": "me",
+"R": "varga"
+},
+[
+"varga",
+"Every reading in two hundred years has a file in the sealed stacks. The Registry wrote everything down. I have said that before. I did not expect it to become a public safety problem."
+],
+{
+"if": "a5_hanne",
+"then": [
+[
+"varga",
+"Hanne's new column says the river has been running backwards with light since Tuesday. She was very annoyed about it."
+]
+]
+},
+[
+"varga",
+"Tonight the lights in the river came back up the drains, all at once. They are in the stacks. There are a great many of them, and every one is trying to find its own drawer at the same time."
+],
+{
+"bg": "archive"
+},
+{
+"music": "battle"
+},
+{
+"L": "me",
+"R": "isolde"
+},
+[
+"isolde",
+"I came to count. Somebody said there would be a lot of something."
+],
+{
+"battle": {
+"id": "c33b1",
+"name": "The Sealed Stacks",
+"area": "archive",
+"tier": 19,
+"mission": "clear",
+"ally": "isolde",
+"waves": [
+[
+[
+"wraith",
+16
+],
+[
+"spider",
+12
+]
+],
+[
+[
+"mage",
+6
+],
+[
+"wraith",
+14
+]
+],
+[
+[
+"knight",
+6
+],
+[
+"spider",
+14
+]
+]
+],
+"tip": "Thousands of lost readings are pushing through the stacks to find their files. Some of them have stopped being polite."
+}
+},
+{
+"music": "tense"
+},
+[
+"nar",
+"In the middle of the archive is the card index: a hundred little drawers, floor to ceiling, one card for every person the Registry ever read. The lights have found it first. There are too many of them in it."
+],
+[
+"isolde",
+"Fifty, sixty, a hundred. No. I can't count that."
+],
+{
+"music": "boss"
+},
+{
+"battle": {
+"id": "c33b2",
+"name": "The Index",
+"area": "archive",
+"tier": 19,
+"mission": "boss",
+"ally": "isolde",
+"boss": "a5_index",
+"waves": [
+[
+[
+"spider",
+12
+],
+[
+"wraith",
+8
+]
+]
+],
+"tip": "They crowded into the card index and found each other instead of their names. Pull it apart."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "a1_clerk"
+},
+[
+"nar",
+"The stacks are quiet afterwards, but full. There are lights sitting on every drawer, one or two to a drawer, waiting."
+],
+[
+"a1_clerk",
+"They want their names."
+],
+[
+"me",
+"They've found their names."
+],
+[
+"a1_clerk",
+"No, love. They've found the drawer. That's different. Somebody has to say it."
+],
+[
+"nar",
+"She puts her glasses on, takes the first ledger down, opens it, and licks her thumb."
+],
+[
+"a1_clerk",
+"Abernathy, Joan. Kinetic. Moderate. Read in the spring of the flood year."
+],
+[
+"nar",
+"A light comes off the drawer, goes once round her head, and goes out. Not out like a candle. Out like a person leaving a room."
+],
+{
+"choice": [
+{
+"t": "Hold the ledger for her.",
+"set": {
+"a5_fenn_help": 1
+},
+"note": "You held the ledger. Mrs Fenn read until her voice went.",
+"steps": [
+[
+"nar",
+"He holds the ledger. She reads. At four in the morning her voice goes, and Isolde takes over, reading the names off like steps on a stair."
+]
+]
+},
+{
+"t": "Go and fetch Quill.",
+"set": {
+"a5_fenn_quill": 1
+},
+"note": "Quill came in a coat over his nightshirt and read the names he had stamped himself.",
+"steps": [
+{
+"R": "quill"
+},
+[
+"nar",
+"Quill arrives in a coat over his nightshirt. He reads the names he stamped himself. There are a great many. He does not skip any."
+],
+[
+"quill",
+"Ablett, Thomas. Thermal. Slight. I remember him. He asked if slight was a category."
+]
+]
+},
+{
+"t": "Read some yourself.",
+"set": {
+"a5_fenn_me": 1
+},
+"note": "You read names until the windows went grey.",
+"steps": [
+[
+"nar",
+"He takes the second ledger. \"Ablett, Thomas. Thermal. Slight.\" A light goes once round his head and goes out. For a moment it is warm, like someone passing close behind you in a crowd."
+]
+]
+}
+]
+},
+[
+"nar",
+"By morning they have read eleven drawers. There are nine thousand drawers."
+],
+[
+"a1_clerk",
+"Pencil first. Ink when we're sure."
+],
+{
+"gain": {
+"gold": 700,
+"xp": 3000
+}
+},
+[
+"log",
+"The lost readings came back up from the river, into the Registry stacks. Each one wants its own file."
+],
+[
+"log",
+"Mrs Fenn reads them their names, and they leave. Eleven drawers done. Nine thousand to go."
+]
+]
+},
+{
+"id": "c34",
+"act": 6,
+"title": "Roll Call",
+"req": 49,
+"blurb": "The roll goes up on the Registry doors. The first storm of October. Forty braziers and the sea.",
+"steps": [
+{
+"title": "Roll Call"
+},
+{
+"bg": "office"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "calloway"
+},
+[
+"nar",
+"The roll goes up on the Registry doors on the first of October, eleven sheets long, nailed at the corners because the glue would not hold in the damp."
+],
+{
+"if": "a5_vol",
+"then": [
+[
+"calloway",
+"Commander Penhallow brought me a volunteer count. I didn't believe it, so I counted it again. Six hundred and forty."
+],
+[
+"calloway",
+"The Breakwater Company. Most of Lantern Row. Everyone from Isolde's yard. And eleven Collegium fellows, who would like it noted that they walk slowly."
+]
+],
+"else": [
+{
+"if": "a5_ask",
+"then": [
+[
+"calloway",
+"I asked. In print, in the Courant, with the real numbers. Six hundred people walked in and put their names down. I have no idea what to do with that. I have put it in a drawer, for now, with the good pens."
+]
+],
+"else": [
+[
+"calloway",
+"We drew it from the papers. Old ones and Quill's new ones. It is short. It was always going to be short. Then four hundred people turned up on the steps anyway, without being asked, and I have had to make a new form."
+]
+]
+}
+]
+},
+{
+"if": "official",
+"then": [
+[
+"calloway",
+"Your name is on it. Sheet four. By law, at your rank."
+],
+[
+"nar",
+"It is. VEY, {N}. {RK}. Saltgate, nights. Under it, very small, in pencil, somebody has drawn a wasp."
+]
+],
+"else": [
+[
+"calloway",
+"Your name is not on it. E-minus does not go to the wall. I find that funny, in a way I am not able to show at work."
+],
+[
+"me",
+"I'll be there."
+],
+[
+"calloway",
+"I know. I have put a coat aside."
+]
+]
+},
+{
+"bg": "wall"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"The Saltgate at night in October is a mile of wet stone, forty braziers, and the sea standing up on the other side of it like a crowd at a gate."
+],
+[
+"nar",
+"Wex has all four of his braziers lit. He has put a small paper flag on each one with a price written on it."
+],
+[
+"corin",
+"Vey."
+],
+[
+"me",
+"Lieutenant."
+],
+[
+"corin",
+"Captain, now. They gave it to me in August because nobody else wanted the paperwork."
+],
+[
+"corin",
+"Sunline. A. I light the wall end to end when it gets bad. It gets bad about two in the morning. I want you in the middle."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c34b1",
+"name": "The Saltgate, October",
+"area": "wall",
+"tier": 19,
+"mission": "survive",
+"ally": "corin",
+"time": 80,
+"waves": [
+[
+[
+"wraith",
+18
+],
+[
+"bat",
+16
+]
+],
+[
+[
+"knight",
+8
+],
+[
+"wraith",
+14
+]
+],
+[
+[
+"drake",
+4
+],
+[
+"mage",
+6
+]
+],
+[
+[
+"ogre",
+4
+],
+[
+"wraith",
+16
+]
+]
+],
+"tip": "The first storm. Every lost light in the sea is riding in on it. Hold the middle until Corin lights the wall."
+}
+},
+{
+"music": "tense"
+},
+[
+"nar",
+"At two in the morning, exactly when she said, Corin lights the wall. A line of white runs a mile along the stone, end to end, and for one breath the whole storm can see itself."
+],
+[
+"nar",
+"What it shows is a wave higher than the others, coming in slow, carrying something."
+],
+{
+"music": "boss"
+},
+{
+"battle": {
+"id": "c34b2",
+"name": "The October Sea",
+"area": "wall",
+"tier": 19,
+"mission": "boss",
+"ally": "marrow",
+"boss": "a5_sea",
+"waves": [
+[
+[
+"wraith",
+14
+],
+[
+"bat",
+10
+]
+]
+],
+"tip": "It comes every autumn. This year it is carrying something. Break it on the stone."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "marrow"
+},
+[
+"nar",
+"At dawn the sea goes back to being the sea. The wall is still there. Nobody on the Saltgate drowned. Marrow counts them twice to be sure, and then a third time, out loud, because Isolde is watching."
+],
+[
+"marrow",
+"Nineteen hundred and four. Four over."
+],
+[
+"me",
+"Who are the four?"
+],
+[
+"marrow",
+"Fellows. From the Collegium. Walked up slow. Got here at midnight. Held a brazier each and didn't say a word."
+],
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"penhallow",
+"First year since the Levy I didn't do the subtraction."
+],
+[
+"me",
+"How was it?"
+],
+[
+"penhallow",
+"Terrible. I didn't know what to do with my hands."
+],
+[
+"nar",
+"He looks out at the sea. It is grey and flat and full of small lights. Too many. They are gathering about a mile out, close together, like boats waiting for a tide."
+],
+[
+"penhallow",
+"That's not the storm."
+],
+{
+"gain": {
+"gold": 720,
+"xp": 3100
+}
+},
+[
+"log",
+"The roll went up. The wall held on its first night. Nineteen hundred and four. Nobody drowned."
+],
+[
+"log",
+"There are lights a mile out to sea, waiting. Penhallow says that is not the storm."
+]
+]
+},
+{
+"id": "c35",
+"act": 6,
+"title": "The October Tide",
+"req": 50,
+"blurb": "Everything the sea sent back is under the Breakwater. Corin says down is the same as last time.",
+"steps": [
+{
+"title": "The October Tide"
+},
+{
+"bg": "docks"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "hanne"
+},
+{
+"if": "a5_hanne",
+"then": [
+[
+"hanne",
+"I started a column for the sea. You told me to. I've been sorry ever since. Look at it."
+]
+],
+"else": [
+[
+"hanne",
+"I don't log the sea. I have been logging the sea. Don't tell anyone."
+]
+]
+},
+[
+"nar",
+"The page is black with pencil. Marks on top of marks, until the paper has gone shiny."
+],
+[
+"hanne",
+"Every light that went out to sea in the spring came back in on the October tide. They tried home. Home was the river. The river was the sea. The sea sent them back."
+],
+[
+"hanne",
+"They're under the Breakwater now, at the old root, where the basin was. Thousands. Pressing into each other. They don't fit."
+],
+{
+"L": "me",
+"R": "a4_ashe"
+},
+[
+"nar",
+"Professor Ashe is on the dock with her notebook shut, which nobody has seen before."
+],
+[
+"a4_ashe",
+"I spent forty years measuring people with a machine that kept a little of each of them. That is under the Breakwater now. That is my life's work. I would like to look at it."
+],
+[
+"a4_ashe",
+"I do not know what it wants. I know what I would want. I would want someone to know I had been there."
+],
+{
+"L": "me",
+"R": "corin"
+},
+[
+"corin",
+"Down is the same as last time. Narrow, wet, and it gets worse."
+],
+[
+"me",
+"You came last time."
+],
+[
+"corin",
+"I came last time."
+],
+{
+"bg": "seam"
+},
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c35b1",
+"name": "The Root Stair",
+"area": "seam",
+"tier": 20,
+"mission": "escape",
+"ally": "corin",
+"time": 60,
+"waves": [
+[
+[
+"wraith",
+18
+],
+[
+"spider",
+12
+]
+],
+[
+[
+"mage",
+8
+],
+[
+"wraith",
+14
+]
+],
+[
+[
+"knight",
+8
+],
+[
+"drake",
+3
+]
+]
+],
+"tip": "The stair is flooding with lights coming up. Hold until the way down clears, then get through."
+}
+},
+{
+"music": "tense"
+},
+[
+"nar",
+"At the bottom the lights are not a shape yet. They are a room. A room made of small lights, all pressed together, and every one of them is a Tuesday at the Measurement Hall a hundred or two hundred years ago, and a stamp, and a word."
+],
+[
+"nar",
+"{N} hears the words. Not out loud. More like remembering something you were told once. Slight. Moderate. Considerable. Negligible. Negligible. Negligible."
+],
+[
+"think",
+"There are a lot of us."
+],
+{
+"if": "official",
+"then": [
+[
+"think",
+"Mine came home in the spring, and then Quill read me again and wrote a new word. These never got a second word. One reading. For life."
+]
+],
+"else": [
+[
+"think",
+"Mine came home in the spring. Most of these never got a second reading. They had one word, for life, and then the lamp kept it."
+]
+]
+},
+{
+"L": "me",
+"R": "corin"
+},
+[
+"corin",
+"They're closing up. On the stair. On us."
+],
+[
+"me",
+"They're frightened."
+],
+[
+"corin",
+"Frightened things are the dangerous ones. I read that somewhere. I think I wrote it."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c35b2",
+"name": "Every Tuesday",
+"area": "seam",
+"tier": 20,
+"mission": "hold",
+"ally": "corin",
+"time": 70,
+"waves": [
+[
+[
+"wraith",
+20
+],
+[
+"bat",
+16
+]
+],
+[
+[
+"mage",
+8
+],
+[
+"wraith",
+16
+]
+],
+[
+[
+"golem",
+4
+],
+[
+"wraith",
+14
+]
+],
+[
+[
+"knight",
+8
+],
+[
+"mage",
+6
+]
+]
+],
+"tip": "They are pressing in from every side. Keep the stair open behind you."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"They hold the stair. That is all. Nothing breaks. The room of lights pulls back a yard and waits, shivering, the way a crowd waits when nobody has told it anything."
+],
+[
+"corin",
+"We can't fight a room."
+],
+[
+"me",
+"We're not going to."
+],
+[
+"think",
+"Mrs Fenn read them their names, and they went. These have no drawers. Nobody wrote them down properly. They only have the one word."
+],
+[
+"think",
+"So give them a second one."
+],
+{
+"choice": [
+{
+"t": "Fetch Quill and the brass plates.",
+"set": {
+"a5_q": 1
+},
+"note": "You went for Quill. The plates listen. That is all they do.",
+"steps": [
+[
+"me",
+"The plates only listen. That's what these want. Somebody to listen, and then say something new."
+],
+[
+"corin",
+"I'll hold the stair. Go."
+]
+]
+},
+{
+"t": "Fetch Mrs Fenn and the ledgers.",
+"set": {
+"a5_f": 1
+},
+"note": "You went for Mrs Fenn. Pencil first. Ink when you're sure.",
+"steps": [
+[
+"me",
+"Fenn knows how to read to them. She's been doing it for a month."
+],
+[
+"corin",
+"I'll hold the stair. Go."
+]
+]
+},
+{
+"t": "Fetch the Row. All of it.",
+"set": {
+"a5_row": 1
+},
+"note": "You went for Lantern Row. Everyone who would come.",
+"steps": [
+[
+"me",
+"There are thousands. One person can't do it. A street can."
+],
+[
+"corin",
+"I'll hold the stair. Go. Run."
+]
+]
+}
+]
+},
+{
+"gain": {
+"gold": 760,
+"xp": 3200
+}
+},
+[
+"log",
+"Every light the sea sent back is under the Breakwater, in one room. One stamp and one word each, for two hundred years."
+],
+[
+"log",
+"We cannot fight a room. I went to get help. Corin is holding the stair."
+]
+]
+},
+{
+"id": "c36",
+"act": 6,
+"title": "Present",
+"req": 50,
+"blurb": "Four brass plates in a laundry basket. One word, said properly, as many times as it takes.",
+"steps": [
+{
+"title": "Present"
+},
+{
+"bg": "seam"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "quill"
+},
+{
+"if": "a5_row",
+"then": [
+[
+"nar",
+"Half of Lantern Row comes down the root stair in a line, holding lamps, in coats over their nightclothes. Odile is at the front with the job board under her arm, because she was not leaving it on its own."
+],
+[
+"nar",
+"Quill is somewhere in the middle with the four brass plates in a laundry basket. Maren has the other handle."
+]
+],
+"else": [
+{
+"if": "a5_f",
+"then": [
+[
+"nar",
+"Mrs Fenn comes down the root stair one step at a time with a ledger under each arm and the biscuit tin balanced on top. Quill is behind her with the plates. He has been told to bring them. He was not asked."
+]
+],
+"else": [
+[
+"nar",
+"Quill comes down the root stair with the four brass plates in a laundry basket. Maren has the other handle. She was up anyway, she says. She is not, she says, there for him."
+]
+]
+}
+]
+},
+[
+"nar",
+"Quill sets the plates on a crate. He lays the felt over a barrel. He sits on another crate, opens his ledger to a clean page, and takes the cap off his pen."
+],
+[
+"quill",
+"The plates listen. That is all they do. I would like everybody to be quiet, please, so they can."
+],
+[
+"nar",
+"It goes quiet. Even the water."
+],
+[
+"nar",
+"The first light comes away from the wall of lights and crosses the felt, slowly, at about the speed of a man walking to a job he doesn't like."
+],
+[
+"nar",
+"It touches the felt. It does not go out. It leaves a mark, very small."
+],
+[
+"quill",
+"Present."
+],
+[
+"nar",
+"It goes. Up the stair, through the drain, and out. Somebody, somewhere upstairs, feels warm for a second and does not know why."
+],
+[
+"nar",
+"The second light crosses. Quill says it again. Then the third."
+],
+[
+"nar",
+"Then the middle of the room, where the lights have pressed together the hardest for the longest, starts to move. It is too loud in there to hear a man on a crate saying one word."
+],
+{
+"music": "boss"
+},
+{
+"battle": {
+"id": "c36b1",
+"name": "The Unclaimed",
+"area": "seam",
+"tier": 20,
+"mission": "boss",
+"protect": "quill",
+"boss": "a5_crowd",
+"waves": [
+[
+[
+"wraith",
+14
+],
+[
+"knight",
+6
+]
+]
+],
+"tip": "The part that pressed together hardest cannot hear the plates over itself. Break it open. Keep Quill reading."
+}
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "quill"
+},
+[
+"nar",
+"When it breaks, it breaks into ordinary lights, thousands of them, and they do not rush. They line up. Of everything that happened in Kessel Reach that year, it is the part people will tell their grandchildren: the lights lined up."
+],
+[
+"nar",
+"It takes all night. Quill reads until his voice goes. Then Mrs Fenn. Then Isolde, counting. Then Maren, then Odile, then Bran, who says \"Present\" like it is costing him money, then Pia, who says it like she means it, and then {N}."
+],
+[
+"think",
+"Present. Present. Present."
+],
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"Near dawn a light crosses the felt, the colour of a stove. Teo is standing at the back. He doesn't say anything. Quill looks up at him and waits, and goes on waiting, and Teo says it."
+],
+[
+"teo",
+"Present."
+],
+[
+"nar",
+"The last one crosses at seven. The room is dark and wet and ordinary. Somebody's lamp is the only light in it."
+],
+{
+"bg": "hall"
+},
+{
+"L": "me",
+"R": "quill"
+},
+[
+"nar",
+"A week later the brass lamp at the top of the Hall steps goes away on a cart. Nobody worked out whose job it was. Bran did it, with the knee."
+],
+[
+"quill",
+"The Registry has asked me to stay on. Plates and felt. Any day but Sunday. I said I would think about it."
+],
+[
+"me",
+"Will you?"
+],
+[
+"quill",
+"I have thought about it. I am staying. Somebody has to say the words properly."
+],
+{
+"if": "official",
+"then": [
+[
+"quill",
+"Your papers say {RK}. They will say something else in a year, I expect. Come back and I will write it down. It is not a sentence, Mr Vey. It is a reading."
+]
+],
+"else": [
+[
+"quill",
+"Your papers still say E-minus. The chair is there. It will be there next year. I find I am in no hurry for you."
+]
+]
+},
+{
+"L": "me",
+"R": "calloway"
+},
+{
+"if": "a5_ask",
+"then": [
+[
+"calloway",
+"The Levy Act goes to the council in spring. Section fourteen is struck out. The wall is asked for first and drawn second. Anyone may be read again, any year, up or down, and nobody is a fraud for growing."
+]
+],
+"else": [
+{
+"if": "a5_vol",
+"then": [
+[
+"calloway",
+"The Levy Act goes to the council in spring. Section fourteen is struck out. Volunteers first, the roll second. Penhallow wrote that part. He used a very small pencil."
+]
+],
+"else": [
+[
+"calloway",
+"The Levy Act goes to the council in spring. Section fourteen is struck out. Anyone may be read again, any year, and nobody is a fraud for growing. It took nine meetings."
+]
+]
+}
+]
+},
+[
+"calloway",
+"I was rude at four of them. I would like that noted."
+],
+{
+"bg": "room"
+},
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Canal Street. The laundry is open, the yard is full, and the washing is out in November, which Maren says is foolish and does every year."
+],
+{
+"if": "a4_pia",
+"then": [
+[
+"pia",
+"I've decided. When I'm sixteen I'm going to Quill. I'm not asking. I'm telling him."
+],
+[
+"me",
+"Telling him what?"
+],
+[
+"pia",
+"Present."
+]
+],
+"else": [
+[
+"pia",
+"When I'm sixteen I'm going to make it go fast on purpose, so it scorches the felt and Quill has to get a new one."
+]
+]
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"maren",
+"She will, too."
+],
+[
+"nar",
+"That night {N} sits on the step of the yard and takes his papers out of his shirt."
+],
+{
+"if": "official",
+"then": [
+[
+"nar",
+"Two sets. The old ones, soft at the folds. The new ones, {RK}, in Quill's square hand. He keeps them together. The new one does not cancel the old one. They were both true, on the day."
+]
+],
+"else": [
+[
+"nar",
+"One set. Soft at the folds. \"E-minus. Projectile. Negligible.\" He has started to think of it the way you think of a coat you grew out of and kept anyway."
+]
+]
+},
+[
+"nar",
+"He holds his hand out, low, over the cobbles, and makes one mote, as small as it will go. It drifts across the yard at walking pace and stops, and hangs there, humming a little, and nobody measures it."
+],
+{
+"gain": {
+"gold": 1200,
+"xp": 4000
+}
+},
+[
+"log",
+"The lights lined up. Quill read every one of them a second word. It took all night and most of the Row."
+],
+[
+"log",
+"Section fourteen is gone. Anyone can be read again, any year. Nobody is a fraud for growing."
+]
+]
+}
+],
+"jobs": [
+{
+"id": "j_a5_brazier",
+"tip": "Keep Wex's four braziers lit while the sea throws things at them.",
+"name": "Brazier Watch",
+"giver": "wex",
+"req": 47,
+"area": "wall",
+"tier": 18,
+"mission": "survive",
+"waves": [
+[
+[
+"wraith",
+16
+],
+[
+"bat",
+14
+]
+],
+[
+[
+"knight",
+6
+],
+[
+"wraith",
+12
+]
+],
+[
+[
+"drake",
+3
+],
+[
+"wraith",
+12
+]
+]
+],
+"boss": null,
+"time": 60,
+"reward": {
+"gold": 520,
+"xp": 1500
+},
+"intro": [
+[
+"wex",
+"Four braziers. One of me. Something keeps coming up the wall at three. I'll pay you in coin. Real coin. Don't look at me like that."
+]
+]
+},
+{
+"id": "j_a5_drawers",
+"tip": "Clear the stacks so Mrs Fenn can get on with the names.",
+"name": "Nine Thousand Drawers",
+"giver": "a1_clerk",
+"req": 48,
+"area": "archive",
+"tier": 19,
+"mission": "clear",
+"waves": [
+[
+[
+"wraith",
+16
+],
+[
+"spider",
+12
+]
+],
+[
+[
+"mage",
+6
+],
+[
+"wraith",
+14
+]
+],
+[
+[
+"knight",
+6
+],
+[
+"spider",
+12
+]
+]
+],
+"boss": null,
+"time": 0,
+"reward": {
+"gold": 560,
+"xp": 1650
+},
+"intro": [
+[
+"a1_clerk",
+"Some of them are getting impatient, love. Clear me a shelf and I'll do the rest. Biscuit?"
+]
+]
+},
+{
+"id": "j_a5_wells",
+"tip": "Another old well under the Row is filling up. Empty it before it finds a shape.",
+"name": "The Other Wells",
+"giver": "hanne",
+"req": 49,
+"area": "sewer",
+"tier": 19,
+"mission": "boss",
+"waves": [
+[
+[
+"wraith",
+12
+],
+[
+"bat",
+10
+]
+]
+],
+"boss": "a5_choir",
+"time": 0,
+"reward": {
+"gold": 640,
+"xp": 1900
+},
+"intro": [
+[
+"hanne",
+"There are seven old wells under the Row. You did one. My column says six more. My column is never wrong. It is often rude."
+]
+]
+}
+],
+"pits": []
+});})();
+
+</script>
+<script>
 /* MEASURED — extra scenes slotted into the chapters.
    Witness reactions: if a watcher's bar filled (flag seen_<id>), they react now and remember later.
    Small choices: each sets a flag that changes a later scene. Insert points: after a battle id, or 'start' / 'end'. */
@@ -15577,8 +18225,8 @@ if(ASC.PORTLOOK)for(const k in ASC.PORTLOOK){const c=CAST[k];if(c&&c.look)Object
 const lookOf=id=>id==='me'?Object.assign({},MLOOK,(CAST.me&&CAST.me.look)||{},{weapon:'none'}):((CAST[id]&&CAST[id].look)||{});
 const SPECIAL={nar:'',think:'',log:'Notebook',crowd:'Crowd'};
 const nameOf=id=>id==='me'?P.name:(id in SPECIAL)?SPECIAL[id]:fillN((CAST[id]&&CAST[id].name)||id);
-const fillN=s=>String(s).split('{N}').join(P?P.name:'Ren');
-const ACTS=['','Act I · Negligible','Act II · Below the Line','Act III · Rank Fraud','Act IV · Measured','Act V · Second Papers'];
+const fillN=s=>{s=String(s).split('{N}').join(P?P.name:'Ren');return s.indexOf('{RK}')<0?s:s.split('{RK}').join(P&&P.rk?rkWord(P.rk).toUpperCase():'E-MINUS')};
+const ACTS=['','Act I · Negligible','Act II · Below the Line','Act III · Rank Fraud','Act IV · Measured','Act V · Second Papers','Act VI · Walk-ins'];
 const SPL=()=>(ASC.spells&&ASC.spells.list&&ASC.spells.list.length?ASC.spells.list:FBS.list);
 
 const WEAP=[{n:'Work gloves',a:0,c:0},{n:'Wire-wrapped ring',a:4,c:150},{n:"Clerk's brass ring",a:9,c:420},{n:'Warden-issue focus band',a:15,c:950},{n:'Old Collegium focus',a:22,c:1900},{n:'Seamglass ring',a:31,c:3400},{n:'Ledger-steel band',a:42,c:5800}];
@@ -15671,7 +18319,7 @@ let mode='title',T=0;
 function setMode(m){
   mode=m;
   show('title',m==='title');show('hub',m==='hub');show('dlg',m==='scene');show('skip',m==='scene');
-  show('hud',m==='battle');show('tapc',m==='growth');
+  show('hud',m==='battle');show('tapc',m==='growth'||m==='cine');
   if(m!=='scene'){show('choice',false);show('card',false)}
   if(m!=='battle'){show('pause',false)}
 }
@@ -15689,11 +18337,11 @@ $('tNew').addEventListener('click',()=>{au.init();au.on();au.sfx('select');
 $('tCont').addEventListener('click',()=>{au.init();au.on();au.sfx('select');P=load();if(!P){toTitle();return}toHub()});
 
 /* ================= HUB ================= */
-function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.mythT))setTimeout(mythOffer,msg?1600:500);if(P&&!P.kit)setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300)}
+function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.mythT))setTimeout(mythOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300)}
 function refreshHub(){
-  $('hRk').textContent='E-';
+  $('hRk').textContent=rmOff();rmBtn();
   $('hName').textContent=P.name+' Vey';
-  $('hTitle').textContent=(P.rn?fmt(DT.rn,{n:P.rn})+' · ':'')+(P.titles.length?'E-minus on paper · Ring-name "'+P.titles[P.titles.length-1]+'"':'E-minus · Projectile · Negligible');
+  $('hTitle').textContent=(P.rn?fmt(DT.rn,{n:P.rn})+' · ':'')+(P.rk?rkWord(P.rk)+' on file · Projectile · '+RKD[rkIdx(P.rk)]+(P.titles.length?' · Ring-name "'+P.titles[P.titles.length-1]+'"':''):P.titles.length?'E-minus on paper · Ring-name "'+P.titles[P.titles.length-1]+'"':'E-minus · Projectile · Negligible');
   {const n=bReady();$('btDot').innerHTML=n?'<span class="dot">'+n+'</span>':'';$('mDepth').classList.toggle('lock',!dOpen());$('mUber').classList.toggle('lock',!P||P.lv<30)}
   $('hLv').textContent=P.lv;$('hHp').textContent=maxHp();$('hAtk').textContent=atk();$('hGold').textContent=P.gold;
   $('hXp').style.width=(P.lv>=MAXLV?100:P.xp/need(P.lv)*100)+'%';
@@ -15705,7 +18353,7 @@ function refreshHub(){
     $('msS').textContent=P.lv>=(c.req||1)?(cp?'Picks up where you left off.':(c.blurb||'')):'Needs level '+c.req+'. Take work from the job board.'}
   else{$('msT').textContent=CHAP.length?'The end, for now':'No story loaded';$('msS').textContent='Replay chapters, take jobs, or fight in the Pit.'}
 }
-const minChForPart={a1:0,a2:6,a3:14};
+const minChForPart={a1:0,a2:6,a3:14,a5:28};
 const jobOpen=j=>P.ch>=(minChForPart[j._part]||0);
 const pitMinCh=p=>p.minCh!=null?p.minCh:({p1:6,p2:8,p3:20}[p.id]!=null?{p1:6,p2:8,p3:20}[p.id]:6);
 $('mStory').addEventListener('click',()=>{au.sfx('ui');
@@ -15861,7 +18509,7 @@ function openNotebook(){
   const sk=SPL();
   const knows=P.knows.map(id=>CAST[id]?fillN(CAST[id].name):id);
   const logs=P.logs.slice(-80).reverse();
-  sheet('Notebook',`<div class="papers"><span class="st">REGISTRY</span><b>PAPERS</b><br>${esc(P.name)} Vey · Measured at sixteen<br>Rank: <b>E-MINUS</b> · Spell: Projectile<br>Assessor's note: <i>Negligible.</i></div>
+  sheet('Notebook',`<div class="papers"><span class="st">REGISTRY</span><b>PAPERS</b><br>${esc(P.name)} Vey · Measured at sixteen<br>Rank: <b${P.rk?' style="text-decoration:line-through;opacity:.6"':''}>E-MINUS</b> · Spell: Projectile<br>Assessor's note: <i>Negligible.</i>${P.rk?`<br><br><span class="st">RE-MEASURED</span>Rank: <b>${rkWord(P.rk).toUpperCase()}</b> · Spell: Projectile<br>Assessor's note: <i>${RKD[rkIdx(P.rk)]}.</i><br><small>Jobs pay ${5*rkIdx(P.rk)}% more for a ranked caster.</small>`:''}</div>
   <div class="real"><b>What it actually does now</b><div class="note" style="margin-top:6px">${esc(GROWTH[P.tier]||'')}</div><small style="color:var(--dim)">Nobody else can see this page.</small></div>${(()=>{const f=P.flags||{},h=+f.heat||0,lv=['Unnoticed','Noticed','Talked about','Watched','Hunted'][Math.min(4,Math.ceil(h/1.5))],tr=[['t_bran','Bran'],['t_isolde','Isolde'],['t_pia','Pia'],['t_teo','Teo'],['varga_respect','Varga (fairly)'],['wex_paid','Wex (for a price)'],['seen_ama','Ama']].filter(x=>f[x[0]]).map(x=>x[1]),dt=[['bran_doubt','Bran'],['varga_lie','Varga'],['varga_fooled','Varga, for now'],['isolde_cold','Isolde'],['wex_sold','all of Lantern Row'],['teo_hurt','Teo']].filter(x=>f[x[0]]).map(x=>x[1]);
   return `<div class="real" style="margin-top:8px"><b>Attention: ${lv}</b><div class="note" style="margin-top:4px">${h?`Watchers notice you ${Math.round(Math.min(5,h)*20)}% faster.`:'Nobody is looking closely. Yet.'}${tr.length?`<br>Who knows, and keeps it: ${esc(tr.join(', '))}.`:''}${dt.length?`<br>Who suspects you lied: ${esc(dt.join(', '))}.`:''}${f.drills?'<br>Isolde\'s drills: +5% attack.':''}</div></div>`})()}
   <div class="sec">Things I can do · ${P.sp} point${P.sp===1?'':'s'} to spend</div>
@@ -16078,9 +18726,9 @@ function asxDrawTop(){const X=axS();if(!X)return;const as=asOn(),p=B.p;g.save();
   g.restore()}
 /*ASXEND*/
 /*BK*/const BKX={kitT:'His knack',kitD:'Before the Registry, before anyone measured anything, there was one thing he could always do. Pick it. You can change it later in Settings.',kitC:'Pick the knack you want. It changes the next time you fight.',pick:'Pick',set:'Knack',setD:'Your own skill, outside the story ones.',setB:'Change',
-kit:{step:{n:'Static Step',s:'Step',d:'Snap a few strides in the way you are moving. Everything on the line between is shocked and stunned. Every 5 seconds.'},
-clap:{n:'Thunderclap',s:'Clap',d:'Clap once. Everything close is thrown back, stunned and hurt. Every 7 seconds.'},
-cloak:{n:'Storm Cloak',s:'Cloak',d:'For 6 seconds, lightning jumps from you to the three nearest enemies, and you take 30% less damage. Every 14 seconds.'}},
+kit:{fall:{n:'Skyfall',s:'Fall',d:'Point at the sky and pull it down. Bolts land on the thickest crowds, one after another. More bolts every time he grows. Every 9 seconds.'},
+surge:{n:'Overcharge',s:'Surge',d:'Let everything out at once. For a few seconds his skills come back much faster, every hit lands harder, he takes less damage, and each kill jumps to two more. Every 18 seconds.'},
+eye:{n:'Eye of the Storm',s:'Eye',d:'Drop a spinning storm on the biggest group. It drags everything in, shocks what it holds, then bursts. Every 12 seconds.'}},
 f:{bran:{fast:["Slow down. I haven't hit anything yet.","Was that all of them? I was still warming up.","{t}. My tea takes longer than that."],big:["What was that.","I'm standing behind you from now on.","Do that again and warn me first."],loot:["That's worth more than my house. Don't drop it.","Put that somewhere safe. Somewhere that isn't your pocket."]},
 corin:{fast:["That isn't in your file.","The Registry timed you wrong. Or someone did."],big:["E-minus. Your papers say E-minus.","I'm going to have to write that down. I don't want to."],loot:["Warden stores don't issue things like that.","Where did you get that? Don't answer."]},
 hanne:{fast:["Done already? I had a plan for that.","Remind me never to bet against you."],big:["Fraud Company, they call us. Look at you.","Do that again where the Registry can't see."],loot:["Can I hold it? No? Fair.","That's going to make someone jealous. Probably me."]},
@@ -16095,31 +18743,46 @@ odile:{leg:["That isn't culvert junk. Where were you really?"],myth:["I won't as
 maren:{leg:["Wipe it before you bring it to the table."],myth:["Where did you get that? ... Fine. Eat first."]}}};/*BKEND*/
 /*BKX*/
 /* Starting skill (Ren's knack), people who react in and after fights, and suspicion that follows real power. */
-function suspAdd(n){if(B&&B.witness&&!B.ended&&!B.seen){B.susp+=n*(1+.2*Math.min(5,+(P.flags&&P.flags.heat)||0));if(B.susp>=100){B.susp=100;wasSeen()}}}
-const KITK=['step','clap','cloak'],KITCD={step:5,clap:7,cloak:14};
+function suspAdd(n){if(B&&B.witness&&!B.ended&&!B.seen){B.susp+=n*(1+.2*Math.min(5,+(P.flags&&P.flags.heat)||0))*(P.rk?.5:1);if(B.susp>=100){B.susp=100;wasSeen()}}}
+const KITK=['fall','surge','eye'],KITCD={fall:9,surge:18,eye:12};
 function kitPick(after,change){const cards=KITK.map(k=>{const t=BKX.kit[k];return `<div class="card"><div class="tx"><b>${t.n}</b><small>${t.d}</small></div><button class="btn ${P.kit===k?'p':''}" data-kit="${k}">${BKX.pick}</button></div>`}).join('');
   sheet(BKX.kitT,`<p style="color:var(--dim);margin:0 0 8px">${change?BKX.kitC:BKX.kitD}</p>${cards}`,b=>{b.querySelectorAll('[data-kit]').forEach(x=>x.addEventListener('click',()=>{P.kit=x.dataset.kit;save();au.sfx('unlock');closeSheet();if(after)after()}))})}
-function kitOffer(){if(mode!=='hub'||!P||P.kit)return;if(!$('sheet').classList.contains('hide'))return;kitPick(null)}
-function kitBtn(){let el=$('k_kit');if(!el){el=document.createElement('button');el.className='sk';el.id='k_kit';el.style.cssText='right:186px;bottom:-4px;border-color:rgba(255,214,140,.7)';el.innerHTML='<span><i>✧</i><b style="font-weight:600"></b></span>';el.addEventListener('pointerdown',e=>{e.preventDefault();useKit()});const k=$('k_skip');(k&&k.parentNode||document.body).appendChild(el)}
-  el.classList.toggle('locked',!P||!P.kit);if(P&&P.kit){el.querySelector('i').textContent=({step:'↯',clap:'◎',cloak:'ϟ'})[P.kit];el.querySelector('b').textContent=BKX.kit[P.kit].s}return el}
-function useKit(){if(!B||B.ended||B.paused||!P.kit)return;B.kc=B.kc||{cd:0,cloakT:0,zt:0,arcs:[],scar:null};const K=B.kc;if(K.cd>0){au.sfx('deny');return}
-  const p=B.p,D=rlDps(),k=P.kit;K.cd=KITCD[k]*(1-GB().cdr/100)*(1-dmv('cdr',0));K.max=K.cd;
-  if(k==='step'){let dx=B.mvX||0,dy=B.mvY||0;if(Math.hypot(dx,dy)<.2){const n=nearest(p,400);if(n){dx=p.x-n.x;dy=p.y-n.y}else{dx=p.face||1;dy=0}}const l=Math.hypot(dx,dy)||1,x0=p.x,y0=p.y,x1=clamp(p.x+dx/l*220,40,AW-40),y1=clamp(p.y+dy/l*220,60,AH-30);
-    for(const e of B.live.slice()){if(e.hp<=0)continue;const t=clamp(((e.x-x0)*(x1-x0)+(e.y-y0)*(y1-y0))/(((x1-x0)**2+(y1-y0)**2)||1),0,1),d=Math.hypot(e.x-(x0+(x1-x0)*t),e.y-(y0+(y1-y0)*t));if(d<44+e.r){hitEnemy(e,D*1.3,Math.atan2(e.y-y0,e.x-x0),80);e.stun=Math.max(e.stun||0,e.boss?.25:.7)}}
-    p.x=x1;p.y=y1;p.inv=Math.max(p.inv||0,.3);K.scar={x0,y0,x1,y1,t:.6};rlHitAll(x1,y1,70,D*.6,90,.3);au.sfx('blink');B.shake=Math.max(B.shake,.2)}
-  else if(k==='clap'){rlHitAll(p.x,p.y,175,D*1.7,320,1.1);B.rl.waves.push({x:p.x,y:p.y,t:0,l:.55,r:200,col:'#ffe9a8',k:'slam'});B.rl.waves.push({x:p.x,y:p.y,t:-.08,l:.5,r:130,col:'#ffffff',k:'slam'});B.shake=Math.max(B.shake,.55);B.hitstop=Math.max(B.hitstop,.07);puff(p.x,p.y-30,'#fff4d0',18);au.sfx('tslam')}
-  else if(k==='cloak'){K.cloakT=6;K.zt=0;au.sfx('halo')}
-  bty('skill');rlOnCast();asxOnCast();suspAdd(20);bkSkill(k==='clap'?1:0)}
-function kitTick(dt){const K=B&&B.kc;if(!K)return;const cr=B.rl&&B.rl.ovT>0?3:1;if(K.cd>0)K.cd-=dt*cr;if(K.scar){K.scar.t-=dt;if(K.scar.t<=0)K.scar=null}
-  for(let i=K.arcs.length-1;i>=0;i--){K.arcs[i].t-=dt;if(K.arcs[i].t<=0)K.arcs.splice(i,1)}
-  if(K.cloakT>0&&!B.ended){K.cloakT-=dt;K.zt-=dt;if(K.zt<=0){K.zt=.35;const p=B.p,c=B.live.filter(e=>e.hp>0&&dist(e,p)<240).sort((a,b)=>dist(a,p)-dist(b,p)).slice(0,3);for(const e of c){K.arcs.push({x:e.x,y:e.y-e.r,t:.18});hitEnemy(e,rlDps()*.35,angTo(p,e),20,false)}}}}
-function kitTaken(){return B&&B.kc&&B.kc.cloakT>0?.7:1}
-function kitDraw(){const K=B&&B.kc;if(!K)return;const p=B.p;g.save();
-  if(K.scar){const s=K.scar,a=s.t/.6;g.globalCompositeOperation='lighter';g.strokeStyle=hexA('#8fd8ff',.5*a);g.lineWidth=16*a+2;rlZig(s.x0,s.y0-20,s.x1,s.y1-20,6,8);g.strokeStyle=hexA('#ffffff',a);g.lineWidth=2.5;rlZig(s.x0,s.y0-20,s.x1,s.y1-20,14,10);g.globalCompositeOperation='source-over'}
-  if(K.cloakT>0){const a=Math.min(1,K.cloakT/.5);g.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const an=T*5+i*1.57;g.strokeStyle=hexA('#9fe0ff',.55*a);g.lineWidth=2;rlZig(p.x+Math.cos(an)*30,p.y-34+Math.sin(an)*40,p.x+Math.cos(an+1.2)*34,p.y-34+Math.sin(an+1.2)*44,6,4)}
-    g.fillStyle=hexA('#5fc8ff',.12*a);g.beginPath();g.ellipse(p.x,p.y-32,38,52,0,0,6.283);g.fill();
-    for(const z of K.arcs){g.strokeStyle=hexA('#e8fbff',z.t/.18);g.lineWidth=2.2;rlZig(p.x,p.y-34,z.x,z.y,12,7)}g.globalCompositeOperation='source-over'}
-  g.restore()}
+function kitOffer(){if(mode!=='hub'||!P)return;if(P.kit&&KITK.indexOf(P.kit)<0)P.kit=null;if(P.kit)return;if(!$('sheet').classList.contains('hide'))return;kitPick(null)}
+function kitBtn(){if(P&&P.kit&&KITK.indexOf(P.kit)<0)P.kit=null;let el=$('k_kit');if(!el){el=document.createElement('button');el.className='sk';el.id='k_kit';el.style.cssText='right:186px;bottom:-4px;border-color:rgba(255,214,140,.7)';el.innerHTML='<span><i>✧</i><b style="font-weight:600"></b></span>';el.addEventListener('pointerdown',e=>{e.preventDefault();useKit()});const k=$('k_skip');(k&&k.parentNode||document.body).appendChild(el)}
+  el.classList.toggle('locked',!P||!P.kit);if(P&&P.kit){el.querySelector('i').textContent=({fall:'⚡',surge:'ϟ',eye:'◎'})[P.kit];el.querySelector('b').textContent=BKX.kit[P.kit].s}return el}
+/* knack power grows with tier and level */
+function kitPow(){return rlDps()*(1+.012*(P.level||1))}
+function kitDense(r){let best=null,bn=-1e9;for(const e of B.live){if(e.hp<=0)continue;let n=(e.boss?3:0)-Math.hypot(e.x-B.p.x,e.y-B.p.y)/160;for(const o of B.live)if(o.hp>0&&Math.hypot(o.x-e.x,o.y-e.y)<r)n++;if(n>bn){bn=n;best=e}}return best}
+function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return;B.kc=B.kc||{cd:0,max:0,arcs:[],falls:[],eye:null,surT:0};const K=B.kc;if(K.cd>0){au.sfx('deny');return}
+  const p=B.p,k=P.kit,tr=P.tier||0;K.cd=KITCD[k]*(1-Math.min(.3,tr*.025))*(1-GB().cdr/100)*(1-dmv('cdr',0));K.max=K.cd;K.falls=K.falls||[];K.arcs=K.arcs||[];
+  if(k==='fall'){const n=4+Math.floor(tr/2);for(let i=0;i<n;i++)K.falls.push({d:.08+i*.13,done:false,x:0,y:0,t:0});au.sfx('storm');B.shake=Math.max(B.shake,.25)}
+  else if(k==='surge'){K.surT=5+tr*.35;K.surM=K.surT;au.sfx('awaken');B.shake=Math.max(B.shake,.35);B.hitstop=Math.max(B.hitstop,.06);puff(p.x,p.y-40,'#bfe8ff',26);rlHitAll(p.x,p.y,150,kitPow()*.9,260,.4);B.rl.waves.push({x:p.x,y:p.y,t:0,l:.5,r:170,col:'#9fe0ff',k:'slam'})}
+  else if(k==='eye'){let t=kitDense(130);let x,y;if(t){x=t.x;y=t.y}else{x=p.x+(p.face||1)*200;y=p.y}x=clamp(x,60,AW-60);y=clamp(y,90,AH-40);K.eye={x,y,t:0,l:2.1+tr*.06,zt:0,r:300+tr*8};au.sfx('charge')}
+  bty('skill');rlOnCast();asxOnCast();suspAdd(k==='surge'?34:26);bkSkill(1)}
+function kitBolt(x,y){const D=kitPow();rlHitAll(x,y,95,D*2.4,180,.6);B.rl.waves.push({x,y,t:0,l:.4,r:110,col:'#cfeeff',k:'slam'});puff(x,y-10,'#e8fbff',12);B.shake=Math.max(B.shake,.3);B.hitstop=Math.max(B.hitstop,.03);au.sfx('bolt')}
+function kitTick(dt){const K=B&&B.kc;if(!K)return;const cr=B.rl&&B.rl.ovT>0?3:1;if(K.cd>0)K.cd-=dt*cr;
+  K.arcs=K.arcs||[];for(let i=K.arcs.length-1;i>=0;i--){K.arcs[i].t-=dt;if(K.arcs[i].t<=0)K.arcs.splice(i,1)}
+  if(K.falls&&K.falls.length){for(let i=K.falls.length-1;i>=0;i--){const f=K.falls[i];if(!f.done){f.d-=dt;if(f.d<=0){f.done=true;const live=B.live.filter(e=>e.hp>0);let tg=null;if(live.length){const pool=live.filter(e=>!e._kf||B.t-e._kf>.5);tg=(pool.length?pool:live)[Math.floor(Math.random()*(pool.length?pool:live).length)];if(i%2===0){const dd=kitDense(110);if(dd)tg=dd}}
+      if(tg){tg._kf=B.t;f.x=tg.x+rnd(-12,12);f.y=tg.y+rnd(-8,8)}else{f.x=B.p.x+rnd(-220,220);f.y=B.p.y+rnd(-140,140)}f.x=clamp(f.x,30,AW-30);f.y=clamp(f.y,60,AH-20);f.t=.35;kitBolt(f.x,f.y)}}else{f.t-=dt;if(f.t<=0)K.falls.splice(i,1)}}}
+  if(K.surT>0&&!B.ended){K.surT-=dt}
+  const E=K.eye;if(E&&!B.ended){E.t+=dt;E.zt-=dt;for(const e of B.live){if(e.hp<=0)continue;const d=Math.hypot(e.x-E.x,e.y-E.y);if(d<E.r&&d>8){const pull=(e.boss?.35:2.6)*dt;e.x+=(E.x-e.x)*Math.min(.5,pull);e.y+=(E.y-e.y)*Math.min(.5,pull)}}
+    if(E.zt<=0){E.zt=.22;const c=B.live.filter(e=>e.hp>0&&Math.hypot(e.x-E.x,e.y-E.y)<150).slice(0,6);for(const e of c){K.arcs.push({x0:E.x,y0:E.y-30,x:e.x,y:e.y-e.r,t:.16});hitEnemy(e,kitPow()*.3,Math.atan2(e.y-E.y,e.x-E.x),0,false)}}
+    if(E.t>=E.l){rlHitAll(E.x,E.y,180,kitPow()*4,380,1);B.rl.waves.push({x:E.x,y:E.y,t:0,l:.6,r:220,col:'#ffffff',k:'slam'});B.rl.waves.push({x:E.x,y:E.y,t:-.1,l:.6,r:150,col:'#9fe0ff',k:'slam'});puff(E.x,E.y-20,'#e8fbff',30);B.shake=Math.max(B.shake,.7);B.hitstop=Math.max(B.hitstop,.09);au.sfx('explode');K.eye=null}}}
+function kitTaken(){return B&&B.kc&&B.kc.surT>0?.75:1}
+function kitMul(){return B&&B.kc&&B.kc.surT>0?1.5:1}
+function kitCd(){return B&&B.kc&&B.kc.surT>0?2.5:1}
+function kitKill(e){const K=B&&B.kc;if(!K||!(K.surT>0))return;const c=B.live.filter(o=>o.hp>0&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<260).sort((a,b)=>Math.hypot(a.x-e.x,a.y-e.y)-Math.hypot(b.x-e.x,b.y-e.y)).slice(0,2);for(const o of c){K.arcs.push({x0:e.x,y0:e.y-e.r,x:o.x,y:o.y-o.r,t:.2});hitEnemy(o,kitPow()*.7,Math.atan2(o.y-e.y,o.x-e.x),40,false)}}
+function kitDraw(){const K=B&&B.kc;if(!K)return;const p=B.p;g.save();g.globalCompositeOperation='lighter';
+  if(K.falls)for(const f of K.falls){if(f.done&&f.t>0){const a=f.t/.35;g.strokeStyle=hexA('#8fd8ff',.45*a);g.lineWidth=22*a+3;rlZig(f.x+rnd(-30,30),-20,f.x,f.y-6,26,9);g.strokeStyle=hexA('#ffffff',a);g.lineWidth=3.5;rlZig(f.x+rnd(-30,30),-20,f.x,f.y-6,30,12);g.fillStyle=hexA('#cfeeff',.35*a);g.beginPath();g.ellipse(f.x,f.y,60*a+20,22*a+8,0,0,6.283);g.fill()}
+    else if(!f.done){}}
+  const E=K.eye;if(E){const a=Math.min(1,E.t/.25),gr=Math.min(1,E.t/E.l);g.fillStyle=hexA('#3a6fb0',.10*a);g.beginPath();g.ellipse(E.x,E.y,E.r,E.r*.42,0,0,6.283);g.fill();
+    for(let i=0;i<5;i++){const an=-T*(4+i)+i*1.26,rr=E.r*(1-i*.17)*(1-.35*gr);g.strokeStyle=hexA('#9fe0ff',(.25+.12*i)*a);g.lineWidth=2+i*.6;g.beginPath();g.ellipse(E.x,E.y,rr,rr*.42,0,an,an+2.4);g.stroke()}
+    g.fillStyle=hexA('#ffffff',.5+.4*gr);g.beginPath();g.arc(E.x,E.y-30,8+10*gr,0,6.283);g.fill();g.strokeStyle=hexA('#cfeeff',.8);g.lineWidth=2;rlZig(E.x,E.y-30,E.x+rnd(-40,40),E.y-30+rnd(-40,40),8,5)}
+  if(K.surT>0){const a=Math.min(1,K.surT/.5),pu=.5+.5*Math.sin(T*14);g.fillStyle=hexA('#5fc8ff',(.10+.06*pu)*a);g.beginPath();g.ellipse(p.x,p.y-34,44,58,0,0,6.283);g.fill();
+    for(let i=0;i<5;i++){const an=T*6+i*1.256;g.strokeStyle=hexA(i%2?'#ffffff':'#9fe0ff',.6*a);g.lineWidth=2;rlZig(p.x+Math.cos(an)*26,p.y-36+Math.sin(an)*44,p.x+Math.cos(an+.9)*40,p.y-36+Math.sin(an+.9)*56,7,4)}
+    g.fillStyle=hexA('#9fe0ff',.5*a);g.fillRect(p.x-26,p.y+12,52*(K.surT/K.surM),3)}
+  for(const z of K.arcs){g.strokeStyle=hexA('#e8fbff',Math.min(1,z.t/.16));g.lineWidth=2.4;rlZig(z.x0,z.y0,z.x,z.y,12,7)}
+  g.globalCompositeOperation='source-over';g.restore()}
 function kitHud(){const el=$('k_kit');if(!el||!B)return;const K=B.kc,v=K&&K.cd>0&&K.max?Math.ceil(K.cd/K.max*40)/40:0;if(_dc.k_kit!==v){_dc.k_kit=v;el.style.setProperty('--p',v)}}
 /* reactions */
 function bkWho(){if(!B)return null;if(B.helper&&BKX.f[B.helper.id])return B.helper.id;if(B.witness&&BKX.f[B.witness])return B.witness;if(B.prot&&BKX.f[B.prot.id])return B.prot.id;return null}
@@ -16134,6 +18797,41 @@ function bkKill(){if(!B||!B.bk||B.bk.sk==null)return;if(B.t-B.bk.sk<1.3&&B.kills
 function bkLoot(x){if(!B)return;if(x.r>=4){P.flags=P.flags||{};const best=P.flags.bkLoot;if(!best||x.r>best.r)P.flags.bkLoot={r:x.r,n:ASC.loot.name(x)};B.bk=B.bk||{};const who=bkWho();if(who&&BKX.f[who].loot&&!(B.bk.loot&&B.t-B.bk.loot<10)){B.bk.loot=B.t;B.bk.last=B.t;setTimeout(()=>bark(who,bkPick(BKX.f[who].loot)),900)}}}
 function bkHub(){if(mode!=='hub'||!P||!P.flags||!P.flags.bkLoot)return;const L=P.flags.bkLoot;delete P.flags.bkLoot;save();const k=L.r>=5?'myth':'leg',pool=['pia','odile','maren'];if(P.ch>=2)pool.push('wex','wex');const who=bkPick(pool.filter(w=>BKX.h[w]&&BKX.h[w][k]));if(who)bark(who,bkPick(BKX.h[who][k]))}
 /*BKXEND*/
+/*RM*/const RKS=['E','D','C','B','A','S'],RKD=['Slight','Moderate','Considerable','Severe','Exceptional','Unclassified'];
+function rkScore(){return (P.lv||1)+Math.min(20,(P.rn||0)/2)}
+function trueRank(){const v=rkScore(),cut=[10,18,26,34,44,999];let i=0;while(v>=cut[i])i++;i=Math.min(5,i);const lo=i?cut[i-1]:1,hi=i<5?cut[i]:51,f=(v-lo)/(hi-lo);return RKS[i]+(f<1/3?'-':f<2/3?'':'+')}
+function rkIdx(r){return RKS.indexOf(String(r||'E-')[0])}
+function rkVal(r){r=String(r||'E-');return rkIdx(r)*3+(r[1]==='-'?0:r[1]==='+'?2:1)}
+function rkWord(r){return ({'-':'-minus','+':'-plus'})[String(r)[1]]?String(r)[0]+({'-':'-minus','+':'-plus'})[String(r)[1]]:String(r)}
+function rmOpen(){if(!P)return false;const i=CHAP.findIndex(c=>c.id==='c28');return i>=0&&P.ch>i}
+function rmOff(){return P&&P.rk||'E-'}
+function rmKnown(){return !!(P&&P.rk&&rkVal(P.rk)>=rkVal(trueRank()))}
+function rmLines(old,nw){const up=rkVal(nw)-rkVal(old),hi=rkIdx(nw)>=4,first=!P.flags.rmN;
+  if(up<=0)return [['Proctor Quill','Same as last time. Good. I hate paperwork.'],['A clerk','Shall I file it under "no change", sir?'],['Proctor Quill','File it under "Thursday".']];
+  const L=[];if(first)L.push(['A boy with ticket twelve','He was the E-minus. Two springs ago. I was on the bench.']);
+  if(hi)L.push(['A clerk, very quietly','I\'ll need a different form for that.']);else L.push(['A clerk','That\'s a jump. That\'s a real jump.']);
+  L.push(['Somebody near the door','Run and tell the Inspectorate. No. Walk. Walk.']);
+  if(hi)L.push(['A girl with ticket fourteen','Can you ask for the old one back?']);
+  L.push(['Proctor Quill','Category: projectile. Descriptor: give me a moment.']);return L}
+function rmSheet(){const o=rmOff(),seal=P.flags.a4_read&&!P.flags.rmSeal,n=P.flags.rmN||0;
+  const body=`<p style="color:var(--dim);margin:0 0 8px;font-style:italic">The Hall of Measurement. Same benches, same green felt, a new scorch or two. Proctor Quill keeps a chair free for walk-ins now.</p>
+  <div class="papers"><span class="st">REGISTRY</span><b>ON FILE</b><br>${esc(P.name)} Vey · Rank: <b>${rkWord(o).toUpperCase()}</b><br>Assessor's note: <i>${n?RKD[rkIdx(o)]:'Negligible'}.</i></div>
+  <p style="margin:10px 0 6px">${seal?'The sealed papers from the second reading are still in your coat. Quill can open them with you, and read you again to check.':'Quill will read you again whenever you ask.'} Whatever the plates say goes in the Registry, and the Registry is not good at keeping secrets.</p>
+  <p style="color:#ffb35a;margin:0 0 10px;font-size:14px">After this, everyone knows your real rank. No more hiding it in fights: watchers already know. If you grow past it later, they will start wondering again.</p>
+  <button class="btn p wide" id="rmGo">Get measured</button><button class="btn wide" id="rmNo" style="margin-top:6px">Not today</button>`;
+  sheet('Measurement Hall',body,b=>{b.querySelector('#rmNo').addEventListener('click',()=>{au.sfx('ui');closeSheet()});b.querySelector('#rmGo').addEventListener('click',()=>{au.sfx('select');closeSheet();rmRun()})})}
+function rmRun(){const old=rmOff(),nw=trueRank(),up=rkVal(nw)>rkVal(old),idx=rkIdx(nw);const seal=P.flags.a4_read&&!P.flags.rmSeal;
+  const o={rank:nw,sub:'PROJECTILE · '+RKD[idx].toUpperCase(),big:idx>=2,lines:rmLines(old,nw),
+    caps:[['raise',0,seal?'He breaks the seal. Quill reads the papers, then the plates.':'Same table. Same felt. Same proctor, a little older.'],['fly',0,idx>=2?'This time the mote does not drift.':'It drifts. Not as slowly as it used to.'],['hit',0,idx>=2?'It goes through the felt, and the board behind it.':'It leaves a mark. A small one. A real one.'],['stamp',0,'Quill reaches for the stamp. The pad is full this time.']]};
+  startCine(o,()=>{P.rk=up||!P.rk?nw:old;P.flags.rmN=(P.flags.rmN||0)+1;P.flags.official=1;P.flags['rk_'+RKS[rkIdx(P.rk)]]=1;if(seal)P.flags.rmSeal=1;
+    P.flags.heat=Math.max(+P.flags.heat||0,3);for(const id of ['maren','pia','odile','bran','wex','quill','varga','isolde','corin','hanne','marrow','teo'])if(CAST[id]&&!P.knows.includes(id))P.knows.push(id);
+    save();toHub(up?'On file: '+rkWord(P.rk)+'. Everyone knows by evening.':'No change. Still '+rkWord(P.rk)+'.');if(up)setTimeout(rmBark,2200)})}
+const RMB={lo:[['maren','I heard it from the baker before I heard it from you.'],['pia','I told everyone at school. Twice. Some of them twice each.'],['odile','A new number. Same boy who forgets his scarf.'],['wex','Your price just went up. So did mine, for knowing you.']],
+ hi:[['maren','The baker gave me a free loaf. I don\'t know what to do with that.'],['pia','Nobody at school believes I\'m related to you. I\'ve started charging for proof.'],['odile','Half the Row came by asking if you\'re still the same. I said ask him yourself.'],['wex','Four people offered to buy your old papers. I said I\'d think about it. I\'m thinking.'],['varga','It\'s on paper now. That makes my job simpler and yours harder.'],['bran','I\'d say I knew. I didn\'t know. I guessed.']]};
+function rmBark(){if(mode!=='hub'||!P||!P.rk)return;const pool=RMB[rkIdx(P.rk)>=4?'hi':'lo'].filter(x=>CAST[x[0]]);const x=pool[Math.floor(Math.random()*pool.length)];if(x)bark(x[0],x[1])}
+function rmBtn(){let m=$('mMeas');const want=rmOpen();if(want&&!m){m=document.createElement('button');m.id='mMeas';m.className='btn';m.style.cssText='border-color:#f2c46a;color:#f2c46a';m.textContent='Measurement Hall';m.addEventListener('click',()=>{au.sfx('ui');rmSheet()});const r=$('mNote');r.parentNode.insertBefore(m,r)}if(m)m.style.display=want?'':'none';
+  if(m&&want){const t=trueRank();m.innerHTML='Measurement Hall'+(P.rk&&rkVal(t)<=rkVal(P.rk)?'':' <span class="dot">!</span>')}}
+/*RMEND*/
 /*ADX*/const ADX={up:'Harder from here',down:'Easing off',upD:'The next fights will send more of them, and tougher ones.',downD:'The next fights ease off a little.',surge:'They are adjusting',surgeD:'That wave went down too fast. The next one comes harder.',spread:'They learned the pull',spreadD:'They stay apart now and come at you from the sides.',thr:'Threat',chT:'Challenge',chD:'How hard monsters are from the start. Harder pays more XP and coin. The game still adjusts to you on top of this.',chL:['Normal','Hard','Brutal'],pw:'They noticed',pwD:'Things die too fast here. Stronger ones come now, and more of them are elites.',
 mythT:'A sealed coffer',mythD:'Left at your door, no note. One Mythical piece inside. For testing.',mythC:'Claim',mythOk:'Coffer added. Open it from your satchel.',
 board:'Odile has started giving you the harder jobs.',
@@ -16194,6 +18892,7 @@ function compile(steps){
     if(s.knows)out.push({op:'knows',id:s.knows});
     if(s.gain)out.push({op:'gain',v:s.gain});
     if(s.growth)out.push({op:'growth'});
+    if(s.cine)out.push({op:'cine',k:s.cine});
     if(s.battle)out.push({op:'battle',cfg:s.battle});
     if(s.pop)out.push({op:'pop'});
     if(Array.isArray(s.choice)){const ci=out.length;const c={op:'choice',opts:[]};out.push(c);const jumps=[];
@@ -16232,6 +18931,7 @@ function run(){
       case 'pop':{const o=SC.stack&&SC.stack.pop();if(o){SC.bg=o.bg;SC.L=o.L;SC.R=o.R;if(o.music!==SC.music){SC.music=o.music;au.music(o.music)}}continue}
       case 'knows':if(s.id&&!P.knows.includes(s.id)){P.knows.push(s.id);save();if(!SC.skipping)toast((CAST[s.id]?fillN(CAST[s.id].name):s.id)+' knows.')}continue;
       case 'gain':{const key=(SC.kind==='story'?'c'+SC.chap:SC.kind)+':'+SC.pc;if(SC.kind==='story'&&!P.gained[key]){P.gained[key]=1;const v=s.v||{};P.gold+=v.gold|0;const ups=gainXP(v.xp|0);save();toast([v.gold?'+'+v.gold+' coin':'',v.xp?'+'+v.xp+' XP':'',ups.length?'Level '+P.lv:''].filter(Boolean).join(' · '))}continue}
+      case 'cine':{if(SC.skipping)continue;const o=CINE[s.k];if(!o)continue;startCine(o,()=>{setMode('scene');au.music(SC.music);run()});return}
       case 'growth':{if(SC.kind==='story'&&SC.chap!=null&&!P.gd[SC.chap]&&P.tier<8){P.gd[SC.chap]=1;P.tier++;save();SC.skipping=false;startGrowth(P.tier,()=>{setMode('scene');au.music(SC.music);run()});return}continue}
       case 'jmp':SC.pc=s.to-1;continue;
       case 'if':if(!flag(s.cond))SC.pc=s.to-1;continue;
@@ -16283,6 +18983,61 @@ function drawScene(){
   if(SC.flash>0){g.fillStyle=`rgba(255,255,255,${SC.flash*.8})`;g.fillRect(0,0,W,H)}
 }
 
+/* ================= CINE (measuring stone) ================= */
+let CN=null;
+function startCine(o,done){CN=Object.assign({t:0,done,ready:false,shk:0,stamped:false,sp:0,motes:[]},o);setMode('cine');au.music(null);au.sfx('crowd')}
+function cineEnd(){const d=CN&&CN.done;CN=null;d&&d()}
+function cineTL(){const big=!!CN.big,mv=big?1.1:3;const a={raise:.9,fly:1.5,hit:1.5+mv};a.stamp=a.hit+(big?1.6:1.1);a.mark=a.stamp+.45;a.crowd=a.mark+1.3;a.end=a.crowd+(CN.lines||[]).length*1.35+.9;return a}
+function cineSkip(){const a=cineTL(),t=CN.t;const ks=[a.fly,a.hit,a.stamp,a.mark,a.crowd];for(const k of ks)if(t<k-.05){CN.t=k;return}const L=(CN.lines||[]).length;for(let i=0;i<L;i++){const k=a.crowd+i*1.35+.05;if(t<k){CN.t=k;return}}CN.t=a.end;CN.ready=true}
+function updateCine(dt){const a=cineTL(),p=CN.t;CN.t+=dt;const t=CN.t;if(CN.shk>0)CN.shk-=dt;
+  if(p<a.hit&&t>=a.hit){if(CN.big){CN.shk=.6;au.sfx('explode')}else au.sfx('mote')}
+  if(p<a.mark&&t>=a.mark){CN.shk=Math.max(CN.shk,CN.big?.5:.25);au.sfx(CN.big?'rankup':'slam')}
+  const L=CN.lines||[];for(let i=0;i<L.length;i++){const k=a.crowd+i*1.35;if(p<k&&t>=k)au.sfx('text')}
+  if(t>=a.end)CN.ready=true}
+function cineP(id,x,fy,s,face,o){o=o||{};if(!drawStill(id,x,fy,s,face<0?1:face===0?0:3,o))tryDraw(()=>art.person(g,x,fy,s,lookOf(id),{t:T,face:face||1,talk:!!o.talk,swing:o.swing==null?-1:o.swing}))}
+function drawCine(){const C=CN,t=C.t,a=cineTL(),big=!!C.big;g.save();
+  if(C.shk>0){const m=C.shk*(big?14:7);g.translate(rnd(-m,m),rnd(-m,m))}
+  tryDraw(()=>art.bg('hall',g,W,H,T,{}));g.fillStyle='rgba(6,5,8,.38)';g.fillRect(0,0,W,H);
+  const s=clamp(Math.min(W,H)/190,1.5,3.2),tY=H*.62,tX0=W*.06,tX1=W*.94,th=Math.max(14,H*.035);
+  // Quill behind the table
+  cineP('quill',W*.5,tY+th+s*12,s*.95,0,{talk:t>a.mark&&t<a.mark+.9});
+  // table, felt, plates
+  g.fillStyle='#3b2a1d';g.fillRect(tX0,tY,tX1-tX0,th);g.fillStyle='#5a4130';g.fillRect(tX0,tY,tX1-tX0,4);g.fillStyle='#2c1f15';g.fillRect(tX0+W*.18,tY+th,tX1-tX0-W*.18,H*.1);g.fillStyle='#3a2a1c';for(let i=0;i<4;i++)g.fillRect(tX0+W*.2+i*(tX1-tX0-W*.22)/4,tY+th+H*.015,(tX1-tX0-W*.22)/4-10,H*.07);g.fillStyle='#24180f';g.fillRect(tX0+10,tY+th,8,H*.1);
+  const fx=W*.84,fw=Math.max(46,W*.1),fh=H*.22,fyT=tY-fh;g.fillStyle='#1f4a2c';g.fillRect(fx-fw/2,fyT,fw,fh);g.strokeStyle='#6b4a2a';g.lineWidth=4;g.strokeRect(fx-fw/2,fyT,fw,fh);
+  g.fillStyle='rgba(10,10,8,.35)';for(let i=0;i<14;i++){const rx=fx-fw/2+((i*37)%100)/100*fw,ry=fyT+((i*53)%100)/100*fh;g.beginPath();g.arc(rx,ry,2+(i%3)*2,0,6.283);g.fill()}
+  for(let i=0;i<4;i++){const px=W*.33+i*W*.055,glow=t>a.raise&&t<a.hit?.5+.5*Math.sin(T*10+i):0;g.fillStyle='#b08a3e';g.fillRect(px-12,tY-5,24,6);if(glow||big&&t>a.fly){g.fillStyle=hexA(big?'#fff1b0':'#ffe39a',(big?.8:.35)*(glow||1));g.fillRect(px-14,tY-8,28,4)}}
+  // the scorch a big mote leaves
+  const mx0=W*.24,my0=tY-s*34,mx1=fx-fw*.1,my1=fyT+fh*.45;
+  if(big&&t>a.hit){g.fillStyle='rgba(10,6,4,.9)';g.beginPath();g.ellipse(mx1,my1,fw*.36,fh*.24,0,0,6.283);g.fill();g.fillStyle=hexA('#ffb060',.6*Math.max(0,1-(t-a.hit)/2));g.beginPath();g.ellipse(mx1,my1,fw*.3,fh*.2,0,0,6.283);g.fill()}
+  // Ren
+  const fr=t<a.raise?0:t<a.fly?1+(t-a.raise)/(a.fly-a.raise)*4:5;cineP('me',W*.17,tY+th+s*18,s,1,{an:'cast',fr,swing:t>a.raise&&t<a.fly?(t-a.raise)/(a.fly-a.raise):-1});
+  // the mote
+  if(t>a.raise+.2&&t<a.hit+.5){const k=clamp((t-a.fly)/(a.hit-a.fly),0,1),mx=t<a.fly?mx0:mx0+(mx1-mx0)*k,dip=big?0:Math.sin(clamp((k-.4)/.2,0,1)*Math.PI)*s*10,my=(t<a.fly?my0:my0+(my1-my0)*k)+dip;
+    let r=big?s*9:s*2.2,al=1;if(t>a.hit){const f=(t-a.hit)/.5;al=1-f;r*=big?1+f*3:1-f}
+    g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(mx,my,0,mx,my,r*4);gr.addColorStop(0,hexA(big?'#ffffff':'#fff2c8',.9*al));gr.addColorStop(.3,hexA(big?'#9fe0ff':'#ffd98a',.5*al));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(mx,my,r*4,0,6.283);g.fill();
+    if(big&&t<a.hit){g.strokeStyle=hexA('#e8fbff',.8);g.lineWidth=2;for(let i=0;i<3;i++)rlZig(mx,my,mx+rnd(-40,40),my+rnd(-40,40),8,5)}
+    g.globalCompositeOperation='source-over'}
+  // benches of watchers in the foreground
+  const bY=H*.9;g.fillStyle='#1a1412';g.fillRect(0,bY,W,H-bY);const heads=Math.max(7,Math.floor(W/70));
+  for(let i=0;i<heads;i++){const hx=(i+.5)*W/heads,hy=bY-2+((i*7)%5),turn=t>a.mark?Math.sin(i*1.7)*3:0;g.fillStyle=i%3?'#120e0d':'#17110f';g.beginPath();g.ellipse(hx+turn,hy-s*10,s*7,s*8,0,0,6.283);g.fill();g.fillRect(hx-s*11,hy-s*4,s*22,H);}
+  // the stamp
+  if(t>a.stamp&&t<a.mark+.7){const k=t<a.mark?clamp((t-a.stamp)/(a.mark-a.stamp),0,1):1-clamp((t-a.mark-.2)/.5,0,1),sx=W*.5,sy=tY-H*.32*(1-k)-s*6;g.fillStyle='#4a3020';g.fillRect(sx-s*6,sy-s*24,s*12,s*18);g.fillStyle='#2b1c12';g.fillRect(sx-s*12,sy-s*7,s*24,s*7)}
+  if(t>a.mark){const k=clamp((t-a.mark)/.25,0,1),sc=1+(1-k)*1.4,cx=W*.5,cy=W>H?H*.2:H*.3,col=big?'#f2c46a':'#c8463c';g.save();g.translate(cx,cy);g.rotate(-.08);g.scale(sc,sc);g.globalAlpha=k;
+    const bw=Math.min(W*.62,360),bh=Math.min(H*.22,150);g.fillStyle='rgba(240,230,210,.92)';g.fillRect(-bw/2,-bh/2,bw,bh);g.strokeStyle=col;g.lineWidth=5;g.strokeRect(-bw/2+8,-bh/2+8,bw-16,bh-16);
+    g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.font=`700 ${Math.min(bh*.5,72)}px "Barlow Condensed",sans-serif`;g.fillText(C.rank,0,-bh*.1);g.font=`600 ${Math.min(bh*.15,18)}px "Barlow Condensed",sans-serif`;g.fillText(C.sub||'',0,bh*.3);g.restore()}
+  // reactions from the benches
+  const L=C.lines||[];g.textAlign='left';g.textBaseline='alphabetic';
+  for(let i=0;i<L.length;i++){const k=a.crowd+i*1.35;if(t<k)break;const last=i===L.length-1,age=t-k,al=clamp(age/.2,0,1)*(last||age<2.5?1:clamp(1-(age-2.5)/.3,0,1));if(al<=0)continue;
+    const left=i%2===0,mw=W*.44,fs=Math.min(16,W*.036);g.font=`500 ${fs}px Spectral,Georgia,serif`;const words=L[i][1].split(' '),ls=[];let ln='';for(const w of words){const tt=ln?ln+' '+w:w;if(g.measureText(tt).width>mw-20&&ln){ls.push(ln);ln=w}else ln=tt}ls.push(ln);
+    let tw=0;for(const l of ls)tw=Math.max(tw,g.measureText(l).width);g.font=`600 ${Math.min(12,W*.028)}px "Barlow Condensed",sans-serif`;tw=Math.min(mw-20,Math.max(tw,g.measureText(L[i][0]).width));
+    const pad=10,bw=tw+pad*2,bh=26+ls.length*(fs+4),bx=left?W*.04:W*.96-bw,by=bY-s*22-bh-(Math.floor(i/2)%2)*0,hx=bx+bw*(left?.3:.7);
+    g.globalAlpha=al;g.fillStyle='rgba(18,14,20,.92)';g.strokeStyle='rgba(232,220,196,.35)';g.lineWidth=1;g.beginPath();g.rect(bx,by,bw,bh);g.fill();g.stroke();g.beginPath();g.moveTo(hx-6,by+bh);g.lineTo(hx,by+bh+9);g.lineTo(hx+6,by+bh);g.fill();
+    g.fillStyle='#b9a98a';g.fillText(L[i][0],bx+pad,by+16);g.fillStyle='#efe6d4';g.font=`500 ${fs}px Spectral,Georgia,serif`;ls.forEach((l,j)=>g.fillText(l,bx+pad,by+20+(j+1)*(fs+4)));g.globalAlpha=1}
+  // captions
+  const cap=(C.caps||[]).map(c=>[a[c[0]]+c[1],c[2]]).filter(c=>t>=c[0]).pop();if(cap&&t<a.mark+.3){const al=clamp((t-cap[0])/.3,0,1);g.globalAlpha=al;g.fillStyle='rgba(6,5,8,.7)';g.fillRect(0,H*.06,W,46);g.fillStyle='#e8dcc4';g.textAlign='center';g.font=`italic ${Math.min(19,W*.042)}px Spectral,Georgia,serif`;g.fillText(cap[1],W/2,H*.06+29);g.globalAlpha=1}
+  g.restore();if(t<.6){g.fillStyle=`rgba(0,0,0,${1-t/.6})`;g.fillRect(0,0,W,H)}$('tapc').style.opacity=C.ready?1:0}
+const CINE={measure:{rank:'E-',sub:'PROJECTILE · NEGLIGIBLE',caps:[['raise',0,'Same mote. Same pace.'],['fly',1.3,'Halfway across, it dips, as if it has remembered something.'],['hit',0,'It touches the felt. It goes out.'],['stamp',0,'Quill breathes on the dry pad, and stamps.']],
+ lines:[['Ticket ninety-three','Was that the whole thing?'],['Somewhere at the back','My nan\'s kettle gives off more than that.'],['Ticket eighty-eight, not looking up','Bad luck, mate.'],['The girl in the borrowed coat','…forty-one Cistern Street. Forty-one Cistern Street…'],['Ticket ninety-two','Oh no. I\'m next.']]}};
 /* ================= GROWTH (private, quiet) ================= */
 let GR=null;
 function startGrowth(tier,done){GR={t:0,tier,done,ready:false,motes:[]};setMode('growth');au.music(null);au.sfx('awaken')}
@@ -16335,7 +19090,7 @@ function startJob(j){
   if(!j)return;
   const fight=()=>startBattle(Object.assign({},j,{name:j.name}),(won)=>{
     if(!won){toHub('The job went badly. Half pay for the trouble.');return}
-    const rw=j.reward||{};const first=!P.jd[j.id];bty('job');P.jd[j.id]=(P.jd[j.id]||0)+1;const gm=first?1:.6;
+    const rw=j.reward||{};const first=!P.jd[j.id];bty('job');P.jd[j.id]=(P.jd[j.id]||0)+1;const gm=(first?1:.6)*(P.rk?1+.05*rkIdx(P.rk):1);
     P.gold+=Math.round((rw.gold||0)*gm);const ups=gainXP(Math.round((rw.xp||0)*gm));save();
     const msg='Paid '+Math.round((rw.gold||0)*gm)+' coin · +'+Math.round((rw.xp||0)*gm)+' XP'+(ups.length?' · Level '+P.lv:'');
     if(first&&j.outro&&j.outro.length)playScript(j.outro,{kind:'job',bg:j.bg||'hub',done:()=>toHub(msg)});else toHub(msg);
@@ -16405,16 +19160,17 @@ function startBattle(q,onEnd,opt){
   // spells
   const SP=ASC.spells&&typeof ASC.spells.create==='function'?ASC.spells:FBS;
   try{B.S=SP.create(spellApi())}catch(e){console.warn('spells',e);B.S=FBS.create(spellApi())}
-  rlInit();B.kc={cd:0,max:0,cloakT:0,zt:0,arcs:[],scar:null};kitBtn();
+  rlInit();B.kc={cd:0,max:0,arcs:[],falls:[],eye:null,surT:0};kitBtn();
   for(const s of SPL()){const el=$('k_'+s.id);if(el)el.classList.toggle('locked',P.tier<s.tier)}
-  show('susp',!!B.witness);show('prot',!!B.prot);
-  {const rs=document.documentElement.style;rs.setProperty('--bars',((B.witness?1:0)+(B.prot?1:0))*40+'px');rs.setProperty('--bossh',(B.q.boss?44:0)+'px')}
+  if(B.witness&&rmKnown()){B.seen=1;B.known=1;P.flags['seen_'+B.witness]=1;P.flags['seen_'+B.q.id]=1}
+  show('susp',!!B.witness&&!B.known);show('prot',!!B.prot);
+  {const rs=document.documentElement.style;rs.setProperty('--bars',((B.witness&&!B.known?1:0)+(B.prot?1:0))*40+'px');rs.setProperty('--bossh',(B.q.boss?44:0)+'px')}
   if(B.witness){$('suspL').textContent=(B.witness==='crowd'?'The crowd':(CAST[B.witness]?fillN(CAST[B.witness].name):'Someone'))+' is watching';}
   if(B.prot)$('protL').textContent=fillN(CAST[B.prot.id].name);
   atkHeld=false;joy.id=null;Object.keys(_dc).forEach(k=>{if(k!=='box')delete _dc[k]});
   const tips=[];
   if(!P.seenTut){tips.push('Drag on the left side to move','Hold CAST. The motes find targets on their own.');P.seenTut=1}
-  if(B.witness&&!P.flags._seenWit){tips.push('Someone is watching. Skills draw attention. If the bar fills, they see what you can really do.');P.flags._seenWit=1}
+  if(B.known)tips.push(fillN(CAST[B.witness]?CAST[B.witness].name:'Everyone')+' has read your papers. No need to hold back.');else if(B.witness&&!P.flags._seenWit){tips.push('Someone is watching. Skills draw attention. If the bar fills, they see what you can really do.');P.flags._seenWit=1}
   if(mission==='hold')tips.push('Stay inside the circle. The clock only runs while you hold it.');
   if(mission==='escape')tips.push('Hold out until the way opens, then reach the exit.');
   if(mission==='protect'&&B.prot)tips.push('Keep '+fillN(CAST[B.prot.id].name)+' alive.');
@@ -16432,7 +19188,7 @@ function spellApi(){
     asp:()=>asOn(),
     castMul:()=>(1+.06*(B&&B.qk||0))*(B&&B.nasT>0?1.15:1),
     noBasic:()=>!!rlOn().teth,
-    cdRate:()=>B&&B.rl&&B.rl.ovT>0?3:1,
+    cdRate:()=>(B&&B.rl&&B.rl.ovT>0?3:1)*kitCd(),
     cdMul:()=>(1-GB().cdr/100)*(1-dmv('cdr',0)),
     atk:()=>atk()*dmv('patk',1),
     enemies:()=>B?B.live:[],
@@ -16535,7 +19291,7 @@ function hurtProt(dmg){const t=B.prot;if(!t||t.inv>0||B.ended)return;dmg=Math.ro
 function hurtT(t,dmg){if(t===B.prot)hurtProt(dmg);else hurt(dmg)}
 function asOn(){return (B&&B.witness&&!B.seen)?{}:(GB().as||{})}
 function hitEnemy(e,dmg,a,kb,crit){
-  if(e.hp<=0||e.spawnT>0)return;dmg*=rlMul(e)*asxMul(e);
+  if(e.hp<=0||e.spawnT>0)return;dmg*=rlMul(e)*asxMul(e)*kitMul();
   const ab=GB().ab||{};if(e&&e.boss&&GB().boss)dmg*=1+GB().boss/100;if(GB().dmg)dmg*=1+GB().dmg/100;if(ab.execute&&e.hp<e.max*.2)dmg*=3;if(ab.frenzy&&B.fz)dmg*=1+.06*B.fz;{const as=asOn();if(as.last&&B.p.hp<B.p.max*.5)dmg*=1.35;if(as.tally){dmg*=1+.03*(e.tl||0);e.tl=Math.min(10,(e.tl||0)+1)}}if(crit===undefined)crit=Math.random()<.12+GB().crit/100;dmg=Math.max(1,Math.round(dmg*(crit?1.8:1)*rnd(.92,1.08)));
   if(e.shOn>0){e.flash=.08;if(B.t-(e.shN||0)>.4){e.shN=B.t;addNum(e.x,e.y-e.r*1.6-14,UB.blocked,'#9fe6ff')}return}if(e.arm)dmg=Math.max(1,Math.round(dmg*.6));
   e.hp-=dmg;e.flash=.12;rlOnHit(e);asxOnHit(e);if(GB().leech&&B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+dmg*GB().leech/100);
@@ -16551,7 +19307,7 @@ function hitEnemy(e,dmg,a,kb,crit){
 function kill(e){
   if(e.aff&&e.aff.includes('volatile'))tele({k:'circle',x:e.x,y:e.y,r:80+e.r,max:.9,dmg:e.dmg*2.2,col:'#ffb14a'});
   e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);onKillFeel(e);au.sfx('enemyDie');
-  B.kills++;rlOnKill(e);asxOnKill(e);bkKill();if(B.witness&&!B.seen){const q=B.t-(B._lk||-9)<1;B._lk=B.t;suspAdd(q?6:3)}if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
+  B.kills++;rlOnKill(e);asxOnKill(e);kitKill(e);bkKill();if(B.witness&&!B.seen){const q=B.t-(B._lk||-9)<1;B._lk=B.t;suspAdd(q?6:3)}if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
   if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a'});
   if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):e.type;
     const dr=(ASC.loot.luckB=GB().luck+dmv('luck',0)+(B.q.depth?dmv('r',0)/2:0),ASC.loot.drops)(ty,e.boss?(B.q.tier||1):(e.tier||1),e.boss?'boss':(e.elite?'elite':'n'),e.boss?fillN(e.d.name||'Boss'):'');
@@ -16574,6 +19330,7 @@ function nearest(from,maxD,exclude){let best=null,bd=maxD||1e9;for(const e of B.
 /* --- input --- */
 function joyVec(){if(TR&&TR.mv)return TR.mv;if(joy.id==null)return{x:0,y:0,m:0};const dx=joy.x-joy.x0,dy=joy.y-joy.y0,m=Math.hypot(dx,dy),R=52;if(m<6)return{x:0,y:0,m:0};const k=Math.min(1,m/R);return{x:dx/m*k,y:dy/m*k,m:k}}
 cv.addEventListener('pointerdown',e=>{
+  if(mode==='cine'){if(CN){if(CN.ready){au.sfx('ui');cineEnd()}else cineSkip()}return}
   if(mode==='growth'){if(GR&&GR.ready){au.sfx('ui');const d=GR.done;GR=null;d&&d()}return}
   if(mode==='scene'){tapScene();return}
   if(mode!=='battle'||!B||B.paused)return;
@@ -16601,6 +19358,7 @@ addEventListener('keydown',e=>{
     if(k==='p')usePotion();if(e.key==='Escape')pause(!(B&&B.paused));
     if(k===' ')e.preventDefault();}
   else if(mode==='scene'&&(e.key===' '||e.key==='Enter')){if(SC&&SC.wait==='card')$('card').click();else tapScene()}
+  else if(mode==='cine'&&(e.key===' '||e.key==='Enter')&&CN){if(CN.ready)cineEnd();else cineSkip()}
   else if(mode==='growth'&&(e.key===' '||e.key==='Enter')&&GR&&GR.ready){const d=GR.done;GR=null;d&&d()}
 });
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false;const k=e.key.toLowerCase();if(k===' '||k==='j')atkHeld=false});
@@ -17384,6 +20142,7 @@ function loop(now){
     else if(mode==='hub')drawHub();
     else if(mode==='scene'&&SC){updateScene(dt);drawScene()}
     else if(mode==='growth'&&GR){updateGrowth(dt);drawGrowth()}
+    else if(mode==='cine'&&CN){updateCine(dt);drawCine()}
     else if(mode==='battle'&&B){updateBattle(dt);if(B)drawBattle()}
     if(mode==='trailer'&&TR)drawTitle();
     if(TR){updTrailer(dt);if(TR)drawTrailer()}
@@ -17393,7 +20152,7 @@ function loop(now){
 toTitle();
 requestAnimationFrame(loop);
 ASC.dbg={get P(){return P},spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
-  next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}}};
+  next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}else if(mode==='cine'&&CN)cineEnd()},trueRank,rmRun,rmSheet,rmOpen,cine:k=>{startCine(CINE[k]||k,()=>setMode('hub'))},cn:()=>CN&&{t:CN.t,ready:CN.ready}};
 })();
 
 

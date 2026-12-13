@@ -19099,7 +19099,7 @@ function cineEnd(){const d=CN&&CN.done;CN=null;d&&d()}
 function cineTL(){const big=!!CN.big,mv=big?1.1:CN.show?1.5:3;const a={raise:.9,fly:1.5,hit:1.5+mv};a.stamp=a.hit+(big?1.6:1.1);a.mark=a.stamp+.45;a.crowd=a.mark+1.3;a.end=a.crowd+(CN.lines||[]).length*1.35+.9;return a}
 function cineSkip(){const a=cineTL(),t=CN.t;const ks=[a.fly,a.hit,a.stamp,a.mark,a.crowd];for(const k of ks)if(t<k-.05){CN.t=k;return}const L=(CN.lines||[]).length;for(let i=0;i<L;i++){const k=a.crowd+i*1.35+.05;if(t<k){CN.t=k;return}}CN.t=a.end;CN.ready=true}
 function updateCine(dt){const a=cineTL(),p=CN.t;CN.t+=dt;const t=CN.t;if(CN.shk>0)CN.shk-=dt;
-  if(p<a.raise&&t>=a.raise&&CN.show)au.sfx('sigil');if(p<a.fly&&t>=a.fly&&CN.show)au.sfx(CN.show==='comet'?'dash':CN.show==='aegis'?'halo':'blink');if(CN.show==='blade'&&p<a.fly+.9&&t>=a.fly+.9)au.sfx('streak');if(p<a.hit&&t>=a.hit){if(CN.big||CN.show){CN.shk=CN.show?.45:.6;au.sfx(CN.show==='blade'?'tslam':'explode')}else au.sfx('mote')}
+  if(p<a.raise&&t>=a.raise&&CN.show)au.sfx('sigil');if(p<a.fly&&t>=a.fly&&CN.show)au.sfx(CN.show==='comet'?'dash':CN.show==='aegis'?'halo':'blink');if(CN.show==='blade'&&p<a.fly+.9&&t>=a.fly+.9)au.sfx('streak');if(p<a.hit&&t>=a.hit){if(CN.big||CN.show){CN.shk=CN.show==='blade'?.75:CN.show?.45:.6;au.sfx(CN.show==='blade'?'tslam':'explode')}else au.sfx('mote')}
   if(p<a.mark&&t>=a.mark){CN.shk=Math.max(CN.shk,CN.big?.5:.25);au.sfx(CN.big?'rankup':'slam')}
   const L=CN.lines||[];for(let i=0;i<L.length;i++){const k=a.crowd+i*1.35;if(p<k&&t>=k)au.sfx('text')}
   if(t>=a.end)CN.ready=true}
@@ -19112,8 +19112,8 @@ function drawCine(){const C=CN,t=C.t,a=cineTL(),big=!!C.big;g.save();
   cineP('quill',W*.5,tY+th+s*12,s*.95,0,{talk:t>a.mark&&t<a.mark+.9});
   // table, felt, plates
   g.fillStyle='#3b2a1d';g.fillRect(tX0,tY,tX1-tX0,th);g.fillStyle='#5a4130';g.fillRect(tX0,tY,tX1-tX0,4);g.fillStyle='#2c1f15';g.fillRect(tX0+W*.18,tY+th,tX1-tX0-W*.18,H*.1);g.fillStyle='#3a2a1c';for(let i=0;i<4;i++)g.fillRect(tX0+W*.2+i*(tX1-tX0-W*.22)/4,tY+th+H*.015,(tX1-tX0-W*.22)/4-10,H*.07);g.fillStyle='#24180f';g.fillRect(tX0+10,tY+th,8,H*.1);
-  const fx=W*.84,fw=Math.max(46,W*.1),fh=H*.22,fyT=tY-fh;g.fillStyle='#1f4a2c';g.fillRect(fx-fw/2,fyT,fw,fh);g.strokeStyle='#6b4a2a';g.lineWidth=4;g.strokeRect(fx-fw/2,fyT,fw,fh);
-  g.fillStyle='rgba(10,10,8,.35)';for(let i=0;i<14;i++){const rx=fx-fw/2+((i*37)%100)/100*fw,ry=fyT+((i*53)%100)/100*fh;g.beginPath();g.arc(rx,ry,2+(i%3)*2,0,6.283);g.fill()}
+  const fx=W*.84,fw=Math.max(46,W*.1),fh=H*.22,fyT=tY-fh;if(!(C.show==='blade'&&t>a.hit+.06)){g.fillStyle='#1f4a2c';g.fillRect(fx-fw/2,fyT,fw,fh);g.strokeStyle='#6b4a2a';g.lineWidth=4;g.strokeRect(fx-fw/2,fyT,fw,fh);
+  g.fillStyle='rgba(10,10,8,.35)';for(let i=0;i<14;i++){const rx=fx-fw/2+((i*37)%100)/100*fw,ry=fyT+((i*53)%100)/100*fh;g.beginPath();g.arc(rx,ry,2+(i%3)*2,0,6.283);g.fill()}}
   for(let i=0;i<4;i++){const px=W*.33+i*W*.055,glow=t>a.raise&&t<a.hit?.5+.5*Math.sin(T*10+i):0;g.fillStyle='#b08a3e';g.fillRect(px-12,tY-5,24,6);if(glow||big&&t>a.fly){g.fillStyle=hexA(big?'#fff1b0':'#ffe39a',(big?.8:.35)*(glow||1));g.fillRect(px-14,tY-8,28,4)}}
   // the scorch a big mote leaves
   const mx0=W*.24,my0=tY-s*34,mx1=fx-fw*.1,my1=fyT+fh*.45;
@@ -19147,6 +19147,28 @@ function drawCine(){const C=CN,t=C.t,a=cineTL(),big=!!C.big;g.save();
   // captions
   const cap=(C.caps||[]).map(c=>[a[c[0]]+c[1],c[2]]).filter(c=>t>=c[0]).pop();if(cap&&t<a.mark+.3){const al=clamp((t-cap[0])/.3,0,1);g.globalAlpha=al;g.fillStyle='rgba(6,5,8,.7)';g.fillRect(0,H*.06,W,46);g.fillStyle='#e8dcc4';g.textAlign='center';g.font=`italic ${Math.min(19,W*.042)}px Spectral,Georgia,serif`;g.fillText(cap[1],W/2,H*.06+29);g.globalAlpha=1}
   g.restore();if(t<.6){g.fillStyle=`rgba(0,0,0,${1-t/.6})`;g.fillRect(0,0,W,H)}$('tapc').style.opacity=C.ready?1:0}
+/* the felt board does not survive the sword: it splits along the X, the pieces go, a stump is left */
+function cineBreak(h,s,fx,fw,fh,fyT,hr){const h2=Math.max(0,h-.06),G=s*300,cy=fyT+fh/2,L=fx-fw/2,R=fx+fw/2,B=fyT+fh,C=[fx,cy],hot=Math.max(0,1-h/1.4),ember=Math.max(0,1-h/3.2);
+  g.save();g.globalCompositeOperation='source-over';
+  // dust rises off the table
+  for(let i=0;i<7;i++){const k=h/2.6;if(k>=1)break;const px=fx+(hr(i+200)-.5)*fw*2.4+h*s*14*(hr(i+210)-.3),py=B-s*6-h*s*(8+14*hr(i+220)),r=s*(8+10*hr(i+230))*(1+h*1.4),gr=g.createRadialGradient(px,py,0,px,py,r);gr.addColorStop(0,`rgba(150,140,125,${.32*(1-k)})`);gr.addColorStop(1,'rgba(150,140,125,0)');g.fillStyle=gr;g.beginPath();g.arc(px,py,r,0,6.283);g.fill()}
+  // the stump: a jagged bit of frame left standing
+  const sh=fh*.11;g.fillStyle='#1f4a2c';g.beginPath();g.moveTo(L,B);g.lineTo(L,B-sh);g.lineTo(L+fw*.22,B-sh*.45);g.lineTo(L+fw*.4,B-sh*1.1);g.lineTo(L+fw*.62,B-sh*.3);g.lineTo(L+fw*.8,B-sh*.8);g.lineTo(R,B-sh*.5);g.lineTo(R,B);g.closePath();g.fill();
+  g.strokeStyle='#6b4a2a';g.lineWidth=4;g.beginPath();g.moveTo(L,B-sh);g.lineTo(L,B);g.lineTo(R,B);g.lineTo(R,B-sh*.5);g.stroke();
+  g.strokeStyle=hot>.25?hexA('#bfeaff',hot):hexA('#ff9a40',.8*ember);g.lineWidth=2;g.beginPath();g.moveTo(L,B-sh);g.lineTo(L+fw*.22,B-sh*.45);g.lineTo(L+fw*.4,B-sh*1.1);g.lineTo(L+fw*.62,B-sh*.3);g.lineTo(L+fw*.8,B-sh*.8);g.lineTo(R,B-sh*.5);g.stroke();
+  if(ember>0){g.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const px=L+fw*(.1+.2*i),py=B-sh*.6-((h*s*20+i*13)%(s*26)),a2=ember*(1-((h*s*20+i*13)%(s*26))/(s*26));g.fillStyle=hexA('#ffb060',a2*.9);g.fillRect(px+Math.sin(h*4+i)*3,py,2,2)}g.globalCompositeOperation='source-over'}
+  // four big pieces, cut along the X
+  const top=B-sh,cs=[[L,fyT],[R,fyT],[R,top],[L,top]],cc=[fx,(fyT+top)/2],V=[[.45,-.9,4.2],[1.25,-.35,-6.5],[.7,.1,3],[.25,-.55,-5.2]];
+  for(let q=0;q<4;q++){const a1=cs[q],b1=cs[(q+1)%4],gx=(a1[0]+b1[0]+cc[0])/3,gy=(a1[1]+b1[1]+cc[1])/3,v=V[q],px=gx+v[0]*s*150*h2,py=gy+v[1]*s*150*h2+.5*G*h2*h2,rot=v[2]*h2;if(py>H+fh)continue;
+    g.save();g.translate(px,py);g.rotate(rot);const P=[[a1[0]-gx,a1[1]-gy],[b1[0]-gx,b1[1]-gy],[cc[0]-gx,cc[1]-gy]];
+    g.fillStyle='#1f4a2c';g.beginPath();g.moveTo(P[0][0],P[0][1]);g.lineTo(P[1][0],P[1][1]);g.lineTo(P[2][0],P[2][1]);g.closePath();g.fill();
+    g.fillStyle='rgba(10,10,8,.35)';g.beginPath();g.arc((P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3,3,0,6.283);g.fill();
+    g.strokeStyle='#6b4a2a';g.lineWidth=4;g.beginPath();g.moveTo(P[0][0],P[0][1]);g.lineTo(P[1][0],P[1][1]);g.stroke();
+    g.strokeStyle=hot>.25?hexA('#dff6ff',hot):hexA('#ff9a40',.7*ember);g.lineWidth=2.5;g.beginPath();g.moveTo(P[1][0],P[1][1]);g.lineTo(P[2][0],P[2][1]);g.lineTo(P[0][0],P[0][1]);g.stroke();g.restore()}
+  // shards
+  for(let i=0;i<26;i++){const ox=L+fw*hr(i+300),oy=fyT+(top-fyT)*hr(i+310),dx=ox-C[0],dy=oy-C[1],dl=Math.hypot(dx,dy)||1,sp=s*(90+220*hr(i+320)),vx=dx/dl*sp*.6+s*120*hr(i+330),vy=dy/dl*sp*.6-s*80*hr(i+340),px=ox+vx*h2,py=oy+vy*h2+.5*G*h2*h2,z=s*(1.2+2.6*hr(i+350));if(py>H+20)continue;
+    g.save();g.translate(px,py);g.rotate(h2*(hr(i+360)-.5)*22);g.fillStyle=i%5===0?'#6b4a2a':i%7===0&&hot>.4?hexA('#dff6ff',hot):'#24502f';g.beginPath();g.moveTo(-z,-z*.6);g.lineTo(z,-z*.2);g.lineTo(-z*.2,z);g.closePath();g.fill();g.restore()}
+  g.restore()}
 /* the sword reveal on the measuring stage: circles fold into the hand, the sword forms, lightning climbs it, one swing, the wave splits the felt */
 function cineBlade(t,a,s,sum,end,rx,feet,mx0,my0,mx1,my1,fx,fw,fh,fyT){const d=t-a.fly,hr=i=>{const v=Math.sin(i*127.1+11.7)*43758.5453;return v-Math.floor(v)},A=Math.atan2(my1-my0,mx1-mx0),PI2=Math.PI/2,lerp=(x,y,f)=>x+(y-x)*f,eo=f=>1-Math.pow(1-f,3),SW=.9,WL=1.0,cy=fyT+fh*.5;
   if(t>a.raise&&end>0){
@@ -19176,14 +19198,15 @@ function cineBlade(t,a,s,sum,end,rx,feet,mx0,my0,mx1,my1,fx,fw,fh,fyT){const d=t
       g.strokeStyle=hexA('#ffffff',.85);g.lineWidth=1.6;for(let n=0;n<2;n++){const ra=A+PI2*(n?1:-1)+rnd(-.5,.5);rlZig(wx,wy,wx+Math.cos(ra)*s*rnd(14,26),wy+Math.sin(ra)*s*rnd(14,26),5,5)}
       for(let i=0;i<20;i++){const u=hr(i)*e,age=e-u;if(age>.3)continue;const [px,py]=P2(u),o=(hr(i+30)-.5)*s*22,dr=age*s*30;g.fillStyle=hexA(i%4?'#9fe0ff':'#ffffff',1-age/.3);g.fillRect(px-Math.sin(A)*o-1.5,py+Math.cos(A)*o+dr-1.5,3,3)}}}
   // 5 · the hit: flash, burst, an X through the felt, the cut stays
-  if(t>a.hit){const h=t-a.hit,X1=[fx-fw*.42,fyT+fh*.1,fx+fw*.42,fyT+fh*.9],X2=[fx+fw*.42,fyT+fh*.1,fx-fw*.42,fyT+fh*.9];
+  if(t>a.hit){const h=t-a.hit;cineBreak(h,s,fx,fw,fh,fyT,hr);
+    if(h<.35){const f=h/.35,wx=mx1+f*W*.5;vfxDraw('sl',1,2,wx,my1+f*s*6,A-PI2,s*.95*(1+f*.4),1-f)}
     if(h<.25){g.fillStyle=hexA('#dff6ff',.32*(1-h/.25));g.fillRect(-60,-60,W+120,H+120)}
     if(h<.5){const k3=1-h/.5;vfxDraw('rad',0,(h*28|0)%2,mx1,my1,1.1,s*.32*(1+h*2.2),k3);vfxDraw('rad',0,((h*28|0)+1)%2,mx1,my1,2.4,s*.24*(1+h*2.6),k3*.8)}
     if(h<.45){const f=h/.45,fr=f*6,sc=fh/150*1.15;vfxDraw('sl',4,fr,fx,cy,-.42,sc,1.3*(1-f*.6));vfxDraw('sl',4,Math.max(0,fr-.8),fx,cy,.42,sc,1.3*(1-f*.6),1)}
     if(h<.4){const f=h/.4,R=s*14+f*W*.45;g.strokeStyle=hexA('#bfeaff',.8*(1-f));g.lineWidth=3*(1-f)+1;g.beginPath();g.ellipse(mx1,my1,R,R*.55,0,0,6.283);g.stroke()}
     if(h<.9)for(let i=0;i<28;i++){const an=Math.PI+(hr(i)-.5)*3.6,v=s*(50+150*hr(i+60)),px=mx1+Math.cos(an)*v*h,py=my1+Math.sin(an)*v*h+s*90*h*h,al=1-h/.9;g.strokeStyle=hexA(i%3?'#9fe0ff':'#ffffff',al);g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(px-Math.cos(an)*6,py-Math.sin(an)*6-s*4*h);g.stroke()}
-    g.save();g.globalCompositeOperation='source-over';g.strokeStyle='rgba(8,12,10,.9)';g.lineWidth=5;g.lineCap='round';for(const L of [X1,X2]){g.beginPath();g.moveTo(L[0],L[1]);g.lineTo(L[2],L[3]);g.stroke()}g.restore();
-    const hot=Math.max(0,1-h/1.6),warm=Math.max(.25,1-h/3);for(const L of [X1,X2]){g.strokeStyle=hexA(hot>.3?'#bfeaff':'#ffb060',.7*warm);g.lineWidth=4;g.beginPath();g.moveTo(L[0],L[1]);g.lineTo(L[2],L[3]);g.stroke();g.strokeStyle=hexA('#ffffff',hot);g.lineWidth=1.6;g.stroke()}}}
+}}
+
 function cineShow(){const k=KITK.indexOf(P&&P.kit)>=0?P.kit:'blade';const fly={blade:'Two circles of light turn at his hand, and a sword comes out of them.',aegis:'Four shields of light come up around him and start to turn.',comet:'He jumps. He goes up a lot higher than a person should.'}[k];
   return {rank:'E-',sub:'PROJECTILE · NEGLIGIBLE',show:k,caps:[['raise',0,'He does not send the mote.'],['fly',0,fly],['hit',0,'The plates hum, then go quiet. They only know how to read motes.'],['stamp',0,'Quill looks at the felt for a long time. Then he stamps anyway.']],
    lines:[['Ticket ninety-three','That wasn\'t a mote.'],['Somewhere at the back','Is that allowed? Is anyone going to say if that\'s allowed?'],['Ticket eighty-eight','I got a D for lighting a candle.'],['The girl in the borrowed coat','…forty-one Cistern Street. Forty-one…'],['Proctor Quill','The plates read motes, Mr Vey. Only motes. Sit down.']]}}

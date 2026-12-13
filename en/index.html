@@ -18757,24 +18757,39 @@ function kitDense(r){let best=null,bn=-1e9;for(const e of B.live){if(e.hp<=0)con
 function kitNew(){return {cd:0,max:0,arcs:[],sl:null,waves:[],aeT:0,sh:0,leap:null,crater:null,lift:0}}
 function kitAim(){const p=B.p;let dx=B.mvX||0,dy=B.mvY||0;const n=nearest(p,520);if(n){dx=n.x-p.x;dy=n.y-p.y}else if(Math.hypot(dx,dy)<.2){dx=Math.cos(p.face||0);dy=Math.sin(p.face||0)}return Math.atan2(dy,dx)}
 function kitChain(e,n,dmg){const K=B.kc;let from=e;const hit=new Set([e]);for(let i=0;i<n;i++){let best=null,bd=230;for(const o of B.live){if(o.hp<=0||hit.has(o))continue;const d=Math.hypot(o.x-from.x,o.y-from.y);if(d<bd){bd=d;best=o}}if(!best)break;hit.add(best);K.arcs.push({x0:from.x,y0:from.y-from.r,x:best.x,y:best.y-best.r,t:.18});hitEnemy(best,dmg,Math.atan2(best.y-from.y,best.x-from.x),30,false);from=best}}
-function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return;if(!B.kc||B.kc.falls)B.kc=kitNew();const K=B.kc;if(K.cd>0||K.leap||K.sl){au.sfx('deny');return}
+function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return;if(!B.kc||B.kc.falls)B.kc=kitNew();const K=B.kc;if(K.cd>0||K.leap||K.sw){au.sfx('deny');return}
   const p=B.p,k=P.kit,tr=P.tier||0;K.cd=KITCD[k]*(1-Math.min(.3,tr*.025))*(1-GB().cdr/100)*(1-dmv('cdr',0));K.max=K.cd;
-  if(k==='blade'){const a=kitAim();const n=nearest(p,240);const lu=n?Math.max(0,Math.min(200,Math.hypot(n.x-p.x,n.y-p.y)-50)):60;const x0=p.x,y0=p.y;p.x=clamp(p.x+Math.cos(a)*lu,40,AW-40);p.y=clamp(p.y+Math.sin(a)*lu,60,AH-30);p.inv=Math.max(p.inv||0,.35);kitFx(x0,y0-26,'#9fe0ff',10,200);
-    for(const e of B.live.slice()){if(e.hp<=0)continue;if(segDist(e.x,e.y,x0,y0,p.x,p.y)<40+e.r)hitEnemy(e,kitPow()*1.2,a,60)}K.dash={x0,y0,x1:p.x,y1:p.y,t:.25};K.sl={a,t:.2,n:0,max:3+(tr>=5?1:0)};const hx=Math.cos(a)*22,hy=-30+Math.sin(a)*22;kitCirc({follow:1,dx:hx,dy:hy,r0:70,r1:14,l:.38,spd:9,col:'#9fe0ff'});kitCirc({follow:1,dx:hx,dy:hy,r0:10,r1:58,l:.42,spd:-7,col:'#e8fbff'});kitCirc({follow:1,dx:0,dy:0,r0:40,r1:95,l:.5,spd:3,fl:.38,col:'#5fc8ff',a:.7});au.sfx('blink');au.sfx('sigil')}
+  if(k==='blade'){const a=kitAim();const n=nearest(p,240);const lu=n?Math.max(0,Math.min(200,Math.hypot(n.x-p.x,n.y-p.y)-55)):50;const x0=p.x,y0=p.y,x1=clamp(p.x+Math.cos(a)*lu,40,AW-40),y1=clamp(p.y+Math.sin(a)*lu,60,AH-30);p.inv=Math.max(p.inv||0,.45);kitFx(x0,y0-26,'#9fe0ff',10,200);
+    for(const e of B.live.slice()){if(e.hp<=0)continue;if(segDist(e.x,e.y,x0,y0,x1,y1)<40+e.r)hitEnemy(e,kitPow()*1.2,a,60)}K.glide={x0,y0,x1,y1,t:0,l:.16};K.dash={x0,y0,x1,y1,t:.3};
+    K.sw={a,ang:a-2.2,from:a-2.2,to:a-1.5,ph:'sum',t:0,l:.2,len:0,dir:1,n:0,max:3+(tr>=5?1:0),hist:[],hit:false,big:false,al:1};const hx=Math.cos(a)*22,hy=-30+Math.sin(a)*22;kitCirc({follow:1,dx:hx,dy:hy,r0:70,r1:14,l:.38,spd:9,col:'#9fe0ff'});kitCirc({follow:1,dx:hx,dy:hy,r0:10,r1:58,l:.42,spd:-7,col:'#e8fbff'});kitCirc({follow:1,dx:0,dy:0,r0:40,r1:95,l:.5,spd:3,fl:.38,col:'#5fc8ff',a:.7});au.sfx('blink');au.sfx('sigil')}
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
   bty('skill');rlOnCast();asxOnCast();suspAdd(28);bkSkill(1)}
-function kitSlash(K){const p=B.p,S=K.sl,big=S.n===S.max-1,a=S.a+(S.n%2?-.15:.15),D=kitPow();
-  for(const e of B.live.slice()){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<(big?210:180)+e.r&&Math.abs(da)<1.35){hitEnemy(e,D*(big?2.6:1.7),a,big?220:90);kitFx(e.x,e.y-e.r,big?'#ffffff':'#bfeaff',big?8:4,260);e.stun=Math.max(e.stun||0,big?.6:.25);if(big)kitChain(e,3,D*.8)}}
-  K.waves.push({x:p.x+Math.cos(a)*40,y:p.y-24+Math.sin(a)*40,a,v:950,d:0,max:540,w:big?120:85,hit:new Set(),big,dir:S.n%2?-1:1});
-  K.swing={a,dir:S.n%2?-1:1,t:.16,big};p.x=clamp(p.x+Math.cos(a)*30,40,AW-40);p.y=clamp(p.y+Math.sin(a)*30,60,AH-30);
-  B.shake=Math.max(B.shake,big?.4:.18);B.hitstop=Math.max(B.hitstop,big?.06:.025);au.sfx(big?'tslam':'slash');au.sfx('bolt')}
+function kitSlash(K,a,big,spin){const p=B.p,D=kitPow();
+  for(const e of B.live.slice()){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<(big?215:180)+e.r&&(spin||Math.abs(da)<1.4)){hitEnemy(e,D*(big?2.6:1.7),Math.atan2(dy,dx),big?240:90);kitFx(e.x,e.y-e.r,big?'#ffffff':'#bfeaff',big?8:4,260);e.stun=Math.max(e.stun||0,big?.6:.25);if(big)kitChain(e,3,D*.8)}}
+  if(spin){for(let i=0;i<6;i++){const b=a+i*1.047;K.waves.push({x:p.x+Math.cos(b)*40,y:p.y-24+Math.sin(b)*40,a:b,v:800,d:0,max:380,w:105,hit:new Set(),big:true})}}
+  else K.waves.push({x:p.x+Math.cos(a)*40,y:p.y-24+Math.sin(a)*40,a,v:950,d:0,max:540,w:big?120:85,hit:new Set(),big});
+  B.shake=Math.max(B.shake,big?.45:.16);B.hitstop=Math.max(B.hitstop,big?.06:.02);if(big)K.flash=.12;au.sfx(big?'tslam':'slash');au.sfx('bolt')}
+function kitSwTick(K,dt){const S=K.sw,p=B.p;S.t+=dt;const f=Math.min(1,S.t/S.l);
+  const ease=S.ph==='swing'?(f<.18?-.06*Math.sin(f/.18*Math.PI):1-Math.pow(1-(f-.18)/.82,3)):1-Math.pow(1-f,3);
+  S.ang=S.from+(S.to-S.from)*ease;
+  if(S.ph==='sum')S.len=110*(1-Math.pow(1-f,2));
+  if(S.ph==='swing'&&!S.hit&&f>=.42){S.hit=true;kitSlash(K,S.a,S.big,S.big)}
+  if(S.ph==='out'){S.al=1-f;S.len=110*(1-.3*f)}
+  S.hist.push({a:S.ang,t:0});for(const h of S.hist)h.t+=dt;S.hist=S.hist.filter(h=>h.t<.11);
+  if(f>=1){if(S.ph==='out'){K.sw=null;return}
+    if(S.ph==='swing'){S.n++;if(S.n>=S.max){S.ph='out';S.t=0;S.l=.22;S.from=S.to=S.ang;return}S.ph='hold';S.t=0;S.l=.05;S.from=S.to=S.ang;return}
+    // start the next swing (summon or hold finished)
+    const big=S.n===S.max-1;S.big=big;S.hit=false;S.ph='swing';S.t=0;S.dir=S.n%2?-1:1;
+    const n=nearest(p,320);if(n)S.a=Math.atan2(n.y-p.y,n.x-p.x);S.from=S.ang;
+    if(big){S.to=S.from+S.dir*6.283*1.08;S.l=.34}else{S.to=S.a+1.45*S.dir;S.l=.17}
+    const st=big?36:22,x1=clamp(p.x+Math.cos(S.a)*st,40,AW-40),y1=clamp(p.y+Math.sin(S.a)*st,60,AH-30);K.glide={x0:p.x,y0:p.y,x1,y1,t:0,l:.12}}}
 function kitTick(dt){const K=B&&B.kc;if(!K||K.falls)return;const cr=B.rl&&B.rl.ovT>0?3:1;if(K.cd>0)K.cd-=dt*cr;const p=B.p,D=kitPow();
   for(let i=K.arcs.length-1;i>=0;i--){K.arcs[i].t-=dt;if(K.arcs[i].t<=0)K.arcs.splice(i,1)}
   if(K.flash>0)K.flash-=dt;if(K.circ){for(const c of K.circ)c.t+=dt;K.circ=K.circ.filter(c=>c.t<c.l)}if(K.bfx){for(const b of K.bfx)b.t-=dt;K.bfx=K.bfx.filter(b=>b.t>0)}if(K.fly){for(const f of K.fly){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=dt*14}K.fly=K.fly.filter(f=>f.t>0);if(!K.fly.length)K.fly=null}
-  if(K.dash){K.dash.t-=dt;if(K.dash.t<=0)K.dash=null}if(K.swing){K.swing.t-=dt;if(K.swing.t<=0)K.swing=null}
-  if(K.sl){K.sl.t-=dt;if(K.sl.t<=0){kitSlash(K);K.sl.n++;K.sl.t=.17;if(K.sl.n>=K.sl.max)K.sl=null}}
+  if(K.dash){K.dash.t-=dt;if(K.dash.t<=0)K.dash=null}if(K.glide){const G=K.glide;G.t+=dt;const f=Math.min(1,G.t/G.l),e2=1-Math.pow(1-f,3);p.x=G.x0+(G.x1-G.x0)*e2;p.y=G.y0+(G.y1-G.y0)*e2;p.vx=p.vy=0;if(f>=1)K.glide=null}
+  if(K.sw)kitSwTick(K,dt);
   for(let i=K.waves.length-1;i>=0;i--){const w=K.waves[i],s=w.v*dt;w.x+=Math.cos(w.a)*s;w.y+=Math.sin(w.a)*s;w.d+=s;
     for(const e of B.live.slice()){if(e.hp<=0||w.hit.has(e))continue;if(Math.hypot(e.x-w.x,e.y-24-w.y+24)<w.w*.55+e.r){w.hit.add(e);hitEnemy(e,D*(w.big?1.6:1.0),w.a,70);if(Math.random()<.5||w.big)kitChain(e,2,D*.5)}}
     if(w.d>=w.max||w.x<-50||w.x>AW+50||w.y<-50||w.y>AH+50)K.waves.splice(i,1)}
@@ -18793,13 +18808,14 @@ function kitCd(){return 1}
 function kitKill(e){}
 function kitLift(){return B&&B.kc&&B.kc.lift||0}
 function kitFx(x,y,col,n,sp){for(let i=0;i<n&&B.fx.length<320;i++){const a=rnd(0,6.283),s=rnd(sp*.4,sp);B.fx.push({k:'p',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.25,.55),m:.55,col,s:rnd(1.5,3.5)})}}
-function kitBlade(hx,hy,ba,len,al){const c=Math.cos(ba),s=Math.sin(ba),nx=-s,ny=c,tx=hx+c*len,ty=hy+s*len;
-  // glow body
-  for(const [w,col,a] of [[30,'#1a5cff',.25],[17,'#3aa8ff',.45],[9,'#bfeaff',.85]]){g.fillStyle=hexA(col,a*al);g.beginPath();g.moveTo(hx+nx*w*.5,hy+ny*w*.5);g.lineTo(tx+c*w*.6,ty+s*w*.6);g.lineTo(hx-nx*w*.5,hy-ny*w*.5);g.closePath();g.fill()}
-  g.fillStyle=hexA('#ffffff',al);g.beginPath();g.moveTo(hx+nx*2.2,hy+ny*2.2);g.lineTo(tx,ty);g.lineTo(hx-nx*2.2,hy-ny*2.2);g.closePath();g.fill();
-  // guard and grip
-  g.strokeStyle=hexA('#ffe9a8',al);g.lineWidth=3;g.beginPath();g.moveTo(hx+nx*9,hy+ny*9);g.lineTo(hx-nx*9,hy-ny*9);g.stroke();
-  g.strokeStyle=hexA('#e8fbff',.85*al);g.lineWidth=1.4;rlZig(hx,hy,tx,ty,7,8);if(Math.random()<.5)rlZig(hx+c*len*.4,hy+s*len*.4,hx+c*len*.4+nx*rnd(-28,28)+c*20,hy+s*len*.4+ny*rnd(-28,28)+s*20,5,4)}
+function kitBlade(hx,hy,ba,len,al){if(len<4||al<=0)return;const c=Math.cos(ba),s=Math.sin(ba),nx=-s,ny=c,P=(d,w)=>[hx+c*d+nx*w,hy+s*d+ny*w];
+  const shape=(w,ex)=>{const b0=10,tipS=len*.82;const q=[P(b0-ex,w),P(tipS,w),P(len+ex*1.2,0),P(tipS,-w),P(b0-ex,-w)];g.beginPath();g.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length;i++)g.lineTo(q[i][0],q[i][1]);g.closePath()};
+  for(const [w,ex,col,a] of [[16,10,'#1a5cff',.16],[10,6,'#3aa8ff',.3],[6,2,'#8fd8ff',.65]]){g.fillStyle=hexA(col,a*al);shape(w,ex);g.fill()}
+  g.fillStyle=hexA('#eaf8ff',.95*al);shape(3.6,0);g.fill();g.strokeStyle=hexA('#ffffff',al);g.lineWidth=1.2;g.beginPath();const f0=P(12,0),f1=P(len*.8,0);g.moveTo(f0[0],f0[1]);g.lineTo(f1[0],f1[1]);g.stroke();
+  // guard, grip, pommel
+  const ga=P(9,-11),gb=P(9,11);g.strokeStyle=hexA('#ffe9a8',al);g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.moveTo(ga[0],ga[1]);g.lineTo(gb[0],gb[1]);g.stroke();
+  const h0=P(-9,0),h1=P(8,0);g.strokeStyle=hexA('#9fe0ff',.8*al);g.lineWidth=3;g.beginPath();g.moveTo(h0[0],h0[1]);g.lineTo(h1[0],h1[1]);g.stroke();g.fillStyle=hexA('#ffe9a8',al);g.beginPath();g.arc(h0[0],h0[1],2.6,0,6.283);g.fill();
+  if(Math.random()<.35){const d=rnd(20,len*.8),a0=P(d,0);g.strokeStyle=hexA('#e8fbff',.8*al);g.lineWidth=1.2;rlZig(a0[0],a0[1],a0[0]+nx*rnd(-24,24)+c*rnd(4,16),a0[1]+ny*rnd(-24,24)+s*rnd(4,16),4,3)}}
 function kitRune(x,y,r,rot,col,al,fl){if(al<=0||r<2)return;g.save();g.translate(x,y);g.scale(1,fl);g.rotate(rot);g.strokeStyle=hexA(col,al);
   g.lineWidth=2.2;g.beginPath();g.arc(0,0,r,0,6.283);g.stroke();g.lineWidth=1.2;g.beginPath();g.arc(0,0,r*.82,0,6.283);g.stroke();g.beginPath();g.arc(0,0,r*.38,0,6.283);g.stroke();
   for(let i=0;i<16;i++){const a=i*.3927,c=Math.cos(a),s2=Math.sin(a),m=r*.91;g.beginPath();if(i%2){g.moveTo(c*m-s2*3,s2*m+c*3);g.lineTo(c*m+s2*3,s2*m-c*3);g.moveTo(c*(m-3),s2*(m-3));g.lineTo(c*(m+3),s2*(m+3))}else{g.arc(c*m,s2*m,2,0,6.283)}g.stroke()}
@@ -18820,15 +18836,13 @@ function kitDraw(){const K=B&&B.kc;if(!K||K.falls)return;const p=B.p;g.save();
   // Stormblade: dash streak
   if(K.dash){const d=K.dash,a=d.t/.25;const gr=g.createLinearGradient(d.x0,d.y0,d.x1,d.y1);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,hexA('#8fd8ff',.55*a));g.strokeStyle=gr;g.lineWidth=30*a+4;g.lineCap='round';g.beginPath();g.moveTo(d.x0,d.y0-26);g.lineTo(d.x1,d.y1-26);g.stroke();g.strokeStyle=hexA('#ffffff',a);g.lineWidth=2;rlZig(d.x0,d.y0-26,d.x1,d.y1-26,14,10)}
   // Stormblade: swing smear + blade
-  if(K.sl||K.swing){const hx=p.x,hy=p.y-30;
-    if(K.swing){const s=K.swing,pr=1-s.t/.16,R=s.big?205:170,a0=s.a-1.35*s.dir,a1=a0+2.7*s.dir*Math.min(1,pr*1.25),fade=pr>.8?1-(pr-.8)/.2:1;
-      const st=Math.min(a0,a1),en=Math.max(a0,a1);
-      for(const [ri,col,al] of [[.5,'#1a5cff',.35],[.72,'#3aa8ff',.5],[.9,'#bfeaff',.75]]){const gr=g.createRadialGradient(hx,hy,R*ri,hx,hy,R);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,hexA(col,al*fade));g.fillStyle=gr;g.beginPath();g.arc(hx,hy,R,st,en);g.arc(hx,hy,R*ri,en,st,true);g.closePath();g.fill()}
-      {const tip=s.dir>0?en:st,gr=g.createRadialGradient(hx+Math.cos(tip)*R,hy+Math.sin(tip)*R,0,hx+Math.cos(tip)*R,hy+Math.sin(tip)*R,40);gr.addColorStop(0,hexA('#ffffff',.9*fade));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(hx+Math.cos(tip)*R,hy+Math.sin(tip)*R,40,0,6.283);g.fill()}
-      g.strokeStyle=hexA('#ffffff',.95*fade);g.lineWidth=s.big?5:3.5;g.beginPath();g.arc(hx,hy,R,st,en);g.stroke();
-      g.strokeStyle=hexA('#cfeeff',.8*fade);g.lineWidth=1.6;for(let i=0;i<3;i++){const t1=st+(en-st)*Math.random(),t2=Math.min(en,t1+.4);rlZig(hx+Math.cos(t1)*R,hy+Math.sin(t1)*R,hx+Math.cos(t2)*R*rnd(.8,1.15),hy+Math.sin(t2)*R*rnd(.8,1.15),10,5)}
-      kitBlade(hx,hy,a1,s.big?150:128,1);if(s.big&&pr<.3){g.fillStyle=hexA('#dff4ff',.18*(1-pr/.3));g.fillRect(0,0,AW,AH)}}
-    else{const a=K.sl.a-1.35*(K.sl.n%2?-1:1);kitBlade(hx,hy,a,104,.9);g.fillStyle=hexA('#9fe0ff',.25);g.beginPath();g.arc(hx,hy,16+4*Math.sin(T*30),0,6.283);g.fill()}}
+  if(K.sw){const S=K.sw,cx=p.x,cy=p.y-30,hr=14,hx=cx+Math.cos(S.ang)*hr,hy=cy+Math.sin(S.ang)*hr,R=hr+S.len;
+    // smooth trail: thin slices between recent blade angles, fading with age
+    const H=S.hist;for(let i=1;i<H.length;i++){const a0=H[i-1].a,a1=H[i].a;if(Math.abs(a1-a0)<.002)continue;const age=H[i].t/.11,al=(1-age)*S.al,st=Math.min(a0,a1),en=Math.max(a0,a1)+.01;
+      g.fillStyle=hexA('#3aa8ff',.32*al);g.beginPath();g.arc(cx,cy,R+6,st,en);g.arc(cx,cy,R*.5,en,st,true);g.closePath();g.fill();
+      g.fillStyle=hexA('#dff4ff',.55*al);g.beginPath();g.arc(cx,cy,R+2,st,en);g.arc(cx,cy,R*.82,en,st,true);g.closePath();g.fill()}
+    if(S.ph==='sum'){g.fillStyle=hexA('#9fe0ff',.3*(1-S.t/S.l));g.beginPath();g.arc(hx,hy,24,0,6.283);g.fill()}
+    kitBlade(hx,hy,S.ang,S.len,S.al)}
   // Stormblade: crescent waves
   for(const w of K.waves){const al=Math.max(0,1-w.d/w.max),R=w.w*.62;for(let gh=2;gh>=0;gh--){const ox=w.x-Math.cos(w.a)*gh*26,oy=w.y-Math.sin(w.a)*gh*26,ga=al*(gh?.25/gh:1);
       const cx=ox-Math.cos(w.a)*R*.55,cy=oy-Math.sin(w.a)*R*.55;g.fillStyle=hexA(gh?'#5fc8ff':(w.big?'#ffffff':'#bfeaff'),.75*ga);g.beginPath();g.arc(cx,cy,R,w.a-1.15,w.a+1.15);g.arc(cx-Math.cos(w.a)*R*.32,cy-Math.sin(w.a)*R*.32,R*1.02,w.a+1.05,w.a-1.05,true);g.closePath();g.fill()}

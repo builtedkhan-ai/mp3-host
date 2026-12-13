@@ -7429,7 +7429,10 @@ chapters:[
 ["nar","It reaches the felt. It touches the felt. It goes out. The felt does not mark."],
 ["nar","Somewhere on the benches, someone has the decency not to laugh."],
 ["quill","Again, please."],
-{"cine": "measure"}, ["quill","E-minus. Projectile. Negligible."],
+{"choice": [{"t": "Show them what he can really do.", "set": {"c1_show": 1, "heat": 1}, "note": "The whole Hall saw it. The plates did not.", "steps": []}, {"t": "Hide it. One small mote, walking pace.", "set": {"c1_hide": 1}, "note": "Nobody saw anything worth seeing. That was the point.", "steps": []}]},
+{"if": "c1_show", "then": [{"cine": "measure_show"}], "else": [{"cine": "measure"}]},
+["quill","E-minus. Projectile. Negligible."],
+{"if": "c1_show", "then": [["nar", "Two hundred people on the benches have gone very quiet. Quill writes as if nothing happened. As far as the plates are concerned, nothing did."]]},
 ["me","Negligible is a category?"],
 ["quill","It's a descriptor."],
 ["me","Of the spell, or of me?"],
@@ -18337,7 +18340,7 @@ $('tNew').addEventListener('click',()=>{au.init();au.on();au.sfx('select');
 $('tCont').addEventListener('click',()=>{au.init();au.on();au.sfx('select');P=load();if(!P){toTitle();return}toHub()});
 
 /* ================= HUB ================= */
-function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.mythT))setTimeout(mythOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300)}
+function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.mythT))setTimeout(mythOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600)}
 function refreshHub(){
   $('hRk').textContent=rmOff();rmBtn();
   $('hName').textContent=P.name+' Vey';
@@ -18517,7 +18520,7 @@ function openNotebook(){
   sk.map(s=>{const un=P.tier>=s.tier,l=skLv(s.id);return `<div class="card ${un?'':'lock'}"><div class="tx"><b>${un?esc(s.name):'???'} ${un?'<span class="tagp">'+l+'/5</span>':''}</b><small>${un?esc(s.desc||''):'Not yet.'}</small></div>${un&&l<5?`<button class="btn p" data-s="${s.id}" ${P.sp<1?'disabled':''}>+1</button>`:''}</div>`}).join('')+
   `<div class="sec">Who knows</div>${knows.length?knows.map(n=>`<div class="note">${esc(n)}</div>`).join(''):'<div class="note">Nobody.</div>'}
   <div class="sec">Entries</div>${logs.length?logs.map(l=>`<div class="note">${esc(fillN(l))}</div>`).join(''):'<div class="note">Nothing written yet.</div>'}`,
-  b=>{b.querySelectorAll('[data-s]').forEach(x=>x.addEventListener('click',()=>{if(P.sp<1)return;P.sp--;P.sk[x.dataset.s]=skLv(x.dataset.s)+1;au.sfx('select');save();refreshHub();openNotebook()}));const w=b.querySelector('#nbWatch');if(w)w.addEventListener('click',()=>{au.sfx('ui');closeSheet();startCine(CINE.measure,()=>toHub())})});
+  b=>{b.querySelectorAll('[data-s]').forEach(x=>x.addEventListener('click',()=>{if(P.sp<1)return;P.sp--;P.sk[x.dataset.s]=skLv(x.dataset.s)+1;au.sfx('select');save();refreshHub();openNotebook()}));const w=b.querySelector('#nbWatch');if(w)w.addEventListener('click',()=>{au.sfx('ui');closeSheet();startCine(P.flags.c1_show?cineShow():CINE.measure,()=>toHub())})});
 }
 $('mNote').addEventListener('click',()=>{au.sfx('ui');openNotebook()});
 $('mSet').addEventListener('click',()=>{au.sfx('ui');openSettings()});
@@ -18765,7 +18768,7 @@ function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
-  bty('skill');rlOnCast();asxOnCast();suspAdd(28);bkSkill(1)}
+  bty('skill');rlOnCast();asxOnCast();suspAdd(28);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else bkSkill(1)}
 function kitSlash(K,a,big,spin){const p=B.p,D=kitPow();
   for(const e of B.live.slice()){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<(big?215:180)+e.r&&(spin||Math.abs(da)<1.4)){hitEnemy(e,D*(big?2.6:1.7),Math.atan2(dy,dx),big?240:90);kitFx(e.x,e.y-e.r,big?'#ffffff':'#bfeaff',big?8:4,260);e.stun=Math.max(e.stun||0,big?.6:.25);if(big)kitChain(e,3,D*.8)}}
   if(spin){for(let i=0;i<6;i++){const b=a+i*1.047;K.waves.push({x:p.x+Math.cos(b)*40,y:p.y-24+Math.sin(b)*40,a:b,v:800,d:0,max:380,w:105,hit:new Set(),big:true})}}
@@ -18920,7 +18923,21 @@ function rmBark(){if(mode!=='hub'||!P||!P.rk)return;const pool=RMB[rkIdx(P.rk)>=
 function rmBtn(){let m=$('mMeas');const want=rmOpen();if(want&&!m){m=document.createElement('button');m.id='mMeas';m.className='btn';m.style.cssText='border-color:#f2c46a;color:#f2c46a';m.textContent='Measurement Hall';m.addEventListener('click',()=>{au.sfx('ui');rmSheet()});const r=$('mNote');r.parentNode.insertBefore(m,r)}if(m)m.style.display=want?'':'none';
   if(m&&want){const t=trueRank();m.innerHTML='Measurement Hall'+(P.rk&&rkVal(t)<=rkVal(P.rk)?'':' <span class="dot">!</span>')}}
 /*RMEND*/
-/*ADX*/const ADX={up:'Harder from here',down:'Easing off',upD:'The next fights will send more of them, and tougher ones.',downD:'The next fights ease off a little.',surge:'They are adjusting',surgeD:'That wave went down too fast. The next one comes harder.',spread:'They learned the pull',spreadD:'They stay apart now and come at you from the sides.',thr:'Threat',chT:'Challenge',chD:'How hard monsters are from the start. Harder pays more XP and coin. The game still adjusts to you on top of this.',chL:['Normal','Hard','Brutal'],pw:'They noticed',pwD:'Things die too fast here. Stronger ones come now, and more of them are elites.',
+/*MARK*/const MK={
+ where:{blade:'A mark like the hilt of a sword is burned into his palm, faint and blue. It is fading. Not fast enough.',aegis:'A shield-shaped mark is glowing on his chest, under the shirt. You can see it through the cloth if you look.',comet:'Orange streaks run up his leg and side, like the tail of something that fell. His boots are still warm.'},
+ opt:{blade:[['Wrap the hand in a rag',.8],['Keep it in his pocket',.6]],aegis:[['Button the coat up to the neck',.8],['Fold his arms and lean on the wall',.6]],comet:[['Coat on, trousers down over the boots',.8],['Sit on the step and keep still',.6]]},
+ leave:'Don\'t bother hiding it',
+ ok:{blade:'Nobody looks at his hand. He keeps it in there until the mark fades.',aegis:'Nobody looks twice. By supper the glow is gone.',comet:'Nobody notices. The streaks fade while he sits there.'},
+ see:{blade:{pia:'Why is your hand blue? Show me. SHOW me.',maren:'What\'s that on your palm? Don\'t say ink. I know what ink looks like.',odile:'Burned your hand? Funny shape for a burn.',wex:'That mark on your hand. People would pay to see that. I\'m only saying.'},
+  aegis:{pia:'Something\'s glowing under your shirt. Are you a lamp now?',maren:'Your shirt\'s glowing, love. Through the cloth.',odile:'You\'ve got light coming out of your collar. I\'m not asking. I\'m noticing.',wex:'Your chest is glowing. That\'s either very good or very bad for business.'},
+  comet:{pia:'Your leg\'s all orange stripes. Like a tiger. A hot tiger.',maren:'There\'s light on your ankle. Sit down. Sit DOWN.',odile:'There\'s scorch on your trousers. From the inside.',wex:'Why are your boots smoking?'}},
+ ally:{blade:'That mark on your hand. Since when?',aegis:'Your chest is lit up. You know that, right?',comet:'Your legs are smoking. Normal, is it?'}};
+function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit;
+  const pick=(ch)=>{closeSheet();const seen=Math.random()>ch;if(!seen){toast(MK.ok[k]);au.sfx('ui');save();return}
+    const who=['pia','maren','odile','wex'].filter(x=>CAST[x]);const w=who[Math.floor(Math.random()*who.length)];P.flags.heat=Math.min(6,(+P.flags.heat||0)+(ch>0?.25:.5));P.flags.mkSeen=(P.flags.mkSeen||0)+1;save();bark(w,MK.see[k][w]);au.sfx('deny')};
+  sheet('The mark',`<p style="margin:0 0 10px">${esc(MK.where[k])}</p><p style="color:var(--dim);margin:0 0 10px;font-size:14px">People at home notice things. The more they notice, the faster watchers catch on.</p>${MK.opt[k].map((o,i)=>`<button class="btn wide" data-mk="${i}" style="margin-top:6px">${esc(o[0])}</button>`).join('')}<button class="btn wide" data-mk="x" style="margin-top:6px">${MK.leave}</button>`,
+   b=>b.querySelectorAll('[data-mk]').forEach(x=>x.addEventListener('click',()=>{au.sfx('ui');pick(x.dataset.mk==='x'?0:MK.opt[k][+x.dataset.mk][1])})))}
+/*MARKEND*//*ADX*/const ADX={up:'Harder from here',down:'Easing off',upD:'The next fights will send more of them, and tougher ones.',downD:'The next fights ease off a little.',surge:'They are adjusting',surgeD:'That wave went down too fast. The next one comes harder.',spread:'They learned the pull',spreadD:'They stay apart now and come at you from the sides.',thr:'Threat',chT:'Challenge',chD:'How hard monsters are from the start. Harder pays more XP and coin. The game still adjusts to you on top of this.',chL:['Normal','Hard','Brutal'],pw:'They noticed',pwD:'Things die too fast here. Stronger ones come now, and more of them are elites.',
 mythT:'A sealed coffer',mythD:'Left at your door, no note. One Mythical piece inside. For testing.',mythC:'Claim',mythOk:'Coffer added. Open it from your satchel.',
 board:'Odile has started giving you the harder jobs.',
 fast:{odile:"Odile, at the board: 'A culvert crew takes an afternoon for that. You took {t}. I'm raising the pay. And the danger.'",pia:"Pia: 'People on Canal Street say it went quiet down there. Nobody thinks it was you. Keep it that way.'",maren:"Maren: 'You came home with dry boots. Nobody comes home from the culverts with dry boots.'",bran:"Bran: 'Slow down. Not for them. For whoever is counting.'",wex:"Wex: 'Someone asked me what you've been using. I said nothing. Then I raised my prices.'"},
@@ -19019,7 +19036,7 @@ function run(){
       case 'pop':{const o=SC.stack&&SC.stack.pop();if(o){SC.bg=o.bg;SC.L=o.L;SC.R=o.R;if(o.music!==SC.music){SC.music=o.music;au.music(o.music)}}continue}
       case 'knows':if(s.id&&!P.knows.includes(s.id)){P.knows.push(s.id);save();if(!SC.skipping)toast((CAST[s.id]?fillN(CAST[s.id].name):s.id)+' knows.')}continue;
       case 'gain':{const key=(SC.kind==='story'?'c'+SC.chap:SC.kind)+':'+SC.pc;if(SC.kind==='story'&&!P.gained[key]){P.gained[key]=1;const v=s.v||{};P.gold+=v.gold|0;const ups=gainXP(v.xp|0);save();toast([v.gold?'+'+v.gold+' coin':'',v.xp?'+'+v.xp+' XP':'',ups.length?'Level '+P.lv:''].filter(Boolean).join(' · '))}continue}
-      case 'cine':{if(SC.skipping)continue;const o=CINE[s.k];if(!o)continue;startCine(o,()=>{setMode('scene');au.music(SC.music);run()});return}
+      case 'cine':{if(SC.skipping)continue;const o=s.k==='measure_show'?cineShow():CINE[s.k];if(!o)continue;startCine(o,()=>{setMode('scene');au.music(SC.music);run()});return}
       case 'growth':{if(SC.kind==='story'&&SC.chap!=null&&!P.gd[SC.chap]&&P.tier<8){P.gd[SC.chap]=1;P.tier++;save();SC.skipping=false;startGrowth(P.tier,()=>{setMode('scene');au.music(SC.music);run()});return}continue}
       case 'jmp':SC.pc=s.to-1;continue;
       case 'if':if(!flag(s.cond))SC.pc=s.to-1;continue;
@@ -19075,10 +19092,10 @@ function drawScene(){
 let CN=null;
 function startCine(o,done){CN=Object.assign({t:0,done,ready:false,shk:0,stamped:false,sp:0,motes:[]},o);setMode('cine');au.music(null);au.sfx('crowd')}
 function cineEnd(){const d=CN&&CN.done;CN=null;d&&d()}
-function cineTL(){const big=!!CN.big,mv=big?1.1:3;const a={raise:.9,fly:1.5,hit:1.5+mv};a.stamp=a.hit+(big?1.6:1.1);a.mark=a.stamp+.45;a.crowd=a.mark+1.3;a.end=a.crowd+(CN.lines||[]).length*1.35+.9;return a}
+function cineTL(){const big=!!CN.big,mv=big?1.1:CN.show?1.5:3;const a={raise:.9,fly:1.5,hit:1.5+mv};a.stamp=a.hit+(big?1.6:1.1);a.mark=a.stamp+.45;a.crowd=a.mark+1.3;a.end=a.crowd+(CN.lines||[]).length*1.35+.9;return a}
 function cineSkip(){const a=cineTL(),t=CN.t;const ks=[a.fly,a.hit,a.stamp,a.mark,a.crowd];for(const k of ks)if(t<k-.05){CN.t=k;return}const L=(CN.lines||[]).length;for(let i=0;i<L;i++){const k=a.crowd+i*1.35+.05;if(t<k){CN.t=k;return}}CN.t=a.end;CN.ready=true}
 function updateCine(dt){const a=cineTL(),p=CN.t;CN.t+=dt;const t=CN.t;if(CN.shk>0)CN.shk-=dt;
-  if(p<a.hit&&t>=a.hit){if(CN.big){CN.shk=.6;au.sfx('explode')}else au.sfx('mote')}
+  if(p<a.raise&&t>=a.raise&&CN.show)au.sfx('sigil');if(p<a.fly&&t>=a.fly&&CN.show)au.sfx(CN.show==='comet'?'dash':CN.show==='aegis'?'halo':'blink');if(p<a.hit&&t>=a.hit){if(CN.big||CN.show){CN.shk=CN.show?.45:.6;au.sfx(CN.show==='blade'?'tslam':'explode')}else au.sfx('mote')}
   if(p<a.mark&&t>=a.mark){CN.shk=Math.max(CN.shk,CN.big?.5:.25);au.sfx(CN.big?'rankup':'slam')}
   const L=CN.lines||[];for(let i=0;i<L.length;i++){const k=a.crowd+i*1.35;if(p<k&&t>=k)au.sfx('text')}
   if(t>=a.end)CN.ready=true}
@@ -19098,9 +19115,11 @@ function drawCine(){const C=CN,t=C.t,a=cineTL(),big=!!C.big;g.save();
   const mx0=W*.24,my0=tY-s*34,mx1=fx-fw*.1,my1=fyT+fh*.45;
   if(big&&t>a.hit){g.fillStyle='rgba(10,6,4,.9)';g.beginPath();g.ellipse(mx1,my1,fw*.36,fh*.24,0,0,6.283);g.fill();g.fillStyle=hexA('#ffb060',.6*Math.max(0,1-(t-a.hit)/2));g.beginPath();g.ellipse(mx1,my1,fw*.3,fh*.2,0,0,6.283);g.fill()}
   // Ren
-  const fr=t<a.raise?0:t<a.fly?1+(t-a.raise)/(a.fly-a.raise)*4:5;cineP('me',W*.17,tY+th+s*18,s,1,{an:'cast',fr,swing:t>a.raise&&t<a.fly?(t-a.raise)/(a.fly-a.raise):-1});
+  const fr=t<a.raise?0:t<a.fly?1+(t-a.raise)/(a.fly-a.raise)*4:5;const lift=C.show==='comet'&&t>a.fly&&t<a.hit?Math.sin(clamp((t-a.fly)/(a.hit-a.fly),0,1)*Math.PI)*H*.22:0;const rx=C.show==='comet'&&t>a.fly?W*.17+(W*.55-W*.17)*clamp((t-a.fly)/(a.hit-a.fly),0,1)*0:W*.17;
+  cineP('me',rx,tY+th+s*18-lift,s,1,{an:'cast',fr,swing:t>a.raise&&t<a.fly?(t-a.raise)/(a.fly-a.raise):-1});
+  if(C.show)cineShowFx(C,t,a,s,mx0,my0,mx1,my1,tY,th,fx,fw,fh,fyT);
   // the mote
-  if(t>a.raise+.2&&t<a.hit+.5){const k=clamp((t-a.fly)/(a.hit-a.fly),0,1),mx=t<a.fly?mx0:mx0+(mx1-mx0)*k,dip=big?0:Math.sin(clamp((k-.4)/.2,0,1)*Math.PI)*s*10,my=(t<a.fly?my0:my0+(my1-my0)*k)+dip;
+  if(!C.show&&t>a.raise+.2&&t<a.hit+.5){const k=clamp((t-a.fly)/(a.hit-a.fly),0,1),mx=t<a.fly?mx0:mx0+(mx1-mx0)*k,dip=big?0:Math.sin(clamp((k-.4)/.2,0,1)*Math.PI)*s*10,my=(t<a.fly?my0:my0+(my1-my0)*k)+dip;
     let r=big?s*9:s*2.2,al=1;if(t>a.hit){const f=(t-a.hit)/.5;al=1-f;r*=big?1+f*3:1-f}
     g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(mx,my,0,mx,my,r*4);gr.addColorStop(0,hexA(big?'#ffffff':'#fff2c8',.9*al));gr.addColorStop(.3,hexA(big?'#9fe0ff':'#ffd98a',.5*al));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(mx,my,r*4,0,6.283);g.fill();
     if(big&&t<a.hit){g.strokeStyle=hexA('#e8fbff',.8);g.lineWidth=2;for(let i=0;i<3;i++)rlZig(mx,my,mx+rnd(-40,40),my+rnd(-40,40),8,5)}
@@ -19124,6 +19143,23 @@ function drawCine(){const C=CN,t=C.t,a=cineTL(),big=!!C.big;g.save();
   // captions
   const cap=(C.caps||[]).map(c=>[a[c[0]]+c[1],c[2]]).filter(c=>t>=c[0]).pop();if(cap&&t<a.mark+.3){const al=clamp((t-cap[0])/.3,0,1);g.globalAlpha=al;g.fillStyle='rgba(6,5,8,.7)';g.fillRect(0,H*.06,W,46);g.fillStyle='#e8dcc4';g.textAlign='center';g.font=`italic ${Math.min(19,W*.042)}px Spectral,Georgia,serif`;g.fillText(cap[1],W/2,H*.06+29);g.globalAlpha=1}
   g.restore();if(t<.6){g.fillStyle=`rgba(0,0,0,${1-t/.6})`;g.fillRect(0,0,W,H)}$('tapc').style.opacity=C.ready?1:0}
+function cineShow(){const k=KITK.indexOf(P&&P.kit)>=0?P.kit:'blade';const fly={blade:'Two circles of light turn at his hand, and a sword comes out of them.',aegis:'Four shields of light come up around him and start to turn.',comet:'He jumps. He goes up a lot higher than a person should.'}[k];
+  return {rank:'E-',sub:'PROJECTILE · NEGLIGIBLE',show:k,caps:[['raise',0,'He does not send the mote.'],['fly',0,fly],['hit',0,'The plates hum, then go quiet. They only know how to read motes.'],['stamp',0,'Quill looks at the felt for a long time. Then he stamps anyway.']],
+   lines:[['Ticket ninety-three','That wasn\'t a mote.'],['Somewhere at the back','Is that allowed? Is anyone going to say if that\'s allowed?'],['Ticket eighty-eight','I got a D for lighting a candle.'],['The girl in the borrowed coat','…forty-one Cistern Street. Forty-one…'],['Proctor Quill','The plates read motes, Mr Vey. Only motes. Sit down.']]}}
+function cineShowFx(C,t,a,s,mx0,my0,mx1,my1,tY,th,fx,fw,fh,fyT){const k=C.show,rx=W*.17,feet=tY+th+s*18;g.save();g.globalCompositeOperation='lighter';
+  const sum=clamp((t-a.raise)/(a.fly-a.raise),0,1),end=t>a.stamp+.6?clamp(1-(t-a.stamp-.6)/.5,0,1):1;
+  if(k==='blade'){if(t>a.raise&&end>0){if(t<a.fly+.3){const al=Math.min(1,sum*3)*(t>a.fly?1-(t-a.fly)/.3:1);kitRune(mx0,my0,s*30*(1-.6*sum)+8,T*8,'#9fe0ff',al,1);kitRune(mx0,my0,s*6+s*22*sum,-T*6,'#e8fbff',al,1);kitRune(rx,feet,s*34,T*2,'#5fc8ff',.6*al,.38)}
+      const sw=clamp((t-a.fly)/.35,0,1),e2=1-Math.pow(1-sw,3),ang=-2.3+2.6*e2,len=s*40*Math.min(1,sum*1.4);kitBlade(mx0,my0,ang,len,end);
+      if(t>a.fly+.15&&t<a.hit){const f=clamp((t-a.fly-.15)/(a.hit-a.fly-.15),0,1),cx=mx0+(mx1-mx0)*f,cy=my0+(my1-my0)*f,R=s*16;g.fillStyle=hexA('#bfeaff',.85);g.beginPath();g.arc(cx-R*.5,cy,R,-1.1,1.1);g.arc(cx-R*.85,cy,R*1.02,1.0,-1.0,true);g.closePath();g.fill();g.strokeStyle=hexA('#ffffff',.9);g.lineWidth=2;rlZig(cx+Math.cos(-1.1)*R*.5,cy-R*.9,cx,cy+R*.9,8,5)}}
+    if(t>a.hit){const al=Math.max(.35,1-(t-a.hit)/1.5);g.strokeStyle=hexA('#9fe0ff',.6*al);g.lineWidth=8;g.beginPath();g.moveTo(fx-fw*.4,fyT+fh*.15);g.lineTo(fx+fw*.4,fyT+fh*.85);g.stroke();g.strokeStyle=hexA('#ffffff',al);g.lineWidth=2.5;g.stroke()}}
+  if(k==='aegis'&&t>a.raise&&end>0){const al=Math.min(1,sum*2.5)*end,cy=feet-s*30;kitRune(rx,feet,s*38,T*1.5,'#ffe9a8',.7*al,.38);if(t<a.fly+.4)kitRune(rx,cy,s*40*(1-.5*sum)+10,-T*5,'#fff4c0',al*(t>a.fly?1-(t-a.fly)/.4:1),1);
+    const sp=clamp((t-a.fly)/.4,0,1);for(let i=0;i<4;i++){const an=T*3.6+i*1.5708,x=rx+Math.cos(an)*s*28*sp,y=cy+Math.sin(an)*s*18*sp,h=s*9,sx=.55+.45*Math.abs(Math.cos(an));if(sp<=0)break;g.save();g.translate(x,y);g.scale(sx,1);g.fillStyle=hexA('#ffe08a',.75*al);g.strokeStyle=hexA('#ffffff',al);g.lineWidth=2;g.beginPath();g.moveTo(0,-h);g.lineTo(h*.7,-h*.55);g.lineTo(h*.6,h*.35);g.lineTo(0,h);g.lineTo(-h*.6,h*.35);g.lineTo(-h*.7,-h*.55);g.closePath();g.fill();g.stroke();g.restore()}}
+  if(k==='comet'&&t>a.raise){const al=Math.min(1,sum*2.5);if(t<a.hit)kitRune(rx,feet,s*36*(.4+.6*sum),T*6,'#ffb35a',al,.38);
+    if(t>a.fly&&t<a.hit){const f=clamp((t-a.fly)/(a.hit-a.fly),0,1),ly=feet-s*30-Math.sin(f*Math.PI)*H*.22,gr=g.createRadialGradient(rx,ly,0,rx,ly,s*26);gr.addColorStop(0,hexA('#ffffff',.85));gr.addColorStop(.4,hexA('#ffcf6a',.5));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(rx,ly,s*26,0,6.283);g.fill();
+      if(f>.5){g.strokeStyle=hexA('#ffb35a',.6);g.lineWidth=s*10;g.lineCap='round';g.beginPath();g.moveTo(rx,ly);g.lineTo(rx,ly-s*40);g.stroke()}}
+    if(t>a.hit){const f=clamp((t-a.hit)/.7,0,1);if(f<1){g.strokeStyle=hexA('#ffcf8a',1-f);g.lineWidth=4;g.beginPath();g.ellipse(rx,feet,s*20+f*W*.5,(s*20+f*W*.5)*.38,0,0,6.283);g.stroke()}
+      g.fillStyle=hexA('#ff7a2a',.25*Math.max(.3,1-(t-a.hit)/2));g.beginPath();g.ellipse(rx,feet,s*26,s*10,0,0,6.283);g.fill()}}
+  g.restore()}
 const CINE={measure:{rank:'E-',sub:'PROJECTILE · NEGLIGIBLE',caps:[['raise',0,'Same mote. Same pace.'],['fly',1.3,'Halfway across, it dips, as if it has remembered something.'],['hit',0,'It touches the felt. It goes out.'],['stamp',0,'Quill breathes on the dry pad, and stamps.']],
  lines:[['Ticket ninety-three','Was that the whole thing?'],['Somewhere at the back','My nan\'s kettle gives off more than that.'],['Ticket eighty-eight, not looking up','Bad luck, mate.'],['The girl in the borrowed coat','…forty-one Cistern Street. Forty-one Cistern Street…'],['Ticket ninety-two','Oh no. I\'m next.']]}};
 /* ================= GROWTH (private, quiet) ================= */
@@ -19669,7 +19705,7 @@ function hudUpdate(){
   setT('potN',P.pot);setT('nasN',P.nas||0);
   const cv2=B.combo>=8?B.combo:0;if(_dc.combo!==cv2){_dc.combo=cv2;const c=$('combo');if(cv2){c.style.opacity=1;c.innerHTML=cv2+'<small>hits</small>'}else c.style.opacity=0}
 }
-function win(){if(!B||B.ended)return;B.ended=1;B.won=1;B.endT=1.6;banner('Done','',1.6);au.sfx('victory');au.music(null);
+function win(){if(!B||B.ended)return;B.ended=1;B.won=1;if(B.kitN&&P&&P.kit&&Math.random()<.4)P.flags.mkPend=1;B.endT=1.6;banner('Done','',1.6);au.sfx('victory');au.music(null);
   B.eb=[];B.tele=[];for(const e of B.en)if(!e.boss&&e.hp>0){e.hp=0;puff(e.x,e.y-e.r,'#fff',8)}}
 function lose(){if(!B||B.ended)return;B.ended=1;B.won=0;B.endT=1.8;B.slow=.3;banner(B.reason?'Caught':'Down',B.reason||'',1.8);au.sfx('defeat');au.music(null)}
 function showResult(){

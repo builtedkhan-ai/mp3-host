@@ -1977,7 +1977,7 @@
       ['me',"How do you finish a patrol right?"],
       ['marrow',"You hand it over. Same as always."],
       {music:'battle'},
-      {battle:{id:'c24b2b',name:'Last Patrol of the Seventh',area:'wall',tier:13,mission:'hold',time:90,ally:'teo',
+      {battle:{id:'c24b2b',name:'Last Patrol of the Ninth',area:'wall',tier:13,mission:'hold',time:90,ally:'teo',
         waves:[[['wraith',14],['spider',8]],[['wolf',12],['bat',12]],[['drake',4],['wraith',10]],[['ogre',3,'elite'],['wolf',8]]],
         tip:"One last night on the wall with your squad. Make it count!"}},
       {music:'story'},{L:'marrow',R:'a3_dace'},

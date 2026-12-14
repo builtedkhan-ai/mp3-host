@@ -18874,7 +18874,7 @@ function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
-  bty('skill');rlOnCast();asxOnCast();suspAdd(28);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else bkSkill(1)}
+  bty('skill');rlOnCast();asxOnCast();suspAdd(28);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else{bkSkill(1);setTimeout(()=>{if(B&&!B.ended)dynSay(k)},450)}}
 const VFXI={};function vfxImg(k){const v=ASC.VFX&&ASC.VFX[k];if(!v)return null;let im=VFXI[k];if(!im){im=VFXI[k]=new Image();im.src=v.d}return im.complete&&im.naturalWidth?im:null}
 function vfxDraw(k,row,fr,x,y,rot,sc,al,flip){const im=vfxImg(k),v=ASC.VFX&&ASC.VFX[k];if(!im||al<=0)return;fr=Math.max(0,Math.min(v.n-1,fr|0));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,al);g.translate(x,y);g.rotate(rot);g.scale(flip?-sc:sc,sc);g.drawImage(im,fr*v.fw,row*v.fh,v.fw,v.fh,-v.fw/2,-v.fh/2,v.fw,v.fh);g.restore()}
 /* Sharp slash crescent: white-hot cutting edge, thin blue body, soft outer glow. aT = tail angle, aH = head angle. */
@@ -19005,6 +19005,46 @@ function bark(id,line){if(!line)return;if(!bkEl){bkEl=document.createElement('di
   const c=CAST[id],nm=c?fillN(c.name):'';bkEl.innerHTML=(nm?`<b style="color:#e8c37a;font-family:'Barlow Condensed',sans-serif;letter-spacing:.03em">${esc(nm)}</b> `:'')+esc(fillN(line).replace('{t}',B?fmtT(B.t):''));bkEl.style.opacity=1;clearTimeout(bkT);bkT=setTimeout(()=>{bkEl.style.opacity=0},3800)}
 function bkSay(kind){if(!B||B.ended)return;B.bk=B.bk||{};const now=B.t;if(B.bk.last&&now-B.bk.last<7)return;if(B.bk[kind]&&now-B.bk[kind]<22)return;const who=bkWho();
   if(!who){B.bk.missed=B.bk.missed||kind;return}const L=BKX.f[who][kind];if(!L)return;B.bk.last=now;B.bk[kind]=now;bark(who,bkPick(L))}
+/* Dynamic reactions: whoever is with him reacts to the move he just used. First sight is a question; after that the line depends on how strong he has become. */
+const DYN={
+ blade:{first:["Where did the sword come from? You didn't have a sword.","Is that a sword? Made of what?","You had nothing in your hands a second ago."],
+  lo:["Your papers say E-minus. That was not E-minus.","Careful with that thing. You nearly took my ear.","Put it away before somebody sees it."],
+  mid:["You're getting faster with that.","It's longer than last time. I'm sure of it.","That cut went through the wall behind them too."],
+  hi:["I don't think anything could stop that sword.","The air's still humming where you swung it.","I used to worry about you. Now I worry about them."]},
+ aegis:{first:["What are those? Shields? Where are they coming from?","Things are bouncing off you. Why are things bouncing off you?","Those lights around you. Are they yours?"],
+  lo:["Stay behind the lights. Got it.","That one should have hit you. It didn't.","I'm standing closer to you from now on."],
+  mid:["They've stopped even trying to hit you.","More shields than last time. Four? Five?","You didn't even look. The shields did it for you."],
+  hi:["Nothing gets through that. Nothing.","They're hitting it like rain on a window.","I've seen city walls with more gaps in them."]},
+ comet:{first:["You jumped. You went up past the roofs. People don't do that.","Where did you go? Up? How far up?","Did you just fall out of the sky on purpose?"],
+  lo:["My ears are still ringing.","The ground's still hot where you landed.","Warn me before you do that. Please."],
+  mid:["That hole wasn't there before you landed.","You came down right on the biggest group. You aimed that.","I felt that through my boots."],
+  hi:["That shook windows three streets away.","There's a crater. You made a crater.","I don't think you need the ground any more."]},
+ starfall:{first:["Did the stars just fall on them? Was that you?","Lights came down out of the sky. Tell me that was you.","You pointed up. Then the sky answered."],
+  lo:["One of those landed far too close to me.","Is it safe to look up now?","The ground's full of little burnt holes."],
+  mid:["You're calling more down every time.","They hit exactly where you looked.","I'm getting used to the sky falling. I don't like that."],
+  hi:["It's like a storm that does what it's told.","The whole street lit up. Every window.","Nobody stands under that and gets back up."]},
+ thousand:{first:["How many was that? A hundred? More?","The air was full of them. All of them yours?","What did you just do? Everything went white."],
+  lo:["I can't see. Give me a second. I can't see.","My hair's standing up. All of it.","That's not a mote. That's a lot of motes."],
+  mid:["You did it again. The air still tastes of it.","They didn't even have time to turn round.","I counted to a hundred and gave up."],
+  hi:["That wasn't a spell. That was weather.","There's nobody left to hit. You know that, right?","If the Registry saw that, they'd need a new letter."]},
+ needle:{first:["That went straight through them. And the next one.","What was that line? It was so bright.","You held it, and then it just went. Like a nail."],
+  lo:["Remind me never to stand in front of you.","There's a hole in the wall now. A neat one.","It went through three of them. Three."],
+  mid:["You aimed that one. I watched you aim it.","Straighter than a ruler.","It's going further every time."],
+  hi:["I think that went through the whole district.","I didn't even see it leave your hand.","You could hit a coin from across the river."]}
+};
+const DYNP={
+ pia:{blade:"A SWORD? You've had a sword this whole time and you never said?",aegis:"Do it again. Can I stand in it? I'm standing in it.",comet:"You FLEW. Don't tell me you jumped. You flew.",starfall:"You made the sky fall down. I'm telling everyone. I'm not telling anyone.",thousand:"That was the best thing I've ever seen and I'm never sleeping again.",needle:"Teach me that one. I'll be careful. Mostly."},
+ maren:{blade:"Where did you get a sword? Who gave you a sword?",aegis:"Those lights. Are they keeping you safe? Good. Keep them.",comet:"Get down from... oh. You're down. Don't do that again.",starfall:"That was you? The lights? Look at me. That was you?",thousand:"I'm your mother and I've never seen that. Why have I never seen that?",needle:"That's dangerous. Be careful where you point it."},
+ bran:{blade:"Sword. Right. Of course it's a sword now.",aegis:"Shields. Good. Means I don't have to be one.",comet:"Next time you go up, take me. No. Don't.",starfall:"Long time doing this job. Never seen the sky help.",thousand:"I've stood next to B-ranks. None of them did that.",needle:"Clean hole. I respect a clean hole."}
+};
+function dynBand(){const t=+P.tier||0,r=P.rk?1:0;return t+r>=6?'hi':t+r>=3?'mid':'lo'}
+function dynWho(){if(!B)return null;if(B.helper&&CAST[B.helper.id])return B.helper.id;if(B.prot&&CAST[B.prot.id])return B.prot.id;if(B.witness&&B.witness!=='crowd'&&B.seen&&CAST[B.witness])return B.witness;return null}
+function dynSay(ab){if(!B||B.ended||!DYN[ab])return false;B.bk=B.bk||{};const now=B.t;if(B.bk.last&&now-B.bk.last<6)return false;const who=dynWho();if(!who)return false;
+  P.flags.dynS=P.flags.dynS||{};const key=who+':'+ab,hall=P.flags.c1_show&&ab===P.kit&&['pia','quill','a1_coat'].includes(who),first=!P.flags.dynS[key]&&!hall;if(!first&&B.bk['d_'+ab]&&now-B.bk['d_'+ab]<25)return false;
+  const line=first?((DYNP[who]&&DYNP[who][ab])||bkPick(DYN[ab].first)):bkPick(DYN[ab][dynBand()]);
+  P.flags.dynS[key]=1;B.bk.last=now;B.bk['d_'+ab]=now;bark(who,line);
+  if(first&&B.prot&&B.prot.id===who&&!P.knows.includes(who)){P.knows.push(who);P.flags['saw_'+who]=1;setTimeout(()=>{if(B)toast(fillN(CAST[who].name)+' knows.')},1400)}
+  return true}
 function bkSkill(big){if(!B)return;B.bk=B.bk||{};B.bk.sk=B.t;B.bk.sk0=B.kills;if(big)setTimeout(()=>bkSay('big'),600)}
 function bkKill(){if(!B||!B.bk||B.bk.sk==null)return;if(B.t-B.bk.sk<1.3&&B.kills-B.bk.sk0>=4){B.bk.sk=null;bkSay('big')}}
 function bkLoot(x){if(!B)return;if(x.r>=4){P.flags=P.flags||{};const best=P.flags.bkLoot;if(!best||x.r>best.r)P.flags.bkLoot={r:x.r,n:ASC.loot.name(x)};B.bk=B.bk||{};const who=bkWho();if(who&&BKX.f[who].loot&&!(B.bk.loot&&B.t-B.bk.loot<10)){B.bk.loot=B.t;B.bk.last=B.t;setTimeout(()=>bark(who,bkPick(BKX.f[who].loot)),900)}}}
@@ -19564,7 +19604,7 @@ function useNaswar(){if(!B||B.ended||B.paused)return;if(dmv('noPot',0)){au.sfx('
   if(!(P.nas>0)){au.sfx('deny');toast(STX.nsNone);return}if(B.nasT>0){au.sfx('deny');toast(STX.nsBusy);return}
   P.nas--;save();B.nasT=6;B.nasH=B.p.max*.6/6;au.sfx('heal');puff(B.p.x,B.p.y-20,'#7fae4a',22);addNum(B.p.x,B.p.y-80,STX.nsPop,'#a8d86a',1)}
 function useSkill(id){if(!B||B.ended||B.paused||!B.S)return;const s=SPL().find(k=>k.id===id);if(!s)return;if(P.tier<s.tier){au.sfx('deny');return}
-  let ok=false;try{ok=B.S.use(id)}catch(e){console.warn(e)}if(!ok)au.sfx('deny');else{bty('skill');rlOnCast();asxOnCast();bkSkill(id==='starfall'||id==='thousand'||id==='needle'?1:0);if(id==='skip'&&adOn()){B.ad.pulls++;if(B.ad.pulls>=2&&!B.ad.spread){B.ad.spread=1;for(const e of B.en)e.brace=1;banner(ADX.spread,ADX.spreadD,1.6)}}if(asOn().echo&&B.S.echo)try{B.S.echo()}catch(e){console.warn(e)}}}
+  let ok=false;try{ok=B.S.use(id)}catch(e){console.warn(e)}if(!ok)au.sfx('deny');else{bty('skill');rlOnCast();asxOnCast();bkSkill(id==='starfall'||id==='thousand'||id==='needle'?1:0);if(DYN[id])setTimeout(()=>{if(B&&!B.ended)dynSay(id)},450);if(id==='skip'&&adOn()){B.ad.pulls++;if(B.ad.pulls>=2&&!B.ad.spread){B.ad.spread=1;for(const e of B.en)e.brace=1;banner(ADX.spread,ADX.spreadD,1.6)}}if(asOn().echo&&B.S.echo)try{B.S.echo()}catch(e){console.warn(e)}}}
 function hurt(dmg){
   const p=B.p;if(p.inv>0||B.ended)return;if(rlHurtPre())return;if(B.ad)B.ad.hit+=dmg;
   if(asOn().ward&&!(B.awT>0)){B.awT=8;p.inv=.35;ring(p.x,p.y-30,'#ffa63a',70);addNum(p.x,p.y-80,FG.blocked,'#ffa63a',1);au.sfx('orb');return}

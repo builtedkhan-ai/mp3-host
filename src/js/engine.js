@@ -200,7 +200,7 @@ $('mPit').addEventListener('click',()=>{au.sfx('ui');
 function shopHtml(){
   const row=(list,k,cur,lab)=>list.map((it,i)=>i===0?'':`<div class="card"><div class="tx"><b>${esc(it.n)}</b><small>${lab(it)}${i<=cur?' · <span class="tagp">Owned</span>':''}</small></div>${i<=cur?'':`<button class="btn g" data-k="${k}" data-i="${i}" ${P.gold<it.c||i!==cur+1?'disabled':''}>${it.c}</button>`}</div>`).join('');
   return `<p class="gold" style="margin:0 0 10px;font-weight:600">Coin: ${P.gold}</p>
-  <div class="card"><div class="tx"><b>Clinic tonic</b><small>Sister Ama's. Restores 45% health in a fight. Carrying ${P.pot}/${POT_MAX}.</small></div><button class="btn g" data-k="pot" ${P.gold<POT_COST||P.pot>=POT_MAX?'disabled':''}>${POT_COST}</button></div>
+  <div class="card"><div class="tx"><b>Clinic tonic</b><small>Sister Ama's. Restores 35% health over a moment in a fight. Carrying ${P.pot}/${POT_MAX}.</small></div><button class="btn g" data-k="pot" ${P.gold<POT_COST||P.pot>=POT_MAX?'disabled':''}>${POT_COST}</button></div>
   <div class="card"><div class="tx"><b>${STX.nsT}</b><small>${STX.nsD} ${STX.nsCarry(P.nas||0,NAS_MAX)}</small></div><button class="btn g" data-k="nas" ${P.gold<NAS_COST||(P.nas||0)>=NAS_MAX?'disabled':''}>${NAS_COST}</button></div>
   ${stallHtml()}
   <div class="sec">Base gear (attack)</div>${row(WEAP,'w',P.w,it=>'+'+it.a+' attack')}
@@ -1306,7 +1306,7 @@ function contSpawn(dt){
   if(adOn()){B.ad.kt+=dt;if(B.ad.kt>=10){const kps=(B.kills-B.ad.k0)/B.ad.kt;if(kps>1.1&&B.ad.surge<.6){bkSay('fast');B.ad.surge=Math.min(.6,B.ad.surge+.1);B.ad.fast++;if(B.ad.fast===1)banner(ADX.surge,ADX.surgeD,1.5)}B.ad.kt=0;B.ad.k0=B.kills}}const cap=Math.min(18,6+Math.round((B.q.tier||1)*.8));
   if(B.spawnCd<=0&&alive<cap){B.wave=(B.wave+1)%ws.length;spawnGroup(ws[B.wave]);B.spawnCd=clamp(7-(B.q.tier||1)*.25,3,7);au.sfx('summon')}
 }
-function tierMul(t){t=Math.max(1,t||1);return{hp:(1+.75*(t-1))*1.5,dmg:(1+.3*(t-1))*1.4,xp:1+.55*(t-1),gold:1+.4*(t-1)}}
+function tierMul(t){t=Math.max(1,t||1);return{hp:(1+.75*(t-1))*1.5,dmg:(1+.3*(t-1))*1.6,xp:1+.55*(t-1),gold:1+.4*(t-1)}}
 function spawnAtEdge(type,tier,delay,elite){
   const d=EN[type];if(!d)return;
   let x,y,tries=0;
@@ -1331,17 +1331,18 @@ function spawnBoss(id){
   $('bN').textContent=fillN(d.name||'?');$('bT').textContent=fillN(d.title||'');$('boss').classList.remove('hide');
   banner(fillN(d.name||''),fillN(d.title||''),2);au.sfx('bossRoar');au.music('boss');B.shake=.5;
 }
-function usePotion(){if(!B||B.ended||B.paused)return;if(dmv('noPot',0)){au.sfx('deny');toast(DT.dNoPot);return}if(P.pot<=0){au.sfx('deny');toast('No tonics left. The market sells them.');return}if(B.p.hp>=B.p.max){au.sfx('deny');return}
-  P.pot--;save();B.p.hp=Math.min(B.p.max,B.p.hp+B.p.max*.45);au.sfx('heal');puff(B.p.x,B.p.y-20,'#a8e8a0',18);addNum(B.p.x,B.p.y-60,'+'+Math.round(B.p.max*.45),'#a8e8a0')}
+function usePotion(){if(!B||B.ended||B.paused)return;if(dmv('noPot',0)){au.sfx('deny');toast(DT.dNoPot);return}if(P.pot<=0){au.sfx('deny');toast('No tonics left. The market sells them.');return}if(B.p.hp>=B.p.max||B.potCd>0){au.sfx('deny');return}
+  /* tonic: 35% of max health over 1.5s, then a 5s cooldown (heal-over-time like PoE2 flasks, limited like D4 potions) */
+  P.pot--;save();B.potCd=5;B.tonT=1.5;B.tonH=B.p.max*.35/1.5;au.sfx('heal');puff(B.p.x,B.p.y-20,'#a8e8a0',18);addNum(B.p.x,B.p.y-60,'+'+Math.round(B.p.max*.35),'#a8e8a0')}
 function useNaswar(){if(!B||B.ended||B.paused)return;if(dmv('noPot',0)){au.sfx('deny');toast(DT.dNoPot);return}
   if(!(P.nas>0)){au.sfx('deny');toast(STX.nsNone);return}if(B.nasT>0){au.sfx('deny');toast(STX.nsBusy);return}
-  P.nas--;save();B.nasT=6;B.nasH=B.p.max*.6/6;au.sfx('heal');puff(B.p.x,B.p.y-20,'#7fae4a',22);addNum(B.p.x,B.p.y-80,STX.nsPop,'#a8d86a',1)}
+  P.nas--;save();B.nasT=6;B.nasH=B.p.max*.45/6;au.sfx('heal');puff(B.p.x,B.p.y-20,'#7fae4a',22);addNum(B.p.x,B.p.y-80,STX.nsPop,'#a8d86a',1)}
 function useSkill(id){if(!B||B.ended||B.paused||!B.S)return;const s=SPL().find(k=>k.id===id);if(!s)return;if(P.tier<s.tier){au.sfx('deny');return}
   let ok=false;try{ok=B.S.use(id)}catch(e){console.warn(e)}if(!ok)au.sfx('deny');else{bty('skill');rlOnCast();asxOnCast();bkSkill(id==='starfall'||id==='thousand'||id==='needle'?1:0);if(DYN[id])setTimeout(()=>{if(B&&!B.ended)dynSay(id)},450);if(id==='skip'&&adOn()){B.ad.pulls++;if(B.ad.pulls>=2&&!B.ad.spread){B.ad.spread=1;for(const e of B.en)e.brace=1;banner(ADX.spread,ADX.spreadD,1.6)}}if(asOn().echo&&B.S.echo)try{B.S.echo()}catch(e){console.warn(e)}}}
 function hurt(dmg){
   const p=B.p;if(p.inv>0||B.ended)return;if(rlHurtPre())return;if(B.ad)B.ad.hit+=dmg;
   if(asOn().ward&&!(B.awT>0)){B.awT=8;p.inv=.35;ring(p.x,p.y-30,'#ffa63a',70);addNum(p.x,p.y-80,FG.blocked,'#ffa63a',1);au.sfx('orb');return}
-  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));p.hp-=dmg;p.inv=.55;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);
+  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));p.hp-=dmg;p.inv=.35;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);
   B.combo=0;
   const ab=GB().ab||{};
   if(ab.thorns){const t=nearest(p,420);if(t){hitEnemy(t,dmg*.8,Math.atan2(t.y-p.y,t.x-p.x),30,false);fxT(t.x,t.y-t.r,'scratch_01','#ff6a5a',70,80,.3,1);fxT(p.x,p.y-26,'star_04','#ff8a7a',60,30,.2,.8,0)}}
@@ -1372,7 +1373,7 @@ function hitEnemy(e,dmg,a,kb,crit){
   if(e.hp<=0||e.spawnT>0)return;dmg*=rlMul(e)*asxMul(e)*kitMul();
   const ab=GB().ab||{};if(e&&e.boss&&GB().boss)dmg*=1+GB().boss/100;if(GB().dmg)dmg*=1+GB().dmg/100;if(ab.execute&&e.hp<e.max*.2)dmg*=3;if(ab.frenzy&&B.fz)dmg*=1+.06*B.fz;{const as=asOn();if(as.last&&B.p.hp<B.p.max*.5)dmg*=1.35;if(as.tally){dmg*=1+.03*(e.tl||0);e.tl=Math.min(10,(e.tl||0)+1)}}if(crit===undefined)crit=Math.random()<.12+GB().crit/100;dmg=Math.max(1,Math.round(dmg*(crit?1.8:1)*rnd(.92,1.08)));
   if(e.shOn>0){e.flash=.08;if(B.t-(e.shN||0)>.4){e.shN=B.t;addNum(e.x,e.y-e.r*1.6-14,UB.blocked,'#9fe6ff')}return}if(e.arm)dmg=Math.max(1,Math.round(dmg*.6));
-  e.hp-=dmg;e.flash=.12;rlOnHit(e);asxOnHit(e);if(GB().leech&&B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+dmg*GB().leech/100);
+  const e0=Math.max(0,e.hp);e.hp-=dmg;e.flash=.12;rlOnHit(e);asxOnHit(e);if(GB().leech&&B.p.hp>0){/* leech: no overkill, and at most 3% of max health per second (PoE-style leech rate cap) */const lh=Math.min(Math.min(dmg,e0)*GB().leech/100,B.lchB==null?B.p.max*.03:B.lchB);B.lchB=(B.lchB==null?B.p.max*.03:B.lchB)-lh;B.p.hp=Math.min(B.p.max,B.p.hp+lh)};
   const k=(e.boss?.12:1)*(kb||60);e.vx+=Math.cos(a)*k;e.vy+=Math.sin(a)*k;
   addNum(e.x+rnd(-8,8),e.y-e.r*1.6-14,dmg,crit?'#ffe08a':'#ffffff',crit);
   if(B.t-B.hitSfx>.05){B.hitSfx=B.t;au.sfx(crit?'crit':'hit')}if(crit)bty('crit');
@@ -1391,7 +1392,7 @@ function kill(e){
     const dr=(ASC.loot.luckB=GB().luck+dmv('luck',0)+(B.q.depth?dmv('r',0)/2:0),ASC.loot.drops)(ty,e.boss?(B.q.tier||1):(e.tier||1),e.boss?'boss':(e.elite?'elite':'n'),e.boss?fillN(e.d.name||'Boss'):'');
     for(const x of dr){B.loot.push(x);if(x.box){const bx=ASC.loot.BOX[x.box]||{};B.lootFx.push({x:e.x,y:e.y-10,col:bx.col||'#ffffff',r:x.box==='reliq'?4:2,l:2.4,m:2.4,t:bx.name||'Cache'});au.sfx('loot');continue}if(!x.mat){const r=ASC.loot.RAR[x.r];B.lootFx.push({x:e.x,y:e.y-10,col:r.col,r:x.r,l:2.4,m:2.4,t:ASC.loot.name(x)});if(x.r>=4)bkLoot(x);if(x.r>=3){B.shake=Math.max(B.shake,.25);au.sfx(x.r>=4?'rankup':'loot')}else au.sfx('coin')}}}catch(err){console.warn('loot',err)}
   {const ab=GB().ab||{};
-   if(ab.vamp&&B.p.hp>0){B.p.hp=Math.min(B.p.max,B.p.hp+B.p.max*.04);fxT(e.x,e.y-e.r,'twirl_01','#ff5a6a',50,20,.35,.6,0,-10);fxT(B.p.x,B.p.y-26,'magic_05','#ff8a9a',30,70,.4,.55,0)}
+   if(ab.vamp&&B.p.hp>0){B.p.hp=Math.min(B.p.max,B.p.hp+B.p.max*.02);fxT(e.x,e.y-e.r,'twirl_01','#ff5a6a',50,20,.35,.6,0,-10);fxT(B.p.x,B.p.y-26,'magic_05','#ff8a9a',30,70,.4,.55,0)}
    if(ab.frenzy){B.fz=Math.min(10,(B.fz||0)+1);B.fzT=4;fxT(B.p.x,B.p.y-24,'muzzle_02','#ff6a3a',30+B.fz*4,50+B.fz*5,.3,.5,0)}
    if(asOn().quick){B.qk=Math.min(5,(B.qk||0)+1);B.qkT=3}
    if(ab.midas){fxT(e.x+rnd(-10,10),e.y-e.r*1.5,'star_06','#ffd86a',30,10,.35,.9,0,3);B.gold+=Math.round((e.gold||0)*.5);if(Math.random()<(e.boss?0:e.elite?.18:.02))B.loot.push({box:'plain'})}
@@ -1628,7 +1629,7 @@ function updateBattle(rdt){
   B.comboT-=rdt;if(B.comboT<=0)B.combo=0;
   // suspicion cools slowly
   updateFeel(dt);adTick(dt);rlTick(dt);asxTick(dt);kitTick(dt);
-  if(B.fzT>0){B.fzT-=dt;if(B.fzT<=0)B.fz=0}if(B.wardCd>0)B.wardCd-=dt;if(B.nasT>0){B.nasT-=dt;if(B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+B.nasH*dt);if(Math.random()<dt*4)puff(B.p.x+rnd(-14,14),B.p.y-30,'#8fbf5a',2)}if(B.qkT>0){B.qkT-=dt;if(B.qkT<=0)B.qk=0}if(B.awT>0)B.awT-=dt;
+  if(B.fzT>0){B.fzT-=dt;if(B.fzT<=0)B.fz=0}if(B.wardCd>0)B.wardCd-=dt;if(B.nasT>0){B.nasT-=dt;if(B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+B.nasH*dt);if(Math.random()<dt*4)puff(B.p.x+rnd(-14,14),B.p.y-30,'#8fbf5a',2)}if(B.qkT>0){B.qkT-=dt;if(B.qkT<=0)B.qk=0}if(B.awT>0)B.awT-=dt;if(B.potCd>0)B.potCd-=dt;if(B.lchB!=null)B.lchB=Math.min(B.p.max*.03,B.lchB+B.p.max*.03*dt);if(B.tonT>0){B.tonT-=dt;if(B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+B.tonH*dt)}
   if(GB().regen&&B.p.hp>0&&!B.ended)B.p.hp=Math.min(B.p.max,B.p.hp+GB().regen*dt);
   if(B.witness&&!B.seen&&B.susp>0)B.susp=Math.max(0,B.susp-dt*2.2);
   // mission logic

@@ -1,0 +1,51 @@
+#!/usr/bin/env node
+/* Build the game: src/ -> en/index.html (one self-contained file) and refresh en/sw.js.
+     node tools/build.js          build and write
+     node tools/build.js --check  build in memory and say whether en/index.html matches
+   No dependencies; needs Node 16+. */
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'en');
+const MIME = { png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', svg: 'image/svg+xml', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav' };
+
+const read = rel => fs.readFileSync(path.join(SRC, rel), 'utf8');
+const b64 = rel => fs.readFileSync(path.join(SRC, 'assets', rel)).toString('base64');
+const missing = [];
+function assets(code, file) {
+  // "@asset:img/x.png" -> data:image/png;base64,...   "@b64:audio/sfx/x.mp3" -> bare base64
+  return code.replace(/@(asset|b64):([\w./-]+\.(\w+))/g, (s, kind, rel, ext) => {
+    if (!fs.existsSync(path.join(SRC, 'assets', rel))) { missing.push(file + ' -> assets/' + rel); return s; }
+    if (kind === 'b64') return b64(rel);
+    const mime = MIME[ext.toLowerCase()];
+    if (!mime) throw new Error('Unknown asset type .' + ext + ' in ' + file);
+    return 'data:' + mime + ';base64,' + b64(rel);
+  });
+}
+function noCloser(code, tag, file) {
+  if (code.toLowerCase().includes('</' + tag)) throw new Error(file + ' contains "</' + tag + '", which would end the inline block early.');
+  return code;
+}
+
+let html = read('index.html')
+  .replace(/<link data-inline rel="stylesheet" href="([^"]+)">/g, (s, f) => '<style>' + noCloser(read(f), 'style', f) + '</style>')
+  .replace(/<script data-inline src="([^"]+)"><\/script>/g, (s, f) => '<script>' + noCloser(assets(read(f), f), 'script', f) + '</script>');
+if (missing.length) { console.error('Missing asset files:\n  ' + missing.join('\n  ')); process.exit(1); }
+if (/data-inline/.test(html)) throw new Error('A data-inline tag in src/index.html was not recognised; use the exact forms the build expects.');
+
+const buf = Buffer.from(html, 'utf8');
+const outFile = path.join(OUT, 'index.html');
+if (process.argv.includes('--check')) {
+  const same = fs.existsSync(outFile) && fs.readFileSync(outFile).equals(buf);
+  console.log(same ? 'en/index.html matches src/.' : 'en/index.html differs from src/ (run node tools/build.js, or tools/extract.js if the built file was edited by hand).');
+  process.exit(same ? 0 : 1);
+}
+fs.writeFileSync(outFile, buf);
+
+// Service worker: new cache name when the game changes, and the real size for the download bar.
+const swFile = path.join(OUT, 'sw.js');
+const ver = 'measured-en-' + crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
+let sw = fs.readFileSync(swFile, 'utf8');
+const sw2 = sw.replace(/const V='measured-en-[^']*'/, "const V='" + ver + "'").replace(/const TOTAL=\d+;/, 'const TOTAL=' + buf.length + ';');
+if (!sw2.includes(ver) || !sw2.includes('TOTAL=' + buf.length + ';')) throw new Error('Could not update V / TOTAL in en/sw.js');
+fs.writeFileSync(swFile, sw2);
+console.log('Built en/index.html (' + (buf.length / 1048576).toFixed(2) + ' MB), sw.js cache ' + ver + (sw2 === sw ? ' (unchanged)' : ''));

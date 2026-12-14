@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Measured">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Measured</title>
+<meta name="claude:search" content="Measured: a long story-driven action game for phones. Measured at sixteen as E-minus with a spell called negligible, a culvert clearer in a canal city discovers his magic missile keeps growing, and has to hide it, because a rank that changes is treated as fraud. 24 chapters with choices, side jobs, masked pit fights, witnessed fights where you must hold back, and flashy evolving spell effects.">
+<link rel="stylesheet" href="fonts.css">
+<link data-inline rel="stylesheet" href="css/main.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" type="image/png" href="../icon-192.png"><meta name="theme-color" content="#0e0f12"><link data-inline rel="stylesheet" href="css/badge-space.css"></head>
+<body>
+<canvas id="cv" aria-label="Game screen"></canvas>
+
+<div id="title">
+  <div class="stamp">E-MINUS · NEGLIGIBLE</div>
+  <h1>Measured</h1>
+  <p>Everyone in Kessel Reach is measured once, at sixteen. The rank goes on your papers and never changes. Yours says E-minus. Your spell is supposed to stay small.</p>
+  <div class="row">
+    <button class="btn p" id="tCont">Continue</button>
+    <button class="btn" id="tNew">New game</button>
+  </div>
+  <button class="btn trl" id="tTrl">&#9654; Watch the trailer</button>
+</div>
+
+<div id="hub" class="hide">
+  <div class="panel prof">
+    <div class="paper" aria-label="Rank on papers"><small>PAPERS</small><span id="hRk">E-</span></div>
+    <div class="pn">
+      <b id="hName">Ren Vey</b><small id="hTitle">E-minus · Projectile · Negligible</small>
+      <div class="xpb"><i id="hXp"></i></div>
+      <div class="stats"><span>Lv <b id="hLv">1</b></span><span>HP <b id="hHp">0</b></span><span>ATK <b id="hAtk">0</b></span><span class="gold">Coin <b class="gold" id="hGold">0</b></span></div>
+    </div>
+  </div>
+  <div class="panel menu">
+    <button class="btn p qc wide" id="mStory"><span id="msT">Chapter 1</span><small id="msS"></small></button>
+    <button class="btn" id="mJobs">Job board</button>
+    <button class="btn g" id="mPit">The Pit</button>
+    <button class="btn dpt" id="mDepth">The Depths</button>
+    <button class="btn" id="mBty">Bounties <span id="btDot"></span></button>
+    <button class="btn" id="mNote">Notebook <span id="spDot"></span></button>
+    <button class="btn" id="mShop">Market</button>
+    <button class="btn" id="mBag">Satchel</button>
+<button class="btn ub" id="mUber">Ubers</button>
+<button class="btn" id="mSet">Settings</button>
+  </div>
+</div>
+
+<div id="dlg" class="panel hide"><div class="who" id="dWho"></div><div class="txt" id="dTxt"></div><div class="nx">tap</div></div>
+<div id="choice" class="hide"></div>
+<div id="card" class="hide"><b id="cardT"></b></div>
+<button class="btn hide" id="skip">Skip</button>
+
+<div id="hud" class="hide">
+  <div class="top">
+    <div class="hpw"><div class="hpb"><em id="hpG"></em><i id="hpF"></i><span id="hpT"></span></div><div class="wav" id="wav"></div>
+      <div class="susp hide" id="susp"><small id="suspL">Being watched</small><div class="hpb"><i id="suspF"></i></div></div>
+      <div class="susp hide" id="prot"><small id="protL">Protect</small><div class="hpb"><i id="protF" style="background:linear-gradient(90deg,#4a9a6a,#9ad88a)"></i></div></div>
+    </div>
+    <button class="pz" id="pzB" aria-label="Pause">II</button>
+  </div>
+  <div id="boss" class="hide"><small id="bT"></small><b id="bN"></b><div class="hpb"><em id="bG"></em><i id="bF"></i></div></div>
+  <div id="combo"></div>
+  <div id="banner"><b id="bnB"></b><small id="bnS"></small></div>
+  <button class="pot" id="potB">Tonic<br><span id="potN">0</span></button>
+  <button class="pot nas" id="nasB">Naswar<br><span id="nasN">0</span></button>
+  <div id="pad">
+    <button class="sk atk" id="kAtk" aria-label="Cast"><span><i>✦</i>Cast</span></button>
+    <button class="sk" id="k_skip" style="right:106px;bottom:0"><span><i>⊛</i>Undertow</span></button>
+    <button class="sk" id="k_volley" style="right:100px;bottom:68px"><span><i>⁂</i>Hornets</span></button>
+    <button class="sk" id="k_needle" style="right:58px;bottom:122px"><span><i>➶</i>Lancet</span></button>
+    <button class="sk" id="k_halo" style="right:-2px;bottom:106px"><span><i>❂</i>Crown</span></button>
+    <button class="sk" id="k_starfall" style="right:166px;bottom:52px"><span><i>⋰</i>Downpour</span></button>
+    <button class="sk ult" id="k_thousand" style="right:124px;bottom:140px"><span><i>✺</i>Domain</span></button>
+  </div>
+</div>
+
+<div id="pause" class="hide"><div class="panel"><h2 class="lab" style="margin:0;font-size:36px">Paused</h2><button class="btn p" id="pzR">Resume</button><button class="btn" id="pzQ">Back to Lantern Row</button></div></div>
+<div id="res" class="hide"><div class="panel"><h2 id="rH"></h2><div id="rSub" style="color:var(--dim);font-style:italic"></div><div class="rows" id="rRows"></div><div id="rLv"></div><div class="bt"><button class="btn p" id="rOk">Continue</button><button class="btn hide" id="rRetry">Try again</button></div></div></div>
+<div id="sheet" class="hide"><div class="panel"><div class="shh"><h2 id="shT"></h2><button class="x" id="shX" aria-label="Close">✕</button></div><div class="shb" id="shB"></div></div></div>
+<button id="trSkip" class="hide">Skip &#9654;&#9654;</button>
+<div id="toast" class="panel"></div>
+<div id="tapc" class="hide">Tap to continue</div>
+
+<script data-inline src="js/sfx-recorded.js"></script>
+<script data-inline src="js/music-recorded.js"></script>
+<script data-inline src="js/audio.js"></script>
+<script data-inline src="js/art.js"></script>
+<script data-inline src="js/people.js"></script>
+<script data-inline src="js/spells.js"></script>
+<script data-inline src="js/story/core.js"></script>
+<script data-inline src="js/story/a1.js"></script>
+<script data-inline src="js/story/a2.js"></script>
+<script data-inline src="js/story/a3.js"></script>
+<script data-inline src="js/story/a4.js"></script>
+<script data-inline src="js/story/a5.js"></script>
+<script data-inline src="js/story/extras.js"></script>
+<script data-inline src="js/loot.js"></script>
+<script data-inline src="js/sprites/lpc.js"></script>
+<script data-inline src="js/sprites/vfx-slash.js"></script><script data-inline src="js/sprites/vfx-sheets.js"></script><script data-inline src="js/sprites/ren-body.js"></script><script data-inline src="js/sprites/bodies.js"></script>
+<script data-inline src="js/sprites/particles.js"></script>
+<script data-inline src="js/icons.js"></script>
+<script data-inline src="js/sprites/portraits.js"></script>
+<script data-inline src="js/engine.js"></script>
+<script data-inline src="js/badge-space.js"></script><script data-inline src="js/offline.js"></script></body>
+</html>

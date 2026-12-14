@@ -1,0 +1,1 @@
+(function(){function chk(){var f=document.getElementById('nl-badge-frame');document.documentElement.classList.toggle('nlb',!!(f&&f.offsetHeight>0&&getComputedStyle(f).display!=='none'))}try{new MutationObserver(chk).observe(document.body,{childList:true})}catch(e){}setInterval(chk,2000);chk()})()

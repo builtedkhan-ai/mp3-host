@@ -18870,16 +18870,26 @@ function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return
   const p=B.p,k=P.kit,tr=P.tier||0;K.cd=KITCD[k]*(1-Math.min(.3,tr*.025))*(1-GB().cdr/100)*(1-dmv('cdr',0));K.max=K.cd;
   if(k==='blade'){const a=kitAim();const n=nearest(p,240);const lu=n?Math.max(0,Math.min(200,Math.hypot(n.x-p.x,n.y-p.y)-55)):50;const x0=p.x,y0=p.y,x1=clamp(p.x+Math.cos(a)*lu,40,AW-40),y1=clamp(p.y+Math.sin(a)*lu,60,AH-30);p.inv=Math.max(p.inv||0,.45);kitFx(x0,y0-26,'#9fe0ff',10,200);
     for(const e of B.live.slice()){if(e.hp<=0)continue;if(segDist(e.x,e.y,x0,y0,x1,y1)<40+e.r)hitEnemy(e,kitPow()*1.2,a,60)}K.glide={x0,y0,x1,y1,t:0,l:.16};K.dash={x0,y0,x1,y1,t:.3};vfxAdd({row:3,x:(x0+x1)/2,y:(y0+y1)/2-28,rot:a+.785,sc:2.3,l:.24});
-    K.sw={a,ang:a-2.2,from:a-2.2,to:a-1.5,ph:'sum',t:0,l:.2,len:0,dir:1,n:0,max:3+(tr>=5?1:0),hist:[],hit:false,big:false,al:1};const hx=Math.cos(a)*22,hy=-30+Math.sin(a)*22;{const q=fxS('chg',hx,hy,{l:.4,sc:.85,a:.9,on:p});const q2=fxS('cring',hx,hy,{l:.42,sc:.75,f1:3,vr:2.4,on:p})}kitCirc({follow:1,dx:hx,dy:hy,r0:70,r1:14,l:.38,spd:9,col:'#9fe0ff'});kitCirc({follow:1,dx:hx,dy:hy,r0:10,r1:58,l:.42,spd:-7,col:'#e8fbff'});kitCirc({follow:1,dx:0,dy:0,r0:40,r1:95,l:.5,spd:3,fl:.38,col:'#5fc8ff',a:.7});au.sfx('blink');au.sfx('sigil')}
+    K.sw={a,ang:a-2.2,from:a-2.2,to:a-1.5,ph:'sum',t:0,l:.2,len:0,dir:1,n:0,max:3+(tr>=5?1:0),hist:[],hit:false,big:false,al:1};const hx=Math.cos(a)*22,hy=-30+Math.sin(a)*22;{fxS('cring',hx,hy,{l:.42,sc:.6,f1:3,vr:2.4,on:p,a:.5})}kitCirc({follow:1,dx:hx,dy:hy,r0:70,r1:14,l:.38,spd:9,col:'#9fe0ff',a:.55});kitCirc({follow:1,dx:hx,dy:hy,r0:10,r1:58,l:.42,spd:-7,col:'#9fe0ff',a:.4});kitCirc({follow:1,dx:0,dy:0,r0:40,r1:95,l:.5,spd:3,fl:.38,col:'#5fc8ff',a:.7});au.sfx('blink');au.sfx('sigil')}
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
   bty('skill');rlOnCast();asxOnCast();suspAdd(28);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else bkSkill(1)}
 const VFXI={};function vfxImg(k){const v=ASC.VFX&&ASC.VFX[k];if(!v)return null;let im=VFXI[k];if(!im){im=VFXI[k]=new Image();im.src=v.d}return im.complete&&im.naturalWidth?im:null}
 function vfxDraw(k,row,fr,x,y,rot,sc,al,flip){const im=vfxImg(k),v=ASC.VFX&&ASC.VFX[k];if(!im||al<=0)return;fr=Math.max(0,Math.min(v.n-1,fr|0));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,al);g.translate(x,y);g.rotate(rot);g.scale(flip?-sc:sc,sc);g.drawImage(im,fr*v.fw,row*v.fh,v.fw,v.fh,-v.fw/2,-v.fh/2,v.fw,v.fh);g.restore()}
+/* Sharp slash crescent: white-hot cutting edge, thin blue body, soft outer glow. aT = tail angle, aH = head angle. */
+function crescent(cx,cy,R,aT,aH,th,al,sy,sym){if(al<=.01||Math.abs(aH-aT)<.02)return;const n=28,sp=aH-aT;
+  const wd=u=>sym?Math.pow(Math.sin(Math.PI*u),1.1):Math.pow(u,1.25)*(u>.86?1-Math.pow((u-.86)/.14,2)*.92:1);
+  const shape=(k,edge)=>{g.beginPath();for(let i=0;i<=n;i++){const u=i/n,an=aT+sp*u,r=R+th*k*.25;g.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r*sy)}for(let i=n;i>=0;i--){const u=i/n,an=aT+sp*u,r=R-th*wd(u)*(edge?.3:k);g.lineTo(cx+Math.cos(an)*r,cy+Math.sin(an)*r*sy)}g.closePath();g.fill()};
+  g.save();g.globalCompositeOperation='lighter';
+  g.globalAlpha=Math.min(1,.2*al);g.fillStyle='#1f6cff';shape(2.2,0);
+  g.globalAlpha=Math.min(1,.6*al);g.fillStyle='#4fb2ff';shape(1,0);
+  g.globalAlpha=Math.min(1,.55*al);g.fillStyle='#bfeaff';shape(.6,0);
+  g.globalAlpha=Math.min(1,al);g.fillStyle='#ffffff';shape(.3,1);
+  g.restore()}
 function vfxAdd(o){const K=B.kc;(K.vfx=K.vfx||[]).push(Object.assign({t:0,l:.22,sc:1,row:0,k:'sl',rot:0,al:1,fr0:0},o))}
 function kitSlash(K,a,big,spin){const p=B.p,D=kitPow();let nH=0;
-  for(const e of B.live.slice()){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<(big?215:180)+e.r&&(spin||Math.abs(da)<1.4)){hitEnemy(e,D*(big?2.6:1.7),Math.atan2(dy,dx),big?240:90);fxR('slashHit',e.x,e.y-e.r,{big,rot:a+rnd(-.5,.5),n:nH++});if(((K.vfx||[]).length)<24){const r0=rnd(0,6.28);vfxAdd({k:'sl',row:4,x:e.x,y:e.y-e.r,rot:r0,sc:big?.75:.55,l:.2,hit:1});vfxAdd({k:'sl',row:4,x:e.x,y:e.y-e.r,rot:r0+1.3,sc:big?.6:.45,l:.2,flip:1,hit:1})};kitFx(e.x,e.y-e.r,big?'#ffffff':'#bfeaff',big?8:4,260);e.stun=Math.max(e.stun||0,big?.6:.25);if(big)kitChain(e,3,D*.8)}}
+  for(const e of B.live.slice()){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<(big?215:180)+e.r&&(spin||Math.abs(da)<1.4)){hitEnemy(e,D*(big?2.6:1.7),Math.atan2(dy,dx),big?240:90);fxR('slashHit',e.x,e.y-e.r,{big,rot:a+rnd(-.5,.5),n:nH++});kitFx(e.x,e.y-e.r,big?'#ffffff':'#bfeaff',big?8:4,260);e.stun=Math.max(e.stun||0,big?.6:.25);if(big)kitChain(e,3,D*.8)}}
   if(spin){for(let i=0;i<6;i++){const b=a+i*1.047;K.waves.push({x:p.x+Math.cos(b)*40,y:p.y-24+Math.sin(b)*40,a:b,v:800,d:0,max:380,w:105,hit:new Set(),big:true})}}
   else K.waves.push({x:p.x+Math.cos(a)*40,y:p.y-24+Math.sin(a)*40,a,v:950,d:0,max:540,w:big?120:85,hit:new Set(),big});
   B.shake=Math.max(B.shake,big?.45:.16);B.hitstop=Math.max(B.hitstop,big?.06:.02);if(big)K.flash=.12;if(big)fxR('bladeNova',p.x,p.y-18);au.sfx(big?'tslam':'slash');au.sfx('bolt')}
@@ -18897,12 +18907,12 @@ function kitSwTick(K,dt){const S=K.sw,p=B.p;S.t+=dt;const f=Math.min(1,S.t/S.l);
     const n=nearest(p,320);if(n)S.a=Math.atan2(n.y-p.y,n.x-p.x);S.from=S.ang;
     if(big){S.to=S.from+S.dir*6.283*1.08;S.l=.34}else{S.to=S.a+1.45*S.dir;S.l=.17}
     p.castT=.18;p.aimA=S.a;p.dir=Math.cos(S.a)>=0?1:-1;
-    if(big){vfxAdd({row:0,follow:1,dx:0,dy:-28,rot:S.a,sc:3.1,l:.34});vfxAdd({row:0,follow:1,dx:0,dy:-28,rot:S.a+3.14,sc:2.4,l:.34,flip:1})}
-    else vfxAdd({row:S.n%2?2:1,follow:1,dx:Math.cos(S.a)*46,dy:-28+Math.sin(S.a)*46,rot:S.a-1.5708,sc:1.9,l:.2,flip:S.dir<0});
+    K.slc=K.slc||[];if(big){K.slc.push({t:0,l:.44,R:124,th:26,a0:S.from,a1:S.from+S.dir*6.283*1.12,sy:.7},{t:0,dl:.05,l:.4,R:98,th:12,a0:S.from+S.dir*.6,a1:S.from+S.dir*6.283*1.05,sy:.7,al:.6})}
+    else K.slc.push({t:0,l:.24,R:96,th:21,a0:S.a-1.45*S.dir,a1:S.a+1.4*S.dir,sy:.82},{t:0,dl:.025,l:.21,R:76,th:8,a0:S.a-1.2*S.dir,a1:S.a+1.15*S.dir,sy:.82,al:.55});
     const st=big?36:22,x1=clamp(p.x+Math.cos(S.a)*st,40,AW-40),y1=clamp(p.y+Math.sin(S.a)*st,60,AH-30);K.glide={x0:p.x,y0:p.y,x1,y1,t:0,l:.12}}}
 function kitTick(dt){const K=B&&B.kc;if(!K||K.falls)return;const cr=B.rl&&B.rl.ovT>0?3:1;if(K.cd>0)K.cd-=dt*cr;const p=B.p,D=kitPow();
   for(let i=K.arcs.length-1;i>=0;i--){K.arcs[i].t-=dt;if(K.arcs[i].t<=0)K.arcs.splice(i,1)}
-  if(K.flash>0)K.flash-=dt;if(K.vfx){for(const v of K.vfx)v.t+=dt;K.vfx=K.vfx.filter(v=>v.t<v.l)}if(K.circ){for(const c of K.circ)c.t+=dt;K.circ=K.circ.filter(c=>c.t<c.l)}if(K.bfx){for(const b of K.bfx)b.t-=dt;K.bfx=K.bfx.filter(b=>b.t>0)}if(K.fly){for(const f of K.fly){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=dt*14}K.fly=K.fly.filter(f=>f.t>0);if(!K.fly.length)K.fly=null}
+  if(K.flash>0)K.flash-=dt;if(K.vfx){for(const v of K.vfx)v.t+=dt;K.vfx=K.vfx.filter(v=>v.t<v.l)}if(K.slc){for(const c of K.slc)c.t+=dt;K.slc=K.slc.filter(c=>c.t<c.l+(c.dl||0))}if(K.circ){for(const c of K.circ)c.t+=dt;K.circ=K.circ.filter(c=>c.t<c.l)}if(K.bfx){for(const b of K.bfx)b.t-=dt;K.bfx=K.bfx.filter(b=>b.t>0)}if(K.fly){for(const f of K.fly){f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=dt*14}K.fly=K.fly.filter(f=>f.t>0);if(!K.fly.length)K.fly=null}
   if(K.dash){K.dash.t-=dt;if(K.dash.t<=0)K.dash=null}if(K.glide){const G=K.glide;G.t+=dt;const f=Math.min(1,G.t/G.l),e2=1-Math.pow(1-f,3);p.x=G.x0+(G.x1-G.x0)*e2;p.y=G.y0+(G.y1-G.y0)*e2;p.vx=p.vy=0;if(f>=1)K.glide=null}
   if(K.sw)kitSwTick(K,dt);
   for(let i=K.waves.length-1;i>=0;i--){const w=K.waves[i],s=w.v*dt;w.x+=Math.cos(w.a)*s;w.y+=Math.sin(w.a)*s;w.d+=s;
@@ -18955,12 +18965,13 @@ function kitDraw(){const K=B&&B.kc;if(!K||K.falls)return;const p=B.p;g.save();
   if(K.vfx)for(const v of K.vfx){const f=v.t/v.l,n=(ASC.VFX&&ASC.VFX[v.k]||{n:6}).n,fr=v.still?v.fr0:Math.floor(f*n),x=v.follow?p.x+v.dx:v.x,y=v.follow?p.y+v.dy:v.y,sc=v.still?v.sc*(.7+.5*f):v.sc,al=v.still?1-f:(f>.8?(1-f)/.2:1);vfxDraw(v.k,v.row,fr,x,y,v.rot,sc,al,v.flip);
     if(v.k==='sl'&&!v.still){vfxDraw(v.k,v.row,fr,x,y,v.rot,sc*(v.hit?1:.86),al*.75,v.flip);
       if(!v.hit&&f<.5&&(v.row===1||v.row===2)){const R=sc*38,b=v.rot+1.5708,sp=1.0;g.strokeStyle=hexA('#f2fdff',.7*(1-f/.5));g.lineWidth=1.2;for(let q=0;q<1;q++){g.beginPath();for(let i=0;i<=16;i++){const an=b-sp+2*sp*i/16,rr=R*(.95+Math.random()*.1);const px=x+Math.cos(an)*rr,py=y+Math.sin(an)*rr*.9;i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}}}}
+  if(K.slc)for(const c of K.slc){const t=c.t-(c.dl||0);if(t<0)continue;const q=t/c.l,eo=x=>1-Math.pow(1-x,3),h=eo(Math.min(1,q/.5)),tl=eo(Math.max(0,(q-.2)/.8)),al=(c.al||1)*(q>.6?1-(q-.6)/.4:1);crescent(p.x,p.y-27,c.R*(1+.08*q),c.a0+(c.a1-c.a0)*tl,c.a0+(c.a1-c.a0)*h,c.th*(1-.35*q),al,c.sy,0)}
   if(K.sw&&K.sw.ph!=='sum'||K.sw&&K.sw.t>K.sw.l*.4){const S=K.sw,hx=p.x+(Math.cos(S.ang)>=0?7:-7),hy=p.y-27,L=Math.min(62,S.len*.56),al=S.al==null?1:S.al;
     for(let i=0;i<S.hist.length;i++){const h=S.hist[i],k=1-h.t/.11;kitBlade(hx,hy,h.a,L,al*.28*k)}
     kitBlade(hx,hy,S.ang,L,al);const tx=hx+Math.cos(S.ang)*L,ty=hy+Math.sin(S.ang)*L,gr=g.createRadialGradient(tx,ty,0,tx,ty,16);gr.addColorStop(0,hexA('#ffffff',.6*al));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.beginPath();g.arc(tx,ty,16,0,6.283);g.fill();
     if(Math.random()<.5){g.strokeStyle=hexA('#e8fbff',.8*al);g.lineWidth=1.3;rlZig(hx,hy,tx,ty,5,6)}}
   // Stormblade: crescent waves
-  for(const w of K.waves){const al=Math.max(0,1-w.d/w.max),fr=2+Math.floor((w.d/w.max)*3);vfxDraw('sl',1,fr,w.x,w.y,w.a-1.5708,w.big?1.35:1.05,.95*al+.05);vfxDraw('sl',1,fr,w.x-Math.cos(w.a)*24,w.y-Math.sin(w.a)*24,w.a-1.5708,w.big?1.2:.95,.35*al)}
+  for(const w of K.waves){const al=Math.max(0,1-w.d/w.max),Rw=w.w*.72,sp=w.big?.95:.85,th=w.big?15:11;for(let j=2;j>=0;j--){const o=j*20,cx=w.x-Math.cos(w.a)*(Rw+o),cy=w.y-Math.sin(w.a)*(Rw+o);crescent(cx,cy,Rw,w.a-sp*(1-j*.12),w.a+sp*(1-j*.12),th*(1-j*.3),(j?.3/j:1)*(.9*al+.1),1,1)}}
   // Aegis
   if(K.aeT>0&&K.sp){const a=Math.min(1,K.aeT/.4,(K.aeM-K.aeT)/.25+.2);
     const gr=g.createRadialGradient(p.x,p.y-26,10,p.x,p.y-26,92);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.8,hexA('#ffe9a8',.08*a));gr.addColorStop(1,hexA('#ffe9a8',.22*a));g.fillStyle=gr;g.beginPath();g.ellipse(p.x,p.y-26,92,66,0,0,6.283);g.fill();
@@ -19296,21 +19307,21 @@ function cineBlade(t,a,s,sum,end,rx,feet,mx0,my0,mx1,my1,fx,fw,fh,fyT){const d=t
       if(dis<1&&dis>0){const k2=1-dis;for(let i=0;i<18;i++){const u=hr(i),px=hx+Math.cos(ba)*len*u+(hr(i+40)-.5)*s*10*k2,py=hy+Math.sin(ba)*len*u-s*(10+26*hr(i+80))*k2;g.fillStyle=hexA(i%3?'#9fe0ff':'#ffffff',dis);g.fillRect(px-1.5,py-1.5,3,3)}}}
     // 3 · the swing itself, in slash art
     if(d>SW-.02&&d<SW+.34){const f=(d-SW+.02)/.36,fr=f*6,cx=rx+s*8+Math.cos(A)*s*22,cy2=feet-s*36+Math.sin(A)*s*22;
-      vfxDraw('sl',2,fr,cx,cy2,A-PI2,s*.95,1);vfxDraw('sl',2,fr,cx,cy2,A-PI2,s*.95,.8);vfxDraw('sl',1,fr,cx,cy2,A-PI2,s*.7,.6)}
+      const eo2=x=>1-Math.pow(1-x,3),UP=-2.05,DN=A+1.05,hd=eo2(Math.min(1,f/.45)),tl=eo2(Math.max(0,(f-.15)/.85)),fa=f>.55?1-(f-.55)/.45:1;crescent(rx+s*8,feet-s*31,s*44*(1+.06*f),UP+(DN-UP)*tl,UP+(DN-UP)*hd,s*9*(1-.3*f),fa,.9,0);crescent(rx+s*8,feet-s*31,s*34,UP+(DN-UP)*tl,UP+(DN-UP)*hd*.97,s*3.5,.5*fa,.9,0)}
     // 4 · the wave crosses the hall
     if(d>WL&&t<a.hit){const f=clamp((d-WL)/(a.hit-a.fly-WL),0,1),e=f*f*(1.6-.6*f),sx0=rx+s*22,sy0=feet-s*42,P2=u=>[sx0+(mx1-sx0)*u,sy0+(my1-sy0)*u],sc=s*(.55+.4*f);
       const [qx,qy]=P2(Math.max(0,e-.35)),[wx,wy]=P2(e),gl=g.createLinearGradient(qx,qy,wx,wy);gl.addColorStop(0,'rgba(0,0,0,0)');gl.addColorStop(1,hexA('#9fe0ff',.45));g.strokeStyle=gl;g.lineWidth=s*10;g.lineCap='round';g.beginPath();g.moveTo(qx,qy);g.lineTo(wx,wy);g.stroke();
-      for(let j=5;j>=1;j--){const [gx,gy]=P2(Math.max(0,e-j*.045));vfxDraw('sl',1,2,gx,gy,A-PI2,sc*(1-j*.06),.5*(1-j/6))}
-      vfxDraw('sl',1,2+((T*30|0)%2),wx,wy,A-PI2,sc,1);vfxDraw('sl',1,2,wx,wy,A-PI2,sc*.85,.9);vfxDraw('rad',0,(T*30|0)%2,wx+Math.cos(A)*s*8,wy,T*6,.25+.2*f,.7);
+      for(let j=4;j>=0;j--){const [gx,gy]=P2(Math.max(0,e-j*.04)),Rw=sc*30*(1-j*.05);crescent(gx-Math.cos(A)*Rw,gy-Math.sin(A)*Rw,Rw,A-.95*(1-j*.1),A+.95*(1-j*.1),sc*6.5*(1-j*.15),j?.35*(1-j/5):1,1,1)}
+      vfxDraw('rad',0,(T*30|0)%2,wx+Math.cos(A)*s*8,wy,T*6,.25+.2*f,.7);
       g.strokeStyle=hexA('#ffffff',.85);g.lineWidth=1.6;for(let n=0;n<2;n++){const ra=A+PI2*(n?1:-1)+rnd(-.5,.5);rlZig(wx,wy,wx+Math.cos(ra)*s*rnd(14,26),wy+Math.sin(ra)*s*rnd(14,26),5,5)}
       for(let i=0;i<20;i++){const u=hr(i)*e,age=e-u;if(age>.3)continue;const [px,py]=P2(u),o=(hr(i+30)-.5)*s*22,dr=age*s*30;g.fillStyle=hexA(i%4?'#9fe0ff':'#ffffff',1-age/.3);g.fillRect(px-Math.sin(A)*o-1.5,py+Math.cos(A)*o+dr-1.5,3,3)}}}
   // 5 · the hit: flash, burst, an X through the felt, the cut stays
   if(t>a.hit){const h=t-a.hit;cineBreak(h,s,fx,fw,fh,fyT,hr);
-    if(h<.35){const f=h/.35,wx=mx1+f*W*.5;vfxDraw('sl',1,2,wx,my1+f*s*6,A-PI2,s*.95*(1+f*.4),1-f)}
+    if(h<.35){const f=h/.35,wx=mx1+f*W*.5,Rw=s*30*(1+f*.4);crescent(wx-Math.cos(A)*Rw,my1+f*s*6-Math.sin(A)*Rw,Rw,A-.95,A+.95,s*6*(1-f*.5),1-f,1,1)}
     if(h<.25){g.fillStyle=hexA('#dff6ff',.32*(1-h/.25));g.fillRect(-60,-60,W+120,H+120)}
-    if(h<.5){const f=h/.5;vfxDraw('zap',0,Math.min(6,2+f*5),mx1,my1,.4,s*(.55+.25*f),1-f*f);vfxDraw('xcut',0,f*5,fx,cy,-.2,fh/150*1.05,.85*(1-f*f))}
-    if(h<.6){const f=h/.6;g.save();g.translate(mx1,my1+s*6);g.scale(1,.55);vfxDraw('shock',0,3+f*7.9,0,0,0,s*(.7+.5*f),.7*(1-f));g.restore();vfxDraw('blast',0,3+f*5.9,mx1,my1,0,s*.55,.5*(1-f))}
-    if(h<.5){const k3=1-h/.5;vfxDraw('rad',0,(h*28|0)%2,mx1,my1,1.1,s*.32*(1+h*2.2),k3);vfxDraw('rad',0,((h*28|0)+1)%2,mx1,my1,2.4,s*.24*(1+h*2.6),k3*.8)}
+    if(h<.5){const f=h/.5;vfxDraw('zap',0,Math.min(6,3+f*4),mx1,my1,.4,s*(.38+.18*f),.6*(1-f*f));vfxDraw('xcut',0,f*5,fx,cy,-.2,fh/150*1.05,.85*(1-f*f))}
+    if(h<.6){const f=h/.6;g.save();g.translate(mx1,my1+s*6);g.scale(1,.55);vfxDraw('shock',0,5+f*5.9,0,0,0,s*(.7+.5*f),.55*(1-f));g.restore();vfxDraw('blast',0,5+f*3.9,mx1,my1,0,s*.5,.25*(1-f))}
+    if(h<.5){const k3=1-h/.5;vfxDraw('rad',0,(h*28|0)%2,mx1,my1,1.1,s*.26*(1+h*2.2),k3*.7);vfxDraw('rad',0,((h*28|0)+1)%2,mx1,my1,2.4,s*.2*(1+h*2.6),k3*.5)}
     if(h<.45){const f=h/.45,fr=f*6,sc=fh/150*1.15;vfxDraw('sl',4,fr,fx,cy,-.42,sc,1.3*(1-f*.6));vfxDraw('sl',4,Math.max(0,fr-.8),fx,cy,.42,sc,1.3*(1-f*.6),1)}
     if(h<.4){const f=h/.4,R=s*14+f*W*.45;g.strokeStyle=hexA('#bfeaff',.8*(1-f));g.lineWidth=3*(1-f)+1;g.beginPath();g.ellipse(mx1,my1,R,R*.55,0,0,6.283);g.stroke()}
     if(h<.9)for(let i=0;i<28;i++){const an=Math.PI+(hr(i)-.5)*3.6,v=s*(50+150*hr(i+60)),px=mx1+Math.cos(an)*v*h,py=my1+Math.sin(an)*v*h+s*90*h*h,al=1-h/.9;g.strokeStyle=hexA(i%3?'#9fe0ff':'#ffffff',al);g.lineWidth=2;g.beginPath();g.moveTo(px,py);g.lineTo(px-Math.cos(an)*6,py-Math.sin(an)*6-s*4*h);g.stroke()}
@@ -19621,7 +19632,7 @@ function fxT(x,y,n,col,s0,s1,l,a,rot,vr,sy){if(B.fx.length>=300)return null;cons
 function fxS(k,x,y,o){const v=ASC.VFX&&ASC.VFX[k];if(!v||!B||B.fx.length>=300)return null;o=o||{};const l=o.l||.4,dl=o.dl||0;const f={k:'sa',s:k,x,y,l:l+dl,m:l,dl,sc:o.sc||1,sy:o.sy||1,rot:o.rot||0,vr:o.vr||0,a:o.a==null?1:o.a,flip:!!o.flip,gs:o.gs||0,f0:o.f0||0,f1:o.f1==null?v.n-1:o.f1,fi:o.fi||0,fo:o.fo==null?.3:o.fo,vx:o.vx||0,vy:o.vy||0,on:o.on};B.fx.push(f);return f}
 /* Recipes: named stacks of sheet animations, Kenney textures, sparks, shake and hit-stop, each with its own delay, size and spin. */
 const RCP={
- slashHit(x,y,o){const r=o.rot==null?rnd(0,6.28):o.rot,k=o.big?1.15:.8,lite=o.n>2;fxS('xcut',x,y,{l:.24,sc:.6*k,rot:r,gs:.2,fo:.5,a:lite?.45:.7});if(!lite){fxS('zap',x,y,{l:.26,sc:.34*k,rot:rnd(0,6.28),f0:3,dl:.03,a:.55});fxT(x,y,'slash_01','#9fdcff',40*k,110*k,.16,.45,r,0,.3)}},
+ slashHit(x,y,o){const r=o.rot==null?rnd(0,6.28):o.rot,k=o.big?1.15:.8,lite=o.n>2;fxS('xcut',x,y,{l:.24,sc:.55*k,rot:r,gs:.2,fo:.5,a:lite?.3:.5});if(!lite){fxS('zap',x,y,{l:.24,sc:.3*k,rot:rnd(0,6.28),f0:3,dl:.03,a:.4});fxT(x,y,'slash_01','#9fdcff',40*k,110*k,.16,.45,r,0,.3)}},
  boltHit(x,y,o){const k=o.k||1;fxS('zap',x,y,{l:.26,sc:.34*k,rot:rnd(0,6.28),f0:3,a:.6});fxT(x,y,'star_06','#cfefff',14*k,44*k,.12,.6)},
  bladeNova(x,y,o){fxS('shock',x,y+6,{l:.55,sc:1.7,sy:.6,f0:4,a:.6});fxS('sig',x,y+8,{l:.8,sc:1.55,sy:.55,f0:1,vr:1.3,fo:.5,a:.6,fi:.15});fxS('crack',x,y+12,{l:.65,sc:1.4,sy:.6,dl:.03,fo:.6,a:.85});fxS('zap',x,y-22,{l:.36,sc:.95,f0:4,dl:.05,a:.5});fxT(x,y-10,'star_09','#bfeaff',60,240,.2,.55);B.shake=Math.max(B.shake,.5);B.hitstop=Math.max(B.hitstop,.07)},
  waveHit(x,y,o){fxS('zap',x,y,{l:.24,sc:.4,rot:rnd(0,6.28),f0:3,a:.5});fxS('cring',x,y,{l:.28,sc:.45,f0:1,a:.5})},

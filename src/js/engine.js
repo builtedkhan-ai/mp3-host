@@ -124,7 +124,8 @@ const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 /* ---------- UI helpers ---------- */
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 let toastT=0;
-function toast(t){const e=$('toast');e.classList.toggle('low',mode!=='battle');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2400)}
+function toast(t,ms){const e=$('toast');e.classList.toggle('low',mode!=='battle');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms||2400)}
+function skipRecap(){if(!SC||!SC.recap)return;const r=SC.recap;SC.recap=null;const t=r.log||r.nar;if(t)toast((r.log?'📓 ':'')+fillN(t),5200)}
 let sheetLock=null;
 function sheet(title,html,bind,lock){sheetLock=lock||null;$('shT').textContent=title;$('shB').innerHTML=html;show('sheet',true);$('shB').scrollTop=0;if(bind)bind($('shB'))}
 function closeSheet(){show('sheet',false);$('shB').innerHTML=''}
@@ -915,11 +916,11 @@ function run(){
   const prog=SC.prog;
   while(true){
     SC.pc++;const s=prog[SC.pc];
-    if(!s){const d=SC.done;SC.typing=false;SC.skipping=false;if(d)d();return}
+    if(!s){const d=SC.done;SC.typing=false;SC.skipping=false;skipRecap();if(d)d();return}
     switch(s.op){
       case 'line':{if(SC.kind==='story'&&SC.chap===P.ch&&!SC.skipping){P.cp={ch:SC.chap,pc:SC.pc,bg:SC.bg,L:SC.L,R:SC.R,music:SC.music};save()}
         if(s.who==='log')addLog(s.text);
-        if(SC.skipping)continue;
+        if(SC.skipping){SC.recap=SC.recap||{};if(s.who==='log')SC.recap.log=s.text;else if(s.who==='nar'||s.who==='think')SC.recap.nar=s.text;continue}
         SC.who=s.who;SC.full=fillN(s.text);SC.shown=SET.fast?SC.full.length:0;SC.typing=!SET.fast;SC.wait='line';
         if(s.fx==='shake'){SC.shake=.45;au.sfx('slam')}if(s.fx==='flash'){SC.flash=1;au.sfx('tele')}
         if(s.who==='log')au.sfx('select');
@@ -935,9 +936,9 @@ function run(){
       case 'growth':{if(SC.kind==='story'&&SC.chap!=null&&!P.gd[SC.chap]&&P.tier<8){P.gd[SC.chap]=1;P.tier++;save();SC.skipping=false;startGrowth(P.tier,()=>{setMode('scene');au.music(SC.music);run()});return}continue}
       case 'jmp':SC.pc=s.to-1;continue;
       case 'if':if(!flag(s.cond))SC.pc=s.to-1;continue;
-      case 'card':SC.skipping=false;SC.wait='card';$('cardT').textContent=fillN(s.t);show('card',true);au.sfx('ui');return;
-      case 'choice':SC.skipping=false;SC.wait='choice';showChoice(s);return;
-      case 'battle':SC.skipping=false;sceneBattle(s.cfg);return;
+      case 'card':SC.skipping=false;skipRecap();SC.wait='card';$('cardT').textContent=fillN(s.t);show('card',true);au.sfx('ui');return;
+      case 'choice':SC.skipping=false;skipRecap();SC.wait='choice';showChoice(s);return;
+      case 'battle':SC.skipping=false;skipRecap();sceneBattle(s.cfg);return;
     }
   }
 }

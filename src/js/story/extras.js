@@ -323,10 +323,10 @@
           ['nar', "He looks at {N} for a long time. Then he takes an onion out of his coat, looks at it, and puts it back."],
           ['bran', "Then here's how it goes. When people are watching, you throw one. When it's just us, throw what you like."],
           ['bran', "And don't tell Odile. Odile tells insurance men. Insurance men tell everybody."]] },
-        { t: "\"Your seventy percent doesn't buy questions.\"", set: { bran_quiet: 1 }, note: 'Bran lets it drop. For now.', steps: [
+        { t: "\"Sixty-forty doesn't buy questions.\"", set: { bran_quiet: 1 }, note: 'Bran lets it drop. For now.', steps: [
           ['nar', "He laughs once, short, like a door shutting."],
           ['bran', 'Fair.'],
-          ['bran', "But the thirty is yours. So if soldiers come asking, the thirty answers."]] }
+          ['bran', "But the forty is yours. So if soldiers come asking, the forty answers."]] }
       ] }
     ] },
     { ch: 'c8', after: 'start', steps: [

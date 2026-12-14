@@ -1725,6 +1725,41 @@ function lightPass(k,sx,sy){
     const c=hexA(l[4]||'#ffffff',.16*l[3]),gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
   g.restore();
 }
+/* Atmosphere, per area: slow fog banks lying on the floor (drawn under the light pass, so they only show
+   where there is light, the way fog does), and things hanging in the air above it (drawn after, glowing). */
+const ATM={sewer:{fog:'#5a6e58',fa:.2,m:'#a8e07a',mk:'spore',mn:26},mine:{fog:'#6a5a48',fa:.16,m:'#ffc070',mk:'dust',mn:30},
+  docks:{fog:'#7a8ca0',fa:.17,m:'#d8e6f4',mk:'dust',mn:18},swamp:{fog:'#4a6a4a',fa:.26,m:'#d8ff7a',mk:'fly',mn:20},
+  seam:{fog:'#4a6a8a',fa:.2,m:'#8fe9ff',mk:'spark',mn:30},rift:{fog:'#6a2a2a',fa:.2,m:'#ff8a4a',mk:'ember',mn:34},
+  void:{fog:'#4a2a6a',fa:.22,m:'#c89aff',mk:'spark',mn:30},wall:{fog:'#6a6e78',fa:.2,m:'#ffb060',mk:'ember',mn:22},
+  city:{fog:'#5a5a68',fa:.18,m:'#ffb060',mk:'ember',mn:18},market:{fog:'#6a6258',fa:.14,m:'#ffe0a0',mk:'dust',mn:22},
+  basin:{fog:'#4a6a7a',fa:.19,m:'#a8e8ff',mk:'dust',mn:22},pit:{fog:'#6a5a4a',fa:.15,m:'#ffd08a',mk:'dust',mn:26},
+  archive:{fog:'#6a6050',fa:.12,m:'#ffe6b0',mk:'dust',mn:32},office:{fog:'#5a5a60',fa:.1,m:'#ffe6b0',mk:'dust',mn:20},
+  court:{fog:'#8a8070',fa:.1,m:'#ffe6b0',mk:'dust',mn:24},rooftop:{fog:'#6a6e7a',fa:.2,m:'#ffb060',mk:'ember',mn:16},
+  forest:{fog:'#4a5a4a',fa:.22,m:'#d8ff7a',mk:'fly',mn:20},hall:{fog:'#5a5468',fa:.12,m:'#c8e8ff',mk:'dust',mn:24},
+  tower:{fog:'#5a5468',fa:.16,m:'#c8e8ff',mk:'spark',mn:22},arena:{fog:'#6a6e78',fa:.16,m:'#ffb060',mk:'ember',mn:18}};
+function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+function atmosInit(){const a=ATM[B.q.area]||{fog:'#5a5a64',fa:.16,m:'#ffe6b0',mk:'dust',mn:22};
+  const fog=[],tx=['smoke_04','smoke_07','smoke_09'];
+  for(let i=0;i<26;i++)fog.push({x:rnd(-150,AW+150),y:rnd(-100,AH+100),s:rnd(380,720),t:tx[i%3],r:rnd(0,6.283),vr:rnd(-.03,.03),vx:rnd(6,16)*(i%2?1:-1),vy:rnd(-3,3),a:rnd(.6,1)});
+  const m=[];for(let i=0;i<a.mn;i++)m.push({x:rnd(0,1),y:rnd(0,1),z:rnd(.5,1.4),ph:rnd(0,6.283),sp:rnd(.6,1.4)});
+  B.atm={c:a,fog,m};return B.atm}
+function atmosDraw(k,top){if(!B)return;const A=B.atm||atmosInit(),c=A.c;if(top===0){A.dt=Math.min(.05,T-(A.lt||T));A.lt=T}const dt=A.dt||0;
+  const vw=W/k,vh=H/k,x0=B.cam.x-vw/2,y0=B.cam.y-vh/2;
+  if(top!==1){ // fog banks (0: under the light, 2: a faint veil over it), world space, wrapping around the arena
+    const veil=top===2,fc=veil?mixHex(c.fog,'#c8ccd4',.35):c.fog,fm=veil?.42:1.5;
+    for(const f of A.fog){if(!veil){f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=f.vr*dt}if(f.x>AW+250)f.x=-250;if(f.x<-250)f.x=AW+250;
+      if(f.x+f.s<x0||f.x-f.s>x0+vw||f.y+f.s<y0||f.y-f.s>y0+vh)continue;
+      const t=ASC.fxTex&&ASC.fxTex(f.t,fc);if(!t)continue;g.save();g.globalAlpha=Math.min(1,c.fa*fm)*f.a*(.75+.25*Math.sin(T*.3+f.r));g.translate(f.x,f.y);g.rotate(f.r);g.scale(1,.55);g.drawImage(t,-f.s/2,-f.s/2,f.s,f.s);g.restore()}
+    g.globalAlpha=1;return}
+  // motes in the air: they live in view space and wrap, so there are always a few around
+  const gt=ASC.fxTex&&ASC.fxTex('circle_05',c.m);if(!gt)return;g.save();g.globalCompositeOperation='lighter';
+  for(const p of A.m){let vx=0,vy=0;
+    if(c.mk==='ember'){vx=12;vy=-34}else if(c.mk==='spore'){vx=Math.sin(T*.5+p.ph)*8;vy=-10}else if(c.mk==='fly'){vx=Math.cos(T*1.3*p.sp+p.ph)*30;vy=Math.sin(T*1.7*p.sp+p.ph*2)*22}else if(c.mk==='spark'){vx=Math.sin(T+p.ph)*10;vy=-22}else{vx=6+Math.sin(T*.4+p.ph)*6;vy=Math.cos(T*.3+p.ph)*5}
+    p.x+=vx*p.sp*dt/vw;p.y+=vy*p.sp*dt/vh;p.x-=Math.floor(p.x);p.y-=Math.floor(p.y);
+    const wx=x0+p.x*vw,wy=y0+p.y*vh,fl=c.mk==='fly'?Math.max(0,Math.sin(T*2.2*p.sp+p.ph)):c.mk==='spark'?.5+.5*Math.sin(T*6*p.sp+p.ph):.6+.4*Math.sin(T*1.5*p.sp+p.ph);
+    const r=(c.mk==='dust'?3:c.mk==='ember'?3.6:4.4)*p.z;g.globalAlpha=(c.mk==='dust'?.32:.6)*fl;g.drawImage(gt,wx-r*2,wy-r*2,r*4,r*4);
+    if(c.mk!=='dust'){g.globalAlpha=.8*fl;g.fillStyle=c.m;g.fillRect(wx-.9*p.z,wy-.9*p.z,1.8*p.z,1.8*p.z)}}
+  g.restore()}
 function gib(e){
   const col=(e.d&&e.d.col)||(e.elite?'#ffcf4a':'#b8c4cc'),n=e.boss?36:e.elite?16:9;
   for(let i=0;i<n&&B.fx.length<340;i++){const a=rnd(0,6.283),s=rnd(80,260)*(e.boss?1.5:1);B.fx.push({k:'c',x:e.x,y:e.y-e.r,vx:Math.cos(a)*s,vy:Math.sin(a)*s*.6-rnd(120,260),fy:e.y+rnd(-6,8),l:rnd(.7,1.3),m:1.3,col:i%3?col:'#2a1d1d',s:rnd(3,7)*(e.boss?1.6:1),r:rnd(0,6),vr:rnd(-12,12)})}
@@ -1821,7 +1856,9 @@ function drawBattle(){
     else if(f.k==='beam'){g.save();g.globalAlpha=a;g.translate(f.x,f.y);g.rotate(f.a);g.fillStyle=f.col;g.fillRect(0,-f.w/2,f.len,f.w);g.fillStyle='#fff';g.fillRect(0,-f.w/6,f.len,f.w/3);g.restore()}}
   g.globalAlpha=1;
   drawFeelWorld();
+  if(!SET.smooth)tryDraw(()=>atmosDraw(k,0));
   if(SET.light!==false&&!lowFx())tryDraw(()=>lightPass(k,sx,sy));
+  if(!SET.smooth)tryDraw(()=>atmosDraw(k,1));
   // numbers
   g.textAlign='center';
   for(const f of B.lootFx){const k=f.l/f.m,a=Math.min(1,f.l*1.5),h=60+f.r*40;
@@ -1987,9 +2024,31 @@ function drawHub(){
   if(W>H*1.25){ // landscape: panels sit on the right, Ren stands on the open left side
     const pw=Math.min(470,W*.6)+24,cx=(W-pw)/2,s=clamp((H-40)/70,.9,3.6);
     if(!drawStill('me',cx,H-14,s,2))tryDraw(()=>art.person(g,cx,H-14,s,lookOf('me'),{t:T,face:1}));return}
+  if(drawHubRen(W/2,_dc.hubTop,_dc.hubBot))return;
   const room=Math.max(40,_dc.hubBot-_dc.hubTop-16);const s=clamp(Math.min(room/64,Math.min(W,H)/150),.9,3.6);
   if(!drawStill('me',W/2,_dc.hubBot-8,s,2))tryDraw(()=>art.person(g,W/2,_dc.hubBot-8,s,lookOf('me'),{t:T,face:1}));
 }
+/* Hub: Ren as his painted portrait (the same art as the story scenes), backlit, with his motes drifting up. */
+function drawHubRen(x,top,bot){
+  if(!hasPort('me'))return false;const o=portImg('me');if(!o)return true;
+  const room=bot-top;if(room<120)return false;
+  const sz=Math.min(W*.96,room*1.06,640),bottom=bot+sz*.08,br=1+Math.sin(T*1.3)*.005,cy=bottom-sz*.5;
+  g.save();
+  let gr=g.createRadialGradient(x,cy,0,x,cy,sz*.62);gr.addColorStop(0,'rgba(143,233,255,.16)');gr.addColorStop(.5,'rgba(90,150,200,.07)');gr.addColorStop(1,'rgba(90,150,200,0)');
+  g.fillStyle=gr;g.fillRect(x-sz,cy-sz*.7,sz*2,sz*1.4);
+  g.translate(x,bottom);g.scale(br,br);
+  g.globalAlpha=.4;g.drawImage(o.d,-sz/2+sz*.014,-sz+sz*.01,sz,sz);g.globalAlpha=1;
+  g.drawImage(o.c,-sz/2,-sz,sz,sz);
+  g.restore();
+  // his motes: small, slow, rising past him
+  const t=ASC.fxTex&&ASC.fxTex('circle_05','#8fe9ff');
+  if(t){g.save();g.globalCompositeOperation='lighter';
+    for(let i=0;i<14;i++){const sp=.5+((i*37)%11)/11,q=(T*.07*sp+i/14)%1,px=x+Math.sin(i*2.3+T*.4*sp)*sz*.36+(i%2?1:-1)*sz*.1*q,py=bottom-q*sz*.95,r=(5+(i%4)*2.5)*(1-q*.4);
+      g.globalAlpha=Math.min(1,q*5)*(1-q)*.75;g.drawImage(t,px-r,py-r,r*2,r*2)}
+    g.restore()}
+  // let the bottom of the portrait sink into the menu panel
+  gr=g.createLinearGradient(0,bot-sz*.12,0,bot+4);gr.addColorStop(0,'rgba(14,15,18,0)');gr.addColorStop(1,'rgba(14,15,18,.85)');g.fillStyle=gr;g.fillRect(0,bot-sz*.12,W,sz*.12+4);
+  return true}
 function drawTitle(){tryDraw(()=>art.bg('title',g,W,H,T,{}))}
 
 

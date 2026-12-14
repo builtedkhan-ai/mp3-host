@@ -9,11 +9,11 @@
   var A = window.ASC = window.ASC || {};
   var RAR = [
     { id: 'common', name: 'Common', col: '#c8c4bc', mul: 1, w: 600 },
-    { id: 'uncommon', name: 'Uncommon', col: '#7ad66e', mul: 1.3, w: 250 },
-    { id: 'rare', name: 'Rare', col: '#5aa8ff', mul: 1.7, w: 100 },
-    { id: 'epic', name: 'Epic', col: '#b67aff', mul: 2.3, w: 38 },
-    { id: 'legendary', name: 'Legendary', col: '#ffa63a', mul: 3.1, w: 9 },
-    { id: 'mythical', name: 'Mythical', col: '#ff4f7b', mul: 4.2, w: 1 }
+    { id: 'uncommon', name: 'Uncommon', col: '#7ad66e', mul: 1.2, w: 250 },
+    { id: 'rare', name: 'Rare', col: '#5aa8ff', mul: 1.45, w: 100 },
+    { id: 'epic', name: 'Epic', col: '#b67aff', mul: 1.75, w: 38 },
+    { id: 'legendary', name: 'Legendary', col: '#ffa63a', mul: 2.15, w: 9 },
+    { id: 'mythical', name: 'Mythical', col: '#ff4f7b', mul: 2.7, w: 1 }
   ];
   // bonus stats an item can roll (value per roll, before rarity)
   var AFF = {
@@ -26,8 +26,8 @@
     dmg: { n: 'damage', u: '%', v: 3 },
     armor: { n: 'less damage taken', u: '%', v: 2 },
     mhp: { n: 'max health', u: '%', v: 3 },
-    atkf: { n: 'attack', u: '', v: 2.5, to: 'atk' },
-    hpf: { n: 'health', u: '', v: 14, to: 'hp' },
+    atkf: { n: 'attack', u: '', v: 2, to: 'atk' },
+    hpf: { n: 'health', u: '', v: 11, to: 'hp' },
     leech: { n: 'of damage healed', u: '%', v: .7 },
     luck: { n: 'better loot', u: '%', v: 4 }
   };
@@ -236,7 +236,7 @@
     var m = RAR[it.r].mul * (1 + it.t * 0.08), lv = it.lv, o = {};
     if (it.s === 'charm') it.s = 'amulet'; // old saves
     var d = SLOT[it.s] || SLOT.amulet;
-    if (d.main) o[d.main] = Math.round((d.base + lv * d.per) * m);
+    if (d.main) o[d.main] = Math.round((d.base + lv * d.per) * m * 0.8); // gear main stat trimmed: gear should add to Ren, not replace him
     for (var i = 0; i < it.af.length; i++) { var a = it.af[i], key = (AFF[a[0]] && AFF[a[0]].to) || a[0], v = a[1] * (1 + it.t * 0.08); if (AFF[a[0]] && AFF[a[0]].to) v = Math.round(v); o[key] = +((o[key] || 0) + v).toFixed(1); }
     return o;
   }
@@ -279,7 +279,7 @@
     var o = { atk: 0, hp: 0, crit: 0, cdr: 0, gold: 0, xp: 0, regen: 0, boss: 0, dmg: 0, armor: 0, mhp: 0, leech: 0, luck: 0, ab: {}, as: {}, rl: {} };
     if (!P || !P.eq || !P.inv) return o;
     for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var it = P.inv.find(function (x) { return x.u === P.eq[s]; }); if (!it) continue; if (it.ab) o.ab[it.ab] = 1; if (it.rl && RELIC[it.rl]) o.rl[it.rl] = 1; if (it.as && ASP[it.as]) o.as[it.as] = 1; var st = stats(it); for (var k in st) o[k] = (o[k] || 0) + st[k]; }
-    o.crit = Math.min(o.crit, 40); o.cdr = Math.min(o.cdr, 45); o.armor = Math.min(o.armor, 45); o.leech = Math.min(o.leech, 12); o.luck = Math.min(o.luck, 150);
+    o.crit = Math.min(o.crit, 40); o.cdr = Math.min(o.cdr, 45); o.armor = Math.min(o.armor, 45); o.leech = Math.min(o.leech, 6); o.luck = Math.min(o.luck, 150);
     return o;
   }
   function statText(it) {

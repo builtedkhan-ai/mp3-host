@@ -93,7 +93,7 @@
 "act": 6,
 "title": "Walk-ins",
 "req": 47,
-"blurb": "Plates and felt, no lamp. Three hundred people a week ask to be read lower. The floor under the Hall is humming again.",
+"blurb": "No more lamp. Just plates and felt. Three hundred people a week ask to be Measured lower. And the floor under the Hall is humming again.",
 "steps": [
 {
 "title": "Walk-ins"
@@ -110,28 +110,28 @@
 },
 [
 "nar",
-"A month after the lamps cracked, the Measurement Hall is open again, the way a shop is open after a fire. Same door. Smaller sign."
+"A month after the lamps cracked, the Measuring Hall is open again. Like a shop after a fire. Same door. Smaller sign."
 ],
 [
 "nar",
-"The brass lamp is under a sheet at the top of the steps. Nobody has taken it away. Nobody is sure whose job that is."
+"The brass lamp sits under a sheet at the top of the steps. Nobody's taken it away. Nobody knows whose job that is."
 ],
 [
 "nar",
-"Proctor Quill has gone back to the old way. A long table, four brass plates, and a board of green felt at the far end. The plates do not keep anything. They only listen."
+"Proctor Quill has gone back to the old way. A long table, four brass plates, and a board of green felt. The plates don't keep anything. They only listen."
 ],
 {
 "if": "official",
 "then": [
 [
 "quill",
-"Mr Vey. You were in last week. The felt still has your mark on it. I have put a chair in front of it so people stop touching it."
+"Mr Vey. You came in last week. The felt still has your mark on it. I put a chair in front of it so people stop touching it."
 ]
 ],
 "else": [
 [
 "quill",
-"Mr Vey. If you have come to be read, there is a chair. There is always a chair now. Any day but Sunday."
+"Mr Vey. If you've come to be Measured, there's a chair. There's always a chair now. Any day but Sunday."
 ]
 ]
 },
@@ -141,7 +141,7 @@
 ],
 [
 "quill",
-"Three hundred and twelve. I would like you to guess what they asked for."
+"Three hundred and twelve. Guess what they asked for."
 ],
 [
 "me",
@@ -153,15 +153,15 @@
 ],
 [
 "nar",
-"He turns the ledger round. Down the margin, in his small square hand: \"asks to be read down.\" \"Asks to be read down.\" \"Asks down, mentions knee.\""
+"He turns his ledger around. Down the side, in his neat handwriting: \"asks to be read lower.\" \"Asks to be read lower.\" \"Asks lower, mentions bad knee.\""
 ],
 [
 "quill",
-"The autumn Levy is drawn from papers. The papers say what the lamps said. The lamps are cracked. So everyone who thinks a lamp read them high is here, holding their elbow, asking me to look again."
+"The autumn wall draft is picked from people's papers. The papers came from the lamps. The lamps are broken. So everyone who thinks a lamp read them too high is here, asking me to check again."
 ],
 [
 "think",
-"Nobody comes in to be read higher. Higher goes to the wall."
+"Nobody comes in asking to be read higher. Higher means the wall."
 ],
 {
 "L": "me",
@@ -169,7 +169,7 @@
 },
 [
 "nar",
-"Bran is fourth in the queue. He has his cap in both hands, and he is standing on the bad knee, a little, so that it shows."
+"Bran is fourth in line, cap in both hands, standing on his bad knee a little so it shows."
 ],
 [
 "bran",
@@ -181,7 +181,7 @@
 ],
 [
 "bran",
-"My knee is a C. Stone-skin, considerable. Eleven autumns on the wall. It would like a rest. So would the rest of me."
+"My knee is a C. Stone-skin. Eleven autumns on the wall. It'd like a rest. So would the rest of me."
 ],
 [
 "me",
@@ -189,15 +189,15 @@
 ],
 [
 "bran",
-"I want a Thursday off. A D is how you get one."
+"I want Thursdays off. A D is how you get them."
 ],
 [
 "nar",
-"He puts his hand flat on the first plate. The plates hum. Under the table, the floor hums back, half a note lower. Plates do not do that."
+"He puts his hand on the first plate. The plates hum. Under the table, the floor hums back, a little lower. Plates don't do that."
 ],
 [
 "quill",
-"That is not me."
+"That's not me."
 ],
 {
 "music": "battle"
@@ -242,7 +242,7 @@
 ]
 ]
 ],
-"tip": "Something came up through the old crack under the lamp. Keep Quill alive. He will not leave his ledger."
+"tip": "Something crawled up through the old crack! Keep Quill alive. He won't leave his ledger."
 }
 },
 {
@@ -254,11 +254,11 @@
 },
 [
 "nar",
-"What came up was small. Thin threads of light, like the ones that went home in the spring. These did not go home. They went round and round under the floor, looking, and found the plates."
+"What came up was small. Thin threads of light, like the ones that went home in spring. These ones didn't go home. They circled under the floor, searching, and found the plates."
 ],
 [
 "quill",
-"The plates listen. That is all they do. Something down there wanted very badly to be listened to."
+"The plates listen. That's all they do. Something down there really wanted to be listened to."
 ],
 [
 "me",
@@ -266,7 +266,7 @@
 ],
 [
 "quill",
-"I imagine that is the question."
+"I guess that's the question."
 ],
 {
 "L": "me",
@@ -274,11 +274,11 @@
 },
 [
 "nar",
-"Bran's reading is on the felt. A scorch the size of a hand, and a crack in the board behind it from where he put his shoulder into a wraith."
+"Bran's reading is on the felt. A hand-sized scorch mark, plus a crack in the board where he shoulder-charged a ghost into it."
 ],
 [
 "quill",
-"C. Stone-skin. Considerable. I am sorry, Bran."
+"C. Stone-skin. Strong. Sorry, Bran."
 ],
 [
 "bran",
@@ -297,19 +297,19 @@
 },
 [
 "nar",
-"Deputy Registrar Calloway is waiting in Quill's back office in the darned cardigan, with eight weeks of calendar pinned to the wall and a red line through the first one."
+"Calloway waits in Quill's back office in her mended cardigan. Eight weeks of calendar pinned to the wall. A red line through the first week."
 ],
 [
 "calloway",
-"Mr Vey. Sit, if you like. I won't."
+"Mr Vey. Sit if you like. I won't."
 ],
 [
 "calloway",
-"The autumn Levy is drawn from the roll in eight weeks. The roll is drawn from papers. The papers were written by lamps that kept a little of everyone, and the lamps are broken. I can't trust a single page, and I have to use all of them."
+"The autumn wall draft is picked in eight weeks. It's picked from papers. The papers came from broken lamps that kept a bit of everyone. I can't trust a single page, and I have to use all of them."
 ],
 [
 "calloway",
-"The Saltgate needs nineteen hundred people this October. The roll gives me twelve hundred I would send. Commander Penhallow is doing the subtraction as we speak. He enjoys it less than people think."
+"The Saltgate wall needs nineteen hundred people this October. The papers give me twelve hundred I'd actually send. Commander Penhallow is doing the maths right now. He enjoys it less than people think."
 ],
 [
 "me",
@@ -317,12 +317,12 @@
 ],
 [
 "calloway",
-"Because three hundred people came in this week to be read down. And one person on Lantern Row could walk in and be read up, and the whole city would know by supper. I am not asking. I am showing you the sum."
+"Because three hundred people came in this week to be read lower. And one person from Lantern Row could walk in and be read higher, and the whole city would know by dinner. I'm not asking. I'm just showing you the maths."
 ],
 {
 "choice": [
 {
-"t": "\"Ask people. Tell them the truth about the wall, and ask.\"",
+"t": "\"Ask people. Tell them the truth about the wall, and ask for volunteers.\"",
 "set": {
 "a5_ask": 1
 },
@@ -334,7 +334,7 @@
 ],
 [
 "me",
-"You told me the wall was short four hundred people once, because nobody knew who could hold it."
+"You once told me the wall broke because nobody knew who could hold it."
 ],
 [
 "calloway",
@@ -347,15 +347,15 @@
 ]
 },
 {
-"t": "\"I'll be read. When I'm ready. Not as an example.\"",
+"t": "\"I'll get Measured when I'm ready. Not as an example.\"",
 "set": {
 "a5_ready": 1
 },
-"note": "Your reading is yours. You said so out loud.",
+"note": "Your reading is your business. You said so out loud.",
 "steps": [
 [
 "calloway",
-"That is the correct answer, and I dislike it."
+"That's the right answer, and I don't like it."
 ],
 [
 "me",
@@ -363,20 +363,20 @@
 ],
 [
 "calloway",
-"The part where it's correct."
+"The part where it's right."
 ]
 ]
 },
 {
-"t": "\"Read the people already on the wall first.\"",
+"t": "\"Measure the people already on the wall first.\"",
 "set": {
 "a5_wall": 1
 },
-"note": "Calloway is going to read the Breakwater Company first.",
+"note": "Calloway will re-Measure the Breakwater Company first.",
 "steps": [
 [
 "me",
-"There are people on that wall with papers that say E. You've seen them hold it. Read them first."
+"There are people on that wall whose papers say E. You've seen them hold it. Measure them first."
 ],
 [
 "calloway",
@@ -402,18 +402,18 @@
 },
 [
 "log",
-"Quill reads people at the old table now. Plates, felt, no lamp. Almost everybody asks to be read lower."
+"Quill Measures people at the old table now. Plates, felt, no lamp. Almost everyone asks to be read lower."
 ],
 [
 "log",
-"Something under the Hall wanted to be listened to. Calloway has eight weeks, and a red line through one of them."
+"Something under the Hall wanted to be heard. Calloway has eight weeks left, and one crossed off."
 ],
 {
 "if": "!official",
 "then": [
 [
 "log",
-"The chair at the Measurement Hall is free whenever I want it. Whatever the plates say, everyone will know."
+"The chair at the Hall is mine whenever I want it. Whatever the plates say, everyone will know."
 ]
 ]
 }
@@ -424,7 +424,7 @@
 "act": 6,
 "title": "Left Over",
 "req": 47,
-"blurb": "Hanne has a new column in her seam log. The old wells under the Row are full of light.",
+"blurb": "Hanne has a new column in her notebook. The old wells under the Row are full of light.",
 "steps": [
 {
 "title": "Left Over"
@@ -441,15 +441,15 @@
 },
 [
 "nar",
-"Hanne has kept seam logs for nine years, in pencil, with a pencil so short she holds it in two fingers. Since the spring she has kept a new column. It is headed \"Left over.\""
+"Hanne has kept crack logs for nine years, with a pencil so short she holds it with two fingers. Since spring, she's added a new column. It says \"Left over.\""
 ],
 [
 "hanne",
-"Everything the lamp kept went home in the spring. Most of it. A thread goes to a hand. The hand takes it. Done."
+"Everything the lamp kept went home in spring. Mostly. A thread finds a hand. The hand takes it. Done."
 ],
 [
 "hanne",
-"Some threads had no hand to go to."
+"But some threads had no hand to go to."
 ],
 [
 "me",
@@ -457,15 +457,15 @@
 ],
 [
 "hanne",
-"People who died. Two hundred years of readings, and the lamp kept a little of everybody. Most of everybody is dead."
+"People who died. Two hundred years of Measuring, and the lamp kept a bit of everyone. Most of everyone is dead."
 ],
 [
 "nar",
-"She shows him the column. Under the Row there are old wells, bricked over when the canal came. Her pencil marks gather round them like coins round a drain."
+"She shows him the column. Under the Row are old wells, bricked over when the canal was built. Her pencil marks cluster around them like coins around a drain."
 ],
 [
 "hanne",
-"They go where water goes. Down. Then they sit, and fill up, and wait for someone to come and get them."
+"They go where water goes. Down. Then they sit there, pile up, and wait for someone to come get them."
 ],
 {
 "L": "me",
@@ -473,11 +473,11 @@
 },
 [
 "marrow",
-"Company's going down Well Street tonight. Breakwater Company. Fraud Company. Whatever we're called this week. Teo's coming. He's been quiet."
+"The Company's going down Well Street tonight. Breakwater Company. Fraud Company. Whatever we're called this week. Teo's coming. He's been quiet."
 ],
 [
 "me",
-"Teo is always quiet."
+"Teo's always quiet."
 ],
 [
 "marrow",
@@ -527,7 +527,7 @@
 ]
 ]
 ],
-"tip": "The old well is filling. Hold the junction with Teo until the Company has the grate up."
+"tip": "The old well is filling up. Hold the tunnel with Teo while the squad lifts the grate!"
 }
 },
 {
@@ -539,11 +539,11 @@
 },
 [
 "nar",
-"The well at the end of Well Street is round and wide and dry, and full of light to the brim, the way a bowl is full of milk."
+"The well at the end of Well Street is wide and dry, and full to the top with light, like a bowl of milk."
 ],
 [
 "nar",
-"It is not one light. It is thousands of small ones, close together, each about the size of a pea. Nobody's best moment. Everybody's Tuesday."
+"It's not one light. It's thousands of tiny ones, each the size of a pea. Nobody's best moment. Everybody's ordinary Tuesday."
 ],
 [
 "teo",
@@ -559,7 +559,7 @@
 ],
 [
 "nar",
-"Teo holds his hand out over the well. One of the lights comes up to it, and stops, and does not go in. He is not who it is looking for."
+"Teo holds his hand over the well. One light floats up to it, stops, and doesn't go in. He's not who it's looking for."
 ],
 [
 "teo",
@@ -567,7 +567,7 @@
 ],
 [
 "nar",
-"Then the light in the well does what water does when too much of it is in too small a place."
+"Then the light in the well does what water does when there's too much in too small a space."
 ],
 {
 "music": "boss"
@@ -593,7 +593,7 @@
 ]
 ]
 ],
-"tip": "Too many small lights in too small a place. They have pushed into one shape. Break it up so they can spread out."
+"tip": "Boss! Too many little lights squished into one monster. Break it up so they can spread out."
 }
 },
 {
@@ -605,11 +605,11 @@
 },
 [
 "nar",
-"When the shape breaks, the lights do not go out. They spread, the way they wanted to, along the old culvert, down to the canal, and out."
+"When the monster breaks, the lights don't go out. They spread out like they wanted to, along the old tunnel, down to the canal, and away."
 ],
 [
 "nar",
-"Teo watches one of them go past at the height of his knee, the colour of a stove. He doesn't reach for it."
+"Teo watches one float past at knee height, the colour of a stove. He doesn't reach for it."
 ],
 [
 "teo",
@@ -633,7 +633,7 @@
 {
 "choice": [
 {
-"t": "Sit with Teo a while.",
+"t": "Sit with Teo for a while.",
 "set": {
 "a5_teo": 1
 },
@@ -644,7 +644,7 @@
 },
 [
 "nar",
-"They sit on the canal wall with their boots over the water. Neither of them says anything for a long time. For Teo, this is a conversation."
+"They sit on the canal wall with their boots over the water. Nobody says anything for a long time. For Teo, this counts as a conversation."
 ],
 [
 "teo",
@@ -665,11 +665,11 @@
 "set": {
 "a5_hanne": 1
 },
-"note": "Hanne has started a new column. It is headed \"Sea\".",
+"note": "Hanne started a new column. It says \"Sea\".",
 "steps": [
 [
 "hanne",
-"The sea is not a seam."
+"The sea isn't a crack."
 ],
 [
 "me",
@@ -686,11 +686,11 @@
 "set": {
 "a5_river": 1
 },
-"note": "You walked them to the river mouth. They went out on the tide.",
+"note": "You walked them to the river mouth. They went out with the tide.",
 "steps": [
 [
 "nar",
-"He walks the canal path beside them in the dark, as far as the river mouth, where the water goes wide and grey and the lights go out into it one by one, one at a time, like people leaving a hall after a long meeting."
+"He walks the canal path beside them in the dark, all the way to the river mouth. The water goes wide and grey, and the lights drift out one by one, like people leaving after a long meeting."
 ],
 [
 "think",
@@ -708,11 +708,11 @@
 },
 [
 "log",
-"Not everything went home. The readings of people who died had nowhere to go. They pooled in the old wells under the Row."
+"Not everything went home. The bits of people who died had nowhere to go. They pooled in the old wells under the Row."
 ],
 [
 "log",
-"They went to the river. Hanne says then the sea. She does not log the sea."
+"They went to the river. Hanne says then the sea. She doesn't log the sea."
 ]
 ]
 },
@@ -721,7 +721,7 @@
 "act": 6,
 "title": "Arithmetic",
 "req": 48,
-"blurb": "Commander Penhallow comes to Lantern Row on foot, with a sum that won't come out.",
+"blurb": "Commander Penhallow walks into Lantern Row alone, with maths that doesn't add up.",
 "steps": [
 {
 "title": "Arithmetic"
@@ -738,15 +738,15 @@
 },
 [
 "nar",
-"Commander Aldous Penhallow comes to Lantern Row on a Wednesday, alone, on foot, in a coat that has been let out twice."
+"Commander Penhallow comes to Lantern Row on a Wednesday. Alone. On foot. In a coat that's been let out twice."
 ],
 [
 "nar",
-"The street notices. People stop sweeping their steps and keep holding the brooms."
+"The whole street notices. People stop sweeping and just hold their brooms."
 ],
 [
 "penhallow",
-"Mr Vey. I am not here to take you anywhere. I would like that clear before Mrs Marsh throws something."
+"Mr Vey. I'm not here to arrest you. I'd like that clear before Mrs Marsh throws something."
 ],
 {
 "L": "odile",
@@ -754,7 +754,7 @@
 },
 [
 "odile",
-"I wasn't going to throw it. I was going to drop it. From a height."
+"I wasn't going to throw it. I was going to drop it. From high up."
 ],
 [
 "penhallow",
@@ -766,49 +766,49 @@
 },
 [
 "penhallow",
-"Walk with me. I have a sum that won't come out."
+"Walk with me. I've got maths that won't add up."
 ],
 {
 "bg": "wall"
 },
 [
 "nar",
-"The Saltgate is the oldest part of the sea wall: a mile of black stone with the city on one side and nothing on the other. In spring, on a calm day, it looks like it could not possibly need nineteen hundred people."
+"The Saltgate is the oldest part of the sea wall. A mile of black stone with the city on one side and nothing on the other. On a calm spring day it looks like it couldn't possibly need nineteen hundred people."
 ],
 [
 "penhallow",
-"Nineteen hundred to hold it in October. Twelve hundred on paper that I trust. Seven hundred short."
+"Nineteen hundred to hold it in October. Twelve hundred I trust on paper. Seven hundred short."
 ],
 [
 "penhallow",
-"Every year before the Levy, the wall was short, and somebody drowned for it. Every year since, we have been full. I know what that cost. I did the costing."
+"Before the Levy law, the wall was always short, and people drowned for it. Since then, we've always been full. I know what that cost. I did the maths."
 ],
 [
 "penhallow",
-"Now half the city wants to be read down, and the other half doesn't believe the readings. I am a wall, son. I hold up what is put on me. I can't hold up a rumour."
+"Now half the city wants to be read lower and the other half doesn't trust the readings. I'm a wall, son. I hold up what's put on me. I can't hold up a rumour."
 ],
 {
 "if": "official",
 "then": [
 [
 "penhallow",
-"Your papers came across my desk. Quill's hand. {RK}. I read it twice. I don't do that."
+"Your papers crossed my desk. Quill's handwriting. {RK}. I read it twice. I don't do that."
 ]
 ],
 "else": [
 [
 "penhallow",
-"Your papers still say E-minus. We both know what happened on that roof. I won't say it out loud. It is your sum, not mine."
+"Your papers still say E-minus. We both know what happened on that roof. I won't say it. It's your business, not mine."
 ]
 ]
 },
 [
 "nar",
-"Down the wall, something hits the stone from the sea side, hard enough to shake the gulls off it."
+"Down the wall, something slams into the stone from the sea side, hard enough to scare off the gulls."
 ],
 [
 "penhallow",
-"They have been doing that since the spring. Small ones. Not storms. Something in the water that wants to come in."
+"They've been doing that since spring. Little ones. Not storms. Something in the water wants to get in."
 ],
 {
 "music": "battle"
@@ -857,7 +857,7 @@
 ]
 ]
 ],
-"tip": "Penhallow is watching how you work. He is not the kind of man who looks away."
+"tip": "Penhallow is watching how you fight. Show him what you've got!"
 }
 },
 {
@@ -876,7 +876,7 @@
 ],
 [
 "penhallow",
-"I could put you on the roll tomorrow, on what I just saw. The law lets me."
+"I could draft you tomorrow, based on what I just saw. The law lets me."
 ],
 [
 "me",
@@ -884,7 +884,7 @@
 ],
 [
 "penhallow",
-"No. Then it would be my sum again. I would like it to be yours."
+"No. Then it'd be my choice again. I'd like it to be yours."
 ]
 ],
 "else": [
@@ -904,11 +904,11 @@
 },
 [
 "penhallow",
-"Here is what I would like. I would like you to go to the Hall and be read in front of the queue. Not for me. For the twelve hundred."
+"Here's what I'd like. Go to the Hall and get Measured in front of the queue. Not for me. For the twelve hundred."
 ],
 [
 "penhallow",
-"When people see someone walk in and get read up, and walk out, and not get put on a boat, they stop being frightened of the plates."
+"When people see someone get read higher and walk out without being shipped to the wall, they stop being scared of the plates."
 ],
 {
 "choice": [
@@ -917,7 +917,7 @@
 "set": {
 "a5_notposter": 1
 },
-"note": "Penhallow nodded, slowly, the way a wall would nod.",
+"note": "Penhallow nodded slowly, the way a wall would nod.",
 "steps": [
 [
 "penhallow",
@@ -926,11 +926,11 @@
 ]
 },
 {
-"t": "\"Put the Breakwater Company on the roll first. On full pay.\"",
+"t": "\"Put the Breakwater Company on the wall first. On full pay.\"",
 "set": {
 "a5_pay": 1
 },
-"note": "Penhallow said he would try. He does not usually say \"try\".",
+"note": "Penhallow said he'd try. He doesn't usually say \"try\".",
 "steps": [
 [
 "penhallow",
@@ -938,7 +938,7 @@
 ],
 [
 "me",
-"The Collegium's. Varga has the ledgers."
+"The Collegium's. Varga has the records."
 ],
 [
 "penhallow",
@@ -946,12 +946,12 @@
 ],
 [
 "nar",
-"From his face, he has not said \"try\" in thirty years and does not like the taste of it."
+"From his face, he hasn't said \"try\" in thirty years and doesn't like how it tastes."
 ]
 ]
 },
 {
-"t": "\"Count the volunteers before you draw the roll.\"",
+"t": "\"Count the volunteers before you draft anyone.\"",
 "set": {
 "a5_vol": 1
 },
@@ -967,11 +967,11 @@
 ],
 [
 "penhallow",
-"I am never surprised. It's why they keep me."
+"I'm never surprised. That's why they keep me."
 ],
 [
 "nar",
-"He writes it down anyway, in a small book, with a pencil much too small for his hand."
+"He writes it down anyway, in a little book, with a pencil way too small for his hand."
 ]
 ]
 }
@@ -985,11 +985,11 @@
 },
 [
 "log",
-"Penhallow walked me along the Saltgate. Nineteen hundred needed, twelve hundred trusted. Something in the sea keeps hitting the wall."
+"Penhallow walked me along the Saltgate. Needs nineteen hundred, trusts twelve hundred. Something in the sea keeps hitting the wall."
 ],
 [
 "log",
-"He wants me read in front of the queue, so people stop being afraid of the plates."
+"He wants me Measured in front of the queue, so people stop being scared of the plates."
 ]
 ]
 },
@@ -998,7 +998,7 @@
 "act": 6,
 "title": "Kindling",
 "req": 48,
-"blurb": "Wex has a job and tells everyone. A chimney on Coal Street has not been swept for nine years.",
+"blurb": "Wex has a job and won't stop talking about it. A chimney on Coal Street hasn't been swept in nine years.",
 "steps": [
 {
 "title": "Kindling"
@@ -1015,11 +1015,11 @@
 },
 [
 "nar",
-"Wex has a job. He would like everyone to know he has a job. He tells people about it in the queue for bread."
+"Wex has a job. He wants everyone to know. He tells people about it in the bread queue."
 ],
 [
 "wex",
-"Brazier-keeper. Saltgate, nights. Four braziers. Lit at dusk, kept till dawn. Sustained. It's in the name."
+"Fire-keeper. Saltgate, night shift. Four fire pits. Light them at dusk, keep them going till dawn. Long-lasting. It's literally my rank."
 ],
 [
 "me",
@@ -1027,11 +1027,11 @@
 ],
 [
 "wex",
-"It's very easy. That's the problem. I keep wanting to do something to it."
+"It's super easy. That's the problem. I keep wanting to mess with it."
 ],
 [
 "nar",
-"He holds his hand out. A flame sits on his palm the size of an egg. It does not get bigger, it does not go out, and it does not seem to need him at all."
+"He holds out his hand. An egg-sized flame sits on his palm. It doesn't grow, doesn't go out, and doesn't seem to need him at all."
 ],
 {
 "L": "me",
@@ -1055,7 +1055,7 @@
 },
 [
 "nar",
-"Wex closes his hand and opens it again. Round the flame, very faint, three or four pale threads are turning slowly, like moths too polite to land."
+"Wex closes his hand and opens it again. Around the flame, three or four faint threads of light slowly circle, like moths too polite to land."
 ],
 [
 "wex",
@@ -1081,15 +1081,15 @@
 },
 [
 "nar",
-"The fire starts at the top of Coal Street at ten past nine, in a chimney Mrs Quarrie has been meaning to have swept for nine years."
+"At ten past nine, a fire starts at the top of Coal Street, in a chimney Mrs Quarrie has meant to get swept for nine years."
 ],
 [
 "nar",
-"It should be a small fire. Then the threads come up off the canal, hundreds of them, toward the warm, and every one that touches the flame makes it a little bigger."
+"It should be a small fire. Then hundreds of lost lights rise off the canal toward the heat, and every one that touches the flame makes it bigger."
 ],
 [
 "pia",
-"It's eating them. No. They're feeding it. They think it's somebody."
+"It's eating them. No. They're feeding it. They think it's a person."
 ],
 [
 "me",
@@ -1146,7 +1146,7 @@
 ]
 ]
 ],
-"tip": "The fire is pulling lost lights in from the canal, and they are coming in hot. Keep Pia close. She will not go home."
+"tip": "The fire is pulling in lost lights from the canal, and they're hot! Keep Pia close. She won't go home."
 }
 },
 {
@@ -1158,15 +1158,15 @@
 },
 [
 "nar",
-"On the stairs at number nine, where the smoke is worst, an old man in a Collegium coat stands very straight with his palm held out flat. The light coming off it is exactly the size of a kitchen."
+"On the stairs of number nine, where the smoke is worst, an old man in a Collegium coat stands up straight with his palm held out. The light coming off it is exactly kitchen-sized."
 ],
 [
 "a4_haig",
-"This way. Mind the fourth step. It has never been right."
+"This way. Watch the fourth step. It's never been right."
 ],
 [
 "nar",
-"Eleven people come down past him in the light. He counts them out loud, slowly, the way Isolde taught him."
+"Eleven people come down past him in the light. He counts them out loud, slowly, like Isolde taught him."
 ],
 {
 "L": "me",
@@ -1174,19 +1174,19 @@
 },
 [
 "nar",
-"The fire is out by midnight. It goes out because Wex walks into the middle of Coal Street and holds his hand up, and the threads leave the chimneys and come to him instead. All of them. They sit round his flame and go quiet."
+"The fire's out by midnight. Wex walks into the middle of Coal Street and holds up his hand, and the lights leave the chimneys and come to him instead. All of them. They sit around his flame and go quiet."
 ],
 [
 "wex",
-"Sustained. See? It's in the name."
+"Long-lasting. See? It's in the name."
 ],
 [
 "me",
-"Are you all right?"
+"You okay?"
 ],
 [
 "wex",
-"I'm going to be sick in a minute. After that, yes."
+"I'm gonna throw up in a minute. After that, yeah."
 ],
 {
 "L": "me",
@@ -1194,7 +1194,7 @@
 },
 [
 "nar",
-"Pia has a spark on her palm that isn't hers. She knows. She is getting quick at knowing."
+"There's a spark on Pia's palm that isn't hers. She knows. She's getting quick at knowing."
 ],
 [
 "pia",
@@ -1217,7 +1217,7 @@
 },
 [
 "nar",
-"She lets it go. It goes up past the chimneys, toward the hill, where the Collegium lamps used to be."
+"She lets it go. It floats up past the chimneys toward the hill where the Collegium lamps used to be."
 ],
 {
 "choice": [
@@ -1226,7 +1226,7 @@
 "set": {
 "a5_pia_well": 1
 },
-"note": "Pia already knew. She wanted to hear it.",
+"note": "Pia already knew. She just wanted to hear it.",
 "steps": [
 [
 "pia",
@@ -1243,7 +1243,7 @@
 "steps": [
 [
 "pia",
-"No. I'll stand behind you. That's not home. But it's not in front, either."
+"No. I'll stand behind you. That's not home. But it's not in front either."
 ],
 [
 "me",
@@ -1293,7 +1293,7 @@
 },
 [
 "log",
-"Lost lights go to warmth. A chimney on Coal Street became a fire because they thought it was somebody."
+"Lost lights go to heat. A chimney on Coal Street turned into a fire because they thought it was a person."
 ],
 [
 "log",
@@ -1306,7 +1306,7 @@
 "act": 6,
 "title": "Window Three",
 "req": 49,
-"blurb": "Mrs Fenn has a tin of biscuits and three thousand forms. The night porter says the lights are reading.",
+"blurb": "Mrs Fenn has a tin of biscuits and three thousand forms. The night guard says the lights are reading.",
 "steps": [
 {
 "title": "Window Three"
@@ -1323,7 +1323,7 @@
 },
 [
 "nar",
-"Mrs Fenn has been at Window Three of Licensing for twenty-six years. There is a tin of biscuits under the counter that is older than some of the clerks."
+"Mrs Fenn has worked at Window Three of the Licence office for twenty-six years. The biscuit tin under her counter is older than some of the clerks."
 ],
 [
 "a1_clerk",
@@ -1339,24 +1339,24 @@
 ],
 [
 "nar",
-"Behind her, the office is full to the ceiling with brown boxes. Every reading Quill has done by hand since the lamps cracked has to be copied three times, filed twice, and posted once."
+"Behind her, the office is stacked to the ceiling with boxes. Every reading Quill has done by hand since the lamps broke has to be copied three times, filed twice, and posted once."
 ],
 [
 "a1_clerk",
-"Three thousand and some since the thaw. I do them in pencil first. Ink is for when I'm sure."
+"Three thousand and something since the thaw. I do them in pencil first. Ink is for when I'm sure."
 ],
 {
 "if": "official",
 "then": [
 [
 "a1_clerk",
-"Yours is in here somewhere. I did it myself. I had to look up how to spell the new word. I've never had to write it before, love, not at this window."
+"Yours is in here somewhere. I did it myself. Had to look up how to spell the new word. Never had to write that one at this window before, love."
 ]
 ]
 },
 [
 "a1_clerk",
-"And something keeps getting into the archive at night. The night porter says it's lights. He says they're reading."
+"And something keeps getting into the archive at night. The night guard says it's lights. He says they're reading."
 ],
 [
 "me",
@@ -1364,11 +1364,11 @@
 ],
 [
 "a1_clerk",
-"The old files. The dead ones. They go along the shelves and stop at a name and stay there. He found one this morning sitting on the drawer marked \"Abernathy to Ablett\" like a cat on a warm step."
+"The old files. Dead people's files. They float along the shelves, stop at a name, and stay there. This morning he found one sitting on a drawer like a cat on a warm step."
 ],
 [
 "think",
-"They go to their names. When there is no hand left to go home to, they go to the paper."
+"They go to their names. When there's no hand left to go home to, they go to the paper."
 ],
 {
 "L": "me",
@@ -1376,20 +1376,20 @@
 },
 [
 "varga",
-"Every reading in two hundred years has a file in the sealed stacks. The Registry wrote everything down. I have said that before. I did not expect it to become a public safety problem."
+"Every Measuring in two hundred years has a file in the locked stacks. The Registry wrote everything down. I've said that before. I didn't expect it to become a public safety problem."
 ],
 {
 "if": "a5_hanne",
 "then": [
 [
 "varga",
-"Hanne's new column says the river has been running backwards with light since Tuesday. She was very annoyed about it."
+"Hanne's new column says the river has been flowing backwards with light since Tuesday. She was very annoyed."
 ]
 ]
 },
 [
 "varga",
-"Tonight the lights in the river came back up the drains, all at once. They are in the stacks. There are a great many of them, and every one is trying to find its own drawer at the same time."
+"Tonight the lights in the river came back up the drains, all at once. They're in the stacks. Lots of them. And every one is trying to find its own drawer at the same time."
 ],
 {
 "bg": "archive"
@@ -1403,7 +1403,7 @@
 },
 [
 "isolde",
-"I came to count. Somebody said there would be a lot of something."
+"I came to count. Somebody said there'd be a lot of something."
 ],
 {
 "battle": {
@@ -1445,7 +1445,7 @@
 ]
 ]
 ],
-"tip": "Thousands of lost readings are pushing through the stacks to find their files. Some of them have stopped being polite."
+"tip": "Thousands of lost lights are shoving through the archive to find their files. Some of them got rude. Clear them out!"
 }
 },
 {
@@ -1453,7 +1453,7 @@
 },
 [
 "nar",
-"In the middle of the archive is the card index: a hundred little drawers, floor to ceiling, one card for every person the Registry ever read. The lights have found it first. There are too many of them in it."
+"In the middle of the archive is the card index. A hundred little drawers, floor to ceiling, one card for every person the Registry ever Measured. The lights found it first. Way too many of them."
 ],
 [
 "isolde",
@@ -1483,7 +1483,7 @@
 ]
 ]
 ],
-"tip": "They crowded into the card index and found each other instead of their names. Pull it apart."
+"tip": "Boss! They crammed into the card index and stuck together into a monster. Tear it apart!"
 }
 },
 {
@@ -1495,7 +1495,7 @@
 },
 [
 "nar",
-"The stacks are quiet afterwards, but full. There are lights sitting on every drawer, one or two to a drawer, waiting."
+"Afterwards the archive is quiet, but full. Lights sit on every drawer, one or two each, waiting."
 ],
 [
 "a1_clerk",
@@ -1503,23 +1503,23 @@
 ],
 [
 "me",
-"They've found their names."
+"They found their names."
 ],
 [
 "a1_clerk",
-"No, love. They've found the drawer. That's different. Somebody has to say it."
+"No, love. They found the drawer. That's different. Somebody has to say the name."
 ],
 [
 "nar",
-"She puts her glasses on, takes the first ledger down, opens it, and licks her thumb."
+"She puts on her glasses, takes down the first ledger, opens it, and licks her thumb."
 ],
 [
 "a1_clerk",
-"Abernathy, Joan. Kinetic. Moderate. Read in the spring of the flood year."
+"Abernathy, Joan. Pushing power. Medium. Measured in the spring of the flood year."
 ],
 [
 "nar",
-"A light comes off the drawer, goes once round her head, and goes out. Not out like a candle. Out like a person leaving a room."
+"A light floats off the drawer, circles her head once, and goes out. Not like a candle. Like a person leaving a room."
 ],
 {
 "choice": [
@@ -1528,31 +1528,31 @@
 "set": {
 "a5_fenn_help": 1
 },
-"note": "You held the ledger. Mrs Fenn read until her voice went.",
+"note": "You held the ledger. Mrs Fenn read until she lost her voice.",
 "steps": [
 [
 "nar",
-"He holds the ledger. She reads. At four in the morning her voice goes, and Isolde takes over, reading the names off like steps on a stair."
+"He holds the ledger. She reads. At four in the morning she loses her voice, and Isolde takes over, reading names like counting steps on a stair."
 ]
 ]
 },
 {
-"t": "Go and fetch Quill.",
+"t": "Go get Quill.",
 "set": {
 "a5_fenn_quill": 1
 },
-"note": "Quill came in a coat over his nightshirt and read the names he had stamped himself.",
+"note": "Quill came in a coat over his pyjamas and read out names he'd stamped himself.",
 "steps": [
 {
 "R": "quill"
 },
 [
 "nar",
-"Quill arrives in a coat over his nightshirt. He reads the names he stamped himself. There are a great many. He does not skip any."
+"Quill shows up in a coat over his pyjamas. He reads the names he stamped himself. There are so many. He doesn't skip one."
 ],
 [
 "quill",
-"Ablett, Thomas. Thermal. Slight. I remember him. He asked if slight was a category."
+"Ablett, Thomas. Heat power. Slight. I remember him. He asked if \"slight\" was a real category."
 ]
 ]
 },
@@ -1561,11 +1561,11 @@
 "set": {
 "a5_fenn_me": 1
 },
-"note": "You read names until the windows went grey.",
+"note": "You read names until the windows turned grey.",
 "steps": [
 [
 "nar",
-"He takes the second ledger. \"Ablett, Thomas. Thermal. Slight.\" A light goes once round his head and goes out. For a moment it is warm, like someone passing close behind you in a crowd."
+"He takes the second ledger. \"Ablett, Thomas. Heat power. Slight.\" A light circles his head once and goes out. For a second it's warm, like someone brushing past you in a crowd."
 ]
 ]
 }
@@ -1573,7 +1573,7 @@
 },
 [
 "nar",
-"By morning they have read eleven drawers. There are nine thousand drawers."
+"By morning they've done eleven drawers. There are nine thousand drawers."
 ],
 [
 "a1_clerk",
@@ -1587,7 +1587,7 @@
 },
 [
 "log",
-"The lost readings came back up from the river, into the Registry stacks. Each one wants its own file."
+"The lost lights came back up from the river into the Registry archive. Each one wants its own file."
 ],
 [
 "log",
@@ -1600,7 +1600,7 @@
 "act": 6,
 "title": "Roll Call",
 "req": 49,
-"blurb": "The roll goes up on the Registry doors. The first storm of October. Forty braziers and the sea.",
+"blurb": "The wall list goes up on the Registry doors. The first October storm. Forty fire pits against the sea.",
 "steps": [
 {
 "title": "Roll Call"
@@ -1617,18 +1617,18 @@
 },
 [
 "nar",
-"The roll goes up on the Registry doors on the first of October, eleven sheets long, nailed at the corners because the glue would not hold in the damp."
+"The wall list goes up on the Registry doors on October first. Eleven pages long, nailed at the corners because glue won't stick in the damp."
 ],
 {
 "if": "a5_vol",
 "then": [
 [
 "calloway",
-"Commander Penhallow brought me a volunteer count. I didn't believe it, so I counted it again. Six hundred and forty."
+"Commander Penhallow brought me a volunteer count. I didn't believe it, so I counted again. Six hundred and forty."
 ],
 [
 "calloway",
-"The Breakwater Company. Most of Lantern Row. Everyone from Isolde's yard. And eleven Collegium fellows, who would like it noted that they walk slowly."
+"The Breakwater Company. Most of Lantern Row. Everyone from Isolde's yard. And eleven Collegium researchers, who'd like it noted that they walk slowly."
 ]
 ],
 "else": [
@@ -1637,13 +1637,13 @@
 "then": [
 [
 "calloway",
-"I asked. In print, in the Courant, with the real numbers. Six hundred people walked in and put their names down. I have no idea what to do with that. I have put it in a drawer, for now, with the good pens."
+"I asked. In the newspaper, with the real numbers. Six hundred people walked in and signed up. I have no idea what to do with that. I've put it in a drawer for now, with the good pens."
 ]
 ],
 "else": [
 [
 "calloway",
-"We drew it from the papers. Old ones and Quill's new ones. It is short. It was always going to be short. Then four hundred people turned up on the steps anyway, without being asked, and I have had to make a new form."
+"We picked from the papers. Old ones and Quill's new ones. It's short. It was always going to be short. Then four hundred people showed up on the steps anyway, without being asked, and I had to make a new form."
 ]
 ]
 }
@@ -1654,17 +1654,17 @@
 "then": [
 [
 "calloway",
-"Your name is on it. Sheet four. By law, at your rank."
+"Your name's on it. Page four. By law, at your rank."
 ],
 [
 "nar",
-"It is. VEY, {N}. {RK}. Saltgate, nights. Under it, very small, in pencil, somebody has drawn a wasp."
+"It is. VEY, {N}. {RK}. Saltgate, nights. Under it, tiny, in pencil, someone has drawn a wasp."
 ]
 ],
 "else": [
 [
 "calloway",
-"Your name is not on it. E-minus does not go to the wall. I find that funny, in a way I am not able to show at work."
+"Your name isn't on it. E-minus doesn't go to the wall. I find that funny, in a way I'm not allowed to show at work."
 ],
 [
 "me",
@@ -1672,7 +1672,7 @@
 ],
 [
 "calloway",
-"I know. I have put a coat aside."
+"I know. I've set a coat aside for you."
 ]
 ]
 },
@@ -1688,11 +1688,11 @@
 },
 [
 "nar",
-"The Saltgate at night in October is a mile of wet stone, forty braziers, and the sea standing up on the other side of it like a crowd at a gate."
+"The Saltgate on an October night: a mile of wet stone, forty fire pits, and the sea rising on the other side like a crowd at a gate."
 ],
 [
 "nar",
-"Wex has all four of his braziers lit. He has put a small paper flag on each one with a price written on it."
+"Wex has all four of his fires lit. He's stuck a little paper flag with a price on each one."
 ],
 [
 "corin",
@@ -1704,11 +1704,11 @@
 ],
 [
 "corin",
-"Captain, now. They gave it to me in August because nobody else wanted the paperwork."
+"Captain now. They gave it to me in August because nobody else wanted the paperwork."
 ],
 [
 "corin",
-"Sunline. A. I light the wall end to end when it gets bad. It gets bad about two in the morning. I want you in the middle."
+"Sunline. Rank A. When it gets bad, I light the whole wall end to end. It gets bad around two in the morning. I want you in the middle."
 ],
 {
 "music": "battle"
@@ -1764,7 +1764,7 @@
 ]
 ]
 ],
-"tip": "The first storm. Every lost light in the sea is riding in on it. Hold the middle until Corin lights the wall."
+"tip": "The first storm! Every lost light in the sea is riding in on it. Hold the middle until Corin lights up the wall."
 }
 },
 {
@@ -1772,11 +1772,11 @@
 },
 [
 "nar",
-"At two in the morning, exactly when she said, Corin lights the wall. A line of white runs a mile along the stone, end to end, and for one breath the whole storm can see itself."
+"At two in the morning, right when he said, Corin lights the wall. A white line runs a full mile along the stone, and for one breath the whole storm can see itself."
 ],
 [
 "nar",
-"What it shows is a wave higher than the others, coming in slow, carrying something."
+"And what it shows is one wave taller than the rest, rolling in slowly, carrying something."
 ],
 {
 "music": "boss"
@@ -1802,7 +1802,7 @@
 ]
 ]
 ],
-"tip": "It comes every autumn. This year it is carrying something. Break it on the stone."
+"tip": "Boss! The big autumn wave is carrying a monster this year. Smash it against the wall!"
 }
 },
 {
@@ -1814,7 +1814,7 @@
 },
 [
 "nar",
-"At dawn the sea goes back to being the sea. The wall is still there. Nobody on the Saltgate drowned. Marrow counts them twice to be sure, and then a third time, out loud, because Isolde is watching."
+"At dawn the sea goes back to being just the sea. The wall's still there. Nobody on the Saltgate drowned. Marrow counts everyone twice, then a third time out loud, because Isolde is watching."
 ],
 [
 "marrow",
@@ -1826,7 +1826,7 @@
 ],
 [
 "marrow",
-"Fellows. From the Collegium. Walked up slow. Got here at midnight. Held a brazier each and didn't say a word."
+"Researchers. From the Collegium. Walked up slowly. Got here at midnight. Each held a fire pit and didn't say a word."
 ],
 {
 "L": "me",
@@ -1834,7 +1834,7 @@
 },
 [
 "penhallow",
-"First year since the Levy I didn't do the subtraction."
+"First year since the Levy law I didn't have to do the maths."
 ],
 [
 "me",
@@ -1846,7 +1846,7 @@
 ],
 [
 "nar",
-"He looks out at the sea. It is grey and flat and full of small lights. Too many. They are gathering about a mile out, close together, like boats waiting for a tide."
+"He looks out at the sea. Grey, flat, and full of small lights. Too many. They're gathering about a mile out, bunched together, like boats waiting for the tide."
 ],
 [
 "penhallow",
@@ -1860,11 +1860,11 @@
 },
 [
 "log",
-"The roll went up. The wall held on its first night. Nineteen hundred and four. Nobody drowned."
+"The wall list went up. The wall held on its first night. Nineteen hundred and four. Nobody drowned."
 ],
 [
 "log",
-"There are lights a mile out to sea, waiting. Penhallow says that is not the storm."
+"There are lights a mile out at sea, waiting. Penhallow says that's not the storm."
 ]
 ]
 },
@@ -1873,7 +1873,7 @@
 "act": 6,
 "title": "The October Tide",
 "req": 50,
-"blurb": "Everything the sea sent back is under the Breakwater. Corin says down is the same as last time.",
+"blurb": "Everything the sea sent back is under the Breakwater. Corin says going down is the same as last time.",
 "steps": [
 {
 "title": "The October Tide"
@@ -1893,27 +1893,27 @@
 "then": [
 [
 "hanne",
-"I started a column for the sea. You told me to. I've been sorry ever since. Look at it."
+"I started a column for the sea. You told me to. I've regretted it ever since. Look at it."
 ]
 ],
 "else": [
 [
 "hanne",
-"I don't log the sea. I have been logging the sea. Don't tell anyone."
+"I don't log the sea. I've been logging the sea. Don't tell anyone."
 ]
 ]
 },
 [
 "nar",
-"The page is black with pencil. Marks on top of marks, until the paper has gone shiny."
+"The page is black with pencil. Marks on top of marks until the paper's gone shiny."
 ],
 [
 "hanne",
-"Every light that went out to sea in the spring came back in on the October tide. They tried home. Home was the river. The river was the sea. The sea sent them back."
+"Every light that went out to sea in spring came back on the October tide. They tried to go home. Home was the river. The river was the sea. The sea sent them back."
 ],
 [
 "hanne",
-"They're under the Breakwater now, at the old root, where the basin was. Thousands. Pressing into each other. They don't fit."
+"Now they're under the Breakwater, at the old root where the basin hole was. Thousands. Squashed together. They don't fit."
 ],
 {
 "L": "me",
@@ -1921,15 +1921,15 @@
 },
 [
 "nar",
-"Professor Ashe is on the dock with her notebook shut, which nobody has seen before."
+"Professor Ashe stands on the dock with her notebook closed. Nobody has ever seen that before."
 ],
 [
 "a4_ashe",
-"I spent forty years measuring people with a machine that kept a little of each of them. That is under the Breakwater now. That is my life's work. I would like to look at it."
+"I spent forty years Measuring people with a machine that kept a bit of each of them. That's what's under the Breakwater now. My life's work. I'd like to see it."
 ],
 [
 "a4_ashe",
-"I do not know what it wants. I know what I would want. I would want someone to know I had been there."
+"I don't know what it wants. I know what I'd want. I'd want someone to know I was there."
 ],
 {
 "L": "me",
@@ -1937,7 +1937,7 @@
 },
 [
 "corin",
-"Down is the same as last time. Narrow, wet, and it gets worse."
+"Going down is the same as last time. Narrow, wet, and it gets worse."
 ],
 [
 "me",
@@ -1994,7 +1994,7 @@
 ]
 ]
 ],
-"tip": "The stair is flooding with lights coming up. Hold until the way down clears, then get through."
+"tip": "The stairs are flooding with lights rushing up. Hold on until the way clears, then push through!"
 }
 },
 {
@@ -2002,11 +2002,11 @@
 },
 [
 "nar",
-"At the bottom the lights are not a shape yet. They are a room. A room made of small lights, all pressed together, and every one of them is a Tuesday at the Measurement Hall a hundred or two hundred years ago, and a stamp, and a word."
+"At the bottom, the lights aren't a monster yet. They're a room. A room made of tiny lights all pressed together. Each one is a Tuesday at the Measuring Hall a hundred or two hundred years ago. A stamp. And a word."
 ],
 [
 "nar",
-"{N} hears the words. Not out loud. More like remembering something you were told once. Slight. Moderate. Considerable. Negligible. Negligible. Negligible."
+"{N} hears the words. Not out loud. More like remembering something you were told once. Slight. Medium. Strong. Negligible. Negligible. Negligible."
 ],
 [
 "think",
@@ -2017,13 +2017,13 @@
 "then": [
 [
 "think",
-"Mine came home in the spring, and then Quill read me again and wrote a new word. These never got a second word. One reading. For life."
+"Mine came home in spring, then Quill Measured me again and wrote a new word. These never got a second word. One reading. For life."
 ]
 ],
 "else": [
 [
 "think",
-"Mine came home in the spring. Most of these never got a second reading. They had one word, for life, and then the lamp kept it."
+"Mine came home in spring. Most of these never got Measured twice. One word, for life, and then the lamp kept it."
 ]
 ]
 },
@@ -2033,15 +2033,15 @@
 },
 [
 "corin",
-"They're closing up. On the stair. On us."
+"They're closing in. On the stairs. On us."
 ],
 [
 "me",
-"They're frightened."
+"They're scared."
 ],
 [
 "corin",
-"Frightened things are the dangerous ones. I read that somewhere. I think I wrote it."
+"Scared things are the dangerous ones. I read that somewhere. I think I wrote it."
 ],
 {
 "music": "battle"
@@ -2097,7 +2097,7 @@
 ]
 ]
 ],
-"tip": "They are pressing in from every side. Keep the stair open behind you."
+"tip": "They're pushing in from every side! Keep the stairs behind you open."
 }
 },
 {
@@ -2109,7 +2109,7 @@
 },
 [
 "nar",
-"They hold the stair. That is all. Nothing breaks. The room of lights pulls back a yard and waits, shivering, the way a crowd waits when nobody has told it anything."
+"They hold the stairs. That's all. Nothing breaks. The room of lights pulls back a step and waits, shivering, like a crowd nobody has told anything."
 ],
 [
 "corin",
@@ -2121,7 +2121,7 @@
 ],
 [
 "think",
-"Mrs Fenn read them their names, and they went. These have no drawers. Nobody wrote them down properly. They only have the one word."
+"Mrs Fenn read them their names, and they left. These have no drawers. Nobody wrote them down properly. They only have one word."
 ],
 [
 "think",
@@ -2130,15 +2130,15 @@
 {
 "choice": [
 {
-"t": "Fetch Quill and the brass plates.",
+"t": "Go get Quill and the brass plates.",
 "set": {
 "a5_q": 1
 },
-"note": "You went for Quill. The plates listen. That is all they do.",
+"note": "You went for Quill. The plates listen. That's all they do.",
 "steps": [
 [
 "me",
-"The plates only listen. That's what these want. Somebody to listen, and then say something new."
+"The plates just listen. That's what these want. Someone to listen, then say something new."
 ],
 [
 "corin",
@@ -2147,7 +2147,7 @@
 ]
 },
 {
-"t": "Fetch Mrs Fenn and the ledgers.",
+"t": "Go get Mrs Fenn and the ledgers.",
 "set": {
 "a5_f": 1
 },
@@ -2164,15 +2164,15 @@
 ]
 },
 {
-"t": "Fetch the Row. All of it.",
+"t": "Go get the whole Row.",
 "set": {
 "a5_row": 1
 },
-"note": "You went for Lantern Row. Everyone who would come.",
+"note": "You went for Lantern Row. Everyone who'd come.",
 "steps": [
 [
 "me",
-"There are thousands. One person can't do it. A street can."
+"There are thousands. One person can't do it. A whole street can."
 ],
 [
 "corin",
@@ -2194,7 +2194,7 @@
 ],
 [
 "log",
-"We cannot fight a room. I went to get help. Corin is holding the stair."
+"We can't fight a room. I went for help. Corin's holding the stairs."
 ]
 ]
 },
@@ -2223,11 +2223,11 @@
 "then": [
 [
 "nar",
-"Half of Lantern Row comes down the root stair in a line, holding lamps, in coats over their nightclothes. Odile is at the front with the job board under her arm, because she was not leaving it on its own."
+"Half of Lantern Row comes down the stairs in a line, carrying lamps, coats over their pyjamas. Odile leads with the job board under her arm, because she wasn't leaving it alone."
 ],
 [
 "nar",
-"Quill is somewhere in the middle with the four brass plates in a laundry basket. Maren has the other handle."
+"Quill is somewhere in the middle with the four brass plates in a laundry basket. Mom has the other handle."
 ]
 ],
 "else": [
@@ -2236,13 +2236,13 @@
 "then": [
 [
 "nar",
-"Mrs Fenn comes down the root stair one step at a time with a ledger under each arm and the biscuit tin balanced on top. Quill is behind her with the plates. He has been told to bring them. He was not asked."
+"Mrs Fenn comes down one step at a time, a ledger under each arm and the biscuit tin balanced on top. Quill follows with the plates. He was told to bring them. Not asked."
 ]
 ],
 "else": [
 [
 "nar",
-"Quill comes down the root stair with the four brass plates in a laundry basket. Maren has the other handle. She was up anyway, she says. She is not, she says, there for him."
+"Quill comes down with the four brass plates in a laundry basket. Mom has the other handle. She was up anyway, she says. She's not here for him, she says."
 ]
 ]
 }
@@ -2250,11 +2250,11 @@
 },
 [
 "nar",
-"Quill sets the plates on a crate. He lays the felt over a barrel. He sits on another crate, opens his ledger to a clean page, and takes the cap off his pen."
+"Quill sets the plates on a crate and lays the felt over a barrel. He sits on another crate, opens his ledger to a clean page, and uncaps his pen."
 ],
 [
 "quill",
-"The plates listen. That is all they do. I would like everybody to be quiet, please, so they can."
+"The plates listen. That's all they do. I'd like everyone to be quiet, please, so they can."
 ],
 [
 "nar",
@@ -2262,11 +2262,11 @@
 ],
 [
 "nar",
-"The first light comes away from the wall of lights and crosses the felt, slowly, at about the speed of a man walking to a job he doesn't like."
+"The first light leaves the wall of lights and drifts across the felt, slowly, like someone walking to a job they hate."
 ],
 [
 "nar",
-"It touches the felt. It does not go out. It leaves a mark, very small."
+"It touches the felt. It doesn't go out. It leaves a tiny mark."
 ],
 [
 "quill",
@@ -2274,7 +2274,7 @@
 ],
 [
 "nar",
-"It goes. Up the stair, through the drain, and out. Somebody, somewhere upstairs, feels warm for a second and does not know why."
+"It leaves. Up the stairs, through the drain, and gone. Somewhere upstairs, somebody feels warm for a second and doesn't know why."
 ],
 [
 "nar",
@@ -2282,7 +2282,7 @@
 ],
 [
 "nar",
-"Then the middle of the room, where the lights have pressed together the hardest for the longest, starts to move. It is too loud in there to hear a man on a crate saying one word."
+"Then the middle of the room, where the lights have been squashed together hardest and longest, starts to move. It's too loud in there to hear one man on a crate saying one word."
 ],
 {
 "music": "boss"
@@ -2308,7 +2308,7 @@
 ]
 ]
 ],
-"tip": "The part that pressed together hardest cannot hear the plates over itself. Break it open. Keep Quill reading."
+"tip": "Final boss! The tightest knot of lights can't hear the plates over its own noise. Break it open. Keep Quill reading!"
 }
 },
 {
@@ -2320,11 +2320,11 @@
 },
 [
 "nar",
-"When it breaks, it breaks into ordinary lights, thousands of them, and they do not rush. They line up. Of everything that happened in Kessel Reach that year, it is the part people will tell their grandchildren: the lights lined up."
+"When it breaks, it breaks into thousands of ordinary lights, and they don't rush. They line up. Of everything that happened that year, that's the part people will tell their grandkids: the lights lined up."
 ],
 [
 "nar",
-"It takes all night. Quill reads until his voice goes. Then Mrs Fenn. Then Isolde, counting. Then Maren, then Odile, then Bran, who says \"Present\" like it is costing him money, then Pia, who says it like she means it, and then {N}."
+"It takes all night. Quill reads until he loses his voice. Then Mrs Fenn. Then Isolde, counting. Then Mom, then Odile, then Bran, who says \"Present\" like it costs him money, then Pia, who says it like she means it. Then {N}."
 ],
 [
 "think",
@@ -2336,7 +2336,7 @@
 },
 [
 "nar",
-"Near dawn a light crosses the felt, the colour of a stove. Teo is standing at the back. He doesn't say anything. Quill looks up at him and waits, and goes on waiting, and Teo says it."
+"Near dawn, a light crosses the felt, the colour of a stove. Teo is standing at the back. He doesn't say anything. Quill looks up at him and waits. And waits. And Teo says it."
 ],
 [
 "teo",
@@ -2344,7 +2344,7 @@
 ],
 [
 "nar",
-"The last one crosses at seven. The room is dark and wet and ordinary. Somebody's lamp is the only light in it."
+"The last one crosses at seven. The room is dark, wet, and normal. Someone's lamp is the only light left."
 ],
 {
 "bg": "hall"
@@ -2355,11 +2355,11 @@
 },
 [
 "nar",
-"A week later the brass lamp at the top of the Hall steps goes away on a cart. Nobody worked out whose job it was. Bran did it, with the knee."
+"A week later, the brass lamp at the top of the Hall steps leaves on a cart. Nobody ever figured out whose job it was. Bran did it, bad knee and all."
 ],
 [
 "quill",
-"The Registry has asked me to stay on. Plates and felt. Any day but Sunday. I said I would think about it."
+"The Registry asked me to stay on. Plates and felt. Any day but Sunday. I said I'd think about it."
 ],
 [
 "me",
@@ -2367,20 +2367,20 @@
 ],
 [
 "quill",
-"I have thought about it. I am staying. Somebody has to say the words properly."
+"I've thought about it. I'm staying. Somebody has to say the words properly."
 ],
 {
 "if": "official",
 "then": [
 [
 "quill",
-"Your papers say {RK}. They will say something else in a year, I expect. Come back and I will write it down. It is not a sentence, Mr Vey. It is a reading."
+"Your papers say {RK}. They'll say something else in a year, I expect. Come back and I'll write it down. It's not a life sentence, Mr Vey. It's a reading."
 ]
 ],
 "else": [
 [
 "quill",
-"Your papers still say E-minus. The chair is there. It will be there next year. I find I am in no hurry for you."
+"Your papers still say E-minus. The chair's there. It'll be there next year. I'm in no hurry for you."
 ]
 ]
 },
@@ -2393,7 +2393,7 @@
 "then": [
 [
 "calloway",
-"The Levy Act goes to the council in spring. Section fourteen is struck out. The wall is asked for first and drawn second. Anyone may be read again, any year, up or down, and nobody is a fraud for growing."
+"The Levy law goes to the council in spring. Rule fourteen is deleted. The wall asks for volunteers first and drafts second. Anyone can be Measured again, any year, up or down. Nobody is a fraud for growing."
 ]
 ],
 "else": [
@@ -2402,13 +2402,13 @@
 "then": [
 [
 "calloway",
-"The Levy Act goes to the council in spring. Section fourteen is struck out. Volunteers first, the roll second. Penhallow wrote that part. He used a very small pencil."
+"The Levy law goes to the council in spring. Rule fourteen is deleted. Volunteers first, draft second. Penhallow wrote that part. With a very small pencil."
 ]
 ],
 "else": [
 [
 "calloway",
-"The Levy Act goes to the council in spring. Section fourteen is struck out. Anyone may be read again, any year, and nobody is a fraud for growing. It took nine meetings."
+"The Levy law goes to the council in spring. Rule fourteen is deleted. Anyone can be Measured again, any year, and nobody is a fraud for growing. It took nine meetings."
 ]
 ]
 }
@@ -2416,7 +2416,7 @@
 },
 [
 "calloway",
-"I was rude at four of them. I would like that noted."
+"I was rude at four of them. I'd like that noted."
 ],
 {
 "bg": "room"
@@ -2427,7 +2427,7 @@
 },
 [
 "nar",
-"Canal Street. The laundry is open, the yard is full, and the washing is out in November, which Maren says is foolish and does every year."
+"Canal Street. The laundry is open, the yard is full, and the washing is out in November. Mom says that's silly and does it every year."
 ],
 {
 "if": "a4_pia",
@@ -2469,19 +2469,19 @@
 "then": [
 [
 "nar",
-"Two sets. The old ones, soft at the folds. The new ones, {RK}, in Quill's square hand. He keeps them together. The new one does not cancel the old one. They were both true, on the day."
+"Two sets. The old ones, soft at the folds. The new ones, {RK}, in Quill's neat handwriting. He keeps them together. The new one doesn't cancel the old one. Both were true, on the day."
 ]
 ],
 "else": [
 [
 "nar",
-"One set. Soft at the folds. \"E-minus. Projectile. Negligible.\" He has started to think of it the way you think of a coat you grew out of and kept anyway."
+"One set. Soft at the folds. \"E-minus. Projectile. Negligible.\" He's started thinking of it like a coat he grew out of and kept anyway."
 ]
 ]
 },
 [
 "nar",
-"He holds his hand out, low, over the cobbles, and makes one mote, as small as it will go. It drifts across the yard at walking pace and stops, and hangs there, humming a little, and nobody measures it."
+"He holds his hand out low over the cobbles and makes one spark, as small as it goes. It drifts across the yard at walking pace, stops, and hangs there, humming a little. Nobody Measures it."
 ],
 {
 "gain": {
@@ -2491,11 +2491,11 @@
 },
 [
 "log",
-"The lights lined up. Quill read every one of them a second word. It took all night and most of the Row."
+"The lights lined up. Quill gave every one a second word. It took all night and most of the Row."
 ],
 [
 "log",
-"Section fourteen is gone. Anyone can be read again, any year. Nobody is a fraud for growing."
+"Rule fourteen is gone. Anyone can be Measured again, any year. Nobody is a fraud for growing."
 ]
 ]
 }
@@ -2503,7 +2503,7 @@
 "jobs": [
 {
 "id": "j_a5_brazier",
-"tip": "Keep Wex's four braziers lit while the sea throws things at them.",
+"tip": "Keep Wex's four fire pits burning while the sea throws monsters at them!",
 "name": "Brazier Watch",
 "giver": "wex",
 "req": 47,
@@ -2551,13 +2551,13 @@
 "intro": [
 [
 "wex",
-"Four braziers. One of me. Something keeps coming up the wall at three. I'll pay you in coin. Real coin. Don't look at me like that."
+"Four fire pits. One of me. Something keeps climbing the wall at three a.m. I'll pay you in real coins. Don't look at me like that."
 ]
 ]
 },
 {
 "id": "j_a5_drawers",
-"tip": "Clear the stacks so Mrs Fenn can get on with the names.",
+"tip": "Clear the archive so Mrs Fenn can get back to reading names.",
 "name": "Nine Thousand Drawers",
 "giver": "a1_clerk",
 "req": 48,
@@ -2611,7 +2611,7 @@
 },
 {
 "id": "j_a5_wells",
-"tip": "Another old well under the Row is filling up. Empty it before it finds a shape.",
+"tip": "Another old well under the Row is filling up. Empty it before it turns into a monster!",
 "name": "The Other Wells",
 "giver": "hanne",
 "req": 49,
@@ -2639,7 +2639,7 @@
 "intro": [
 [
 "hanne",
-"There are seven old wells under the Row. You did one. My column says six more. My column is never wrong. It is often rude."
+"There are seven old wells under the Row. You did one. My notebook says six more. My notebook is never wrong. It's often rude."
 ]
 ]
 }

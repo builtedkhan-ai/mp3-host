@@ -18903,7 +18903,9 @@ function renSwN(){return ASC.REN&&ASC.REN.fr&&ASC.REN.fr.swing?ASC.REN.fr.swing.
 function renSwFi(S){const n=renSwN()-1,f=Math.min(1,S.t/S.l),e=f<.12?0:Math.min(1,(f-.12)/.6),q=e*e*(3-2*e)*n;return S.dir<0?n-q:q}
 /* between cuts both hands stay on the hilt: overhead while summoning, then wherever the last cut ended */
 function renHoldI(S){const n=renSwN()-1;return S.ph==='sum'?0:(S.big||S.dir>=0?n:0)}
-function renSword(p,S){if(!ASC.REN||!ASC.REN.hd||S.big&&S.ph==='swing')return null;const d=renDir(S.a),h=renHd('swing',S.ph==='swing'?renSwFi(S):renHoldI(S),d);if(!h)return null;
+/* the finisher is a whirlwind: Ren turns with the blade, arms out level (the swing frame where the blade is horizontal), hilt in his hands */
+function renSpinI(){return Math.min(3,renSwN()-1)}
+function renSword(p,S){if(!ASC.REN||!ASC.REN.hd)return null;if(S.big&&S.ph==='swing'){const h=renHd('swing',renSpinI(),renDir(S.ang));return h?{x:p.x+h[0]*REN_K,y:p.y+h[1]*REN_K,ang:S.ang}:null}const d=renDir(S.a),h=renHd('swing',S.ph==='swing'?renSwFi(S):renHoldI(S),d);if(!h)return null;
   return {x:p.x+h[0]*REN_K,y:p.y+h[1]*REN_K,ang:Math.atan2(h[3]-h[1],h[2]-h[0])}}
 function renSweep(a,dir){const H=ASC.REN&&ASC.REN.hd&&ASC.REN.hd.swing;if(!H)return null;const d=renDir(a),cy=-36/REN_K;let prev=null,acc=0,a0=null;
   for(let i=0,n=H.length;i<n;i++){const h=H[dir<0?n-1-i:i][d];if(!h)continue;const an=Math.atan2(h[3]-cy,h[2]);if(prev==null){a0=an}else{acc+=Math.atan2(Math.sin(an-prev),Math.cos(an-prev))}prev=an}
@@ -18911,7 +18913,7 @@ function renSweep(a,dir){const H=ASC.REN&&ASC.REN.hd&&ASC.REN.hd.swing;if(!H)ret
 ASC.renPalm=(p,aim)=>{if(!ASC.REN||!ASC.REN.hd||!ASC.REN.hd.shoot)return null;const d=renDir(aim),h=ASC.REN.hd.shoot[2][d===0?4:d];return h?{x:p.x+(d===0?-h[0]:h[0])*REN_K,y:p.y+h[1]*REN_K}:null};
 function kitSwTick(K,dt){const S=K.sw,p=B.p;S.t+=dt;const f=Math.min(1,S.t/S.l);
   const ease=S.ph==='swing'?(f<.18?-.06*Math.sin(f/.18*Math.PI):1-Math.pow(1-(f-.18)/.82,3)):1-Math.pow(1-f,3);
-  S.ang=S.from+(S.to-S.from)*ease;{const Q=renSword(p,S);if(Q)S.ang=Q.ang}
+  S.ang=S.from+(S.to-S.from)*ease;if(!(S.big&&S.ph==='swing')){const Q=renSword(p,S);if(Q)S.ang=Q.ang}
   if(S.ph==='sum')S.len=110*(1-Math.pow(1-f,2));
   if(S.ph==='swing'&&!S.hit&&f>=.42){S.hit=true;kitSlash(K,S.a,S.big,S.big);B.shake=Math.max(B.shake,S.big?.35:.14)}
   if(S.ph==='out'){S.al=1-f;S.len=110*(1-.3*f)}
@@ -20265,7 +20267,7 @@ let renImg=null,renRed=null;
 function renGet(){const R=ASC.REN;if(!R)return null;if(!renImg){renImg=new Image();renImg.src=R.d}return renImg.complete&&renImg.naturalWidth?renImg:null}
 function renDir(a){return ((4+Math.round(a/(Math.PI/4)))%8+8)%8}
 function drawRen(p,hurt){const im=renGet();if(!im)return false;const R=ASC.REN.fr,K=B.kc,S=K&&K.sw;let an,i,a=null;const mv=Math.hypot(p.vx,p.vy)>25;
-  if(S&&S.ph==='swing'){an='swing';a=S.a;i=S.big?Math.min(renSwN()-1,Math.floor(Math.min(1,S.t/S.l)*renSwN()*1.1)):Math.max(0,Math.min(renSwN()-1,Math.round(renSwFi(S))))}
+  if(S&&S.ph==='swing'){an='swing';if(S.big){a=S.ang;i=renSpinI()}else{a=S.a;i=Math.max(0,Math.min(renSwN()-1,Math.round(renSwFi(S))))}}
   else if(S){an='swing';a=S.a;i=renHoldI(S)}
   else if((p.castT>0||atkHeld&&!mv&&p.aimA!=null)&&R.shoot){an='shoot';a=p.aimA;p.rcT=(p.rcT||0)+1/60;i=p.rcT<.06?1:2}
   else if(mv){an='run';a=Math.atan2(p.vy,p.vx);i=Math.floor(T*15)%8}
@@ -20651,7 +20653,7 @@ function loop(now){
 }
 toTitle();
 requestAnimationFrame(loop);
-ASC.dbg={get P(){return P},spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
+ASC.dbg={get P(){return P},camK:()=>camK(),spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
   next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}else if(mode==='cine'&&CN)cineEnd()},trueRank,rmRun,rmSheet,rmOpen,cine:k=>{startCine(CINE[k]||k,()=>setMode('hub'))},cn:()=>CN&&{t:CN.t,ready:CN.ready}};
 })();
 

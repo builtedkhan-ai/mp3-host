@@ -8741,7 +8741,7 @@ jobs:[
   ["nar","Saltgate at dawn. Gulls on the coal heaps. Tilda ties off, lights a pipe and looks at him over it for a long while."],
   ["a1_tilda","You stood at the bow like you knew what you were doing."],
   ["me","I didn't fall in."],
-  ["a1_tilda","That's most of it, on a barge. Ride back with me tonight and I'll pay the return. The cat likes you. The cat doesn't like anybody."]]},
+  ["a1_tilda","That's most of it, on a barge. Ride back with me tonight and I'll pay the return. The cat likes you. The cat doesn't like anybody."],{"if": "saw_a1_tilda", "then": [{"if": "kit_blade", "then": [["nar", "Her eyes go to his hand on the rail. To the faint blue mark across the palm, shaped like the grip of a sword."]]}, {"if": "kit_aegis", "then": [["nar", "Her eyes go to his collar. Something under the shirt is still giving off a little light."]]}, {"if": "kit_comet", "then": [["nar", "Her eyes go to his boots. Orange streaks run up the leather, still warm by the look of them."]]}, ["a1_tilda", "And the other thing. In the Narrows. Thirty years on this water, and nothing has ever gone back under because a boy told it to."], ["a1_tilda", "I won't say it in Saltgate. Bargemen talk. But I'll know it."]]}]},
 
 {id:'j_a1_pawn', name:'Mrs. Quarrie\'s Cellar', giver:'odile', req:5, area:'sewer', tier:3, mission:'clear',
  waves:[[["goblin",4],["spider",2]],[["goblin",5],["slime",3]],[["goblin",4],["wolf",2],["spider",2]]], boss:null, time:0, reward:{gold:85,xp:120},
@@ -10441,6 +10441,7 @@ chapters:[
   ["a2_mosse","Somebody's been trimming these with a knife. A knife. Like savages."],
   ["teo","That was me."],
   ["a2_mosse","Then I'll teach you. Sit down. Bring a geranium. I'm going to be here a long while."],
+  {"if": "saw_a2_mosse", "then": [["nar", "On his way past he stops, takes my hand without asking, and turns it to the lamp. The way you'd check a horse's hoof."], {"if": "kit_blade", "then": [["nar", "The hilt mark is still on my palm. Fainter now. He runs his thumb along it."]]}, {"if": "kit_aegis", "then": [["nar", "He looks from my hand to my collar, where the shield still shows through the shirt."]]}, {"if": "kit_comet", "then": [["nar", "He looks down at the streaks on my boots, still orange at the edges."]]}, ["a2_mosse", "Light leaves a mark if you pour enough through. Mine's here, see. Forty-one years of it."], ["nar", "There is a pale ring worn into the skin of his thumb."], ["a2_mosse", "Yours is newer. On the causeway you poured a river through it. Keep oil on it. It cracks otherwise."], ["log", "Mosse saw what I did on the causeway. He talks about it like lamp care. It helps more than it should."]]},
   {title:'Two days on the wall'},
   {bg:'wall'},{L:'me',R:'marrow'},
   ["nar","Roll call is at dawn on the gatehouse steps. Marrow reads the names from the book without looking at it. All two hundred and eight. It takes eleven minutes."],
@@ -11569,6 +11570,7 @@ pits:[
     ['marrow','We are.'],
     ['a3_dace','My leg is in a splint, Sergeant. The surgeon says I am not to turn my head. Very bad for the healing.'],
     ['nar','She turns to face the sea, carefully, from the hips. She stays like that.'],
+    {"if": "saw_a3_dace", "then": [["a3_dace", "Bootlace Street. I wrote you up, that night. In my head. Unlicensed casting, rank misstated, the lot."], {"if": "kit_blade", "then": [["nar", "She nods at my hand without turning her head. At the mark on the palm."]]}, {"if": "kit_aegis", "then": [["nar", "She nods at my collar without turning her head. At the glow under the cloth."]]}, {"if": "kit_comet", "then": [["nar", "She nods at my boots without turning her head. At the streaks that never quite go."]]}, ["a3_dace", "Then I watched that come out of you and save my leg. I tore the page out. I am telling you so you know it existed."]]},
     ['a3_dace','Registry Wardens on the causeway. Captain Hale. Thirty of them. They came on the evening barge. Somebody here was very well read this week.'],
     ['corin','Thank you, Sergeant.'],
     ['a3_dace','I didn\'t say anything, Lieutenant. I am looking at the sea.'],
@@ -13023,7 +13025,8 @@ pits:[
         {L:'me',R:'a3_pim'},
         ['nar','The barge ties up at the city end with every sack dry. Pim sits on the mail and takes her boots off and looks at her feet as if they belong to someone else.'],
         ['a3_pim','Knees are fine. I\'m still planning ahead.'],
-        ['nar','She hands him a letter from the top of the sack. His name, in a hand that leans forward. She delivered it early, which is against the regulations, and does not mention it.']
+        ['nar','She hands him a letter from the top of the sack. His name, in a hand that leans forward. She delivered it early, which is against the regulations, and does not mention it.'],
+        {"if": "saw_a3_pim", "then": [{"if": "kit_blade", "then": [["nar", "Her eyes stop on his hand. The mark on the palm is still faintly blue."]]}, {"if": "kit_aegis", "then": [["nar", "Her eyes stop on his collar, where a little light still leaks through the shirt."]]}, {"if": "kit_comet", "then": [["nar", "Her eyes stop on his boots, and the streaks of orange up them."]]}, ["a3_pim", "The scavengers will say a lamp went off in the middle of the canal. If anyone asks me, that's what it was. A lamp."], ["a3_pim", "Big lamp."]]}
       ]},
     { id:'j_a3_culvert', tip:'Clear Culvert Four wide enough for a handcart.', name:'Culvert Four, for Carts', giver:'bran', req:28, area:'sewer', tier:10,
       mission:'clear', waves:[[['slime',12],['bat',8]],[['spider',10],['slime',8]],[['golem',3],['slime',10]]], boss:null, time:0, reward:{gold:300,xp:740},
@@ -17399,6 +17402,9 @@ pits:[
   var A = window.ASC = window.ASC || {};
   A.extra = [
 
+    /* ---------- SAL FINCH (chapter 8): she saw Mote in the lane, then sees the mark ---------- */
+    {"ch": "c8", "after": "start", "steps": [{"if": "saw_a2_sal", "then": [{"bg": "city", "L": "me", "R": "a2_sal"}, ["nar", "Saturday. Mum sends me up past the tannery with a basket of pressed shirts. The last name on the list is a room over the yard. Sal Finch opens the door."], ["a2_sal", "Laundry. Good. On the chair."], ["nar", "She holds the money for the wash out over my hand. Then she doesn't let go of it."], {"if": "kit_blade", "then": [["nar", "She is looking at my palm. The mark is still there, faint and blue. A short bar with a long one across it. The grip of a sword."]]}, {"if": "kit_aegis", "then": [["nar", "My collar has come open. She is looking at my chest, where the shirt glows a little through the cloth. The shape of a shield."]]}, {"if": "kit_comet", "then": [["nar", "She is looking at my boots. The orange streaks up the leather haven't faded yet. Like the tail of something that fell."]]}, ["a2_sal", "I count money with my thumbs, love. I can count other things too."], ["a2_sal", "Thursday, in the lane. The boy in the mask did something the cutters will be telling their grandchildren about. Then it was gone. All but the mark."], ["me", "It's a burn. From the irons."], ["a2_sal", "Irons don't glow."], ["think", "She has the cashbox voice on. The one that has already decided."], ["a2_sal", "Here's how it is. Rook doesn't know. The crowd doesn't know. I know, and I'm the one who pays you."], ["me", "What do you want?"], ["a2_sal", "Nothing. That's what makes it expensive. You owe me one nothing. I'll tell you when I want it back."], ["nar", "She puts the coins in my hand. One more than the wash costs."], ["a2_sal", "That's for the walk. Again. And wear gloves to the vat, Mote."], {"set": {"sal_owed": 1}}, ["log", "Sal Finch knows who Mote is. She worked it out from the mark. She says she wants nothing. Nobody wants nothing."]]}]},
+
     /* ---------- SISTER AMA (chapter 3) ---------- */
     { ch: 'c3', after: 'c3b3', steps: [
       { if: 'seen_ama', then: [
@@ -18390,7 +18396,7 @@ const maxHp=()=>Math.round((80+P.lv*12+P.tier*20+ARM[P.a].h+GB().hp)*(1+GB().mhp
 const atk=()=>Math.round((8+P.lv*1.6+P.tier*2+WEAP[P.w].a+GB().atk)*(P.flags&&P.flags.drills?1.05:1)*rnMul());
 const skLv=id=>P.sk[id]||1;
 function gainXP(n){const ups=[];P.xp+=Math.round(n);while(P.lv<MAXLV&&P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;P.sp++;ups.push(P.lv)}if(P.lv>=MAXLV){while(P.xp>=rnNeed()){P.xp-=rnNeed();P.rn=(P.rn||0)+1;gearDirty()}}return ups}
-const flag=c=>{c=String(c||'');if(c.includes('&'))return c.split('&').every(flag);const m=c.match(/^(\w+)(>=|<)(\d+)$/);if(m){const v=+(P.flags&&P.flags[m[1]])||0;return m[2]==='>='?v>=+m[3]:v<+m[3]}const neg=c[0]==='!';const k=neg?c.slice(1):c;const v=!!(P.flags&&P.flags[k]);return neg?!v:v};
+const flag=c=>{c=String(c||'');if(c.includes('&'))return c.split('&').every(flag);const m=c.match(/^(\w+)(>=|<)(\d+)$/);if(m){const v=+(P.flags&&P.flags[m[1]])||0;return m[2]==='>='?v>=+m[3]:v<+m[3]}const neg=c[0]==='!';const k=neg?c.slice(1):c;const v=k.slice(0,4)==='kit_'?P.kit===k.slice(4):!!(P.flags&&P.flags[k]);return neg?!v:v};
 const addFlags=a=>{if(!a)return;P.flags=P.flags||{};for(const k in a)P.flags[k]=(+P.flags[k]||0)+a[k]};
 
 /* ---------- utils ---------- */
@@ -19007,9 +19013,9 @@ function bkSay(kind){if(!B||B.ended)return;B.bk=B.bk||{};const now=B.t;if(B.bk.l
   if(!who){B.bk.missed=B.bk.missed||kind;return}const L=BKX.f[who][kind];if(!L)return;B.bk.last=now;B.bk[kind]=now;bark(who,bkPick(L))}
 /* Dynamic reactions: whoever is with him reacts to the move he just used. First sight is a question; after that the line depends on how strong he has become. */
 const DYN={
- blade:{first:["Where did the sword come from? You didn't have a sword.","Is that a sword? Made of what?","You had nothing in your hands a second ago."],
-  lo:["Your papers say E-minus. That was not E-minus.","Careful with that thing. You nearly took my ear.","Put it away before somebody sees it."],
-  mid:["You're getting faster with that.","It's longer than last time. I'm sure of it.","That cut went through the wall behind them too."],
+ blade:{first:["It came out of your hand. The sword came out of your hand.","Where did that come from? You had nothing a second ago.","It's gone. Where did it go? It was right there."],
+  lo:["Your papers say E-minus. That was not E-minus.","Careful. You nearly took my ear off.","Your hand's still glowing where you held it."],
+  mid:["It came out quicker that time. I barely saw it.","It's longer than last time. I'm sure of it.","That cut went through the wall behind them too."],
   hi:["I don't think anything could stop that sword.","The air's still humming where you swung it.","I used to worry about you. Now I worry about them."]},
  aegis:{first:["What are those? Shields? Where are they coming from?","Things are bouncing off you. Why are things bouncing off you?","Those lights around you. Are they yours?"],
   lo:["Stay behind the lights. Got it.","That one should have hit you. It didn't.","I'm standing closer to you from now on."],
@@ -19033,9 +19039,9 @@ const DYN={
   hi:["I think that went through the whole district.","I didn't even see it leave your hand.","You could hit a coin from across the river."]}
 };
 const DYNP={
- pia:{blade:"A SWORD? You've had a sword this whole time and you never said?",aegis:"Do it again. Can I stand in it? I'm standing in it.",comet:"You FLEW. Don't tell me you jumped. You flew.",starfall:"You made the sky fall down. I'm telling everyone. I'm not telling anyone.",thousand:"That was the best thing I've ever seen and I'm never sleeping again.",needle:"Teach me that one. I'll be careful. Mostly."},
- maren:{blade:"Where did you get a sword? Who gave you a sword?",aegis:"Those lights. Are they keeping you safe? Good. Keep them.",comet:"Get down from... oh. You're down. Don't do that again.",starfall:"That was you? The lights? Look at me. That was you?",thousand:"I'm your mother and I've never seen that. Why have I never seen that?",needle:"That's dangerous. Be careful where you point it."},
- bran:{blade:"Sword. Right. Of course it's a sword now.",aegis:"Shields. Good. Means I don't have to be one.",comet:"Next time you go up, take me. No. Don't.",starfall:"Long time doing this job. Never seen the sky help.",thousand:"I've stood next to B-ranks. None of them did that.",needle:"Clean hole. I respect a clean hole."}
+ pia:{blade:"It came out of your HAND. A whole sword. Out of your HAND.",aegis:"Do it again. Can I stand in it? I'm standing in it.",comet:"You FLEW. Don't tell me you jumped. You flew.",starfall:"You made the sky fall down. I'm telling everyone. I'm not telling anyone.",thousand:"That was the best thing I've ever seen and I'm never sleeping again.",needle:"Teach me that one. I'll be careful. Mostly."},
+ maren:{blade:"Something came out of your hand. Was that a sword? Who taught you that?",aegis:"Those lights. Are they keeping you safe? Good. Keep them.",comet:"Get down from... oh. You're down. Don't do that again.",starfall:"That was you? The lights? Look at me. That was you?",thousand:"I'm your mother and I've never seen that. Why have I never seen that?",needle:"That's dangerous. Be careful where you point it."},
+ bran:{blade:"Sword out of thin air. Right. Of course it is.",aegis:"Shields. Good. Means I don't have to be one.",comet:"Next time you go up, take me. No. Don't.",starfall:"Long time doing this job. Never seen the sky help.",thousand:"I've stood next to B-ranks. None of them did that.",needle:"Clean hole. I respect a clean hole."}
 };
 function dynBand(){const t=+P.tier||0,r=P.rk?1:0;return t+r>=6?'hi':t+r>=3?'mid':'lo'}
 function dynWho(){if(!B)return null;if(B.helper&&CAST[B.helper.id])return B.helper.id;if(B.prot&&CAST[B.prot.id])return B.prot.id;if(B.witness&&B.witness!=='crowd'&&B.seen&&CAST[B.witness])return B.witness;return null}

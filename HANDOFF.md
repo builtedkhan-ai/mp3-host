@@ -44,7 +44,7 @@ fonts/                woff2 fonts used by en/fonts.css
 src/                  ALL the real source (big files are split into folders of parts: js/engine/, js/art/,
                       js/story/a2/, js/story/a3/, js/gear-icons/; each has a README.md map)
 tools/                build.js, extract.js (out of date), boss3d/, cast-bodies/, balance-sim/, playtest/, portraits/
-README.md             older readme (partly out of date, see section 14)
+README.md             short readme for the repo (updated Dec 15, 2026)
 ```
 
 ### src/index.html
@@ -167,7 +167,7 @@ Done: skill cinematic (`cine`), and five cutscene moments in `src/js/cinema.js` 
 - While one plays, `<html data-cx="act|drop|fin|panel">` is set, and the overlay `#cx` is a button named "Cutscene playing...". A bot should tap it (or press Space) and carry on.
 - Battles pause underneath while a drop or finisher plays, so a bot's fight timer will see a few seconds with no action.
 - Turn cutscenes off for a bot run with `?cx=off` in the address, `localStorage['measured.cxoff']='1'`, or `ASC.cx.off=true` (low health still draws; it never blocks input).
-- `?cxdemo=drop|um|boss|act|panel|low` links are **look-check pictures for screenshots, not the game**. With `&cxt=` they are frozen on purpose and show a "LOOK CHECK" tag; reload without `cxdemo` to play.
+- The old `?cxdemo=` look-check pictures were removed (Dec 15, 2026). To see a cutscene, play to it or call it from the console, e.g. `ASC.cx.act({...})`.
 
 ### Endgame **[checked]**
 The Depths are in `engine/16-hub-title-draw-depths.js`; daily Bounties, the weekly Open Tally and Renown in `engine/17-elites-bounties-tally-renown.js`.
@@ -224,7 +224,6 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 ## 12. Known issues
 
 - Late bosses (chapters 49+) were not fully battle-tested; the balance bot has only spot checks.
-- The README is out of date: it says story files are `a1-a5` (there are `a1-a15`) and lists fewer sprite files than exist.
 - `tools/cast-bodies/__pycache__/*.pyc` is committed by mistake. Harmless; remove it.
 - `ps/` is stale and not maintained. Do not port to it.
 - Story checker warns on 8 enemy ids that have 3D bodies (see section 9).

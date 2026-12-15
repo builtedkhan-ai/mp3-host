@@ -50,13 +50,11 @@ function end(){const o=cur;cur=null;fire(o);
   cv.style.display='none';try{delete document.documentElement.dataset.cx}catch(e){}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   if(o&&o.free)try{o.free(o)}catch(e){}}
 function frame(now){raf=0;const o=cur;if(!o)return;
-  const dt=o.frozen?0:Math.min(.05,Math.max(0,(now-last)/1000));last=now;TT+=dt;o.t+=dt;size();
+  const dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;TT+=dt;o.t+=dt;size();
   g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over';
   try{o.draw(o,dt)}catch(e){console.warn('cx draw',e);o.L=o.t}
-  if(o.frozen||o.demo)frozenTag(o);
-  if(!o.frozen){if(o.doneAt!=null&&o.L!=null&&o.t>=o.L-o.doneAt)fire(o);if(o.L!=null&&o.t>=o.L)end()}
+  if(o.doneAt!=null&&o.L!=null&&o.t>=o.L-o.doneAt)fire(o);if(o.L!=null&&o.t>=o.L)end();
   if(cur&&!raf)raf=requestAnimationFrame(frame)}
-function frozenTag(o){g.save();g.setTransform(DPR,0,0,DPR,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.font='600 11px '+COND;spacing(1.5);const tx='LOOK CHECK \u00b7 '+(o.frozen?'FROZEN ON PURPOSE \u00b7 ':'')+'NOT THE GAME',tw=g.measureText(tx).width+16;g.fillStyle='rgba(0,0,0,.75)';g.fillRect(8,8,tw,20);g.fillStyle='#ffd27a';g.textBaseline='middle';g.textAlign='left';g.fillText(tx,16,18);spacing(0);g.restore()}
 /* tap: jump to the next beat of the moment, then to its fade-out */
 function tap(){const o=cur;if(!o||o.t<.2)return;if(o.tap){o.tap(o);return}
   const out=o.out||.35;for(const b of (o.beats||[]))if(o.t<b-.05){o.t=b;return}
@@ -391,17 +389,4 @@ function bubble(txt,b,age,side){const k=back(seg(age,.45,.8));if(k<=0)return;con
    While one plays, <html data-cx="kind"> is set and #cx is a button named "Cutscene playing...". */
 let OFF=false;try{OFF=/^(off|0|no)$/i.test(new URLSearchParams(location.search).get('cx')||'')||localStorage.getItem('measured.cxoff')==='1'}catch(e){}
 ASC.cx={off:OFF,drop,finisher,act,panels,low,busy:()=>!!(cur&&cur.hold),get kind(){return cur&&cur.kind}};
-
-/* ---- demo for checking the looks: ?cxdemo=drop|um|boss|act|panel|low  (&cxt=1.4 freezes at that second, &cxa=10 act, &cxp=0 panel page, &cxf=.12 health) ---- */
-try{const q=new URLSearchParams(location.search),k=q.get('cxdemo');if(k){const T0=parseFloat(q.get('cxt')),num=+q.get('cxa')||10;
-  const freeze=o=>{if(!(T0>=0)||!o)return;const step=1/60;o.frozen=false;while(o.t<T0){o.t+=step;TT+=step;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);try{o.draw(o,step)}catch(e){}}o.frozen=true;last=performance.now();try{cv.setAttribute('aria-label','Look-check picture, frozen on purpose for screenshots. Not the game. Reload without cxdemo in the address to play.')}catch(e){}};
-  const go=()=>{const E=eng();try{localStorage.removeItem(KEY)}catch(e){}ST=null;
-    if(k==='drop'||k==='um'){let ic=null;try{ic=ASC.gi&&ASC.gi.p2d?ASC.gi.p2d({s:'gloves',r:k==='um'?6:5}):null}catch(e){}
-      drop({r:k==='um'?6:5,name:k==='um'?'The Last Weight':"Grell's Burning Grip",col:k==='um'?'#bdf6ff':'#ff4f7b',icon:ic,line:'Gloves · new'});freeze(cur)}
-    else if(k==='boss'){const s=bgLayer(q.get('cxbg')||'wall',W,H,1);finisher({snap:s,sx:W*.6,sy:H*.45,name:'The Shaft Warden',title:'It came to seal the shaft',col:'#ff6a4a',id:'demo'+Date.now()});freeze(cur)}
-    else if(k==='act'){const a=(E.ACTS||[])[num]||'Act X · The First Shore',pp=a.split(' · ');act({n:num,num:pp[0].replace('Act ',''),name:pp[1]||'',bg:q.get('cxbg')||'room',sub:'Part One · Chapter 55',replay:false});freeze(cur)}
-    else if(k==='panel'){const want=+q.get('cxp')||0;let found=[];for(const c of (E.CHAP||[]))for(const s of (c.steps||[]))if(s&&s.panel)found.push(s.panel);panels(found[want]||[{bg:'room',cap:'A room full of lamps. Every one lit.',fx:'glow'},{bg:'room',who:'me',say:'Dad.',side:'l'},{bg:'room',who:'a8_aran',cap:'Fourteen years.',fx:'glow',side:'r'}]);
-      if(cur){cur.shown=cur.list.length;cur.ts=cur.list.map((_,i)=>.25+i*.3)}freeze(cur)}
-    else if(k==='low'){const f=parseFloat(q.get('cxf'))||.12;const lay=bgLayer(q.get('cxbg')||'wall',W,H,1);try{ensure();cv.setAttribute('aria-label','Look-check picture for screenshots. Not the game. Reload without cxdemo in the address to play.')}catch(e){}start({kind:'lowdemo',demo:1,L:1e9,draw(o){g.drawImage(lay,0,0,W,H);if(o.t>.3&&!o.a){o.a=1;LOW.armed=true}low(g,W,H,o.t<.3?1:f)}})}};
-  addEventListener('load',()=>setTimeout(go,1500))}}catch(e){}
 })();

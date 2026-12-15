@@ -4356,6 +4356,10 @@ function rankBadge(g, x, y, size, text, color, t) {
   g.restore();
 }
 
+/* internals for late-game art (js/art-late.js adds backgrounds, grounds and props through this) */
+ART._ = { BG: BG, GT: GT, DEC: DEC, EN: EN, TILE: TILE, OUT: OUT, RNG: RNG, hashStr: hashStr, mk: mk, mix: mix, shade: shade, rgba: rgba, C: C, normCol: normCol,
+  lin: lin, rad: rad, vgrad: vgrad, glow: glow, glowE: glowE, poly: poly, ell: ell, circ: circ, fillS: fillS, shadowE: shadowE, star4: star4,
+  jag: jag, strokePts: strokePts, vignette: vignette, wrapDraw: wrapDraw, speck: speck, wrapEll: wrapEll, lerp: lerp, clamp01: clamp01 };
 ART.bg = bg; ART.person = person; ART.enemy = enemy; ART.decor = decor; ART.ground = ground; ART.rankBadge = rankBadge;
 window.ASC.art = ART;
 })();

@@ -1,0 +1,19 @@
+A square character sheet: a 3x3 grid of nine fantasy character portraits, all painted by the same artist in one matching style. Semi-realistic digital oil painting, soft painterly brushwork, like classic RPG dialogue portraits. Every cell is an equal square, separated by thin dark gaps. Every portrait is head and shoulders, facing the viewer, eyes at the same height in each cell, the head filling about 60% of the cell, the whole head and hair inside the cell. Same plain flat mid-grey background in every cell. Same soft warm light from the upper left. No text, no names, no letters, no frames, no extra hands. Each face must look clearly different from the others in age, face shape and skin tone. Clean, natural, well-proportioned faces.
+
+Top-left: Sergeant Marrow, a tough woman soldier in her fifties, very short cropped white-grey hair, warm tan-brown skin, weathered face with a small scar on her chin, calm tired eyes, worn olive-green army coat with a leather strap, the wooden shaft of a spear over one shoulder.
+
+Top-middle: Sabe, a fierce young woman about 25 from a mining cliff town, fully shaved head, olive skin with a little soot, strong jaw, hard stare, a heavy round iron weight hanging on a chain around her neck, ragged dark wool clothes and a rust-red scarf.
+
+Top-right: Lio, a thin 13-year-old boy, short messy black hair, light-brown skin, big curious dark eyes, an ink smudge on one cheek, a small tin disc on a cord around his neck, an oversized grey sailor jacket.
+
+Middle-left: Pia, a 12-year-old girl, round face, dark brown hair in two short pigtails, fair skin with freckles, one eyebrow raised in a doubtful look, a green wool scarf around her neck, a plain cream blouse.
+
+Center: Deputy Registrar Hesper Calloway, a thin stern woman in her mid forties, silver-grey hair pulled into a tight neat bun, pale skin, sharp cheekbones, a pencil tucked behind one ear, a high-collared dark navy official coat with a small brass pin.
+
+Middle-right: Sister Ama, a kind healer nun around forty, deep brown skin, gentle smile, a white linen hood with teal trim framing her face, a white robe, a small teal glass bottle on a cord.
+
+Bottom-left: Tilda Roe, a coal-barge captain around forty, rust-red hair tied back in a ponytail with a rag, ruddy freckled skin with coal smudges, a clay pipe in the corner of her mouth, a heavy dark-teal canvas work jacket.
+
+Bottom-middle: Mrs. Fenn, a friendly office clerk around sixty, chestnut hair with grey streaks in a bun, plump rosy face, half-moon glasses on a thin chain, a grey-blue cardigan over a white blouse.
+
+Bottom-right: Professor Linnet Ashe, a sharp scholar in her fifties, pale straw-grey hair in a loose messy bun held with two quill pens, long thin face, light skin, keen interested eyes, a deep plum academic robe with a black velvet collar.

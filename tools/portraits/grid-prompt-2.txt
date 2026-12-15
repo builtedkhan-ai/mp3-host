@@ -1,0 +1,17 @@
+Match the painting style of the attached reference picture exactly. Make ONE square image: a 3x3 grid of nine head-and-shoulders portraits of new people, painted by the same hand as the reference.
+
+Style, copied from the reference: hand-painted digital painting like an older indie PC RPG's dialogue portraits. Visible soft brush strokes and smudged blending, no black outlines. Matte skin with uneven warm tones, small blotches and brush marks left in. Muted, earthy, slightly greyed colours: browns, rust, olive, slate blue, dull steel. One warm light from the upper left, soft shadow on the right side of each face. Plain flat mid-grey background with no texture, glow or gradient. Ordinary, real-looking people with uneven features and calm, slightly tired faces, not pretty. Hair painted in broad strands with a few loose flicks. Clothes painted rougher and looser than the faces, fading out at the bottom edge.
+
+Avoid: glossy or plastic skin, airbrushed smoothness, beauty-filter faces, perfect symmetry, big eyes, dramatic movie lighting, rim light, bokeh, glowing particles, bright saturated colours, sharp photo detail, 3D render look, text or names.
+
+Layout: nine equal square cells with thin dark gaps. Each face looks at the viewer, eyes at the same height in every cell, head about 60% of the cell, whole head and hair inside it. Every face clearly different from the others.
+
+Top-left: a tough woman soldier in her fifties, very short cropped white-grey hair, tan-brown skin, weathered face with a small chin scar, tired eyes, worn olive army coat, a spear shaft over one shoulder.
+Top-middle: a fierce woman about 25, fully shaved head, olive skin with soot, strong jaw, hard stare, a heavy round iron weight on a chain around her neck, ragged dark wool and a rust-red scarf.
+Top-right: a thin 13-year-old boy, short messy black hair, light-brown skin, big curious dark eyes, ink smudge on one cheek, a small tin disc on a cord, an oversized grey sailor jacket.
+Middle-left: a 12-year-old girl, round face, dark brown hair in two short pigtails, fair freckled skin, one eyebrow raised, a green wool scarf, a cream blouse.
+Center: a thin stern woman in her mid forties, silver-grey hair in a tight neat bun, pale skin, sharp cheekbones, a pencil behind one ear, a high-collared dark navy official coat with a small brass pin.
+Middle-right: a kind healer nun around forty, deep brown skin, gentle smile, a white linen hood with teal trim around her face, a white robe.
+Bottom-left: a coal-barge captain around forty, rust-red hair tied back with a rag, ruddy freckled skin with coal smudges, a clay pipe in her mouth, a heavy dark-teal canvas work jacket.
+Bottom-middle: a friendly office clerk around sixty, chestnut hair with grey streaks in a bun, plump rosy face, half-moon glasses on a thin chain, a grey-blue cardigan.
+Bottom-right: a sharp scholar in her fifties, pale straw-grey hair in a loose messy bun held with two quill pens, long thin face, light skin, keen eyes, a deep plum robe with a black velvet collar.

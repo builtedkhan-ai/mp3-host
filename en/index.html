@@ -57022,8 +57022,7 @@ function frame(now){raf=0;const o=cur;if(!o)return;
   const dt=o.frozen?0:Math.min(.05,Math.max(0,(now-last)/1000));last=now;TT+=dt;o.t+=dt;size();
   g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over';
   try{o.draw(o,dt)}catch(e){console.warn('cx draw',e);o.L=o.t}
-  if(o.doneAt!=null&&o.L!=null&&o.t>=o.L-o.doneAt)fire(o);
-  if(o.L!=null&&o.t>=o.L)end();
+  if(!o.frozen){if(o.doneAt!=null&&o.L!=null&&o.t>=o.L-o.doneAt)fire(o);if(o.L!=null&&o.t>=o.L)end()}
   if(cur&&!raf)raf=requestAnimationFrame(frame)}
 /* tap: jump to the next beat of the moment, then to its fade-out */
 function tap(){const o=cur;if(!o||o.t<.2)return;if(o.tap){o.tap(o);return}
@@ -57348,8 +57347,8 @@ ASC.cx={off:false,drop,finisher,act,panels,low,busy:()=>!!(cur&&cur.hold),get ki
 
 /* ---- demo for checking the looks: ?cxdemo=drop|um|boss|act|panel|low  (&cxt=1.4 freezes at that second, &cxa=10 act, &cxp=0 panel page, &cxf=.12 health) ---- */
 try{const q=new URLSearchParams(location.search),k=q.get('cxdemo');if(k){const T0=parseFloat(q.get('cxt')),num=+q.get('cxa')||10;
-  const freeze=o=>{if(!(T0>=0)||!o)return;const step=1/60;o.L=1e9;o.doneAt=null;while(o.t<T0){o.t+=step;TT+=step;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);try{o.draw(o,step)}catch(e){}}o.frozen=true};
-  const go=()=>{const E=eng();
+  const freeze=o=>{if(!(T0>=0)||!o)return;const step=1/60;o.frozen=false;while(o.t<T0){o.t+=step;TT+=step;g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);try{o.draw(o,step)}catch(e){}}o.frozen=true;last=performance.now()};
+  const go=()=>{const E=eng();try{localStorage.removeItem(KEY)}catch(e){}ST=null;
     if(k==='drop'||k==='um'){let ic=null;try{ic=ASC.gi&&ASC.gi.p2d?ASC.gi.p2d({s:'gloves',r:k==='um'?6:5}):null}catch(e){}
       drop({r:k==='um'?6:5,name:k==='um'?'The Last Weight':"Grell's Burning Grip",col:k==='um'?'#bdf6ff':'#ff4f7b',icon:ic,line:'Gloves · new'});freeze(cur)}
     else if(k==='boss'){const s=bgLayer(q.get('cxbg')||'ironrow',W,H,1);finisher({snap:s,sx:W*.6,sy:H*.45,name:'The Shaft Warden',title:'It came to seal the shaft',col:'#ff6a4a',id:'demo'+Date.now()});freeze(cur)}

@@ -8,7 +8,17 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, 'en');
 const MIME = { png: 'image/png', webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', svg: 'image/svg+xml', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav' };
 
-const read = rel => fs.readFileSync(path.join(SRC, rel), 'utf8');
+/* A src ending in "/" is a folder of parts: its .js (or .css) files are joined in name order (01-..., 02-...),
+   with nothing added between them, so the page gets exactly one block, as if it were one file.
+   The big files (engine, art, story a2/a3, gear-icons) are split this way; each part on its own is not
+   valid JS, since they share one (function(){ ... })() wrapper. Each folder's README.md says what is where. */
+const parts = rel => {
+  const dir = path.join(SRC, rel);
+  const files = fs.readdirSync(dir).filter(f => /\.(js|css)$/.test(f)).sort();
+  if (!files.length) throw new Error('Folder ' + rel + ' has no parts');
+  return files.map(f => rel + f);
+};
+const read = rel => rel.endsWith('/') ? parts(rel).map(read).join('') : fs.readFileSync(path.join(SRC, rel), 'utf8');
 const b64 = rel => fs.readFileSync(path.join(SRC, 'assets', rel)).toString('base64');
 const missing = [];
 function assets(code, file) {

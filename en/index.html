@@ -57088,6 +57088,12 @@ function drawDrop(o,dt){const d=o.d,um=d.r>=6,t=o.t,L=o.L,IMP=o.IMP,r=R();
   else{
     if(!o.hit){o.hit=1;sfx(um?'dropU':'dropM');vib(um?[60,40,160]:[50,30,90]);const cs=um?[p=>hue(p.x*.7),'#ffffff']:[col,col2,'#ffffff'];sparkBurst(o.sp,cx,cy,um?110:80,r*1.25,cs);
       if(um){const rr=rng(9);for(let i=0;i<22;i++){const an=i/22*TAU+rr()*.2,s=r*(.35+rr()*.7);o.sh.push({x:cx+Math.cos(an)*r*.27,y:cy+Math.sin(an)*r*.27,vx:Math.cos(an)*s,vy:Math.sin(an)*s,rot:rr()*TAU,vr:(rr()-.5)*9,s:6+rr()*14,h:rr()*360})}}}
+    // a pillar of light in the drop's colour shoots up through the item, then thins (the loot beam)
+    {const up=ez(seg(it,0,.18)),thin=1-.6*ez(seg(it,.18,1.4)),bw=r*(.05+.1*(1-up*.4))*thin,top=cy-(cy+40)*up,a2=a*(.85-.45*seg(it,.4,2.2));if(a2>0&&up>0){g.save();g.globalCompositeOperation='lighter';
+      const pg=g.createLinearGradient(cx-bw,0,cx+bw,0);pg.addColorStop(0,rgba(um?'#9fe8ff':col,0));pg.addColorStop(.42,rgba(um?'#9fe8ff':col,.35*a2));pg.addColorStop(.5,rgba('#ffffff',.8*a2));pg.addColorStop(.58,rgba(um?'#ffc8f4':col,.35*a2));pg.addColorStop(1,rgba(um?'#ffc8f4':col,0));
+      g.fillStyle=pg;g.fillRect(cx-bw,top,bw*2,H-top);const vg=g.createLinearGradient(0,top,0,top+r*.3);vg.addColorStop(0,'rgba(0,0,0,1)');vg.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='destination-out';g.globalAlpha=.85;g.fillStyle=vg;g.fillRect(cx-bw,top,bw*2,r*.3);g.restore()}}
+    // a hit-stop flash on the impact frame
+    if(it<.09){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a*.55*(1-it/.09);g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.restore()}
     // rays turning behind the item
     rays(cx,cy,r,a*Math.min(1,it/.35),um,col);
     // shock rings
@@ -57167,7 +57173,9 @@ function finInit(o){const d=o.d,s=d.snap;
 function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
   const out=clamp((L-t)/.45,0,1),SL=.06,SE=.2,SP=.24,ux=Math.cos(o.ang),uy=Math.sin(o.ang),nx=-uy,ny=ux,px=o.px,py=o.py,BIG=Math.hypot(W,H)*2;
   g.globalAlpha=out;g.fillStyle='#000';g.fillRect(0,0,W,H);
-  const pic=(c)=>{if(c)g.drawImage(c,0,0,W,H);else{g.fillStyle='#1a1416';g.fillRect(0,0,W,H)}};
+  // hit-stop: the frozen frame punches in on the boss, holds, then the cut lands with a short shake and eases back
+  const zin=t<SP?.07*ez(t/SP):.07*(1-ez(seg(t,SP,SP+.6))),shk=t>=SP&&t<SP+.18?(1-(t-SP)/.18)*r*.012:0;
+  const pic=(c)=>{g.save();g.translate(px+(Math.random()-.5)*shk,py+(Math.random()-.5)*shk);g.scale(1+zin,1+zin);g.translate(-px,-py);if(c)g.drawImage(c,0,0,W,H);else{g.fillStyle='#1a1416';g.fillRect(0,0,W,H)}g.restore()};
   if(t<SP){pic(o.a)}
   else{const k=ez(seg(t,SP,SP+.45)),gap=k*r*.03+(t-SP)*r*.012;
     for(const s of [1,-1]){g.save();g.beginPath();g.moveTo(px-ux*BIG,py-uy*BIG);g.lineTo(px+ux*BIG,py+uy*BIG);g.lineTo(px+ux*BIG+nx*BIG*s,py+uy*BIG+ny*BIG*s);g.lineTo(px-ux*BIG+nx*BIG*s,py-uy*BIG+ny*BIG*s);g.closePath();g.clip();

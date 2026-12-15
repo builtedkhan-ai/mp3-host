@@ -57184,7 +57184,7 @@ function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
     // the glowing seam
     const sa=clamp(1-(t-SP)/1.4,.15,1);g.save();g.globalCompositeOperation='lighter';g.translate(px,py);g.rotate(o.ang);const w=6+r*.03*k;
     const gr=g.createLinearGradient(0,-w*2.2,0,w*2.2);gr.addColorStop(0,rgba(col,0));gr.addColorStop(.35,rgba(col,.55*sa));gr.addColorStop(.5,rgba('#ffffff',.95*sa));gr.addColorStop(.65,rgba(col,.55*sa));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(-BIG,-w*2.2,BIG*2,w*4.4);g.restore();
-    if(Math.random()<.9&&t<1.6)for(let i=0;i<3;i++){const s=(Math.random()-.5)*Math.max(W,H)*1.2;o.sp.push({x:px+ux*s,y:py+uy*s,vx:nx*(Math.random()-.5)*r*1.4,vy:ny*(Math.random()-.5)*r*1.4-r*.2,l:.3+Math.random()*.5,c:Math.random()<.4?'#ffffff':col,w:1+Math.random()*2})}
+    if(dt>0&&Math.random()<.9&&t<1.6)for(let i=0;i<3;i++){const s=(Math.random()-.5)*Math.max(W,H)*1.2;o.sp.push({x:px+ux*s,y:py+uy*s,vx:nx*(Math.random()-.5)*r*1.4,vy:ny*(Math.random()-.5)*r*1.4-r*.2,l:.3+Math.random()*.5,c:Math.random()<.4?'#ffffff':col,w:1+Math.random()*2})}
     sparkTick(o.sp,dt,r*1.2);sparkDraw(o.sp,1)}
   // the cut itself: a white line that races across
   {const k=seg(t,SL,SE);if(k>0&&t<SP+.25){const fade=1-seg(t,SP,SP+.25),from=-Math.max(W,H),len=(Math.max(W,H)*2)*ez(k);g.save();g.translate(px,py);g.rotate(o.ang);g.globalCompositeOperation='lighter';
@@ -57364,7 +57364,7 @@ try{const q=new URLSearchParams(location.search),k=q.get('cxdemo');if(k){const T
   const go=()=>{const E=eng();try{localStorage.removeItem(KEY)}catch(e){}ST=null;
     if(k==='drop'||k==='um'){let ic=null;try{ic=ASC.gi&&ASC.gi.p2d?ASC.gi.p2d({s:'gloves',r:k==='um'?6:5}):null}catch(e){}
       drop({r:k==='um'?6:5,name:k==='um'?'The Last Weight':"Grell's Burning Grip",col:k==='um'?'#bdf6ff':'#ff4f7b',icon:ic,line:'Gloves · new'});freeze(cur)}
-    else if(k==='boss'){const s=bgLayer(q.get('cxbg')||'mine',W,H,1);finisher({snap:s,sx:W*.6,sy:H*.45,name:'The Shaft Warden',title:'It came to seal the shaft',col:'#ff6a4a',id:'demo'+Date.now()});freeze(cur)}
+    else if(k==='boss'){const s=bgLayer(q.get('cxbg')||'wall',W,H,1);finisher({snap:s,sx:W*.6,sy:H*.45,name:'The Shaft Warden',title:'It came to seal the shaft',col:'#ff6a4a',id:'demo'+Date.now()});freeze(cur)}
     else if(k==='act'){const a=(E.ACTS||[])[num]||'Act X · The First Shore',pp=a.split(' · ');act({n:num,num:pp[0].replace('Act ',''),name:pp[1]||'',bg:q.get('cxbg')||'room',sub:'Part One · Chapter 55',replay:false});freeze(cur)}
     else if(k==='panel'){const want=+q.get('cxp')||0;let found=[];for(const c of (E.CHAP||[]))for(const s of (c.steps||[]))if(s&&s.panel)found.push(s.panel);panels(found[want]||[{bg:'room',cap:'A room full of lamps. Every one lit.',fx:'glow'},{bg:'room',who:'me',say:'Dad.',side:'l'},{bg:'room',who:'a8_aran',cap:'Fourteen years.',fx:'glow',side:'r'}]);
       if(cur){cur.shown=cur.list.length;cur.ts=cur.list.map((_,i)=>.25+i*.3)}freeze(cur)}

@@ -34,16 +34,34 @@ if (/data-inline/.test(html)) throw new Error('A data-inline tag in src/index.ht
 
 const buf = Buffer.from(html, 'utf8');
 const outFile = path.join(OUT, 'index.html');
+// Files served next to the page and fetched when needed (cast fight bodies): src/assets/cast -> en/cast
+const LAZY = [['cast', path.join(SRC, 'assets', 'cast'), path.join(OUT, 'cast')]];
+const lazyFiles = [];
+for (const [name, from] of LAZY) if (fs.existsSync(from)) for (const f of fs.readdirSync(from).sort()) lazyFiles.push([name, f, fs.readFileSync(path.join(from, f))]);
+function lazySame() {
+  for (const [name, , , to] of LAZY.map(l => [...l, l[2]])) {
+    const want = lazyFiles.filter(x => x[0] === name).map(x => x[1]);
+    const have = fs.existsSync(to) ? fs.readdirSync(to).sort() : [];
+    if (want.join('|') !== have.join('|')) return false;
+  }
+  return lazyFiles.every(([name, f, b]) => fs.readFileSync(path.join(OUT, name, f)).equals(b));
+}
 if (process.argv.includes('--check')) {
-  const same = fs.existsSync(outFile) && fs.readFileSync(outFile).equals(buf);
+  const same = fs.existsSync(outFile) && fs.readFileSync(outFile).equals(buf) && lazySame();
   console.log(same ? 'en/index.html matches src/.' : 'en/index.html differs from src/ (run node tools/build.js, or tools/extract.js if the built file was edited by hand).');
   process.exit(same ? 0 : 1);
 }
 fs.writeFileSync(outFile, buf);
+for (const [name, , to] of LAZY) {
+  fs.mkdirSync(to, { recursive: true });
+  const keep = new Set(lazyFiles.filter(x => x[0] === name).map(x => x[1]));
+  for (const f of fs.readdirSync(to)) if (!keep.has(f)) fs.unlinkSync(path.join(to, f));
+}
+for (const [name, f, b] of lazyFiles) { const t = path.join(OUT, name, f); if (!fs.existsSync(t) || !fs.readFileSync(t).equals(b)) fs.writeFileSync(t, b); }
 
 // Service worker: new cache name when the game changes, and the real size for the download bar.
 const swFile = path.join(OUT, 'sw.js');
-const ver = 'measured-en-' + crypto.createHash('sha256').update(buf).digest('hex').slice(0, 10);
+const ver = 'measured-en-' + (h => { h.update(buf); for (const x of lazyFiles) h.update(x[1]).update(x[2]); return h; })(crypto.createHash('sha256')).digest('hex').slice(0, 10);
 let sw = fs.readFileSync(swFile, 'utf8');
 const sw2 = sw.replace(/const V='measured-en-[^']*'/, "const V='" + ver + "'").replace(/const TOTAL=\d+;/, 'const TOTAL=' + buf.length + ';');
 if (!sw2.includes(ver) || !sw2.includes('TOTAL=' + buf.length + ';')) throw new Error('Could not update V / TOTAL in en/sw.js');

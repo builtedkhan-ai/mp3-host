@@ -60,3 +60,9 @@ Commit `src/`, `en/index.html` and `en/sw.js` together.
 
 If someone did edit `en/index.html` directly, run `node tools/extract.js` to pull those edits back
 into `src/` (it rewrites `src/` from the built file), review the diff, then build again.
+
+## Cast fight bodies
+Everyone who fights next to Ren, everyone he protects, and every boss who is a person has a dressed 8-direction body
+(src/js/sprites/cast-bodies.js + src/assets/cast/*.webp, copied to en/cast/ by the build and loaded on demand).
+They are baked from Flare's avatar art (CC-BY-SA 3.0) by `python3 tools/cast-bodies/bake.py <flare-game checkout> [id ...]`;
+outfits and colours live in tools/cast-bodies/outfits.json. Needs Python 3 with numpy and Pillow.

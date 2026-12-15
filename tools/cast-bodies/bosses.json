@@ -52,5 +52,10 @@
 "a12_newlamp": {"src":"empyrean_campaign/skeleton_mage_high_boss","h":126,"col":"#c8a050","st":0.5,"br":1.15},
 "a12_seam": {"src":"fantasycore/antlion","h":80,"col":"#7a4a8a","st":0.6},
 "a12_layer": {"src":"fantasycore/fire_ant","h":76,"col":"#5a5a48","st":0.65},
-"a12_ram": {"src":"empyrean_campaign/wyvern_air_boss","h":100,"col":"#6a5040","st":0.55}
+"a12_ram": {"src":"empyrean_campaign/wyvern_air_boss","h":100,"col":"#6a5040","st":0.55},
+"a13_taker": {"src":"empyrean_campaign/skeleton_mage_boss","h":128,"col":"#c8a050","st":0.6,"br":1.2},
+"a13_tower": {"src":"fantasycore/minotaur","h":126,"col":"#7a5a3a","st":0.55},
+"a13_flagtaker": {"src":"empyrean_campaign/skeleton_mage_high_boss","h":142,"col":"#d8b060","st":0.55,"br":1.25},
+"a13_gold": {"src":"empyrean_campaign/skeleton_knight_boss","h":124,"col":"#e0c050","st":0.6,"br":1.25},
+"a13_hound": {"src":"fantasycore/antlion","h":88,"col":"#3a3a48","st":0.6}
 }

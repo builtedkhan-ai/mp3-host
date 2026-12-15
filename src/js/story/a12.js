@@ -1572,11 +1572,11 @@
 },
 [
 "nar",
-"Pia stands in the middle of the tower room with her hands on her hips, looking at {N}. Eleven years old. Spark-burns on her fingertips from practising. She's been practising for a week, every night, and nobody knew."
+"Pia stands in the middle of the tower room with her hands on her hips, looking at {N}. Fourteen years old. Spark-burns on her fingertips from practising. She's been practising for a week, every night, and nobody knew."
 ],
 [
 "pia",
-"You held the wall when you were fourteen and they said you were nothing. I'm eleven and everyone says I'm something. That's easier. Let me."
+"You held the wall when you were fourteen and they said you were nothing. I'm fourteen and everyone says I'm something. That's easier. Let me."
 ],
 {
 "choice": [

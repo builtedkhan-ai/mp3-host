@@ -144,7 +144,7 @@
 "title": "Full"
 },
 {
-"bg": "seam"
+"bg": "deep"
 },
 {
 "music": "tense"
@@ -160,6 +160,22 @@
 [
 "nar",
 "It's too much. It's like holding the sea in a cup. Light pours out of his eyes, his mouth, the cracks between his fingers."
+],
+[
+"nar",
+"And it isn't just light. It's everything the light remembers. Every person who ever borrowed a bit of it. It all comes in at once."
+],
+[
+"nar",
+"A fisherman's wife on a shore he's never heard of, laughing at a joke. A boy learning to whistle. An old man in a desert, a desert, he's never seen a desert, counting stars. A woman singing to a chain. Millions of ordinary Tuesdays, pouring through him like a river through a keyhole."
+],
+[
+"think",
+"There are other shores. Lots. Far away. I can feel them. Places that aren't on any map Hanne has."
+],
+[
+"think",
+"They all borrowed from here. All of them."
 ],
 [
 "think",
@@ -194,43 +210,81 @@
 "And it's hungry for what {N} is holding."
 ],
 {
+"choice": [
+{
+"t": "Hold the Deep close. Don't spill a drop.",
+"note": "Holding the whole Deep, you held it close and tight. It hurt more. You didn't spill any.",
+"steps": [
+[
+"nar",
+"{N} pulls it all in tight. Every drop. It burns like holding a coal in each hand. He doesn't spill any."
+],
+[
+"think",
+"Not one. Not one person. Not one Tuesday."
+]
+],
+"set": {
+"a16_tight": 1
+}
+},
+{
+"t": "Hold it gently. Let it breathe.",
+"note": "Holding the whole Deep, you held it gently, like a bird. It hurt less. It trusted you more.",
+"steps": [
+[
+"nar",
+"{N} opens his hands a little. Not dropping. Just not squeezing. The way you'd hold a bird that's hurt."
+],
+[
+"nar",
+"The light stops thrashing. It settles. It's still too much. But it isn't fighting him now. It's leaning on him. Like a tired person on a train."
+]
+],
+"set": {
+"a16_gentle": 1
+}
+}
+]
+},
+{
 "music": "battle"
 },
 {
 "battle": {
 "id": "c95b1",
 "name": "Up the Waterfall",
-"area": "seam",
+"area": "shaft",
 "tier": 51,
 "mission": "escape",
 "waves": [
 [
 [
-"wraith",
+"hollowling",
 28
 ],
 [
-"bat",
+"lampless",
 24
 ]
 ],
 [
 [
-"spider",
+"deepeel",
 22
 ],
 [
-"mage",
+"weigher",
 16
 ]
 ],
 [
 [
-"golem",
+"taker",
 9
 ],
 [
-"wraith",
+"hollowling",
 22
 ]
 ],
@@ -240,7 +294,7 @@
 7
 ],
 [
-"knight",
+"goldguard",
 18
 ]
 ]
@@ -257,17 +311,17 @@
 "battle": {
 "id": "c95b2",
 "name": "The Hollow",
-"area": "seam",
+"area": "shaft",
 "tier": 51,
 "mission": "boss",
 "waves": [
 [
 [
-"wraith",
+"hollowling",
 22
 ],
 [
-"bat",
+"lampless",
 14
 ]
 ]
@@ -317,6 +371,30 @@
 "A day. Maybe less. I hate guessing."
 ],
 {
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"Dad pulls himself along the rock with his broken leg until he's next to {N}. He takes his son's burning hand in both of his own. It hurts him. He doesn't let go."
+],
+[
+"a8_aran",
+"When I brought that spark home in a jar, you grabbed it. Before I could stop you. You laughed."
+],
+[
+"a8_aran",
+"I've thought about that every day for sixteen years. Whether I did that. Whether all this is my fault. A man with a jar."
+],
+[
+"me",
+"It's not your fault, Dad. It's your present."
+],
+[
+"nar",
+"Dad makes a sound that isn't a laugh or a sob. Both. Pia climbs into his lap, broken leg and all, and he lets her."
+],
+{
 "gain": {
 "gold": 3200,
 "xp": 9700
@@ -343,7 +421,7 @@
 "title": "The Hollow Rises"
 },
 {
-"bg": "mine"
+"bg": "ironrow"
 },
 {
 "music": "tense"
@@ -380,6 +458,18 @@
 "corin",
 "QUILL."
 ],
+[
+"nar",
+"And then the Row does something nobody told it to. Old people and kids carry the fire-pit coals to every shaft mouth in a bucket chain. Forty shafts. Forty fires. Light at every hole the Hollow could come out of."
+],
+[
+"nar",
+"Gold guards from the Weighing House come down the nine hundred steps. Not to fight. Some of them are carrying buckets."
+],
+[
+"a10_seren",
+"That's Iver. And Cass. The ones from the ring. Their weights are gone. They took them off themselves."
+],
 {
 "music": "battle"
 },
@@ -387,37 +477,37 @@
 "battle": {
 "id": "c96b1",
 "name": "Forty Shafts",
-"area": "mine",
+"area": "ironrow",
 "tier": 51,
 "mission": "hold",
 "waves": [
 [
 [
-"wraith",
+"hollowling",
 26
 ],
 [
-"spider",
+"deepeel",
 20
 ]
 ],
 [
 [
-"golem",
+"taker",
 9
 ],
 [
-"bat",
+"lampless",
 24
 ]
 ],
 [
 [
-"mage",
+"weigher",
 18
 ],
 [
-"wraith",
+"hollowling",
 20
 ]
 ],
@@ -444,17 +534,17 @@
 "battle": {
 "id": "c96b2",
 "name": "The Hollow Maw",
-"area": "mine",
+"area": "ironrow",
 "tier": 52,
 "mission": "boss",
 "waves": [
 [
 [
-"bat",
+"lampless",
 20
 ],
 [
-"wraith",
+"hollowling",
 14
 ]
 ]
@@ -503,11 +593,92 @@
 "me",
 "It's not easy. It's just possible."
 ],
+[
+"a9_orrel",
+"...You sound like her."
+],
+[
+"me",
+"Who?"
+],
+[
+"nar",
+"Orrel doesn't answer. She looks down at her hands, folded on the blanket, very old and very clean."
+],
+[
+"a9_sabe",
+"Ask her tomorrow. She's tired. Even monsters get tired. Out. Both of you. I've got a crowbar and a kettle and I'm using both tonight."
+],
 {
 "gain": {
 "gold": 3240,
 "xp": 9800
 }
+},
+{
+"bg": "ironrow"
+},
+{
+"L": "me",
+"R": "a10_seren"
+},
+[
+"nar",
+"{N} can't sleep. He's glowing too much to sleep. He sits at the top of Shaft Forty and lights up the whole cliff, like a lighthouse that can't turn off. Seren sits with him, because she can't sleep either."
+],
+[
+"a10_seren",
+"When this is over. If. What will you do?"
+],
+{
+"choice": [
+{
+"t": "\"Go home. Do the laundry.\"",
+"note": "You told Seren you'd go home and do the laundry. She laughed for a full minute.",
+"steps": [
+[
+"me",
+"Go home. Do the laundry. Tuesday. Big copper. Mom shouting."
+],
+[
+"nar",
+"Seren laughs. Properly. For a full minute. She has to hold onto the rock."
+],
+[
+"a10_seren",
+"You broke the Ninth Scale and you want to do LAUNDRY."
+],
+[
+"me",
+"Somebody has to."
+]
+],
+"set": {
+"a16_laundry": 1
+}
+},
+{
+"t": "\"See where the other lights come from.\"",
+"note": "You told Seren you'd want to find the other shores you felt in the Deep. She wants to come.",
+"steps": [
+[
+"me",
+"I felt other shores. When the Deep came into me. Lots. Far away. Deserts. Snow. People singing in languages nobody's ever heard here."
+],
+[
+"me",
+"I'd like to see them. One day."
+],
+[
+"a10_seren",
+"...So would I. I've never seen anything that wasn't Calder. Take me with you. I'm good with a sword and terrible with people. That's half a team."
+]
+],
+"set": {
+"a16_othershores": 1
+}
+}
+]
 },
 [
 "log",
@@ -568,6 +739,38 @@
 "Then a gold woman came and Weighed me again, on a better scale, and it read gold. They took me up the nine hundred steps that day. I never saw my mother again."
 ],
 [
+"me",
+"Who was she? The gold woman who Weighed you again."
+],
+[
+"a9_orrel",
+"...She wasn't gold. That's the thing nobody ever believed. Her weight was white. White, like bone. I've never seen another one, in sixty years. I've looked."
+],
+[
+"a9_orrel",
+"She didn't live in Calder. She came on a ship with white sails, and Weighed six children, and took me, and gave me to the Weighing House, and left. She said one thing to me, on the steps. I've never forgotten it."
+],
+[
+"me",
+"What?"
+],
+[
+"a9_orrel",
+"'We'll be back to check your work.'"
+],
+[
+"nar",
+"The kitchen goes very quiet. Even the kettle stops."
+],
+[
+"think",
+"White weight. White sails. Somebody taught Calder how to Weigh. Somebody gave her the idea."
+],
+[
+"think",
+"And they said they'd come back."
+],
+[
 "a9_orrel",
 "The first scale was wrong. So I built better ones. Then better ones. So no child would ever be weighed wrong again."
 ],
@@ -579,6 +782,48 @@
 "a9_orrel",
 "...Yes. It turns out that's the same mistake. Only bigger."
 ],
+{
+"if": "a14_asked_o",
+"then": [
+[
+"me",
+"The gold weight on Scale Seven. With the O."
+]
+],
+"else": [
+[
+"me",
+"On Scale Seven, there's a gold weight on the shelf. With a card. O."
+]
+]
+},
+[
+"a9_orrel",
+"...I climbed the Nine at fifteen. Like Seren. On Seven, I couldn't think of anything I couldn't live without. I had nothing. So I took off my weight and put it in. Me. The O is me."
+],
+[
+"a9_orrel",
+"The door opened. I never went back for it. I never went back for myself."
+],
+{
+"if": "a9_put_self",
+"then": [
+[
+"think",
+"I stepped into the pan too. On Seven. The arm didn't move. The door opened anyway."
+],
+[
+"think",
+"She did the same thing I did. Sixty years ago. And then she never came back for herself."
+]
+],
+"else": [
+[
+"think",
+"She put herself in. Sixty years ago. And never went back."
+]
+]
+},
 [
 "nar",
 "Nobody says anything. Sabe puts the crowbar down. Very slowly. On the table."
@@ -606,37 +851,37 @@
 "battle": {
 "id": "c97b1",
 "name": "The Harbour Steps",
-"area": "docks",
+"area": "blackship",
 "tier": 52,
 "mission": "protect",
 "waves": [
 [
 [
-"wraith",
+"hollowling",
 26
 ],
 [
-"knight",
+"goldguard",
 18
 ]
 ],
 [
 [
-"spider",
+"deepeel",
 20
 ],
 [
-"mage",
+"weigher",
 16
 ]
 ],
 [
 [
-"golem",
+"taker",
 9
 ],
 [
-"wraith",
+"hollowling",
 20
 ]
 ],
@@ -646,7 +891,7 @@
 7
 ],
 [
-"knight",
+"goldguard",
 16
 ]
 ]
@@ -663,17 +908,17 @@
 "battle": {
 "id": "c97b2",
 "name": "Orrel's Chain-Ship",
-"area": "docks",
+"area": "blackship",
 "tier": 52,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"goldguard",
 20
 ],
 [
-"wraith",
+"hollowling",
 12
 ]
 ]
@@ -779,7 +1024,7 @@
 "title": "Everyone, On Purpose"
 },
 {
-"bg": "rooftop"
+"bg": "ironrow"
 },
 {
 "music": "story"
@@ -828,6 +1073,26 @@
 "nar",
 "The message goes out at noon. Ship to ship. Lamp to lamp. And in the afternoon, an answer comes back the same way: one long flash from the Saltgate. Mrs Fenn's signal. It means: yes."
 ],
+[
+"nar",
+"Then more lamps. From ships in between. From the fishing boats on the Saltgate side. From lighthouses on headlands nobody on the First Shore knew existed. Yes. Yes. Yes. Lamp to lamp to lamp, all afternoon, like a sentence being passed down a very long table."
+],
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia sits on the roof next to Dad with Hanne's notebook, reading the flashes out loud."
+],
+[
+"pia",
+"'The Pit says yes. Bran says seventy-thirty.' 'Isolde says she's counting.' 'Mrs Fenn says please and thank you.' 'Odile says rent is free tonight.' 'Grell says he's sorry.' 'Corin says...' Oh. Corin's here. Never mind."
+],
+[
+"pia",
+"'Maren Vey says come home.' ...'Maren Vey says bring the soup pot.'"
+],
 {
 "L": "me",
 "R": "hanne"
@@ -843,37 +1108,37 @@
 "battle": {
 "id": "c98b1",
 "name": "The Signal Towers",
-"area": "rooftop",
+"area": "ironrow",
 "tier": 52,
 "mission": "survive",
 "waves": [
 [
 [
-"wraith",
+"hollowling",
 28
 ],
 [
-"bat",
+"lampless",
 24
 ]
 ],
 [
 [
-"spider",
+"deepeel",
 22
 ],
 [
-"mage",
+"weigher",
 18
 ]
 ],
 [
 [
-"golem",
+"taker",
 9
 ],
 [
-"wraith",
+"hollowling",
 22
 ]
 ],
@@ -883,7 +1148,7 @@
 7
 ],
 [
-"knight",
+"goldguard",
 18
 ]
 ]
@@ -900,17 +1165,17 @@
 "battle": {
 "id": "c98b2",
 "name": "The Lamp Eater",
-"area": "rooftop",
+"area": "ironrow",
 "tier": 53,
 "mission": "boss",
 "waves": [
 [
 [
-"wraith",
+"hollowling",
 22
 ],
 [
-"bat",
+"lampless",
 14
 ]
 ]
@@ -929,6 +1194,56 @@
 },
 [
 "nar",
+"Five minutes to midnight. {N} can stand again, just. The light is coming off him in sheets now. Everyone can see it from the whole Row. A boy on fire who isn't burning, yet."
+],
+{
+"choice": [
+{
+"t": "Go and stand by Quill's table.",
+"note": "At midnight you stood by Quill's Giving Table on Iron Row.",
+"steps": [
+[
+"nar",
+"He goes down to the blue felt. Quill looks up, pen ready. They don't say anything. They don't need to. Two years ago, at a table like this, one of them wrote 'Negligible' and the other one walked out."
+],
+[
+"quill",
+"Ready when you are, Mr Vey."
+],
+[
+"me",
+"Ready."
+]
+],
+"set": {
+"a16_mid_quill": 1
+}
+},
+{
+"t": "Stay on the roof with Dad and Pia.",
+"note": "At midnight you stayed on the roof with Dad and Pia, holding their hands.",
+"steps": [
+[
+"nar",
+"He stays on the roof. Dad on one side. Pia on the other. He holds both their hands. It burns them. Neither of them lets go."
+],
+[
+"pia",
+"Rule one."
+],
+[
+"me",
+"Rule one."
+]
+],
+"set": {
+"a16_mid_family": 1
+}
+}
+]
+},
+[
+"nar",
 "Midnight."
 ],
 [
@@ -938,6 +1253,18 @@
 [
 "nar",
 "On Iron Row, Quill stands at the blue felt and uncaps his pen."
+],
+[
+"nar",
+"Quill looks at the queue. Forty thousand iron. Three hundred gold with no weights. The fleet's crews. Rhee and his family, Mira at the front, holding her wooden weight. Ossery, who has come down the nine hundred steps for the first time in his life."
+],
+[
+"quill",
+"This isn't a Measuring. I'd like everyone to know that. Nobody is going to tell you what you are. You're going to tell the Deep what you'd like to give. That's all."
+],
+[
+"quill",
+"...And then I'm going to say thank you. Forty thousand times. I've been practising."
 ],
 [
 "nar",
@@ -954,6 +1281,10 @@
 [
 "nar",
 "{N} feels it before he sees it. Like a tide coming in. Not into him. Through him. Millions of sparks, all heading the same way. Down."
+],
+[
+"nar",
+"And it isn't just the two shores. Far, far away, at the edges of what he can feel, other lights flicker. Tiny. Unsure. Shores he felt when the Deep first poured into him. Someone, somewhere very far away, saw a light on the sea tonight and, without knowing why, held out a hand."
 ],
 [
 "think",
@@ -986,7 +1317,7 @@
 "title": "The Empty Scale"
 },
 {
-"bg": "rift"
+"bg": "hollow"
 },
 {
 "music": "tense"
@@ -1016,6 +1347,18 @@
 "A scale. Huge. Gold. Both pans empty."
 ],
 [
+"nar",
+"And on its beam, carved in letters as tall as a person, words in an old language that Lio would know and nobody else would. {N} doesn't need Lio. The Deep knows every language anyone ever spoke in it."
+],
+[
+"nar",
+"WEIGHED, the beam says. AND FOUND."
+],
+[
+"nar",
+"Just that. Found what? It doesn't say. It never did. That was always the trick."
+],
+[
 "think",
 "It weighs everything as nothing. That's all the Hollow is. Every time someone looked at a person and said: you're not worth much."
 ],
@@ -1023,6 +1366,63 @@
 "think",
 "Every time someone looked at me and said: Negligible."
 ],
+[
+"nar",
+"Around the foot of the scale, the Hollow moves. Grey shapes without faces, hundreds of them, rising out of the dead light like ash lifting off a fire. They turn toward the tide of sparks pouring down with {N}. They're hungry. They've only ever been hungry."
+],
+[
+"a10_seren",
+"I'll take the little ones. You take the big one. That's fair. I'm heavier now. I can take a lot of little ones."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c99b0",
+"name": "The Ash Field",
+"area": "hollow",
+"tier": 53,
+"mission": "clear",
+"waves": [
+[
+[
+"hollowling",
+26
+],
+[
+"lampless",
+14
+]
+],
+[
+[
+"hollowling",
+22
+],
+[
+"taker",
+6
+]
+],
+[
+[
+"lampless",
+18
+],
+[
+"hollowling",
+22
+]
+]
+],
+"ally": "a10_seren",
+"tip": "The Hollow's empty shapes rise to drain the sparks pouring down with you. Clear a path to the Empty Scale!"
+}
+},
+{
+"music": "tense"
+},
 [
 "me",
 "I'm not arguing with you. You're right. I'm not worth much on a scale."
@@ -1038,27 +1438,27 @@
 "battle": {
 "id": "c99b1",
 "name": "The Empty Scale",
-"area": "rift",
+"area": "hollow",
 "tier": 53,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"goldguard",
 24
 ],
 [
-"wraith",
+"hollowling",
 18
 ]
 ],
 [
 [
-"golem",
+"taker",
 10
 ],
 [
-"mage",
+"weigher",
 16
 ]
 ]
@@ -1082,6 +1482,14 @@
 [
 "nar",
 "The Deep heals. Not all at once. Like a bruise. The black parts go blue, then gold."
+],
+[
+"nar",
+"And as it heals, {N} feels the shape of it. All of it. It isn't one sea. It's a root. Running under every ocean, to every shore, like the roots of one enormous tree. Some shores warm. Some cold. Some dark, very far away, where something else is drinking. Something with white weights."
+],
+[
+"think",
+"Orrel wasn't the first. She was just the closest."
 ],
 {
 "if": "a16_asked",
@@ -1118,9 +1526,55 @@
 "think",
 "Hey. There you are."
 ],
+[
+"nar",
+"And the spark says something back. Not a word. A feeling. The same one he had at fourteen, in a sewer, with a slime coming."
+],
+[
+"think",
+"We'll grow. We always grow. It'll be hard. It grows when it's hard."
+],
 {
 "L": "me",
 "R": "a10_seren"
+},
+{
+"choice": [
+{
+"t": "\"Thank you.\" To the Deep.",
+"note": "At the bottom of the healed Deep, you said thank you. It said it back, in a million voices.",
+"steps": [
+[
+"me",
+"Thank you."
+],
+[
+"nar",
+"And the Deep says it back. Not in words. In a million ordinary Tuesdays, all at once, warm, like a kitchen full of people."
+]
+],
+"set": {
+"a16_bye_thanks": 1
+}
+},
+{
+"t": "\"See you soon.\" To the Deep.",
+"note": "At the bottom of the healed Deep, you said: see you soon. It sounded like a promise.",
+"steps": [
+[
+"me",
+"See you soon."
+],
+[
+"nar",
+"The light ripples, gold and slow. Like someone smiling who knows something you don't. Yet."
+]
+],
+"set": {
+"a16_bye_soon": 1
+}
+}
+]
 },
 [
 "a10_seren",
@@ -1151,7 +1605,7 @@
 "act": 16,
 "title": "Present",
 "req": 50,
-"blurb": "Two years later. Lamps on the wall. A friendly fight. A roll call.",
+"blurb": "Two years later. Lamps on the wall. A roll call. And white sails. The end of Part One.",
 "steps": [
 {
 "title": "Present"
@@ -1197,6 +1651,33 @@
 [
 "nar",
 "Orrel lives two doors down from where she was born. She sews sails. Badly. Sabe checks on her every day and pretends she doesn't."
+],
+[
+"nar",
+"Seren went to the other shores. She left the morning after the Deep healed, on a small fast ship, with a sword, a map Hanne drew from what {N} felt in the Deep, and a bag of grey salt-and-honey sweets from Lio. She writes. Every month. Real letters, not 'well done.'"
+],
+{
+"if": "a16_othershores",
+"then": [
+[
+"nar",
+"Every letter ends the same way: 'Still waiting for you. You said one day. It's been two years. That's a day on the First Shore.'"
+]
+],
+"else": [
+[
+"nar",
+"Every letter ends the same way: 'Still terrible with people. Getting better with snow.'"
+]
+]
+},
+[
+"nar",
+"The last letter came three weeks ago. It was shorter than the others. It said she'd found a shore in the far south where the sea is dark at night. No lights at all. And a harbour full of ships with white sails."
+],
+[
+"nar",
+"She hasn't written since."
 ],
 {
 "L": "me",
@@ -1300,6 +1781,26 @@
 "L": "me",
 "R": "quill"
 },
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"On the way to the Hall, Hanne catches up with {N}, waving a notebook. A new one. Her fortieth."
+],
+[
+"hanne",
+"Cracks under the city. I still log them. Two years, nothing. Quiet as a sleeping dog. Then last week. Look."
+],
+[
+"nar",
+"A line on the page. A new crack. Running south. Away from the Deep. Toward nothing anyone has ever mapped."
+],
+[
+"hanne",
+"Cracks run toward where the light's going. That's always been true. Something's pulling light south, Vey. Not much. A thread. I don't like it. I'm writing that I don't like it."
+],
 [
 "nar",
 "That afternoon, there's a Measuring in the Hall. Just one. Because someone asked."
@@ -1420,6 +1921,80 @@
 [
 "me",
 "Present."
+],
+{
+"music": "tense"
+},
+[
+"nar",
+"The Hall is still clapping when the tower bell rings."
+],
+[
+"nar",
+"Once. Twice. Then it doesn't stop."
+],
+{
+"bg": "epilogue"
+},
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"Everyone runs out onto the Hall steps. From there, you can see the whole harbour, and the sea wall with its lamps, and the sea beyond, going gold in the evening."
+],
+[
+"nar",
+"And on the sea, coming in slowly past the drowned roofs of Saltmere, a ship. Tall. Old. Silent. Its sails are white. White, like bone."
+],
+[
+"corin",
+"...Not grey. Not ours. Not anyone's I've seen. Vey. VEY."
+],
+[
+"nar",
+"A boat comes ashore. One figure gets out onto the harbour steps. Tall. Hooded. Grey cloak. Around their neck, on a thin chain, catching the last of the sun, a small weight. White."
+],
+[
+"nar",
+"Behind {N}, in the crowd, very quietly, an old woman who sews sails badly drops her needle on the stones."
+],
+{
+"L": "me",
+"R": "a9_orrel"
+},
+[
+"a9_orrel",
+"...They said they'd come back. To check the work."
+],
+[
+"nar",
+"The figure on the harbour steps looks up at the city. At the lamps on the wall. At the crowd on the Hall steps. At the boy with one small spark in his hand. And speaks, in a voice that carries all the way up the hill, clear and calm and polite, like a clerk at a counter."
+],
+[
+"crowd",
+"Good evening. We are the Assessors. Someone on this shore broke the Scales, and healed what was meant to be harvested."
+],
+[
+"crowd",
+"We would like to speak to whoever is responsible. We understand he goes by... 'Present.'"
+],
+[
+"nar",
+"In {N}'s hand, the last spark, the one that laughs, goes very, very still.",
+"flash"
+],
+[
+"log",
+"A white ship came into the harbour. The Assessors. White weights. 'We'll be back to check your work.' They're asking for me."
+],
+{
+"title": "End of Part One"
+},
+[
+"nar",
+"MEASURED will continue in Part Two."
 ]
 ]
 }

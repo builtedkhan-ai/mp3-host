@@ -1510,7 +1510,7 @@
 ],
 [
 "nar",
-"Pia goes with her, without being asked, with the water bottle. The gold take water from an eleven-year-old Saltgate girl in a soot-covered coat. None of them say anything about it."
+"Pia goes with her, without being asked, with the water bottle. The gold take water from a fourteen-year-old Saltgate girl in a soot-covered coat. None of them say anything about it."
 ],
 [
 "log",

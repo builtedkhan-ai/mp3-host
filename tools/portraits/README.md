@@ -37,3 +37,13 @@ The image-app route gave generic AI faces, so Z chose "just touch up". The game'
 - a4_ashe <- female15 (scholar with a light in her hand)
 - a1_coat <- female10 (girl in a fur coat; no longer a copy of Mrs. Fenn)
 remake.py rebuilds them (mild colour grade, 576px). All 35 Flare portraits are now used, so the remaining look-alike groups need hand edits to hair, clothes and features.
+
+## Touch-up pass 2 (look-alike groups)
+- calloway: hair made grey, black fur collar removed (calloway_grey.py), so she no longer matches Odile and Sal.
+- a2_warden: mirrored, blue gear made brown leather, so he no longer matches the driver (Ruddock).
+- a3_ottie: mirrored, top made plum, so she no longer matches Mrs. Fenn.
+- a3_hale: mirrored, silver plate made bronze, so he no longer matches Penhallow.
+- a2_clerk: mirrored, green coat made slate blue, so he no longer matches Mr. Ambery.
+- Script: clothes_recolor.py (colour change only inside a clothing mask; face and hair kept).
+- Not changed: Slake (his base painting has a faint second eye on one cheek; recolours came out patchy), Sal, Fenn hair (recolours looked muddy), Mirror/Me and Senn (meant to look alike).
+- Checked: JustinNichol/questquest and fiveheroes on GitHub (CC-BY 4.0) are chibi/full-body art, not a style match; Flare devlab portraits are photos of real people, not usable.

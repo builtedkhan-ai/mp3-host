@@ -1,0 +1,224 @@
+# Measured: full handoff guide
+
+Written Dec 15, 2026, against `main` at commit `fb18d99`. Everything marked **[checked]** was read or run in the repo while writing this. Anything marked **[unverified]** came from project notes or memory and I could not confirm it in the code. Where the older README disagrees with the code, trust this guide (see "Known issues").
+
+## 1. What this is
+
+"Measured" is a mobile story-action web game. The hero is Ren. It is set in a canal city, and Ren has a "knack" (a power). The user (called Z) wants it to feel like Diablo 4 and Path of Exile 2: deep loot, careful balance.
+
+- Repo: https://github.com/builtedkhan-ai/mp3-host (the repo name is old; the old MP3 files were replaced Dec 12, 2026).
+- Live game: https://builtedkhan-ai.github.io/mp3-host/en/ . It is GitHub Pages (a `.nojekyll` file is in the root). A push to `main` goes live in about a minute. **[checked]** the files; the 1 minute is from project notes.
+- The root `index.html` is a language picker. `en/` is the English game. `ps/` is an old Pashto build with no source. Z said Pashto is not needed. Ignore `ps/`.
+- The whole English game is ONE built file, `en/index.html` (about 10 MB, everything inlined so it works offline).
+
+## 2. The golden rules
+
+1. **Never hand-edit `en/index.html`.** Edit `src/`, then run `node tools/build.js`.
+2. Commit `src/`, `en/index.html`, `en/sw.js` and any new files in `en/cast`, `en/music`, `en/app` together.
+3. Z has said more than once: push to `main` whenever, no need to ask. (If your tool blocks it, you can cite that.)
+4. After you push, send Z the link.
+
+## 3. Z's rules (follow all of them)
+
+- In-game text is simple, casual English. Z finds advanced English tiring. The story must still be deep (plot, themes), but the words stay simple.
+- **NO skill trees.** Renown uses four simple tracks only.
+- **No endgame dungeons yet.** Z plans about 100 story chapters per part first. (Note: the code already has "the Depths", Bounties and the Open Tally. Those were built before this rule. Do not add more endgame dungeons.)
+- Everything new must be NEW art. No reskins, no recolors. No old chibi / hand-drawn sprites anywhere (they were removed).
+- Visuals matter more than music. Z usually plays muted.
+- Z wants polished "masterpiece" work. Use free web assets (game-icons.net, OpenGameArt CC0, Flare art CC-BY-SA). Credit them in Settings > Credits.
+- **Keep the hub "Sealed coffer" test offer.** Do not remove it. **[checked]** it is `BOX.myth` in `src/js/loot.js` (name "Sealed coffer"), shown by `mMyth` in `engine.js`.
+- Check changes with phone-size screenshots, portrait AND landscape, not just numbers.
+- Keep work economical. Z's usage is limited. Do not load the 10 MB bundle whole; grep it. Prefer a default smaller model; use a big one only for heavy work (chapter writing, big art, tricky balance).
+- Z wants ONE summary when a batch of work finishes, not many small updates.
+- Z said "surprise me": if you have a cool idea for the game, start it and tell Z afterwards.
+- The saga is 5 parts. Chapter 100 ends Part 1.
+
+## 4. Repo map **[checked]**
+
+```
+index.html            language picker (root)
+en/                   BUILT English game. index.html, sw.js, manifest.webmanifest, fonts.css,
+                      cast/ (123 body sheets, copied from src), music/, app/ (icons + iPhone splash)
+ps/                   old Pashto build, ignore
+fonts/                woff2 fonts used by en/fonts.css
+src/                  ALL the real source
+tools/                build.js, extract.js, boss3d/, cast-bodies/
+README.md             older readme (partly out of date, see section 14)
+```
+
+### src/index.html
+Page markup. `<link data-inline>` and `<script data-inline>` tags are replaced by the file contents at build time. Script order matters (they share the global `window.ASC`). Order: sfx-recorded, music-recorded, audio, art, art-late, people, spells, story/core, story/a1..a15, story/extras, loot, gear-icons, sprites/(lpc, vfx-slash, vfx-sheets, ren-body, ... particles), icons, sprites/portraits, **engine, world, phone**, badge-space, offline. Use the exact tag forms; the build throws on an unknown `data-inline`.
+
+### src/css
+- `main.css` all UI styles. `phone.css` phone layout. `badge-space.css` makes room for an outer badge frame.
+
+### src/js (what each file does)
+| File | Role |
+|---|---|
+| `engine.js` (~390 KB) | The heart: save/load, settings, scenes and the step compiler, battles, enemies, bosses, skills hooks, loot hooks, jobs, pits, notebook/menus, mark system, cinematics, Renown, endgame (Depths, Bounties, Open Tally). Exposes `ASC.eng`, `ASC.dbg`. |
+| `world.js` | Companions (crew), chapter stars, boss rematches, Journal (beasts, bosses, people, lore, feats), "Lantern Row" town that grows with the story, Ren's own short lines, street events. Talks to engine only through `ASC.eng` and `ASC.hk` hooks. |
+| `phone.js` | Install-to-Home-Screen help, backup file (Settings > Backup), IndexedDB spare save, persistent storage request. |
+| `art.js` (~330 KB) | Procedural canvas art: backgrounds (`BG`), enemies (`EN`), decor. |
+| `art-late.js` | Late-game painted backgrounds and props (ch 37-100). Uses `ASC.art._`. |
+| `people.js` | Person renderer (`ASC.art.person(...)`). |
+| `spells.js` | Ren's mote (basic attack, 9 visible tiers), 6 skills, VFX. Pooled particles with caps. |
+| `loot.js` | Loot tables, rarities, slots, uniques, sets, Unmeasured (section 7). |
+| `gear-icons.js` | Item icons from game-icons.net (`ASC.gi.tile`, `ASC.gi.p2d`). |
+| `icons.js` | UI icons as CSS variables (game-icons.net, CC BY 3.0). |
+| `audio.js` | Synthesized sound + music system; streams music from `en/music/` with a built-in fallback. |
+| `sfx-recorded.js`, `music-recorded.js` | Tables of recorded audio (base64). |
+| `offline.js` | Registers the service worker; reloads into a new version only from title or hub. |
+| `badge-space.js` | Tiny helper for the outer badge frame. |
+| `story/core.js` | Main cast and the mote growth text. |
+| `story/a1.js ... a15.js` | The 15 story parts (chapters, jobs, pits, bosses, cast). |
+| `story/extras.js` | Extra witness scenes. |
+| `sprites/*.js` | Sprite tables: `lpc`, `ren-body`, `bodies`, `cast-bodies` (123 dressed fighters), `boss-bodies` (`ASC.BOSSB`), `enemy-bodies` (`ASC.ENB`), `portraits`, `particles`, `vfx-sheets`, `vfx-slash`. |
+
+### src/assets
+`img/` (bodies, lpc, particles, portraits, ren, vfx), `audio/sfx` (45 files), `audio/music` (8 inlined tracks), `music/` (3 streamed tracks), `cast/` (123 lazy body sheets), `app/` (22 icons/splash files). Reference an asset in JS as `"@asset:img/x.webp"` (becomes a data URL) or `"@b64:audio/sfx/x.mp3"` (bare base64). Paths are relative to `src/assets/`.
+
+## 5. Build and publish **[checked]**
+
+Needs Node 16+, no packages.
+
+```sh
+node tools/build.js           # src/ -> en/index.html; copies cast/music/app to en/; updates en/sw.js
+node tools/build.js --check   # exit 1 if en/index.html is out of date (it passes on main right now)
+node tools/extract.js         # ONLY to recover hand edits made to en/index.html; rewrites src/
+```
+
+The build also sets `V` (cache name, a hash) and `TOTAL` (page size for the download bar) in `en/sw.js`, so installed copies update. It fails if an asset file is missing, if a script contains `</script`, or if `sw.js` has merge-conflict markers.
+
+Publish: commit and push to `main`. Merge conflicts almost always hit `en/index.html` and `en/sw.js`: resolve `src/` first, then rebuild; do not merge those two by hand.
+
+To run locally: `python3 -m http.server 8765` in the repo root, then open `http://localhost:8765/en/`. **[checked]** this works (the test scripts expect that port).
+
+## 6. The story: data format **[checked]**
+
+Each `src/js/story/aN.js` calls `A.parts.push({...})`. In a4/a5 and later parts the object is plain JSON, so edit by loading the JSON and re-dumping (do not regex). Keys: `id`, `cast`, `bosses`, `chapters`, `jobs`, `pits`.
+
+- **There are 100 chapters** in 15 parts. Counts per part: a1 6, a2 8, a3 10, a4 4, a5 8, a6 6, a7 6, a8 6, a9 7, a10 7, a11 6, a12 7, a13 6, a14 7, a15 6. Plus 43 jobs, 3 pits, 108 bosses, 63 cast members (read from the running game).
+- Acts are named in `ACTS[]` in `engine.js` (Act I Negligible ... Act XVI Measured).
+- A chapter: `{id:'c49', act, title, blurb, req (level needed), steps:[...]}`.
+- A `steps` list holds:
+  - `["who","text"]` is a line (`nar`, `think`, `log`, `crowd`, `me` are special speakers; others are cast ids). `{N}` is the player's name.
+  - `{bg, L, R, music}` stage change (background, left and right portrait, music).
+  - `{title}` title card, `{push}`, `{pop}`, `{set}`, `{add}`, `{knows}`, `{gain}`, `{growth}`, `{cine}`, `{battle:cfg}`.
+  - `{ask:...}`, `{choice:[{t, set, add, note, need, steps}]}`, `{if, then, else}`.
+- `compile(steps)` in `engine.js` (about line 1269) turns these into ops; the player runs them in `playScript`.
+- Boss entries: `{name,title,draw,hp,dmg,spd,r,s,col,bul,pat:[moves],cast}`. Moves seen: lunge, rain, summon:X, beam, spiral, slam, chase, ring, teleport, fan.
+- Chapter level need: `chReq` in engine.js. From the 37th chapter on it is at least `min(100, 50 + round((i-35)*0.8))`.
+- Canon notes for chapters 37-100: `/mnt/project-files/notes/story-bible-act7.md` (project files, not in the repo; copy it in if the other Claude has no access).
+- Part 2 (chapters 101-200, "Balance Owing") is planned in `notes/part2-plan.md`. Z has NOT approved writing it yet.
+- Rewrite rules used so far: full depth (about 1,440 words per chapter), simple English, third person, "Mom". Canon points: Bran's cut was 60/40 then 70/30 after chapter 4; "Ninth Company"; green scarf.
+
+## 7. Key systems
+
+### Progression **[checked]**
+- Level cap **100** (`MAXLV`). XP needed: `need(lv)` in `engine.js`.
+- Past 100, XP becomes **Renown** (max 50 per `RNMAX`; each Renown gives +0.5% attack and health plus 1 point). Points go into four tracks: Might (+1% damage), Grit (+1% max health), Edge (+0.2% crit), Fortune (+1% coin and loot). No tree.
+- Related notes: `/channel_private/game-progression.md` (memory only), summarised here.
+
+### Knack and skills
+Ren picks a starting knack (blade, aegis, comet; `kit`). Power grows with tier and level. Six skills plus the mote basic attack live in `spells.js`; skill use hooks are in `engine.js`. A cinematic plays when a new skill is learned (`cine`, `cineTL`, `cineSkip`).
+
+### Loot (src/js/loot.js plus power code in engine.js) **[checked]**
+- Eight slots: focus, coat, hood, gloves, boots, two rings, amulet.
+- Rarities: Common, Uncommon, Rare, Epic, Legendary, **Mythical** (#ff4f7b, x2.7), **Unmeasured** (#9ef3ff, x3.3, weight 0).
+- Items roll affixes `[key, value, count, tier 1-4, greater]`.
+- **Uniques**: `KU` (knack uniques, powers in `engine.js` `gu*` functions) and `KU3` (31 boss uniques, level 21+, powers in `xu*` functions, state `B.xu`).
+- **Mythicals**: 6 late ones in `RELIC3`.
+- **Sets**: `SETS`, 4 sets of 4 pieces. 2-piece gives stats, 4-piece gives a power. Colours in `SETCOL`.
+- **Unmeasured** (7 items, one per slot, `UM`): its own roll `umChance` (boss 0.6%, elite 0.06%, item level 20+, doubled during the Canal Tide, pity counter `P.pity.u` at 90). Only ONE can be worn. Powers in `engine.js` `um*` functions (state `B.um`).
+- Late bases `LBASE`; boss-to-chase-item map `BSIG`. **A new boss must be added to `BSIG`** to have a signature drop.
+- Other: caches, polish/soak/pearl, lock `it.lk`, pity, `P.found` chase list, "Canal Tide" (first 20 minutes of each hour) doubles some chances.
+- Design plan: `/mnt/project-files/plans/loot-system-plan.md`. Skipped from that plan: the prefix/suffix split.
+
+### Combat feel
+`hitFeel()`, `kick()`, `dropFx()` in engine.js: trauma shake, kick, screen flash. Hit sounds are CC0 packs from OpenGameArt. kenney.nl downloads are blocked from the cloud sandbox; OpenGameArt works.
+
+### Difficulty
+Settings-style modifiers exist for endgame runs (swarm, brutal +40% damage, ironhide +50% health, hasty, elite, dark). An adaptive system `ADX` ("Harder from here" / "Easing off") adjusts waves. The separate "Brutal difficulty rework" is a WIP branch (section 11).
+
+### NPC mark system **[checked]**
+`MK` and `mkAfter()` in engine.js (around line 1187-1215). After a fight where the knack was used, there is a chance (35%) ONE person at home (Pia, Maren, Odile, Wex, Bran, list `MKW`) notices the knack's mark. Ren answers truth, lie or dodge. That person never asks again. Allies and others also react to every skill. Flag: `P.flags.mkPend`.
+
+### Saves **[checked]**
+- Local save: `localStorage` key `msr.save` (whole player object `P`); settings in `msr.set`. Save code (copy/paste) lives in Settings > Save code. Backup file and IndexedDB spare copy are in `phone.js`.
+- `cleanSave` sanitises values on load. A cloud copy is also kept in the player's slot on the artifact host (`pushCloud`; newer copy wins on start). **[unverified]** whether the cloud copy still works on plain GitHub Pages; it only does something if the host provides `db`.
+
+### Cinematics
+Done: skill cinematic (`cine`). **Paused / not built** (plan only): the five new cinematics, see section 11.
+
+### Endgame **[checked]**
+`engine.js` around line 2769: the Depths (endless descent), daily Bounties, the weekly Open Tally, Renown.
+
+## 8. Art pipelines
+
+1. **Procedural canvas art** (`art.js`, `art-late.js`, `people.js`): backgrounds, props, people drawn in code.
+2. **Cast fighter bodies** (`tools/cast-bodies/`): `python3 tools/cast-bodies/bake.py <flare-game checkout> [id ...]` bakes dressed 8-direction bodies from Flare avatar art (CC-BY-SA 3.0); outfits in `outfits.json`. Monster bosses: `bake_bosses.py <flare-game> <wolf pack> [boss ...]` with `bosses.json`. Needs Python 3, numpy, Pillow. Output goes to `src/assets/cast/*.webp` and `src/js/sprites/cast-bodies.js`.
+3. **3D-modelled bosses and enemies** (`tools/boss3d/`) **[checked]**: `kit.js` (shape kit, three.js, everything procedural), `bodies.js` (one definition per id: `build`, `pose`), `bake.html` + `bake.js` (renders frames in headless Chromium), `pack.py` (packs frames to one webp sheet and updates tables).
+   ```sh
+   node tools/boss3d/bake.js <three/build dir> <outdir> id [id ...]    # needs Playwright and a three.js checkout
+   python3 tools/boss3d/pack.py <outdir> id [id ...]
+   ```
+   Boss ids go to `src/js/sprites/boss-bodies.js` (`ASC.BOSSB`). Ids starting `e_` are ordinary enemies and go to `enemy-bodies.js` (`ASC.ENB`). Sheets land in `src/assets/cast/b_<id>.webp`. Rendering uses swiftshader (software GL), so it is slow but needs no GPU. Do not run it on every id at once without need.
+4. **Icons**: game-icons.net (CC BY 3.0) in `icons.js` and `gear-icons.js`. A previous bug cropped item icons; it was fixed (commit 2ca9995, all 182 paths restored).
+5. **Late backgrounds**: painted in `art-late.js`; many new place ids were added for ch 37-100.
+6. **Portraits**: `sprites/portraits.js` plus `src/assets/img/portraits` (63 files).
+7. Wanted but not present in the repo: a list of every art credit beyond Settings > Credits. Check `MUSCR`/`CRT` in `engine.js` when adding assets.
+
+## 9. Tools and tests
+
+In the repo: only the build tools above. Test tools live in the project files folder (`/mnt/project-files/tools/`, NOT in the repo). Copy them somewhere outside the repo first.
+
+- `tools/balance-sim/` (`bot.js`, `sim.js`, `sim-brutal.js`, README). Headless Playwright bot that plays fights at 30 fps. Build first, then e.g. `node sim.js story 2,8,13,22 avg 3`, `node sim.js bossall 0 47 avg 3`. The bot is better than a human; aim for results a bit easier than the target feel. Details in its README.
+- `tools/playtest/static.js` is the **story checker**: loads `http://localhost:8765/en/` and checks every chapter and job for missing backgrounds, portraits, unknown speakers, unknown areas, and broken text ("undefined", "NaN", double spaces). **[checked]** I ran it on `main`: no missing backgrounds, portraits or speakers, no bad text, 100 chapters. It lists 8 enemy ids (deepeel, goldguard, taker, chainbound, lampless, weigher, siegemarine, hollowling) as "not in EN table". I confirmed these are real enemies from the 3D enemy bodies (`enemy-bodies.js`), so that is a harmless warning from an out-of-date check. **[unverified]** for the other five; only deepeel, goldguard and hollowling were grepped.
+- `tools/playtest/play.js`: `node play.js por|lan startCh endCh` walks chapters in portrait (390x844) or landscape (844x390) and takes screenshots into `/tmp/pt/`. Use it for the visual playtest.
+- Run these with Playwright (preinstalled in cloud sessions, `NODE_PATH=$(npm root -g)` may be needed).
+- Handy console API: `ASC.dbg` (P, B, SC, CHAP, JOBS, BOSS, CAST, startChapter, startJob, startPit, toHub, gainXP, save, spawn, win, kill, ...).
+
+## 10. Rules of thumb for changes
+
+- After any edit to `src/`, run `node tools/build.js` then `--check`.
+- Test story edits with the story checker and a play-through of the changed chapters.
+- Check UI with portrait and landscape screenshots.
+- Adding a boss: add to the part's `bosses`, add its chase drop to `BSIG`, give it a body (section 8).
+- Adding a chapter: story files are JSON; edit by load/dump.
+- Keep text simple.
+
+## 11. Current state of all work (Dec 15, 2026)
+
+**Live on main:** 100 chapters at full length (Part 1 complete), level cap 100 with Renown, Loot 2.0 and 3.0 (uniques, sets, Mythicals, Unmeasured), hit feel, skill cinematic, NPC mark system, elite powers, boss intros and area music, 123 fighter bodies and 3D monster bosses, old sprites removed, simple English throughout.
+
+**Paused now (Z said: pause everything except this handoff):**
+1. **Brutal difficulty rework.** Branch `claude/project-thread-bfsvgk`, one commit `6c2d35d` (unmerged, the only unmerged work branch **[checked]**). Bosses get champion powers, new moves and wrath phases; no stun-lock, faster monsters, weaker tonics. Status from the project coordinator (**[unverified]** by me): chapters 13-61 are tuned (the bot wins about 50-75% with 15-50% health left). Chapters 80-100 are still too hard (bot wins 25-50%), and escort fights lose too often. Next steps: ease chapters 80+, re-run the 100-boss test, then merge/push. Target: "hard but winnable". (The commit message itself says "late chapters too hard".) Z says plain Brutal was too easy. Simulation notes: `brutal-difficulty.md` and `sim-brutal.js` (project files).
+2. **Five new cinematics** (plan: `notes/cinematics-plan.md`). I found **no WIP branch** and the plan says no code was written, so treat it as not started. The five: Mythical/Unmeasured drop, boss finishers, act title cards, a low-health moment (VISUAL ONLY, no damage boost), comic panels (Ren finds Dad in a9 "Iron Row"; Marrow holds the stair in a10). The plan lists where each goes in `engine.js`.
+3. **Full visual playtest** of all 100 chapters, hub, menus, loot and cinematics at phone sizes, with screenshots; fix overlapping text, broken icons, old sprites, stuck bars, repeated story prompts. Free for the other Claude.
+
+**Planned, not approved:** Part 2 (ch 101-200), `notes/part2-plan.md`.
+
+**Which can the other Claude take?** The playtest (3) is free. Brutal (1) and cinematics (2) are also paused and may be taken, but they both edit `engine.js`, so **only one person works on `engine.js` features at a time**. Whoever starts something should say so (to Z), and the other must not start the same or an overlapping task. Do not start Part 2 writing without Z's go-ahead.
+
+## 12. Known issues
+
+- Brutal is not tuned (above).
+- Late bosses (chapters 49+) were not fully battle-tested; the balance bot has only spot checks.
+- The README is out of date: it says story files are `a1-a5` (there are `a1-a15`) and lists fewer sprite files than exist.
+- `tools/cast-bodies/__pycache__/*.pyc` is committed by mistake. Harmless; remove it.
+- `ps/` is stale and not maintained. Do not port to it.
+- Story checker warns on 8 enemy ids that have 3D bodies (see section 9).
+- Many old `claude/project-thread-*` branches remain on the remote. All except `bfsvgk` are merged into main **[checked]** with `git branch -r --no-merged`.
+- Cloud-save behaviour off the original host is untested **[unverified]**.
+- Depths/Bounties/Open Tally exist even though Z said "no endgame dungeons yet"; leave as is unless Z asks.
+
+## 13. Hand-off checklist for the new Claude
+
+1. Clone the repo, run `node tools/build.js --check` (should say it matches).
+2. Copy `tools/` from the project files into a scratch folder; run the story checker.
+3. Read sections 3, 11 before touching anything. Tell Z what you take.
+4. Work in `src/`, build, check with phone screenshots, push to `main`, send Z the link.
+
+## 14. Reference files (project files; not in the repo unless copied)
+
+`notes/handoff.md` (short version), `notes/story-bible-act7.md`, `notes/part2-plan.md`, `notes/cinematics-plan.md`, `notes/fun-and-simple-text-plan.md`, `plans/loot-system-plan.md`, `tools/balance-sim/*`, `tools/playtest/*`. The repo copy of this guide is `HANDOFF.md` on main.

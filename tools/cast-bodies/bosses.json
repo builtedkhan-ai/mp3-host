@@ -57,5 +57,9 @@
 "a13_tower": {"src":"fantasycore/minotaur","h":126,"col":"#7a5a3a","st":0.55},
 "a13_flagtaker": {"src":"empyrean_campaign/skeleton_mage_high_boss","h":142,"col":"#d8b060","st":0.55,"br":1.25},
 "a13_gold": {"src":"empyrean_campaign/skeleton_knight_boss","h":124,"col":"#e0c050","st":0.6,"br":1.25},
-"a13_hound": {"src":"fantasycore/antlion","h":88,"col":"#3a3a48","st":0.6}
+"a13_hound": {"src":"fantasycore/antlion","h":88,"col":"#3a3a48","st":0.6},
+"a14_tallow": {"src":"fantasycore/zombie","h":112,"col":"#e0d098","st":0.75,"br":1.2},
+"a14_seam": {"src":"empyrean_campaign/skeleton_mage_boss","h":120,"col":"#7a5ab0","st":0.7,"ghost":1},
+"a14_quarry": {"src":"empyrean_campaign/boulder","h":110,"col":"#6a8080","st":0.5},
+"a14_fist": {"src":"fantasycore/wyvern_water","h":100,"col":"#3a5a90","st":0.6,"br":1.1}
 }

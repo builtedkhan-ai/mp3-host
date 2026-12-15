@@ -1,0 +1,41 @@
+# Playtest bot
+
+Plays the story chapters in a phone-size headless browser, takes screenshots and logs anything that looks wrong.
+
+    node tools/build.js
+    npx http-server -p 8765 -s -c-1 .            # serve the repo root
+    node tools/playtest/play.js por 0 99 /tmp/pt  # portrait 390x844, chapters 1-100 (0-based range)
+    node tools/playtest/play.js lan 0 99 /tmp/pt  # landscape 844x390
+
+Needs Playwright with a Chromium. If Playwright's own browser is not installed, point it at one:
+`PW_CHROMIUM=/path/to/chrome PW_ARGS="--no-sandbox ..."`. `CX=off` turns cutscenes off for a fast run
+(the game reads `?cx=off`). Split the range across a few processes to go faster.
+
+Output: `<out>/<por|lan>/` has a few screenshots per chapter (a line of dialogue, the first choice, the first
+battle, the result box, any cutscene, act card or panel) and `log-FROM-TO.txt`.
+
+## How it gets past things
+
+- Dialogue, choices, cards, battles (Ren is shielded while the battle screenshot is taken, then the fight is won with the debug hook), growth screens and cutscenes have their own handlers.
+- Cutscenes: `<html data-cx="kind">` is set while one plays; the bot screenshots it, lets it run and presses Space if it hangs.
+- **Watchdog:** if nothing on screen changes for 3 seconds, it looks at what is on top (cutscene, sheet, result box,
+  card, or any visible Continue / OK / Skip / Close / Done button that is really on top) and taps it, then the screen
+  centre. Each try is logged as `UNSTICK` with a screenshot. Only after 4 failed rounds does it log `STUCK` (a real bug)
+  and move on. A chapter also gives up after 4 minutes (`TIMEOUT`).
+
+## Log lines
+
+| Line | Meaning |
+|---|---|
+| `OVERFLOW` | dialogue box off screen, or its text taller than the box |
+| `BADTEXT` | `undefined`, `NaN`, `null` or a raw `{token}` in a line |
+| `REPEAT` | the same line shown twice in one chapter |
+| `CHOICE-OFF` / `CHOICE-LOOP` | a choice button off screen or cut off / the same choice asked 3+ times |
+| `HUD-OFF` | a battle button or bar outside the screen |
+| `SHEET` | a pop-up sheet opened during a chapter |
+| `UNSTICK` / `STUCK` / `TIMEOUT` | see above |
+| `NOADVANCE` | the chapter ended but the save did not move to the next one |
+| `LOST-BEFORE-WIN` | Ren was down before the bot ended the fight |
+| `ERRS` | page errors / console errors during that chapter |
+
+Look at the screenshots too; numbers alone miss broken art.

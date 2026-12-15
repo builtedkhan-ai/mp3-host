@@ -37772,6 +37772,59 @@ pits:[
 "title": "Weighed Again"
 },
 {
+"bg": "city"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"The night after the truce, the whole Saltgate is out in the streets. Nobody planned a party. It just happened, the way rain happens. Fire pits on every corner. Fiddles. Fleet sailors and fishermen arm in arm, singing two different songs at once and not caring."
+],
+[
+"nar",
+"{N} walks home through it. People keep stopping him. To shake his hand. To give him a drink he doesn't drink. To tell him about Penhallow, a story each, things he never knew. Penhallow paid for a widow's roof. Penhallow taught a kid to swim off the harbour steps. Penhallow once sat with a dying dog all night because its owner was at sea."
+],
+[
+"hanne",
+"I'm writing them down. All of them. Somebody should. He'd hate it. That's why."
+],
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"At the corner of Canal Street, Teo stops him with a hand on his chest. Teo never stops anyone."
+],
+[
+"teo",
+"Walk you."
+],
+[
+"me",
+"It's two streets, Teo."
+],
+[
+"teo",
+"Walk you."
+],
+[
+"nar",
+"{N} lets him. They walk the two streets in silence. At the gate, Teo looks into the dark yard for a long time, frowning. Then he goes, slowly, looking back twice."
+],
+[
+"think",
+"Teo felt something. Teo always feels something first."
+],
+{
+"bg": "room"
+},
+{
 "bg": "room"
 },
 {
@@ -37798,6 +37851,10 @@ pits:[
 "I came to offer you something. Not to take. Not yet."
 ],
 [
+"nar",
+"She pats the step next to her. He doesn't sit. She doesn't seem to mind. Up close, she looks very old, and very tired, and very clean. Her coat is plain. Her shoes are plain. The little gold weight at her neck catches the light from the kitchen window."
+],
+[
 "a9_orrel",
 "The Deep is dying. When it goes, someone has to hold its light, or every coast drowns in the dark. I've been ready for forty years. But I'm not enough."
 ],
@@ -37813,6 +37870,81 @@ pits:[
 "think",
 "So did Senn. So did Grell, once."
 ],
+{
+"choice": [
+{
+"t": "\"There's a gold weight on Scale Seven. With an O.\"",
+"note": "You asked Orrel about the gold weight with an O on the shelf of Scale Seven. For one second, her face changed.",
+"steps": [
+[
+"me",
+"On Scale Seven. On the shelf. A gold weight with a card. 'O.' Was it yours? What couldn't you live without?"
+],
+[
+"nar",
+"For one second, less, something moves in her face. Like a crack in ice. Then it's gone."
+],
+[
+"a9_orrel",
+"...You notice things, Mr Vey. That's dangerous in a boy. It was a long time ago. It doesn't matter."
+],
+[
+"think",
+"It matters. It's the only thing she's ever answered with 'it doesn't matter.'"
+]
+],
+"set": {
+"a14_asked_o": 1
+}
+},
+{
+"t": "Shout for Dad.",
+"note": "You shouted for Dad. He came out with a lamp. Orrel didn't even look at him.",
+"steps": [
+[
+"me",
+"DAD!"
+],
+[
+"nar",
+"The kitchen door bangs open. Dad, in his socks, with a lamp in one hand and the bread knife in the other. He stops dead on the step."
+],
+[
+"a9_orrel",
+"Aran Vey. Iron. Ninth Chain. You sang. Very badly. I could hear you from the top floor on still nights. Go back inside, please. This isn't for you."
+],
+[
+"nar",
+"Dad doesn't go back inside. He stands on the step with the lamp held up, shaking, and stays. It doesn't help. It's the bravest thing {N} has ever seen."
+]
+],
+"set": {
+"a14_dad_step": 1
+}
+},
+{
+"t": "\"Why me? Really?\"",
+"note": "You asked Orrel why you, really. She said: because the Deep laughs when you're near it.",
+"steps": [
+[
+"me",
+"Why me? Really. There are stronger people than me. Seren. Isolde."
+],
+[
+"a9_orrel",
+"Because when you put your hand on the glass in Shaft Forty, the Deep laughed. I heard it, all the way up the pipes. It hasn't laughed in a hundred years. It hasn't laughed for me in forty."
+],
+[
+"a9_orrel",
+"It loves you, Mr Vey. It's never loved me. I'd like to know what that's like. Even second hand."
+]
+],
+"set": {
+"a14_laughed": 1
+}
+}
+]
+},
 [
 "me",
 "No."
@@ -37904,6 +38036,77 @@ pits:[
 "xp": 8400
 }
 },
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"She doesn't ask what happened. She can see. She sits down on the cold step next to him in her nightdress and puts her shawl round both of them."
+],
+{
+"choice": [
+{
+"t": "\"I'm fine, Mom.\"",
+"note": "You told Mom you were fine. She didn't believe you, and said so.",
+"steps": [
+[
+"me",
+"I'm fine, Mom."
+],
+[
+"maren",
+"You said that when you were nine with a broken arm. You said it when they wrote E-minus. You say it every time you're not."
+],
+[
+"maren",
+"You don't have to be fine. Not with me. I'm your mother. I've seen you sick in a bucket."
+]
+]
+},
+{
+"t": "\"I'm scared.\"",
+"note": "You told Mom you were scared. She said: good, that means you still know what you've got to lose.",
+"steps": [
+[
+"me",
+"I'm scared. I'm so scared, Mom. I'm nothing again. I'm E-minus again."
+],
+[
+"maren",
+"You were never E-minus. That was a man with a brass plate. You're my son. You were my son when you had one mote. You're my son now."
+],
+[
+"maren",
+"Scared's good. Scared means you still know what you've got to lose. People who aren't scared have stopped counting."
+]
+],
+"add": {
+"a8_family": 1
+}
+},
+{
+"t": "Say nothing. Lean on her.",
+"note": "You didn't say anything. You leaned on Mom until the sun came up.",
+"steps": [
+[
+"nar",
+"{N} doesn't say anything. He leans his head on her shoulder, the way he did when he was small. Mom doesn't say anything either. She just holds on."
+],
+[
+"nar",
+"Upstairs, a window opens. Pia. Then Dad, behind her. Nobody calls down. They just watch, all four of them awake in the grey light, like a family keeping watch over something sick."
+]
+],
+"add": {
+"a8_family": 1
+}
+}
+]
+},
 [
 "log",
 "Orrel came to the yard. She wanted me to hold the Deep's light with her. I said no. She Weighed me."
@@ -37939,6 +38142,18 @@ pits:[
 "Three days. {N} doesn't leave his room. Then Bran knocks. Not a knock. He kicks the door until it gives up."
 ],
 [
+"nar",
+"People come to the door. He hears them on the stairs. Mom lets them up one at a time and they leave things outside his room and go away."
+],
+[
+"nar",
+"Teo leaves a loaf of bread and Marrow's counting book, open at a page that just says: 1. Hanne leaves a page from her notebook: 'Two years ago: one mote. Two years ago + 3 days: you were already better. I checked.' Isolde leaves a stopwatch. No note. Pia slides drawings under the door. Lots of them. {N} with one mote, very big, knocking over a whole fleet."
+],
+[
+"nar",
+"He doesn't open the door. He lies on his bed and holds up his hand and watches the one mote go across the room at walking pace, and sting the wardrobe, and go out. Over and over. All day."
+],
+[
 "bran",
 "Get up. Sewer job. Forty a night."
 ],
@@ -37960,6 +38175,18 @@ pits:[
 ],
 [
 "nar",
+"It all looks smaller than he remembered. The pipes. The tunnels. The puddle by the third junction that he used to step over very carefully, because he thought slimes lived in it. They didn't. Nothing lives in it. It's just a puddle."
+],
+[
+"think",
+"I was so scared down here. Every night. Forty a night, and I was scared every single one."
+],
+[
+"think",
+"I'm scared now. It's the same feeling. I know this feeling. I've done this before."
+],
+[
+"nar",
 "A slime comes round the corner. {N} raises his hand. One mote. Walking pace. It stings. The slime keeps coming."
 ],
 [
@@ -37970,6 +38197,49 @@ pits:[
 "bran",
 "There it is. Eleven. Now do it in ten."
 ],
+{
+"choice": [
+{
+"t": "Try the old Undertow anyway.",
+"note": "In the sewer you tried the old Undertow on one mote. It fizzled. Bran laughed. So did you, eventually.",
+"steps": [
+[
+"nar",
+"{N} plants his feet. Pushes everything he has into one point in the air, the way he did the very first time, right here. Undertow."
+],
+[
+"nar",
+"A tiny glow appears. It pulls a single drip of water sideways. Then it pops, with a noise like someone closing a very small book."
+],
+[
+"bran",
+"...Magnificent. Terrifying. I'll be telling everyone."
+],
+[
+"nar",
+"{N} starts to laugh. He can't stop. It's the first time he's laughed in three days. Bran pretends not to notice."
+]
+],
+"set": {
+"a14_fizzle": 1
+}
+},
+{
+"t": "Count. Do it in ten.",
+"note": "In the sewer you just counted. Eleven. Ten. Nine. Bran counted with you.",
+"steps": [
+[
+"me",
+"Ten. Okay. Ten."
+],
+[
+"nar",
+"The next slime takes ten. The one after takes nine. Bran counts out loud with him, leaning on the wall, the way he did on the very first night, years ago, when {N} was fourteen and terrified and Bran was a stranger who took seventy percent."
+]
+]
+}
+]
+},
 {
 "music": "battle"
 },
@@ -38088,6 +38358,79 @@ pits:[
 "xp": 8500
 }
 },
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "bran"
+},
+[
+"nar",
+"On the way out, Bran stops at the bottom of the culvert ladder. He takes a battered tin out of his coat. An old toffee tin. He holds it out."
+],
+[
+"bran",
+"Here. Your thirty percent's been going in there. And my seventy percent. All of it. Since the first night. I never spent a copper of it."
+],
+[
+"me",
+"...What?"
+],
+[
+"bran",
+"Seventy-thirty. You thought I was robbing you. I was. For you. A boy with one mote and a laundry, and no dad, going down sewers for forty a night? I thought: he'll need it, one day. When it all goes wrong."
+],
+[
+"bran",
+"It's gone wrong. So. There's your tin. Don't cry on me. I just had this coat cleaned."
+],
+{
+"choice": [
+{
+"t": "Hug him.",
+"note": "You hugged Bran. He said he hated it. He didn't let go first.",
+"steps": [
+[
+"nar",
+"{N} hugs him. Bran goes completely stiff, like a plank."
+],
+[
+"bran",
+"I said don't. I HATE this. This is the worst thing that's happened to me all year."
+],
+[
+"nar",
+"He doesn't let go first, though. {N} notices that."
+]
+],
+"set": {
+"a14_bran_hug": 1
+}
+},
+{
+"t": "\"Keep it. You earned it.\"",
+"note": "You told Bran to keep the tin. He put it in the Giving Table jar instead, all of it.",
+"steps": [
+[
+"me",
+"Keep it. You earned it. Every night. You were there every night."
+],
+[
+"bran",
+"...You're an idiot. Fine. I'll give it to the old man with the pen. The Table. For the wall. Happy?"
+],
+[
+"nar",
+"He does, the next morning. All of it. Quill has to write a new page just for the number."
+]
+],
+"set": {
+"a14_bran_table": 1
+}
+}
+]
+},
 [
 "log",
 "Bran kicked my door in. Sewer job, forty a night. First slime took eleven shots. Same stone face. Sorry, stone face."
@@ -38107,6 +38450,80 @@ pits:[
 "steps": [
 {
 "title": "Pia's Turn"
+},
+{
+"bg": "room"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Every morning that week, Pia trains in the yard with twelve iron kids. {N} watches from the kitchen window. They're good. They're very good. They hold sparks still, and make them fly, and make them stop, and none of them has ever been told how much they weigh."
+],
+[
+"nar",
+"Ada can curve hers round the washing post. Bo can split one in two. Pia can do both, and also she's in charge, and also she's louder than everyone."
+],
+{
+"choice": [
+{
+"t": "Go out and train with them.",
+"note": "You went out and trained with Pia's iron kids. They were better than you. You didn't mind.",
+"steps": [
+[
+"nar",
+"{N} goes out into the yard with his two motes. The kids stop. They look at him. They've all heard. The singer's boy. The one who broke the Ninth Scale. Two motes."
+],
+[
+"pia",
+"...You can join if you do what I say."
+],
+[
+"me",
+"Deal."
+],
+[
+"nar",
+"He does what she says. All morning. Bo shows him how to split a mote. He can't. Ada shows him how to curve one. He nearly can. By lunch, they've stopped looking at him like he's broken. He's just slow. Slow is fine. Everyone starts slow."
+]
+],
+"set": {
+"a14_trained_kids": 1
+}
+},
+{
+"t": "Watch. Just watch.",
+"note": "You watched Pia's iron kids train from the window all week. You learned more than you expected.",
+"steps": [
+[
+"nar",
+"{N} doesn't go out. He watches. All week. And somewhere around Thursday, he notices something."
+],
+[
+"think",
+"They don't try to make big sparks. They make small ones, and make them go exactly where they want. Every time."
+],
+[
+"think",
+"That's what I did, at the start. Before I got big. I forgot. I got big and I forgot."
+]
+],
+"set": {
+"a14_watched_kids": 1
+}
+}
+]
+},
+{
+"bg": "city"
+},
+{
+"music": "tense"
 },
 {
 "bg": "city"
@@ -38145,6 +38562,14 @@ pits:[
 [
 "nar",
 "She cups her hands. Two sparks. Then she lets them go and they don't drift. They fly. Straight, fast, sure. And the twelve iron kids do the same."
+],
+[
+"nar",
+"The things coming out of the seam are wrong. Not slimes. Not wraiths. Grey shapes with no faces, that drain the colour out of whatever they touch. The cobbles go grey. A shop sign goes grey. A cat goes grey and runs, yowling."
+],
+[
+"pia",
+"They're like the stuff in the Deep where the pipes were. Dad told me. The bruise bits. ...Okay. Okay. Small ones. Often."
 ],
 {
 "music": "battle"
@@ -38255,6 +38680,26 @@ pits:[
 ],
 {
 "L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Then she does something she hasn't done since she was little. She leans on him. Just for a second. Soot and grin and shaking."
+],
+[
+"pia",
+"I was so scared. The whole time. Is it always like that?"
+],
+[
+"me",
+"Every time."
+],
+[
+"pia",
+"...Good. I thought it was just me."
+],
+{
+"L": "me",
 "R": "a8_lio"
 },
 [
@@ -38265,11 +38710,103 @@ pits:[
 "a8_lio",
 "'Orrel went down Shaft Forty with every gold she has left. She's opening the Deep. Not cutting it. Opening it. The Row is holding the top of the shaft. We can't hold it long. Come. Bring everyone. Bring the boy, even if he's empty. Especially if.'"
 ],
+[
+"nar",
+"Lio turns the page over. On the back, in smaller writing, pressed hard, like Seren wrote it fast before she could stop herself:"
+],
+[
+"a8_lio",
+"'P.S. I cut my hair. It got in the way. Sabe says it looks like a hedge. Tell him I'm heavier.'"
+],
+[
+"nar",
+"{N} reads it three times. He doesn't know why it's the P.S. that makes his throat go tight. It just is."
+],
 {
 "gain": {
 "gold": 2740,
 "xp": 8600
 }
+},
+{
+"bg": "room"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"That night, the family meeting is at the kitchen table. Mom. Dad. Pia. {N}. Lio, because he brought the letter. Teo, because he followed Lio."
+],
+[
+"maren",
+"She says 'bring the boy, even if he's empty.' Especially if. What does that mean?"
+],
+[
+"a8_lio",
+"...I think she means the Deep. It knows him. It doesn't care how many motes he's got. It cares that it's him."
+],
+[
+"maren",
+"And if I say no?"
+],
+[
+"nar",
+"Everyone looks at Mom. Nobody has ever heard her say no to something like this. She never has. She's packed every bag."
+],
+{
+"choice": [
+{
+"t": "\"Then I'll stay.\"",
+"note": "You told Mom if she said no, you'd stay. She looked at you for a long time. Then she said yes.",
+"steps": [
+[
+"me",
+"Then I'll stay. If you say no. I mean it."
+],
+[
+"nar",
+"Mom looks at him for a very long time. He means it. She can see he means it."
+],
+[
+"maren",
+"...That's the first time anyone in this family has ever asked me. Your father didn't. You didn't, the last ten times."
+],
+[
+"maren",
+"Yes. Go. Because you asked."
+]
+],
+"set": {
+"a14_asked_mom": 1
+}
+},
+{
+"t": "\"Then come with me.\"",
+"note": "You asked Mom to come too. She said someone has to hold this end. Like Sabe.",
+"steps": [
+[
+"me",
+"Then come. All of you. Come with me."
+],
+[
+"maren",
+"And who holds this end? The laundry. The wall. The Table. Somebody always has to hold this end, love. Every chain has two."
+],
+[
+"maren",
+"Go. I'll be here. That's my job. It always was."
+]
+],
+"set": {
+"a14_mom_end": 1
+}
+}
+]
 },
 [
 "log",
@@ -38306,6 +38843,14 @@ pits:[
 "The flooded quarry outside the city. Where Isolde first taught him, years ago. Knee-deep water, and a woman with a stopwatch."
 ],
 [
+"nar",
+"The same rocks. The same cold water. The same broken cart on its side by the far wall that he used to hide behind when Isolde wasn't looking. Someone has painted on it since. In white letters: FRAUD COMPANY WAS HERE. Underneath, smaller, in Marrow's handwriting: 'and counted.'"
+],
+[
+"nar",
+"Isolde sees him looking at it. She doesn't say anything. She just clicks the stopwatch."
+],
+[
 "isolde",
 "You have two motes. You had two motes when I met you. You know what you did with two motes? You got past twenty with me. Count."
 ],
@@ -38332,6 +38877,76 @@ pits:[
 [
 "isolde",
 "That's not a knack. That's a captain. Your Penhallow did that. With people instead of motes."
+],
+[
+"isolde",
+"Penhallow could never lift a sword properly. Did you know that? Rank D. Keel. He just made everyone around him harder to knock down. For thirty years."
+],
+[
+"isolde",
+"You've got three motes and a lot of friends. That's more than he ever had. Use them."
+],
+{
+"choice": [
+{
+"t": "Practise with Teo until dark.",
+"note": "You practised boosting Teo's punches at the quarry until dark. He broke a boulder. He was very pleased.",
+"steps": [
+[
+"nar",
+"Teo and {N} practise until dark. Punch. Mote. Punch. Mote. By sunset, Teo hits a boulder the size of a cart and it splits in two with a crack that echoes off the quarry walls."
+],
+[
+"teo",
+"...Again."
+]
+],
+"set": {
+"a14_teo_boost": 1
+}
+},
+{
+"t": "Ask Isolde to count your old record.",
+"note": "You asked Isolde what your old record was. She said a number. You said: let's beat it with three motes.",
+"steps": [
+[
+"me",
+"What was my record? Before. The most casts."
+],
+[
+"isolde",
+"Four thousand, one hundred and six. In the Tally. You were showing off."
+],
+[
+"me",
+"Count me again. Three motes. Let's see how far I get."
+],
+[
+"isolde",
+"...You won't get anywhere near it."
+],
+[
+"me",
+"I know. Count anyway."
+]
+],
+"set": {
+"a14_count_again": 1
+}
+}
+]
+},
+[
+"nar",
+"All afternoon, Pia and the iron kids practise with him. Pia lets go of a spark. {N} catches it with a mote and bends it round a rock. Bo splits one. {N} catches both halves. They get faster. They start to laugh. They start to show off."
+],
+[
+"think",
+"I'm not the big light anymore. I'm the one who helps the other lights go where they want to go."
+],
+[
+"think",
+"That's not smaller. It's just different. Penhallow knew. He knew the whole time."
 ],
 [
 "nar",
@@ -38465,6 +39080,26 @@ pits:[
 "xp": 8700
 }
 },
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"{N} is on the stairs, listening. He's always on the stairs. So is Pia, one step above him. They don't look at each other."
+],
+[
+"a8_aran",
+"Do you want me to go? Really? I can stay. I'd like to stay. I've spent fourteen years going."
+],
+[
+"maren",
+"I want you to go and come back. That's not the same as wanting you to go. I'm allowed to want both. You taught me that. On the dock."
+],
+[
+"nar",
+"Dad takes her hand across the table. Neither of them says anything else. On the stairs, Pia puts her chin on her knees, and {N} pretends he isn't crying, and she pretends she doesn't notice."
+],
 [
 "log",
 "The quarry, with Isolde. New rule four: show everyone. I can't hit hard, but I can help other people hit. 'That's a captain.'"
@@ -38486,7 +39121,43 @@ pits:[
 "title": "Small Ones, Often"
 },
 {
-"bg": "wall"
+"bg": "hall"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"The evening before they sail, Corin stands on the Hall steps in Penhallow's coat. It's too big in the shoulders. He's had the sleeves taken up. He looks at the crowd. He looks at his notes. He puts the notes in his pocket."
+],
+[
+"corin",
+"I'm not good at speeches. Penhallow wasn't either. He just said the numbers. So here's a number."
+],
+[
+"corin",
+"Tomorrow, half of the Breakwater Company sails for the First Shore. The other half stays here. With you. That's the number. Half and half. Two ends."
+],
+[
+"corin",
+"I'm staying. My hands are done for lighting walls. They're not done for holding things. Whoever stays, stand with me."
+],
+[
+"nar",
+"Nobody moves for a second. Then Grell steps up next to him. Then Odile. Then Daws, with his nets. Then a lot of people. Then everyone who isn't sailing."
+],
+{
+"bg": "siegewall"
+},
+{
+"music": "tense"
+},
+{
+"bg": "siegewall"
 },
 {
 "music": "tense"
@@ -38518,7 +39189,7 @@ pits:[
 "battle": {
 "id": "c86b1",
 "name": "Every Seam at Once",
-"area": "wall",
+"area": "siegewall",
 "tier": 46,
 "mission": "survive",
 "waves": [
@@ -38538,17 +39209,17 @@ pits:[
 20
 ],
 [
-"mage",
+"lampless",
 14
 ]
 ],
 [
 [
-"golem",
+"taker",
 7
 ],
 [
-"knight",
+"siegemarine",
 16
 ]
 ],
@@ -38568,7 +39239,7 @@ pits:[
 6
 ],
 [
-"mage",
+"lampless",
 12
 ]
 ]
@@ -38610,12 +39281,44 @@ pits:[
 "Then Pia does it. Five. Then Dad. Six. Then Bran, grumbling. Then Mosse. Then the iron kids, one at a time."
 ],
 [
+"nar",
+"Then Dad. A lamp-man's spark, yellow and steady and smelling, somehow, of oil. Six."
+],
+[
+"nar",
+"Then Bran, grumbling, 'Seventy-thirty, I want it back with interest.' A rough little red spark like a coal. Seven."
+],
+[
+"nar",
+"Then Mosse, who doesn't even touch {N}'s hand, just looks at it, the way he lights lamps. Eight."
+],
+[
+"nar",
+"Then Quill, of all people, in his good coat, out of breath from running up the wall stairs. A pale, careful, ink-blue spark. Nine."
+],
+[
+"quill",
+"...For the record. Thank you. I'm saying it first this time."
+],
+[
 "think",
 "Given. Not taken."
 ],
 [
 "nar",
 "It's not a lot. It's not all of his light back. But it's enough to stand on the wall and face a wave."
+],
+[
+"nar",
+"And it's not the same as before. Before, his light was his. Sharp. Fast. Alone. This is different. Warm. Mixed up. A bit of Mom's kitchen. A bit of Pia's soot. A bit of Dad's lamp oil. A bit of Bran grumbling."
+],
+[
+"think",
+"I can feel them in it. All of them. Like being in a crowded room where everyone likes you."
+],
+[
+"think",
+"I'm not lighter. I'm heavier. In the good way. Like a bag full of things people gave you."
 ],
 {
 "music": "boss"
@@ -38624,7 +39327,7 @@ pits:[
 "battle": {
 "id": "c86b2",
 "name": "The Deep's Fist",
-"area": "wall",
+"area": "siegewall",
 "tier": 46,
 "mission": "boss",
 "waves": [
@@ -38665,6 +39368,59 @@ pits:[
 "xp": 8800
 }
 },
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"Afterwards, on the wet wall, in the gold light, Mom looks at her own hand. Empty. She gave him her spark. It doesn't come back, she knows that. She did it anyway."
+],
+{
+"choice": [
+{
+"t": "Give it back to her.",
+"note": "You tried to give Mom her spark back. She closed your hand around it.",
+"steps": [
+[
+"me",
+"Here. It's yours. Take it back."
+],
+[
+"nar",
+"Mom closes his fingers over it with both hands, the way you close a child's hand round a coin for the shop."
+],
+[
+"maren",
+"It's not a loan. It's a present. You don't give presents back. Didn't I teach you anything?"
+]
+],
+"set": {
+"a14_mom_present": 1
+}
+},
+{
+"t": "\"Thank you.\"",
+"note": "You thanked Mom. She said that's the right answer to a present.",
+"steps": [
+[
+"me",
+"Thank you."
+],
+[
+"maren",
+"There. That's the right answer. That's the only answer. Your Quill's figured it out. Took him long enough."
+]
+],
+"set": {
+"a14_mom_thanks": 1
+}
+}
+]
+},
 [
 "log",
 "The Deep hit the wall from a hundred miles away. Every seam opened at once. Corin gave his first order."
@@ -38686,7 +39442,7 @@ pits:[
 "title": "Black Ship"
 },
 {
-"bg": "docks"
+"bg": "ironship"
 },
 {
 "music": "tense"
@@ -38698,6 +39454,88 @@ pits:[
 [
 "nar",
 "Rhee's ship, the Steady, leads. Twenty-six ships of the old fleet sail behind it, iron crews, sailing home. And the Breakwater Company. And Dad. And Pia, because rule one says she comes home, and nobody said she had to stay home first."
+],
+[
+"nar",
+"On the second morning, a lid on one of the barrels of salt fish lifts up by itself. Pia climbs out. She smells terrible. She looks extremely pleased."
+],
+[
+"pia",
+"Rule one. I come home. Nobody said I had to STAY home first. I checked. I asked Hanne to check. She said it was a loophole."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"a8_aran",
+"...Your mother is going to kill me."
+],
+[
+"pia",
+"No. I left her a note. It says it's my idea and not yours. And it says I love her. And it says sorry about the fish."
+],
+{
+"choice": [
+{
+"t": "\"Fine. Stay by me. Always.\"",
+"note": "You let Pia stay, as long as she stays by you. She agreed. Mostly.",
+"steps": [
+[
+"me",
+"Fine. But you stay by me. Always. Every fight. Every step."
+],
+[
+"pia",
+"Obviously. That was always the plan. Where else would I be?"
+]
+],
+"set": {
+"a14_pia_stay": 1
+}
+},
+{
+"t": "\"You're Dad's job now.\"",
+"note": "You made Pia Dad's job. Dad took it very seriously.",
+"steps": [
+[
+"me",
+"You're Dad's job now. Every step. Dad, she doesn't leave your sight."
+],
+[
+"a8_aran",
+"...I missed eleven years of her. I'm not missing another day. She won't get out of my sight even if she tries."
+],
+[
+"pia",
+"I'll try."
+],
+[
+"a8_aran",
+"I know. I'm counting on it."
+]
+],
+"set": {
+"a14_pia_dad": 1
+}
+}
+]
+},
+{
+"L": "me",
+"R": "a8_rhee"
+},
+[
+"nar",
+"That night, on the Steady's deck, the iron crews sing. Not the slow song. A new one. Somebody made it up in the siege. It's about a boy with one mote and a girl with two sparks, and it doesn't rhyme, and it's terrible, and everyone knows all the words already."
+],
+[
+"a8_rhee",
+"They're singing about you. In Calder, songs are only about gold. Gold heroes. Gold battles. I've never heard iron sing about anyone."
+],
+[
+"me",
+"It's not about me. It's about Pia. Listen. She's got the good verse."
 ],
 [
 "nar",
@@ -38719,6 +39557,14 @@ pits:[
 "think",
 "That's me. All of me. Without anyone to tell it to stop."
 ],
+[
+"think",
+"That's what I'd be. If I'd said yes on the step. If I'd gone with her."
+],
+[
+"think",
+"Strong. Alone. Nobody's sparks in it but mine."
+],
 {
 "music": "battle"
 },
@@ -38726,7 +39572,7 @@ pits:[
 "battle": {
 "id": "c87b1",
 "name": "The Black Ship",
-"area": "docks",
+"area": "blackship",
 "tier": 46,
 "mission": "clear",
 "waves": [
@@ -38736,13 +39582,13 @@ pits:[
 26
 ],
 [
-"mage",
+"lampless",
 14
 ]
 ],
 [
 [
-"knight",
+"chainbound",
 16
 ],
 [
@@ -38752,11 +39598,11 @@ pits:[
 ],
 [
 [
-"golem",
+"taker",
 7
 ],
 [
-"mage",
+"lampless",
 12
 ]
 ]
@@ -38772,7 +39618,7 @@ pits:[
 "battle": {
 "id": "c87b2",
 "name": "What She Took",
-"area": "docks",
+"area": "blackship",
 "tier": 47,
 "mission": "duel",
 "boss": "a14_took",
@@ -38795,6 +39641,22 @@ pits:[
 "The rest drifts down into the sea. Down to the Deep. Home."
 ],
 [
+"nar",
+"{N} kneels on the deck with his hand open. The light that came back sits in his palm. His own light, sharp and white. And around it, like moths round a lamp, the sparks his family gave him. Mom's. Pia's. Dad's. Bran's. Quill's."
+],
+[
+"nar",
+"They don't mix. They don't need to. They just sit there together, side by side, the way people do at a kitchen table."
+],
+[
+"think",
+"She took me. She couldn't take them. Because they weren't mine. They were given."
+],
+[
+"think",
+"You can't Weigh a present. There's nothing on the scale to say whose it is."
+],
+[
 "think",
 "Half. Maybe. Half and the sparks they gave me. It's a lot more than one mote."
 ],
@@ -38809,6 +39671,18 @@ pits:[
 [
 "nar",
 "And at the bottom of the cliff, on Iron Row, forty thousand little lamps are still lit. Still holding."
+],
+[
+"nar",
+"Then, from the very top of Shaft Forty, a single lamp flashes. Long. Short. Short. Long. Somebody on the cliff, signalling out to sea, over and over, in the boat code."
+],
+[
+"pia",
+"...That's my code. That's the code I used. It says... 'HEAVIER.'"
+],
+[
+"think",
+"Seren."
 ],
 {
 "gain": {

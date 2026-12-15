@@ -248,7 +248,6 @@ body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bint
 .loot .gt{margin-right:6px}
 .cfh{display:flex;gap:10px;align-items:center}.cfh>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 @media (prefers-reduced-motion:reduce){.gt,.gt::after{animation:none!important}}
-<<<<<<< HEAD
 /* Unmeasured (rarity above Mythical): prismatic text, tile and card edge */
 @keyframes umShift{to{background-position:200% 50%}}
 @keyframes umSpin{to{transform:rotate(360deg)}}
@@ -260,6 +259,4 @@ body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bint
 .gt.r6::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:radial-gradient(circle at 50% 38%,rgba(158,243,255,.35) 0%,rgba(14,12,20,.97) 72%);z-index:0}
 .gt.r6 i{position:relative;z-index:1;background:linear-gradient(180deg,#fff 0%,#c9f9ff 45%,#ffd6fb 100%)}
 @media (prefers-reduced-motion:reduce){.gt.r6::before,.umt,[style^="color:#9ef3ff"],[style*=";color:#9ef3ff"]{animation:none!important}}
-=======
 .card .msb{display:flex;flex-direction:column;gap:6px;flex:none}.card .msb .btn{padding-left:10px;padding-right:10px}
->>>>>>> origin/main

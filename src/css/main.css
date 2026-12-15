@@ -248,3 +248,4 @@ body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bint
 .loot .gt{margin-right:6px}
 .cfh{display:flex;gap:10px;align-items:center}.cfh>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 @media (prefers-reduced-motion:reduce){.gt,.gt::after{animation:none!important}}
+.card .msb{display:flex;flex-direction:column;gap:6px;flex:none}.card .msb .btn{padding-left:10px;padding-right:10px}

@@ -5851,10 +5851,31 @@ function rankBadge(g, x, y, size, text, color, t) {
   g.restore();
 }
 
+/* internals for late-game art (js/art-late.js adds backgrounds, grounds and props through this) */
+ART._ = { BG: BG, GT: GT, DEC: DEC, EN: EN, TILE: TILE, OUT: OUT, RNG: RNG, hashStr: hashStr, mk: mk, mix: mix, shade: shade, rgba: rgba, C: C, normCol: normCol,
+  lin: lin, rad: rad, vgrad: vgrad, glow: glow, glowE: glowE, poly: poly, ell: ell, circ: circ, fillS: fillS, shadowE: shadowE, star4: star4,
+  jag: jag, strokePts: strokePts, vignette: vignette, wrapDraw: wrapDraw, speck: speck, wrapEll: wrapEll, lerp: lerp, clamp01: clamp01 };
 ART.bg = bg; ART.person = person; ART.enemy = enemy; ART.decor = decor; ART.ground = ground; ART.rankBadge = rankBadge;
 window.ASC.art = ART;
 })();
 
+</script>
+<script>/* MEASURED - late-game art (chapters 37-100): backgrounds, battle grounds and props for the First Shore,
+   the Deep, the siege and the Hollow. Uses art.js internals through ASC.art._ */
+(function () {
+'use strict';
+var ART = window.ASC && window.ASC.art; if (!ART || !ART._) return;
+var X = ART._, BG = X.BG, GT = X.GT, DEC = X.DEC;
+
+/* new place ids; until a place has its own painting it borrows an old one */
+var LATE = { ironship: 'docks', calder: 'city', ironrow: 'mine', weighhouse: 'hall', scaletower: 'tower', shaft: 'mine', deep: 'seam',
+  siegewall: 'wall', blackship: 'docks', hollow: 'void', epilogue: 'wall' };
+for (var k in LATE) {
+  if (!BG.hasOwnProperty(k) && BG[LATE[k]]) BG[k] = BG[LATE[k]];
+  if (!GT.hasOwnProperty(k) && GT[LATE[k]]) GT[k] = GT[LATE[k]];
+}
+ART.LATE = LATE;
+})();
 </script>
 <script>
 /* MEASURED — people renderer.
@@ -35992,6 +36013,17 @@ const EN={
  ogre:{hp:220,dmg:26,spd:55,r:30,xp:34,gold:5,ai:'ogre',s:1.5},
  drake:{hp:130,dmg:18,spd:95,r:22,xp:30,gold:5,ai:'drake',s:1.3}
 };
+/* late-game enemy types (chapters 37-100); 'draw' is what shows until their own body is loaded */
+Object.assign(EN,{
+ goldguard:{hp:120,dmg:17,spd:92,r:18,xp:24,gold:4,ai:'knight',s:1.1,draw:'knight'},
+ chainbound:{hp:170,dmg:20,spd:70,r:22,xp:28,gold:4,ai:'ogre',s:1.2,draw:'ogre'},
+ weigher:{hp:80,dmg:15,spd:70,r:16,xp:22,gold:4,ai:'mage',s:1,draw:'mage'},
+ lampless:{hp:90,dmg:15,spd:115,r:17,xp:22,gold:3,ai:'wraith',s:1,draw:'wraith'},
+ deepeel:{hp:60,dmg:12,spd:150,r:15,xp:16,gold:3,ai:'lunge',s:1,draw:'wolf'},
+ hollowling:{hp:70,dmg:13,spd:105,r:16,xp:18,gold:3,ai:'wraith',s:1,draw:'wraith'},
+ siegemarine:{hp:110,dmg:16,spd:100,r:17,xp:22,gold:4,ai:'knight',s:1.05,draw:'knight'},
+ taker:{hp:200,dmg:22,spd:50,r:26,xp:32,gold:5,ai:'slammer',s:1.3,draw:'golem'}
+});
 const AREA_DECOR={sewer:['puddle','crate','bones','lamp','pipe'],forest:['tree','grass','mushroom','rock'],court:['pillar','banner','grass','crate'],city:['lamp','crate','crack','barrel'],arena:['banner','torch','pillar'],mine:['rock','lamp','crate','puddle'],rift:['crack','rock','bones'],void:['crack','rock'],swamp:['lily','tree','mushroom','puddle'],tower:['pillar','chimney'],hall:['pillar','banner','torch'],
  docks:['barrel','rope','crate','lamp'],pit:['torch','cage','barrel'],office:['desk','ledger','pillar'],archive:['ledger','desk','pillar'],wall:['sandbag','torch','crack'],seam:['crack','rock','puddle'],market:['stall','crate','barrel','lamp'],basin:['puddle','crack','rock','barrel'],rooftop:['chimney','pipe','crate'],room:['crate','barrel'],clinic:['cot','crate']};
 const AW=1000,AH=1300;
@@ -37506,7 +37538,7 @@ function kill(e){
   e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);onKillFeel(e);au.sfx('enemyDie');
   B.kills++;hk('kill',e);rlOnKill(e);asxOnKill(e);guOnKill(e);kitKill(e);bkKill();if(B.witness&&!B.seen){const q=B.t-(B._lk||-9)<1;B._lk=B.t;suspAdd(q?6:3)}if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
   if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a'});
-  if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):e.type;
+  if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):(!ASC.loot.TAB[e.type]&&EN[e.type]&&EN[e.type].draw)||e.type;
     P.pity=P.pity||{l:0,m:0};ASC.loot.ctx={pity:P.pity,tide:tideOn()};const dr=(ASC.loot.luckB=GB().luck+dmv('luck',0)+(B.q.depth?dmv('r',0)/2:0),ASC.loot.drops)(ty,e.boss?(B.q.tier||1):(e.tier||1),e.boss?'boss':(e.elite?'elite':'n'),e.boss?fillN(e.d.name||'Boss'):'');
     for(const x of dr){B.loot.push(x);if(x.box){const bx=ASC.loot.BOX[x.box]||{};B.lootFx.push({x:e.x,y:e.y-10,col:bx.col||'#ffffff',r:x.box==='reliq'?4:2,l:2.4,m:2.4,t:bx.name||'Cache',it:{box:x.box}});au.sfx('loot');continue}if(x.cm){const c=ASC.loot.CM[x.cm];B.lootFx.push({x:e.x+rnd(-14,14),y:e.y-6,col:c.col,r:1,l:1.8,m:1.8,t:c.n+(x.n>1?' ×'+x.n:'')});continue}if(!x.mat){if(x.r>=3)hk('loot',x);dropFx(e,x)}}}catch(err){console.warn('loot',err)}
   {const ab=GB().ab||{};

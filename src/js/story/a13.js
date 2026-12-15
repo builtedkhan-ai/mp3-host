@@ -4,6 +4,7 @@
 "cast": {},
 "bosses": {
 "a14_orrel": {
+"lives": true,
 "name": "Magistra Orrel",
 "title": "Weighed: Gold · Holds a pinch of everyone",
 "draw": "person",
@@ -108,6 +109,7 @@
 ]
 },
 "a14_took": {
+"lives": true,
 "name": "What She Took",
 "title": "Your light, in her shape",
 "draw": "person",

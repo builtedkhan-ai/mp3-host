@@ -82,6 +82,51 @@ function onKillFeel(e){
   // kill streak
   if(B.t-(B.stT||-9)<1.8){B.st=(B.st||0)+1;for(const s of STREAK)if(B.st===s[0]){au.sfx('streak');B.shake=Math.max(B.shake,.35)}}else{streakEnd();B.st=1}B.stT=B.t;bty('streak',B.st,true);
 }
+/* ---- death: beaten foes fall and stay down. Minor foes bleed out (blood, ink, ichor or dust by body type);
+   story bosses marked lives:true are only knocked flat, with no blood. Corpses fade after a few seconds, splats after ~12s. */
+const DK={person:'flesh',knight:'flesh',archer:'flesh',goblin:'flesh',wolf:'flesh',ogre:'flesh',drake:'flesh',mage:'flesh',spider:'bug',slime:'bug',bat:'bug',wraith:'ink',golem:'stone'};
+const DCOL={flesh:['#5e0409','#a10d16','#d6202a'],bug:['#26380a','#4f6a12','#93b02c'],ink:['#0c0614','#22113a','#4c2e7a'],stone:['#2b2622','#5a5048','#9a8e80']};
+const CAN_FIL=typeof CanvasRenderingContext2D!=='undefined'&&'filter' in CanvasRenderingContext2D.prototype;
+function deathKind(e){const d=e.boss?(e.d&&e.d.draw):((EN[e.type]&&EN[e.type].draw)||e.type);return DK[d]||'flesh'}
+function deathFx(e){B.dead=B.dead||[];B.splat=B.splat||[];
+  const spared=!!(e.boss&&e.d&&e.d.lives),kd=deathKind(e),c=DCOL[kd],ang=Math.atan2(e.y-B.p.y,e.x-B.p.x),side=Math.cos(ang)>=0?1:-1;
+  e.vx=e.vy=0;e.stun=0;e.flash=0;e.hk=0;e.st='dead';
+  B.dead.push({e,t0:B.t,kd,spared,side,hold:e.boss?1e9:2.4+Math.random()*.9});
+  if(B.dead.length>24)B.dead.splice(0,B.dead.length-24);
+  if(spared){puff(e.x,e.y-4,'#b8ab98',12);return}
+  const big=e.boss?1.7:e.elite?1.25:1,n=Math.round((e.boss?80:e.elite?34:16)*(kd==='stone'?.6:1));
+  for(let i=0;i<n&&B.fx.length<420;i++){const back=Math.random()<.18,a=ang+(back?Math.PI:0)+rnd(-.85,.85),s=rnd(80,360)*big;
+    B.fx.push({k:'bl',x:e.x+rnd(-5,5),y:e.y-e.r*rnd(.5,1.5),vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5-rnd(80,240),fy:e.y+rnd(-10,16)+Math.sin(a)*s*.06,l:2.2,m:2.2,col:c[i%3],s:rnd(2.2,5.5)*big,kd,c0:c[0],c1:c[1]})}
+  addSplat(e.x+side*e.r*.9,e.y+3,e.r*(e.boss?2.4:e.elite?1.9:1.6),c,1);
+  if(kd==='stone'){fxT(e.x,e.y-e.r,'smoke_04','#6a6058',e.r*1.5,e.r*6,1.1,.35)}
+  if(kd==='ink'){for(let i=0;i<6;i++)B.fx.push({k:'c',x:e.x+rnd(-8,8),y:e.y-e.r,vx:rnd(-60,60),vy:-rnd(120,260),fy:e.y+rnd(-4,8),l:rnd(.6,1),m:1,col:c[i%2],s:rnd(4,8),r:rnd(0,6),vr:rnd(-8,8)})}}
+function addSplat(x,y,r,c,pool){if(!B.splat)B.splat=[];const sd=Math.random()*1e4,dr=[];const m=pool?7:2;
+  for(let i=0;i<m;i++){const a=rnd(0,6.283),d=r*rnd(.7,1.5);dr.push([Math.cos(a)*d,Math.sin(a)*d*.45,r*rnd(.08,.22)])}
+  B.splat.push({x,y,r,c0:c[0],c1:c[1],t0:B.t,l:pool?13:9,rot:rnd(-.4,.4),sq:rnd(.38,.5),dr,sd});if(B.splat.length>80)B.splat.splice(0,B.splat.length-80)}
+function bloodTick(f,dt){f.vy+=980*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
+  if(f.vy>0&&f.y>=f.fy){f.l=0;if((B.splat||[]).length<80&&Math.random()<.55)addSplat(f.x,f.fy,f.s*rnd(1,1.9),[f.c0,f.c1],0)}}
+function drawSplats(){const S=B.splat;if(!S||!S.length)return;const now=B.t;g.save();
+  for(const s of S){const age=now-s.t0;if(age>s.l)continue;const grow=Math.min(1,age*7),al=age>s.l-3?(s.l-age)/3:1;
+    g.globalAlpha=.9*al;g.fillStyle=s.c0;g.save();g.translate(s.x,s.y);g.rotate(s.rot);g.beginPath();g.ellipse(0,0,s.r*grow,s.r*s.sq*grow,0,0,6.283);g.fill();
+    g.fillStyle=s.c1;g.globalAlpha=.55*al;g.beginPath();g.ellipse(-s.r*.15,-s.r*.06,s.r*.6*grow,s.r*s.sq*.55*grow,0,0,6.283);g.fill();
+    g.globalAlpha=.85*al;g.fillStyle=s.c0;for(const d of s.dr){g.beginPath();g.arc(d[0]*grow,d[1]*grow,d[2],0,6.283);g.fill()}g.restore()}
+  g.restore();B.splat=S.filter(s=>now-s.t0<s.l)}
+function drawDead(inView){const D=B.dead;if(!D||!D.length)return;const now=B.t;
+  for(const d of D){const e=d.e,t=now-d.t0;if(e.hp>0||!inView(e))continue;
+    const ft=d.spared?.55:.34,k=Math.min(1,t/ft),ek=1-Math.pow(1-k,3),bo=k>=1?Math.sin((t-ft)*22)*Math.exp(-(t-ft)*10)*.09:0,
+      al=t>d.hold?Math.max(0,1-(t-d.hold)/.8):1;if(al<=0)continue;
+    g.save();g.globalAlpha=al;
+    if(CAN_FIL&&!d.spared)g.filter=`brightness(${(1-.42*ek).toFixed(2)}) saturate(${(1-.45*ek).toFixed(2)})`;
+    const kd=d.spared?'flesh':d.kd,h=e.r*1.1;
+    if(kd==='ink'){const q=Math.min(1,t/1.2);g.globalAlpha=al*(1-q);g.translate(e.x,e.y);g.scale(1+ek*.5,1-ek*.7);g.translate(-e.x,-e.y)}
+    else if(kd==='stone'){g.translate(e.x,e.y);g.rotate(d.side*ek*.3);g.scale(1+ek*.3,1-ek*.62);g.translate(-e.x,-e.y)}
+    else if(kd==='bug'){g.translate(e.x,e.y-h);g.scale(1,1-2*ek);g.translate(-e.x,-(e.y-h))}
+    else{g.translate(e.x,e.y);g.rotate(d.side*1.5708*(ek+bo));g.translate(-e.x,-e.y)}
+    const el=e.elite,en=e.enr;e.elite=0;e.enr=0;e._lt=T;e.st='dead';e.vx=e.vy=0;e.flash=0;e.hk=0;
+    const cbb=cbFor(e),sid=!cbb&&sprEnemyId(e),ss=sid&&sprGet(sid);
+    if(cbb)drawCastBoss(e);else if(ss)drawEnemySpr(e,ss);else drawWaiting(e);
+    e.elite=el;e.enr=en;g.restore()}
+  B.dead=D.filter(d=>now-d.t0<d.hold+.8)}
 const STREAK=[[50,'Annihilation'],[30,'Carnage'],[15,'Massacre'],[6,'Slaughter']];
 const streakName=n=>{for(const s of STREAK)if(n>=s[0])return s[1];return ''};
 function streakEnd(){const n=B.st||0;if(n>=6){const xp=Math.round(n*n*.35*tierMul(B.q.tier).xp);B.xp+=xp;addNum(B.p.x,B.p.y-96,streakName(n)+' ×'+n+'  +'+xp+' XP','#ffd27a',1);au.sfx('streak')}B.st=0}
@@ -127,8 +172,10 @@ function drawBattle(){
     g.restore()}
   try{B.S.drawUnder(g)}catch(e){if(warned++<5)console.warn(e)}
   tryDraw(rlDrawUnder);tryDraw(asxDrawUnder);
+  // blood on the ground, then the dead, under everyone still standing
+  tryDraw(drawSplats);tryDraw(()=>drawDead(inView));
   // entities sorted by y
-  const ents=B.en.filter(e=>(e.hp>0||(e.boss&&B.ended))&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);ents.sort((a,b)=>a.y-b.y);
+  const ents=B.en.filter(e=>e.hp>0&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);ents.sort((a,b)=>a.y-b.y);
   for(const e of ents){
     if(e===B.p){drawPlayer();continue}
     if(e===B.helper){const h=e;g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(h.x,h.y,15,6,0,0,6.283);g.fill();if(!drawCastAlly(h.id,h,0))drawAllyBody(h.id,h,0);continue}
@@ -161,6 +208,7 @@ function drawBattle(){
     else if(f.k==='tx'){const t=ASC.fxTex&&ASC.fxTex(f.n,f.col);if(t){const k=1-f.l/f.m,e=1-Math.pow(1-k,3),sz=f.s0+(f.s1-f.s0)*e,al=f.a*(k<.12?k/.12:1-(k-.12)/.88);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,al);g.translate(f.x,f.y);g.rotate(f.rot+f.vr*(f.m-f.l));g.drawImage(t,-sz/2,-sz*f.sy/2,sz,sz*f.sy);g.restore()}}
     else if(f.k==='sa'){const t=f.m+f.dl-f.l-f.dl;if(t>=0){const q=Math.min(1,t/f.m),n=f.f1-f.f0+1,fr=f.f0+Math.min(n-1,Math.floor(q*n)),x=f.on?f.on.x+f.x:f.x+f.vx*t,y=f.on?f.on.y+f.y:f.y+f.vy*t,sc=f.sc*(1+f.gs*q),al=f.a*(f.fi&&q<f.fi?q/f.fi:1)*(q>1-f.fo?(1-q)/f.fo:1);if(f.sy!==1){g.save();g.translate(x,y);g.scale(1,f.sy);vfxDraw(f.s,0,fr,0,0,f.rot+f.vr*t,sc,al,f.flip);g.restore()}else vfxDraw(f.s,0,fr,x,y,f.rot+f.vr*t,sc,al,f.flip)}}
     else if(f.k==='cr'){if(ASC.crisp)ASC.crisp.draw(g,f)}
+    else if(f.k==='bl'){const sp=Math.hypot(f.vx,f.vy),ln=Math.min(14,1+sp*.018)*f.s*.35;g.globalAlpha=Math.min(1,a*3);g.fillStyle=f.col;g.save();g.translate(f.x,f.y);g.rotate(Math.atan2(f.vy,f.vx));g.beginPath();g.ellipse(0,0,f.s*.55+ln,f.s*.5,0,0,6.283);g.fill();g.restore()}
     else if(f.k==='arc'){g.globalAlpha=a;g.strokeStyle=f.col;g.lineWidth=5;g.beginPath();g.arc(f.x,f.y,f.r,f.a-1,f.a+1);g.stroke()}
     else if(f.k==='beam'){g.save();g.globalAlpha=a;g.translate(f.x,f.y);g.rotate(f.a);g.fillStyle=f.col;g.fillRect(0,-f.w/2,f.len,f.w);g.fillStyle='#fff';g.fillRect(0,-f.w/6,f.len,f.w/3);g.restore()}}
   g.globalAlpha=1;

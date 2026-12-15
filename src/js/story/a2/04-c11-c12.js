@@ -140,8 +140,8 @@
   {battle:{id:'c11b3', name:'Reference Mass No. 4', area:'archive', tier:8, mission:'boss', boss:'a2_reference',
     tip:'Boss! An ancient test machine built for Rank A fighters. Beat it.'}},
   {music:'tense'},
-  ["nar","It sits back down. Slowly. Like an old uncle at the end of a wedding. Steam hisses from its joints."],
-  ["nar","Varga reads the dial in its eye. She reads it twice."],
+  ["nar","It comes apart all at once. Plates crash down, a dial rolls across the floor, and the boiler in its chest splits with a scream of steam. The last of its light drains out through the cracks. It's done."],
+  ["nar","Varga picks the eye dial out of the wreck and reads it. She reads it twice."],
   ["me","What does it say?"],
   ["varga","Something your papers will never say. And I'm not repeating it in a building with walls."],
   ["varga","Your papers say E-minus. They always will. I'd swear in court they're real."],
@@ -174,7 +174,7 @@
   ["isolde","Yes. You are."],
   ["log","Varga asked if I was tested honestly. I said yes. She believes me. That scared her."],
   ["log","Secret testing room under the Registry. They used to re-test EVERYONE every year. Ranks went up. It stopped the year the fraud law passed. Last name: Edda Thray."],
-  ["log","Beat Test Machine No. 4. Varga won't say my number. Thursday: break into the sealed files. Isolde, Varga, me."]
+  ["log","Smashed Test Machine No. 4 to scrap. Varga won't say my number. Thursday: break into the sealed files. Isolde, Varga, me."]
   ]},
 /* ===================================================== C12 */
 { id:'c12', act:2, title:'The Archive', req:17,

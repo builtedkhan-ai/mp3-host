@@ -133,7 +133,7 @@
   ],
 
   pits:[
-    { id:'p3', name:'Tannery Yard — Unmasked', req:30, entry:0,
+    { id:'p3', name:'Tannery Yard — Unmasked', req:30, entry:0, minCh:24,
       intro:[
         {bg:'pit'},{music:'tourney'},{L:'me',R:'isolde'},
         ['nar',"The Pit is flooded, so the fights have moved up into the tannery yard. A rope ring on the street. Benches from the church. Daylight, which nobody here is used to fighting in."],
@@ -154,7 +154,7 @@
         {R:'odile'},
         ['nar',"Odile counts the money on an upside-down barrel, twice, writes it in her ledger, and underlines it."],
         ['odile','Three barges and half a wall. Half a wall\'s better than none. You can lean on half a wall.'],
-        ['log','Fought in the tannery yard. No sack. Everyone watching. Hask hit me twice. Gant hit me more. Isolde counted. Odile has three barges.']
+        ['log','Fought in the tannery yard. No masks. Everyone watching. Hask, Liesl and Gant didn\'t walk out. Isolde counted. Odile has three barges.']
       ],
       rounds:[
         { opp:'a3_pit_hask', boss:'a3_px_hask',
@@ -165,8 +165,8 @@
             ['a3_pit_hask','She thinks I go to a darts club on Fridays. She\'s about to have a lot of questions.']
           ],
           win:[
-            ['a3_pit_hask','Ribs again. Same two. You\'ve got a favourite.'],
-            ['nar',"In the front row, Mrs Dunmore has her hand over her mouth. Then she takes it away, and she's laughing, and Hask looks more scared of that than anything in the ring."]
+            ['a3_pit_hask','Ribs again. Same two. You\'ve got a...'],
+            ['nar',"He goes down face first on the cobbles and doesn't get up. In the front row, Mrs Dunmore has her hand over her mouth. She doesn't take it away."]
           ]},
         { opp:'a3_pit_liesl', boss:'a3_px_liesl',
           taunt:[
@@ -176,9 +176,9 @@
             ['a3_pit_liesl','A Registry clerk\'s. He came to watch the card. He\'s on the third bench. He hasn\'t noticed. I\'m wearing it.']
           ],
           win:[
+            ['nar',"Her staff snaps in two. She falls back into the rope and slides down it."],
             ['a3_pit_liesl','Fine. Fine. Good. You can have the hat.'],
-            ['me','I don\'t want the hat.'],
-            ['a3_pit_liesl','Nobody ever wants the hat. That\'s why I have to keep taking them.']
+            ['nar',"The stolen hat tips down over her eyes. She doesn't push it back up. Nobody takes it off her when they carry her out."]
           ]},
         { opp:'a3_pit_gant', boss:'a3_px_gant',
           taunt:[
@@ -188,8 +188,9 @@
             ['a3_pit_gant','I do. You never caught one. Let\'s see if you can now.']
           ],
           win:[
-            ['nar',"Gant lowers his bow and sits on a creaky church bench, eyes shut, catching his breath."],
-            ['a3_pit_gant','Caught them all. Every one. Your mother would have been pleased. Don\'t tell her I said that, she\'ll say I\'m being sentimental.']
+            ['nar',"Gant's bowstring snaps. The last shot takes him off his feet and drops him across a creaky church bench."],
+            ['a3_pit_gant','Caught them all. Every one. Your mother would have been pleased.'],
+            ['nar',"His eyes stay open, looking up at the street lamps he lit for fifty-one years. Somebody else lights them that night."]
           ]},
         { opp:'isolde', boss:'a3_px_tally',
           taunt:[

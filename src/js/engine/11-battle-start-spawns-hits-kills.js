@@ -206,7 +206,7 @@ const CX_SLOT={focus:'Focus',gloves:'Gloves',coat:'Coat',hood:'Hood',boots:'Boot
 function cxDrop(x){if(!cxOn()||ASC.cx.off)return false;try{const L=ASC.loot;ASC.cx.drop({r:x.r,name:L.name(x),col:L.col(x),icon:ASC.gi&&ASC.gi.p2d?ASC.gi.p2d(x):null,line:(CX_SLOT[x.s]||'Gear')+(x.lv?' · level '+x.lv:'')});return true}catch(err){console.warn('cx',err);return false}}
 function cxFinish(e){try{const k=camK(),sx=W/2+(e.x-B.cam.x)*k,sy=H/2+(e.y-(e.r||30)*.8-B.cam.y)*k;
   const s=document.createElement('canvas');s.width=cv.width;s.height=cv.height;s.getContext('2d').drawImage(cv,0,0);
-  ASC.cx.finisher({snap:s,sx,sy,name:fillN(e.d&&e.d.name||'Boss'),title:e.d&&e.d.title?fillN(e.d.title):'',col:(e.d&&e.d.bul)||'#ff5a3a',id:e.type||(e.d&&e.d.name)})}catch(err){console.warn('cx',err)}}
+  ASC.cx.finisher({snap:s,sx,sy,name:fillN(e.d&&e.d.name||'Boss'),title:e.d&&e.d.title?fillN(e.d.title):'',col:(e.d&&e.d.bul)||'#ff5a3a',id:e.type||(e.d&&e.d.name),slain:!(e.d&&e.d.lives),blood:DCOL[deathKind(e)]})}catch(err){console.warn('cx',err)}}
 function dropFx(e,x){const L=ASC.loot,col=L.col(x),cmp=L.compare(x,P),up=cmp&&!cmp.worn&&cmp.d>0&&x.r>=2;
   B.lootFx.push({x:e.x+rnd(-10,10),y:e.y-6,col,r:x.r,l:x.r>=6?6:x.r>=4?4.2:x.r>=3?3.2:2.4,m:x.r>=6?6:x.r>=4?4.2:x.r>=3?3.2:2.4,t:(up?'▲ ':'')+L.name(x),beam:x.r>=3,up,t0:B.t,it:x});
   if(x.r>=4)bkLoot(x);
@@ -230,7 +230,7 @@ function kill(e){
   if(e.aff&&e.aff.includes('splitter')&&!B.ended)for(let i=0;i<2;i++){const m=spawnPlain(e.type,e.tier,e.x+(i?30:-30),e.y+rnd(-10,10),.05);if(m){m.hp*=.8;m.max=m.hp;m.xp*=.4;m.gold*=.3;m.s*=.85;m.r*=.85}}
   if(e.aff&&e.aff.includes('spiteful')&&!B.ended){shoot(e.x,e.y-e.r,Math.atan2(B.p.y-20-e.y,B.p.x-e.x),115,e.dmg*1.3,'#c9a8ff',{r:12,home:2.4,l:5,ghost:1});puff(e.x,e.y-e.r,'#c9a8ff',14)}
   if(e.aff&&e.aff.includes('gilded')){puff(e.x,e.y-e.r,'#ffd86a',24);fxT(e.x,e.y-e.r,'star_06','#ffd86a',30,120,.5,.9)}
-  e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);onKillFeel(e);au.sfx('enemyDie');
+  e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);tryDraw(()=>deathFx(e));onKillFeel(e);au.sfx('enemyDie');
   B.kills++;hk('kill',e);rlOnKill(e);asxOnKill(e);guOnKill(e);kitKill(e);bkKill();if(B.witness&&!B.seen){const q=B.t-(B._lk||-9)<1;B._lk=B.t;suspAdd(q?6:3)}if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
   if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a'});
   if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):(!ASC.loot.TAB[e.type]&&EN[e.type]&&EN[e.type].draw)||e.type;

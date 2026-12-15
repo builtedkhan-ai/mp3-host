@@ -107,7 +107,7 @@ jobs:[
     ],
     outro:[
       {L:'me',R:'ama'},
-      ["nar","When it goes, it goes slowly, like someone sitting down after a long day. The water lies flat. Ama puts her hand in, and her light sinks into the dark."],
+      ["nar","When it dies, it screams like a kettle and tears apart into cold spray. The water falls flat and stays flat. Ama puts her hand in, and her light sinks into the dark."],
       ["ama","Crack's closed. Small one. We get small ones every month now, all over the docks. They used to be once a year."],
       ["me","Hollis says the same."],
       ["ama","Then Hollis and I agree, so something is very wrong. Here. And stop working nights. You've got the hands of a sixty-year-old soldier."]
@@ -158,9 +158,9 @@ pits:[
     intro:[
       {bg:'pit'},{L:'me',R:'isolde'},
       ["nar","Thursdays are her night. No free-for-alls, no silly fights, no Rook doing his announcer voice. Four ranked fights, and the last one is the Tally."],
-      ["isolde","Entry costs forty. It doesn't go to the house. It goes in a tin for whoever gets hurt worst. That's usually the winner."],
-      ["me","Why is it usually the winner?"],
-      ["isolde","Because they had to fight four times. Mask on. Nobody here knows your name, and nobody wants to."],
+      ["isolde","Entry costs forty. It doesn't go to the house. It goes in a tin for the families of the ones who don't walk out."],
+      ["me","How many don't walk out?"],
+      ["isolde","Three, most Thursdays. Thursdays go to the end. Mask on. Nobody here knows your name, and nobody wants to."],
       ["nar","The crowd is smaller than Friday's, older and quieter. People who came to watch skill. A few have notebooks."]
     ],
     outro:[
@@ -169,7 +169,7 @@ pits:[
       ["isolde","That's the league. You can come back. You're ranked now. People will come on Thursdays to see you."],
       ["me","Is that bad?"],
       ["isolde","It's rent. Rent isn't good or bad. Hide the prize money somewhere your mom won't find it. She's found everything else."],
-      ["log","Thursday League. Kettle, Saint Anselm, the Lamplighter, the Tally. Money in my boot. Then the tin. Then my boot again."]
+      ["log","Thursday League. Kettle, Saint Anselm and the Lamplighter didn't walk out. Then the Tally. The tin went to their families. The rest is in my boot."]
     ],
     rounds:[
       { opp:'a2_kettle', boss:'a2_kettle_b',
@@ -181,7 +181,9 @@ pits:[
           ["a2_kettle","Everything's a guess under a hood. That's why I wear one. Mind the steam."]
         ],
         win:[
-          ["a2_kettle","Good. Good. I won't tell anyone. Tell whoever does your washing the blue starch is better. They won't listen. Nobody listens to Kettle."]
+          ["nar","Kettle goes down in a cloud of her own steam. When it clears, she's on her back and her apron is red."],
+          ["a2_kettle","Good. Good. Tell whoever does your washing... the blue starch is better. Nobody listens to Kettle."],
+          ["nar","Her hood falls back. Twenty years at the Canal Street laundry, and that's the last thing she says."]
         ] },
       { opp:'a2_anselm', boss:'a2_anselm_b',
         taunt:[
@@ -192,7 +194,9 @@ pits:[
           ["nar","He prayed twice."]
         ],
         win:[
-          ["a2_anselm","Usually. I said usually. Good lad. I'll pray for you. It doesn't help, but it's free."]
+          ["nar","Saint Anselm's spear snaps under him as he falls. He lands hard and doesn't try to get up."],
+          ["a2_anselm","Usually. I said usually. Good lad. I'll pray for..."],
+          ["nar","He doesn't finish the prayer."]
         ] },
       { opp:'a2_lamp', boss:'a2_lamp_b',
         taunt:[
@@ -202,7 +206,8 @@ pits:[
           ["nar","She pulls back an arrow that isn't there, until suddenly it is. She raises the bow, and every lamp around the pit dims at once."]
         ],
         win:[
-          ["nar","She lowers the bow. The lamps come back on. She touches two fingers to her hood, maybe a salute, and climbs out of the pit without a word."]
+          ["nar","She falls without a sound. Every lamp around the pit goes out at once. When they come back on, she's lying still in the sand with her bow across her chest."],
+          ["nar","Nobody pulls back her hood. Nobody wants to know."]
         ] },
       { opp:'isolde', boss:'a2_tally_b',
         taunt:[

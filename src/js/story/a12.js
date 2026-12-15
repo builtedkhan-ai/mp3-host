@@ -63,6 +63,7 @@
 ]
 },
 "a13_vask_b": {
+"lives": true,
 "name": "Admiral Vask",
 "title": "Weighed: Gold · Never retreated",
 "draw": "person",
@@ -3095,7 +3096,7 @@
 },
 [
 "nar",
-"When the commodore goes down, the last fourteen ships stop. The officers look at the flagship, at the iron crews on every rail, at the broken Taker. One by one, they lower their sails."
+"The commodore dies on his own deck, crushed under the broken Taker he was swinging as a weapon. The last fourteen ships stop. The officers look at the flagship, at the iron crews on every rail, at the body under the iron. One by one, they lower their sails."
 ],
 [
 "nar",

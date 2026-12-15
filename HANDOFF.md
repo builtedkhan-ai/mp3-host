@@ -32,6 +32,7 @@ Written Dec 15, 2026, against `main` at commit `fb18d99`. Everything marked **[c
 - Z wants ONE summary when a batch of work finishes, not many small updates.
 - Z said "surprise me": if you have a cool idea for the game, start it and tell Z afterwards.
 - The saga is 5 parts. Chapter 100 ends Part 1.
+- **Beaten foes die.** Z (Dec 16): "when I beat bosses or characters they NEED to die a brutal death not 'sitting in the middle' etc unless they are important characters." And: "Characters need to die... this isn't some sunshine and rainbow game where characters get knocked down and back up." So every minor boss or named foe dies on screen and stays dead; no surrendering, sitting down, walking off or swimming away after a fight. Important story characters' fates follow the story. Part 2 must follow this too. Deaths are permanent: no knocked-down-and-back-up revivals.
 
 ## 4. Repo map **[checked]**
 
@@ -109,7 +110,7 @@ Each `src/js/story/aN.js` calls `A.parts.push({...})`. In a4/a5 and later parts 
   - `{title}` title card, `{push}`, `{pop}`, `{set}`, `{add}`, `{knows}`, `{gain}`, `{growth}`, `{cine}`, `{battle:cfg}`.
   - `{ask:...}`, `{choice:[{t, set, add, note, need, steps}]}`, `{if, then, else}`.
 - `compile(steps)` in `engine/09-script-scenes-cine.js` turns these into ops; the player runs them in `playScript`.
-- Boss entries: `{name,title,draw,hp,dmg,spd,r,s,col,bul,pat:[moves],cast}`. Moves seen: lunge, rain, summon:X, beam, spiral, slam, chase, ring, teleport, fan.
+- Boss entries: `{name,title,draw,hp,dmg,spd,r,s,col,bul,pat:[moves],cast}`. Add `lives:true` (JSON: `"lives": true`) to a boss who is an important story character and survives that fight (23 in Part 1). Every boss WITHOUT it dies: the after-fight lines must say so, the in-battle body falls and bleeds, the finisher stamps SLAIN instead of FALLEN, the Journal says "Slain", and the dead never show up later in the story. A foe counts as important if it appears or matters later. Pits: a card you've already won replays with strangers fighting under the dead fighters' names (`pitRe` in `engine/10-growth-flows.js`); jobs only play their outro once. Pit p3 opens after chapter 24 (`minCh:24`) because its fighters appear alive up to then. Moves seen: lunge, rain, summon:X, beam, spiral, slam, chase, ring, teleport, fan.
 - Chapter level need: `chReq` in `engine/01-setup-save-ui.js`. From the 37th chapter on it is at least `min(100, 50 + round((i-35)*0.8))`.
 - Canon notes for chapters 37-100: `/mnt/project-files/notes/story-bible-act7.md` (project files, not in the repo; copy it in if the other Claude has no access).
 - Part 2 (chapters 101-200, "Balance Owing") is planned in `notes/part2-plan.md`. Z has NOT approved writing it yet.
@@ -140,6 +141,9 @@ Ren picks a starting knack (blade, aegis, comet; `kit`). Power grows with tier a
 ### Combat feel
 `hitFeel()`, `kick()`, `dropFx()` in `engine/11-battle-start-spawns-hits-kills.js`: trauma shake, kick, screen flash. Hit sounds are CC0 packs from OpenGameArt. kenney.nl downloads are blocked from the cloud sandbox; OpenGameArt works.
 
+### Deaths **[checked]**
+`deathFx()`, `drawDead()`, `drawSplats()` and `bloodTick()` in `engine/14-battle-drawing.js` (called from `kill()` in engine/11). Every killed foe leaves a body that falls and darkens: people and beasts topple over and bleed red, spiders/slimes/bats flip and leak dark green, wraiths melt into ink, golems and machines slump into dust. Blood drops fly, land and leave splats (cap 80, fade after ~12 s); bodies fade after ~3 s (bosses stay). Bosses with `lives:true` are knocked flat with no blood. The finisher in `cinema.js` (`finisher`/`drawFin`/`finBlood`) stamps SLAIN in red with blood bursting out of the cut for bosses without `lives`. Colours by body type: `DK`/`DCOL`.
+
 ### Difficulty
 Settings-style modifiers exist for endgame runs (swarm, brutal +40% damage, ironhide +50% health, hasty, elite, dark). An adaptive system `ADX` ("Harder from here" / "Easing off") adjusts waves. The separate "Brutal difficulty rework" is a WIP branch (section 11).
 
@@ -153,7 +157,7 @@ Settings-style modifiers exist for endgame runs (swarm, brutal +40% damage, iron
 ### Cinematics
 Done: skill cinematic (`cine`), and five cutscene moments in `src/js/cinema.js` (live Dec 15, 2026):
 1. **Mythical / Unmeasured drop**: falling star, gauge ring (Unmeasured breaks it), item icon and name. Fires from `dropFx` (engine/11) for rank 5+ drops.
-2. **Boss finisher**: the screen splits along a white cut, "FALLEN", boss name and title. Fires from `kill()` for story bosses; the win screen waits for it.
+2. **Boss finisher**: the screen splits along a white cut, "SLAIN" with blood out of the cut (or "FALLEN" for `lives:true` bosses), boss name and title. Fires from `kill()` for story bosses; the win screen waits for it.
 3. **Act title cards**: ink-wipe of the act's place, big act numeral and name. Fires in `startChapter` when a chapter starts a new act.
 4. **Low health**: grey-out, heartbeat red edges and cracks under 30% health. VISUAL ONLY, no stat change. Drawn inside the battle canvas.
 5. **Comic panels**: painted 3-panel pages, from a story step `{"panel":[{bg,who,side,cap,say,fx}, ...]}` (now in a9 Iron Row, a10 Marrow Counts, a15 Present).

@@ -192,8 +192,17 @@ function startPit(i){
   const t=PITS[i];if(!t)return;
   if(P.gold<(t.entry||0)){toast('Not enough coin');return}
   P.gold-=t.entry||0;save();
-  playScript(t.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(t,0)});
+  const tt=P.pw[t.id]?pitRe(t):t;
+  playScript(tt.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(tt,0)});
 }
+/* a card you've already won: the fighters you killed stay dead, so strangers fight under their names */
+function pitRe(t){const nm=r=>fillN((r.opp&&CAST[r.opp]?CAST[r.opp].name:(BOSS[r.boss]||{}).name)||'Someone');
+  return Object.assign({},t,{
+    intro:[{bg:'pit'},{L:'me',R:null},['nar',"Same card, new faces. Down here the dead don't keep their names. Somebody new picks each one up and fights under it."]],
+    rounds:(t.rounds||[]).map(r=>{if((BOSS[r.boss]||{}).lives)return r;const n=nm(r);
+      return Object.assign({},r,{taunt:[{L:'me',R:null},['nar',n+" is dead. Tonight a stranger fights under the name. The crowd chants it anyway."]],
+        win:[['nar',"The new "+n+" goes down and doesn't get up. They drag the body out the back before the next bout."]]})}),
+    outro:[{L:'me',R:null},['nar',"The purse is smaller than the first night. The crowd is louder."]]})}
 function bracket(t,ri){
   SC=null;setMode('hub');refreshHub();
   const rs=t.rounds||[];

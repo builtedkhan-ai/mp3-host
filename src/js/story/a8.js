@@ -62,6 +62,7 @@
 },
 "bosses": {
 "a8_wake": {
+"lives": true,
 "name": "The Wake",
 "title": "Something on a chain, following the ship",
 "draw": "drake",
@@ -82,6 +83,7 @@
 ]
 },
 "a8_ossery_b": {
+"lives": true,
 "name": "Thane Ossery",
 "title": "The Counterweight · Never lost a Weighing",
 "draw": "person",
@@ -123,6 +125,7 @@
 ]
 },
 "a8_corvo_b": {
+"lives": true,
 "name": "Mate Corvo",
 "title": "Weighed: Iron · Nothing to lose",
 "draw": "person",
@@ -164,6 +167,7 @@
 ]
 },
 "a8_deepling": {
+"lives": true,
 "name": "The Deepling",
 "title": "A small piece of something very big",
 "draw": "wraith",

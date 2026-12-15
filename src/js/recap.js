@@ -117,7 +117,7 @@ c86:"The Deep hit the wall from a hundred miles away, and every seam opened at o
 c87:"On Orrel's black ship, {N} fought their own stolen light, shaped like {N}. It knew every move, but not the sparks people gave. Calder has gone dark. Iron Row's lamps are still lit.",
 c88:"Iron Row is a fortress now. Seren cut her own hair with a sword. With Seren and Sabe, {N} held the top of Shaft Forty, and the last of Orrel's gold broke.",
 c89:"Sabe asked Iron Row: who here has ever been asked? Nobody had. So she asked. Forty thousand people each gave {N} a spark, all night. And Orrel is emptying the Deep into herself.",
-c90:"Ships came from home. Quill set up a Giving Table on Iron Row, and the line went round the cliff. The Gold Council came down to take the Row back, and lost.",
+c90:"Ships came from home. Quill set up a Giving Table on Iron Row, and the line went round the cliff. The Gold Council came down to take the Row back, and died on their own steps.",
 c91:"Down Shaft Forty again. Marrow's light is still pressed into the rock at step 912. {N} beat the Stair Wyrm there. Hanne says the Deep has one day left.",
 c92:"The glass floor is smashed, and Orrel floats in a waterfall of light, filling up. 'Asking doesn't scale.' {N} beat her once, and she dropped into the Deep. The backlash broke Dad's leg.",
 c93:"Dad stayed at the edge as a lamp, where everyone can see him. {N} held the lamp line against the Dark Tide, then went down under the waterfall. Look up, see Dad. That's the way home.",

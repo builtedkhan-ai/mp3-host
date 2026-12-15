@@ -146,6 +146,7 @@
 "cast": "a3_mirror"
 },
 "a10_seren_b": {
+"lives": true,
 "name": "Seren Gald",
 "title": "Weighed: Gold · Has never lost",
 "draw": "person",
@@ -188,6 +189,7 @@
 ]
 },
 "a10_seren_c": {
+"lives": true,
 "name": "Seren Gald",
 "title": "Weighed: Gold · Second time",
 "draw": "person",

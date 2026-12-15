@@ -87,6 +87,7 @@
 ]
 },
 "a15_orrel1": {
+"lives": true,
 "name": "Magistra Orrel",
 "title": "Brimming · The Deep is pouring into her",
 "draw": "person",
@@ -131,6 +132,7 @@
 ]
 },
 "a15_orrel2": {
+"lives": true,
 "name": "Orrel, Brimming",
 "title": "Half woman, half Deep",
 "draw": "person",
@@ -409,7 +411,7 @@
 },
 [
 "nar",
-"The Vanguard breaks. Some of the gold run. Some of them sit down where they are and take their weights off and just look at them."
+"The Vanguard breaks. Their captain is dead in the front of the charge, with half the charge dead around him. Some of the gold run. The rest drop to their knees where they are and take their weights off and just look at them."
 ],
 [
 "a10_seren",
@@ -1187,11 +1189,11 @@
 },
 [
 "nar",
-"The Council goes down. Nine old people sitting on the steps in their gold robes, out of breath. Seren kneels in front of the oldest. She takes his gold weight gently off his neck."
+"The Council goes down. Eight of the nine old people are dead on the steps in their gold robes, burned through, their big weights rolling down the stairs. The oldest is still breathing, just. Seren kneels in front of him. She takes his gold weight gently off his neck."
 ],
 [
 "nar",
-"Nobody cheers. Iron Row has come up the nine hundred steps behind them, the first time in four hundred years, and they stand on the top terrace in their grey jackets with their crowbars, looking at the nine old people on the stones. They don't hit them. They don't laugh at them. They just look. It's the worst thing that could happen to the Gold Council. Being looked at."
+"Nobody cheers. Iron Row has come up the nine hundred steps behind them, the first time in four hundred years, and they stand on the top terrace in their grey jackets with their crowbars, looking at the eight dead on the stones and the one still breathing. Nobody laughs. They just look. It's the last thing the Gold Council ever gets. Being looked at."
 ],
 [
 "a10_seren",
@@ -1209,35 +1211,39 @@
 "a10_seren",
 "I know. That's why it took me so long."
 ],
+[
+"nar",
+"He nods, like that's fair. Then he breathes out and doesn't breathe in again. Seren holds his hand until it goes cold."
+],
 {
 "choice": [
 {
-"t": "Let them give at Quill's table.",
+"t": "Lay their weights on Quill's table.",
 "set": {
 "a15_council_give": 1
 },
-"note": "You invited the Gold Council to give at Quill's table. Two of them did.",
+"note": "You had the Gold Council's nine weights laid on Quill's table, for Iron Row to see.",
 "steps": [
 [
 "me",
-"There's a table down there. Blue felt. You can give if you want. Nobody will make you."
+"Take their weights down to Quill's table. All nine. Let the Row see what they wore."
 ],
 [
 "nar",
-"Seven of them stay on the steps. Two get up, slowly, and walk down to Iron Row and join the back of the queue. Nobody makes room for them. Nobody pushes them out either."
+"Seren carries them down herself, nine heavy gold weights on one cord. Quill writes nine names in the Giving Book, the names they had before the gold. Nobody asks him to. He just does it."
 ]
 ]
 },
 {
-"t": "Lock them in the Weighing House.",
+"t": "Lock their weights in the Weighing House.",
 "set": {
 "a15_council_lock": 1
 },
-"note": "You locked the Gold Council in their own Weighing House until it's over.",
+"note": "You had the Gold Council's weights locked in their own Weighing House, with their scales.",
 "steps": [
 [
 "me",
-"Lock them in the Weighing House. Until it's over. They can look at their scales."
+"Lock their weights in the Weighing House. With their scales. They can stay with what they loved."
 ],
 [
 "a10_seren",
@@ -1279,7 +1285,7 @@
 ],
 [
 "log",
-"The Gold Council came down to take the Row back. Seren talked first. Then we beat them. She took her old teacher's weight off gently."
+"The Gold Council came down to take the Row back. Seren talked first. Then they died on their own steps. She held her old teacher's hand till it went cold."
 ]
 ]
 },

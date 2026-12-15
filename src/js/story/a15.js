@@ -4,6 +4,7 @@
 "cast": {},
 "bosses": {
 "a16_hollow": {
+"lives": true,
 "name": "The Hollow",
 "title": "What is left after taking",
 "draw": "wraith",
@@ -25,6 +26,7 @@
 ]
 },
 "a16_maw": {
+"lives": true,
 "name": "The Hollow Maw",
 "title": "It came up every shaft at once",
 "draw": "drake",
@@ -111,6 +113,7 @@
 ]
 },
 "a16_seren": {
+"lives": true,
 "name": "Seren, Visiting",
 "title": "A friendly fight. She does not do friendly.",
 "draw": "person",

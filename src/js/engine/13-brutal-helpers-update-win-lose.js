@@ -167,7 +167,7 @@ function updateBattle(rdt){
   hudUpdate();
 }
 function updateFx(dt){
-  for(const f of B.fx){f.l-=dt;if(f.k==='c'){f.vy+=900*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=f.vr*dt;if(f.y>f.fy){f.y=f.fy;f.vy*=-.35;f.vx*=.6;f.vr*=.5}}else if(f.k==='w'){f.y-=dt*70}else if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=1-dt*3;f.vy*=1-dt*3}else if(f.k==='ring'){f.r+=(f.R-f.r)*Math.min(1,dt*12)}}
+  for(const f of B.fx){f.l-=dt;if(f.k==='c'){f.vy+=900*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=f.vr*dt;if(f.y>f.fy){f.y=f.fy;f.vy*=-.35;f.vx*=.6;f.vr*=.5}}else if(f.k==='w'){f.y-=dt*70}else if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=1-dt*3;f.vy*=1-dt*3}else if(f.k==='ring'){f.r+=(f.R-f.r)*Math.min(1,dt*12)}else if(f.k==='bl')bloodTick(f,dt)}
   B.fx=B.fx.filter(f=>f.l>0);
   for(const n of B.num){n.l-=dt;n.y-=dt*50}B.num=B.num.filter(n=>n.l>0);
   if(B.lootFx.length){for(const f of B.lootFx)f.l-=dt;B.lootFx=B.lootFx.filter(f=>f.l>0)}

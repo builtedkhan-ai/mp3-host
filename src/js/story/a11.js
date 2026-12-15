@@ -1344,7 +1344,7 @@
 },
 [
 "nar",
-"The Weigher goes down. Under the hood, nobody special. A tired face. A gold weight with a number scratched into it instead of a name."
+"The Weigher goes down hard on the Hall steps, and the stone under him goes dark and wet. Under the hood, nobody special. A tired face. A gold weight with a number scratched into it instead of a name."
 ],
 [
 "nar",
@@ -1374,7 +1374,7 @@
 },
 [
 "nar",
-"They take the Weigher down to the Watch cells. He sits on the bench very straight. He doesn't look at anyone. Varga sits across from him with her gloves off."
+"They carry the Weigher down to the Watch cells. He won't last till morning, and he knows it. He lies on the bench very straight. He doesn't look at anyone. Varga sits beside him with her gloves off."
 ],
 [
 "varga",
@@ -1420,7 +1420,7 @@
 "choice": [
 {
 "t": "\"Pick one.\"",
-"note": "You told the Weigher to pick his own name. He chose 'Tuesday', after the Giving Table.",
+"note": "You told the dying Weigher to pick his own name. He chose 'Tuesday', after the Giving Table. It's on his stone.",
 "steps": [
 [
 "me",
@@ -1441,7 +1441,7 @@
 },
 {
 "t": "\"Ask Quill. He's good with names.\"",
-"note": "You sent for Quill to help the Weigher choose a name. They argued about spelling for an hour.",
+"note": "You sent for Quill to help the dying Weigher choose a name. It's on his stone.",
 "steps": [
 [
 "me",
@@ -1449,7 +1449,7 @@
 ],
 [
 "nar",
-"Quill comes down to the cells with his pen and a clean page. He and the Weigher argue about spelling for an hour. In the end, the Weigher is called Anders. It was Quill's father's name. Quill doesn't explain why he offered it."
+"Quill comes down to the cells with his pen and a clean page. He and the Weigher argue about spelling for as long as the Weigher has breath. In the end, the Weigher is called Anders. It was Quill's father's name. Quill doesn't explain why he offered it."
 ]
 ],
 "set": {
@@ -1464,19 +1464,19 @@
 },
 [
 "nar",
-"Outside the cell, Varga leans against the wall with her eyes closed. She looks very tired. She always does after reading someone."
+"He dies before the lamp burns down, with his new name the last thing he said. Outside the cell, Varga leans against the wall with her eyes closed. She looks very tired. She always does after reading someone."
 ],
 [
 "varga",
-"Forty-one isn't a bad man. He's not anything. They took everything out of him except the orders. There's a little boy in there, somewhere, a long way down, who used to like boats. That's all I could find. Boats."
+"Forty-one wasn't a bad man. He wasn't anything. They took everything out of him except the orders. There was a little boy in there, a long way down, who used to like boats. That's all I could find. Boats."
 ],
 [
 "me",
-"Can he come back? From that?"
+"Could he have come back? From that?"
 ],
 [
 "varga",
-"Mosse did. Lights his lamps with matches now. People come back from all sorts of things. It just takes somebody to ask them a question nobody's asked in a long time."
+"Mosse did. Lights his lamps with matches now. People come back from all sorts of things. It just takes somebody to ask them a question in time. Nobody asked him in time."
 ],
 {
 "L": "me",
@@ -1518,7 +1518,7 @@
 ],
 [
 "log",
-"Orrel's agent, the Weigher, rewired them. Beat him. Grell broke his own lamp with a hammer. 'That's the difference. I finally get it.'"
+"Orrel's agent, the Weigher, rewired them. Killed him. Grell broke his own lamp with a hammer. 'That's the difference. I finally get it.'"
 ]
 ]
 },

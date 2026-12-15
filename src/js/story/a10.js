@@ -2453,7 +2453,7 @@
 },
 [
 "nar",
-"When the Gilded captain falls, the rest of the Guard stops. They look at each other. Gold, looking at iron, looking at gold."
+"The Gilded captain goes down with a hole burned clean through the gold chest plate, and doesn't move again. The rest of the Guard stops. They look at each other. Gold, looking at iron, looking at gold."
 ],
 [
 "nar",
@@ -3579,15 +3579,15 @@
 },
 [
 "nar",
-"{N} doesn't kill the Hunter. At the end, he breaks its chain. It goes still in the water. Then it turns away from the ships and swims down. Toward the Deep. Free."
+"At the end, {N} breaks its chain. For a second the Hunter goes still in the water. Then it turns, mad with pain, and comes back up at the ships. {N} meets it at the rail. The last shot goes in through its open mouth. The light inside it goes out all at once, and it rolls over and sinks, trailing gold like blood."
 ],
 [
 "a8_lio",
-"You let it go."
+"You had to."
 ],
 [
 "me",
-"It wasn't hunting us. It was being dragged."
+"It wasn't hunting us. It was being dragged. Too long. It didn't know how to stop."
 ],
 [
 "a8_lio",
@@ -3595,11 +3595,11 @@
 ],
 [
 "a8_lio",
-"Do you think it knows it's free? Do you think it understands?"
+"Do you think it knew? At the end?"
 ],
 [
 "me",
-"I think it's going home. I don't think it has to understand. It just has to go."
+"I think it's going home now. It doesn't have to know. It just has to go."
 ],
 [
 "nar",
@@ -3622,7 +3622,7 @@
 },
 [
 "nar",
-"Hanne sits on the deck with her notebook, looking at the place in the water where the Hunter went down. She's drawn it. Not the fight. The moment after, when it turned toward home."
+"Hanne sits on the deck with her notebook, looking at the place in the water where the Hunter went down. She's drawn it. Not the fight. The moment after, when its light went down toward home."
 ],
 [
 "hanne",
@@ -3781,7 +3781,7 @@
 ],
 [
 "log",
-"Orrel's fleet is coming for the Saltgate. We cut the Hunter loose. Home: the wall has brass Measuring lamps on it again. The Levy started."
+"Orrel's fleet is coming for the Saltgate. We put the Hunter down. Home: the wall has brass Measuring lamps on it again. The Levy started."
 ]
 ]
 }

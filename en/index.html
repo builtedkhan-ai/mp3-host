@@ -8532,7 +8532,7 @@ cast:{
 },
 
 bosses:{
-  a1_deacon:  {name:'Deacon', title:'Dog of the Bonded Yard', draw:'wolf', hp:1150, dmg:19, spd:95, r:30, s:2.0, col:'#5a4636', bul:'#ffd2a0', pat:['chase','lunge','summon:wolf','lunge','fan']},
+  a1_deacon:  { lives:true,name:'Deacon', title:'Dog of the Bonded Yard', draw:'wolf', hp:1150, dmg:19, spd:95, r:30, s:2.0, col:'#5a4636', bul:'#ffd2a0', pat:['chase','lunge','summon:wolf','lunge','fan']},
   a1_tallow:  {name:'The Tallow Man', title:'Culvert Nine', draw:'golem', hp:1400, dmg:21, spd:55, r:36, s:2.4, col:'#e8d8a0', bul:'#ffe9a0', pat:['chase','slam','summon:slime','ring','slam','rain']},
   a1_lamp:    {name:'The Second Lamp', title:'Culvert Nine, again', draw:'mage', hp:1600, dmg:23, spd:70, r:32, s:2.2, col:'#9ad0e0', bul:'#d0f4ff', pat:['teleport','beam','spiral','summon:bat','beam','ring']},
   a1_gannet:  {name:'Gannet', title:'First bout', draw:'person', cast:'a1_pit_gannet', hp:1300, dmg:22, spd:115, r:20, s:1.2, col:'#2a4a5a', bul:'#d8e8f0', pat:['lunge','chase','lunge','fan']},
@@ -9328,7 +9328,7 @@ chapters:[
 ["nar","{N} lets one tiny, slow shot drift across the table. It fizzles against the cookie tin."],
 ["a1_slake","Mote. That's you. A mote is a tiny speck that gets in your eye."],
 ["nar","He writes MOTE on the board. A few people laugh. Not in a mean way. It's a good name. And it's his."],
-["a1_slake","30 a fight, 60 if you win. Don't kill anyone. Hard to run a business with a dead body in it."],
+["a1_slake","60 if you walk out. Fights here go to the end. The loser leaves by the back door, in a sack. That's why the crowd comes."],
 ["a1_slake","First fight: Mote against Gannet. She works the fish docks."],
 {R:"a1_pit_gannet"},
 ["nar","Gannet is lean and sunburnt, with a mask made from a sailcloth bag and a sharpened boat pole."],
@@ -9338,12 +9338,12 @@ chapters:[
 {music:"battle"},
 {battle:{id:"c6b2",name:"Tannery Pit: Mote vs. Gannet",area:"pit",tier:4,mission:"duel",boss:"a1_gannet",waves:[],tip:"Masked fight. Nobody knows your rank here. Stay away from her pole."}},
 {music:"story"},
-["nar","Gannet drops to one knee and raises a flat hand. That means she gives up. The crowd murmurs."],
+["nar","Gannet goes down on one knee. Then she comes up again with the pole, screaming. She doesn't know how to stop."],
+["nar","The last dart goes in under her mask. She drops flat on the wet floor, and the pole clatters away across the ring."],
 {R:"a1_pit_gannet"},
-["a1_pit_gannet","Your shots CURVE."],
-["me","Sometimes."],
-["a1_pit_gannet","Don't 'sometimes' me. I saw it. Now I'll have to think about that on the boat tomorrow."],
-["a1_pit_gannet","Whatever your papers say, Mote, it's a lie. Don't tell me which way. I don't want to know."],
+["a1_pit_gannet","Your shots... CURVE."],
+["nar","That's all she says. Two men take her by the boots and drag her out the back. The crowd is already shouting for the next fight."],
+["think","She would have done the same to me. She said it herself. People talk if you win on a slip."],
 {R:"a1_slake"},
 ["a1_slake","Mote wins. 60. One more fight if he wants it. Someone's been asking for him."],
 ["me","Who?"],
@@ -9359,14 +9359,14 @@ chapters:[
 {music:"boss"},
 {battle:{id:"c6b3",name:"Tannery Pit: Mote vs. The Lamb",area:"pit",tier:4,mission:"duel",boss:"a1_lamb",waves:[],tip:"Last fight. Nobody knows your rank here. Use everything you've got."}},
 {music:"story"},
-["nar","The Lamb sits down in the middle of the ring. Like a guy taking a break on a long walk."],
-["nar","His shirt has thirty or forty little burn marks on it, in neat rows."],
+["nar","The Lamb comes down like a tree. The whole floor shakes."],
+["nar","His clean white shirt has thirty or forty burn holes in it, in neat rows. The last one is right over his heart. The white is going red."],
 {R:"a1_pit_lamb"},
 ["a1_pit_lamb","Oh no. That's my good shirt."],
 ["me","Sorry."],
-["a1_pit_lamb","No, it's fair. You came in with your tiny light and said nothing. That's a warning, if you listen."],
-["nar","{N} tries to give him money for the shirt. The Lamb gently gives it back."],
-["a1_pit_lamb","Buy your mom something. You look like someone who's buying his mom something."],
+["a1_pit_lamb","No, it's fair. You came in with your tiny light and said nothing. That was a warning. I didn't listen."],
+["nar","He breathes out, long and slow, like a man at the end of a long walk. Then he doesn't breathe in."],
+["nar","Slake sends sixty coins to a carpenter's shop for a window. Nobody says whose."],
 ["crowd","Mote. Mote. MOTE."],
 ["nar","Sixty people chanting a joke name like it's a real one. {N} stands in the ring in his two-hole scarf and feels it fill him up like warmth from a stove."],
 {R:"a1_slake"},
@@ -9388,10 +9388,10 @@ chapters:[
 ["nar","A beam of light shoots across the whole canal. So fast the fog is left with a hole in it."],
 ["nar","On the other side, there's a clean hole through a wooden post. And through the brick wall behind it."],
 ["nar","Nobody comes."],
-["log","Pit fights. They named me Mote. Beat Gannet and the Lamb. 160 coins. Rent is covered."],
+["log","Pit fights. They named me Mote. Gannet and the Lamb didn't walk out. 160 coins. Rent is covered."],
 ["log","New mark on my palm. Now my darts aim by themselves. Found a rat I couldn't see."],
 ["log","If I hold it, it charges up and fires a beam. Went through a post AND a brick wall. Calling it Lancet."],
-["log","I owe the Lamb a shirt."],
+["log","The Lamb wanted a new shop window. Slake paid for it out of his share."],
 
 {bg:"hub"},{L:"me",R:"odile"},{music:"hub"},
 ["nar","Friday morning. He gives Odile 90 coins. Rent, tax, and two extra for luck."],
@@ -9526,9 +9526,9 @@ jobs:[
   ["odile","The same. I'd let it fall, except people walk on it. And they're paying a hundred and sixty, which covers my fine, so I'm feeling generous."],
   ["odile","The thieves call their boss Copper Jack. He's huge and patient and good with a crowbar. Be more patient than him."]],
  outro:[{L:"me",R:"odile"},
-  ["nar","Copper Jack sits on the path with his crowbar on his knees, too tired to argue. His crew is in the canal, slowly swimming away."],
+  ["nar","Copper Jack goes over the bridge rail with his crowbar still in his hand. He hits the water and doesn't come up. His crew is in the canal, swimming away as fast as they can."],
   ["nar","Under the bridge is a neat stack of copper sheets, each one numbered in chalk. He was going to sell them back to the city. For extra."],
-  ["odile","Numbered. In order. He keeps better records than the city."],
+  ["odile","Numbered. In order. He kept better records than the city."],
   ["me","Should we tell them?"],
   ["odile","We tell them their bridge is safe and take their money. They can figure out the rest themselves."]]}
 ],
@@ -9549,8 +9549,9 @@ pits:[
     ["me","What's under the inner one?"],
     ["a1_pit_hobb","Me. Very cross."]],
    win:[{L:"me",R:"a1_pit_hobb"},
-    ["nar","Hobb sits on the floor and takes off his outer coat with great dignity, like a man getting home after a long day."],
-    ["a1_pit_hobb","Got past the outer one. Fair. I'll have to think about the inner one."]]},
+    ["nar","The last shot goes through both coats. Hobb looks down at the hole, surprised."],
+    ["a1_pit_hobb","Got past the... inner one. Nobody's ever..."],
+    ["nar","He folds up on the floor inside his two coats and goes still. For a second the room is quiet. Then the betting starts again."]]},
   {opp:'a1_pit_cinder', boss:'a1_cinder',
    taunt:[{L:"me",R:"a1_pit_cinder"},
     ["nar","Cinder is a heat power, rank D. Her day job is standing next to a glass furnace without getting hot. The rest she does here."],
@@ -9558,8 +9559,9 @@ pits:[
     ["me","Does that work, as a threat?"],
     ["a1_pit_cinder","It works better when I've already set fire to something. Give me a minute."]],
    win:[{L:"me",R:"a1_pit_cinder"},
-    ["nar","Cinder sits on the edge of a tub, fanning herself with her mask. One corner of it is smoking."],
-    ["a1_pit_cinder","Your little lights went straight through my heat. Like it wasn't even there. I'm going to go stare at a furnace and feel better about myself."]]},
+    ["nar","Cinder staggers back against a tub. Smoke is coming out of the holes in her jacket."],
+    ["a1_pit_cinder","Your little lights went straight through my heat. Like it wasn't even there."],
+    ["nar","Her heat goes out all at once, like a lamp. She tips back into the tub. The water hisses, then goes still."]]},
   {opp:'a1_pit_pennies', boss:'a1_pennies',
    taunt:[{L:"me",R:"a1_pit_pennies"},
     ["nar","Pennies is small and quick, with coins sewn all over her jacket so you hear her coming. That's the trick. You hear her coming from where she used to be."],
@@ -9567,8 +9569,9 @@ pits:[
     ["me","Who said?"],
     ["a1_pit_pennies","Everyone with a dash notices everyone else's. Mine's better. Let's see."]],
    win:[{L:"me",R:"a1_pit_pennies"},
-    ["nar","Pennies lies on her back in the ring laughing, coins jingling every time she breathes."],
-    ["a1_pit_pennies","Yours leaves a copy. Mine doesn't. That's cheating. I love it. Teach me and I'll deny I asked."]]},
+    ["nar","Pennies lies on her back in the ring, coins jingling every time she takes a wet breath."],
+    ["a1_pit_pennies","Yours leaves a copy. Mine doesn't. That's cheating. I love it."],
+    ["nar","Then the coins stop jingling. Slake cuts them off her jacket before they drag her out. Pit rules."]]},
   {opp:'a1_pit_marl', boss:'a1_marl',
    taunt:[{L:"me",R:"a1_pit_marl"},
     ["nar","Old Marl is at least sixty. Grey beard poking out of a leather mask. A short bow older than the tannery."],
@@ -9576,15 +9579,16 @@ pits:[
     ["me","Have you?"],
     ["a1_pit_marl","Every Tuesday, son. Every Tuesday a bit. Come and see how much."]],
    win:[{L:"me",R:"a1_pit_marl"},
-    ["nar","Old Marl unstrings his bow slowly and carefully, like tucking a kid into bed. Then he looks at {N} for a long time."],
-    ["a1_pit_marl","Eleven years. That's a good run."],
-    ["a1_pit_marl","You'll go to the Friday fights. You'll meet the Tally. When she counts you, count back. She likes that. Nobody ever does."]]}
+    ["nar","Old Marl is on his knees with blood in his grey beard. He unstrings his bow slowly and carefully, like tucking a kid into bed. Then he looks at {N} for a long time."],
+    ["a1_pit_marl","Eleven years. That's a good run. Better than most get down here."],
+    ["a1_pit_marl","You'll go to the Friday fights. You'll meet the Tally. When she counts you, count back. She likes that. Nobody ever does."],
+    ["nar","He lies down next to his bow and shuts his eyes. He doesn't open them again."]]}
  ],
  outro:[{L:"me",R:"a1_slake"},
   ["nar","Slake hands over the biscuit tin. Then he takes it back, dumps the money into {N}'s hands, and keeps the tin. The tin is his."],
   ["a1_slake","Tuesday champion: Mote. I'll write it up. Nobody will believe it, which is the best kind of advertising."],
   ["crowd","Mote. Mote."],
-  ["log","Tuesday fights. Hobb, Cinder, Pennies, Old Marl. Marl said: when she counts, count back."]],
+  ["log","Tuesday fights. Hobb, Cinder, Pennies, Old Marl. None of them walked out. Marl's last words: when she counts, count back."]],
  prize:{gold:400, xp:500, title:'Mote'} }
 ]
 });})();
@@ -9610,7 +9614,7 @@ cast:{
 
 bosses:{
   /* c7 — Isolde in the pit. Far stronger than him; the duel is canLose. */
-  a2_tally:   {name:'The Tally', title:'Thursday champion', draw:'person', cast:'isolde', hp:2300, dmg:30, spd:165, r:20, s:1.2,
+  a2_tally:   { lives:true,name:'The Tally', title:'Thursday champion', draw:'person', cast:'isolde', hp:2300, dmg:30, spd:165, r:20, s:1.2,
                col:'#ffcf70', bul:'#ffd890', pat:['lunge','fan','teleport','lunge','spiral','teleport','ring']},
   /* c10 — what walked out of the fish end of the market */
   a2_porter:  {name:'The Porter', title:'Lantern Row Market', draw:'ogre', hp:2700, dmg:34, spd:70, r:40, s:2.6,
@@ -9619,7 +9623,7 @@ bosses:{
   a2_reference:{name:'Reference Mass No. 4', title:'Calibration range, sub-basement', draw:'golem', hp:2900, dmg:30, spd:55, r:36, s:2.4,
                col:'#b8b0a0', bul:'#e8e0c8', pat:['slam','beam','ring','chase','beam','slam']},
   /* c12 — Lieutenant Corin Vasse, sunline. A major fight. */
-  a2_corin:   {name:'Lt. Corin Vasse', title:'Sunline · Night watch', draw:'person', cast:'corin', hp:3500, dmg:40, spd:175, r:20, s:1.25,
+  a2_corin:   { lives:true,name:'Lt. Corin Vasse', title:'Sunline · Night watch', draw:'person', cast:'corin', hp:3500, dmg:40, spd:175, r:20, s:1.25,
                col:'#fff1a8', bul:'#fff6c8', pat:['lunge','beam','fan','lunge','teleport','beam','ring','spiral']},
   /* c13 — on the causeway to the wall */
   a2_tidewalker:{name:'The Tidewalker', title:'Causeway, low tide', draw:'wraith', hp:3360, dmg:41, spd:85, r:38, s:2.5,
@@ -9639,7 +9643,7 @@ bosses:{
                col:'#c8c8d0', bul:'#e0e0f0', pat:['lunge','fan','lunge','slam','beam']},
   a2_lamp_b:  {name:'The Lamplighter', title:'Thursday League · Round three', draw:'person', cast:'a2_lamp', hp:2650, dmg:32, spd:140, r:20, s:1.15,
                col:'#ffcf70', bul:'#ffe0a0', pat:['rain','teleport','beam','fan','rain','spiral']},
-  a2_tally_b: {name:'The Tally', title:'Thursday League · Final', draw:'person', cast:'isolde', hp:3100, dmg:36, spd:175, r:20, s:1.2,
+  a2_tally_b: { lives:true,name:'The Tally', title:'Thursday League · Final', draw:'person', cast:'isolde', hp:3100, dmg:36, spd:175, r:20, s:1.2,
                col:'#ffcf70', bul:'#ffd890', pat:['lunge','teleport','fan','spiral','lunge','ring','teleport','beam']}
 },
 
@@ -10500,8 +10504,8 @@ chapters:[
   {battle:{id:'c11b3', name:'Reference Mass No. 4', area:'archive', tier:8, mission:'boss', boss:'a2_reference',
     tip:'Boss! An ancient test machine built for Rank A fighters. Beat it.'}},
   {music:'tense'},
-  ["nar","It sits back down. Slowly. Like an old uncle at the end of a wedding. Steam hisses from its joints."],
-  ["nar","Varga reads the dial in its eye. She reads it twice."],
+  ["nar","It comes apart all at once. Plates crash down, a dial rolls across the floor, and the boiler in its chest splits with a scream of steam. The last of its light drains out through the cracks. It's done."],
+  ["nar","Varga picks the eye dial out of the wreck and reads it. She reads it twice."],
   ["me","What does it say?"],
   ["varga","Something your papers will never say. And I'm not repeating it in a building with walls."],
   ["varga","Your papers say E-minus. They always will. I'd swear in court they're real."],
@@ -10534,7 +10538,7 @@ chapters:[
   ["isolde","Yes. You are."],
   ["log","Varga asked if I was tested honestly. I said yes. She believes me. That scared her."],
   ["log","Secret testing room under the Registry. They used to re-test EVERYONE every year. Ranks went up. It stopped the year the fraud law passed. Last name: Edda Thray."],
-  ["log","Beat Test Machine No. 4. Varga won't say my number. Thursday: break into the sealed files. Isolde, Varga, me."]
+  ["log","Smashed Test Machine No. 4 to scrap. Varga won't say my number. Thursday: break into the sealed files. Isolde, Varga, me."]
   ]},
 /* ===================================================== C12 */
 { id:'c12', act:2, title:'The Archive', req:17,
@@ -11227,7 +11231,7 @@ jobs:[
     ],
     outro:[
       {L:'me',R:'ama'},
-      ["nar","When it goes, it goes slowly, like someone sitting down after a long day. The water lies flat. Ama puts her hand in, and her light sinks into the dark."],
+      ["nar","When it dies, it screams like a kettle and tears apart into cold spray. The water falls flat and stays flat. Ama puts her hand in, and her light sinks into the dark."],
       ["ama","Crack's closed. Small one. We get small ones every month now, all over the docks. They used to be once a year."],
       ["me","Hollis says the same."],
       ["ama","Then Hollis and I agree, so something is very wrong. Here. And stop working nights. You've got the hands of a sixty-year-old soldier."]
@@ -11278,9 +11282,9 @@ pits:[
     intro:[
       {bg:'pit'},{L:'me',R:'isolde'},
       ["nar","Thursdays are her night. No free-for-alls, no silly fights, no Rook doing his announcer voice. Four ranked fights, and the last one is the Tally."],
-      ["isolde","Entry costs forty. It doesn't go to the house. It goes in a tin for whoever gets hurt worst. That's usually the winner."],
-      ["me","Why is it usually the winner?"],
-      ["isolde","Because they had to fight four times. Mask on. Nobody here knows your name, and nobody wants to."],
+      ["isolde","Entry costs forty. It doesn't go to the house. It goes in a tin for the families of the ones who don't walk out."],
+      ["me","How many don't walk out?"],
+      ["isolde","Three, most Thursdays. Thursdays go to the end. Mask on. Nobody here knows your name, and nobody wants to."],
       ["nar","The crowd is smaller than Friday's, older and quieter. People who came to watch skill. A few have notebooks."]
     ],
     outro:[
@@ -11289,7 +11293,7 @@ pits:[
       ["isolde","That's the league. You can come back. You're ranked now. People will come on Thursdays to see you."],
       ["me","Is that bad?"],
       ["isolde","It's rent. Rent isn't good or bad. Hide the prize money somewhere your mom won't find it. She's found everything else."],
-      ["log","Thursday League. Kettle, Saint Anselm, the Lamplighter, the Tally. Money in my boot. Then the tin. Then my boot again."]
+      ["log","Thursday League. Kettle, Saint Anselm and the Lamplighter didn't walk out. Then the Tally. The tin went to their families. The rest is in my boot."]
     ],
     rounds:[
       { opp:'a2_kettle', boss:'a2_kettle_b',
@@ -11301,7 +11305,9 @@ pits:[
           ["a2_kettle","Everything's a guess under a hood. That's why I wear one. Mind the steam."]
         ],
         win:[
-          ["a2_kettle","Good. Good. I won't tell anyone. Tell whoever does your washing the blue starch is better. They won't listen. Nobody listens to Kettle."]
+          ["nar","Kettle goes down in a cloud of her own steam. When it clears, she's on her back and her apron is red."],
+          ["a2_kettle","Good. Good. Tell whoever does your washing... the blue starch is better. Nobody listens to Kettle."],
+          ["nar","Her hood falls back. Twenty years at the Canal Street laundry, and that's the last thing she says."]
         ] },
       { opp:'a2_anselm', boss:'a2_anselm_b',
         taunt:[
@@ -11312,7 +11318,9 @@ pits:[
           ["nar","He prayed twice."]
         ],
         win:[
-          ["a2_anselm","Usually. I said usually. Good lad. I'll pray for you. It doesn't help, but it's free."]
+          ["nar","Saint Anselm's spear snaps under him as he falls. He lands hard and doesn't try to get up."],
+          ["a2_anselm","Usually. I said usually. Good lad. I'll pray for..."],
+          ["nar","He doesn't finish the prayer."]
         ] },
       { opp:'a2_lamp', boss:'a2_lamp_b',
         taunt:[
@@ -11322,7 +11330,8 @@ pits:[
           ["nar","She pulls back an arrow that isn't there, until suddenly it is. She raises the bow, and every lamp around the pit dims at once."]
         ],
         win:[
-          ["nar","She lowers the bow. The lamps come back on. She touches two fingers to her hood, maybe a salute, and climbs out of the pit without a word."]
+          ["nar","She falls without a sound. Every lamp around the pit goes out at once. When they come back on, she's lying still in the sand with her bow across her chest."],
+          ["nar","Nobody pulls back her hood. Nobody wants to know."]
         ] },
       { opp:'isolde', boss:'a2_tally_b',
         taunt:[
@@ -11367,7 +11376,7 @@ pits:[
                    col:'#5a7a8a', bul:'#9fe0ff', pat:['chase','lunge','summon:wolf','lunge','ring','chase'] },
     a3_bell:     { name:'The Drowned Bell', title:'Inside the seam', draw:'golem', hp:4100, dmg:47, spd:50, r:42, s:2.8,
                    col:'#6a8a8a', bul:'#a8fff0', pat:['slam','ring','summon:wraith','spiral','slam','rain'] },
-    a3_corin:    { name:'Lt. Corin Vasse', title:'Sparring, by request', draw:'person', cast:'corin', hp:4240, dmg:48, spd:140, r:20, s:1.25,
+    a3_corin:    { lives:true, name:'Lt. Corin Vasse', title:'Sparring, by request', draw:'person', cast:'corin', hp:4240, dmg:48, spd:140, r:20, s:1.25,
                    col:'#1e2c4a', bul:'#fff1a8', pat:['lunge','fan','beam','lunge','teleport','ring'] },
     a3_hale_b:   { name:'Capt. Orrin Hale', title:'Registry Wardens', draw:'person', cast:'a3_hale', hp:4400, dmg:50, spd:120, r:20, s:1.2,
                    col:'#2a2a3a', bul:'#e0e8ff', pat:['chase','fan','summon:knight','beam','lunge','ring'] },
@@ -11375,11 +11384,11 @@ pits:[
                    col:'#4a5a4a', bul:'#c8ff9a', pat:['chase','slam','summon:slime','rain','slam','ring'] },
     a3_canopy:   { name:'The Canopy', title:'Lantern Row market', draw:'spider', hp:5000, dmg:55, spd:110, r:40, s:2.9,
                    col:'#7a5a8a', bul:'#ffb8f0', pat:['fan','summon:spider','spiral','lunge','rain','ring'] },
-    a3_penhallow:{ name:'Commander Penhallow', title:'Papers: S · Keel', draw:'person', cast:'penhallow', hp:5600, dmg:58, spd:100, r:22, s:1.3,
+    a3_penhallow:{ lives:true, name:'Commander Penhallow', title:'Papers: S · Keel', draw:'person', cast:'penhallow', hp:5600, dmg:58, spd:100, r:22, s:1.3,
                    col:'#1a1e2a', bul:'#8090ff', pat:['slam','ring','beam','summon:knight','spiral','slam','teleport'] },
     a3_crest:    { name:'The Crest', title:'The Undertow', draw:'drake', hp:7400, dmg:60, spd:120, r:46, s:3.5,
                    col:'#3a6a9a', bul:'#bff6ff', pat:['spiral','rain','lunge','summon:wraith','beam','ring','slam'] },
-    a3_mirror_b: { name:'Unmeasured', title:'Below the waterline', draw:'person', cast:'a3_mirror', hp:8200, dmg:64, spd:150, r:20, s:1.2,
+    a3_mirror_b: { lives:true, name:'Unmeasured', title:'Below the waterline', draw:'person', cast:'a3_mirror', hp:8200, dmg:64, spd:150, r:20, s:1.2,
                    col:'#b8c4cc', bul:'#e8fbff', pat:['fan','spiral','teleport','rain','beam','ring','fan','teleport','spiral','rain'] },
     a3_px_hask:  { name:'Hask Dunmore', title:'Tanner · Papers: D', draw:'person', cast:'a3_pit_hask', hp:4300, dmg:50, spd:120, r:22, s:1.3,
                    col:'#6a4a30', bul:'#e0a060', pat:['chase','slam','lunge','slam','ring'] },
@@ -11387,7 +11396,7 @@ pits:[
                    col:'#2a4a5a', bul:'#9ff0e0', pat:['fan','teleport','ring','spiral','teleport'] },
     a3_px_gant:  { name:'Old Gant', title:'Lamplighter, retired · Papers: D', draw:'person', cast:'a3_pit_gant', hp:4900, dmg:54, spd:90, r:20, s:1.2,
                    col:'#4a4030', bul:'#ffd080', pat:['rain','fan','beam','rain','summon:bat'] },
-    a3_px_tally: { name:'Isolde Thray', title:'The Tally, unmasked', draw:'person', cast:'isolde', hp:5600, dmg:58, spd:160, r:20, s:1.2,
+    a3_px_tally: { lives:true, name:'Isolde Thray', title:'The Tally, unmasked', draw:'person', cast:'isolde', hp:5600, dmg:58, spd:160, r:20, s:1.2,
                    col:'#2a2424', bul:'#ffcf70', pat:['teleport','fan','lunge','spiral','ring','teleport','rain'] }
   },
 
@@ -12154,17 +12163,16 @@ pits:[
     {music:'boss'},
     {battle:{id:'c18b3',name:'Captain Hale',area:'wall',tier:10,mission:'boss',ally:'corin',
       waves:[[['knight',6]]],boss:'a3_hale_b',
-      tip:'Boss! Take him down. Gently, if you can manage gently.'}},
+      tip:'Boss! Hale won\'t stop. Put him down.'}},
     {music:'story'},{L:'me',R:'a3_hale'},
-    ['nar','Hale sits down on the road, not totally by choice, with his back against a lamp post. He looks up at the lamp like it said something.'],
+    ['nar','Hale won\'t stay down. He gets up four times. The fifth hit goes through his chest plate and into the lamp post behind him.'],
+    ['nar','He slides down the post onto the road and looks up at the lamp like it said something.'],
     ['a3_hale','E-minus.'],
     ['me','Says so on my papers.'],
-    ['a3_hale','My commander is Rank S. He couldn\'t have done that without breaking my arm. My arm isn\'t broken.'],
-    ['me','I tried pretty hard not to.'],
-    ['a3_hale','I could tell.'],
-    ['nar','He checks his arm anyway. Elbow to wrist.'],
-    ['a3_hale','My report will say you resisted, there were a lot of you, and nobody got seriously hurt. All true.'],
-    ['corin','Write it however you like, Captain. Write the last part first.'],
+    ['a3_hale','My commander is Rank S. He couldn\'t have done that.'],
+    ['nar','He tries to say something else. It doesn\'t come out. His hand slips off the spear, and the spear rolls across the stones.'],
+    ['nar','His soldiers sit on the road and watch their captain die. Not one of them gets up to stop the company passing.'],
+    ['corin','I said he was good. He was. Keep moving.'],
     {bg:'docks'},{music:'story'},{L:'me',R:'teo'},
     ['nar','By dawn they\'re on three borrowed coal barges heading up the Long Canal toward the city. The Breakwater is a grey line behind them. The Registry tower is a grey line ahead.'],
     ['nar','Teo steers the lead barge. He\'s lined up his eleven helmets along the edge so they get sunlight. One bean plant is flowering again.'],
@@ -13556,7 +13564,7 @@ pits:[
   ],
 
   pits:[
-    { id:'p3', name:'Tannery Yard — Unmasked', req:30, entry:0,
+    { id:'p3', name:'Tannery Yard — Unmasked', req:30, entry:0, minCh:24,
       intro:[
         {bg:'pit'},{music:'tourney'},{L:'me',R:'isolde'},
         ['nar',"The Pit is flooded, so the fights have moved up into the tannery yard. A rope ring on the street. Benches from the church. Daylight, which nobody here is used to fighting in."],
@@ -13577,7 +13585,7 @@ pits:[
         {R:'odile'},
         ['nar',"Odile counts the money on an upside-down barrel, twice, writes it in her ledger, and underlines it."],
         ['odile','Three barges and half a wall. Half a wall\'s better than none. You can lean on half a wall.'],
-        ['log','Fought in the tannery yard. No sack. Everyone watching. Hask hit me twice. Gant hit me more. Isolde counted. Odile has three barges.']
+        ['log','Fought in the tannery yard. No masks. Everyone watching. Hask, Liesl and Gant didn\'t walk out. Isolde counted. Odile has three barges.']
       ],
       rounds:[
         { opp:'a3_pit_hask', boss:'a3_px_hask',
@@ -13588,8 +13596,8 @@ pits:[
             ['a3_pit_hask','She thinks I go to a darts club on Fridays. She\'s about to have a lot of questions.']
           ],
           win:[
-            ['a3_pit_hask','Ribs again. Same two. You\'ve got a favourite.'],
-            ['nar',"In the front row, Mrs Dunmore has her hand over her mouth. Then she takes it away, and she's laughing, and Hask looks more scared of that than anything in the ring."]
+            ['a3_pit_hask','Ribs again. Same two. You\'ve got a...'],
+            ['nar',"He goes down face first on the cobbles and doesn't get up. In the front row, Mrs Dunmore has her hand over her mouth. She doesn't take it away."]
           ]},
         { opp:'a3_pit_liesl', boss:'a3_px_liesl',
           taunt:[
@@ -13599,9 +13607,9 @@ pits:[
             ['a3_pit_liesl','A Registry clerk\'s. He came to watch the card. He\'s on the third bench. He hasn\'t noticed. I\'m wearing it.']
           ],
           win:[
+            ['nar',"Her staff snaps in two. She falls back into the rope and slides down it."],
             ['a3_pit_liesl','Fine. Fine. Good. You can have the hat.'],
-            ['me','I don\'t want the hat.'],
-            ['a3_pit_liesl','Nobody ever wants the hat. That\'s why I have to keep taking them.']
+            ['nar',"The stolen hat tips down over her eyes. She doesn't push it back up. Nobody takes it off her when they carry her out."]
           ]},
         { opp:'a3_pit_gant', boss:'a3_px_gant',
           taunt:[
@@ -13611,8 +13619,9 @@ pits:[
             ['a3_pit_gant','I do. You never caught one. Let\'s see if you can now.']
           ],
           win:[
-            ['nar',"Gant lowers his bow and sits on a creaky church bench, eyes shut, catching his breath."],
-            ['a3_pit_gant','Caught them all. Every one. Your mother would have been pleased. Don\'t tell her I said that, she\'ll say I\'m being sentimental.']
+            ['nar',"Gant's bowstring snaps. The last shot takes him off his feet and drops him across a creaky church bench."],
+            ['a3_pit_gant','Caught them all. Every one. Your mother would have been pleased.'],
+            ['nar',"His eyes stay open, looking up at the street lamps he lit for fifty-one years. Somebody else lights them that night."]
           ]},
         { opp:'isolde', boss:'a3_px_tally',
           taunt:[
@@ -17972,6 +17981,7 @@ pits:[
 ]
 },
 "a6_senn_b": {
+"lives": true,
 "name": "Hollin Senn",
 "title": "First Registrar · Measured once, forever",
 "draw": "person",
@@ -25416,6 +25426,7 @@ pits:[
 },
 "bosses": {
 "a8_wake": {
+"lives": true,
 "name": "The Wake",
 "title": "Something on a chain, following the ship",
 "draw": "drake",
@@ -25436,6 +25447,7 @@ pits:[
 ]
 },
 "a8_ossery_b": {
+"lives": true,
 "name": "Thane Ossery",
 "title": "The Counterweight · Never lost a Weighing",
 "draw": "person",
@@ -25477,6 +25489,7 @@ pits:[
 ]
 },
 "a8_corvo_b": {
+"lives": true,
 "name": "Mate Corvo",
 "title": "Weighed: Iron · Nothing to lose",
 "draw": "person",
@@ -25518,6 +25531,7 @@ pits:[
 ]
 },
 "a8_deepling": {
+"lives": true,
 "name": "The Deepling",
 "title": "A small piece of something very big",
 "draw": "wraith",
@@ -29588,6 +29602,7 @@ pits:[
 "cast": "a3_mirror"
 },
 "a10_seren_b": {
+"lives": true,
 "name": "Seren Gald",
 "title": "Weighed: Gold · Has never lost",
 "draw": "person",
@@ -29630,6 +29645,7 @@ pits:[
 ]
 },
 "a10_seren_c": {
+"lives": true,
 "name": "Seren Gald",
 "title": "Weighed: Gold · Second time",
 "draw": "person",
@@ -36412,7 +36428,7 @@ pits:[
 },
 [
 "nar",
-"When the Gilded captain falls, the rest of the Guard stops. They look at each other. Gold, looking at iron, looking at gold."
+"The Gilded captain goes down with a hole burned clean through the gold chest plate, and doesn't move again. The rest of the Guard stops. They look at each other. Gold, looking at iron, looking at gold."
 ],
 [
 "nar",
@@ -37538,15 +37554,15 @@ pits:[
 },
 [
 "nar",
-"{N} doesn't kill the Hunter. At the end, he breaks its chain. It goes still in the water. Then it turns away from the ships and swims down. Toward the Deep. Free."
+"At the end, {N} breaks its chain. For a second the Hunter goes still in the water. Then it turns, mad with pain, and comes back up at the ships. {N} meets it at the rail. The last shot goes in through its open mouth. The light inside it goes out all at once, and it rolls over and sinks, trailing gold like blood."
 ],
 [
 "a8_lio",
-"You let it go."
+"You had to."
 ],
 [
 "me",
-"It wasn't hunting us. It was being dragged."
+"It wasn't hunting us. It was being dragged. Too long. It didn't know how to stop."
 ],
 [
 "a8_lio",
@@ -37554,11 +37570,11 @@ pits:[
 ],
 [
 "a8_lio",
-"Do you think it knows it's free? Do you think it understands?"
+"Do you think it knew? At the end?"
 ],
 [
 "me",
-"I think it's going home. I don't think it has to understand. It just has to go."
+"I think it's going home now. It doesn't have to know. It just has to go."
 ],
 [
 "nar",
@@ -37581,7 +37597,7 @@ pits:[
 },
 [
 "nar",
-"Hanne sits on the deck with her notebook, looking at the place in the water where the Hunter went down. She's drawn it. Not the fight. The moment after, when it turned toward home."
+"Hanne sits on the deck with her notebook, looking at the place in the water where the Hunter went down. She's drawn it. Not the fight. The moment after, when its light went down toward home."
 ],
 [
 "hanne",
@@ -37740,7 +37756,7 @@ pits:[
 ],
 [
 "log",
-"Orrel's fleet is coming for the Saltgate. We cut the Hunter loose. Home: the wall has brass Measuring lamps on it again. The Levy started."
+"Orrel's fleet is coming for the Saltgate. We put the Hunter down. Home: the wall has brass Measuring lamps on it again. The Levy started."
 ]
 ]
 }
@@ -39150,7 +39166,7 @@ pits:[
 },
 [
 "nar",
-"The Weigher goes down. Under the hood, nobody special. A tired face. A gold weight with a number scratched into it instead of a name."
+"The Weigher goes down hard on the Hall steps, and the stone under him goes dark and wet. Under the hood, nobody special. A tired face. A gold weight with a number scratched into it instead of a name."
 ],
 [
 "nar",
@@ -39180,7 +39196,7 @@ pits:[
 },
 [
 "nar",
-"They take the Weigher down to the Watch cells. He sits on the bench very straight. He doesn't look at anyone. Varga sits across from him with her gloves off."
+"They carry the Weigher down to the Watch cells. He won't last till morning, and he knows it. He lies on the bench very straight. He doesn't look at anyone. Varga sits beside him with her gloves off."
 ],
 [
 "varga",
@@ -39226,7 +39242,7 @@ pits:[
 "choice": [
 {
 "t": "\"Pick one.\"",
-"note": "You told the Weigher to pick his own name. He chose 'Tuesday', after the Giving Table.",
+"note": "You told the dying Weigher to pick his own name. He chose 'Tuesday', after the Giving Table. It's on his stone.",
 "steps": [
 [
 "me",
@@ -39247,7 +39263,7 @@ pits:[
 },
 {
 "t": "\"Ask Quill. He's good with names.\"",
-"note": "You sent for Quill to help the Weigher choose a name. They argued about spelling for an hour.",
+"note": "You sent for Quill to help the dying Weigher choose a name. It's on his stone.",
 "steps": [
 [
 "me",
@@ -39255,7 +39271,7 @@ pits:[
 ],
 [
 "nar",
-"Quill comes down to the cells with his pen and a clean page. He and the Weigher argue about spelling for an hour. In the end, the Weigher is called Anders. It was Quill's father's name. Quill doesn't explain why he offered it."
+"Quill comes down to the cells with his pen and a clean page. He and the Weigher argue about spelling for as long as the Weigher has breath. In the end, the Weigher is called Anders. It was Quill's father's name. Quill doesn't explain why he offered it."
 ]
 ],
 "set": {
@@ -39270,19 +39286,19 @@ pits:[
 },
 [
 "nar",
-"Outside the cell, Varga leans against the wall with her eyes closed. She looks very tired. She always does after reading someone."
+"He dies before the lamp burns down, with his new name the last thing he said. Outside the cell, Varga leans against the wall with her eyes closed. She looks very tired. She always does after reading someone."
 ],
 [
 "varga",
-"Forty-one isn't a bad man. He's not anything. They took everything out of him except the orders. There's a little boy in there, somewhere, a long way down, who used to like boats. That's all I could find. Boats."
+"Forty-one wasn't a bad man. He wasn't anything. They took everything out of him except the orders. There was a little boy in there, a long way down, who used to like boats. That's all I could find. Boats."
 ],
 [
 "me",
-"Can he come back? From that?"
+"Could he have come back? From that?"
 ],
 [
 "varga",
-"Mosse did. Lights his lamps with matches now. People come back from all sorts of things. It just takes somebody to ask them a question nobody's asked in a long time."
+"Mosse did. Lights his lamps with matches now. People come back from all sorts of things. It just takes somebody to ask them a question in time. Nobody asked him in time."
 ],
 {
 "L": "me",
@@ -39324,7 +39340,7 @@ pits:[
 ],
 [
 "log",
-"Orrel's agent, the Weigher, rewired them. Beat him. Grell broke his own lamp with a hammer. 'That's the difference. I finally get it.'"
+"Orrel's agent, the Weigher, rewired them. Killed him. Grell broke his own lamp with a hammer. 'That's the difference. I finally get it.'"
 ]
 ]
 },
@@ -40846,6 +40862,7 @@ pits:[
 ]
 },
 "a13_vask_b": {
+"lives": true,
 "name": "Admiral Vask",
 "title": "Weighed: Gold · Never retreated",
 "draw": "person",
@@ -43878,7 +43895,7 @@ pits:[
 },
 [
 "nar",
-"When the commodore goes down, the last fourteen ships stop. The officers look at the flagship, at the iron crews on every rail, at the broken Taker. One by one, they lower their sails."
+"The commodore dies on his own deck, crushed under the broken Taker he was swinging as a weapon. The last fourteen ships stop. The officers look at the flagship, at the iron crews on every rail, at the body under the iron. One by one, they lower their sails."
 ],
 [
 "nar",
@@ -44217,6 +44234,7 @@ pits:[
 "cast": {},
 "bosses": {
 "a14_orrel": {
+"lives": true,
 "name": "Magistra Orrel",
 "title": "Weighed: Gold · Holds a pinch of everyone",
 "draw": "person",
@@ -44321,6 +44339,7 @@ pits:[
 ]
 },
 "a14_took": {
+"lives": true,
 "name": "What She Took",
 "title": "Your light, in her shape",
 "draw": "person",
@@ -47177,6 +47196,7 @@ pits:[
 ]
 },
 "a15_orrel1": {
+"lives": true,
 "name": "Magistra Orrel",
 "title": "Brimming · The Deep is pouring into her",
 "draw": "person",
@@ -47221,6 +47241,7 @@ pits:[
 ]
 },
 "a15_orrel2": {
+"lives": true,
 "name": "Orrel, Brimming",
 "title": "Half woman, half Deep",
 "draw": "person",
@@ -47499,7 +47520,7 @@ pits:[
 },
 [
 "nar",
-"The Vanguard breaks. Some of the gold run. Some of them sit down where they are and take their weights off and just look at them."
+"The Vanguard breaks. Their captain is dead in the front of the charge, with half the charge dead around him. Some of the gold run. The rest drop to their knees where they are and take their weights off and just look at them."
 ],
 [
 "a10_seren",
@@ -48277,11 +48298,11 @@ pits:[
 },
 [
 "nar",
-"The Council goes down. Nine old people sitting on the steps in their gold robes, out of breath. Seren kneels in front of the oldest. She takes his gold weight gently off his neck."
+"The Council goes down. Eight of the nine old people are dead on the steps in their gold robes, burned through, their big weights rolling down the stairs. The oldest is still breathing, just. Seren kneels in front of him. She takes his gold weight gently off his neck."
 ],
 [
 "nar",
-"Nobody cheers. Iron Row has come up the nine hundred steps behind them, the first time in four hundred years, and they stand on the top terrace in their grey jackets with their crowbars, looking at the nine old people on the stones. They don't hit them. They don't laugh at them. They just look. It's the worst thing that could happen to the Gold Council. Being looked at."
+"Nobody cheers. Iron Row has come up the nine hundred steps behind them, the first time in four hundred years, and they stand on the top terrace in their grey jackets with their crowbars, looking at the eight dead on the stones and the one still breathing. Nobody laughs. They just look. It's the last thing the Gold Council ever gets. Being looked at."
 ],
 [
 "a10_seren",
@@ -48299,35 +48320,39 @@ pits:[
 "a10_seren",
 "I know. That's why it took me so long."
 ],
+[
+"nar",
+"He nods, like that's fair. Then he breathes out and doesn't breathe in again. Seren holds his hand until it goes cold."
+],
 {
 "choice": [
 {
-"t": "Let them give at Quill's table.",
+"t": "Lay their weights on Quill's table.",
 "set": {
 "a15_council_give": 1
 },
-"note": "You invited the Gold Council to give at Quill's table. Two of them did.",
+"note": "You had the Gold Council's nine weights laid on Quill's table, for Iron Row to see.",
 "steps": [
 [
 "me",
-"There's a table down there. Blue felt. You can give if you want. Nobody will make you."
+"Take their weights down to Quill's table. All nine. Let the Row see what they wore."
 ],
 [
 "nar",
-"Seven of them stay on the steps. Two get up, slowly, and walk down to Iron Row and join the back of the queue. Nobody makes room for them. Nobody pushes them out either."
+"Seren carries them down herself, nine heavy gold weights on one cord. Quill writes nine names in the Giving Book, the names they had before the gold. Nobody asks him to. He just does it."
 ]
 ]
 },
 {
-"t": "Lock them in the Weighing House.",
+"t": "Lock their weights in the Weighing House.",
 "set": {
 "a15_council_lock": 1
 },
-"note": "You locked the Gold Council in their own Weighing House until it's over.",
+"note": "You had the Gold Council's weights locked in their own Weighing House, with their scales.",
 "steps": [
 [
 "me",
-"Lock them in the Weighing House. Until it's over. They can look at their scales."
+"Lock their weights in the Weighing House. With their scales. They can stay with what they loved."
 ],
 [
 "a10_seren",
@@ -48369,7 +48394,7 @@ pits:[
 ],
 [
 "log",
-"The Gold Council came down to take the Row back. Seren talked first. Then we beat them. She took her old teacher's weight off gently."
+"The Gold Council came down to take the Row back. Seren talked first. Then they died on their own steps. She held her old teacher's hand till it went cold."
 ]
 ]
 },
@@ -50133,6 +50158,7 @@ pits:[
 "cast": {},
 "bosses": {
 "a16_hollow": {
+"lives": true,
 "name": "The Hollow",
 "title": "What is left after taking",
 "draw": "wraith",
@@ -50154,6 +50180,7 @@ pits:[
 ]
 },
 "a16_maw": {
+"lives": true,
 "name": "The Hollow Maw",
 "title": "It came up every shaft at once",
 "draw": "drake",
@@ -50240,6 +50267,7 @@ pits:[
 ]
 },
 "a16_seren": {
+"lives": true,
 "name": "Seren, Visiting",
 "title": "A friendly fight. She does not do friendly.",
 "draw": "person",
@@ -55938,8 +55966,17 @@ function startPit(i){
   const t=PITS[i];if(!t)return;
   if(P.gold<(t.entry||0)){toast('Not enough coin');return}
   P.gold-=t.entry||0;save();
-  playScript(t.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(t,0)});
+  const tt=P.pw[t.id]?pitRe(t):t;
+  playScript(tt.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(tt,0)});
 }
+/* a card you've already won: the fighters you killed stay dead, so strangers fight under their names */
+function pitRe(t){const nm=r=>fillN((r.opp&&CAST[r.opp]?CAST[r.opp].name:(BOSS[r.boss]||{}).name)||'Someone');
+  return Object.assign({},t,{
+    intro:[{bg:'pit'},{L:'me',R:null},['nar',"Same card, new faces. Down here the dead don't keep their names. Somebody new picks each one up and fights under it."]],
+    rounds:(t.rounds||[]).map(r=>{if((BOSS[r.boss]||{}).lives)return r;const n=nm(r);
+      return Object.assign({},r,{taunt:[{L:'me',R:null},['nar',n+" is dead. Tonight a stranger fights under the name. The crowd chants it anyway."]],
+        win:[['nar',"The new "+n+" goes down and doesn't get up. They drag the body out the back before the next bout."]]})}),
+    outro:[{L:'me',R:null},['nar',"The purse is smaller than the first night. The crowd is louder."]]})}
 function bracket(t,ri){
   SC=null;setMode('hub');refreshHub();
   const rs=t.rounds||[];
@@ -56177,7 +56214,7 @@ const CX_SLOT={focus:'Focus',gloves:'Gloves',coat:'Coat',hood:'Hood',boots:'Boot
 function cxDrop(x){if(!cxOn()||ASC.cx.off)return false;try{const L=ASC.loot;ASC.cx.drop({r:x.r,name:L.name(x),col:L.col(x),icon:ASC.gi&&ASC.gi.p2d?ASC.gi.p2d(x):null,line:(CX_SLOT[x.s]||'Gear')+(x.lv?' · level '+x.lv:'')});return true}catch(err){console.warn('cx',err);return false}}
 function cxFinish(e){try{const k=camK(),sx=W/2+(e.x-B.cam.x)*k,sy=H/2+(e.y-(e.r||30)*.8-B.cam.y)*k;
   const s=document.createElement('canvas');s.width=cv.width;s.height=cv.height;s.getContext('2d').drawImage(cv,0,0);
-  ASC.cx.finisher({snap:s,sx,sy,name:fillN(e.d&&e.d.name||'Boss'),title:e.d&&e.d.title?fillN(e.d.title):'',col:(e.d&&e.d.bul)||'#ff5a3a',id:e.type||(e.d&&e.d.name)})}catch(err){console.warn('cx',err)}}
+  ASC.cx.finisher({snap:s,sx,sy,name:fillN(e.d&&e.d.name||'Boss'),title:e.d&&e.d.title?fillN(e.d.title):'',col:(e.d&&e.d.bul)||'#ff5a3a',id:e.type||(e.d&&e.d.name),slain:!(e.d&&e.d.lives),blood:DCOL[deathKind(e)]})}catch(err){console.warn('cx',err)}}
 function dropFx(e,x){const L=ASC.loot,col=L.col(x),cmp=L.compare(x,P),up=cmp&&!cmp.worn&&cmp.d>0&&x.r>=2;
   B.lootFx.push({x:e.x+rnd(-10,10),y:e.y-6,col,r:x.r,l:x.r>=6?6:x.r>=4?4.2:x.r>=3?3.2:2.4,m:x.r>=6?6:x.r>=4?4.2:x.r>=3?3.2:2.4,t:(up?'▲ ':'')+L.name(x),beam:x.r>=3,up,t0:B.t,it:x});
   if(x.r>=4)bkLoot(x);
@@ -56201,7 +56238,7 @@ function kill(e){
   if(e.aff&&e.aff.includes('splitter')&&!B.ended)for(let i=0;i<2;i++){const m=spawnPlain(e.type,e.tier,e.x+(i?30:-30),e.y+rnd(-10,10),.05);if(m){m.hp*=.8;m.max=m.hp;m.xp*=.4;m.gold*=.3;m.s*=.85;m.r*=.85}}
   if(e.aff&&e.aff.includes('spiteful')&&!B.ended){shoot(e.x,e.y-e.r,Math.atan2(B.p.y-20-e.y,B.p.x-e.x),115,e.dmg*1.3,'#c9a8ff',{r:12,home:2.4,l:5,ghost:1});puff(e.x,e.y-e.r,'#c9a8ff',14)}
   if(e.aff&&e.aff.includes('gilded')){puff(e.x,e.y-e.r,'#ffd86a',24);fxT(e.x,e.y-e.r,'star_06','#ffd86a',30,120,.5,.9)}
-  e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);onKillFeel(e);au.sfx('enemyDie');
+  e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);tryDraw(()=>deathFx(e));onKillFeel(e);au.sfx('enemyDie');
   B.kills++;hk('kill',e);rlOnKill(e);asxOnKill(e);guOnKill(e);kitKill(e);bkKill();if(B.witness&&!B.seen){const q=B.t-(B._lk||-9)<1;B._lk=B.t;suspAdd(q?6:3)}if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
   if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a'});
   if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):(!ASC.loot.TAB[e.type]&&EN[e.type]&&EN[e.type].draw)||e.type;
@@ -56600,7 +56637,7 @@ function updateBattle(rdt){
   hudUpdate();
 }
 function updateFx(dt){
-  for(const f of B.fx){f.l-=dt;if(f.k==='c'){f.vy+=900*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=f.vr*dt;if(f.y>f.fy){f.y=f.fy;f.vy*=-.35;f.vx*=.6;f.vr*=.5}}else if(f.k==='w'){f.y-=dt*70}else if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=1-dt*3;f.vy*=1-dt*3}else if(f.k==='ring'){f.r+=(f.R-f.r)*Math.min(1,dt*12)}}
+  for(const f of B.fx){f.l-=dt;if(f.k==='c'){f.vy+=900*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.r+=f.vr*dt;if(f.y>f.fy){f.y=f.fy;f.vy*=-.35;f.vx*=.6;f.vr*=.5}}else if(f.k==='w'){f.y-=dt*70}else if(f.k==='p'){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vx*=1-dt*3;f.vy*=1-dt*3}else if(f.k==='ring'){f.r+=(f.R-f.r)*Math.min(1,dt*12)}else if(f.k==='bl')bloodTick(f,dt)}
   B.fx=B.fx.filter(f=>f.l>0);
   for(const n of B.num){n.l-=dt;n.y-=dt*50}B.num=B.num.filter(n=>n.l>0);
   if(B.lootFx.length){for(const f of B.lootFx)f.l-=dt;B.lootFx=B.lootFx.filter(f=>f.l>0)}
@@ -56728,6 +56765,51 @@ function onKillFeel(e){
   // kill streak
   if(B.t-(B.stT||-9)<1.8){B.st=(B.st||0)+1;for(const s of STREAK)if(B.st===s[0]){au.sfx('streak');B.shake=Math.max(B.shake,.35)}}else{streakEnd();B.st=1}B.stT=B.t;bty('streak',B.st,true);
 }
+/* ---- death: beaten foes fall and stay down. Minor foes bleed out (blood, ink, ichor or dust by body type);
+   story bosses marked lives:true are only knocked flat, with no blood. Corpses fade after a few seconds, splats after ~12s. */
+const DK={person:'flesh',knight:'flesh',archer:'flesh',goblin:'flesh',wolf:'flesh',ogre:'flesh',drake:'flesh',mage:'flesh',spider:'bug',slime:'bug',bat:'bug',wraith:'ink',golem:'stone'};
+const DCOL={flesh:['#5e0409','#a10d16','#d6202a'],bug:['#26380a','#4f6a12','#93b02c'],ink:['#0c0614','#22113a','#4c2e7a'],stone:['#2b2622','#5a5048','#9a8e80']};
+const CAN_FIL=typeof CanvasRenderingContext2D!=='undefined'&&'filter' in CanvasRenderingContext2D.prototype;
+function deathKind(e){const d=e.boss?(e.d&&e.d.draw):((EN[e.type]&&EN[e.type].draw)||e.type);return DK[d]||'flesh'}
+function deathFx(e){B.dead=B.dead||[];B.splat=B.splat||[];
+  const spared=!!(e.boss&&e.d&&e.d.lives),kd=deathKind(e),c=DCOL[kd],ang=Math.atan2(e.y-B.p.y,e.x-B.p.x),side=Math.cos(ang)>=0?1:-1;
+  e.vx=e.vy=0;e.stun=0;e.flash=0;e.hk=0;e.st='dead';
+  B.dead.push({e,t0:B.t,kd,spared,side,hold:e.boss?1e9:2.4+Math.random()*.9});
+  if(B.dead.length>24)B.dead.splice(0,B.dead.length-24);
+  if(spared){puff(e.x,e.y-4,'#b8ab98',12);return}
+  const big=e.boss?1.7:e.elite?1.25:1,n=Math.round((e.boss?80:e.elite?34:16)*(kd==='stone'?.6:1));
+  for(let i=0;i<n&&B.fx.length<420;i++){const back=Math.random()<.18,a=ang+(back?Math.PI:0)+rnd(-.85,.85),s=rnd(80,360)*big;
+    B.fx.push({k:'bl',x:e.x+rnd(-5,5),y:e.y-e.r*rnd(.5,1.5),vx:Math.cos(a)*s,vy:Math.sin(a)*s*.5-rnd(80,240),fy:e.y+rnd(-10,16)+Math.sin(a)*s*.06,l:2.2,m:2.2,col:c[i%3],s:rnd(2.2,5.5)*big,kd,c0:c[0],c1:c[1]})}
+  addSplat(e.x+side*e.r*.9,e.y+3,e.r*(e.boss?2.4:e.elite?1.9:1.6),c,1);
+  if(kd==='stone'){fxT(e.x,e.y-e.r,'smoke_04','#6a6058',e.r*1.5,e.r*6,1.1,.35)}
+  if(kd==='ink'){for(let i=0;i<6;i++)B.fx.push({k:'c',x:e.x+rnd(-8,8),y:e.y-e.r,vx:rnd(-60,60),vy:-rnd(120,260),fy:e.y+rnd(-4,8),l:rnd(.6,1),m:1,col:c[i%2],s:rnd(4,8),r:rnd(0,6),vr:rnd(-8,8)})}}
+function addSplat(x,y,r,c,pool){if(!B.splat)B.splat=[];const sd=Math.random()*1e4,dr=[];const m=pool?7:2;
+  for(let i=0;i<m;i++){const a=rnd(0,6.283),d=r*rnd(.7,1.5);dr.push([Math.cos(a)*d,Math.sin(a)*d*.45,r*rnd(.08,.22)])}
+  B.splat.push({x,y,r,c0:c[0],c1:c[1],t0:B.t,l:pool?13:9,rot:rnd(-.4,.4),sq:rnd(.38,.5),dr,sd});if(B.splat.length>80)B.splat.splice(0,B.splat.length-80)}
+function bloodTick(f,dt){f.vy+=980*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
+  if(f.vy>0&&f.y>=f.fy){f.l=0;if((B.splat||[]).length<80&&Math.random()<.55)addSplat(f.x,f.fy,f.s*rnd(1,1.9),[f.c0,f.c1],0)}}
+function drawSplats(){const S=B.splat;if(!S||!S.length)return;const now=B.t;g.save();
+  for(const s of S){const age=now-s.t0;if(age>s.l)continue;const grow=Math.min(1,age*7),al=age>s.l-3?(s.l-age)/3:1;
+    g.globalAlpha=.9*al;g.fillStyle=s.c0;g.save();g.translate(s.x,s.y);g.rotate(s.rot);g.beginPath();g.ellipse(0,0,s.r*grow,s.r*s.sq*grow,0,0,6.283);g.fill();
+    g.fillStyle=s.c1;g.globalAlpha=.55*al;g.beginPath();g.ellipse(-s.r*.15,-s.r*.06,s.r*.6*grow,s.r*s.sq*.55*grow,0,0,6.283);g.fill();
+    g.globalAlpha=.85*al;g.fillStyle=s.c0;for(const d of s.dr){g.beginPath();g.arc(d[0]*grow,d[1]*grow,d[2],0,6.283);g.fill()}g.restore()}
+  g.restore();B.splat=S.filter(s=>now-s.t0<s.l)}
+function drawDead(inView){const D=B.dead;if(!D||!D.length)return;const now=B.t;
+  for(const d of D){const e=d.e,t=now-d.t0;if(e.hp>0||!inView(e))continue;
+    const ft=d.spared?.55:.34,k=Math.min(1,t/ft),ek=1-Math.pow(1-k,3),bo=k>=1?Math.sin((t-ft)*22)*Math.exp(-(t-ft)*10)*.09:0,
+      al=t>d.hold?Math.max(0,1-(t-d.hold)/.8):1;if(al<=0)continue;
+    g.save();g.globalAlpha=al;
+    if(CAN_FIL&&!d.spared)g.filter=`brightness(${(1-.42*ek).toFixed(2)}) saturate(${(1-.45*ek).toFixed(2)})`;
+    const kd=d.spared?'flesh':d.kd,h=e.r*1.1;
+    if(kd==='ink'){const q=Math.min(1,t/1.2);g.globalAlpha=al*(1-q);g.translate(e.x,e.y);g.scale(1+ek*.5,1-ek*.7);g.translate(-e.x,-e.y)}
+    else if(kd==='stone'){g.translate(e.x,e.y);g.rotate(d.side*ek*.3);g.scale(1+ek*.3,1-ek*.62);g.translate(-e.x,-e.y)}
+    else if(kd==='bug'){g.translate(e.x,e.y-h);g.scale(1,1-2*ek);g.translate(-e.x,-(e.y-h))}
+    else{g.translate(e.x,e.y);g.rotate(d.side*1.5708*(ek+bo));g.translate(-e.x,-e.y)}
+    const el=e.elite,en=e.enr;e.elite=0;e.enr=0;e._lt=T;e.st='dead';e.vx=e.vy=0;e.flash=0;e.hk=0;
+    const cbb=cbFor(e),sid=!cbb&&sprEnemyId(e),ss=sid&&sprGet(sid);
+    if(cbb)drawCastBoss(e);else if(ss)drawEnemySpr(e,ss);else drawWaiting(e);
+    e.elite=el;e.enr=en;g.restore()}
+  B.dead=D.filter(d=>now-d.t0<d.hold+.8)}
 const STREAK=[[50,'Annihilation'],[30,'Carnage'],[15,'Massacre'],[6,'Slaughter']];
 const streakName=n=>{for(const s of STREAK)if(n>=s[0])return s[1];return ''};
 function streakEnd(){const n=B.st||0;if(n>=6){const xp=Math.round(n*n*.35*tierMul(B.q.tier).xp);B.xp+=xp;addNum(B.p.x,B.p.y-96,streakName(n)+' ×'+n+'  +'+xp+' XP','#ffd27a',1);au.sfx('streak')}B.st=0}
@@ -56773,8 +56855,10 @@ function drawBattle(){
     g.restore()}
   try{B.S.drawUnder(g)}catch(e){if(warned++<5)console.warn(e)}
   tryDraw(rlDrawUnder);tryDraw(asxDrawUnder);
+  // blood on the ground, then the dead, under everyone still standing
+  tryDraw(drawSplats);tryDraw(()=>drawDead(inView));
   // entities sorted by y
-  const ents=B.en.filter(e=>(e.hp>0||(e.boss&&B.ended))&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);ents.sort((a,b)=>a.y-b.y);
+  const ents=B.en.filter(e=>e.hp>0&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);ents.sort((a,b)=>a.y-b.y);
   for(const e of ents){
     if(e===B.p){drawPlayer();continue}
     if(e===B.helper){const h=e;g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(h.x,h.y,15,6,0,0,6.283);g.fill();if(!drawCastAlly(h.id,h,0))drawAllyBody(h.id,h,0);continue}
@@ -56807,6 +56891,7 @@ function drawBattle(){
     else if(f.k==='tx'){const t=ASC.fxTex&&ASC.fxTex(f.n,f.col);if(t){const k=1-f.l/f.m,e=1-Math.pow(1-k,3),sz=f.s0+(f.s1-f.s0)*e,al=f.a*(k<.12?k/.12:1-(k-.12)/.88);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,al);g.translate(f.x,f.y);g.rotate(f.rot+f.vr*(f.m-f.l));g.drawImage(t,-sz/2,-sz*f.sy/2,sz,sz*f.sy);g.restore()}}
     else if(f.k==='sa'){const t=f.m+f.dl-f.l-f.dl;if(t>=0){const q=Math.min(1,t/f.m),n=f.f1-f.f0+1,fr=f.f0+Math.min(n-1,Math.floor(q*n)),x=f.on?f.on.x+f.x:f.x+f.vx*t,y=f.on?f.on.y+f.y:f.y+f.vy*t,sc=f.sc*(1+f.gs*q),al=f.a*(f.fi&&q<f.fi?q/f.fi:1)*(q>1-f.fo?(1-q)/f.fo:1);if(f.sy!==1){g.save();g.translate(x,y);g.scale(1,f.sy);vfxDraw(f.s,0,fr,0,0,f.rot+f.vr*t,sc,al,f.flip);g.restore()}else vfxDraw(f.s,0,fr,x,y,f.rot+f.vr*t,sc,al,f.flip)}}
     else if(f.k==='cr'){if(ASC.crisp)ASC.crisp.draw(g,f)}
+    else if(f.k==='bl'){const sp=Math.hypot(f.vx,f.vy),ln=Math.min(14,1+sp*.018)*f.s*.35;g.globalAlpha=Math.min(1,a*3);g.fillStyle=f.col;g.save();g.translate(f.x,f.y);g.rotate(Math.atan2(f.vy,f.vx));g.beginPath();g.ellipse(0,0,f.s*.55+ln,f.s*.5,0,0,6.283);g.fill();g.restore()}
     else if(f.k==='arc'){g.globalAlpha=a;g.strokeStyle=f.col;g.lineWidth=5;g.beginPath();g.arc(f.x,f.y,f.r,f.a-1,f.a+1);g.stroke()}
     else if(f.k==='beam'){g.save();g.globalAlpha=a;g.translate(f.x,f.y);g.rotate(f.a);g.fillStyle=f.col;g.fillRect(0,-f.w/2,f.len,f.w);g.fillStyle='#fff';g.fillRect(0,-f.w/6,f.len,f.w/3);g.restore()}}
   g.globalAlpha=1;
@@ -57676,7 +57761,7 @@ function finInit(o){const d=o.d,s=d.snap;
   for(let i=0;i<90;i++){const y=bhh*(.18+rr()*.64),h=bhh*(.04+rr()*.16),x0=-20+rr()*bw*.08,x1=bw*(.82+rr()*.2);x.globalAlpha=.18+rr()*.3;x.fillStyle=rr()<.12?'#3a0508':'#050203';x.beginPath();x.moveTo(x0,y);x.bezierCurveTo(bw*.3,y-h*rr(),bw*.7,y+h*rr(),x1,y+(rr()-.5)*h);x.lineTo(x1,y+h);x.bezierCurveTo(bw*.7,y+h*1.2,bw*.3,y+h*.8,x0,y+h);x.fill()}
   for(let i=0;i<260;i++){x.globalAlpha=.25+rr()*.4;x.fillStyle='#050203';x.fillRect(bw*(.8+rr()*.2),bhh*(.2+rr()*.6),1+rr()*6,1+rr()*2)}
   o.brush=c}
-function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
+function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.slain?((d.blood&&d.blood[2])||'#d6202a'):(d.col||'#ff5a3a'),WORD=d.slain?'SLAIN':'FALLEN';
   const out=clamp((L-t)/.45,0,1),SL=.06,SE=.2,SP=.24,ux=Math.cos(o.ang),uy=Math.sin(o.ang),nx=-uy,ny=ux,px=o.px,py=o.py,BIG=Math.hypot(W,H)*2;
   g.globalAlpha=out;g.fillStyle='#000';g.fillRect(0,0,W,H);
   // hit-stop: the frozen frame punches in on the boss, holds, then the cut lands with a short shake and eases back
@@ -57691,7 +57776,8 @@ function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
     const sa=clamp(1-(t-SP)/1.4,.15,1);g.save();g.globalCompositeOperation='lighter';g.translate(px,py);g.rotate(o.ang);const w=6+r*.03*k;
     const gr=g.createLinearGradient(0,-w*2.2,0,w*2.2);gr.addColorStop(0,rgba(col,0));gr.addColorStop(.35,rgba(col,.55*sa));gr.addColorStop(.5,rgba('#ffffff',.95*sa));gr.addColorStop(.65,rgba(col,.55*sa));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(-BIG,-w*2.2,BIG*2,w*4.4);g.restore();
     if(dt>0&&Math.random()<.9&&t<1.6)for(let i=0;i<3;i++){const s=(Math.random()-.5)*Math.max(W,H)*1.2;o.sp.push({x:px+ux*s,y:py+uy*s,vx:nx*(Math.random()-.5)*r*1.4,vy:ny*(Math.random()-.5)*r*1.4-r*.2,l:.3+Math.random()*.5,c:Math.random()<.4?'#ffffff':col,w:1+Math.random()*2})}
-    sparkTick(o.sp,dt,r*1.2);sparkDraw(o.sp,1)}
+    sparkTick(o.sp,dt,r*1.2);sparkDraw(o.sp,1);
+    if(d.slain)finBlood(o,dt,px,py,ux,uy,nx,ny,r)}
   // the cut itself: a white line that races across
   {const k=seg(t,SL,SE);if(k>0&&t<SP+.25){const fade=1-seg(t,SP,SP+.25),from=-Math.max(W,H),len=(Math.max(W,H)*2)*ez(k);g.save();g.translate(px,py);g.rotate(o.ang);g.globalCompositeOperation='lighter';
     g.globalAlpha=fade;g.fillStyle=rgba(col,.6);g.fillRect(from,-9,len,18);g.fillStyle='#ffffff';g.fillRect(from,-2.5,len,5);
@@ -57704,15 +57790,27 @@ function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
   {const k=ez(seg(t,.42,.7));if(k>0&&o.brush){const bw=o.brush.width,bhh=o.brush.height,bx=(W-bw)/2;g.save();g.beginPath();g.rect(bx,ty-bhh*.62,bw*k,bhh);g.clip();g.globalAlpha=.92;g.drawImage(o.brush,bx,ty-bhh*.62);g.restore()}}
   {const k=seg(t,.52,.78);if(k>0){const s=1+(1-ez(k))*1.6,fs=Math.round(clamp(r*.17,46,104));g.save();g.textAlign='center';g.textBaseline='alphabetic';g.globalAlpha=Math.min(1,k*3);
     const sh=k>=1?0:(1-k)*8;g.translate(W/2+(Math.random()-.5)*sh,ty+(Math.random()-.5)*sh);g.scale(s,s);spacing(Math.round(fs*.08+Math.min(1,(t-.78)/1.5)*fs*.05));g.font=`700 ${fs}px ${SERIF}`;
-    goldText('FALLEN',0,0,fs,{cols:['#fff6dc','#f0c070','#8a3a12'],lw:fs*.1});spacing(0);g.restore();
+    goldText(WORD,0,0,fs,{cols:d.slain?['#ffe0d8','#e0303a','#3a0006']:['#fff6dc','#f0c070','#8a3a12'],lw:fs*.1});spacing(0);g.restore();
     if(!o.stamp&&k>=1){o.stamp=1;vib(60);sfx('slam')}}}
   {const k=ez(seg(t,.78,1.15));if(k>0){g.save();g.globalAlpha=k;g.textAlign='center';const nm=String(d.name||'').toUpperCase(),fs=fitFont(nm,600,Math.round(clamp(r*.045,14,22)),COND,W*.85);g.font=`600 ${fs}px ${COND}`;spacing(4);g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.85)';const y=ty+clamp(r*.07,26,44);g.strokeText(nm,W/2,y);g.fillStyle='#efe3c8';g.fillText(nm,W/2,y);spacing(0);
     rule(W/2,y+10,Math.min(W*.34,220)*k,col,1);diamond(W/2,y+10.5,4,'#ffe2a8');
     if(d.title){g.font=`italic 400 ${Math.round(fs*.85)}px ${SERIF}`;g.fillStyle='#c9b99a';g.strokeText(d.title,W/2,y+32);g.fillText(d.title,W/2,y+32)}g.restore()}}
   // a red seal pressed beside the word
-  {const k=seg(t,.95,1.15);if(k>0){const fs=Math.round(clamp(r*.17,46,104)),rad=clamp(r*.05,16,30);g.font=`700 ${fs}px ${SERIF}`;spacing(Math.round(fs*.13));const tw=g.measureText('FALLEN').width;spacing(0);let sx=W/2+tw/2+rad*1.1,sy=ty-fs*.62;if(sx+rad>W-6){sx=W/2+tw*.36;sy=ty-fs*1.02-rad}g.save();g.globalAlpha=Math.min(1,k*2)*.92;g.translate(sx,sy);g.rotate(-.2);g.scale(1+(1-ez(k))*.8,1+(1-ez(k))*.8);
+  {const k=seg(t,.95,1.15);if(k>0){const fs=Math.round(clamp(r*.17,46,104)),rad=clamp(r*.05,16,30);g.font=`700 ${fs}px ${SERIF}`;spacing(Math.round(fs*.13));const tw=g.measureText(WORD).width;spacing(0);let sx=W/2+tw/2+rad*1.1,sy=ty-fs*.62;if(sx+rad>W-6){sx=W/2+tw*.36;sy=ty-fs*1.02-rad}g.save();g.globalAlpha=Math.min(1,k*2)*.92;g.translate(sx,sy);g.rotate(-.2);g.scale(1+(1-ez(k))*.8,1+(1-ez(k))*.8);
     g.fillStyle='#b3141f';g.beginPath();for(let i=0;i<=28;i++){const an=i/28*TAU,w=rad*(1+Math.sin(i*5.3)*.06);g.lineTo(Math.cos(an)*w,Math.sin(an)*w)}g.fill();g.strokeStyle='#ffd9c0';g.globalAlpha*=.75;g.lineWidth=1.5;g.beginPath();g.arc(0,0,rad*.72,0,TAU);g.stroke();diamond(0,0,rad*.32,'#ffd9c0');g.restore()}}
   grain(.07);hint('TAP TO SKIP',seg(t,.5,.8)*out,0);g.globalAlpha=1}
+
+/* blood (or ink, ichor, dust) bursting out of the cut on a kill; drops hit the frozen frame, stick, and run */
+function finBlood(o,dt,px,py,ux,uy,nx,ny,r){const C=o.d.blood||['#5e0409','#a10d16','#d6202a'];o.bl=o.bl||[];o.st=o.st||[];
+  if(!o.blBurst){o.blBurst=1;for(let i=0;i<70;i++){const s=(Math.random()-.5)*r*.5,side=Math.random()<.5?1:-1,sp=r*(.4+Math.random()*1.6);
+    o.bl.push({x:px+ux*s,y:py+uy*s,vx:nx*side*sp+ux*(Math.random()-.5)*sp*.6,vy:ny*side*sp-r*.5*Math.random(),l:.5+Math.random()*.7,w:2+Math.random()*r*.012,c:C[i%3]})}}
+  if(dt>0&&o.t<1.1)for(let i=0;i<2;i++){const s=(Math.random()-.5)*r*.6;o.bl.push({x:px+ux*s,y:py+uy*s,vx:(Math.random()-.5)*r*.3,vy:-r*.25*Math.random(),l:.4,w:1.5+Math.random()*3,c:C[1+(i&1)]})}
+  for(const b of o.bl){b.l-=dt;b.vy+=r*2.2*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+    if(b.l<=0&&o.st.length<90){o.st.push({x:b.x,y:b.y,w:b.w*1.6,run:0,max:r*(.02+Math.random()*.09),c:b.c})}}
+  o.bl=o.bl.filter(b=>b.l>0);
+  g.save();for(const s of o.st){s.run=Math.min(s.max,s.run+dt*r*.05);g.fillStyle=s.c;g.globalAlpha=.92;g.beginPath();g.arc(s.x,s.y,s.w,0,TAU);g.fill();g.fillRect(s.x-s.w*.35,s.y,s.w*.7,s.run);g.beginPath();g.arc(s.x,s.y+s.run,s.w*.42,0,TAU);g.fill()}
+  for(const b of o.bl){g.globalAlpha=Math.min(1,b.l*3);g.strokeStyle=b.c;g.lineWidth=b.w;g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x-b.vx*.025,b.y-b.vy*.025);g.stroke()}
+  g.restore()}
 
 /* =========================================================================================
    3. ACT TITLE CARD
@@ -57947,10 +58045,10 @@ function rmTier(b,L){return Math.max(b.tier||1,curTier())+L}
 function openRematch(i){const w=WD(),c=CH[i];const bs=chBattles(i).filter(b=>b.boss&&E.BOSS[b.boss]);
   const rows=bs.map(b=>{const best=w.rm[b.boss]||0,bo=E.BOSS[b.boss];
     return `<div class="card"><div class="tx"><b>${esc(bossName(b.boss))}</b><small>${esc(E.fillN(bo.title||''))}<br>${best?`<span class="tagp">Best: Rematch ${ROMAN[best]}</span>`:'Not beaten in a rematch yet.'}</small></div><div class="bcol">${[1,2,3].map(L=>{const lock=L>best+1;return `<button class="btn ${L===3?'r':L===2?'g':''}" ${lock?'disabled':''} data-b="${esc(b.id)}" data-l="${L}">${ROMAN[L]}${L<=best?' ✓':''}</button>`}).join('')}</div></div>`}).join('');
-  E.sheet('Rematch · '+c.title,`<p class="wd-dim">Fight a boss again, but meaner. It scales to how far you are now. First win on each level pays well. Beat a level to open the next one.</p>`+rows,
+  E.sheet('Rematch · '+c.title,`<p class="wd-dim">Fight a boss again, the way you remember it, but meaner. It scales to how far you are now. First win on each level pays well. Beat a level to open the next one.</p>`+rows,
     el=>el.querySelectorAll('[data-b]').forEach(x=>x.addEventListener('click',()=>{const b=bs.find(z=>z.id===x.dataset.b);if(b){E.closeSheet();rmFight(i,b,+x.dataset.l)}})))}
 function rmFight(i,b,L){const tier=rmTier(b,L);
-  const q={id:'rm_'+b.boss+'_'+L,name:bossName(b.boss)+' · Rematch '+ROMAN[L],area:b.area||'arena',tier,boss:b.boss,mission:'boss',rm:L,tip:['It remembers you.','Harder. Meaner. Same face.','Last level. No mercy.'][L-1]};
+  const q={id:'rm_'+b.boss+'_'+L,name:bossName(b.boss)+' · Rematch '+ROMAN[L],area:b.area||'arena',tier,boss:b.boss,mission:'boss',rm:L,tip:((E.BOSS[b.boss]||{}).lives?['It remembers you.','Harder. Meaner. Same face.','Last level. No mercy.']:['A memory of the kill. It fights like it remembers.','Harder. Meaner. Same face.','Last level. No mercy.'])[L-1]};
   if(b.mission==='duel')q.duel=1;
   const go=()=>E.startBattle(q,won=>{if(!won){E.toHub('Not this time. Patch up and try again.');return}
     const w=WD(),P=E.P,first=(w.rm[b.boss]||0)<L;w.rm[b.boss]=Math.max(w.rm[b.boss]||0,L);stat('rmWin');
@@ -58094,7 +58192,7 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
     h+=`<p class="wd-dim">${seen}/${Object.keys(BEAST).length} kinds seen. Hit ${MARKS.join(', ')} kills of one kind for a coin bonus.</p><div class="wd-grid">`+Object.keys(BEAST).map(k=>{const n=w.bst[k]||0,m=MARKS.filter(x=>n>=x).length,b=BEAST[k];
       return `<div class="wd-beast ${n?'':'lock'}"><canvas data-bc="${k}" width="120" height="96"></canvas><b>${n?esc(b[0]):'???'}</b><small>${n?esc(b[1]):'Not seen yet.'}</small><em>${n} down · ${'★'.repeat(m)}${'☆'.repeat(3-m)}</em></div>`}).join('')+'</div>'}
   else if(jTab==='bosses'){const ids=Object.keys(E.BOSS),seen=ids.filter(k=>w.bss[k]>0);
-    h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+` · Beaten ×${n}`+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
+    h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+(b.lives?` · Beaten ×${n}`:` · Slain`+(n>1?` · Fought ×${n}`:''))+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
   else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.P.ch>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
   else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.P.ch>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+(x[0]+1)+'.'}</small></div></div>`}).join('')}
   else{const n=FEATS.filter(f=>w.ach[f[0]]).length;
@@ -58594,7 +58692,7 @@ c86:"The Deep hit the wall from a hundred miles away, and every seam opened at o
 c87:"On Orrel's black ship, {N} fought their own stolen light, shaped like {N}. It knew every move, but not the sparks people gave. Calder has gone dark. Iron Row's lamps are still lit.",
 c88:"Iron Row is a fortress now. Seren cut her own hair with a sword. With Seren and Sabe, {N} held the top of Shaft Forty, and the last of Orrel's gold broke.",
 c89:"Sabe asked Iron Row: who here has ever been asked? Nobody had. So she asked. Forty thousand people each gave {N} a spark, all night. And Orrel is emptying the Deep into herself.",
-c90:"Ships came from home. Quill set up a Giving Table on Iron Row, and the line went round the cliff. The Gold Council came down to take the Row back, and lost.",
+c90:"Ships came from home. Quill set up a Giving Table on Iron Row, and the line went round the cliff. The Gold Council came down to take the Row back, and died on their own steps.",
 c91:"Down Shaft Forty again. Marrow's light is still pressed into the rock at step 912. {N} beat the Stair Wyrm there. Hanne says the Deep has one day left.",
 c92:"The glass floor is smashed, and Orrel floats in a waterfall of light, filling up. 'Asking doesn't scale.' {N} beat her once, and she dropped into the Deep. The backlash broke Dad's leg.",
 c93:"Dad stayed at the edge as a lamp, where everyone can see him. {N} held the lamp line against the Dark Tide, then went down under the waterfall. Look up, see Dad. That's the way home.",

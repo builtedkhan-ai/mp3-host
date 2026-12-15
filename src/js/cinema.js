@@ -199,7 +199,7 @@ function finInit(o){const d=o.d,s=d.snap;
   for(let i=0;i<90;i++){const y=bhh*(.18+rr()*.64),h=bhh*(.04+rr()*.16),x0=-20+rr()*bw*.08,x1=bw*(.82+rr()*.2);x.globalAlpha=.18+rr()*.3;x.fillStyle=rr()<.12?'#3a0508':'#050203';x.beginPath();x.moveTo(x0,y);x.bezierCurveTo(bw*.3,y-h*rr(),bw*.7,y+h*rr(),x1,y+(rr()-.5)*h);x.lineTo(x1,y+h);x.bezierCurveTo(bw*.7,y+h*1.2,bw*.3,y+h*.8,x0,y+h);x.fill()}
   for(let i=0;i<260;i++){x.globalAlpha=.25+rr()*.4;x.fillStyle='#050203';x.fillRect(bw*(.8+rr()*.2),bhh*(.2+rr()*.6),1+rr()*6,1+rr()*2)}
   o.brush=c}
-function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
+function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.slain?((d.blood&&d.blood[2])||'#d6202a'):(d.col||'#ff5a3a'),WORD=d.slain?'SLAIN':'FALLEN';
   const out=clamp((L-t)/.45,0,1),SL=.06,SE=.2,SP=.24,ux=Math.cos(o.ang),uy=Math.sin(o.ang),nx=-uy,ny=ux,px=o.px,py=o.py,BIG=Math.hypot(W,H)*2;
   g.globalAlpha=out;g.fillStyle='#000';g.fillRect(0,0,W,H);
   // hit-stop: the frozen frame punches in on the boss, holds, then the cut lands with a short shake and eases back
@@ -214,7 +214,8 @@ function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
     const sa=clamp(1-(t-SP)/1.4,.15,1);g.save();g.globalCompositeOperation='lighter';g.translate(px,py);g.rotate(o.ang);const w=6+r*.03*k;
     const gr=g.createLinearGradient(0,-w*2.2,0,w*2.2);gr.addColorStop(0,rgba(col,0));gr.addColorStop(.35,rgba(col,.55*sa));gr.addColorStop(.5,rgba('#ffffff',.95*sa));gr.addColorStop(.65,rgba(col,.55*sa));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(-BIG,-w*2.2,BIG*2,w*4.4);g.restore();
     if(dt>0&&Math.random()<.9&&t<1.6)for(let i=0;i<3;i++){const s=(Math.random()-.5)*Math.max(W,H)*1.2;o.sp.push({x:px+ux*s,y:py+uy*s,vx:nx*(Math.random()-.5)*r*1.4,vy:ny*(Math.random()-.5)*r*1.4-r*.2,l:.3+Math.random()*.5,c:Math.random()<.4?'#ffffff':col,w:1+Math.random()*2})}
-    sparkTick(o.sp,dt,r*1.2);sparkDraw(o.sp,1)}
+    sparkTick(o.sp,dt,r*1.2);sparkDraw(o.sp,1);
+    if(d.slain)finBlood(o,dt,px,py,ux,uy,nx,ny,r)}
   // the cut itself: a white line that races across
   {const k=seg(t,SL,SE);if(k>0&&t<SP+.25){const fade=1-seg(t,SP,SP+.25),from=-Math.max(W,H),len=(Math.max(W,H)*2)*ez(k);g.save();g.translate(px,py);g.rotate(o.ang);g.globalCompositeOperation='lighter';
     g.globalAlpha=fade;g.fillStyle=rgba(col,.6);g.fillRect(from,-9,len,18);g.fillStyle='#ffffff';g.fillRect(from,-2.5,len,5);
@@ -227,15 +228,27 @@ function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
   {const k=ez(seg(t,.42,.7));if(k>0&&o.brush){const bw=o.brush.width,bhh=o.brush.height,bx=(W-bw)/2;g.save();g.beginPath();g.rect(bx,ty-bhh*.62,bw*k,bhh);g.clip();g.globalAlpha=.92;g.drawImage(o.brush,bx,ty-bhh*.62);g.restore()}}
   {const k=seg(t,.52,.78);if(k>0){const s=1+(1-ez(k))*1.6,fs=Math.round(clamp(r*.17,46,104));g.save();g.textAlign='center';g.textBaseline='alphabetic';g.globalAlpha=Math.min(1,k*3);
     const sh=k>=1?0:(1-k)*8;g.translate(W/2+(Math.random()-.5)*sh,ty+(Math.random()-.5)*sh);g.scale(s,s);spacing(Math.round(fs*.08+Math.min(1,(t-.78)/1.5)*fs*.05));g.font=`700 ${fs}px ${SERIF}`;
-    goldText('FALLEN',0,0,fs,{cols:['#fff6dc','#f0c070','#8a3a12'],lw:fs*.1});spacing(0);g.restore();
+    goldText(WORD,0,0,fs,{cols:d.slain?['#ffe0d8','#e0303a','#3a0006']:['#fff6dc','#f0c070','#8a3a12'],lw:fs*.1});spacing(0);g.restore();
     if(!o.stamp&&k>=1){o.stamp=1;vib(60);sfx('slam')}}}
   {const k=ez(seg(t,.78,1.15));if(k>0){g.save();g.globalAlpha=k;g.textAlign='center';const nm=String(d.name||'').toUpperCase(),fs=fitFont(nm,600,Math.round(clamp(r*.045,14,22)),COND,W*.85);g.font=`600 ${fs}px ${COND}`;spacing(4);g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.85)';const y=ty+clamp(r*.07,26,44);g.strokeText(nm,W/2,y);g.fillStyle='#efe3c8';g.fillText(nm,W/2,y);spacing(0);
     rule(W/2,y+10,Math.min(W*.34,220)*k,col,1);diamond(W/2,y+10.5,4,'#ffe2a8');
     if(d.title){g.font=`italic 400 ${Math.round(fs*.85)}px ${SERIF}`;g.fillStyle='#c9b99a';g.strokeText(d.title,W/2,y+32);g.fillText(d.title,W/2,y+32)}g.restore()}}
   // a red seal pressed beside the word
-  {const k=seg(t,.95,1.15);if(k>0){const fs=Math.round(clamp(r*.17,46,104)),rad=clamp(r*.05,16,30);g.font=`700 ${fs}px ${SERIF}`;spacing(Math.round(fs*.13));const tw=g.measureText('FALLEN').width;spacing(0);let sx=W/2+tw/2+rad*1.1,sy=ty-fs*.62;if(sx+rad>W-6){sx=W/2+tw*.36;sy=ty-fs*1.02-rad}g.save();g.globalAlpha=Math.min(1,k*2)*.92;g.translate(sx,sy);g.rotate(-.2);g.scale(1+(1-ez(k))*.8,1+(1-ez(k))*.8);
+  {const k=seg(t,.95,1.15);if(k>0){const fs=Math.round(clamp(r*.17,46,104)),rad=clamp(r*.05,16,30);g.font=`700 ${fs}px ${SERIF}`;spacing(Math.round(fs*.13));const tw=g.measureText(WORD).width;spacing(0);let sx=W/2+tw/2+rad*1.1,sy=ty-fs*.62;if(sx+rad>W-6){sx=W/2+tw*.36;sy=ty-fs*1.02-rad}g.save();g.globalAlpha=Math.min(1,k*2)*.92;g.translate(sx,sy);g.rotate(-.2);g.scale(1+(1-ez(k))*.8,1+(1-ez(k))*.8);
     g.fillStyle='#b3141f';g.beginPath();for(let i=0;i<=28;i++){const an=i/28*TAU,w=rad*(1+Math.sin(i*5.3)*.06);g.lineTo(Math.cos(an)*w,Math.sin(an)*w)}g.fill();g.strokeStyle='#ffd9c0';g.globalAlpha*=.75;g.lineWidth=1.5;g.beginPath();g.arc(0,0,rad*.72,0,TAU);g.stroke();diamond(0,0,rad*.32,'#ffd9c0');g.restore()}}
   grain(.07);hint('TAP TO SKIP',seg(t,.5,.8)*out,0);g.globalAlpha=1}
+
+/* blood (or ink, ichor, dust) bursting out of the cut on a kill; drops hit the frozen frame, stick, and run */
+function finBlood(o,dt,px,py,ux,uy,nx,ny,r){const C=o.d.blood||['#5e0409','#a10d16','#d6202a'];o.bl=o.bl||[];o.st=o.st||[];
+  if(!o.blBurst){o.blBurst=1;for(let i=0;i<70;i++){const s=(Math.random()-.5)*r*.5,side=Math.random()<.5?1:-1,sp=r*(.4+Math.random()*1.6);
+    o.bl.push({x:px+ux*s,y:py+uy*s,vx:nx*side*sp+ux*(Math.random()-.5)*sp*.6,vy:ny*side*sp-r*.5*Math.random(),l:.5+Math.random()*.7,w:2+Math.random()*r*.012,c:C[i%3]})}}
+  if(dt>0&&o.t<1.1)for(let i=0;i<2;i++){const s=(Math.random()-.5)*r*.6;o.bl.push({x:px+ux*s,y:py+uy*s,vx:(Math.random()-.5)*r*.3,vy:-r*.25*Math.random(),l:.4,w:1.5+Math.random()*3,c:C[1+(i&1)]})}
+  for(const b of o.bl){b.l-=dt;b.vy+=r*2.2*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+    if(b.l<=0&&o.st.length<90){o.st.push({x:b.x,y:b.y,w:b.w*1.6,run:0,max:r*(.02+Math.random()*.09),c:b.c})}}
+  o.bl=o.bl.filter(b=>b.l>0);
+  g.save();for(const s of o.st){s.run=Math.min(s.max,s.run+dt*r*.05);g.fillStyle=s.c;g.globalAlpha=.92;g.beginPath();g.arc(s.x,s.y,s.w,0,TAU);g.fill();g.fillRect(s.x-s.w*.35,s.y,s.w*.7,s.run);g.beginPath();g.arc(s.x,s.y+s.run,s.w*.42,0,TAU);g.fill()}
+  for(const b of o.bl){g.globalAlpha=Math.min(1,b.l*3);g.strokeStyle=b.c;g.lineWidth=b.w;g.lineCap='round';g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x-b.vx*.025,b.y-b.vy*.025);g.stroke()}
+  g.restore()}
 
 /* =========================================================================================
    3. ACT TITLE CARD

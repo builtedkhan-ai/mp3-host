@@ -18,7 +18,7 @@ cast:{
 
 bosses:{
   /* c7 — Isolde in the pit. Far stronger than him; the duel is canLose. */
-  a2_tally:   {name:'The Tally', title:'Thursday champion', draw:'person', cast:'isolde', hp:2300, dmg:30, spd:165, r:20, s:1.2,
+  a2_tally:   { lives:true,name:'The Tally', title:'Thursday champion', draw:'person', cast:'isolde', hp:2300, dmg:30, spd:165, r:20, s:1.2,
                col:'#ffcf70', bul:'#ffd890', pat:['lunge','fan','teleport','lunge','spiral','teleport','ring']},
   /* c10 — what walked out of the fish end of the market */
   a2_porter:  {name:'The Porter', title:'Lantern Row Market', draw:'ogre', hp:2700, dmg:34, spd:70, r:40, s:2.6,
@@ -27,7 +27,7 @@ bosses:{
   a2_reference:{name:'Reference Mass No. 4', title:'Calibration range, sub-basement', draw:'golem', hp:2900, dmg:30, spd:55, r:36, s:2.4,
                col:'#b8b0a0', bul:'#e8e0c8', pat:['slam','beam','ring','chase','beam','slam']},
   /* c12 — Lieutenant Corin Vasse, sunline. A major fight. */
-  a2_corin:   {name:'Lt. Corin Vasse', title:'Sunline · Night watch', draw:'person', cast:'corin', hp:3500, dmg:40, spd:175, r:20, s:1.25,
+  a2_corin:   { lives:true,name:'Lt. Corin Vasse', title:'Sunline · Night watch', draw:'person', cast:'corin', hp:3500, dmg:40, spd:175, r:20, s:1.25,
                col:'#fff1a8', bul:'#fff6c8', pat:['lunge','beam','fan','lunge','teleport','beam','ring','spiral']},
   /* c13 — on the causeway to the wall */
   a2_tidewalker:{name:'The Tidewalker', title:'Causeway, low tide', draw:'wraith', hp:3360, dmg:41, spd:85, r:38, s:2.5,
@@ -47,7 +47,7 @@ bosses:{
                col:'#c8c8d0', bul:'#e0e0f0', pat:['lunge','fan','lunge','slam','beam']},
   a2_lamp_b:  {name:'The Lamplighter', title:'Thursday League · Round three', draw:'person', cast:'a2_lamp', hp:2650, dmg:32, spd:140, r:20, s:1.15,
                col:'#ffcf70', bul:'#ffe0a0', pat:['rain','teleport','beam','fan','rain','spiral']},
-  a2_tally_b: {name:'The Tally', title:'Thursday League · Final', draw:'person', cast:'isolde', hp:3100, dmg:36, spd:175, r:20, s:1.2,
+  a2_tally_b: { lives:true,name:'The Tally', title:'Thursday League · Final', draw:'person', cast:'isolde', hp:3100, dmg:36, spd:175, r:20, s:1.2,
                col:'#ffcf70', bul:'#ffd890', pat:['lunge','teleport','fan','spiral','lunge','ring','teleport','beam']}
 },
 

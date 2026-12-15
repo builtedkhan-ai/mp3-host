@@ -117,6 +117,7 @@
 ]
 },
 "a6_senn_b": {
+"lives": true,
 "name": "Hollin Senn",
 "title": "First Registrar · Measured once, forever",
 "draw": "person",

@@ -78,10 +78,10 @@ function rmTier(b,L){return Math.max(b.tier||1,curTier())+L}
 function openRematch(i){const w=WD(),c=CH[i];const bs=chBattles(i).filter(b=>b.boss&&E.BOSS[b.boss]);
   const rows=bs.map(b=>{const best=w.rm[b.boss]||0,bo=E.BOSS[b.boss];
     return `<div class="card"><div class="tx"><b>${esc(bossName(b.boss))}</b><small>${esc(E.fillN(bo.title||''))}<br>${best?`<span class="tagp">Best: Rematch ${ROMAN[best]}</span>`:'Not beaten in a rematch yet.'}</small></div><div class="bcol">${[1,2,3].map(L=>{const lock=L>best+1;return `<button class="btn ${L===3?'r':L===2?'g':''}" ${lock?'disabled':''} data-b="${esc(b.id)}" data-l="${L}">${ROMAN[L]}${L<=best?' ✓':''}</button>`}).join('')}</div></div>`}).join('');
-  E.sheet('Rematch · '+c.title,`<p class="wd-dim">Fight a boss again, but meaner. It scales to how far you are now. First win on each level pays well. Beat a level to open the next one.</p>`+rows,
+  E.sheet('Rematch · '+c.title,`<p class="wd-dim">Fight a boss again, the way you remember it, but meaner. It scales to how far you are now. First win on each level pays well. Beat a level to open the next one.</p>`+rows,
     el=>el.querySelectorAll('[data-b]').forEach(x=>x.addEventListener('click',()=>{const b=bs.find(z=>z.id===x.dataset.b);if(b){E.closeSheet();rmFight(i,b,+x.dataset.l)}})))}
 function rmFight(i,b,L){const tier=rmTier(b,L);
-  const q={id:'rm_'+b.boss+'_'+L,name:bossName(b.boss)+' · Rematch '+ROMAN[L],area:b.area||'arena',tier,boss:b.boss,mission:'boss',rm:L,tip:['It remembers you.','Harder. Meaner. Same face.','Last level. No mercy.'][L-1]};
+  const q={id:'rm_'+b.boss+'_'+L,name:bossName(b.boss)+' · Rematch '+ROMAN[L],area:b.area||'arena',tier,boss:b.boss,mission:'boss',rm:L,tip:((E.BOSS[b.boss]||{}).lives?['It remembers you.','Harder. Meaner. Same face.','Last level. No mercy.']:['A memory of the kill. It fights like it remembers.','Harder. Meaner. Same face.','Last level. No mercy.'])[L-1]};
   if(b.mission==='duel')q.duel=1;
   const go=()=>E.startBattle(q,won=>{if(!won){E.toHub('Not this time. Patch up and try again.');return}
     const w=WD(),P=E.P,first=(w.rm[b.boss]||0)<L;w.rm[b.boss]=Math.max(w.rm[b.boss]||0,L);stat('rmWin');
@@ -225,7 +225,7 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
     h+=`<p class="wd-dim">${seen}/${Object.keys(BEAST).length} kinds seen. Hit ${MARKS.join(', ')} kills of one kind for a coin bonus.</p><div class="wd-grid">`+Object.keys(BEAST).map(k=>{const n=w.bst[k]||0,m=MARKS.filter(x=>n>=x).length,b=BEAST[k];
       return `<div class="wd-beast ${n?'':'lock'}"><canvas data-bc="${k}" width="120" height="96"></canvas><b>${n?esc(b[0]):'???'}</b><small>${n?esc(b[1]):'Not seen yet.'}</small><em>${n} down · ${'★'.repeat(m)}${'☆'.repeat(3-m)}</em></div>`}).join('')+'</div>'}
   else if(jTab==='bosses'){const ids=Object.keys(E.BOSS),seen=ids.filter(k=>w.bss[k]>0);
-    h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+` · Beaten ×${n}`+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
+    h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+(b.lives?` · Beaten ×${n}`:` · Slain`+(n>1?` · Fought ×${n}`:''))+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
   else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.P.ch>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
   else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.P.ch>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+(x[0]+1)+'.'}</small></div></div>`}).join('')}
   else{const n=FEATS.filter(f=>w.ach[f[0]]).length;

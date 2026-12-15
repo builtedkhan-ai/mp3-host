@@ -145,6 +145,26 @@
 "ring",
 "beam"
 ]
+},
+"a13_commodore": {
+"name": "The Gold Commodore",
+"title": "The last gold officer, with the flagship's spare Taker",
+"draw": "golem",
+"hp": 51000,
+"dmg": 176,
+"spd": 70,
+"r": 50,
+"s": 3.4,
+"col": "#c8a040",
+"bul": "#ffe8a0",
+"pat": [
+"slam",
+"summon:knight",
+"beam",
+"ring",
+"slam",
+"rain"
+]
 }
 },
 "chapters": [
@@ -159,7 +179,33 @@
 "title": "Day Two"
 },
 {
-"bg": "wall"
+"bg": "room"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"The laundry, before sunrise. Seven people on the ironing tables from yesterday. A fisherman with a burned arm. An iron boy with a cut head. Two fleet sailors, prisoners, who Mom is treating exactly the same as everyone else and scolding exactly the same too."
+],
+[
+"maren",
+"Hold still. I don't care whose side you're on. My table, my rules. Hold STILL."
+],
+[
+"nar",
+"The fleet sailor holds still. He looks at her like he's never been scolded by anyone who was also bandaging him. He probably hasn't."
+],
+[
+"maren",
+"Eat something before you go up. You didn't eat last night. I count too, you know. Not just Teo."
+],
+{
+"bg": "siegewall"
 },
 {
 "music": "tense"
@@ -193,6 +239,53 @@
 "Hester Vey."
 ],
 [
+"nar",
+"She turns her head. She looks right at him. A light shaped like a woman, with Mom's way of standing and Pia's chin. She lifts one arm and points. Not at him. Out at the sea. At the biggest Taker, on the barge under the wall."
+],
+{
+"choice": [
+{
+"t": "Put your hand on the wall. Give it a spark.",
+"note": "On day two you gave the wall one of your sparks. The Saltmere lights held on harder.",
+"steps": [
+[
+"nar",
+"{N} puts his palm flat on the grey stone, and lets one spark go. Into the wall. Not thrown. Given."
+],
+[
+"nar",
+"All along the mile, the gold shapes brighten. Just a little. Enough. The grey stops spreading where his hand is, like a frost that met a warm window.",
+"flash"
+],
+[
+"think",
+"They don't need saving. They need company."
+]
+],
+"set": {
+"a13_gave_wall": 1
+}
+},
+{
+"t": "Point where she's pointing.",
+"note": "On day two you went where Hester Vey pointed: the biggest Taker.",
+"steps": [
+[
+"me",
+"Corin. The barge. She's telling us. That's the one."
+],
+[
+"corin",
+"...Your great-great-something is giving orders now? Fine. She's got the face for it."
+]
+],
+"set": {
+"a13_hester_point": 1
+}
+}
+]
+},
+[
 "corin",
 "They're holding on. They chose the wall. They're not leaving it for anyone."
 ],
@@ -207,7 +300,7 @@
 "battle": {
 "id": "c75b1",
 "name": "The Grey Spreads",
-"area": "wall",
+"area": "siegewall",
 "tier": 40,
 "mission": "hold",
 "waves": [
@@ -223,7 +316,7 @@
 ],
 [
 [
-"knight",
+"siegemarine",
 14
 ],
 [
@@ -233,7 +326,7 @@
 ],
 [
 [
-"mage",
+"weigher",
 14
 ],
 [
@@ -243,11 +336,11 @@
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
-"knight",
+"siegemarine",
 12
 ]
 ]
@@ -256,6 +349,58 @@
 "time": 75,
 "tip": "The Takers are pulling hard. Hold the black part of the wall while the Saltmere dead fight back!"
 }
+},
+{
+"bg": "hall"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "quill"
+},
+[
+"nar",
+"At noon, {N} runs down to the Hall for water and stops dead in the doorway."
+],
+[
+"nar",
+"The Giving Table is out on the Hall steps. Quill is sitting at it in his good coat, pen in hand. And the queue goes down the steps, across the square, down Lamp Street, and out of sight. Old people. Kids. Iron. Fishermen. The baker, with flour on her arms. People who've never given in their lives."
+],
+[
+"quill",
+"The Takers are pulling. So the city decided to push. Nobody organised it. Mrs Fenn just put the table out this morning and they came."
+],
+[
+"quill",
+"Every spark that goes into the felt goes straight into the wall. Not much. A pinch each. But there are a lot of pinches."
+],
+[
+"nar",
+"A little boy puts his hand on the felt. It glows, very faintly. He looks up at Quill, worried it wasn't enough."
+],
+[
+"quill",
+"Thank you. Name, please. For the book."
+],
+[
+"nar",
+"The boy tells him. Quill writes it down, carefully, in his best handwriting, and blots it, and says 'Thank you' again, and means it."
+],
+[
+"think",
+"Two years ago, that man wrote 'Negligible' and didn't look up."
+],
+[
+"think",
+"Now he looks up every single time."
+],
+{
+"bg": "siegewall"
+},
+{
+"music": "battle"
 },
 [
 "nar",
@@ -268,13 +413,13 @@
 "battle": {
 "id": "c75b2",
 "name": "Taker Prime",
-"area": "docks",
+"area": "blackship",
 "tier": 41,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"siegemarine",
 14
 ],
 [
@@ -309,6 +454,37 @@
 "xp": 7700
 }
 },
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"At dusk, they sit on the wall eating bread Mom sent up in a basket with a note that says EAT in big letters. Teo has Marrow's book open on his knee."
+],
+[
+"teo",
+"Thirty-nine."
+],
+[
+"me",
+"Takers?"
+],
+[
+"teo",
+"Thirty-nine Takers. Forty-one people on this bit of wall. Two thousand and eleven in the stone. I count all of them now."
+],
+[
+"nar",
+"He holds up the book. On a new page, in big careful letters, a column: TAKERS. A column: US. A column: THEM IN THE WALL."
+],
+[
+"teo",
+"Marrow only counted us. I count everyone."
+],
 [
 "log",
 "Day two. The Saltmere dead stood up out of the wall and held on. Hester Vey was one of them, feet apart, like Mom."
@@ -352,6 +528,48 @@
 "Not my ward. Not again. I carried kids out of windows here."
 ],
 {
+"choice": [
+{
+"t": "\"Get the kids out first. Up to the Hall.\"",
+"note": "You told Grell to get the kids out of his ward first. He carried two himself, again.",
+"steps": [
+[
+"me",
+"Get the kids out. All of them. Up to the Hall. Mrs Fenn will take them."
+],
+[
+"nar",
+"Grell is already moving. He goes into the first house without knocking and comes out with a child on each hip. Again. The same way. {N} has a feeling he's had a lot of practice imagining it."
+]
+],
+"set": {
+"a13_grell_kids": 1
+}
+},
+{
+"t": "\"Hold the street. Every door.\"",
+"note": "You told Grell to hold the street, door by door. His neighbours came out with pans.",
+"steps": [
+[
+"me",
+"Hold the street. Every door. If they want the ward, they go house by house."
+],
+[
+"nar",
+"Grell bangs on doors. Out come his neighbours, with pans, rolling pins, an old fishing spear, a cricket bat. One woman has a laundry paddle that looks like it's been in more fights than Bran."
+],
+[
+"a6_grell",
+"My ward. My people. We've been flooded. We've been Levied. We're not being BOARDED."
+]
+],
+"set": {
+"a13_grell_street": 1
+}
+}
+]
+},
+{
 "L": "me",
 "R": "a7_daws"
 },
@@ -373,6 +591,30 @@
 [
 "a7_daws",
 "Fishing. That's all this is. Big fish with swords."
+],
+[
+"nar",
+"And it is. From every rooftop on Grell's street, nets come down. Big ones, made for the deep-water boats, weighted with lead. Boarders go down under them like fish. Daws's net-menders sit on the ridges with their legs dangling, throwing and hauling and shouting at each other about technique."
+],
+{
+"L": "me",
+"R": "bran"
+},
+[
+"nar",
+"Then, from the bottom of the street, a roar. Bran. With the whole Pit behind him. Every fighter who ever took a cut from him. Thirty of them. Old ones, young ones, ones who still owe him money."
+],
+[
+"bran",
+"Seventy-thirty, Vey! On all of them! I'm keeping a LIST!"
+],
+[
+"me",
+"Seventy-thirty of WHAT?"
+],
+[
+"bran",
+"I'll work it out later! Hit things!"
 ],
 {
 "music": "battle"
@@ -397,7 +639,7 @@
 ],
 [
 [
-"knight",
+"siegemarine",
 14
 ],
 [
@@ -407,17 +649,17 @@
 ],
 [
 [
-"mage",
+"weigher",
 14
 ],
 [
-"knight",
+"siegemarine",
 12
 ]
 ],
 [
 [
-"ogre",
+"chainbound",
 5
 ],
 [
@@ -484,10 +726,107 @@
 "corin",
 "Tomorrow they go for the gate. Penhallow's gate. I'll stop when he does."
 ],
+[
+"nar",
+"{N} sits down next to him on the bakery step. The bucket water is steaming where Corin's hands are in it."
+],
+[
+"corin",
+"Do you know what my papers said? Hands. Light. Rank C. 'Steady.' That's it. 'Steady.' Not strong. Not special. Steady."
+],
+[
+"corin",
+"I've been steady my whole life. Steady at the Watch. Steady on the wall. Steady when you lot made me a Lieutenant of a company of frauds. ...I'd like to be something else, just once. Before my hands give out."
+],
+{
+"choice": [
+{
+"t": "\"Steady is what holds walls.\"",
+"note": "You told Corin steady is what holds walls. He said Penhallow told him the same thing once.",
+"steps": [
+[
+"me",
+"Steady's what holds walls. Not strong. Not special. Steady. Every single time."
+],
+[
+"corin",
+"...Penhallow said that. My first week. I thought he was being nice. Penhallow's never been nice in his life."
+]
+],
+"set": {
+"a13_corin_steady": 1
+}
+},
+{
+"t": "\"Then be something else tomorrow.\"",
+"note": "You told Corin to be something else tomorrow. He said he'd think about what.",
+"steps": [
+[
+"me",
+"Then be something else tomorrow. Nobody's stopping you. Nobody gets to write it on a paper anymore."
+],
+[
+"corin",
+"...Like what?"
+],
+[
+"me",
+"I don't know. You'll know when you're doing it."
+]
+],
+"set": {
+"a13_corin_else": 1
+}
+}
+]
+},
 {
 "gain": {
 "gold": 2420,
 "xp": 7800
+}
+},
+{
+"bg": "room"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"That night, one of the fleet prisoners in Mom's laundry asks to speak to {N}. He's young. Iron. His arm is in one of Mom's slings, made from a Tuesday sheet. He talks in a whisper, with Lio putting it into Saltgate words."
+],
+[
+"a8_lio",
+"He says most of the fleet is iron. Pressed. Every family on the Row with a man of fighting age. Orrel's office came in the night with lists."
+],
+[
+"a8_lio",
+"He says the officers told them: if the Saltgate doesn't fall, the Row gets emptied. Into the machines. Every family. So they fight. Not for her. For their kids."
+],
+[
+"think",
+"Like Rhee. Like Grell. Like Corvo. Every scared parent with a plan. Forty ships of them."
+],
+[
+"me",
+"Does he know the Row is free? That Seren holds it?"
+],
+[
+"nar",
+"Lio asks. The young sailor stares at them. Then he starts to shake, and Mom comes over without a word and puts a blanket round him, and he cries into a Tuesday sheet like a little boy."
+],
+[
+"a8_lio",
+"...Nobody's told them. Nobody's told any of them."
+],
+{
+"set": {
+"a13_knows_crews": 1
 }
 },
 [
@@ -511,7 +850,45 @@
 "title": "The Gate"
 },
 {
-"bg": "wall"
+"bg": "office"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"nar",
+"Before dawn, Penhallow calls everyone into Calloway's office one last time. He stands at the front with his little book open. He reads out the orders in his flat voice, one at a time, like a shopping list."
+],
+[
+"penhallow",
+"Isolde, north stretch. Corin, the stairs. Daws, the rooftops. Grell, your ward. Bran, the Pit lot, wherever it's loudest. Mrs Vey, the laundry. Miss Vey..."
+],
+[
+"nar",
+"He looks at Pia, sitting on the stairs where she's not supposed to be."
+],
+[
+"penhallow",
+"...Miss Vey, you're on bandages, and if I see you on the wall I'll have you arrested by your own mother."
+],
+[
+"penhallow",
+"Vey. Middle. Every time. Whatever happens."
+],
+[
+"nar",
+"When everyone's gone, {N} sees him do something odd. He tears a page out of his book, folds it very small, and hands it to Calloway without a word. She puts it in her cardigan pocket. Neither of them says anything about it."
+],
+[
+"think",
+"A list. He's written a list. Of what happens after."
+],
+{
+"bg": "siegewall"
 },
 {
 "music": "tense"
@@ -536,6 +913,21 @@
 "penhallow",
 "Mine's the door. I'm good with doors."
 ],
+{
+"if": "a12_pen_laugh",
+"then": [
+[
+"penhallow",
+"I'm trying to be a younger man today, Vey. It's harder than it looks. My knees haven't heard."
+]
+],
+"else": [
+[
+"penhallow",
+"Go on. I've got a gate to hold. You said thank you yesterday. I heard. Go."
+]
+]
+},
 [
 "nar",
 "The flagship comes in on the tide. On the front deck, in gold armour, the admiral. Vask. He doesn't look at the wall. He looks at the gate."
@@ -547,13 +939,13 @@
 "battle": {
 "id": "c77b1",
 "name": "Day Four",
-"area": "wall",
+"area": "siegewall",
 "tier": 42,
 "mission": "survive",
 "waves": [
 [
 [
-"knight",
+"siegemarine",
 20
 ],
 [
@@ -563,7 +955,7 @@
 ],
 [
 [
-"mage",
+"weigher",
 14
 ],
 [
@@ -573,17 +965,17 @@
 ],
 [
 [
-"ogre",
+"chainbound",
 5
 ],
 [
-"knight",
+"siegemarine",
 14
 ]
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
@@ -593,11 +985,11 @@
 ],
 [
 [
-"knight",
+"siegemarine",
 18
 ],
 [
-"mage",
+"weigher",
 12
 ]
 ]
@@ -635,13 +1027,33 @@
 "This is the middle now."
 ],
 {
+"L": "me",
+"R": "a13_vask"
+},
+[
+"nar",
+"Admiral Vask looks at them both. He's tall, broad, grey-bearded, with a gold weight the size of a fist on a chain across his chest. He doesn't look cruel. He looks bored. That's worse."
+],
+[
+"a13_vask",
+"The Envoy's boy. The one who broke the Ninth. She said you'd come down off the wall. She said you can't help it."
+],
+[
+"me",
+"She's right."
+],
+[
+"a13_vask",
+"She's always right. That's why I work for her. It's restful."
+],
+{
 "music": "boss"
 },
 {
 "battle": {
 "id": "c77b2",
 "name": "Admiral Vask",
-"area": "wall",
+"area": "siegewall",
 "tier": 42,
 "mission": "duel",
 "boss": "a13_vask_b",
@@ -690,6 +1102,27 @@
 [
 "nar",
 "Then he lets go."
+],
+[
+"nar",
+"The gate comes down. The sound goes on for a very long time.",
+"shake"
+],
+[
+"nar",
+"Then dust. Then quiet. The street behind the gate is empty, and whole. Every house standing. Every person out."
+],
+[
+"nar",
+"{N} is on his knees in the dust. He doesn't remember kneeling. Corin is next to him. Corin's hands, which can't light a candle, are on the stones, pushing, pushing, like he could move them."
+],
+[
+"corin",
+"Commander. COMMANDER."
+],
+[
+"nar",
+"Nobody answers. Penhallow always answered. Even when he didn't want to. Even when it was just 'What, Vasse?' Even when it was just maths."
 ],
 {
 "gain": {
@@ -755,12 +1188,70 @@
 "bg": "wall"
 },
 {
+"L": "me",
+"R": "isolde"
+},
+[
+"nar",
+"On the wall, Isolde stands at the spot above the broken gate for an hour. Not moving. Her lips are moving. She's counting."
+],
+[
+"isolde",
+"Thirty years. Every day. Say three hundred steps a day, up and down the wall. Three million, two hundred and eighty-five thousand steps. Give or take. That's what he walked. For this."
+],
+[
+"isolde",
+"He'd say I got the maths wrong. He'd be right. I don't care. I'm putting it on the plaque. Three million steps. Spelled out."
+],
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"Corin hasn't spoken since the gate. He sits on the steps of the Old Court with Penhallow's coat folded on his knees. Somebody found it on a bollard by the gate, where he put it before the fight, neatly, like he was coming back for it."
+],
+{
+"bg": "wall"
+},
+{
 "music": "tense"
 },
 {
 "L": "me",
 "R": "a8_aran"
 },
+{
+"bg": "room"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"In the evening, the laundry is full of hurt people and very quiet. Mom is folding sheets. Not because they need folding. Because her hands need something to do."
+],
+[
+"maren",
+"When the October Sea came, the year you were nine, he came to our door himself. Penhallow. In the rain. To tell me the Row was going under and I had to take you two up to the Hall. He carried Pia. You don't remember."
+],
+[
+"me",
+"No."
+],
+[
+"maren",
+"He carried her all the way up Lamp Street in the rain, and he never once mentioned it again. Not to you. Not to anyone. When you joined the wall, I thought: good. He'll look after him. He did."
+],
+[
+"nar",
+"She puts down the sheet. She looks at {N}. His hands are glowing again, on their own, in his lap. She sees it."
+],
+[
+"maren",
+"Don't. Whatever you're thinking. I know that face. Your father had it the night before the boat."
+],
 [
 "nar",
 "Night. {N} is on the wall, looking at the fleet's lamps on the water. His hands are glowing without him asking. Brighter than they've ever been."
@@ -772,6 +1263,14 @@
 [
 "think",
 "Nobody's holding me back anymore. I'm not holding back anymore."
+],
+[
+"think",
+"I could feel it today. When he held the gate. If I'd taken some of the weight. From him. Into me. I could have. I didn't think of it in time."
+],
+[
+"think",
+"I'm always thinking of things in time for the next one. Never this one."
 ],
 [
 "nar",
@@ -854,7 +1353,7 @@
 "battle": {
 "id": "c78b1",
 "name": "The Flagship by Night",
-"area": "docks",
+"area": "blackship",
 "tier": 42,
 "mission": "escape",
 "waves": [
@@ -870,7 +1369,7 @@
 ],
 [
 [
-"knight",
+"siegemarine",
 14
 ],
 [
@@ -880,7 +1379,7 @@
 ],
 [
 [
-"mage",
+"weigher",
 14
 ],
 [
@@ -901,13 +1400,13 @@
 "battle": {
 "id": "c78b2",
 "name": "The Flagship Taker",
-"area": "docks",
+"area": "blackship",
 "tier": 43,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"siegemarine",
 14
 ],
 [
@@ -973,7 +1472,56 @@
 "title": "Iron Letters"
 },
 {
-"bg": "wall"
+"bg": "office"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"nar",
+"Lio spreads a stack of captured letters on Calloway's desk. Iron letters, from sailors to home, that the officers never sent. Hundreds. All in the same simple First Shore hand that iron learns, if it learns at all."
+],
+[
+"a8_lio",
+"'Tell Ma I'm alive.' 'Is the baby walking yet.' 'If I don't come back, the boots are for Tam.' They took them all. They never sent one."
+],
+{
+"if": "a13_knows_crews",
+"then": [
+[
+"me",
+"They don't know the Row's free. The boy in Mom's laundry didn't know."
+]
+],
+"else": [
+[
+"a8_lio",
+"And none of them know the Row is free. Nobody told them. They think they're fighting for their families' lives."
+]
+]
+},
+[
+"a8_lio",
+"If they knew, half this fleet would turn round tonight. Maybe more."
+],
+[
+"me",
+"Then we tell them. All of them. At once. Tonight."
+],
+[
+"a8_lio",
+"How? We can't row to forty ships."
+],
+[
+"nar",
+"Hanne looks up from the corner, where she's been pretending not to listen."
+],
+{
+"bg": "siegewall"
 },
 {
 "music": "tense"
@@ -1020,6 +1568,64 @@
 ],
 {
 "L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia stands in the middle of the tower room with her hands on her hips, looking at {N}. Eleven years old. Spark-burns on her fingertips from practising. She's been practising for a week, every night, and nobody knew."
+],
+[
+"pia",
+"You held the wall when you were fourteen and they said you were nothing. I'm eleven and everyone says I'm something. That's easier. Let me."
+],
+{
+"choice": [
+{
+"t": "\"Okay. I'll be right behind you.\"",
+"note": "You let Pia send the signal. You stood behind her on the tower the whole time.",
+"steps": [
+[
+"me",
+"Okay. I'll be right behind you. The whole time. Rule one."
+],
+[
+"pia",
+"Rule one. Obviously."
+]
+],
+"set": {
+"a13_pia_yes": 1
+}
+},
+{
+"t": "\"Ask Dad. And Mom.\"",
+"note": "You made Pia ask Mom and Dad first. They both said yes. Mom said it with her teeth clenched.",
+"steps": [
+[
+"me",
+"Not my call. Ask Mom. And Dad. Both of them."
+],
+[
+"nar",
+"Pia asks. Dad looks at Mom. Mom looks at the ceiling for a very long time."
+],
+[
+"maren",
+"...Yes. With my teeth clenched. Yes."
+],
+[
+"a8_aran",
+"Yes. I'll hold the lamp for you. Long, short. I know the code. I taught it to half of Iron Row."
+]
+],
+"set": {
+"a13_pia_asked": 1
+}
+}
+]
+},
+{
+"L": "me",
 "R": "maren"
 },
 {
@@ -1047,6 +1653,26 @@
 ],
 [
 "nar",
+"Hanne stands behind her, reading the replies off the water. Lamps flashing back from the ships. Slowly. Then faster."
+],
+[
+"hanne",
+"...'WHO SAYS.' They're asking who says. They don't believe it."
+],
+[
+"pia",
+"Tell them... tell them Seren Gald says. And the singer's boy. And the singer. Everyone on the Row knows the singer."
+],
+[
+"nar",
+"Long. Short. Short. Long. THE SINGER SAYS COME HOME."
+],
+[
+"nar",
+"For a long minute, nothing. Then, from one of the ships, very faintly, a lamp flashes back three times. And on the deck, through Corin's telescope, {N} can see sailors. Singing. The slow song. The one about the boat."
+],
+[
+"nar",
 "Every Gold Hunter in the fleet sees it too. And they've been sent to put lights out."
 ],
 {
@@ -1056,7 +1682,7 @@
 "battle": {
 "id": "c79b1",
 "name": "The Signal",
-"area": "wall",
+"area": "siegewall",
 "tier": 43,
 "mission": "protect",
 "waves": [
@@ -1072,7 +1698,7 @@
 ],
 [
 [
-"knight",
+"siegemarine",
 16
 ],
 [
@@ -1082,7 +1708,7 @@
 ],
 [
 [
-"mage",
+"weigher",
 14
 ],
 [
@@ -1092,11 +1718,11 @@
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
-"knight",
+"siegemarine",
 14
 ]
 ]
@@ -1113,13 +1739,13 @@
 "battle": {
 "id": "c79b2",
 "name": "The Gold Hunters",
-"area": "wall",
+"area": "siegewall",
 "tier": 43,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"siegemarine",
 16
 ],
 [
@@ -1158,6 +1784,22 @@
 "They saw."
 ],
 {
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"Dad is sitting on the tower floor with Pia in his lap. She fell asleep the second the last ship lowered its sail. Her hands are blue with cold and black with spark-burns, and she's smiling in her sleep."
+],
+[
+"a8_aran",
+"When she was born, I held her for one night. Then I went out on a boat. I've been thinking about it every day since, that one night."
+],
+[
+"a8_aran",
+"This is two nights now. I'm going to try to get to three."
+],
+{
 "gain": {
 "gold": 2540,
 "xp": 8100
@@ -1184,7 +1826,7 @@
 "title": "Mutiny"
 },
 {
-"bg": "docks"
+"bg": "blackship"
 },
 {
 "music": "tense"
@@ -1213,6 +1855,26 @@
 "a8_rhee",
 "I only need one to point. They know which way I'm pointing."
 ],
+[
+"nar",
+"He goes aboard the Steady up a rope ladder, one-armed, badly, with Lio pushing from below. At the top, a crew of iron sailors are standing round a gold officer who's lying on the deck with his sword gone. They see Rhee. They know him. Every single one."
+],
+[
+"crowd",
+"...Envoy? Envoy Rhee? They said you were a traitor. They fired on you."
+],
+[
+"a8_rhee",
+"I am a traitor. To her. Not to you. I'm going home, after this. To Calder. To the Row. To fix things. Who's coming?"
+],
+[
+"nar",
+"The iron sailors look at each other. Then one of them, an old woman with a missing finger and a face like a walnut, steps forward and spits on her palm and holds it out."
+],
+[
+"crowd",
+"Singer's boy. Told you it'd be you."
+],
 {
 "music": "battle"
 },
@@ -1220,13 +1882,13 @@
 "battle": {
 "id": "c80b1",
 "name": "Ship to Ship",
-"area": "docks",
+"area": "blackship",
 "tier": 43,
 "mission": "clear",
 "waves": [
 [
 [
-"knight",
+"siegemarine",
 20
 ],
 [
@@ -1240,23 +1902,23 @@
 22
 ],
 [
-"mage",
+"weigher",
 12
 ]
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
-"knight",
+"siegemarine",
 16
 ]
 ],
 [
 [
-"ogre",
+"chainbound",
 5
 ],
 [
@@ -1271,6 +1933,14 @@
 },
 [
 "nar",
+"It's not like any fight {N} has seen. Half the people on each deck don't want to fight. They want to find out who's who. Iron sailors shout names across the water. Street names. Chain numbers. 'Fourth Chain! Anyone from the Fourth?' 'Here! Here! Is Tam with you?'"
+],
+[
+"nar",
+"Gold officers fight like they're defending a house that's on fire. The iron fight like people who just heard their kids are safe. It's not even close."
+],
+[
+"nar",
 "On the flagship, something breaks its chain. It was bolted under the deck, kept for the end. Long legs. Lots of them. It doesn't care who's iron or gold."
 ],
 {
@@ -1280,7 +1950,7 @@
 "battle": {
 "id": "c80b2",
 "name": "The Admiral's Hound",
-"area": "docks",
+"area": "blackship",
 "tier": 43,
 "mission": "boss",
 "waves": [
@@ -1320,11 +1990,97 @@
 "Kaspar Rhee, Admiral. I believe you had me fired on."
 ],
 {
+"L": "me",
+"R": "a13_vask"
+},
+[
+"a13_vask",
+"I did. You'd have done the same. Orders."
+],
+[
+"a8_rhee",
+"I'd have done the same a year ago. That's what frightens me."
+],
+{
+"choice": [
+{
+"t": "Ask Vask where Orrel is.",
+"note": "You asked Vask where Orrel is. He said she was never on the fleet. Then he laughed.",
+"steps": [
+[
+"me",
+"Where's Orrel? Which ship?"
+],
+[
+"nar",
+"Vask looks at {N} for a long moment. Then he laughs. A short, tired laugh."
+],
+[
+"a13_vask",
+"Ship? She's never set foot on a ship in her life. She hates the sea. Ask your Watch woman with the bare hands. She'll read it off my orders. Then you'll wish you hadn't asked."
+]
+],
+"set": {
+"a13_asked_vask": 1
+}
+},
+{
+"t": "Ask Vask why he followed her.",
+"note": "You asked Vask why he followed Orrel. He said: because she was the only one who never needed anything.",
+"steps": [
+[
+"me",
+"Why? Why follow her? You're an admiral. You could have said no."
+],
+[
+"a13_vask",
+"Because she never needed anything from anyone. Not love. Not thanks. Not help. She just knew what to do, and did it. Do you know how rare that is? How restful?"
+],
+[
+"me",
+"That's not restful. That's lonely."
+],
+[
+"a13_vask",
+"...Is there a difference?"
+]
+],
+"set": {
+"a13_vask_why": 1
+}
+}
+]
+},
+{
 "gain": {
 "gold": 2580,
 "xp": 8200
 }
 },
+{
+"L": "me",
+"R": "a8_rhee"
+},
+[
+"nar",
+"Later, on the deck of the Steady, Rhee stands at the wheel of his old ship with his one good hand on it. The iron crew around him are sharing out bread from the officers' stores. White bread. Four kinds. They pass it round like it's treasure, and laugh, and pass it round again."
+],
+[
+"a8_rhee",
+"I served on this ship for nine years. I never once ate with the crew. I thought it would be... improper."
+],
+[
+"me",
+"And now?"
+],
+[
+"nar",
+"Rhee takes a piece of white bread from the old woman with the missing finger. He eats it standing up, with the iron crew, on the open deck. It's the first time {N} has seen him eat with his hands."
+],
+[
+"a8_rhee",
+"...Now I'm a man eating bread. It's very good bread."
+],
 [
 "log",
 "The fleet fought itself. Rhee took his old ship back with one arm. The Admiral's Hound broke loose. Put it down."
@@ -1346,7 +2102,7 @@
 "title": "Truce"
 },
 {
-"bg": "docks"
+"bg": "blackship"
 },
 {
 "music": "story"
@@ -1368,7 +2124,133 @@
 "That last word took four hours. It was worth it."
 ],
 {
-"bg": "wall"
+"music": "tense"
+},
+[
+"nar",
+"Then, at the edge of Saltmere, the last fourteen ships move. The ones with gold officers still aboard. They don't sail away. They come in. Fast. In a line. Grappling hooks ready."
+],
+[
+"a8_rhee",
+"They're not going to sign. They're going to take the flagship back. With the truce on the table. With the admiral aboard. And us."
+],
+[
+"me",
+"Then we don't let them."
+],
+{
+"L": "me",
+"R": "a8_rhee"
+},
+[
+"a8_rhee",
+"Twenty-six iron crews just changed sides. If we lose the flagship now, they'll be hanged in Calder for it. Every one of them."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c81b1",
+"name": "The Last Fourteen",
+"area": "blackship",
+"tier": 43,
+"mission": "hold",
+"waves": [
+[
+[
+"siegemarine",
+22
+],
+[
+"archer",
+12
+]
+],
+[
+[
+"goldguard",
+16
+],
+[
+"weigher",
+8
+]
+],
+[
+[
+"siegemarine",
+20
+],
+[
+"chainbound",
+8
+]
+],
+[
+[
+"taker",
+4
+],
+[
+"siegemarine",
+18
+]
+]
+],
+"ally": "a8_rhee",
+"time": 80,
+"tip": "The last gold officers are boarding the flagship to stop the truce. Hold the deck with Rhee and the iron crews!"
+}
+},
+{
+"music": "boss"
+},
+{
+"battle": {
+"id": "c81b2",
+"name": "The Gold Commodore",
+"area": "blackship",
+"tier": 44,
+"mission": "boss",
+"waves": [
+[
+[
+"siegemarine",
+16
+],
+[
+"goldguard",
+10
+]
+]
+],
+"ally": "teo",
+"boss": "a13_commodore",
+"tip": "Boss! The last gold commodore, using the flagship's spare Taker as a weapon. Break it and the truce holds."
+}
+},
+{
+"music": "story"
+},
+[
+"nar",
+"When the commodore goes down, the last fourteen ships stop. The officers look at the flagship, at the iron crews on every rail, at the broken Taker. One by one, they lower their sails."
+],
+[
+"nar",
+"Dad finishes writing the truce. His hand doesn't shake once. He signs it. Vask signs it. Rhee signs it. And then, at the bottom, without asking, an old iron woman with a missing finger takes the pen and makes her mark."
+],
+[
+"a8_lio",
+"That's not allowed. Iron doesn't sign things."
+],
+[
+"crowd",
+"It is now. Write my name next to it. Bet."
+],
+{
+"bg": "siegewall"
 },
 {
 "L": "me",
@@ -1382,6 +2264,21 @@
 "nar",
 "Corin can't light the wall. His hands are done. So everyone else does."
 ],
+{
+"if": "a13_corin_else",
+"then": [
+[
+"nar",
+"Corin stands at the front with Penhallow's coat on. It's too big. He's not steady. He's crying, in front of everyone, and not hiding it. That's something else. He's being something else."
+]
+],
+"else": [
+[
+"nar",
+"Corin stands at the front with Penhallow's coat folded over his arm. Steady. Like a wall. Like the man who taught him."
+]
+]
+},
 [
 "nar",
 "Mosse lights the lamps by looking at them. Wex lights the fire pits. Pia holds two sparks still. Iron kids hold theirs. Grell, Daws, Odile, Bran, Mom, a thousand others. Everyone with a spark, holding it up."
@@ -1414,6 +2311,22 @@
 "calloway",
 "In very small handwriting."
 ],
+[
+"nar",
+"Calloway takes the folded page out of her cardigan pocket and gives it to Corin. He reads it. Then he reads it again. Then he hands it to {N}, because he can't hold it steady."
+],
+[
+"nar",
+"It's a list. Names. Corin first. Then Isolde. Then Varga. Then, near the bottom, in the same tiny writing: 'Vey: never. He'd hate it. Keep him in the middle.'"
+],
+[
+"nar",
+"And at the very bottom, one more line, squeezed in, like he added it at the last second:"
+],
+[
+"nar",
+"'If it comes to it, I'd like Vasse to have the coat. It's a good coat. It's held a lot.'"
+],
 {
 "bg": "office"
 },
@@ -1424,6 +2337,21 @@
 "L": "me",
 "R": "varga"
 },
+{
+"bg": "siegewall"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"When the crowd goes home, Teo stays. He takes out Marrow's book and turns to a fresh page. At the top, he writes: PENHALLOW. Under it, very slowly: 3285000."
+],
+[
+"teo",
+"Isolde's number. Steps. I'm keeping it. He counted. Now I count him."
+],
 [
 "nar",
 "At midnight, Varga is still in Vask's cabin with her gloves off. She's reading every order he was given. Then she comes out, fast."
@@ -1435,6 +2363,14 @@
 [
 "varga",
 "Her last order to Vask: 'Keep them busy. Keep the boy on the wall. I am going to the Deep.'"
+],
+[
+"varga",
+"She knew we'd win. She PLANNED for us to win. Forty ships, an admiral, two thousand gold officers, all of it, just to keep you here, looking at the sea, for one week."
+],
+[
+"varga",
+"Whatever she's doing at the Deep, Vey, she's had a week to do it."
 ],
 [
 "think",

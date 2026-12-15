@@ -33062,6 +33062,48 @@ pits:[
 "title": "Lamps on the Wall"
 },
 {
+"bg": "ironship"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"The last mile is the worst. Dad stands at the bow the whole way in, holding the rail. He doesn't blink. {N} isn't sure he's breathing."
+],
+[
+"nar",
+"The Saltgate comes up out of the morning haze, black and long and low, like a sleeping animal. Then the roofs of the city. Then the towers. Then the sea wall with the brass lamps along the top, humming."
+],
+[
+"a8_aran",
+"...They're Measuring lamps. On MY wall. Who put Measuring lamps on my wall?"
+],
+[
+"me",
+"We were gone too long. The law."
+],
+[
+"nar",
+"Dad's hands go white on the rail. Fourteen years he trimmed lamps on that wall, and he knows exactly what a lamp like that does, and exactly who it does it to."
+],
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"nar",
+"Behind them, on the deck, two thousand iron people are looking at the same lamps. Nobody says anything. Some of them sit down. A few start to cry. One old man takes the cloth off his iron weight, which he's still wearing, and holds it up to the light as if to say: you again."
+],
+[
+"a8_lio",
+"They crossed the sea to get away from that. And it's here. Waiting at the dock."
+],
+{
 "bg": "docks"
 },
 {
@@ -33123,6 +33165,107 @@ pits:[
 "nar",
 "Then she hits him on the arm, hard. Then she holds on to him and doesn't let go. Pia stands next to them with her mouth open, looking at a dad she doesn't remember."
 ],
+{
+"if": "a11_ask_mom",
+"then": [
+[
+"nar",
+"When she finally lets go, Dad takes a breath, and says the thing his son told him to say, on the ship, at night."
+],
+[
+"a8_aran",
+"Maren. Do you want me back? You can say no. I'll understand. I'll live on the dock. I'll wave."
+],
+[
+"nar",
+"Mom looks at him for a very long time. Long enough that {N} starts to feel sick."
+],
+[
+"maren",
+"You ASKED. Fourteen years and you came back and you ASKED. Who taught you that?"
+],
+[
+"a8_aran",
+"...Our son."
+],
+[
+"maren",
+"Yes. Come home, you idiot. Come home."
+]
+],
+"else": [
+[
+"nar",
+"When she finally lets go, she wipes her face with her floury sleeve and looks him up and down like a shirt with a stain on it."
+],
+[
+"maren",
+"You're too thin. You need a haircut. You smell like a chain. Come home."
+]
+]
+},
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Then everyone remembers Pia. She's standing a little way back, very still, holding the hand of nobody. She's looking at Dad like he's a word she's seen written down but never heard said out loud."
+],
+{
+"choice": [
+{
+"t": "\"Pia. This is Dad.\"",
+"note": "You introduced Pia to Dad. She shook his hand, very formally. Then she didn't let go.",
+"steps": [
+[
+"me",
+"Pia. This is Dad. Dad, this is Pia. She makes rules."
+],
+[
+"nar",
+"Pia steps forward and holds out her hand, very formally, like someone meeting the Deputy Registrar. Dad looks at the hand. Then he crouches down, slowly, his knees cracking, and shakes it."
+],
+[
+"pia",
+"How do you do. I'm Pia. I'm eleven. I drew you on a boat."
+],
+[
+"a8_aran",
+"...I've heard. I'm Aran. I'm forty-four. I drew you in pencil, guessing. You look better than I guessed."
+],
+[
+"nar",
+"Pia doesn't let go of his hand. She holds it for the rest of the morning. She doesn't seem to notice she's doing it."
+]
+],
+"add": {
+"a8_family": 1
+}
+},
+{
+"t": "Let her come in her own time.",
+"note": "You let Pia come to Dad in her own time. It took a minute. Then she ran.",
+"steps": [
+[
+"nar",
+"{N} doesn't push. Nobody does. They all just wait."
+],
+[
+"nar",
+"Pia stands there for a whole minute. Then she runs, all at once, the way she does everything, and hits Dad in the stomach with her whole body, and holds on round his middle, and doesn't say a single word."
+],
+[
+"nar",
+"Dad looks down at the top of her head. He puts one hand on it. Like a hat."
+]
+],
+"add": {
+"a8_family": 1
+}
+}
+]
+},
 [
 "nar",
 "And up on the wall, the new brass lamps start to hum. Louder. They've noticed the dock. Two thousand people who came from right next to the Deep. Their light is strong. The lamps want it."
@@ -33154,7 +33297,7 @@ pits:[
 ],
 [
 [
-"mage",
+"weigher",
 12
 ],
 [
@@ -33164,11 +33307,11 @@ pits:[
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
-"knight",
+"goldguard",
 12
 ]
 ]
@@ -33195,7 +33338,7 @@ pits:[
 16
 ],
 [
-"mage",
+"weigher",
 6
 ]
 ]
@@ -33243,6 +33386,22 @@ pits:[
 [
 "nar",
 "Penhallow takes his hat off. He stands like that for a long time. Then he puts it back on."
+],
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"nar",
+"Then he looks at the two thousand iron people on the dock. Grey jackets. Frightened faces. He walks over to the old man with the weight held up, and takes off his hat again, and holds out his hand."
+],
+[
+"penhallow",
+"Commander Penhallow. The Saltgate. You're welcome here. I'm sorry about the lamps. They're coming down."
+],
+[
+"nar",
+"The old man looks at the hand. Iron doesn't shake hands with Commanders. He doesn't know how. Penhallow waits until he works it out."
 ],
 [
 "penhallow",
@@ -33297,6 +33456,87 @@ pits:[
 "Not everyone is happy. People whisper on the corners. Iron. From the place that wants our wall. Why are they here."
 ],
 {
+"bg": "city"
+},
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"nar",
+"On Lamp Street, a man {N} knows from the fish market stands in front of his shop with his arms folded. In front of him, an iron mother and two little kids with a bag of bread they've just bought."
+],
+[
+"crowd",
+"We don't want trouble. We've got a wall that nearly fell. We've got lamps on it again. And now you lot, from the place that's sending a fleet. How do we know you're not spies?"
+],
+[
+"nar",
+"The iron mother doesn't answer. She doesn't know the words. She just stands very still, the way iron does, waiting to be told what happens next."
+],
+{
+"choice": [
+{
+"t": "Step in. Talk to him.",
+"note": "You talked to the shopkeeper on Lamp Street. He listened. He gave the iron kids a sweet each.",
+"steps": [
+[
+"me",
+"Mr Tarrow. Two years ago you put a sign in your window that said 'No E-ranks.' Remember? Then the wall nearly fell and an E-rank held it. You took the sign down."
+],
+[
+"crowd",
+"...That was different."
+],
+[
+"me",
+"It's exactly the same. They were told they were nothing. Their whole lives. Same as me. They came here because we're the only place that stopped saying it."
+],
+[
+"nar",
+"Mr Tarrow looks at the two little kids. One of them is hiding behind her mother's leg. He goes inside. He comes back with two sticky sweets in paper and holds them out, gruffly, not looking at anyone."
+],
+[
+"crowd",
+"...Spies don't have kids that small. Go on. Take them."
+]
+],
+"add": {
+"city_trust": 1
+}
+},
+{
+"t": "Let Pia handle it.",
+"note": "You let Pia handle the shopkeeper on Lamp Street. She was terrifying. It worked.",
+"steps": [
+[
+"nar",
+"Before {N} can say anything, Pia marches up and stands in front of the iron kids with her hands on her hips."
+],
+[
+"pia",
+"Mr Tarrow, these are my FRIENDS. This is Ada and this is Bo. Ada can hold a spark still for a whole minute. Can you? No. Bo knows forty knots. Do you know forty knots? No."
+],
+[
+"crowd",
+"...I know a few knots."
+],
+[
+"pia",
+"Name them."
+],
+[
+"nar",
+"Mr Tarrow cannot name them. By the end, he's apologised to Ada, Bo, their mother, and Pia, and promised Bo a job sorting rope on Saturdays."
+]
+],
+"set": {
+"a12_pia_tarrow": 1
+}
+}
+]
+},
+{
 "L": "me",
 "R": "a7_daws"
 },
@@ -33330,6 +33570,30 @@ pits:[
 [
 "pia",
 "Also I've got a dad now. He's weird. He talks to lamps. I like him."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"Dad finds {N} in the market that afternoon, standing in front of the Giving Table, which Quill has moved outside into the sun."
+],
+[
+"a8_aran",
+"In Calder, they take it. By the ton. With pipes. Here, an old man with a pen asks, and people line up. I've watched for an hour. I don't understand it."
+],
+[
+"me",
+"It took us two years and a lot of shouting."
+],
+[
+"a8_aran",
+"Your mother said you shouted the most."
+],
+[
+"me",
+"Mom shouted the most. I just stood near her."
 ],
 [
 "nar",
@@ -33370,13 +33634,13 @@ pits:[
 16
 ],
 [
-"mage",
+"weigher",
 10
 ]
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
@@ -33447,6 +33711,22 @@ pits:[
 [
 "nar",
 "It takes an hour. Nobody leaves."
+],
+[
+"me",
+"Every bit of light any of you has ever had came from under the sea. You borrow it. You use it. You grow it. When you die, it goes home. That's all a knack is. A loan."
+],
+[
+"me",
+"The lamps took it before it could go home. The First Shore takes it with pipes. Now the thing it comes from is dying, and a woman across the sea wants to catch all of it in her hands when it does."
+],
+[
+"me",
+"Including ours. Including the two thousand in our wall. Including yours, when your time comes."
+],
+[
+"nar",
+"At the back of the crowd, Mr Tarrow from Lamp Street takes his cap off. Then the woman next to him. By the end, the whole square is bare-headed, like at a funeral. Nobody told them to."
 ]
 ]
 },
@@ -33472,6 +33752,22 @@ pits:[
 [
 "a8_lio",
 "She says: in Calder they took it. Here you ask. That's enough difference to cross a sea for."
+],
+[
+"nar",
+"And they do. The iron line up at Quill's table in the market, in the wreckage, among the broken stalls. One by one. Hands on the blue felt."
+],
+[
+"nar",
+"The felt glows so bright the whole market goes gold. People stop clearing up to watch. Somebody starts clapping. Then everybody."
+],
+[
+"quill",
+"Name, please. For the book. Everyone gets a name in the book."
+],
+[
+"nar",
+"The first iron woman doesn't understand. Lio explains. She stares at Quill. Then she says her name, very slowly, like she's never said it to anyone who wrote it down."
 ]
 ]
 }
@@ -33502,6 +33798,79 @@ pits:[
 "steps": [
 {
 "title": "Grell's Choice"
+},
+{
+"bg": "wall"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "a6_grell"
+},
+[
+"nar",
+"The night before Tuesday, {N} finds Grell on top of the sea wall, alone, with a little oil can, cleaning the glass of one of his own brass lamps. It's humming. He's cleaning it anyway."
+],
+[
+"a6_grell",
+"Your father tells me a lamp should be clean even if you hate it. Especially if you hate it. Then at least you know it's not the dirt doing the damage."
+],
+[
+"a6_grell",
+"I've cleaned all ninety. Every night. Since the Levy started. I wanted to know what I'd built. I wanted to look at it."
+],
+[
+"me",
+"And?"
+],
+[
+"a6_grell",
+"It works, Mr Vey. That's the worst part. It works. The wall's been warm for four weeks. The kids on my ward sleep dry. I took a pinch from everyone to do it. And every Tuesday a hundred people who didn't want to give, gave anyway, because the law said."
+],
+[
+"a6_grell",
+"I carried two kids out of a window. I'd do it again. I'd build these again. I hate that I'd build these again."
+],
+{
+"choice": [
+{
+"t": "\"You built it so you could break it.\"",
+"note": "You told Grell he built the lamps so someone who hated them would be the one who could switch them off. He didn't argue.",
+"steps": [
+[
+"me",
+"You said someone had to build them, and you'd rather it was someone who hated it. So when the day came, the person holding the switch would want to turn it off."
+],
+[
+"nar",
+"Grell looks at the oil can in his hand for a long time."
+],
+[
+"a6_grell",
+"...I never said that part out loud. Not even to myself."
+]
+],
+"set": {
+"a12_grell_why": 1
+}
+},
+{
+"t": "\"Tomorrow, we'll find out if it's enough.\"",
+"note": "You told Grell tomorrow would tell. If the givers are enough, the lamps go off. He said he'd do it himself.",
+"steps": [
+[
+"me",
+"Tomorrow's Tuesday. The Table. If enough people give, the law says the Levy stops."
+],
+[
+"a6_grell",
+"Then I'll turn them off. Myself. If it's enough. I want it to be enough. I've never wanted anything to be enough so much in my life."
+]
+]
+}
+]
 },
 {
 "bg": "hall"
@@ -33592,17 +33961,17 @@ pits:[
 ],
 [
 [
-"knight",
+"siegemarine",
 12
 ],
 [
-"mage",
+"weigher",
 12
 ]
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
@@ -33657,6 +34026,102 @@ pits:[
 "a6_grell",
 "I want to. That's the difference, isn't it? I finally get it."
 ],
+{
+"bg": "office"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "varga"
+},
+[
+"nar",
+"They take the Weigher down to the Watch cells. He sits on the bench very straight. He doesn't look at anyone. Varga sits across from him with her gloves off."
+],
+[
+"varga",
+"He won't talk. He doesn't have to. Give me his weight."
+],
+[
+"nar",
+"The Weigher closes his hand around the gold weight. Varga waits. He opens it again. He looks tired, suddenly, like someone who's been holding a heavy bag for a long time and has just noticed his arm hurts."
+],
+[
+"nar",
+"Varga takes the weight in her bare hand and closes her eyes."
+],
+[
+"varga",
+"Number forty-one. No name. He hasn't had a name since he was eight. Weighed gold, given to the Weighing House, trained, numbered."
+],
+[
+"varga",
+"His orders were simple. Keep the lamps on. Keep the wall full. The Magistra doesn't want our wall empty. She wants it FULL. As full as it can get. When the fleet comes, she wants to take it all in one go."
+],
+[
+"think",
+"She's not trying to beat us. She's fattening us up."
+],
+{
+"L": "me",
+"R": "a12_weigher"
+},
+[
+"nar",
+"The Weigher speaks for the first time. His voice is quiet, flat, like a clerk reading out a list."
+],
+[
+"a12_weigher",
+"You broke the Ninth Scale. Nobody has ever done that. She's been waiting four hundred years for something to happen. You happened. She's very pleased with you."
+],
+[
+"a12_weigher",
+"...I would like a name. If that's allowed here. I've heard it's allowed here."
+],
+{
+"choice": [
+{
+"t": "\"Pick one.\"",
+"note": "You told the Weigher to pick his own name. He chose 'Tuesday', after the Giving Table.",
+"steps": [
+[
+"me",
+"Pick one. Any one. It's yours."
+],
+[
+"nar",
+"He thinks about it for a very long time. Varga doesn't hurry him."
+],
+[
+"a12_weigher",
+"...Tuesday. The day people come and give, and nobody makes them. I watched it all morning from the roof. Before I jumped. I'd like to be called that."
+]
+],
+"set": {
+"a12_tuesday": 1
+}
+},
+{
+"t": "\"Ask Quill. He's good with names.\"",
+"note": "You sent for Quill to help the Weigher choose a name. They argued about spelling for an hour.",
+"steps": [
+[
+"me",
+"Quill's good with names. He's written thousands. He'll help."
+],
+[
+"nar",
+"Quill comes down to the cells with his pen and a clean page. He and the Weigher argue about spelling for an hour. In the end, the Weigher is called Anders. It was Quill's father's name. Quill doesn't explain why he offered it."
+]
+],
+"set": {
+"a12_anders": 1
+}
+}
+]
+},
 {
 "gain": {
 "gold": 2220,
@@ -33731,6 +34196,77 @@ pits:[
 },
 [
 "nar",
+"When everyone has a plate, Mom bangs a spoon on the table. The room goes quiet. She looks at {N}."
+],
+[
+"maren",
+"You're the one who brought them all here. You say something."
+],
+{
+"choice": [
+{
+"t": "\"To Marrow.\"",
+"note": "At dinner you raised your cup to Marrow. Teo stood up.",
+"steps": [
+[
+"me",
+"To Marrow. Who counted."
+],
+[
+"nar",
+"Teo stands up. Nobody's ever seen Teo stand up at a table. He holds his cup in his big green hand and says, very loudly:"
+],
+[
+"teo",
+"Twenty-two."
+],
+[
+"nar",
+"And everyone understands, somehow, and says it back. 'Twenty-two.' The whole room."
+]
+],
+"set": {
+"a12_toast_marrow": 1
+}
+},
+{
+"t": "\"To both shores.\"",
+"note": "At dinner you raised your cup to both shores. Rhee said it back in his own language.",
+"steps": [
+[
+"me",
+"To both shores. And the sea in the middle, which is much smaller than it looks."
+],
+[
+"nar",
+"Rhee says it back in the First Shore language. Then Lio. Then the iron at the far end of the table. Then Bran, badly, trying the foreign words, and everyone laughs at him, and he pretends to be offended, and isn't."
+]
+],
+"set": {
+"a12_toast_shores": 1
+}
+},
+{
+"t": "\"To Mom.\"",
+"note": "At dinner you raised your cup to Mom. She threw a potato at you.",
+"steps": [
+[
+"me",
+"To Mom. Who kept the knife."
+],
+[
+"nar",
+"Mom throws a potato at him. It's a small potato. It's very accurate. Everyone cheers. Dad looks at her like it's the first time he's ever seen her, and the hundredth, at the same time."
+]
+],
+"set": {
+"a12_toast_mom": 1
+}
+}
+]
+},
+[
+"nar",
 "Mosse and Dad talk lamps for two hours. Wicks. Oil. The Saltgate stone. They argue about the best lamp on the marsh road. They agree on the worst one."
 ],
 [
@@ -33753,6 +34289,34 @@ pits:[
 "L": "me",
 "R": "maren"
 },
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"Teo eats four plates. Then he sits in the corner with Marrow's little counting book on his knee. Every so often, he looks up and counts the room. Moving his lips. Twenty-two. Then someone goes to the toilet. Twenty-one. He waits until they come back. Twenty-two."
+],
+[
+"nar",
+"Nobody says anything about it. Hanne sits down next to him after a while, with her own notebook, and starts counting too. In a column. Next to his."
+],
+{
+"L": "me",
+"R": "a8_rhee"
+},
+[
+"nar",
+"Rhee is there, with his arm in a sling and Mira on his knee. Mira is very interested in the copper. Mom lets her stir it. Rhee watches his daughter stirring someone else's laundry on a Tuesday night in a foreign city and looks like he's going to cry."
+],
+[
+"a8_rhee",
+"Tin, in Calder, does the folding. Here, she's doing the stirring. In a house with gold, brass, tin and iron at the same table. Nobody's even noticed."
+],
+[
+"maren",
+"We noticed. We just don't care. Pass the potatoes."
+],
 [
 "nar",
 "Later, on the step, Mom and {N}. Inside, Dad is showing Pia how to trim a wick."
@@ -33772,6 +34336,30 @@ pits:[
 [
 "maren",
 "I want him to stay long enough for me to find out. That's all anyone gets, love."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"Inside, through the window, Dad is showing Pia how to trim a wick. He holds her hands on the little scissors, the way he must have held {N}'s once, a long time ago, before the boat."
+],
+[
+"pia",
+"Why do you cut it if it's working?"
+],
+[
+"a8_aran",
+"So it keeps working. You fix things before they break. That way, they never break. That's the whole trick of lamps. And people, maybe."
+],
+[
+"pia",
+"That's not how people work."
+],
+[
+"a8_aran",
+"...No. You're right. I was gone fourteen years. I'm still learning how people work."
 ],
 {
 "bg": "pit"
@@ -33879,6 +34467,70 @@ pits:[
 "bg": "wall"
 },
 {
+"music": "story"
+},
+{
+"L": "me",
+"R": "a9_sabe"
+},
+[
+"nar",
+"In the afternoon, the iron people build fire pits along the top of the sea wall. Every forty steps. Big iron bowls full of coal and driftwood. On Iron Row, Lio says, they keep fire pits burning all night, every night, so nobody on the chains is ever in the dark."
+],
+[
+"nar",
+"The Saltgate people watch them do it, at first, from a distance. Then a fisherman brings a cart of driftwood. Then the baker brings yesterday's bread to toast on the coals. Then everyone's helping, and nobody remembers who started."
+],
+[
+"a8_lio",
+"Sabe would say: if the enemy comes at night, let them see you're not scared of the dark. Light every pit. Make the wall look like a necklace."
+],
+{
+"choice": [
+{
+"t": "Light the first pit yourself.",
+"note": "You lit the first fire pit on the wall yourself. Two thousand iron people cheered.",
+"steps": [
+[
+"nar",
+"{N} holds his hand over the first iron bowl and lets one spark drop. The coal catches with a whump. The iron people on the wall cheer, loud and sudden, the way they cheered when he broke the scale."
+],
+[
+"nar",
+"Then, one by one, all down the wall, the pits catch. Forty steps. Forty steps. Forty steps. Like a fuse."
+]
+],
+"set": {
+"a12_firstpit": 1
+}
+},
+{
+"t": "Ask an iron kid to light it.",
+"note": "You asked an iron kid to light the first fire pit. She did it with a spark she'd learned from Pia.",
+"steps": [
+[
+"nar",
+"{N} looks round. Ada, the iron girl from Lamp Street, is watching with her mouth open. He waves her over."
+],
+[
+"me",
+"Pia says you can hold a spark still for a whole minute. Can you drop one?"
+],
+[
+"nar",
+"Ada cups her hands. She breathes into them. A spark, small and grey-gold, sits in her palms. She drops it in the bowl. The coal catches. Her face, in the firelight, is the happiest thing on the whole wall."
+]
+],
+"set": {
+"a12_adapit": 1
+}
+}
+]
+},
+{
+"bg": "wall"
+},
+{
 "music": "tense"
 },
 {
@@ -33900,6 +34552,18 @@ pits:[
 [
 "nar",
 "Low tide. The Breakwater Company goes out on the flats with crowbars and lanterns. Iron people go with them. They know chains better than anyone alive."
+],
+[
+"nar",
+"On the flats, the iron people show the Company how to do it. You don't pull a chain straight. You walk it. Back and forth, side to side, rocking it out of the sand like a loose tooth. Two people on each side. Singing, so you all rock at the same time."
+],
+[
+"nar",
+"The song is the one from the Ninth Chain. The one about a boat that went out too far. Dad starts it. Everyone joins in. On the flats, in the dark, with crowbars, two shores singing the same slow song."
+],
+[
+"think",
+"They wound chains IN for four hundred years with this song. Tonight they're pulling them out with it."
 ],
 {
 "music": "battle"
@@ -33934,11 +34598,11 @@ pits:[
 ],
 [
 [
-"knight",
+"siegemarine",
 12
 ],
 [
-"mage",
+"weigher",
 10
 ]
 ]
@@ -34030,6 +34694,86 @@ pits:[
 "xp": 7500
 }
 },
+{
+"bg": "wall"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"nar",
+"After the meeting, Penhallow walks {N} along the top of the wall. Slowly. He stops every twenty steps to touch the stone, like Dad touches lamps."
+],
+[
+"penhallow",
+"Thirty years I've walked this wall. I know every stone. I know which ones are warm in winter. I know which ones the kids carve their names on. Look. 'Tam loves Ellie.' 1903. They're both dead now. The stone remembers."
+],
+[
+"penhallow",
+"I've done the maths for tomorrow, Vey. A hundred times. It always comes out the same."
+],
+[
+"me",
+"What does it come out as?"
+],
+[
+"penhallow",
+"We hold. Most of us."
+],
+[
+"nar",
+"He doesn't say anything else. He doesn't have to. {N} knows Penhallow. Penhallow always says exactly what the numbers say. No more."
+],
+{
+"choice": [
+{
+"t": "\"Then change the maths.\"",
+"note": "You told Penhallow to change the maths. He laughed, for the first time in years.",
+"steps": [
+[
+"me",
+"Then change the maths. You taught me that. Two years ago. The numbers are just what happens if nobody does anything different."
+],
+[
+"nar",
+"Penhallow laughs. A short, surprised bark. {N} has never heard him laugh."
+],
+[
+"penhallow",
+"I taught you that? I don't remember. It sounds like something a younger man would say. ...I'll try. I'll try to be a younger man tomorrow."
+]
+],
+"set": {
+"a12_pen_laugh": 1
+}
+},
+{
+"t": "\"Thank you. For everything.\"",
+"note": "You thanked Penhallow, properly, for the first time. He didn't know what to do with it.",
+"steps": [
+[
+"me",
+"Thank you. For the wall. For the Company. For not putting me back in the laundry when you could have. I never said it."
+],
+[
+"nar",
+"Penhallow looks at him. He looks very old, all of a sudden, and very pleased, and very uncomfortable, all at once."
+],
+[
+"penhallow",
+"...Don't make it sound like a goodbye, Vey. I've got a gate to hold."
+]
+],
+"set": {
+"a12_pen_thanks": 1
+}
+}
+]
+},
 [
 "log",
 "Orrel's scouts laid chains in the shallows to bite the wall. Pulled them all up with the iron people. Dad says pulling one OUT felt good."
@@ -34051,7 +34795,57 @@ pits:[
 "title": "Lights on the Water"
 },
 {
-"bg": "wall"
+"bg": "room"
+},
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"Before dawn, the laundry on Canal Street becomes a hospital. Mom decides it. Nobody argues. The big copper is boiling water. The ironing tables are beds. The clean sheets, all of them, the Tuesday sheets, are folded and stacked and ready."
+],
+[
+"maren",
+"Anyone hurt comes here. Anyone. Iron, gold, Saltgate, fleet. I don't care. If they're bleeding, they're mine."
+],
+[
+"pia",
+"What do I do?"
+],
+[
+"maren",
+"You run. Messages. Bandages. Whatever anyone shouts for. And you stay OFF the wall. That's a rule."
+],
+[
+"pia",
+"Whose rule?"
+],
+[
+"maren",
+"Mine. Mine beats yours. I'm older."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"Dad comes down the stairs with a box of lamps. He's been up all night cleaning them. Every lamp in the house. He doesn't say why. Mom doesn't ask."
+],
+[
+"a8_aran",
+"If they put the lights out, people need to see. A lamp's no use if it's dirty. That's all I can do. Lamps."
+],
+[
+"maren",
+"That's not all you can do. You can also come back. Tonight. That's a rule too."
+],
+{
+"bg": "siegewall"
 },
 {
 "music": "tense"
@@ -34059,6 +34853,63 @@ pits:[
 {
 "L": "me",
 "R": "a8_rhee"
+},
+{
+"bg": "siegewall"
+},
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"nar",
+"Before dawn, {N} walks the wall one more time. Everyone is in place. Isolde on the north stretch, counting under her breath. Corin at the stairs with his shining hands in gloves. Iron people at every fire pit. Grell, with a sword he obviously doesn't know how to hold, standing next to the lamp he broke."
+],
+{
+"choice": [
+{
+"t": "Stand at the gate with Penhallow, just for a minute.",
+"note": "Before the fleet came, you stood at the gate with Penhallow for one minute. He didn't send you away.",
+"steps": [
+[
+"nar",
+"{N} goes down to the main gate. Penhallow is standing in front of it with his coat off and his sleeves rolled up. He doesn't turn round."
+],
+[
+"penhallow",
+"You're supposed to be in the middle."
+],
+[
+"me",
+"One minute."
+],
+[
+"nar",
+"Penhallow doesn't argue. They stand there together, in front of the old gate, and watch the sky go from black to grey. After exactly one minute, Penhallow says 'Go,' and {N} goes."
+]
+],
+"set": {
+"a12_pen_minute": 1
+}
+},
+{
+"t": "Go straight to the middle, as ordered.",
+"note": "You went straight to the middle of the wall, as Penhallow ordered. He saw you go, and nodded.",
+"steps": [
+[
+"nar",
+"{N} goes straight to the middle of the wall, where the Saltmere lights are thickest in the stone, and stands there. That's the order. He keeps it."
+],
+[
+"nar",
+"Far down the wall, at the gate, a small figure with his sleeves rolled up turns and looks at him. Then nods, once."
+]
+],
+"set": {
+"a12_pen_order": 1
+}
+}
+]
 },
 [
 "nar",
@@ -34097,6 +34948,18 @@ pits:[
 "She told them no talking. She told them I'm a traitor. I am. I'm a very good one."
 ],
 [
+"a8_rhee",
+"Half of those ships have captains I trained. The admiral was best man at my wedding. He fired on me himself. I saw him do it."
+],
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"nar",
+"Lio is crouched next to him, holding his good hand, as if he's tin and Rhee is brass and none of that matters at all."
+],
+[
 "nar",
 "Then the fleet's front ship pushes ahead of the line. It has a ram on the front like a horn. Something alive is bolted to it. It's coming straight for the gate."
 ],
@@ -34107,7 +34970,7 @@ pits:[
 "battle": {
 "id": "c74b1",
 "name": "The First Wave",
-"area": "wall",
+"area": "siegewall",
 "tier": 40,
 "mission": "survive",
 "waves": [
@@ -34123,7 +34986,7 @@ pits:[
 ],
 [
 [
-"knight",
+"siegemarine",
 14
 ],
 [
@@ -34133,7 +34996,7 @@ pits:[
 ],
 [
 [
-"mage",
+"weigher",
 12
 ],
 [
@@ -34143,11 +35006,11 @@ pits:[
 ],
 [
 [
-"ogre",
+"chainbound",
 5
 ],
 [
-"knight",
+"siegemarine",
 12
 ]
 ]
@@ -34164,7 +35027,7 @@ pits:[
 "battle": {
 "id": "c74b2",
 "name": "The Ram",
-"area": "wall",
+"area": "siegewall",
 "tier": 40,
 "mission": "boss",
 "waves": [
@@ -34213,6 +35076,37 @@ pits:[
 "xp": 7600
 }
 },
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"That night nobody sleeps. The Takers hum all night, out on the water, forty brass cages in a line. Inside the wall, the Saltmere lights pulse in time with them. Like a heart being squeezed."
+],
+[
+"nar",
+"{N} sits on the wall with his back against the warm stone, and he can hear them. Not words. Just names. Over and over. The way he read them out in the drowned streets of Saltmere, three months ago."
+],
+[
+"think",
+"Hester Vey. Laundress. Canal Street."
+],
+[
+"think",
+"Mary Penn. Net-maker."
+],
+[
+"think",
+"Two thousand and eleven. They chose to stay. Tomorrow she's going to try to take them."
+],
+[
+"nar",
+"Teo comes and sits next to him with Marrow's book. He counts the people on the wall. Out loud. Under his breath. All night."
+],
 [
 "log",
 "Forty ships. Rhee rowed out under a white flag. They fired on him. Corin and Teo pulled him out. 'I'm a very good traitor.'"

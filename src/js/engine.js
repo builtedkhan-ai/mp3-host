@@ -714,7 +714,7 @@ function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
-  bty('skill');B.skId='kit';rlOnCast();asxOnCast();suspAdd(28);abSeen(k);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else{bkSkill(1);setTimeout(()=>{if(B&&!B.ended)dynSay(k)},450)}}
+  bty('skill');B.skId='kit';rlOnCast();asxOnCast();suspAdd(28);abSeen(k);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&!(P.flags.mkAl&&P.flags.mkAl[B.helper.id+':'+k])&&P.flags.dynS&&P.flags.dynS[B.helper.id+':'+k]){B.mkA=1;const h=B.helper.id;(P.flags.mkAl=P.flags.mkAl||{})[h+':'+k]=1;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else{bkSkill(1);setTimeout(()=>{if(B&&!B.ended)dynSay(k)},450)}}
 const VFXI={};function vfxImg(k){const v=ASC.VFX&&ASC.VFX[k];if(!v)return null;let im=VFXI[k];if(!im){im=VFXI[k]=new Image();im.src=v.d}return im.complete&&im.naturalWidth?im:null}
 function vfxDraw(k,row,fr,x,y,rot,sc,al,flip){const im=vfxImg(k),v=ASC.VFX&&ASC.VFX[k];if(!im||al<=0)return;fr=Math.max(0,Math.min(v.n-1,fr|0));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,al);g.translate(x,y);g.rotate(rot);g.scale(flip?-sc:sc,sc);g.drawImage(im,fr*v.fw,row*v.fh,v.fw,v.fh,-v.fw/2,-v.fh/2,v.fw,v.fh);g.restore()}
 /* Sharp slash crescent: white-hot cutting edge, thin blue body, soft outer glow. aT = tail angle, aH = head angle. */
@@ -1041,24 +1041,39 @@ const DYN={
   lo:["I can't see. Give me a second. I can't see.","My hair's standing up. All of it.","That's not a mote. That's a lot of motes."],
   mid:["You did it again. The air still tastes of it.","They didn't even have time to turn round.","I counted to a hundred and gave up."],
   hi:["That wasn't a spell. That was weather.","There's nobody left to hit. You know that, right?","If the Registry saw that, they'd need a new letter."]},
+ skip:{first:["They all got pulled in. Like water down a drain. Was that you?","You threw something and everything fell into it. What was that?","Where did they all go? They went into that little knot of light."],
+  lo:["My boots slid towards it. Warn me next time.","It pulled the rubbish in too. Handy.","Everything just... went to one spot."],
+  mid:["That pull is getting stronger.","You throw it and they line up for you. Neat.","Even the big one couldn't hold on."],
+  hi:["It's like you pulled the plug out of the street.","Nothing can stand still near that.","I felt it in my teeth from here."]},
+ volley:{first:["A whole ring of darts. They just waited in the air. Then they went. How?","They hung there. Like wasps. Then they all picked someone.","Where did that ring come from? It was all around you."],
+  lo:["Some of them nearly picked me.","It's like a swarm that knows who to sting.","That's a lot of little holes."],
+  mid:["More darts than last time. I counted.","They didn't miss once.","They wait for you to say go. Don't they?"],
+  hi:["A wall of darts. Then no wall. Then no enemies.","They don't hang around now. They're gone before I blink.","I've seen fewer bees in a hive."]},
+ halo:{first:["There's a crown of lights going round your head. Are you a king now?","Those lights are shooting by themselves. You're not even aiming.","They ate that arrow. The lights ate it."],
+  lo:["Don't point that crown at me.","It shoots while you run. That's not fair. Good, but not fair.","Your hair's sticking up under it."],
+  mid:["They catch everything thrown at you.","It lasts longer every time.","I stopped ducking. The crown does it for me."],
+  hi:["Nothing gets near your head now. Nothing.","It's like a storm with a hat on.","Even their best shots just vanish into it."]},
  needle:{first:["That went straight through them. And the next one.","What was that line? It was so bright.","You held it, and then it just went. Like a nail."],
   lo:["Remind me never to stand in front of you.","There's a hole in the wall now. A neat one.","It went through three of them. Three."],
   mid:["You aimed that one. I watched you aim it.","Straighter than a ruler.","It's going further every time."],
   hi:["I think that went through the whole district.","I didn't even see it leave your hand.","You could hit a coin from across the river."]}
 };
 const DYNP={
- pia:{blade:"It came out of your HAND. A whole sword. Out of your HAND.",aegis:"Do it again. Can I stand in it? I'm standing in it.",comet:"You FLEW. Don't tell me you jumped. You flew.",starfall:"You made the sky fall down. I'm telling everyone. I'm not telling anyone.",thousand:"That was the best thing I've ever seen and I'm never sleeping again.",needle:"Teach me that one. I'll be careful. Mostly."},
- maren:{blade:"Something came out of your hand. Was that a sword? Who taught you that?",aegis:"Those lights. Are they keeping you safe? Good. Keep them.",comet:"Get down from... oh. You're down. Don't do that again.",starfall:"That was you? The lights? Look at me. That was you?",thousand:"I'm your mother and I've never seen that. Why have I never seen that?",needle:"That's dangerous. Be careful where you point it."},
+ pia:{skip:"They all fell into the little ball! Do it to Bo's homework.",volley:"A RING of darts. They waited for you! Why do they wait for you?",halo:"You've got a CROWN. A light crown. I want one.",blade:"It came out of your HAND. A whole sword. Out of your HAND.",aegis:"Do it again. Can I stand in it? I'm standing in it.",comet:"You FLEW. Don't tell me you jumped. You flew.",starfall:"You made the sky fall down. I'm telling everyone. I'm not telling anyone.",thousand:"That was the best thing I've ever seen and I'm never sleeping again.",needle:"Teach me that one. I'll be careful. Mostly."},
+ maren:{skip:"You pulled them all into one place. Like sweeping a floor. Who taught you to sweep like that?",volley:"All those little darts. In a ring. Around my son.",halo:"You've got a crown of lights. I don't know whether to be proud or scared.",blade:"Something came out of your hand. Was that a sword? Who taught you that?",aegis:"Those lights. Are they keeping you safe? Good. Keep them.",comet:"Get down from... oh. You're down. Don't do that again.",starfall:"That was you? The lights? Look at me. That was you?",thousand:"I'm your mother and I've never seen that. Why have I never seen that?",needle:"That's dangerous. Be careful where you point it."},
  ama:{blade:"A sword? Out of your hand? {N}, what is that?",aegis:"What are those lights going round you? Are they yours?",comet:"You went over the roof. People don't go over roofs!"},
  varga:{blade:"A sword. Your papers say projectile. Explain the sword.",aegis:"Shields. You don't have shields. And yet. Shields.",comet:"Mr Vey. Where are you going? Up? Why up?"},
  corin:{blade:"Where did that blade come from? That's not in your file.",aegis:"Those shields aren't Registry issue. What are they?",comet:"You left the ground. Nobody told me you could leave the ground."},
  penhallow:{blade:"A sword now. Where was the sword hiding?",aegis:"Shields that move on their own. Interesting.",comet:"Up and down like a siege stone. Very interesting."},
- bran:{blade:"Sword out of thin air. Right. Of course it is.",aegis:"Shields. Good. Means I don't have to be one.",comet:"Next time you go up, take me. No. Don't.",starfall:"Long time doing this job. Never seen the sky help.",thousand:"I've stood next to B-ranks. None of them did that.",needle:"Clean hole. I respect a clean hole."}
+ bran:{skip:"Pulled them all into a heap. Saves walking.",volley:"Darts in a ring. Like wasps with manners.",halo:"Lights round your head. Don't let it go to your head.",blade:"Sword out of thin air. Right. Of course it is.",aegis:"Shields. Good. Means I don't have to be one.",comet:"Next time you go up, take me. No. Don't.",starfall:"Long time doing this job. Never seen the sky help.",thousand:"I've stood next to B-ranks. None of them did that.",needle:"Clean hole. I respect a clean hole."}
 };
 /* After the fight: the watcher asks about the move they saw, not just the sparks. W = the watcher. */
 const ASK={
  _:{starfall:[['W',"And the lights that fell out of the sky. Right where you pointed. Was that you?"],['me',"Maybe a little."],['W',"There's no 'a little' with the sky."]],
   thousand:[['W',"And that last thing. The air went white. How many sparks was that? A hundred?"],['me',"I don't really count them."],['W',"Somebody will. Somebody always counts."]],
+  skip:[['W',"And that thing you threw. Everything got sucked into it. Like a drain."],['me',"It pulls. Then it pops."],['W',"Pulls and pops. That's not a spell they teach at the Registry."]],
+  volley:[['W',"And that ring of darts. They waited in the air. Then they all went at once."],['me',"They wait for me."],['W',"Darts don't wait for people. Yours do. Think about that."]],
+  halo:[['W',"And the crown of lights. It shot by itself. It ate arrows."],['me',"It looks after my head."],['W',"Most people use a hat."]],
   needle:[['W',"And that line of light. It went through three of them, then the wall."],['me',"I aimed it."],['W',"That's what worries me. You aimed it."]]},
  ama:{blade:[['ama',"And the sword. Don't tell me there was no sword. It came out of your hand. Then it was gone."],['me',"It just comes when I need it."],['ama',"Give me your hand. ... It's hot. Of course it's hot. Does it burn after?"],['me',"A bit."],['ama',"Then that's one more thing for my notes."]],
   aegis:[['ama',"And those lights going round you. Things hit them and bounced off. What are they?"],['me',"Shields. I think. They just turn up."],['ama',"Good. I like anything that keeps you in one piece. I'd still like to know where they come from."]],
@@ -1077,7 +1092,7 @@ const ASK={
   comet:[['penhallow',"You dropped out of the sky like a siege stone. On a field, that breaks a line of men."],['me',"I don't want to break lines."],['penhallow',"Nobody does. Then one day they do."]]}
 };
 /* Which moves a watcher saw. The one he used most is saved as flag ask_<who>_<move>, so later scenes can ask about it ({ask:'who'} in a story step). */
-const ASKK=['blade','aegis','comet','starfall','thousand','needle'];
+const ASKK=['blade','aegis','comet','thousand','starfall','needle','halo','volley','skip'];
 function abSeen(ab){if(!B||!B.witness||!DYN[ab])return;B.abN=B.abN||{};B.abN[ab]=(B.abN[ab]||0)+1;B.lastAb=ab;if(B.seen)askMark()}
 function askMark(){const w=B&&B.witness;if(!w||w==='crowd'||!B.abN)return;let best=null,n=0;for(const k of ASKK){const c=(B.abN[k]||0)+(k===P.kit?.5:0);if(B.abN[k]&&c>n){n=c;best=k}}if(!best)return;for(const k of ASKK)delete P.flags['ask_'+w+'_'+k];P.flags['ask_'+w+'_'+best]=1}
 function askSteps(w){const L=(ASK[w]||{}),out=[];let tail=out;for(const k of ASKK){const lines=L[k]||(ASK._[k]||[]).map(x=>[x[0]==='W'?w:x[0],x[1]]);if(!lines.length)continue;const node={if:'ask_'+w+'_'+k,then:lines,else:[]};tail.push(node);tail=node.else}return out}
@@ -1134,15 +1149,29 @@ function rmBtn(){let m=$('mMeas');const want=rmOpen();if(want&&!m){m=document.cr
  opt:{blade:[['Wrap the hand in a rag',.8],['Keep it in his pocket',.6]],aegis:[['Button the coat up to the neck',.8],['Fold his arms and lean on the wall',.6]],comet:[['Coat on, trousers down over the boots',.8],['Sit on the step and keep still',.6]]},
  leave:'Don\'t bother hiding it',
  ok:{blade:'Nobody looks at his hand. He keeps it in there until the mark fades.',aegis:'Nobody looks twice. By supper the glow is gone.',comet:'Nobody notices. The streaks fade while he sits there.'},
- see:{blade:{pia:'Why is your hand blue? Show me. SHOW me.',maren:'What\'s that on your palm? Don\'t say ink. I know what ink looks like.',odile:'Burned your hand? Funny shape for a burn.',wex:'That mark on your hand. People would pay to see that. I\'m only saying.'},
-  aegis:{pia:'Something\'s glowing under your shirt. Are you a lamp now?',maren:'Your shirt\'s glowing, love. Through the cloth.',odile:'You\'ve got light coming out of your collar. I\'m not asking. I\'m noticing.',wex:'Your chest is glowing. That\'s either very good or very bad for business.'},
-  comet:{pia:'Your leg\'s all orange stripes. Like a tiger. A hot tiger.',maren:'There\'s light on your ankle. Sit down. Sit DOWN.',odile:'There\'s scorch on your trousers. From the inside.',wex:'Why are your boots smoking?'}},
+ see:{blade:{pia:'Why is there a sword hilt on your hand? A blue one. Show me. SHOW me.',maren:'What\'s that on your palm? It looks like the handle of a sword. Don\'t say ink.',odile:'That burn on your hand is shaped like a sword hilt. Burns don\'t come in shapes.',wex:'A hilt. On your palm. People would pay to see that. I\'m only saying.',bran:'That\'s a hilt mark. I\'ve held enough swords to know one. Where\'s the sword?'},
+  aegis:{bran:'Your shirt\'s glowing. Shield shape. I used to wear one of those. Mine didn\'t glow.',pia:'Something\'s glowing under your shirt. Are you a lamp now?',maren:'Your shirt\'s glowing, love. Through the cloth.',odile:'You\'ve got light coming out of your collar. I\'m not asking. I\'m noticing.',wex:'Your chest is glowing. That\'s either very good or very bad for business.'},
+  comet:{bran:'Your boots are smoking. Did you land on something? From how high?',pia:'Your leg\'s all orange stripes. Like a tiger. A hot tiger.',maren:'There\'s light on your ankle. Sit down. Sit DOWN.',odile:'There\'s scorch on your trousers. From the inside.',wex:'Why are your boots smoking?'}},
  ally:{blade:'That mark on your hand. Since when?',aegis:'Your chest is lit up. You know that, right?',comet:'Your legs are smoking. Normal, is it?'}};
-function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit;
-  const pick=(ch)=>{closeSheet();const seen=Math.random()>ch;if(!seen){toast(MK.ok[k]);au.sfx('ui');save();return}
-    const who=['pia','maren','odile','wex'].filter(x=>CAST[x]);const w=who[Math.floor(Math.random()*who.length)];P.flags.heat=Math.min(6,(+P.flags.heat||0)+(ch>0?.25:.5));P.flags.mkSeen=(P.flags.mkSeen||0)+1;save();bark(w,MK.see[k][w]);au.sfx('deny')};
-  sheet('The mark',`<p style="margin:0 0 10px">${esc(MK.where[k])}</p><p style="color:var(--dim);margin:0 0 10px;font-size:14px">People at home notice things. The more they notice, the faster watchers catch on.</p>${MK.opt[k].map((o,i)=>`<button class="btn wide" data-mk="${i}" style="margin-top:6px">${esc(o[0])}</button>`).join('')}<button class="btn wide" data-mk="x" style="margin-top:6px">${MK.leave}</button>`,
-   b=>b.querySelectorAll('[data-mk]').forEach(x=>x.addEventListener('click',()=>{au.sfx('ui');pick(x.dataset.mk==='x'?0:MK.opt[k][+x.dataset.mk][1])})))}
+/* The mark: after a fight with the knack, ONE new person may notice it and ask. He answers (truth / lie / dodge) and that person never asks again.
+   No hiding menu every time. When everyone at home has asked, it stops. */
+const MKW=['pia','maren','odile','wex','bran'],
+ MKA={blade:[['truth',"It's from my knack. A sword comes out of my hand. It leaves a mark."],['lie',"I grabbed a hot pan by the handle."],['dodge',"It's nothing. It fades by supper."]],
+  aegis:[['truth',"It's my shields. They glow for a while after."],['lie',"Lamp oil rash. Odile's lamps leak."],['dodge',"Can we not? I'm tired."]],
+  comet:[['truth',"I jumped. Really high. Then I landed. Hard."],['lie',"I kicked over a brazier at work."],['dodge',"Long day. Don't ask."]]},
+ MKR={pia:{truth:"I KNEW it. I'm not telling anyone. I'm telling Bo. No. Nobody. Nobody!",lie:"That's the worst lie you've ever told. And you once told me the moon was cheese.",dodge:"Fine. But I'm watching you. Like a hawk. A small hawk."},
+  maren:{truth:"Then you'll let me put salve on it. Every time. That's the deal.",lie:"Mm. Funny. We don't own that pan.",dodge:"Tired. All right. Eat first. Then we talk."},
+  odile:{truth:"Keep it off my board. The board doesn't need to know.",lie:"Sure. Next time, burn it in a less interesting shape.",dodge:"I'm not asking. I'm writing it down, though."},
+  wex:{truth:"Free advice. Never show that to anyone who sells things. Like me.",lie:"Ha. I sell lies. I wouldn't buy that one.",dodge:"Nothing's free. Not even nothing. I'll remember."},
+  bran:{truth:"Hm. Wrap it before Odile sees. I'll say you burned it on my stove.",lie:"My stove. Right. I'll back you up.",dodge:"Good. Say less. Always say less."}};
+function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||P.ch>=2)&&(w!=='bran'||P.ch>=1))}
+function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit,left=mkLeft(k);if(!left.length){save();return}
+  const w=left[Math.floor(Math.random()*left.length)],nm=w==='maren'?'Mom':fillN(CAST[w].name);
+  sheet(nm+' noticed',`<p style="margin:0 0 10px;color:var(--dim);font-style:italic">${esc(MK.where[k])}</p><p style="margin:0 0 12px"><b>${esc(nm)}:</b> "${esc(fillN(MK.see[k][w]))}"</p>${MKA[k].map((o,i)=>`<button class="btn wide" data-mk="${i}" style="margin-top:6px;text-align:left;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.3;height:auto;padding:10px 12px">"${esc(o[1])}"</button>`).join('')}`,
+   b=>b.querySelectorAll('[data-mk]').forEach(x=>x.addEventListener('click',()=>{const a=MKA[k][+x.dataset.mk][0];closeSheet();au.sfx('ui');
+     P.flags.mkN=P.flags.mkN||{};(P.flags.mkN[k]=P.flags.mkN[k]||[]).push(w);P.flags['mk_'+w]=a;P.flags.mkSeen=(P.flags.mkSeen||0)+1;
+     if(a==='truth'){if(!P.knows.includes(w)){P.knows.push(w);setTimeout(()=>toast(nm+' knows.'),1800)}}else P.flags.heat=Math.min(6,(+P.flags.heat||0)+(a==='lie'?.25:.15));
+     save();setTimeout(()=>bark(w,MKR[w][a]),250)})))}
 /*MARKEND*//*ADX*/const ADX={up:'Harder from here',down:'Easing off',upD:'The next fights will send more of them, and tougher ones.',downD:'The next fights ease off a little.',surge:'They are adjusting',surgeD:'That wave went down too fast. The next one comes harder.',spread:'They learned the pull',spreadD:'They stay apart now and come at you from the sides.',thr:'Threat',chT:'Challenge',chD:'How hard monsters are from the start. Harder pays more XP and coin. The game still adjusts to you on top of this.',chL:['Normal','Hard','Brutal'],pw:'They noticed',pwD:'Things die too fast here. Stronger ones come now, and more of them are elites.',
 mythT:'A sealed coffer',mythD:'Left at your door, no note. One Mythical piece inside. For testing.',mythC:'Claim',mythOk:'Coffer added. Open it from your satchel.',
 board:'Odile has started giving you the harder jobs.',
@@ -2209,7 +2238,7 @@ function hudUpdate(){
   setT('potN',P.pot);setT('nasN',P.nas||0);
   const cv2=B.combo>=8?B.combo:0;if(_dc.combo!==cv2){_dc.combo=cv2;const c=$('combo');if(cv2){c.style.opacity=1;c.innerHTML=cv2+'<small>hits</small>'}else c.style.opacity=0}
 }
-function win(){if(!B||B.ended)return;B.ended=1;B.won=1;if(B.kitN&&P&&P.kit&&Math.random()<.4)P.flags.mkPend=1;B.endT=1.6;banner('Done','',1.6);au.sfx('victory');au.music(null);
+function win(){if(!B||B.ended)return;B.ended=1;B.won=1;if(B.kitN&&P&&P.kit&&MK.where[P.kit]&&mkLeft(P.kit).length&&Math.random()<.35)P.flags.mkPend=1;B.endT=1.6;banner('Done','',1.6);au.sfx('victory');au.music(null);
   B.eb=[];B.tele=[];B.haz=[];for(const e of B.en)if(!e.boss&&e.hp>0){e.hp=0;puff(e.x,e.y-e.r,'#fff',8)}}
 function lose(){if(!B||B.ended)return;B.ended=1;B.won=0;B.endT=1.8;B.slow=.3;banner(B.reason?'Caught':'Down',B.reason||'',1.8);au.sfx('defeat');au.music(null)}
 function showResult(){

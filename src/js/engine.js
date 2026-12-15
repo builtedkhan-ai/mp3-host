@@ -65,14 +65,14 @@ const EN={
 };
 /* late-game enemy types (chapters 37-100); 'draw' is what shows until their own body is loaded */
 Object.assign(EN,{
- goldguard:{hp:120,dmg:17,spd:92,r:18,xp:24,gold:4,ai:'knight',s:1.1,draw:'knight'},
- chainbound:{hp:170,dmg:20,spd:70,r:22,xp:28,gold:4,ai:'ogre',s:1.2,draw:'ogre'},
- weigher:{hp:80,dmg:15,spd:70,r:16,xp:22,gold:4,ai:'mage',s:1,draw:'mage'},
- lampless:{hp:90,dmg:15,spd:115,r:17,xp:22,gold:3,ai:'wraith',s:1,draw:'wraith'},
- deepeel:{hp:60,dmg:12,spd:150,r:15,xp:16,gold:3,ai:'lunge',s:1,draw:'wolf'},
- hollowling:{hp:70,dmg:13,spd:105,r:16,xp:18,gold:3,ai:'wraith',s:1,draw:'wraith'},
- siegemarine:{hp:110,dmg:16,spd:100,r:17,xp:22,gold:4,ai:'knight',s:1.05,draw:'knight'},
- taker:{hp:200,dmg:22,spd:50,r:26,xp:32,gold:5,ai:'slammer',s:1.3,draw:'golem'}
+ goldguard:{hp:120,dmg:17,spd:92,r:18,xp:24,gold:4,ai:'flail',s:1.1,draw:'knight'},
+ chainbound:{hp:170,dmg:20,spd:70,r:22,xp:28,gold:4,ai:'hook',s:1.2,draw:'ogre'},
+ weigher:{hp:80,dmg:15,spd:70,r:16,xp:22,gold:4,ai:'weigh',s:1,draw:'mage'},
+ lampless:{hp:90,dmg:15,spd:115,r:17,xp:22,gold:3,ai:'drain',s:1,draw:'wraith'},
+ deepeel:{hp:60,dmg:12,spd:150,r:15,xp:16,gold:3,ai:'eel',s:1,draw:'wolf'},
+ hollowling:{hp:70,dmg:13,spd:105,r:16,xp:18,gold:3,ai:'hollow',s:1,draw:'wraith'},
+ siegemarine:{hp:110,dmg:16,spd:100,r:17,xp:22,gold:4,ai:'board',s:1.05,draw:'knight'},
+ taker:{hp:200,dmg:22,spd:50,r:26,xp:32,gold:5,ai:'beam',s:1.3,draw:'golem'}
 });
 const AREA_DECOR={sewer:['puddle','crate','bones','lamp','pipe'],forest:['tree','grass','mushroom','rock'],court:['pillar','banner','grass','crate'],city:['lamp','crate','crack','barrel'],arena:['banner','torch','pillar'],mine:['rock','lamp','crate','puddle'],rift:['crack','rock','bones'],void:['crack','rock'],swamp:['lily','tree','mushroom','puddle'],tower:['pillar','chimney'],hall:['pillar','banner','torch'],
  docks:['barrel','rope','crate','lamp'],pit:['torch','cage','barrel'],office:['desk','ledger','pillar'],archive:['ledger','desk','pillar'],wall:['sandbag','torch','crack'],seam:['crack','rock','puddle'],market:['stall','crate','barrel','lamp'],basin:['puddle','crack','rock','barrel'],rooftop:['chimney','pipe','crate'],room:['crate','barrel'],clinic:['cot','crate']};
@@ -1664,6 +1664,67 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{keys[e.key.length===1?e.key.toLowerCase():e.key]=false;const k=e.key.toLowerCase();if(k===' '||k==='j')atkHeld=false});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='battle'&&B&&!B.paused&&!B.ended)pause(true)});
 
+/* --- late-game enemy AI (chapters 37-100): each type has its own attack --- */
+const segD=(px,py,x1,y1,x2,y2)=>{const vx=x2-x1,vy=y2-y1,l=vx*vx+vy*vy||1;let t=((px-x1)*vx+(py-y1)*vy)/l;t=Math.max(0,Math.min(1,t));return Math.hypot(px-x1-t*vx,py-y1-t*vy)};
+const rest=(e,t)=>{e.vx*=.9;e.vy*=.9;if(e.t<=0){e.st='move';e.cd=t||rnd(1.6,2.4)}};
+const LATEAI={
+ /* gold guard: swings the weight round in a circle, or throws it straight at you */
+ flail(e,dt,p,dx,dy,d,ux,uy,toward){
+  if(e.st==='move'){toward(e.spd);if(e.cd<=0&&d<150){e.st='wind';e.t=.7;e.k=0;tele({k:'circle',x:e.x,y:e.y,r:105,max:.7,dmg:e.dmg,col:'#ffd060'})}
+   else if(e.cd<=0&&d<300){e.st='wind';e.t=.6;e.k=1;e.la=Math.atan2(dy,dx);tele({k:'line',x:e.x,y:e.y,a:e.la,len:290,w:38,max:.6,dmg:e.dmg*1.1,col:'#ffd060'})}}
+  else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;e.tx=e.x;e.ty=e.y;if(e.t<=0){e.st='attack';e.t=.4;au.sfx(e.k?'shoot':'slam')}}
+  else if(e.st==='attack'){e.vx*=.8;e.vy*=.8;if(e.t<=0){e.st='rec';e.t=.5}}
+  else rest(e,rnd(1.8,2.6))},
+ /* chainbound: throws its chain; if it catches you it drags you in, then slams */
+ hook(e,dt,p,dx,dy,d,ux,uy,toward){
+  if(e.st==='move'){toward(e.spd);if(e.cd<=0&&d>110&&d<380){e.st='wind';e.t=.65;e.la=Math.atan2(dy,dx);e.len=Math.min(400,d+50);tele({k:'line',x:e.x,y:e.y,a:e.la,len:e.len,w:34,max:.65,vis:1,col:'#c8c8d0'})}
+   else if(e.cd<=0&&d<=110){e.st='cast';e.t=.55;tele({k:'circle',x:e.x,y:e.y,r:85,max:.55,dmg:e.dmg,col:'#ff7a5a'})}}
+  else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;if(e.t<=0){const x2=e.x+Math.cos(e.la)*e.len,y2=e.y+Math.sin(e.la)*e.len;B.fx.push({k:'beam',x:e.x,y:e.y,a:e.la,len:e.len,w:10,l:.25,m:.25,col:'#c8c8d0'});au.sfx('shoot');
+    if(segD(p.x,p.y-10,e.x,e.y,x2,y2)<30){hurtT(p,e.dmg*.6);if(p===B.p){const k=.6;p.x+=(e.x-p.x)*k;p.y+=(e.y-p.y)*k;B.slowT=Math.max(B.slowT,.6)}e.st='cast';e.t=.5;tele({k:'circle',x:e.x,y:e.y,r:85,max:.5,dmg:e.dmg,col:'#ff7a5a'})}else{e.st='rec';e.t=.6}}}
+  else if(e.st==='cast'){e.vx*=.8;e.vy*=.8;if(e.t<=0){e.st='rec';e.t=.5;B.shake=Math.max(B.shake,.15)}}
+  else rest(e,rnd(2,3))},
+ /* weigher: keeps away and drops a heavy weight where you stand (slows you), or sends two brass weights */
+ weigh(e,dt,p,dx,dy,d,ux,uy,toward,away){
+  if(e.st==='move'){if(d<230)away(e.spd);else if(d>330)toward(e.spd);else{e.vx*=.9;e.vy*=.9}
+   if(e.cd<=0&&d<520){e.st='cast';e.t=.9;e.n=(e.n||0)+1;if(e.n%2){tele({k:'circle',x:p.x,y:p.y,r:80,max:.9,dmg:e.dmg*1.2,chill:1,col:'#ffd890'})}else e.st='wind'}}
+  else if(e.st==='wind'){e.vx*=.8;e.vy*=.8;if(e.t<=.4){const a=Math.atan2(dy,dx);for(let i=-1;i<=1;i+=2)shoot(e.x,e.y-26,a+i*.22,190,e.dmg*.8,'#ffd27a',{r:10,home:.9});au.sfx('shoot');e.st='rec';e.t=.5;e.cd=rnd(2.2,3)}}
+  else if(e.st==='cast'){e.vx*=.8;e.vy*=.8;if(e.t<=0){e.st='rec';e.t=.4;e.cd=rnd(2.2,3)}}
+  else{e.vx*=.9;e.vy*=.9;if(e.t<=0)e.st='move'}},
+ /* lampless: fast and flickering; it bites, eats some of your light (slows you) and heals itself */
+ drain(e,dt,p,dx,dy,d,ux,uy,toward){
+  e.alpha=.7+.25*Math.sin(e.ph*1.5);
+  if(e.st==='move'){toward(e.spd*(d<200?1.35:1));if(d<58&&e.cd<=0){e.st='wind';e.t=.35}}
+  else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;if(e.t<=0){e.st='attack';e.t=.25;if(d<72){hurtT(p,e.dmg);e.hp=Math.min(e.max,e.hp+e.dmg*.8);if(p===B.p)B.slowT=Math.max(B.slowT,.9);puff(p.x,p.y-24,'#3a3a44',8)}B.fx.push({k:'arc',x:e.x,y:e.y-18,a:Math.atan2(dy,dx),r:38,l:.18,m:.18,col:'#9a9aa8'})}}
+  else if(e.st==='attack'){if(e.t<=0){e.st='rec';e.t=.45}}
+  else rest(e,rnd(1.2,1.8))},
+ /* deep eel: swims in S-curves, then shoots forward in a line, throwing sparks out to the sides */
+ eel(e,dt,p,dx,dy,d,ux,uy,toward){
+  if(e.st==='move'){const a=Math.atan2(dy,dx)+Math.sin(e.ph*.9)*1.0;e.vx+=(Math.cos(a)*e.spd-e.vx)*dt*3;e.vy+=(Math.sin(a)*e.spd-e.vy)*dt*3;
+   if(d<240&&e.cd<=0){e.st='wind';e.t=.45;e.la=Math.atan2(dy,dx);tele({k:'line',x:e.x,y:e.y,a:e.la,len:270,w:e.r*1.8,max:.45,vis:1,col:'#7fe8ff'})}}
+  else if(e.st==='wind'){e.vx*=.75;e.vy*=.75;if(e.t<=0){e.st='attack';e.t=.3;e.vx=Math.cos(e.la)*e.spd*5;e.vy=Math.sin(e.la)*e.spd*5;for(let i=-1;i<=1;i+=2)shoot(e.x,e.y-10,e.la+i*1.5,170,e.dmg*.5,'#9af0ff',{r:6});au.sfx('dash')}}
+  else if(e.st==='attack'){if(d<e.r+20)hurtT(p,e.dmg);if(e.t<=0){e.st='rec';e.t=.45}}
+  else rest(e,rnd(1.5,2.2))},
+ /* hollowling: walks up slowly and bursts into ash; the burst costs it a third of its health */
+ hollow(e,dt,p,dx,dy,d,ux,uy,toward){
+  if(e.st==='move'){toward(e.spd);if(d<95&&e.cd<=0){e.st='wind';e.t=.8;tele({k:'circle',x:e.x,y:e.y,r:90,max:.8,dmg:e.dmg*1.3,col:'#b8b8c4',boom:1})}}
+  else if(e.st==='wind'){e.vx*=.6;e.vy*=.6;if(e.t<=0){e.st='attack';e.t=.35;puff(e.x,e.y-20,'#8a8a94',14);e.hp=Math.max(1,e.hp-e.max*.33)}}
+  else if(e.st==='attack'){if(e.t<=0){e.st='rec';e.t=.6}}
+  else rest(e,rnd(2,2.8))},
+ /* siege marine: leaps in from range and lands on you, then fights hand to hand */
+ board(e,dt,p,dx,dy,d,ux,uy,toward){
+  if(e.st==='move'){toward(e.spd);if(e.cd<=0&&d>150&&d<430){e.st='cast';e.t=.7;e.jx=p.x;e.jy=p.y;e.sx=e.x;e.sy=e.y;tele({k:'circle',x:p.x,y:p.y,r:62,max:.7,dmg:e.dmg*1.2,col:'#ff9a5a'})}else if(d<54){e.st='wind';e.t=.4}}
+  else if(e.st==='cast'){const f=1-Math.max(0,e.t)/.7;e.vx=0;e.vy=0;e.x=e.sx+(e.jx-e.sx)*f;e.y=e.sy+(e.jy-e.sy)*f;e.alpha=1;if(e.t<=0){e.st='rec';e.t=.5;e.cd=rnd(3,4);B.shake=Math.max(B.shake,.12)}}
+  else if(e.st==='wind'){e.vx*=.8;e.vy*=.8;if(e.t<=0){e.st='attack';e.t=.2;if(d<68)hurtT(p,e.dmg);B.fx.push({k:'arc',x:e.x,y:e.y-18,a:Math.atan2(dy,dx),r:40,l:.18,m:.18,col:'#ffcf9a'})}}
+  else if(e.st==='attack'){if(e.t<=0){e.st='rec';e.t=.5}}
+  else{e.vx*=.9;e.vy*=.9;if(e.t<=0)e.st='move'}},
+ /* taker: a slow brass machine that drinks light down a long beam */
+ beam(e,dt,p,dx,dy,d,ux,uy,toward,away){
+  if(e.st==='move'){if(d>260)toward(e.spd);else if(d<160)away(e.spd*.6);else{e.vx*=.9;e.vy*=.9}
+   if(e.cd<=0&&d<460){e.st='wind';e.t=.95;e.la=Math.atan2(dy,dx);tele({k:'line',x:e.x,y:e.y-20,a:e.la,len:440,w:46,max:.95,dmg:e.dmg*1.4,col:'#9ae8ff'})}}
+  else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;if(e.t<=0){e.st='attack';e.t=.4;e.hp=Math.min(e.max,e.hp+e.max*.05)}}
+  else if(e.st==='attack'){if(e.t<=0){e.st='rec';e.t=.6}}
+  else rest(e,rnd(2.4,3.2))}
+};
 /* --- enemy AI --- */
 function enemyAI(e,dt){
   const p=(e.tg&&e.tg.hp>0)?e.tg:B.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;let ux=dx/d,uy=dy/d;
@@ -1721,6 +1782,7 @@ function enemyAI(e,dt){
     else if(e.st==='attack'){e.bt-=dt;if(e.bt<=0){e.bt=.07;shoot(e.x,e.y-26,e.la+rnd(-.28,.28),300,e.dmg*.45,'#ff8a3a',{r:8,fire:1});if(Math.random()<.3)au.sfx('shoot')}if(e.t<=0){e.st='rec';e.t=.5}}
     else{e.vx*=.9;e.vy*=.9;if(e.t<=0){e.st='move';e.cd=rnd(2.6,3.4)}}
   }
+  else if(LATEAI[ai])LATEAI[ai](e,dt,p,dx,dy,d,ux,uy,toward,away);
   if(e.d.touch&&d<e.r+18)hurtT(p,e.dmg);
 }
 /* --- boss patterns --- */
@@ -2044,7 +2106,7 @@ function drawBattle(){
     if(e.spawnT>0){g.strokeStyle='rgba(220,200,255,.6)';g.lineWidth=2;g.beginPath();g.arc(e.x,e.y,Math.max(1,e.r*(1-Math.min(1,e.spawnT))),0,6.283);g.stroke();continue}
     g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(e.x,e.y,e.r*1.05,e.r*.35,0,0,6.283);g.fill();
     const o={t:T,face:e.face,phase:e.ph,state:e.stun>0?'idle':e.st==='wind'||e.st==='cast'||e.st==='fade'?'wind':e.st==='attack'?'attack':(Math.hypot(e.vx,e.vy)>20?'move':'idle'),hurt:e.flash>0?.5:0,alpha:e.alpha,col:e.elite?'#ffcf4a':(e.boss?e.d.col:undefined),crown:!!(e.elite||(e.boss&&e.d.draw!=='person'))};
-    const sid=sprEnemyId(e),ss=sid&&sprGet(sid),cbb=e.boss&&(e.d.draw==='person'?cbGet(e.d.cast):cbGet(e.d.bid||e.id,1));
+    const sid=sprEnemyId(e),ss=sid&&sprGet(sid),cbb=e.boss?(e.d.draw==='person'?cbGet(e.d.cast):cbGet(e.d.bid||e.id,1)):(ASC.ENB&&ASC.ENB[e.type]?cbGet(e.type,2):null);
     if(cbb)drawCastBoss(e);
     else if(ss)drawEnemySpr(e,ss);
     else if(ENLOOK[e.d.draw||e.type]&&!(e.boss&&e.d.draw==='person')){const lk=e.boss&&e.d.col?Object.assign({},ENLOOK[e.d.draw||e.type],{top:e.d.col}):ENLOOK[e.d.draw||e.type],mv=Math.hypot(e.vx,e.vy);if(mv>25)e._pw=(e._pw||0)+mv*.0011;
@@ -2177,7 +2239,7 @@ function drawAllyBody(id,h,hurt){const b=flbBuild(id);if(!b)return false;const m
 /* CAST BODIES: Flare bodies dressed and baked per character (sprites/cast-bodies.js, tools/cast-bodies/), 8 directions like Ren.
    Sheets are separate files (cast/<id>.webp), fetched the first time someone is needed; until then the old body is drawn. */
 const CBS={};
-function cbGet(id,mon){const T0=mon?ASC.BOSSB:ASC.CASTB,D=T0&&T0[id];if(!D)return null;const ck=(mon?'b:':'')+id;let o=CBS[ck];
+function cbGet(id,mon){const T0=mon===2?ASC.ENB:mon?ASC.BOSSB:ASC.CASTB,D=T0&&T0[id];if(!D)return null;const ck=(mon===2?'e:':mon?'b:':'')+id;let o=CBS[ck];
   if(!o){const im=new Image();im.decoding='async';o=CBS[ck]={im,D,ok:0,t:{}};im.onload=()=>{o.ok=1};im.onerror=()=>{o.ok=-1};im.src=D.u}
   o.lu=performance.now();return o.ok===1?o:null}
 function cbPreload(ids){for(const id of ids)if(id)cbGet(id)}
@@ -2200,7 +2262,7 @@ function drawCastAlly(id,h,hurt){const o=cbGet(id);if(!o)return false;const mv=M
   if(h.swT>0&&o.D.w!=='none'&&o.D.w!=='bow'){const p=1-h.swT/.28;if(p<.75){const aa=a+(-1.2+2.4*Math.min(1,p*1.6)),len=o.D.w==='staff'?40:o.D.w==='fist'?22:32;g.save();g.globalAlpha=.35*(1-p);crescent(h.x+Math.cos(a)*7,h.y-34,len*.95,a-1.2,aa,5,1,.7,0);g.restore()}}
   return true}
 /* bosses who are people */
-function drawCastBoss(e){const mon=e.d.draw!=='person',o=mon?cbGet(e.d.bid||e.id,1):cbGet(e.d.cast);if(!o)return false;if(e._st!==e.st){e._st=e.st;e._sT=T}const age=T-(e._sT||0),mv=Math.hypot(e.vx,e.vy);
+function drawCastBoss(e){const mon=!e.boss||e.d.draw!=='person',o=!e.boss?cbGet(e.type,2):mon?cbGet(e.d.bid||e.id,1):cbGet(e.d.cast);if(!o)return false;if(e._st!==e.st){e._st=e.st;e._sT=T}const age=T-(e._sT||0),mv=Math.hypot(e.vx,e.vy);
   let an='stance',i=cbStance(e),a=null;const toP=Math.atan2(B.p.y-e.y,B.p.x-e.x);
   if(e.stun>0){a=toP}
   else if(e.st==='attack'){an=o.D.w==='bow'?'cast':'swing';i=Math.min(3,Math.floor(age*12));a=toP}

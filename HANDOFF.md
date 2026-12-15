@@ -43,7 +43,7 @@ ps/                   old Pashto build, ignore
 fonts/                woff2 fonts used by en/fonts.css
 src/                  ALL the real source (big files are split into folders of parts: js/engine/, js/art/,
                       js/story/a2/, js/story/a3/, js/gear-icons/; each has a README.md map)
-tools/                build.js, extract.js (out of date), boss3d/, cast-bodies/, balance-sim/, playtest/, portraits/
+tools/                build.js, extract.js (out of date), boss3d/, cast-bodies/, balance-sim/, playtest/, portraits/, vfx-look/
 README.md             short readme for the repo (updated Dec 15, 2026)
 ```
 
@@ -186,13 +186,15 @@ The Depths are in `engine/16-hub-title-draw-depths.js`; daily Bounties, the week
 5. **Late backgrounds**: painted in `art-late.js`; many new place ids were added for ch 37-100.
    Dec 16: `ironship`, `calder`, `ironrow` and `blackship` were repainted (proper sails, stone switchback stairs, planked crates, soft smoke). Shared helpers sit near the top of `art-late.js` under "ships, sails and stairs": `sail`, `yardFurled`, `shrouds`, `mast`, `stairs` (returns lamp spots), `rockFace`. Reuse them for new ship or cliff scenes.
 6. **Portraits**: `sprites/portraits.js` plus `src/assets/img/portraits` (63 files).
-7. Wanted but not present in the repo: a list of every art credit beyond Settings > Credits. Check `MUSCR`/`CRT` in `engine/08-ranks-mark-adx-credits-savecode.js` when adding assets.
+7. **Crisp battle effects** (`sprites/vfx-crisp.js`, `ASC.crisp`, Dec 16, 2026): sword slash smears, hit sparks, the sword nova, the comet tail and landing, and the mote/lance hits are drawn as sharp vector shapes in code (new art, no image files, no outside assets). Cel style: dark rim, coloured body, hot core, white cutting edge, speed lines; a crescent "flag" shape that is widest near the head. Queued effects use fx kind `'cr'` (drawn in `engine/14`). A big sword finisher sets `B.kc.ifr` for one dark impact frame. The old blurry sheets in `vfx-sheets.js` stay as a fallback and for effects not yet redrawn. Look-check tool: `tools/vfx-look/shots.js` (see section 9).
+8. Wanted but not present in the repo: a list of every art credit beyond Settings > Credits. Check `MUSCR`/`CRT` in `engine/08-ranks-mark-adx-credits-savecode.js` when adding assets.
 
 ## 9. Tools and tests
 
 In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH=2 node tools/balance-sim/sim.js bossall 0 99 avg 4`, `... prot 0 99 avg 4`, set CHROME=path if Playwright has no browser). Other test tools live in the project files folder (`/mnt/project-files/tools/`, NOT in the repo). Copy them somewhere outside the repo first.
 
 - `tools/balance-sim/` (`bot.js`, `sim.js`, `sim-brutal.js`, README). Headless Playwright bot that plays fights at 30 fps. Build first, then e.g. `node sim.js story 2,8,13,22 avg 3`, `node sim.js bossall 0 47 avg 3`. The bot is better than a human; aim for results a bit easier than the target feel. Details in its README.
+- `tools/vfx-look/shots.js`: frame-by-frame pictures of a knack or skill in a fight, cropped around Ren, for checking effects. `node tools/build.js`, then `CHROME=/tmp/chromium NODE_PATH=$(npm root -g) CHN=60 NF=12 FR=3 CW=390 CHH=560 node tools/vfx-look/shots.js /tmp/out por kit:blade mote`. `SRC=<older en/index.html>` shoots an older build, `SEED=7` keeps the random numbers the same between runs (good for before/after), `REAL=1` lets the enemies die.
 - `tools/playtest/static.js` is the **story checker**: loads `http://localhost:8765/en/` and checks every chapter and job for missing backgrounds, portraits, unknown speakers, unknown areas, and broken text ("undefined", "NaN", double spaces). **[checked]** I ran it on `main`: no missing backgrounds, portraits or speakers, no bad text, 100 chapters. It lists 8 enemy ids (deepeel, goldguard, taker, chainbound, lampless, weigher, siegemarine, hollowling) as "not in EN table". I confirmed these are real enemies from the 3D enemy bodies (`enemy-bodies.js`), so that is a harmless warning from an out-of-date check. **[unverified]** for the other five; only deepeel, goldguard and hollowling were grepped.
 - `tools/playtest/play.js`: `node play.js por|lan startCh endCh` walks chapters in portrait (390x844) or landscape (844x390) and takes screenshots into `/tmp/pt/`. Use it for the visual playtest.
 - Run these with Playwright (preinstalled in cloud sessions, `NODE_PATH=$(npm root -g)` may be needed).

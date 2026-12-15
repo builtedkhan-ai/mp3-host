@@ -275,26 +275,26 @@
     /* ---------------- impact visuals */
     function impactFx(x, y, ang, lvl, big) {
       if (!inView(x, y, 80)) return;
-      var back = ang + Math.PI;
+      var back = ang + Math.PI, CR = window.ASC && window.ASC.crisp;
+      // a sharp spark on every hit (drawn as clean vector shapes, not a blown-up glow)
+      if (CR && lvl >= 1) CR.add('spark', x, y, { m: lvl === 2 ? 0.26 : 0.2, rot: back + rnd(-0.3, 0.3), s: lvl === 2 ? 1.5 : 1, n: lvl === 2 ? 7 : 5 });
       if (lvl <= 0) { // T0-1: a sting
         glowS(x, y, 26, 0.14, 1, 0.8, 10); glowS(x, y, 10, 0.1, 0, 0.9);
         sparks(x, y, 3, ang, 1.6, 60, 160, 0.22, 1.2, 200);
       } else if (lvl === 1) {
-        glowS(x, y, 44, 0.16, 1, 0.9, 16); glowS(x, y, 18, 0.12, 0, 1);
-        ring(x, y, 4, 26, 0.22, 2.2, 0, 0.9); tex(x, y, 'star_08', '#bff3ff', 34, 20, 0.14, 0.7);
-        if (Math.random() < 0.25) sa('zap', x, y, { l: 0.2, sc: 0.22, f0: 3, a: 0.35, rot: Math.random() * TAU });
+        glowS(x, y, 30, 0.14, 1, 0.6, 12); glowS(x, y, 12, 0.1, 0, 0.9);
+        ring(x, y, 4, 26, 0.22, 2.2, 0, 0.9);
         sparks(x, y, 6, ang, 1.3, 140, 380, 0.3, 1.6, 500);
       } else if (lvl === 2) { // lance burst
-        glowS(x, y, 90, 0.2, 1, 1, 30); glowS(x, y, 70, 0.26, 2, 0.6, 110); glowS(x, y, 26, 0.14, 0, 1);
-        tex(x, y, 'scorch_03', '#4fb8e8', 40, 90, 0.26, 0.55); tex(x, y, 'spark_02', '#bff3ff', 80, 96, 0.2, 0.8); tex(x, y, 'star_08', '#ffffff', 56, 30, 0.16, 0.9, 0);
+        glowS(x, y, 48, 0.16, 1, 0.7, 20); glowS(x, y, 40, 0.2, 2, 0.35, 60); glowS(x, y, 18, 0.12, 0, 1);
         ring(x, y, 6, 48, 0.28, 3.2, 0, 1); ring(x, y, 4, 30, 0.2, 2, 1, 0.9, 0.04);
-        sa('zap', x, y, { l: 0.3, sc: 0.55, f0: 2, a: 0.6, rot: Math.random() * TAU }); sa('cring', x, y, { l: 0.28, sc: 0.5, f0: 1, a: 0.5 }); if (big) sa('shock', x, y, { l: 0.4, sc: 0.75, sy: 0.6, f0: 4, a: 0.5 });
+        if (big && CR) CR.add('hit', x, y, { m: 0.22, rot: back + 1.5708 + rnd(-0.4, 0.4), s: 0.6 });
         sparks(x, y, 11, ang, 1.5, 220, 620, 0.36, 2, 600);
         sparks(x, y, 4, back, 1.2, 80, 200, 0.3, 1.2, 300);
         if (big) decal(0, x, y + 4, 34, 2.2, 0, 0.7);
       } else if (lvl === 3) { // storm mote
-        glowS(x, y, 40, 0.14, 1, 0.9, 14); glowS(x, y, 14, 0.1, 0, 1); tex(x, y, 'star_06', '#bff3ff', 38, 22, 0.12, 0.7);
-        if (Math.random() < 0.35) { ring(x, y, 4, 30, 0.22, 2, 0, 0.8); sa('zap', x, y, { l: 0.22, sc: 0.28, f0: 3, a: 0.35, rot: Math.random() * TAU }); tex(x, y, Math.random() < 0.5 ? 'spark_01' : 'spark_02', '#e8fbff', 60, 70, 0.16, 0.9); }
+        glowS(x, y, 30, 0.12, 1, 0.65, 12); glowS(x, y, 12, 0.1, 0, 1); if (CR && Math.random() < 0.5) CR.add('spark', x, y, { m: 0.18, rot: back, s: 0.9, n: 5 });
+        if (Math.random() < 0.35) ring(x, y, 4, 30, 0.22, 2, 0, 0.8);
         sparks(x, y, 3, ang, 1.4, 150, 420, 0.28, 1.5, 500);
       }
     }
@@ -452,7 +452,7 @@
           kb = o.fx >= 2 ? 22 : o.fx === 0 ? 4 : 12;
       hitE(e, cr[0], cr[1], Math.cos(ang) * kb, Math.sin(ang) * kb);
       var hx = o.x, hy = o.y, lf = fxSeen.get(e);
-      if (lf !== undefined && clock - lf < 0.09) { glow(hx, hy, 30, 0.1, 1, 0.7, 12); sparks(hx, hy, 2, ang, 1.2, 150, 380, 0.25, 1.4, 400); }
+      if (lf !== undefined && clock - lf < 0.09) { glow(hx, hy, 20, 0.1, 1, 0.5, 10); sparks(hx, hy, 2, ang, 1.2, 150, 380, 0.25, 1.4, 400); }
       else { fxSeen.set(e, clock); impactFx(hx, hy, ang, o.src === 4 ? 3 : o.fx, true); }
       if (o.fx === 2) { if (cr[1]) { shake(0.12); hitstop(0.035); } else shake(0.05); }
       if (o.heavy) {
@@ -1248,8 +1248,10 @@
             break;
           }
           case 2: {
-            var rr = lerp(o.size, o.size2, eOut3(f)), rc = o.col === 1 ? '#ffffff' : o.col === 2 ? '#a594ff' : '#7fe6ff', rt = ASC.fxTex && ASC.fxTex('circle_02', rc);
-            if (rt && rr > 3) { var rs = rr / 0.36; g.globalAlpha = o.a * (1 - f) * 0.75; g.drawImage(rt, o.x - rs / 2, o.y - rs / 2, rs, rs); break; }
+            var rr = lerp(o.size, o.size2, eOut3(f)), rc = o.col === 1 ? '#ffffff' : o.col === 2 ? '#a594ff' : '#7fe6ff';
+            if (rr > 3) { // crisp ring: a soft coloured band under a thin bright line (no blown-up glow texture)
+              g.globalAlpha = o.a * (1 - f) * 0.35; g.lineWidth = Math.max(1, o.w * 2.6 * (1 - f * 0.6)); g.strokeStyle = o.col === 1 ? '#9fdcff' : o.col === 2 ? '#7a64ff' : '#2f9fe0'; g.beginPath(); g.arc(o.x, o.y, rr, 0, TAU); g.stroke();
+            }
             g.globalAlpha = o.a * (1 - f); g.lineWidth = Math.max(0.5, o.w * (1 - f * 0.7));
             g.strokeStyle = o.col === 1 ? '#ffffff' : o.col === 2 ? '#a594ff' : '#7fe6ff';
             g.beginPath(); g.arc(o.x, o.y, rr, 0, TAU); g.stroke();

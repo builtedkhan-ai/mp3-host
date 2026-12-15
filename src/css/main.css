@@ -263,3 +263,14 @@ body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bint
 .gt.r6 i{position:relative;z-index:1;background:linear-gradient(180deg,#fff 0%,#c9f9ff 45%,#ffd6fb 100%)}
 @media (prefers-reduced-motion:reduce){.gt.r6::before,.umt,[style^="color:#9ef3ff"],[style*=";color:#9ef3ff"]{animation:none!important}}
 .card .msb{display:flex;flex-direction:column;gap:6px;flex:none}.card .msb .btn{padding-left:10px;padding-right:10px}
+/* short landscape phones: story choices used to float in the middle and cover both faces. While choosing, the
+   buttons sit in one row along the bottom and the line above them moves up just enough, so faces stay clear. */
+@media (orientation:landscape) and (max-height:500px){
+body.choosing #choice{top:auto;bottom:calc(8px + var(--sab));max-width:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+body.choosing #choice[data-n="4"]{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}
+body.choosing #choice[data-n="5"],body.choosing #choice[data-n="6"]{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
+body.choosing #choice .ch{min-height:44px;font-size:15px;line-height:1.25;padding:7px 12px}
+body.choosing #dlg{min-height:0;bottom:calc(var(--chH,52px) + 16px + var(--sab));padding:10px 14px 10px}
+body.choosing #dlg .txt{min-height:1.5em}
+body.choosing #dlg .nx{display:none}
+}

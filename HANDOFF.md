@@ -68,7 +68,7 @@ Page markup. `<link data-inline>` and `<script data-inline>` tags are replaced b
 | `icons.js` | UI icons as CSS variables (game-icons.net, CC BY 3.0). |
 | `audio.js` | Synthesized sound + music system; streams music from `en/music/` with a built-in fallback. |
 | `sfx-recorded.js`, `music-recorded.js` | Tables of recorded audio (base64). |
-| `offline.js` | Registers the service worker; reloads into a new version only from title or hub. |
+| `offline.js` | Registers the service worker; reloads into a new version only from title or hub. The "Saving for offline" pill shows only on the title screen; elsewhere its done/failed message goes through the game toast so it never covers the HUD. |
 | `badge-space.js` | Tiny helper for the outer badge frame. |
 | `story/core.js` | Main cast and the mote growth text. |
 | `story/a1.js ... a15.js` | The 15 story parts (chapters, jobs, pits, bosses, cast). `a2` and `a3` are folders (`story/a2/`, `story/a3/`), split two chapters per file; see their README.md. |
@@ -184,6 +184,7 @@ The Depths are in `engine/16-hub-title-draw-depths.js`; daily Bounties, the week
    Boss ids go to `src/js/sprites/boss-bodies.js` (`ASC.BOSSB`). Ids starting `e_` are ordinary enemies and go to `enemy-bodies.js` (`ASC.ENB`). Sheets land in `src/assets/cast/b_<id>.webp`. Rendering uses swiftshader (software GL), so it is slow but needs no GPU. Do not run it on every id at once without need.
 4. **Icons**: game-icons.net (CC BY 3.0) in `icons.js` and `gear-icons/`. A previous bug cropped item icons; it was fixed (commit 2ca9995, all 182 paths restored).
 5. **Late backgrounds**: painted in `art-late.js`; many new place ids were added for ch 37-100.
+   Dec 16: `ironship`, `calder`, `ironrow` and `blackship` were repainted (proper sails, stone switchback stairs, planked crates, soft smoke). Shared helpers sit near the top of `art-late.js` under "ships, sails and stairs": `sail`, `yardFurled`, `shrouds`, `mast`, `stairs` (returns lamp spots), `rockFace`. Reuse them for new ship or cliff scenes.
 6. **Portraits**: `sprites/portraits.js` plus `src/assets/img/portraits` (63 files).
 7. Wanted but not present in the repo: a list of every art credit beyond Settings > Credits. Check `MUSCR`/`CRT` in `engine/08-ranks-mark-adx-credits-savecode.js` when adding assets.
 

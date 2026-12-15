@@ -145,7 +145,7 @@ function seeded(seed){let s=seed>>>0||1;return()=>{s=(s*1664525+1013904223)>>>0;
 const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 
 /* ---------- UI helpers ---------- */
-const show=(id,on)=>$(id).classList.toggle('hide',!on);
+const show=(id,on)=>{const r=$(id).classList.toggle('hide',!on);if(id==='choice')document.body.classList.toggle('choosing',!!on);return r};
 let toastT=0;
 /* pop-ups sit low only where nothing reads down there: not over a fight's buttons, a story line or an open menu */
 function toastSpot(){const e=$('toast'),sh=!$('sheet').classList.contains('hide');e.classList.toggle('low',mode!=='battle'&&mode!=='scene'&&!sh);e.classList.toggle('top',sh)}

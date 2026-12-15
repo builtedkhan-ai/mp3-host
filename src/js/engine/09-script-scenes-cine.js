@@ -72,7 +72,7 @@ function addLog(t){t=String(t);if(!P.logs.includes(t)){P.logs.push(t);if(P.logs.
 function showChoice(s){
   const c=$('choice');c.innerHTML='';
   s.opts.filter(o=>!o.need||flag(o.need)).forEach(o=>{const b=document.createElement('button');b.className='ch';b.textContent=fillN(o.t);b.addEventListener('click',e=>{e.stopPropagation();if(!SC||SC.wait!=='choice')return;au.sfx('unlock');show('choice',false);SC.wait=null;if(o.set){Object.assign(P.flags,o.set)}if(o.add)addFlags(o.add);if(o.set||o.add)save();if(o.note)setTimeout(()=>toast(fillN(o.note)),250);SC.pc=o.to-1;run()});c.appendChild(b)});
-  show('choice',true);au.sfx('page');
+  c.dataset.n=c.children.length;show('choice',true);requestAnimationFrame(()=>{document.body.style.setProperty('--chH',c.offsetHeight+'px')});au.sfx('page');
 }
 $('card').addEventListener('click',e=>{e.stopPropagation();if(!SC||SC.wait!=='card')return;show('card',false);SC.wait=null;au.sfx('ui');run()});
 function renderDlg(){

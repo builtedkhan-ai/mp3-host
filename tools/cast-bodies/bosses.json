@@ -61,5 +61,10 @@
 "a14_tallow": {"src":"fantasycore/zombie","h":112,"col":"#e0d098","st":0.75,"br":1.2},
 "a14_seam": {"src":"empyrean_campaign/skeleton_mage_boss","h":120,"col":"#7a5ab0","st":0.7,"ghost":1},
 "a14_quarry": {"src":"empyrean_campaign/boulder","h":110,"col":"#6a8080","st":0.5},
-"a14_fist": {"src":"fantasycore/wyvern_water","h":100,"col":"#3a5a90","st":0.6,"br":1.1}
+"a14_fist": {"src":"fantasycore/wyvern_water","h":100,"col":"#3a5a90","st":0.6,"br":1.1},
+"a15_vanguard": {"src":"fantasycore/goblin_elite","h":106,"col":"#e0b848","st":0.6,"br":1.25},
+"a15_surge": {"src":"fantasycore/skeleton_mage","h":120,"col":"#6ab0e0","st":0.75,"br":1.35,"ghost":1},
+"a15_council": {"src":"empyrean_campaign/skeleton_mage_boss","h":132,"col":"#d8b050","st":0.6,"br":1.2},
+"a15_wyrm": {"src":"empyrean_campaign/wyvern_air_boss","h":104,"col":"#4a4a60","st":0.6},
+"a15_dark": {"src":"empyrean_campaign/zombie_dark","h":130,"col":"#2a2a40","st":0.6,"br":0.9,"ghost":1}
 }

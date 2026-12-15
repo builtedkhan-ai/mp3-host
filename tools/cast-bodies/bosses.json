@@ -66,5 +66,10 @@
 "a15_surge": {"src":"fantasycore/skeleton_mage","h":120,"col":"#6ab0e0","st":0.75,"br":1.35,"ghost":1},
 "a15_council": {"src":"empyrean_campaign/skeleton_mage_boss","h":132,"col":"#d8b050","st":0.6,"br":1.2},
 "a15_wyrm": {"src":"empyrean_campaign/wyvern_air_boss","h":104,"col":"#4a4a60","st":0.6},
-"a15_dark": {"src":"empyrean_campaign/zombie_dark","h":130,"col":"#2a2a40","st":0.6,"br":0.9,"ghost":1}
+"a15_dark": {"src":"empyrean_campaign/zombie_dark","h":130,"col":"#2a2a40","st":0.6,"br":0.9,"ghost":1},
+"a16_hollow": {"src":"fantasycore/cursed_grave","h":118,"col":"#30304a","st":0.7,"br":0.9,"ghost":1},
+"a16_maw": {"src":"fantasycore/wyvern_water","h":108,"col":"#3a4a6a","st":0.6,"br":0.95},
+"a16_chainship": {"src":"fantasycore/minotaur","h":136,"col":"#3a3020","st":0.55,"br":0.9},
+"a16_lampeater": {"src":"empyrean_campaign/skeleton_mage_high_boss","h":120,"col":"#4a3a50","st":0.7,"ghost":1},
+"a16_scale": {"src":"empyrean_campaign/skeleton_knight_boss","h":140,"col":"#e0c060","st":0.6,"br":1.3}
 }

@@ -248,3 +248,14 @@ body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bint
 .loot .gt{margin-right:6px}
 .cfh{display:flex;gap:10px;align-items:center}.cfh>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 @media (prefers-reduced-motion:reduce){.gt,.gt::after{animation:none!important}}
+/* Unmeasured (rarity above Mythical): prismatic text, tile and card edge */
+@keyframes umShift{to{background-position:200% 50%}}
+@keyframes umSpin{to{transform:rotate(360deg)}}
+.umt,[style^="color:#9ef3ff"],[style*=";color:#9ef3ff"]{background:linear-gradient(90deg,#9ef3ff,#c9b8ff,#ffd6fb,#fff3a8,#b8ffd9,#9ef3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:umShift 3s linear infinite;text-shadow:none}
+.umt{filter:drop-shadow(0 0 4px rgba(158,243,255,.45))}
+[style*="border-left:3px solid #9ef3ff"]{border-image:linear-gradient(180deg,#9ef3ff,#ffd6fb,#fff3a8,#b8ffd9) 1;box-shadow:inset 8px 0 18px -10px #9ef3ff}
+.gt.r6{border-color:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 16px var(--c3),0 0 16px 0 var(--c);animation:gtPulse 1.2s ease-in-out infinite}
+.gt.r6::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#9ef3ff,#c9b8ff,#ffd6fb,#fff3a8,#b8ffd9,#9ef3ff);animation:umSpin 2.6s linear infinite;z-index:0}
+.gt.r6::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:radial-gradient(circle at 50% 38%,rgba(158,243,255,.35) 0%,rgba(14,12,20,.97) 72%);z-index:0}
+.gt.r6 i{position:relative;z-index:1;background:linear-gradient(180deg,#fff 0%,#c9f9ff 45%,#ffd6fb 100%)}
+@media (prefers-reduced-motion:reduce){.gt.r6::before,.umt,[style^="color:#9ef3ff"],[style*=";color:#9ef3ff"]{animation:none!important}}

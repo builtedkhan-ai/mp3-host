@@ -1522,6 +1522,7 @@
 "The gate comes down. The sound goes on for a very long time.",
 "shake"
 ],
+{"panel":[{"bg":"siegewall","who":"penhallow","side":"r","cam":"shake","fx":"dust","say":"Get them back. Get everyone back from the gate.","grade":"dark"},{"bg":"siegewall","foe":"gate","fx":"dust","cam":"up","cap":"He holds it until the last person is out of the street.","grade":"dark"},{"bg":"siegewall","fx":"dust","cam":"out","sfxw":"BOOM","sfxpos":"tr","sfxc":"#ffb347","cap":"Then the gate comes down.","foe":"rubble","grade":"dark"}]},
 [
 "nar",
 "Then dust. Then quiet. The street behind the gate is empty, and whole. Every house standing. Every person out."
@@ -3098,6 +3099,7 @@
 "nar",
 "The commodore dies on his own deck, crushed under the broken Taker he was swinging as a weapon. The last fourteen ships stop. The officers look at the flagship, at the iron crews on every rail, at the body under the iron. One by one, they lower their sails."
 ],
+{"panel":[{"bg":"blackship","foe":"taker","fx":["dust","blood"],"bx":0.27,"by":0.78,"cam":"shake","sfxw":"CRUNCH","sfxpos":"bl","cap":"The commodore dies on his own deck.","grade":"blood","sfxx":0.6,"sfxy":0.42},{"bg":"ironship","cam":"out","cap":"Crushed under the broken Taker he was swinging. The last fourteen ships stop.","foe":"fleet","grade":"night"}]},
 [
 "nar",
 "Dad finishes writing the truce. His hand doesn't shake once. He signs it. Vask signs it. Rhee signs it. And then, at the bottom, without asking, an old iron woman with a missing finger takes the pen and makes her mark."

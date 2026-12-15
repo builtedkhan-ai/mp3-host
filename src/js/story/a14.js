@@ -2849,6 +2849,7 @@
 "nar",
 "Orrel turns. For the first time in sixty years, she listens to somebody else."
 ],
+{"panel":[{"bg":"deep","who":"me","side":"l","fx":"sparks","px":0.74,"py":0.45,"cam":"in","cap":"A tiny point of light. Inside it, forty thousand sparks."},{"bg":"deep","who":"a10_seren","side":"r","fx":"gold","cap":"Seren walks forward, alone, into the light."},{"bg":"deep","who":"a9_orrel","side":"r","fx":"glow","cam":"in","cap":"For the first time in sixty years, she listens."}]},
 {
 "L": "me",
 "R": "a9_orrel"
@@ -2911,6 +2912,7 @@
 "nar",
 "The Undertow bursts. Light tears out of Orrel in every direction. Gold. Grey. White. Every pinch she ever took, going home."
 ],
+{"panel":[{"bg":"deep","fx":"burst","cam":"shake","sfxw":"FWOOOM","sfxpos":"c","sfxc":"#ffd36a","cap":"The Undertow bursts. Every pinch she ever took, going home."}]},
 [
 "nar",
 "She falls to her knees. Smaller. Just a woman. Old. Her edges still look like water."

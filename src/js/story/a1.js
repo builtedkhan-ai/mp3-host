@@ -498,6 +498,7 @@ chapters:[
 ["bran","I can sit. Go."],
 ["think","Nobody's down here but Bran."],
 ["think","If I go all out, Bran will see. If I don't, Bran ends up under that thing."],
+{"panel":[{"bg":"sewer","foe":"giant","fx":["seam","dust"],"cam":"up","cap":"Something walks out. Tall as the ceiling. Candle wax, bricks and stone faces.","fpos":0.42,"sx":0.86,"grade":"dark"},{"bg":"sewer","who":"bran","side":"r","cam":"shake","fx":"dust","sfxw":"SLAM","sfxpos":"bl","say":"Go. Get around it. Go.","grade":"dark","sfxy":0.66},{"bg":"sewer","who":"me","side":"l","cam":"in","fx":"sparks","px":0.74,"py":0.45,"cap":"Nobody's down here but Bran.","grade":"dark"}]},
 {music:"boss"},
 {battle:{id:"c4b3",name:"The Tallow Man",area:"sewer",tier:3,mission:"boss",boss:"a1_tallow",waves:[],tip:"Boss! Bran is down. No one else is watching. Use EVERYTHING."}},
 {music:"story"},

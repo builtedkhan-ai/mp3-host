@@ -298,6 +298,7 @@
   {L:'me',R:'varga'},
   ["nar","At the corner by the tea stall, a woman stands very still. Grey coat. Lemons all over the ground where she dropped them."],
   ["nar","Inspector Varga didn't run. She stood there the whole time. She saw everything."],
+  {"panel":[{"bg":"market","fx":"seam","cam":"in","cap":"The seam shrinks to a line. Then it goes out like a pinched candle.","grade":"dark","sx":0.55},{"bg":"market","fx":"fish","cam":"out","tilt":-4,"cap":"All the floating fish fall at once. Like tiny wet applause.","grade":"dark"},{"bg":"market","who":"varga","side":"r","cam":"in","cap":"Varga didn't run. She stood there the whole time. She saw everything.","grade":"dark"}]},
   {if:'masked', then:[
     ["nar","She saw him take the scarf from Pia, too. The scarf doesn't change what she saw."]
   ], else:[

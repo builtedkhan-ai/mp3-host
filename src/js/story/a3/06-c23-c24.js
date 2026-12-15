@@ -97,6 +97,7 @@
     ['nar',"It isn't being beaten. It's being drained. He's the drain. He always was. Hanne said that once. She meant it kindly."],
     ['nar',"It's the colour of fog now. It raises its hand. Nothing comes out. It looks at its hand, front and back, like checking for a splinter."],
     ['a3_mirror',"Two sparks now."],
+    {"panel":[{"bg":"seam","foe":"ghost","fpos":0.62,"cam":"in","cap":"It isn't being beaten. It's being drained.","grade":"cold"},{"bg":"seam","who":"a3_mirror","side":"r","fx":"white","say":"Two sparks now."},{"bg":"seam","who":"me","side":"l","fx":"sparks","px":0.74,"py":0.45,"cap":"He's the drain. He always was."}]},
     ['me',"I know."],
     ['a3_mirror',"Twenty percent."],
     ['me',"That's the last entry. That's tonight."],

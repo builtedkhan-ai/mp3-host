@@ -1841,6 +1841,7 @@
 "a10_seren",
 "I'll take the little ones. You take the big one. That's fair. I'm heavier now. I can take a lot of little ones."
 ],
+{"panel":[{"bg":"hollow","foe":"scale","beam":"WEIGHED · AND FOUND","col":"#e8d9a8","fx":"ash","cam":"up","cap":"A scale. Huge. Gold. Both pans empty.","grade":"dark"},{"bg":"hollow","foe":"hollow","fx":"ash","cam":"in","cap":"Grey shapes without faces, rising out of the dead light."},{"bg":"hollow","who":"a10_seren","side":"r","say":"I'll take the little ones. You take the big one."}]},
 {
 "music": "battle"
 },
@@ -2073,6 +2074,7 @@
 "think",
 "Hey. There you are."
 ],
+{"panel":[{"bg":"hollow","fx":"gold","cam":"out","cap":"The Deep heals. Like a bruise. Black, then blue, then gold.","grade":"gold"},{"bg":"hollow","who":"me","side":"l","fx":"sparks","px":0.74,"py":0.45,"cap":"When he opens his hand, there's one spark left."}]},
 [
 "nar",
 "And the spark says something back. Not a word. A feeling. The same one he had at fourteen, in a sewer, with a slime coming."

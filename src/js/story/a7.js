@@ -2267,6 +2267,7 @@
 "hanne",
 "That's not a storm. There's no wind. That's Lamp Zero. Senn's slipped."
 ],
+{"panel":[{"bg":"court","fx":"rain","cam":"in","cap":"The windows go dark. Not from clouds. From water.","grade":"storm"},{"bg":"court","foe":"wave","cam":"shake","sfxw":"ROAR","sfxc":"#5fb4ff","cap":"A wall of grey sea, tall as the roofs.","grade":"storm","sfxx":0.45,"sfxy":0.5},{"bg":"court","who":"hanne","side":"r","fx":"rain","say":"That's not a storm. There's no wind.","grade":"storm"}]},
 {
 "music": "battle"
 },

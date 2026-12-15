@@ -393,6 +393,7 @@
 "nar",
 "And then, down at the bottom of the cliff, the chains start to shake. All of them, at once. Like something under the sea just felt the scale move and woke up."
 ],
+{"panel":[{"bg":"calder","foe":"scale","cam":"up","cap":"A brass scale as big as a house.","grade":"dark"},{"bg":"calder","who":"a10_seren","side":"r","cam":"in","cap":"She isn't watching the scale. She's watching him."},{"bg":"calder","foe":"chains","cam":"shake","fx":"sea","sfxw":"CLANG","sfxc":"#9fd0ff","cap":"At the bottom of the cliff, the chains start to shake.","grade":"night","sfxpos":"br"}]},
 [
 "nar",
 "A chain snaps. On the end of it, something that used to be a man. Ten years on a chain will do that."

@@ -201,6 +201,34 @@
 "The fleet sailor holds still. He looks at her like he's never been scolded by anyone who was also bandaging him. He probably hasn't."
 ],
 [
+"nar",
+"He's a boy. Sixteen at most. Grey jacket, iron weight, a cut on his forehead that Mom is stitching with her best sewing needle, the one for christening gowns. He came over the wall last night with a boarding party and got knocked off the steps by Bran."
+],
+[
+"crowd",
+"Why are you helping me? I came to take your wall."
+],
+[
+"maren",
+"You came to stand on a boat because somebody told you to. I've got a son who did what he was told for two years. I know what it looks like. Name?"
+],
+[
+"crowd",
+"...Oska."
+],
+[
+"maren",
+"Hold still, Oska. Nearly done. You've got a nice face. Be a shame to sew it wonky."
+],
+[
+"nar",
+"When she's finished, she ties off the thread and bites it, the way she's done a thousand times on a thousand shirts. Then she gives Oska a biscuit. He looks at it like it's a trick. Then he eats it in two bites, crumbs everywhere, and Mom brushes them off his grey jacket like he's one of hers."
+],
+[
+"nar",
+"Oska holds very still. He stares at the ceiling. His eyes are wet. He says it's the needle."
+],
+[
 "maren",
 "Eat something before you go up. You didn't eat last night. I count too, you know. Not just Teo."
 ],
@@ -286,6 +314,30 @@
 ]
 },
 [
+"nar",
+"All along the wall, the shapes are standing up. Old Mary Penn, net-maker, with her arms folded. Abel Wick, cooper. Thomas Doyle, aged three, holding somebody's hand. Two thousand and eleven people from a drowned town, standing on top of the Saltgate in the grey light, looking out at forty ships."
+],
+[
+"nar",
+"Down on the wall, people stop fighting to stare. Iron people who've never seen a ghost. Saltgate people who've only heard about them. Mosse, at the third tower, takes off his cap."
+],
+{
+"L": "me",
+"R": "a2_mosse"
+},
+[
+"a2_mosse",
+"Ned. Ned Wren. Is that you? Lamp Street?"
+],
+[
+"nar",
+"A shape near the third tower turns. A tall thin man with a lamp pole. He raises it, just slightly, the way lamp-men salute each other across a street at dusk. Mosse raises his pole back. His eyes are full."
+],
+{
+"L": "me",
+"R": "corin"
+},
+[
 "corin",
 "They're holding on. They chose the wall. They're not leaving it for anyone."
 ],
@@ -360,6 +412,30 @@
 "L": "me",
 "R": "quill"
 },
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia is running messages. Up and down the wall, a hundred times a day, with a satchel of bandages and a slate. She's been told to stay off the top. She stays on the steps, exactly one step below the top, every time. It's technically rule-following. Mom would be proud and furious."
+],
+[
+"pia",
+"Hanne says the grey's stopped spreading at the third tower. Isolde says forty-one seconds. Corin says don't let him sit down or he won't get up. Dad says the kitchen lamps are all still lit."
+],
+[
+"me",
+"Is that all?"
+],
+[
+"pia",
+"Mom says eat something. She said it three times. I'm saying it once. Eat something."
+],
+[
+"nar",
+"She hands him a squashed jam sandwich out of the satchel, right on top of the bandages, and runs off before he can argue. It's the best sandwich he's ever had. There's a bit of bandage on it."
+],
 [
 "nar",
 "At noon, {N} runs down to the Hall for water and stops dead in the doorway."
@@ -402,6 +478,18 @@
 {
 "music": "battle"
 },
+[
+"nar",
+"Behind the boy, the queue. Mrs Abbot, eighty-one, with her stick. Mr Pell in his good hat with the iron grandmother on his arm. Mrs Doyle from next door, still in her apron. Three of the iron kids from the sail loft, who've been told they're too young and have come anyway. Isolde's mother. Bran's sister, who nobody knew Bran had."
+],
+[
+"nar",
+"They don't give much. A pinch each. But there are thousands of them. The queue goes down the Hall steps and along Lamp Street and round the corner and out of sight, and nobody in it is talking, and nobody in it is leaving."
+],
+[
+"think",
+"Hanne said she needed a queue that's still there in week nine. When nothing's on fire. This is better. This is a queue that's still here when everything is."
+],
 [
 "nar",
 "The biggest Taker is on a barge right under the wall, close enough to spit on. It's the size of a house, and it's winning."
@@ -448,6 +536,10 @@
 "teo",
 "One down. Thirty-nine."
 ],
+[
+"nar",
+"He says it in Marrow's voice. Not on purpose. It just comes out that way. Everyone on that bit of wall hears it and goes quiet for a second. Then Isolde says, 'Twenty-two minutes, fourteen seconds,' and they all start breathing again."
+],
 {
 "gain": {
 "gold": 2380,
@@ -484,6 +576,30 @@
 [
 "teo",
 "Marrow only counted us. I count everyone."
+],
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"Hanne comes and sits on Teo's other side with her notebook. She's covered in dust. She's been on the tallest tower all day, counting."
+],
+[
+"hanne",
+"Taker Prime was pulling a third of all the light. On its own. The rest are smaller. If we can break five more, the wall holds without the Saltmere lights having to fight for it. If we can't, they'll get tired. Even ghosts get tired."
+],
+[
+"me",
+"Five more."
+],
+[
+"hanne",
+"Five more. In a fleet of forty ships. With the gate under attack. I've written it down. It looks worse written down. It always does."
+],
+[
+"nar",
+"Teo holds out his bread to her. Hanne takes it without looking, and eats it, and keeps writing, and Teo writes something in Marrow's book. {N} leans over to look. It says: 'Hanne. Ate.'"
 ],
 [
 "log",
@@ -526,6 +642,26 @@
 [
 "a6_grell",
 "Not my ward. Not again. I carried kids out of windows here."
+],
+[
+"nar",
+"He's in his good coat, which is ruined. He's standing in the middle of Low Ward with a broom handle, like he's going to hold back an army with it. Behind him, every door on the street is open. Mrs Abbot. Mr Pell. The iron family that lives with Mr Pell. All of them in their doorways, watching him."
+],
+[
+"a6_grell",
+"Everybody in! Inside! Upstairs! Away from the windows!"
+],
+[
+"crowd",
+"We're not going upstairs, Councillor. We're coming out. It's our street too."
+],
+[
+"nar",
+"Grell stares at them. His mouth opens. Nothing comes out. Mrs Abbot steps out of her door with her walking stick held up like a sword. Mr Pell has a frying pan. The iron grandmother has a rolling pin and the face of a woman who has used one before."
+],
+[
+"a6_grell",
+"...Right. Right. Fine. Nobody goes past the bakery. Nobody does anything stupid. And if anyone gets hurt, I'm never forgiving myself, so please don't."
 ],
 {
 "choice": [
@@ -591,6 +727,10 @@
 [
 "a7_daws",
 "Fishing. That's all this is. Big fish with swords."
+],
+[
+"nar",
+"He says it like it's obvious. Like every net-mender on the coast has been waiting all their lives for a chance to throw a net off a roof at a marine. From the look on the other net-menders' faces, they have."
 ],
 [
 "nar",
@@ -710,6 +850,42 @@
 "nar",
 "The tower falls across the street in a cloud of dust. The boarders go back over the wall the way they came. Grell's ward holds."
 ],
+{
+"L": "me",
+"R": "a7_daws"
+},
+[
+"nar",
+"Jory Daws climbs down off a roof with a net over his shoulder and two fleet marines tangled up in it like fish. He drops them at the Watch's feet and sits down on the kerb, breathing hard."
+],
+[
+"a7_daws",
+"A year ago I burned your table, Vey. Tonight I netted two marines off my own roof to stop them burning Grell's street. I'd like somebody to write that down next to the other thing. So it balances."
+],
+[
+"me",
+"Quill will. He writes everything now."
+],
+[
+"a7_daws",
+"Good. Lily's going to read it one day. I want her to read both."
+],
+{
+"L": "me",
+"R": "bran"
+},
+[
+"nar",
+"Bran is counting marines. He's lined them up against the bakery wall, eleven of them, sitting down, hands on heads. He's writing something on a scrap of paper."
+],
+[
+"bran",
+"Seventy-thirty. I've decided. Seventy percent of them go back on their boats tomorrow with a loaf of bread each. Thirty percent stay and help rebuild the street they smashed. That's my cut. Don't argue."
+],
+{
+"L": "me",
+"R": "corin"
+},
 [
 "nar",
 "Corin is sitting on the step of the bakery with his hands in a bucket of cold water. They're shaking again. Worse than after the breach."
@@ -781,6 +957,30 @@
 ]
 },
 {
+"L": "me",
+"R": "isolde"
+},
+[
+"nar",
+"Isolde comes down the street with her stopwatch in one hand and a bandage round the other. She sits down on the bakery step on Corin's other side without asking."
+],
+[
+"isolde",
+"Four times end to end. That's eleven miles of wall. In one day. I've timed it. Nobody's ever done that. Not even you, Vey."
+],
+[
+"corin",
+"I'm not counting it."
+],
+[
+"isolde",
+"I am. Somebody has to. That's my job. Counting things people won't count for themselves."
+],
+{
+"L": "me",
+"R": "corin"
+},
+{
 "gain": {
 "gold": 2420,
 "xp": 7800
@@ -796,6 +996,25 @@
 "L": "me",
 "R": "maren"
 },
+{
+"bg": "city"
+},
+{
+"L": "me",
+"R": "wex"
+},
+[
+"nar",
+"Wex is putting out fires on Grell's street. Not fighting them. Talking to them. Crouching down next to a burning cart, murmuring, while the flames lean toward him and listen."
+],
+[
+"wex",
+"These ones are scared. Somebody threw them. Fire hates being thrown. It wants to be somewhere warm on purpose, like a stove. Then it's happy."
+],
+[
+"nar",
+"The cart fire sinks down. Goes small. Goes out. Wex pats the blackened wood like you'd pat a dog that's finally stopped barking."
+],
 [
 "nar",
 "That night, one of the fleet prisoners in Mom's laundry asks to speak to {N}. He's young. Iron. His arm is in one of Mom's slings, made from a Tuesday sheet. He talks in a whisper, with Lio putting it into Saltgate words."
@@ -824,11 +1043,70 @@
 "a8_lio",
 "...Nobody's told them. Nobody's told any of them."
 ],
+[
+"nar",
+"Mom puts a bowl of soup down in front of the young sailor. It's Oska, with the stitches on his forehead. He doesn't touch it. He's staring at Lio like Lio has just told him the sun is a lamp."
+],
+[
+"crowd",
+"My sister's on the Row. Kit. She's nine. They said if we lost, the Row would pay. I've been fighting for her for four days."
+],
+[
+"a8_lio",
+"Kit? Little? Hair like a broom? Bites?"
+],
+[
+"crowd",
+"...You know her?"
+],
+[
+"a8_lio",
+"She bit me on the dock. When we were leaving. Seren picked her up and carried her back to her mum. She's fine. She's better than fine. She was eating Seren's soup."
+],
+[
+"nar",
+"Oska puts his face in his hands. Then he picks up the spoon. Then he eats the whole bowl of Mom's soup without stopping, very fast, like he hasn't eaten in four days, which he hasn't."
+],
 {
 "set": {
 "a13_knows_crews": 1
 }
 },
+{
+"bg": "siegewall"
+},
+{
+"L": "me",
+"R": "penhallow"
+},
+[
+"nar",
+"Late, Penhallow finds {N} on the wall above the gate. He's walking it again. He's walked it every night of the siege. Thirty years, and he still checks every stone."
+],
+[
+"penhallow",
+"Your mother told me the story. The girl. Hetty. Who ran back for the lamp."
+],
+[
+"me",
+"She made it. We think."
+],
+[
+"penhallow",
+"I've been thinking about her. Running down the hill, while everyone else ran up. Somebody always has to run the wrong way. Toward the thing. That's what a wall is, really. Just a lot of people who decided to run the wrong way, all at once, and stayed there."
+],
+[
+"nar",
+"He puts his hand flat on the top of the gate. The big old gate, older than the wall, iron-banded, with the sea on the other side."
+],
+[
+"penhallow",
+"Good gate. I've always liked this gate. Doors are honest. They're either open or shut. Not like people."
+],
+[
+"think",
+"Remember this. I don't know why. Just remember it."
+],
 [
 "log",
 "Day three. Boarding towers. Grell's ward. Daws and forty net-menders fished boarders off the roofs."
@@ -859,6 +1137,40 @@
 "L": "me",
 "R": "penhallow"
 },
+{
+"bg": "city"
+},
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"{N} wakes at four. He doesn't know why. Dad is already up, sitting at the kitchen table in the dark with his boots on. They don't say anything. They just go out together into the cold and walk up Lamp Street toward the wall."
+],
+[
+"nar",
+"The city is quiet. Not asleep. Waiting. Every few houses, there's a lamp in a window. Not for light. For company. So the people on the wall can look back and see the city is still there."
+],
+[
+"a8_aran",
+"On the Row, before a bad shift, we used to walk the bottom terrace together. All of us. Nobody said why. You just wanted to see everybody's face once, before."
+],
+[
+"me",
+"Did it help?"
+],
+[
+"a8_aran",
+"...It helped afterwards. When you remembered you'd seen them."
+],
+[
+"nar",
+"At the top of Lamp Street, they stop and look back. The whole city, dark, with its little window lamps. Somewhere down there, Mom is boiling water and Pia is rolling bandages and Mrs Fenn is setting out her chair. Dad looks at it for a long time, like he's learning it by heart."
+],
+{
+"bg": "office"
+},
 [
 "nar",
 "Before dawn, Penhallow calls everyone into Calloway's office one last time. He stands at the front with his little book open. He reads out the orders in his flat voice, one at a time, like a shopping list."
@@ -881,6 +1193,26 @@
 ],
 [
 "nar",
+"Penhallow stops by Teo on the way out. Teo has Marrow's spear. He holds it like she used to, point down, butt on the floor."
+],
+[
+"penhallow",
+"Gate, with me, lad. She'd want you where the hitting is."
+],
+[
+"teo",
+"She'd want me where you are. She said you can't do sums without her."
+],
+[
+"nar",
+"Penhallow stops. Then he laughs. A short, rusty laugh, like a gate that hasn't been opened in a while. Nobody in the room has ever heard it before."
+],
+[
+"penhallow",
+"She was right. Gate. With me."
+],
+[
+"nar",
 "When everyone's gone, {N} sees him do something odd. He tears a page out of his book, folds it very small, and hands it to Calloway without a word. She puts it in her cardigan pocket. Neither of them says anything about it."
 ],
 [
@@ -896,6 +1228,32 @@
 {
 "L": "me",
 "R": "penhallow"
+},
+{
+"bg": "room"
+},
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia's bandage station is at the bottom of the gate tower. A table, a stool, a bucket, and a sign she's painted herself: BANDAGES. FREE. NO PUSHING. Mom made her add 'please'. It's squeezed in at the end, very small."
+],
+[
+"pia",
+"Penhallow came past. He checked my bandages. He said they were rolled wrong. Then he rolled one himself to show me. Then he said, 'Actually, yours are better.' And then he went."
+],
+[
+"me",
+"That doesn't sound like him."
+],
+[
+"pia",
+"I know. He was weird all morning. He said thank you to the gate on the way past. Like Mr Mosse does to lamps."
+],
+{
+"bg": "siegewall"
 },
 [
 "nar",
@@ -913,6 +1271,10 @@
 "penhallow",
 "Mine's the door. I'm good with doors."
 ],
+[
+"nar",
+"He says it lightly. He pats the gate as he passes it, the way you'd pat a horse. Then he goes and stands in front of it, feet wide, hands loose at his sides, looking out at the sea through the little iron grille like a man waiting for a bus he knows is coming."
+],
 {
 "if": "a12_pen_laugh",
 "then": [
@@ -926,6 +1288,57 @@
 "penhallow",
 "Go on. I've got a gate to hold. You said thank you yesterday. I heard. Go."
 ]
+]
+},
+{
+"choice": [
+{
+"t": "\"What happens after? When it's over?\"",
+"note": "You asked Penhallow what happens after. He said: you'll build something better than a wall. He'd like to see it.",
+"steps": [
+[
+"me",
+"When this is over. What happens to the wall?"
+],
+[
+"penhallow",
+"You'll build something better. I don't know what. Not a wall. Something that doesn't need two thousand dead people to hold it up. I'd like to see it. I'd like that very much."
+],
+[
+"me",
+"You will."
+],
+[
+"nar",
+"Penhallow doesn't answer that. He just looks at {N} for a moment, the way you'd look at a sum you've checked a hundred times and still get the same answer."
+]
+],
+"set": {
+"a13_pen_after": 1
+}
+},
+{
+"t": "\"Thank you. For everything.\"",
+"note": "You thanked Penhallow for everything. He told you to save it for afterwards.",
+"steps": [
+[
+"me",
+"Commander. Thank you. For the wall. For the Company. For everything."
+],
+[
+"penhallow",
+"Save it for afterwards, Vey. Thank-yous before a fight are bad luck. Everyone knows that."
+],
+[
+"me",
+"Is that true?"
+],
+[
+"penhallow",
+"No. I just like hearing it twice."
+]
+]
+}
 ]
 },
 [
@@ -1122,7 +1535,35 @@
 ],
 [
 "nar",
+"Corin is already climbing down off the wall. Not the stairs. The stones. Hand over hand, down the outside of the tower, the way you'd never climb in a hundred years unless you'd stopped thinking about anything. He drops the last ten feet into the rubble and doesn't feel it."
+],
+[
+"nar",
 "Nobody answers. Penhallow always answered. Even when he didn't want to. Even when it was just 'What, Vasse?' Even when it was just maths."
+],
+[
+"nar",
+"At the bottom of the gate tower, Pia's table is on its side. Bandages everywhere, rolling away down the street, white in the dust. Pia is standing in the middle of them, very still. She saw it. She saw all of it. Mom comes running down the street from the laundry, in her apron, and doesn't stop, and picks Pia up like she's five, and carries her away from the gate without a word."
+],
+[
+"nar",
+"Teo is already pulling at the stones. He doesn't say anything. He just pulls. One stone. Then another. His hands are bleeding. Moss grows over the rubble where he touches it, without him meaning it to, soft and green, like the stones are trying to be gentle."
+],
+[
+"nar",
+"Isolde stands on the wall above. Her stopwatch is in her hand. She clicks it. Then she clicks it again. Then she just stands there, holding it, not counting anything at all, for the first time in her life."
+],
+[
+"nar",
+"Out on the water, the fleet has gone quiet. Even the Takers. Forty ships, silent, as if the whole sea is holding its breath. On the flagship deck, Admiral Vask stands with his hat in his hand. Somebody has carried him back aboard. He doesn't give an order. He just stands there."
+],
+[
+"nar",
+"{N} kneels in the dust by the gate. Somewhere under there is a man who held a wall for thirty years and did the maths every night. In the dust in front of {N}'s knees, there's a hat. Penhallow's hat. Knocked off when the gate came down."
+],
+[
+"nar",
+"{N} picks it up. He brushes the dust off it, very carefully, the way Mom brushes Dad's coat. He doesn't put it down for the rest of the day."
 ],
 {
 "gain": {
@@ -1184,6 +1625,10 @@
 "calloway",
 "I'd like it noted that I'm not all right."
 ],
+[
+"nar",
+"Nobody says anything. Then Mrs Fenn, from the doorway, very quietly: 'Noted, dear.' And Calloway laughs, a horrible wet laugh, with her face in her hands, and that's somehow worse and better at the same time."
+],
 {
 "bg": "wall"
 },
@@ -1191,6 +1636,10 @@
 "L": "me",
 "R": "isolde"
 },
+[
+"nar",
+"Quill comes in while she's still crying. He doesn't say anything. He just takes off his own coat and puts it round her shoulders, over the cardigan, and sits down on the other chair, and waits. Mrs Fenn comes in after him with a pot of tea and three cups. Nobody drinks it. It's just nice to have it there."
+],
 [
 "nar",
 "On the wall, Isolde stands at the spot above the broken gate for an hour. Not moving. Her lips are moving. She's counting."
@@ -1203,10 +1652,18 @@
 "isolde",
 "He'd say I got the maths wrong. He'd be right. I don't care. I'm putting it on the plaque. Three million steps. Spelled out."
 ],
+[
+"nar",
+"She clicks the stopwatch. Then she doesn't stop it. She just lets it run, ticking, in her hand, while she stands there above the broken gate. {N} watches her for a long time. When she finally walks away, it's still running. She never stops it. Years later, it's still ticking, in a drawer in Isolde's house, wound every morning."
+],
 {
 "L": "me",
 "R": "corin"
 },
+[
+"nar",
+"Hanne is sitting further along with her notebook on her knees. She hasn't written anything all day. She keeps opening it, holding the pencil over the page, and closing it again. In the end, she writes one line, very small, and shows it to {N}. 'Penhallow. Gate. Day four.' Then underneath: 'He was right about the maths.'"
+],
 [
 "nar",
 "Corin hasn't spoken since the gate. He sits on the steps of the Old Court with Penhallow's coat folded on his knees. Somebody found it on a bollard by the gate, where he put it before the fight, neatly, like he was coming back for it."
@@ -1228,6 +1685,26 @@
 "L": "me",
 "R": "maren"
 },
+[
+"nar",
+"Teo goes and sits next to Corin on the steps. He doesn't say anything. After a long time, he takes out Marrow's book and opens it to a clean page and holds it out with the pencil."
+],
+[
+"teo",
+"Count the wall. With me. It helps."
+],
+[
+"corin",
+"Count what? Stones?"
+],
+[
+"teo",
+"People. Who's still here. It's a short list today. That's why it helps. You see it's not zero."
+],
+[
+"nar",
+"Corin looks at the book. Then he takes the pencil. His hand shakes so badly the first number is just a scribble. The second is a bit better. By the end of the tower, it's almost straight."
+],
 [
 "nar",
 "In the evening, the laundry is full of hurt people and very quiet. Mom is folding sheets. Not because they need folding. Because her hands need something to do."
@@ -1253,8 +1730,48 @@
 "Don't. Whatever you're thinking. I know that face. Your father had it the night before the boat."
 ],
 [
+"me",
+"I wasn't thinking anything."
+],
+[
+"maren",
+"You're thinking it was your fault. That you should have been at the gate. That if you'd been faster. Your father had that face for a week after every storm on the Saltgate. I know it better than my own."
+],
+[
+"maren",
+"It wasn't your fault. He chose. He was a grown man who did the maths. You don't get to take that away from him by making it yours."
+],
+[
+"nar",
+"{N} doesn't answer. He can't. Mom doesn't make him. She picks up the next sheet, and folds it, very neatly, the way she does when she's proud of someone and doesn't want to say. Then she gives it to him to fold. He folds it badly. She lets him."
+],
+{
+"L": "me",
+"R": "a2_mosse"
+},
+[
+"nar",
+"Mosse is in the yard, working on something by the light of the kitchen window. A lamp. A big one, brass, made out of old pieces. Bits of the broken Measuring lamps from the skip behind the Hall. Bits of Grell's lamps from the wall. He's fitting them together with wire and solder and very great care."
+],
+[
+"a2_mosse",
+"For the gate. When it's rebuilt. A lamp over it. For him. Made out of every lamp that ever took from this city. So they do one good thing, at least, before they're done."
+],
+[
+"me",
+"Will it work?"
+],
+[
+"a2_mosse",
+"It'll work. I'll light it with a match. Every night. He'd hate that. He'd say it's sentimental. He'd stand under it every night anyway, pretending to check the hinges."
+],
+[
 "nar",
 "Night. {N} is on the wall, looking at the fleet's lamps on the water. His hands are glowing without him asking. Brighter than they've ever been."
+],
+[
+"nar",
+"He's still holding Penhallow's hat. It's on his knee. He keeps turning it round and round by the brim, the way Penhallow did when he was thinking about something he didn't like."
 ],
 [
 "think",
@@ -1337,7 +1854,24 @@
 },
 {
 "if": "a13_wait",
-"then": [],
+"then": [
+[
+"nar",
+"So {N} waits. Dad waits with him. They sit on the wall all night, side by side, with the fleet's lamps out on the water like a second, angry set of stars."
+],
+[
+"a8_aran",
+"My first storm on the Saltgate, I wanted to run out on the rocks and pull a man out of the sea. Bram Hollis. The old lamp-man. He grabbed my belt and wouldn't let go. He said, 'If you go, then there's two of you in the water, and I've only got one belt.'"
+],
+[
+"me",
+"What happened to the man in the sea?"
+],
+[
+"a8_aran",
+"He got out on his own. Swam to the steps. Swore at us both for an hour. ...Sometimes the brave thing is waiting long enough to find out you weren't needed."
+]
+],
 "else": [
 {
 "bg": "docks"
@@ -1446,6 +1980,25 @@
 "They don't know Seren holds the Row. Nobody's told them."
 ],
 {
+"bg": "siegewall"
+},
+{
+"L": "me",
+"R": "a6_grell"
+},
+[
+"nar",
+"At dawn, there are people at the broken gate. Not soldiers. Builders. Grell, with his sleeves rolled up. Bran, with every tool he owns. Jory Daws, with his net-menders. The old iron man with the chain tools wrapped in sailcloth. They're clearing the rubble, one stone at a time, very carefully, because nobody knows yet exactly where under it Penhallow is."
+],
+[
+"a6_grell",
+"We'll rebuild it. The gate. Same stone. Same place. I'll pay. I've got a bit put by for the lamps. Seems better spent on a door."
+],
+[
+"bran",
+"I'm not charging for this. Don't write that down. Don't tell anyone. If anyone asks, it was seventy-thirty."
+],
+{
 "gain": {
 "gold": 2500,
 "xp": 8000
@@ -1489,6 +2042,26 @@
 "a8_lio",
 "'Tell Ma I'm alive.' 'Is the baby walking yet.' 'If I don't come back, the boots are for Tam.' They took them all. They never sent one."
 ],
+[
+"nar",
+"He reads more. He can't stop once he starts. 'Kit, don't bite people.' 'If I don't come back, the red boots are for Jem.' 'I don't want to do this. Nobody here wants to do this. Burn this letter.' 'Ma, I'm on a boat. It's very big. I'm scared of the sea. Don't tell the others.'"
+],
+[
+"nar",
+"Calloway turns away and looks out of her little window for a long time."
+],
+[
+"calloway",
+"Forty ships. I'd thought of them as forty ships. I'd like it noted that I was wrong about what I was fighting."
+],
+[
+"me",
+"What do we do with them? The letters?"
+],
+[
+"calloway",
+"We deliver them. Every one. When this is over. By hand, if we have to. Mrs Fenn will sort them. Quill will write the addresses. These people's mothers are going to get their letters, Mr Vey. I'd like that noted as the first thing this office does after a war."
+],
 {
 "if": "a13_knows_crews",
 "then": [
@@ -1507,6 +2080,14 @@
 [
 "a8_lio",
 "If they knew, half this fleet would turn round tonight. Maybe more."
+],
+[
+"nar",
+"{N} looks at the pile of letters. Hundreds of them. Every one written by somebody who thinks they're going to die on a wall they never wanted to attack, for a family they think is in danger. Every one of them, wrong."
+],
+[
+"think",
+"Senn decided for them. Orrel decided for them. Somebody always decides for them. Just once, somebody should just tell them the truth and let them choose."
 ],
 [
 "me",
@@ -1533,6 +2114,10 @@
 [
 "hanne",
 "The boat code. Every sailor from the First Shore knows it. If we flash the news from the tower, every ship sees it."
+],
+[
+"nar",
+"She's already pulling out the page from Year One. The old code. Saltmere's, two hundred years old, still the same on every fishing boat on both shores, because nobody ever thought to change it. Fishermen don't change things that work."
 ],
 [
 "corin",
@@ -1565,6 +2150,26 @@
 [
 "hanne",
 "She's faster than Corin. I didn't want to say. He's sensitive."
+],
+{
+"L": "me",
+"R": "pia"
+},
+{
+"L": "me",
+"R": "wex"
+},
+[
+"wex",
+"She can do it. I've seen her. She held two sparks steady in a wash tub for an hour while I talked about fishing. On purpose. To see if she'd get bored. She didn't."
+],
+[
+"me",
+"That's not the same as a tower. In a fight. With gold hunters."
+],
+[
+"wex",
+"No. It's harder. Nobody's trying to kill you in a wash tub, so there's nothing to keep you awake. She'll be fine, Vey. She's a Vey. You lot don't know how to put things down."
 ],
 {
 "L": "me",
@@ -1643,6 +2248,54 @@
 ]
 ]
 },
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"Corin watches her go up. He's sitting on the bottom step with his useless hands in his lap. He doesn't look jealous. He looks like someone watching a ship he built go out to sea."
+],
+[
+"corin",
+"She holds them like you do. Loose. Like she trusts them. I could never do that. I always held mine like they might run away."
+],
+[
+"me",
+"Maybe that's why yours shook."
+],
+[
+"corin",
+"...Maybe. Go up with her, Vey. Don't help. Just be there. That's what Penhallow did for me, my first night on the tower. He didn't help once. He just stood there."
+],
+{
+"L": "me",
+"R": "hanne"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"Before she goes up, Mom stops her on the stairs. She doesn't say no. She's past saying no. She just ties Pia's hair back with a bit of string from her apron pocket, tight, so it won't fall in her eyes, and buttons her coat right to the top."
+],
+[
+"maren",
+"Long and short. Not too fast. They're tired out there. Tired people read slowly."
+],
+[
+"pia",
+"How do you know?"
+],
+[
+"maren",
+"I read your father's letters for six years before he left. He wrote very slowly. I read them slower."
+],
+{
+"L": "me",
+"R": "pia"
+},
 [
 "nar",
 "Pia climbs to the top of the tower. She cups her hands. Two sparks. Held still. Then she starts. Long. Short. Short. Long."
@@ -1670,6 +2323,22 @@
 [
 "nar",
 "For a long minute, nothing. Then, from one of the ships, very faintly, a lamp flashes back three times. And on the deck, through Corin's telescope, {N} can see sailors. Singing. The slow song. The one about the boat."
+],
+[
+"hanne",
+"Another one. The Ballast. ...And the Grey Lark. And the Patience. They're all blinking back. Different lamps, same word. Over and over."
+],
+[
+"pia",
+"What word?"
+],
+[
+"hanne",
+"'HOME.' Just that. 'HOME.' From every ship that's answering. Like they've been waiting to say it for years and nobody ever asked."
+],
+[
+"nar",
+"Pia's sparks don't waver. But her face does. She keeps sending. Long, short, short, long. The singer says come home. Over and over, until her hands are red."
 ],
 [
 "nar",
@@ -1799,6 +2468,54 @@
 "a8_aran",
 "This is two nights now. I'm going to try to get to three."
 ],
+[
+"nar",
+"Mom comes up the last of the tower stairs, very slowly. She's been on them all night, three steps from the top, exactly where she said she'd be. She sits down next to Dad and Pia on the tower floor without a word and puts her hand on Pia's hair."
+],
+[
+"maren",
+"Rule one."
+],
+[
+"pia",
+"I came home."
+],
+[
+"maren",
+"You didn't go anywhere. That's even better. That's rule one and a half."
+],
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Later, when Dad's gone to find a blanket, Pia sits up. Her hands are red and blistered from the sparks. She looks at them like they're somebody else's."
+],
+[
+"pia",
+"I was so scared. The whole time. I thought I'd drop one. I thought, if I drop one, the whole message goes wrong, and they all die, because of me."
+],
+[
+"me",
+"But you didn't drop one."
+],
+[
+"pia",
+"I nearly did. Twice. I thought about the yard. About asking them nicely. Like you said. And they came back."
+],
+[
+"nar",
+"{N} takes her blistered hands and holds them very gently. Then he lets a tiny bit of light go into them. Warm. Not to heal them. He doesn't know how to heal. Just so they feel warm."
+],
+[
+"pia",
+"...Don't tell Mom I was scared."
+],
+[
+"me",
+"She knows. She was on the stairs the whole time. She heard every word."
+],
 {
 "gain": {
 "gold": 2540,
@@ -1841,6 +2558,22 @@
 ],
 [
 "nar",
+"From the wall, it looks like the sea is on fire. Some ships are burning. Some are signalling to each other with lamps, long and short, so fast Hanne can't keep up. Some are just drifting, sails down, while their crews stand on the decks, arguing."
+],
+[
+"hanne",
+"Fourteen ships have struck their sails. Nine are still fighting. The rest are... I don't know. I think they're voting."
+],
+[
+"me",
+"Voting?"
+],
+[
+"hanne",
+"Show of hands. On the deck. I can see it through the telescope. Iron sailors with their hands in the air. I don't think anyone on those ships has ever voted on anything in their whole lives."
+],
+[
+"nar",
 "Rhee is on the dock with his arm in a sling and a sword in the other hand. He's been waiting all night."
 ],
 [
@@ -1857,6 +2590,14 @@
 ],
 [
 "nar",
+"Lio grabs Rhee's good arm before he can go. He looks furious. He looks like he might cry. He doesn't do either. He just straightens the Envoy's collar, which is crooked, and steps back."
+],
+[
+"a8_lio",
+"Come back. I'm not interpreting for anyone else. They all talk too fast."
+],
+[
+"nar",
 "He goes aboard the Steady up a rope ladder, one-armed, badly, with Lio pushing from below. At the top, a crew of iron sailors are standing round a gold officer who's lying on the deck with his sword gone. They see Rhee. They know him. Every single one."
 ],
 [
@@ -1869,11 +2610,23 @@
 ],
 [
 "nar",
+"Nobody moves. Fifty iron sailors on the deck of the Steady, looking at the Envoy who used to walk past them every day without seeing them. A brass man with one arm, wet through, with blood on his sling."
+],
+[
+"nar",
+"Then an old woman at the back pushes through. She's carrying a loaf of white bread under her arm. Officer's bread. Brass bread. Nobody on the lower deck is allowed it."
+],
+[
+"nar",
 "The iron sailors look at each other. Then one of them, an old woman with a missing finger and a face like a walnut, steps forward and spits on her palm and holds it out."
 ],
 [
 "crowd",
 "Singer's boy. Told you it'd be you."
+],
+[
+"nar",
+"It's the old woman with the missing finger. The one from the bread line on the docks, months ago, who first called him the singer's boy. She's got a loaf under one arm and a belaying pin in the other hand, and she looks like she knows how to use both."
 ],
 {
 "music": "battle"
@@ -1937,7 +2690,39 @@
 ],
 [
 "nar",
+"A gold officer backs into {N} on the deck of the Steady with his sword up. He's young. Twenty. His gold weight is swinging on its chain and he's terrified. Behind him, iron sailors he's commanded for three years are coming toward him with belaying pins."
+],
+[
+"crowd",
+"Stay back! I'm GOLD! You can't touch gold!"
+],
+[
+"nar",
+"{N} doesn't touch him. He just stands there. The officer looks at him. At the iron crew. At his own sword. Then, very slowly, he lowers it, and takes off his weight, and holds it out to the nearest iron sailor, like he's paying a bill."
+],
+[
+"crowd",
+"...I don't want it. I don't know what I want. I'm sorry. I don't know how to be anything else."
+],
+[
+"me",
+"Nobody does at first. You find out."
+],
+[
+"nar",
 "Gold officers fight like they're defending a house that's on fire. The iron fight like people who just heard their kids are safe. It's not even close."
+],
+[
+"nar",
+"By mid-morning, half of them have run out of reasons. They stand on their decks with their swords half up, surrounded by the crews they've shouted at for years, and the crews aren't shouting back. They're just waiting. Waiting is much harder to fight than shouting."
+],
+[
+"nar",
+"On the deck of a grey ship called the Ballast, an iron sailor stops fighting halfway through a swing. He's staring at the Saltgate wall, at a boy with stitches on his forehead, waving both arms from the top of the third tower. Oska. Waving like a madman."
+],
+[
+"nar",
+"The sailor drops his sword. He runs to the rail. They shout at each other across the water, two iron boys, the same name over and over. Kit. Kit's fine. Kit's fine. Seren's got her. The sailor sits down on the deck and laughs and laughs, and the gold officer next to him doesn't know what to do, so he sits down too."
 ],
 [
 "nar",
@@ -2052,6 +2837,30 @@
 ]
 },
 {
+"L": "me",
+"R": "a13_vask"
+},
+[
+"a13_vask",
+"You want to know about her. Orrel. Everyone does."
+],
+[
+"me",
+"Is she coming?"
+],
+[
+"a13_vask",
+"She never comes. She sends. Forty ships, and she sent them like you'd send a letter. Then she went back to her window. I've served her twenty years, boy. I've seen her face change once. When the girl, Seren, said no to her. That's the only time."
+],
+[
+"a13_vask",
+"She doesn't want your wall. She never did. I just worked that out. I've had a lot of time to think, sitting on this rope."
+],
+{
+"L": "me",
+"R": "a8_rhee"
+},
+{
 "gain": {
 "gold": 2580,
 "xp": 8200
@@ -2080,6 +2889,49 @@
 [
 "a8_rhee",
 "...Now I'm a man eating bread. It's very good bread."
+],
+[
+"nar",
+"The old woman watches him eat it. Then she nods, like a cook who's seen a plate come back clean. She goes back down below. She doesn't say anything. She doesn't need to. On the Steady, everyone knows what it means when iron gives brass its bread."
+],
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"a8_lio",
+"Rhee. You've got bread on your face."
+],
+[
+"a8_rhee",
+"Leave it. I've earned it. I'm going to walk around with bread on my face for a week."
+],
+[
+"nar",
+"Lio laughs. Rhee doesn't. But he leaves the crumbs where they are. All afternoon, on the deck of the Steady, iron sailors come up to shake his one good hand, and every single one of them notices the bread, and none of them says anything, and it might be the best afternoon of Kaspar Rhee's life."
+],
+{
+"bg": "blackship"
+},
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"nar",
+"As the sun goes down, on every ship with a grey sail lowered, the iron crews start to sing. The Ninth Chain song. The new verse, the one somebody made up on the flats. The chain comes out, the boat goes home. It goes from ship to ship across the water, all twenty-six of them, until the whole bay is humming."
+],
+[
+"a8_lio",
+"On the Row, they'll hear about this in a week. Twenty-six ships singing the new verse. Seren's going to be impossible. She'll say she knew all along."
+],
+[
+"me",
+"Did she?"
+],
+[
+"a8_lio",
+"No. But she'll say it. Gold always says it knew."
 ],
 [
 "log",
@@ -2120,8 +2972,16 @@
 "No Takers. No chains in our water. Ships go home with whoever wants to go. Whoever wants to stay, stays. Invited."
 ],
 [
+"nar",
+"He reads it out loud, slowly, in his careful handwriting, and everyone on the deck listens. Iron sailors. Gold officers with their weights off. Calloway with her pen. When he gets to the end, there's a long silence. Then someone at the back, an iron woman, says: 'Read it again.' So he does."
+],
+[
 "a8_lio",
 "That last word took four hours. It was worth it."
+],
+[
+"nar",
+"Calloway signs for the Saltgate, in her best handwriting, with her own pen, the one she's leaving to Hanne. Grell signs for the council, very slowly, like a man signing a cheque he's happy to pay. Rhee signs for the First Shore, though he says he's not sure anyone gave him the right to. Lio signs underneath, very small: 'Interpreter. Witness. No weight.'"
 ],
 {
 "music": "tense"
@@ -2256,6 +3116,56 @@
 "L": "me",
 "R": "corin"
 },
+{
+"bg": "siegewall"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"In the afternoon, they find him. Under the gate. Teo finds him. Teo has been pulling stones for two days without stopping, and when he finds him, he doesn't shout. He just sits down in the rubble and puts his hand on Penhallow's shoulder, the way Penhallow put his hand on Teo's at the gate, and waits for someone to come."
+],
+[
+"nar",
+"Penhallow's face is calm. His back is still straight. His hands are still flat, the way they were on the gate. Whatever the maths said at the end, it looks like he got the answer he wanted."
+],
+{
+"bg": "office"
+},
+{
+"L": "me",
+"R": "a13_vask"
+},
+[
+"nar",
+"Before the goodbye, {N} goes down to the Watch cells. Admiral Vask is in the same cell Corvo had. Same bench. Same jug. He's sitting very straight, like he's still on a quarterdeck."
+],
+[
+"a13_vask",
+"Come to look at the admiral in the box?"
+],
+[
+"me",
+"He held the gate. Penhallow. Until everyone was out. Then he let go."
+],
+[
+"nar",
+"Vask is quiet for a long time. Then he takes off his gold weight and puts it on the bench beside him."
+],
+[
+"a13_vask",
+"I saw. From the deck. I've served thirty years and I've never seen a man do that. Hold, and hold, and then let go on purpose. Not because he lost. Because he'd finished. ...I'd like to be at the goodbye. If that's allowed. I'll stand at the back. In irons, if you want."
+],
+[
+"me",
+"No irons. Back row."
+],
+[
+"nar",
+"And Vask stands in the back row that night, without his weight, with his hat in his hands, and nobody says a word to him, and nobody asks him to leave."
+],
 [
 "nar",
 "That night, they say goodbye to Penhallow on the wall. The whole city comes. The iron too. The sailors from the fleet, standing at the back with their hats off."
@@ -2288,12 +3198,54 @@
 "And inside the stone, two thousand Saltmere lights shine back. The whole Saltgate glows, end to end, a mile of it, without anyone pouring."
 ],
 [
+"nar",
+"Oska, from Mom's laundry, is in the crowd with stitches still in his forehead and a spark in his cupped hands. Lio taught him this afternoon. He's never held light on purpose before. It shakes. He keeps it lit anyway. Behind him, iron sailors from twenty-six ships stand on the wall of the city they came to take, holding lamps."
+],
+[
 "corin",
 "Better than I ever did."
 ],
 {
 "L": "me",
 "R": "calloway"
+},
+[
+"nar",
+"Then it's {N}'s turn to speak. Everyone's looking at him. He's holding Penhallow's hat. He hasn't put it down for four days."
+],
+{
+"choice": [
+{
+"t": "Tell them about the maths.",
+"note": "At Penhallow's goodbye, you told everyone he did the maths every night, and every night the answer was: stay.",
+"steps": [
+[
+"me",
+"He did the maths. Every night. For thirty years. How many on the wall. How many ships. How long we'd hold. He told me once he didn't like the maths. But he did it anyway. Every night. And every night, the answer was the same. Stay."
+]
+]
+},
+{
+"t": "Tell them about the gate.",
+"note": "At Penhallow's goodbye, you told everyone what he said about doors: they're honest.",
+"steps": [
+[
+"me",
+"He said doors are honest. They're either open or shut. Not like people. He was wrong about that. He was a person, and he was honest. He was shut to the sea and open to everyone else. For thirty years."
+]
+]
+},
+{
+"t": "Say nothing. Put on his hat.",
+"note": "You said nothing at Penhallow's goodbye. You put on his hat. It didn't fit. Nobody minded.",
+"steps": [
+[
+"nar",
+"{N} doesn't say anything. He can't find words big enough. So he puts on the hat. It's too big. It comes down over his ears. Nobody laughs. Isolde nods, once, like that was the right number."
+]
+]
+}
+]
 },
 [
 "calloway",
@@ -2310,6 +3262,18 @@
 [
 "calloway",
 "In very small handwriting."
+],
+[
+"nar",
+"Corin stands there in Penhallow's coat with everybody looking at him. His hands are shaking again. He looks at them. Then he puts them behind his back, the way Penhallow used to stand, and lifts his chin."
+],
+[
+"corin",
+"...First order. Everybody goes home. Everybody sleeps. Nobody stands on this wall tonight except me and whoever can't sleep anyway. That's an order. I'll do the maths tomorrow."
+],
+[
+"nar",
+"Nobody moves. Then Isolde laughs, once, sharp, and wipes her eyes, and starts to walk down the steps. Then the rest follow. Corin stands at the top of the third tower in a coat that's too big, watching them all go home safe. Exactly the way Penhallow did."
 ],
 [
 "nar",
@@ -2354,6 +3318,14 @@
 ],
 [
 "nar",
+"Isolde stays too, a little way off. She's got the stopwatch in her hand. At midnight exactly, she clicks it, and holds it up, so the whole wall can hear. Then she clicks it again. One minute. Sixty seconds. For thirty years."
+],
+[
+"isolde",
+"That's it. That's all I'll count tonight. One minute. He'd say it was a waste of time. He'd be wrong. I'm writing that down."
+],
+[
+"nar",
 "At midnight, Varga is still in Vask's cabin with her gloves off. She's reading every order he was given. Then she comes out, fast."
 ],
 [
@@ -2375,6 +3347,14 @@
 [
 "think",
 "Keep the boy on the wall."
+],
+[
+"think",
+"Keep the boy on the wall. She knew I'd stay. She knew I'd hold. She knew exactly what I'd do. She always does."
+],
+[
+"think",
+"Penhallow did the maths every night. Orrel did it once, a long time ago, and just waited for it to come out right."
 ],
 [
 "nar",

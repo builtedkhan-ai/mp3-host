@@ -1500,13 +1500,22 @@ function drawGrowth(){
   for(const o of pos)if(o.dz<0)drawMote(o);
   // Ren: painted portrait, rising out of the dark, rim-lit
   const o=hasPort('me')?portImg('me'):null;const ra2=clamp((t-.3)/1.3,0,1);
-  if(o){g.save();g.translate(bx,bot+rise);g.scale(push,push);
-    g.globalCompositeOperation='lighter';const sil=grSil(o,col);g.globalAlpha=ra2*(lit?.16:.1);for(let k=0;k<8;k++){const a=k/8*6.283,r=k%2?3:6;g.drawImage(sil,-sz/2+Math.cos(a)*r,-sz+Math.sin(a)*r-2,sz,sz)}
-    g.globalCompositeOperation='source-over';g.globalAlpha=ra2;g.drawImage(o.c,-sz/2,-sz,sz,sz);
-    // shadow from below fading him into the dark, and a cold light on him once lit
+  if(o){const ps=grPose(t,ign,lit);g.save();g.translate(bx+ps.jx,bot+rise+ps.jy);g.scale(push*ps.sx,push*ps.sy);
+    g.globalCompositeOperation='lighter';const sil=grSil(o,col);g.globalAlpha=ra2*(lit?.16:.1)*(1+ps.hurt*2);for(let k=0;k<8;k++){const a=k/8*6.283,r=k%2?3:6;grStrips(sil,sz,ps,Math.cos(a)*r,Math.sin(a)*r-2)}
+    g.globalCompositeOperation='source-over';g.globalAlpha=ra2;grStrips(o.c,sz,ps,0,0);
+    // strain: he is darker and redder while the power hurts, then light floods him
+    if(ps.hurt>0){g.globalAlpha=ps.hurt*.45;grStrips(grSil(o,'#06080c'),sz,ps,0,0);g.globalCompositeOperation='lighter';g.globalAlpha=ps.hurt*.12*(.6+.4*Math.sin(T*13));grStrips(grSil(o,'#ff6a3a'),sz,ps,0,0);g.globalCompositeOperation='source-over'}
     const sg=g.createLinearGradient(0,-sz*.35,0,0);sg.addColorStop(0,'rgba(2,3,6,0)');sg.addColorStop(1,'rgba(2,3,6,.95)');g.globalAlpha=1;g.fillStyle=sg;g.fillRect(-sz/2,-sz*.35,sz,sz*.36);
-    if(lit){g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,.35-ign*.9);g.drawImage(sil,-sz/2,-sz,sz,sz);g.globalCompositeOperation='source-over'}
-    g.globalAlpha=1;g.restore()}
+    if(lit){g.globalCompositeOperation='lighter';g.globalAlpha=Math.max(0,.35-ign*.9);grStrips(sil,sz,ps,0,0);g.globalCompositeOperation='source-over'}
+    // eyes catch the light when the power takes hold
+    if(lit){const ea=ign<.15?ign/.15:Math.max(.35,1-(ign-.15)*.9);g.globalCompositeOperation='lighter';
+      for(const [nx,ny] of [[.403,.392],[.559,.392]]){const w=Math.pow(1-ny,1.4),ex=(nx-.5)*sz+ps.lean*w*sz,ey=-sz+ny*sz+ps.drop*w*sz;g.globalAlpha=ea;g.drawImage(gl,ex-sz*.05,ey-sz*.05,sz*.1,sz*.1);grTx('star_08','#ffffff',ex,ey,sz*.09*(1+.15*Math.sin(T*8)),T,ea*.8)}
+      g.globalCompositeOperation='source-over'}
+    g.globalAlpha=1;
+    // surprise: little shock lines pop around his head
+    if(lit&&ign>.3&&ign<1.3){const q=(ign-.3)/1,al=Math.sin(q*3.14),hx0=ps.lean*.6*sz,hy0=-sz*.78+ps.drop*.6*sz;g.strokeStyle=`rgba(255,255,255,${al*.9})`;g.lineCap='round';g.lineWidth=Math.max(2,sz*.008);
+      for(const sd of [-1,1])for(let k=0;k<3;k++){const a=(sd<0?3.1416:0)+sd*(-.55+k*.42)*-1,r1=sz*(.27+.03*q),r2=r1+sz*(.06+.03*Math.sin(q*3.14));g.beginPath();g.moveTo(hx0+Math.cos(a)*r1,hy0+Math.sin(a)*r1*.9);g.lineTo(hx0+Math.cos(a)*r2,hy0+Math.sin(a)*r2*.9);g.stroke()}g.lineCap='butt'}
+    g.restore()}
   else{const hs=sz/130;drawStill('me',bx,bot-sz*.05,hs,3,{an:'cast',fr:5})}
   for(const o of pos)if(o.dz>=0)drawMote(o);
   g.globalCompositeOperation='lighter';
@@ -1531,6 +1540,28 @@ function drawGrowth(){
   if(lit)grText(ign,land,col,rgb,bx,sz);
   $('tapc').style.opacity=GR.ready?1:0;
 }
+/* Ren's body language on the growth screen. The painting is drawn in thin rows that bend (top rows move most),
+   so his head and shoulders can hunch, shake, snap back and do a double-take while the bottom stays put. */
+function grPose(t,ign,lit){let drop=0,lean=0,sx=1,sy=1,jx=0,jy=0,hurt=0;
+  if(!lit){const k=clamp((t-.4)/1.6,0,1);hurt=k*.9;
+    drop=.045*k+.012*Math.sin(T*2.6)*k;lean=.018*Math.sin(t*1.7)*k;sy=1-.012*k-.006*Math.sin(T*2.6)*k;sx=1+.006*k;
+    const tr=(.002+.01*k*k);jx=(Math.random()-.5)*tr*900;jy=(Math.random()-.5)*tr*300;
+    for(const f of [1.15,1.55,1.85]){const d=t-f;if(d>0&&d<.18){const e=Math.sin(d/.18*3.14);drop+=.025*e;lean+=(f===1.55?-.02:.02)*e}}}
+  else{const e=ign;hurt=Math.max(0,.9-e*5);
+    // snap upright and back (spring), then a double-take, then calm breathing
+    const sp=Math.exp(-e*4)*Math.cos(e*11);drop=-.05*sp-.02*Math.exp(-e*1.5);sy=1+.03*Math.exp(-e*3);sx=1-.01*Math.exp(-e*3);
+    if(e>.45&&e<1.5){const q=(e-.45)/1.05;lean=.022*Math.sin(q*6.283*1.5)*(1-q)}
+    drop+=.006*Math.sin(T*1.6)*Math.min(1,e);
+    if(e<.25){jx=(Math.random()-.5)*12*(1-e/.25);jy=(Math.random()-.5)*6*(1-e/.25)}}
+  return {drop,lean,sx,sy,jx,jy,hurt}}
+const GRB={};
+function grStrips(img,sz,ps,ox,oy){const N=40,iw=img.width,ih=img.height,pad=Math.ceil(sz*.12),S=Math.ceil(sz)+pad*2;
+  // bend into an offscreen canvas at full alpha (no seams), then draw it once with the caller's alpha/blend
+  let c=GRB[img.width+'_'+(img._k||(img._k=Math.random()))];if(!c){c=document.createElement('canvas');GRB[img.width+'_'+img._k]=c}
+  if(c.width!==S){c.width=c.height=S}const x=c.getContext('2d');x.clearRect(0,0,S,S);
+  for(let i=N-1;i>=0;i--){const v=i/N,w=Math.pow(1-v,1.4),dx=ps.lean*w*sz,dy=ps.drop*w*sz,y0=Math.round(pad+v*sz+dy),y1=Math.round(pad+(i+1)/N*sz+dy);
+    x.drawImage(img,0,ih*v,iw,ih/N,Math.round(pad+dx),y0,Math.ceil(sz),Math.max(1,y1-y0)+2)}
+  g.drawImage(c,-sz/2-pad+ox,-sz-pad+oy)}
 function grText(e,land,col,rgb,bx,sz){
   const tx=land?W*.7:W/2,mw=land?Math.min(W*.5,480):Math.min(W*.88,500);const sk=SPL().find(s=>s.tier===GR.tier);
   const ts=Math.min(36,(land?W*.52:W)*.08);g.font=`600 ${ts}px "Barlow Condensed",sans-serif`;const tl=grLines(GROWTH[GR.tier]||'',mw);

@@ -101,15 +101,18 @@ window.addEventListener('pagehide',()=>{if(P){cloudT=0;save()}});
     if(mode==='title')toTitle();else if(!P||(P.at||0)<(remote.at||0))toast('A newer save was found. Open the title screen to load it.');
   }else if(loc&&!(snap.metadata&&snap.metadata.fromCache&&!snap.exists))pushCloud();
 }catch(e){cloudState='error';console.warn('cloud',e)}})();
-const need=lv=>40+lv*30+lv*lv*4;
-const MAXLV=50;
+/* level cap 100 (was 50). Past 50 each level costs a little more, so level 100 lands near the end of the story. */
+const need=lv=>{const b=40+lv*30+lv*lv*4;return lv<50?b:Math.round(b*(1+(lv-50)*.015))};
+const MAXLV=100;
+/* story chapters past 36 need a higher level, rising to 100 near chapter 98 */
+const chReq=c=>{const i=CHAP.indexOf(c),r=(c&&c.req)||1;return i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
 let GBc=null,GBp=null;const NOG={atk:0,hp:0,crit:0,cdr:0,gold:0,xp:0,regen:0,boss:0};
-const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):NOG;return GBc};
+const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):Object.assign({},NOG);rnApply(GBc);return GBc};
 function gearDirty(){GBc=null}
 const maxHp=()=>Math.round((80+P.lv*12+P.tier*20+ARM[P.a].h+GB().hp)*(1+GB().mhp/100)*rnMul());
 const atk=()=>Math.round((8+P.lv*1.6+P.tier*2+WEAP[P.w].a+GB().atk)*(P.flags&&P.flags.drills?1.05:1)*rnMul());
 const skLv=id=>P.sk[id]||1;
-function gainXP(n){const ups=[];P.xp+=Math.round(n);while(P.lv<MAXLV&&P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;P.sp++;ups.push(P.lv)}if(ups.length)hk('lvup',ups);if(P.lv>=MAXLV){while(P.xp>=rnNeed()){P.xp-=rnNeed();P.rn=(P.rn||0)+1;gearDirty()}}return ups}
+function gainXP(n){const ups=[];P.xp+=Math.round(n);while(P.lv<MAXLV&&P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;P.sp++;ups.push(P.lv)}if(ups.length)hk('lvup',ups);if(P.lv>=MAXLV){let r=0;while(P.xp>=rnNeed()){P.xp-=rnNeed();P.rn=(P.rn||0)+1;r++;gearDirty()}if(r){au.sfx('rankup');setTimeout(()=>toast(fmt(DT.rnUp,{n:P.rn})),ups.length?1600:200)}}return ups}
 const flag=c=>{c=String(c||'');if(c.includes('&'))return c.split('&').every(flag);const m=c.match(/^(\w+)(>=|<)(\d+)$/);if(m){const v=+(P.flags&&P.flags[m[1]])||0;return m[2]==='>='?v>=+m[3]:v<+m[3]}const neg=c[0]==='!';const k=neg?c.slice(1):c;const v=k.slice(0,4)==='kit_'?P.kit===k.slice(4):!!(P.flags&&P.flags[k]);return neg?!v:v};
 const addFlags=a=>{if(!a)return;P.flags=P.flags||{};for(const k in a)P.flags[k]=(+P.flags[k]||0)+a[k]};
 
@@ -165,13 +168,13 @@ function refreshHub(){bagDot();
   $('hTitle').textContent=(P.rn?fmt(DT.rn,{n:P.rn})+' · ':'')+(P.rk?rkWord(P.rk)+' on file · Projectile · '+RKD[rkIdx(P.rk)]+(P.titles.length?' · Ring-name "'+P.titles[P.titles.length-1]+'"':''):P.titles.length?'E-minus on paper · Ring-name "'+P.titles[P.titles.length-1]+'"':'E-minus · Projectile · Negligible');
   {const n=bReady();$('btDot').innerHTML=n?'<span class="dot">'+n+'</span>':'';$('mDepth').classList.toggle('lock',!dOpen());$('mUber').classList.toggle('lock',!P||P.lv<30)}
   $('hLv').textContent=P.lv;$('hHp').textContent=maxHp();$('hAtk').textContent=atk();$('hGold').textContent=P.gold;
-  $('hXp').style.width=(P.lv>=MAXLV?100:P.xp/need(P.lv)*100)+'%';
-  $('spDot').innerHTML=P.sp>0?'<span class="dot">'+P.sp+'</span>':'';
+  $('hXp').style.width=Math.min(100,P.xp/(P.lv>=MAXLV?rnNeed():need(P.lv))*100)+'%';$('hXp').classList.toggle('rn',P.lv>=MAXLV);
+  {const n=P.sp+rnFree();$('spDot').innerHTML=n>0?'<span class="dot">'+n+'</span>':''}
   {let m=$('mMyth');const want=!(P.flags&&P.flags.mythT)&&!!(ASC.loot&&ASC.loot.BOX.myth);if(want&&!m){m=document.createElement('button');m.id='mMyth';m.className='btn wide';m.style.cssText='border-color:#ff4f7b;color:#ff4f7b;font-weight:700';m.textContent=ADX.mythT+' · '+ADX.mythC;m.addEventListener('click',()=>{au.sfx('ui');mythOffer()});$('mStory').before(m)}if(m)m.classList.toggle('hide',!want)}
   const c=CHAP[P.ch];
   if(c){const cp=P.cp&&P.cp.ch===P.ch&&P.cp.pc>0;
     $('msT').textContent=(cp?'Continue · ':'')+'Chapter '+chNum(c)+': '+c.title;
-    $('msS').textContent=P.lv>=(c.req||1)?(cp?'Picks up where you left off.':(c.blurb||'')):'Needs level '+c.req+'. Take work from the job board.'}
+    $('msS').textContent=P.lv>=chReq(c)?(cp?'Picks up where you left off.':(c.blurb||'')):'Needs level '+chReq(c)+'. Take work from the job board.'}
   else{$('msT').textContent=CHAP.length?'The end, for now':'No story loaded';$('msS').textContent='Replay chapters, take jobs, or fight in the Pit.'}
   hk('hub');
 }
@@ -180,14 +183,14 @@ const jobOpen=j=>P.ch>=(minChForPart[j._part]||0);
 const pitMinCh=p=>p.minCh!=null?p.minCh:({p1:6,p2:8,p3:20}[p.id]!=null?{p1:6,p2:8,p3:20}[p.id]:6);
 $('mStory').addEventListener('click',()=>{au.sfx('ui');
   const c=CHAP[P.ch];
-  if(c&&P.lv>=(c.req||1)){startChapter(P.ch,true);return}
+  if(c&&P.lv>=chReq(c)){startChapter(P.ch,true);return}
   openChapters();
 });
 function openChapters(){
   let lastAct=0;
-  const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&P.lv<(c.req||1));
+  const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&P.lv<chReq(c));
     const head=c.act&&c.act!==lastAct?`<div class="sec">${esc(ACTS[c.act]||('Act '+c.act))}</div>`:'';lastAct=c.act||lastAct;
-    return head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chNum(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&P.lv<(c.req||1)?' · Needs level '+c.req:''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
+    return head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chNum(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&P.lv<chReq(c)?' · Needs level '+chReq(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
   sheet('Chapters',(hk('chHead')||'')+(rows||'<p>No story found.</p>'),b=>{b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startChapter(+x.dataset.c,true)}));hk('chBind',b)});
 }
 $('mJobs').addEventListener('click',()=>{au.sfx('ui');
@@ -367,10 +370,10 @@ function openNotebook(){
   return `<div class="real" style="margin-top:8px"><b>Attention: ${lv}</b><div class="note" style="margin-top:4px">${h?`Watchers notice you ${Math.round(Math.min(5,h)*20)}% faster.`:'Nobody is looking closely. Yet.'}${tr.length?`<br>Who knows, and keeps it: ${esc(tr.join(', '))}.`:''}${dt.length?`<br>Who suspects you lied: ${esc(dt.join(', '))}.`:''}${f.drills?'<br>Isolde\'s drills: +5% attack.':''}</div></div>`})()}
   <div class="sec">Things I can do · ${P.sp} point${P.sp===1?'':'s'} to spend</div>
   <p style="color:var(--dim);font-size:14px;margin:-4px 0 8px">One point per level. Each point: +20% power, shorter wait.</p>`+
-  sk.map(s=>{const un=P.tier>=s.tier,l=skLv(s.id);return `<div class="card ${un?'':'lock'}"><div class="tx"><b>${un?esc(s.name):'???'} ${un?'<span class="tagp">'+l+'/5</span>':''}</b><small>${un?esc(s.desc||''):'Not yet.'}</small></div>${un&&l<5?`<button class="btn p" data-s="${s.id}" ${P.sp<1?'disabled':''}>+1</button>`:''}</div>`}).join('')+
+  sk.map(s=>{const un=P.tier>=s.tier,l=skLv(s.id);return `<div class="card ${un?'':'lock'}"><div class="tx"><b>${un?esc(s.name):'???'} ${un?'<span class="tagp">'+l+'/5</span>':''}</b><small>${un?esc(s.desc||''):'Not yet.'}</small></div>${un&&l<5?`<button class="btn p" data-s="${s.id}" ${P.sp<1?'disabled':''}>+1</button>`:''}</div>`}).join('')+rnHtml()+
   `<div class="sec">Who knows</div>${knows.length?knows.map(n=>`<div class="note">${esc(n)}</div>`).join(''):'<div class="note">Nobody.</div>'}
   <div class="sec">Entries</div>${logs.length?logs.map(l=>`<div class="note">${esc(fillN(l))}</div>`).join(''):'<div class="note">Nothing written yet.</div>'}`,
-  b=>{b.querySelectorAll('[data-s]').forEach(x=>x.addEventListener('click',()=>{if(P.sp<1)return;P.sp--;P.sk[x.dataset.s]=skLv(x.dataset.s)+1;au.sfx('select');save();refreshHub();openNotebook()}));const w=b.querySelector('#nbWatch');if(w)w.addEventListener('click',()=>{au.sfx('ui');closeSheet();startCine(P.flags.c1_show?cineShow():CINE.measure,()=>toHub())})});
+  b=>{rnBind(b,()=>{const sc=b.scrollTop;openNotebook();const nb=$('shB');if(nb)nb.scrollTop=sc});b.querySelectorAll('[data-s]').forEach(x=>x.addEventListener('click',()=>{if(P.sp<1)return;P.sp--;P.sk[x.dataset.s]=skLv(x.dataset.s)+1;au.sfx('select');save();refreshHub();openNotebook()}));const w=b.querySelector('#nbWatch');if(w)w.addEventListener('click',()=>{au.sfx('ui');closeSheet();startCine(P.flags.c1_show?cineShow():CINE.measure,()=>toHub())})});
 }
 $('mNote').addEventListener('click',()=>{au.sfx('ui');openNotebook()});
 $('mSet').addEventListener('click',()=>{au.sfx('ui');openSettings()});
@@ -1276,7 +1279,7 @@ function wrapText(t,x,y,mw,lh){const words=String(t).split(' ');let line='',yy=y
 function startChapter(i,resume){
   const c=CHAP[i];if(!c){toHub();return}
   if(i>P.ch){toHub();return}
-  if(i===P.ch&&P.lv<(c.req||1)){toHub('Needs level '+c.req+'. Take jobs from the board.');return}
+  if(i===P.ch&&P.lv<chReq(c)){toHub('Needs level '+chReq(c)+'. Take jobs from the board.');return}
   const cur=i===P.ch;const cp=cur&&resume&&P.cp&&P.cp.ch===i?P.cp:null;hk('chStart',i,cur,!!cp);
   playScript(c.steps,{kind:'story',chap:i,start:cp?cp.pc:0,bg:cp?cp.bg:'room',L:cp?cp.L:null,R:cp?cp.R:null,music:cp&&cp.music||'story',done:()=>{
     const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chNum(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
@@ -2289,7 +2292,7 @@ function drawTitle(){tryDraw(()=>art.bg('title',g,W,H,T,{}))}
 
 /* ================= ENDGAME: the Depths, Bounties, the Open Tally, Renown =================
    Long-term play. The Depths is an endless descent with risk you choose; bounties refresh daily;
-   the Open Tally is a weekly gauntlet; Renown keeps growing after level 50. */
+   the Open Tally is a weekly gauntlet; Renown keeps growing after level 100. */
 /*STX*/const STX={smT:'Smooth mode',smD:'Less detail and fewer sparks, so fights stay smooth on older or busy phones.',auto:'Detail lowered so the fight runs smoothly. Smooth mode is in Settings.',
   scT:'Save code',scD:'Move your progress to another copy of the game, like the Home Screen app.',scCopy:'Copy',scLoad:'Load',
   scCopyN:'This code is your whole save. Copy it, open the other copy of the game, go to Settings, Save code, Load, and paste it.',
@@ -2325,7 +2328,7 @@ function drawTitle(){tryDraw(()=>art.bg('title',g,W,H,T,{}))}
  bk_job:'Finish {g} jobs',bk_cache:'Open {g} caches',bk_coin:'Earn {g} coin from fights',bk_crit:'Land {g} critical hits',bk_skill:'Use skills {g} times',
  tName:'The Open Tally · week of {n}',tBlurb:'A new card every week. Five bouts, no rest between rounds that matters. Purse, a Reliquary cache, and a name the crowd will shout.',
  tIntro:'The caller reads the card twice, because nobody believes it the first time.',tTitle:'Open Tally champion',tEnter:'Enter',
- rn:'Renown {n}',rnNote:'Past level 50, experience turns into Renown. Each point: +1% attack and health.',
+ rn:'Renown {n}',rnNote:'Past level 100, experience turns into Renown. Each Renown gives +0.5% attack and health, and 1 point to spend below.',rnUp:'Renown {n}! You have points to spend in the Notebook.',
  m_swarm:['Swarming','50% more enemies'],m_brutal:['Brutal','Enemies hit 40% harder'],m_thick:['Ironhide','Enemies have 50% more health'],
  m_hasty:['Frenzied','Enemies move 30% faster'],m_elite:['Champions','Far more champions'],m_dark:['Lightless','The dark presses in'],
  m_blood:['Bloodless','No health orbs'],m_volatile:['Volatile','Enemies burst when they die'],m_glass:['Glass','You deal 40% more and take 60% more'],
@@ -2527,13 +2530,25 @@ function weekKey(){return Math.floor((dayKey()+3)/7)}
 function weeklyTally(){
   const w=weekKey(),r=seeded(w*104729),ids=Object.keys(BOSS).filter(k=>BOSS[k].draw==='person'),rounds=[];
   const pool=ids.slice();for(let i=0;i<5&&pool.length;i++)rounds.push({boss:pool.splice(Math.floor(r()*pool.length),1)[0],taunt:[],win:[]});
-  return {id:'wk'+w,name:fmt(DT.tName,{n:new Date((w*7-3)*864e5).toLocaleDateString(undefined,{month:'short',day:'numeric'})}),blurb:DT.tBlurb,tier:Math.max(4,Math.round(P.lv*.5+2)),entry:0,req:10,minCh:8,rounds,
+  return {id:'wk'+w,name:fmt(DT.tName,{n:new Date((w*7-3)*864e5).toLocaleDateString(undefined,{month:'short',day:'numeric'})}),blurb:DT.tBlurb,tier:Math.max(4,Math.round(P.lv<=50?P.lv*.5+2:27+(P.lv-50)*.4)),entry:0,req:10,minCh:8,rounds,
     intro:[{bg:'pit',L:'me'},['nar',DT.tIntro]],outro:[],prize:{gold:400+P.lv*40,xp:300+P.lv*30,title:DT.tTitle,box:'reliq'}};
 }
 
 /* ---- Renown: experience past the level cap ---- */
 const rnNeed=()=>need(MAXLV-1);
-const rnMul=()=>1+.01*((P&&P.rn)||0);
+const rnMul=()=>1+.005*((P&&P.rn)||0);
+/* Renown points: like a Paragon board, but just four simple tracks. One point per Renown. No tree. */
+const RNT=[{k:'might',n:'Might',d:'+1% damage',st:'dmg',v:1},{k:'grit',n:'Grit',d:'+1% max health',st:'mhp',v:1},
+  {k:'edge',n:'Edge',d:'+0.2% crit chance',st:'crit',v:.2},{k:'luck',n:'Fortune',d:'+1% coin and +1% better loot',st:'gold',v:1,st2:'luck'}];
+const RNMAX=50;
+function rnSpent(){const b=(P&&P.rb)||{};let n=0;for(const t of RNT)n+=b[t.k]||0;return n}
+function rnFree(){return Math.max(0,((P&&P.rn)||0)-rnSpent())}
+function rnApply(o){const b=P&&P.rb;if(!b)return;for(const t of RNT){const v=(b[t.k]||0)*t.v;if(!v)continue;o[t.st]=(o[t.st]||0)+v;if(t.st2)o[t.st2]=(o[t.st2]||0)+v}}
+function rnHtml(){if(!P||(P.lv<MAXLV&&!P.rn))return '';const b=P.rb||{},f=rnFree(),pc=Math.min(100,P.lv>=MAXLV?P.xp/rnNeed()*100:0);
+  return `<div class="sec">Renown ${P.rn||0} · ${f} point${f===1?'':'s'} to spend</div><p style="color:var(--dim);font-size:14px;margin:-4px 0 6px">${esc(DT.rnNote)}</p>`+
+  `<div style="height:6px;border-radius:3px;background:#0006;margin:0 0 8px;overflow:hidden"><div style="height:100%;width:${pc}%;background:linear-gradient(90deg,#c9a25a,#ffe7a0)"></div></div>`+
+  RNT.map(t=>{const n=b[t.k]||0;return `<div class="card"><div class="tx"><b>${t.n} <span class="tagp">${n}/${RNMAX}</span></b><small>${t.d} per point${n?' · now '+(+(n*t.v).toFixed(1))+(t.st==='crit'?'%':'%'):''}</small></div>${n<RNMAX?`<button class="btn p" data-rn="${t.k}" ${f<1?'disabled':''}>+1</button>`:''}</div>`}).join('')}
+function rnBind(b,re){b.querySelectorAll('[data-rn]').forEach(x=>x.addEventListener('click',()=>{if(rnFree()<1)return;P.rb=P.rb||{};const k=x.dataset.rn;if((P.rb[k]||0)>=RNMAX)return;P.rb[k]=(P.rb[k]||0)+1;gearDirty();au.sfx('select');save();refreshHub();re()}))}
 $('mDepth').addEventListener('click',()=>{au.sfx('ui');openDepths()});
 $('mBty').addEventListener('click',()=>{au.sfx('ui');openBounties()});
 

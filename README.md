@@ -42,7 +42,9 @@ Inside a JS file, an asset is written as a string placeholder:
 - `"@asset:img/portraits/pia.webp"` becomes `"data:image/webp;base64,..."`
 - `"@b64:audio/sfx/hit.mp3"` becomes the bare base64 text (used by the recorded-audio tables)
 
-Paths are relative to `src/assets/`. To swap a picture or sound, replace the file and rebuild.
+Paths are relative to `src/assets/`.
+
+Streamed music lives in `src/assets/music/` (not inlined). The build copies it to `en/music/`; `audio.js` (STREAM) fetches a track the first time it plays and falls back to a built-in track when offline. Credits are in Settings > Credits (MUSCR in engine.js). To swap a picture or sound, replace the file and rebuild.
 To add one, drop the file in `src/assets/...` and reference it the same way.
 
 ## Build
@@ -60,3 +62,12 @@ Commit `src/`, `en/index.html` and `en/sw.js` together.
 
 If someone did edit `en/index.html` directly, run `node tools/extract.js` to pull those edits back
 into `src/` (it rewrites `src/` from the built file), review the diff, then build again.
+
+## Cast fight bodies
+Everyone who fights next to Ren, everyone he protects, and every boss who is a person has a dressed 8-direction body
+(src/js/sprites/cast-bodies.js + src/assets/cast/*.webp, copied to en/cast/ by the build and loaded on demand).
+They are baked from Flare's avatar art (CC-BY-SA 3.0) by `python3 tools/cast-bodies/bake.py <flare-game checkout> [id ...]`;
+outfits and colours live in tools/cast-bodies/outfits.json. Needs Python 3 with numpy and Pillow.
+The 22 monster bosses work the same way: `python3 tools/cast-bodies/bake_bosses.py <flare-game> <wolf pack folder> [boss ...]`
+with tools/cast-bodies/bosses.json (Flare fantasycore/empyrean_campaign enemies; wolves from opengameart.org/content/wolf-monsters-animated).
+A boss with no sheet falls back to the old drawing.

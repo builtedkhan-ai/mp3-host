@@ -790,6 +790,34 @@
       drive(b, 1.8);
       return b;
     }],
+    // loot hitting the ground: Epic shimmer, Legendary bell chime, Mythical choir swell (D4-style drop calls)
+    dropE: [0.5, 2, function () {
+      var b = buf(0.9), ns = [79, 83, 86, 91];
+      for (var k = 0; k < ns.length; k++) voice(b, false, k * 0.045, 0.5, mtof(ns[k]), { w: 'sin', v: 0.22, a: 0.002, d: 0.5, s: 0, r: 0.05, dec: 5 });
+      echo(b, 0.11, 0.35, 3);
+      return b;
+    }],
+    dropL: [0.7, 2, function () {
+      var b = buf(1.8), ns = [76, 83, 88];
+      for (var k = 0; k < ns.length; k++) {
+        var f = mtof(ns[k]);
+        voice(b, false, k * 0.07, 1.3, f, { w: 'sin', v: 0.28, a: 0.002, d: 1.3, s: 0, r: 0.1, dec: 2.6 });
+        voice(b, false, k * 0.07, 1.1, f * 2.76, { w: 'sin', v: 0.08, a: 0.001, d: 1.1, s: 0, r: 0.05, dec: 5 });
+        voice(b, false, k * 0.07, 0.9, f * 5.4, { w: 'sin', v: 0.04, a: 0.001, d: 0.9, s: 0, r: 0.05, dec: 8 });
+      }
+      voice(b, false, 0, 0.4, 70, { w: 'sin', v: 0.5, r: 0, fn: function (x, t) { return 45 + 60 * Math.exp(-t * 14); }, env: decEnv(2) });
+      echo(b, 0.16, 0.3, 3);
+      return b;
+    }],
+    dropM: [0.85, 1, function () {
+      var b = buf(2.6), ch = [64, 71, 76, 80, 83, 88];
+      for (var k = 0; k < ch.length; k++) uni(b, false, k * 0.05, 1.6, mtof(ch[k]), { w: 'saw', a: 0.25, d: 0.4, s: 0.7, r: 0.6, lp: 1800, lpe: 1.5, lpr: 2, v: 0.09, vib: 0.006, vr: 5 }, 3, 12);
+      for (k = 0; k < 5; k++) voice(b, false, 0.02 + k * 0.08, 1.2, mtof(88 + [0, 3, 7, 12, 15][k]), { w: 'sin', v: 0.1, a: 0.002, d: 1.2, s: 0, r: 0.1, dec: 3 });
+      voice(b, false, 0, 0.6, 60, { w: 'sin', v: 0.7, r: 0, fn: function (x, t) { return 38 + 70 * Math.exp(-t * 10); }, env: decEnv(2) });
+      noise(b, false, 0, 0.5, { v: 0.25, mode: 'lp', f: 1800, f2: 200, dec: 6 });
+      echo(b, 0.21, 0.3, 4);
+      return b;
+    }],
     text: [0.2, 3, function () {
       var b = buf(0.035);
       voice(b, false, 0, 0.025, 880, { w: 'sq', duty: 0.5, v: 0.4, r: 0, env: decEnv(2) });
@@ -897,7 +925,7 @@
     }
   }
 
-  var LAZY = { awaken: 1, bossRoar: 1, rankup: 1, victory: 1, defeat: 1, summon: 1, crowd: 1 };
+  var LAZY = { dropM: 1, dropL: 1, awaken: 1, bossRoar: 1, rankup: 1, victory: 1, defeat: 1, summon: 1, crowd: 1 };
   var silent = null;
   var POOLN = { orb: 3, loot: 2, page: 2 };
   function REC(n) { try { return (SET_REC && window.ASC && ASC.SFXREC && ASC.SFXREC[n]) || null; } catch (e) { return null; } }
@@ -989,6 +1017,7 @@
       bgTimer = setTimeout(bgBuild, W ? 50 : 300);
     } catch (e) { }
   }
+  var VARY = { hit: .16, hit2: .16, hit3: .16, crit: .1, kthud: .12, enemyDie: .14, coin: .1, slash: .1 };
   function sfx(name) {
     try {
       if (!sfxOn || !pools[name]) return;
@@ -1001,6 +1030,7 @@
         if (now - pl.last < 0.03 || pl.live >= (pl.n || 2) + 1) return;
         pl.last = now; pl.live++;
         var src = AC.createBufferSource(); src.buffer = pl.buf; src.connect(GAIN);
+        if (VARY[name]) src.playbackRate.value = 1 + (Math.random() - 0.5) * VARY[name]; // small pitch change so repeated hits never sound the same
         src.onended = function () { pl.live = Math.max(0, pl.live - 1); try { src.disconnect(); } catch (e) { } };
         src.start(0);
         return;

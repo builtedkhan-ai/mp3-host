@@ -105,7 +105,7 @@ function drawDrop(o,dt){const d=o.d,um=d.r>=6,t=o.t,L=o.L,IMP=o.IMP,r=R();
   const out=clamp((L-t)/.4,0,1),a=Math.min(ez(t/.3),out),cx=W/2,cy=H*(W>H*1.1?.4:.39);
   const col=um?'#bdf6ff':(d.col||'#ff4f7b'),col2=um?'#ffd6fb':'#ffb0c4';
   // backdrop: the frozen fight darkens, a soft coloured glow in the middle
-  g.fillStyle=`rgba(5,3,9,${.84*a})`;g.fillRect(0,0,W,H);
+  g.fillStyle=`rgba(5,3,9,${.9*a})`;g.fillRect(0,0,W,H);
   const it=t-IMP,lit=it>0?Math.min(1,it/.25):0;
   if(lit>0){const gr=g.createRadialGradient(cx,cy,0,cx,cy,r*.85);gr.addColorStop(0,um?hue(0,70).replace('hsl','hsla').replace('%)','%,'+(.30*a*lit)+')'):rgba(col,.30*a*lit));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(0,0,W,H)}
   const bh=bars(a);
@@ -141,7 +141,7 @@ function drawDrop(o,dt){const d=o.d,um=d.r>=6,t=o.t,L=o.L,IMP=o.IMP,r=R();
     else{diamond(0,0,S*.35,col)}
     g.restore();
     // words
-    const ty=cy+S*.5+clamp(r*.12,46,80);
+    const ty=cy+Math.max(S*.5,r*.27+8)+clamp(r*.1,40,70);
     {const k=ez(seg(it,.3,.75));if(k>0){g.save();g.globalAlpha=a*k;g.textAlign='center';g.textBaseline='alphabetic';const fs=Math.round(clamp(r*.045,13,19));g.font=`600 ${fs}px ${COND}`;spacing(clamp(3+k*6,3,9));const lab=um?'UNMEASURED':'MYTHICAL';
       if(um){g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,60,120,.7)';g.fillText(lab,W/2-2,ty-fs*1.6);g.fillStyle='rgba(60,200,255,.7)';g.fillText(lab,W/2+2,ty-fs*1.6);g.globalCompositeOperation='source-over';g.fillStyle='#ffffff'}else g.fillStyle=col2;
       g.fillText(lab,W/2,ty-fs*1.6);spacing(0);rule(W/2,ty-fs*1.6+8,Math.min(W*.36,210)*k,um?'#bdf6ff':col,1);g.restore()}}
@@ -185,7 +185,7 @@ function finInit(o){const d=o.d,s=d.snap;
   // two pictures of the frozen frame: one as it is, one drained of colour and stained red
   if(s&&s.width){const b=document.createElement('canvas');b.width=s.width;b.height=s.height;const x=b.getContext('2d');x.drawImage(s,0,0);
     x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(0,0,b.width,b.height);
-    x.globalCompositeOperation='multiply';x.fillStyle='#b07070';x.fillRect(0,0,b.width,b.height);
+    x.globalCompositeOperation='multiply';x.fillStyle='#e0a2a2';x.fillRect(0,0,b.width,b.height);
     x.globalCompositeOperation='source-over';o.b=b;o.a=s}
   const r=rng((d.name||'').length*977+13);o.ang=(r()<.5?-1:1)*(.32+r()*.22);
   o.px=clamp(d.sx==null?W/2:d.sx,W*.2,W*.8);o.py=clamp(d.sy==null?H/2:d.sy,H*.25,H*.75);
@@ -202,7 +202,7 @@ function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
   else{const k=ez(seg(t,SP,SP+.45)),gap=k*r*.03+(t-SP)*r*.012;
     for(const s of [1,-1]){g.save();g.beginPath();g.moveTo(px-ux*BIG,py-uy*BIG);g.lineTo(px+ux*BIG,py+uy*BIG);g.lineTo(px+ux*BIG+nx*BIG*s,py+uy*BIG+ny*BIG*s);g.lineTo(px-ux*BIG+nx*BIG*s,py-uy*BIG+ny*BIG*s);g.closePath();g.clip();
       g.translate(nx*gap*s+ux*gap*.7*s,ny*gap*s+uy*gap*.7*s);pic(o.b||o.a);g.restore()}
-    vignette(.75,'#120002');
+    vignette(.55,'#120002');
     // the glowing seam
     const sa=clamp(1-(t-SP)/1.4,.15,1);g.save();g.globalCompositeOperation='lighter';g.translate(px,py);g.rotate(o.ang);const w=6+r*.03*k;
     const gr=g.createLinearGradient(0,-w*2.2,0,w*2.2);gr.addColorStop(0,rgba(col,0));gr.addColorStop(.35,rgba(col,.55*sa));gr.addColorStop(.5,rgba('#ffffff',.95*sa));gr.addColorStop(.65,rgba(col,.55*sa));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(-BIG,-w*2.2,BIG*2,w*4.4);g.restore();
@@ -226,7 +226,7 @@ function drawFin(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),col=d.col||'#ff5a3a';
     rule(W/2,y+10,Math.min(W*.34,220)*k,col,1);diamond(W/2,y+10.5,4,'#ffe2a8');
     if(d.title){g.font=`italic 400 ${Math.round(fs*.85)}px ${SERIF}`;g.fillStyle='#c9b99a';g.strokeText(d.title,W/2,y+32);g.fillText(d.title,W/2,y+32)}g.restore()}}
   // a red seal pressed beside the word
-  {const k=seg(t,.95,1.15);if(k>0){const fs=clamp(r*.17,46,104),sx=W/2+Math.min(W*.36,fs*2.15),sy=ty-fs*.62,rad=clamp(r*.05,16,30);g.save();g.globalAlpha=Math.min(1,k*2)*.92;g.translate(sx,sy);g.rotate(-.2);g.scale(1+(1-ez(k))*.8,1+(1-ez(k))*.8);
+  {const k=seg(t,.95,1.15);if(k>0){const fs=Math.round(clamp(r*.17,46,104)),rad=clamp(r*.05,16,30);g.font=`700 ${fs}px ${SERIF}`;spacing(Math.round(fs*.13));const tw=g.measureText('FALLEN').width;spacing(0);let sx=W/2+tw/2+rad*1.1,sy=ty-fs*.62;if(sx+rad>W-6){sx=W/2+tw*.36;sy=ty-fs*1.02-rad}g.save();g.globalAlpha=Math.min(1,k*2)*.92;g.translate(sx,sy);g.rotate(-.2);g.scale(1+(1-ez(k))*.8,1+(1-ez(k))*.8);
     g.fillStyle='#b3141f';g.beginPath();for(let i=0;i<=28;i++){const an=i/28*TAU,w=rad*(1+Math.sin(i*5.3)*.06);g.lineTo(Math.cos(an)*w,Math.sin(an)*w)}g.fill();g.strokeStyle='#ffd9c0';g.globalAlpha*=.75;g.lineWidth=1.5;g.beginPath();g.arc(0,0,rad*.72,0,TAU);g.stroke();diamond(0,0,rad*.32,'#ffd9c0');g.restore()}}
   grain(.07);hint('TAP TO SKIP',seg(t,.5,.8)*out,0);g.globalAlpha=1}
 
@@ -243,14 +243,14 @@ function drawAct(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),p=t/L;
   const wk=ez(seg(t,.05,L*.42));if(wk>0&&o.layer){g.save();g.beginPath();const edge=-W*.15+wk*W*1.35;g.moveTo(-10,-10);for(let i=0;i<=24;i++){const y=i/24*H,j=Math.sin(i*1.9+3)*W*.035+Math.sin(i*4.3)*W*.015;g.lineTo(edge+j-(i%2)*W*.01,y)}g.lineTo(-10,H+10);g.closePath();g.clip();
     const s=1.08-.08*sm(p),dx=-W*.07+W*.05*p,dy=-H*.07+H*.02*p;g.translate(W/2,H/2);g.scale(s,s);g.translate(-W/2+dx,-H/2+dy);g.drawImage(o.layer,0,0,W*1.14,H*1.14);g.restore();
     // colour grade: deep shadows, a warm band of light
-    g.save();g.globalAlpha=out*.78;let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(4,6,12,.85)');gr.addColorStop(.42,'rgba(4,6,12,.15)');gr.addColorStop(.6,'rgba(4,6,12,.35)');gr.addColorStop(1,'rgba(4,6,12,.95)');g.fillStyle=gr;g.fillRect(0,0,W,H);
-    g.globalCompositeOperation='lighter';g.globalAlpha=out*.22*wk;const lx=W*(-.3+p*1.4);gr=g.createLinearGradient(lx-W*.25,0,lx+W*.25,H*.4);gr.addColorStop(0,'rgba(255,210,140,0)');gr.addColorStop(.5,'rgba(255,210,140,.8)');gr.addColorStop(1,'rgba(255,210,140,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore();
-    vignette(.85*out)}
+    g.save();g.globalAlpha=out*.6;let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(4,6,12,.7)');gr.addColorStop(.38,'rgba(4,6,12,0)');gr.addColorStop(.62,'rgba(4,6,12,.3)');gr.addColorStop(1,'rgba(4,6,12,.9)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.globalCompositeOperation='lighter';g.globalAlpha=out*.3*wk;const lx=W*(-.3+p*1.4);gr=g.createLinearGradient(lx-W*.25,0,lx+W*.25,H*.4);gr.addColorStop(0,'rgba(255,210,140,0)');gr.addColorStop(.5,'rgba(255,210,140,.8)');gr.addColorStop(1,'rgba(255,210,140,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);g.restore();
+    vignette(.6*out)}
   // dust in the light
   emberTick(o.mo,dt,40,0,W,H*.9,['#ffe6b8','#fff4dc','#d8c4a0'],null);emberDraw(o.mo,out*.55*wk);
   const bh=bars(out,Math.min(H*.1,70));
   // ACT  /  numeral  /  name
-  const cy=H*(W>H*1.1?.5:.47),fsN=Math.round(clamp(r*.24,64,160));g.save();g.textAlign='center';g.textBaseline='alphabetic';
+  const cy=H*(W>H*1.1?.5:.47),fsN=Math.round(clamp(r*.24,64,160));{const k=ez(seg(t,.3,1));if(k>0){g.save();g.globalAlpha=out*k*.75;const pg=g.createRadialGradient(W/2,cy,0,W/2,cy,Math.max(W*.55,fsN*2.2));pg.addColorStop(0,'rgba(4,4,8,.8)');pg.addColorStop(.6,'rgba(4,4,8,.35)');pg.addColorStop(1,'rgba(4,4,8,0)');g.fillStyle=pg;g.fillRect(0,0,W,H);g.restore()}}g.save();g.textAlign='center';g.textBaseline='alphabetic';
   {const k=ez(seg(t,.35,.9));g.globalAlpha=out*k;g.font=`600 ${Math.round(clamp(r*.04,13,18))}px ${COND}`;spacing(Math.round(6+k*6));g.fillStyle='#d9bd85';g.fillText('ACT',W/2,cy-fsN*.92);spacing(0)}
   {const k=ez(seg(t,.45,1.15));if(k>0){g.globalAlpha=out*k;g.font=`600 ${fsN}px ${SERIF}`;spacing(Math.round(fsN*.04));const y=cy+(1-k)*fsN*.18;
     g.save();g.shadowColor='rgba(255,190,90,.45)';g.shadowBlur=30*k;goldText(d.num,W/2,y,fsN,{lw:fsN*.06});g.restore();spacing(0);
@@ -330,7 +330,7 @@ function drawPanels(o,dt){const t=o.t,r=R(),out=o.L!=null?clamp((o.L-t)/.38,0,1)
     // shadow under the panel
     g.save();g.translate(5,6);path();g.fillStyle='rgba(0,0,0,.5)';g.fill();g.restore();
     path();g.save();g.clip();
-    const art=panelArt(p,b),drift=age*b.w*.006;g.drawImage(art,b.x-b.w*.05-drift,b.y-b.h*.05,b.w*1.1,b.h*1.1);
+    const art=panelArt(p,b),drift=age*b.w*.006,z=p.zoom||[1,1.3,1.15][i%3],fx=[.5,.25,.75][i%3],aw=b.w*1.1*z,ah=b.h*1.1*z;g.drawImage(art,b.x-(aw-b.w)*fx-drift,b.y-(ah-b.h)*.4,aw,ah);
     panelFx(p,b,age);
     // people
     const who=p.who?[p.who]:[],two=p.L&&p.R;
@@ -383,8 +383,8 @@ try{const q=new URLSearchParams(location.search),k=q.get('cxdemo');if(k){const T
   const go=()=>{const E=eng();
     if(k==='drop'||k==='um'){let ic=null;try{ic=ASC.gi&&ASC.gi.p2d?ASC.gi.p2d({s:'gloves',r:k==='um'?6:5}):null}catch(e){}
       drop({r:k==='um'?6:5,name:k==='um'?'The Last Weight':"Grell's Burning Grip",col:k==='um'?'#bdf6ff':'#ff4f7b',icon:ic,line:'Gloves · new'});freeze(cur)}
-    else if(k==='boss'){const s=bgLayer('ironrow',W,H,1);finisher({snap:s,sx:W*.6,sy:H*.45,name:'The Shaft Warden',title:'It came to seal the shaft',col:'#ff6a4a',id:'demo'+Date.now()});freeze(cur)}
-    else if(k==='act'){const a=(E.ACTS||[])[num]||'Act X · The First Shore',pp=a.split(' · ');act({n:num,num:pp[0].replace('Act ',''),name:pp[1]||'',bg:'ironrow',sub:'Part One · Chapter 55',replay:false});freeze(cur)}
+    else if(k==='boss'){const s=bgLayer(q.get('cxbg')||'ironrow',W,H,1);finisher({snap:s,sx:W*.6,sy:H*.45,name:'The Shaft Warden',title:'It came to seal the shaft',col:'#ff6a4a',id:'demo'+Date.now()});freeze(cur)}
+    else if(k==='act'){const a=(E.ACTS||[])[num]||'Act X · The First Shore',pp=a.split(' · ');act({n:num,num:pp[0].replace('Act ',''),name:pp[1]||'',bg:q.get('cxbg')||'ironrow',sub:'Part One · Chapter 55',replay:false});freeze(cur)}
     else if(k==='panel'){const want=+q.get('cxp')||0;let found=[];for(const c of (E.CHAP||[]))for(const s of (c.steps||[]))if(s&&s.panel)found.push(s.panel);panels(found[want]||[{bg:'room',cap:'A room full of lamps. Every one lit.',fx:'glow'},{bg:'room',who:'me',say:'Dad.',side:'l'},{bg:'room',who:'a8_aran',cap:'Fourteen years.',fx:'glow',side:'r'}]);
       if(cur){cur.shown=cur.list.length;cur.ts=cur.list.map((_,i)=>.25+i*.3)}freeze(cur)}
     else if(k==='low'){const f=parseFloat(q.get('cxf'))||.12;const lay=bgLayer('ironrow',W,H,1);start({kind:'lowdemo',L:1e9,draw(o){g.drawImage(lay,0,0,W,H);if(o.t>.3&&!o.a){o.a=1;LOW.armed=true}low(g,W,H,o.t<.3?1:f)}})}};

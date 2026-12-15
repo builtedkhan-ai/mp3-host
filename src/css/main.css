@@ -229,3 +229,17 @@ body.trailer #hud,body.trailer #banner,body.trailer #combo,body.trailer #toast{d
 .wd-beast.lock{opacity:.45}
 .wd-res{margin:8px 0;padding:8px 10px;border-left:2px solid #ffd27a;background:rgba(60,48,28,.35);text-align:left;font-size:14px;line-height:1.45}
 #wdCol small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+/* gear icon tiles (game-icons.net). Rarity colour in --c, glow stronger as rarity goes up (D4-style item art) */
+.gt{--gs:46px;flex:none;width:var(--gs);height:var(--gs);border-radius:calc(var(--gs)*.18);position:relative;display:inline-grid;place-items:center;overflow:hidden;vertical-align:middle;background:radial-gradient(circle at 50% 38%,var(--c3) 0%,rgba(20,16,12,.95) 72%),#100d0a;border:1px solid var(--c6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),inset 0 -6px 12px rgba(0,0,0,.6)}
+.gt i{width:76%;height:76%;background:linear-gradient(180deg,#fff 0%,var(--c) 75%);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 1px #000)}
+.gt.r0 i{background:linear-gradient(180deg,#e9e5dc,#9a958c)}
+.gt.r3{box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),inset 0 -6px 12px rgba(0,0,0,.6),0 0 8px -2px var(--c)}
+.gt.r4,.gt.r5{border-color:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 14px var(--c3),0 0 12px -2px var(--c);animation:gtPulse 2.4s ease-in-out infinite}
+.gt.r4::after,.gt.r5::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-70%);animation:gtShine 3.2s ease-in-out infinite;pointer-events:none}
+.gt.r5{animation-duration:1.6s}
+@keyframes gtPulse{50%{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 18px var(--c6),0 0 18px 0 var(--c)}}
+@keyframes gtShine{0%,55%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+.slot .gt{margin-top:2px}
+.loot .gt{margin-right:6px}
+.cfh{display:flex;gap:10px;align-items:center}.cfh>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+@media (prefers-reduced-motion:reduce){.gt,.gt::after{animation:none!important}}

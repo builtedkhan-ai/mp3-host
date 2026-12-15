@@ -2090,6 +2090,7 @@
 "nar",
 "They climb. Behind them, Marrow's spear lights up the whole shaft, white and steady. Then the stone comes down."
 ],
+{"panel":[{"bg":"shaft","who":"marrow","say":"Count for me at the top.","fx":"light"},{"bg":"shaft","cap":"Her spear lights up the whole shaft. White and steady.","fx":"light"},{"bg":"shaft","cap":"Then the stone comes down.","fx":"dust"}]},
 [
 "nar",
 "At the top, {N} counts. He does it out loud, like she would."

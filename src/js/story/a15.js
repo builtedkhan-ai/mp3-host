@@ -2609,6 +2609,7 @@
 "In {N}'s hand, the last spark, the one that laughs, goes very, very still.",
 "flash"
 ],
+{"panel":[{"bg":"epilogue","cap":"A white ship comes in past the drowned roofs.","fx":"sea"},{"bg":"epilogue","who":"a9_orrel","side":"r","say":"They said they'd come back. To check the work.","fx":"white"},{"bg":"epilogue","who":"me","side":"l","cap":"In his hand, the last spark goes very still."}]},
 [
 "log",
 "A white ship came into the harbour. The Assessors. White weights. 'We'll be back to check your work.' They're asking for me."

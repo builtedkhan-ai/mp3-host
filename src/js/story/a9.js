@@ -932,6 +932,7 @@
 "nar",
 "He turns around very slowly, like a man who has heard a voice in his head too many times and doesn't trust it any more."
 ],
+{"panel":[{"bg":"room","cap":"Dozens of lamps. Every one cleaned and lit.","fx":"glow"},{"bg":"room","who":"me","side":"l","say":"Dad."},{"bg":"room","who":"a8_aran","side":"r","cap":"Fourteen years. He turns around slowly.","fx":"glow"}]},
 [
 "a8_aran",
 "...You've got her chin. You've got my everything else. I'm sorry about that."

@@ -64,6 +64,7 @@ for (const [name, f, b] of lazyFiles) { const t = path.join(OUT, name, f); if (!
 const swFile = path.join(OUT, 'sw.js');
 const ver = 'measured-en-' + (h => { h.update(buf); for (const x of lazyFiles) h.update(x[1]).update(x[2]); return h; })(crypto.createHash('sha256')).digest('hex').slice(0, 10);
 let sw = fs.readFileSync(swFile, 'utf8');
+if (/^(<<<<<<<|=======|>>>>>>>)( |$)/m.test(sw)) throw new Error('en/sw.js has git merge-conflict markers: fix them first (a broken sw.js stops offline saving)');
 const sw2 = sw.replace(/const V='measured-en-[^']*'/, "const V='" + ver + "'").replace(/const TOTAL=\d+;/, 'const TOTAL=' + buf.length + ';');
 if (!sw2.includes(ver) || !sw2.includes('TOTAL=' + buf.length + ';')) throw new Error('Could not update V / TOTAL in en/sw.js');
 fs.writeFileSync(swFile, sw2);

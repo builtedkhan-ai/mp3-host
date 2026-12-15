@@ -17,6 +17,7 @@
         ['ama', "That wasn't one spark."],
         ['me', 'It was a few.'],
         ['ama', 'It was a lot, {N}. I counted. I count pills for a living.'],
+        { ask: 'ama' },
         ['think', "Anything I say would be a lie. So I say nothing."],
         ['ama', "I'm not telling anyone. I want that clear before you get scared of me."],
         ['ama', 'But if it ever hurts, your hands, your chest, anything, you come to the clinic. Not to a doctor. To me.'],
@@ -60,6 +61,7 @@
         ['nar', "The Inspector doesn't write anything down. That's the worst part. She just looks at the wall where the sparks hit, and counts the marks."],
         ['varga', "Two hundred and eleven holes in the monster in Sewer Nine. I wondered what made them."],
         ['varga', "Now I've watched you make about forty."],
+        { ask: 'varga' },
         ['me', 'I can explain.'],
         ['varga', "Please don't. If you explain, I have to write it down."],
         ['nar', "She takes out her notebook, writes one line, looks at it, and tears the page out. She folds it up very small."],
@@ -91,6 +93,7 @@
         ['corin', "That wasn't an E-minus throw. That wasn't even a D throw."],
         ['me', 'I got lucky.'],
         ['corin', "Luck isn't that neat."],
+        { ask: 'corin' },
         ['corin', "I'll put it in my report. Exactly as I saw it. That's my job."],
         ['think', "He says it like he's telling the time. No threat at all. That's worse."],
         { set: { corinReport: 1 } }
@@ -125,6 +128,7 @@
         ['maren', "Since my cough got bad. The night the candle went out and the room stayed lit."],
         ['me', 'You never said.'],
         ['maren', "You never said either. I thought you'd tell me when you were ready. You took your time."],
+        { ask: 'maren' },
         ['maren', 'Come here. No, closer. You smell like smoke. You always smell like smoke now.'],
         { set: { marenKnew: 1 } }
       ], else: [

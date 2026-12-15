@@ -874,6 +874,9 @@
 "penhallow",
 "There it is."
 ],
+{
+"ask": "penhallow"
+},
 [
 "penhallow",
 "I could draft you tomorrow, based on what I just saw. The law lets me."

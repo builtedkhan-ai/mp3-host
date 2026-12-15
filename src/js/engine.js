@@ -714,7 +714,7 @@ function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
-  bty('skill');B.skId='kit';rlOnCast();asxOnCast();suspAdd(28);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else{bkSkill(1);setTimeout(()=>{if(B&&!B.ended)dynSay(k)},450)}}
+  bty('skill');B.skId='kit';rlOnCast();asxOnCast();suspAdd(28);abSeen(k);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else{bkSkill(1);setTimeout(()=>{if(B&&!B.ended)dynSay(k)},450)}}
 const VFXI={};function vfxImg(k){const v=ASC.VFX&&ASC.VFX[k];if(!v)return null;let im=VFXI[k];if(!im){im=VFXI[k]=new Image();im.src=v.d}return im.complete&&im.naturalWidth?im:null}
 function vfxDraw(k,row,fr,x,y,rot,sc,al,flip){const im=vfxImg(k),v=ASC.VFX&&ASC.VFX[k];if(!im||al<=0)return;fr=Math.max(0,Math.min(v.n-1,fr|0));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,al);g.translate(x,y);g.rotate(rot);g.scale(flip?-sc:sc,sc);g.drawImage(im,fr*v.fw,row*v.fh,v.fw,v.fh,-v.fw/2,-v.fh/2,v.fw,v.fh);g.restore()}
 /* Sharp slash crescent: white-hot cutting edge, thin blue body, soft outer glow. aT = tail angle, aH = head angle. */
@@ -1049,11 +1049,41 @@ const DYN={
 const DYNP={
  pia:{blade:"It came out of your HAND. A whole sword. Out of your HAND.",aegis:"Do it again. Can I stand in it? I'm standing in it.",comet:"You FLEW. Don't tell me you jumped. You flew.",starfall:"You made the sky fall down. I'm telling everyone. I'm not telling anyone.",thousand:"That was the best thing I've ever seen and I'm never sleeping again.",needle:"Teach me that one. I'll be careful. Mostly."},
  maren:{blade:"Something came out of your hand. Was that a sword? Who taught you that?",aegis:"Those lights. Are they keeping you safe? Good. Keep them.",comet:"Get down from... oh. You're down. Don't do that again.",starfall:"That was you? The lights? Look at me. That was you?",thousand:"I'm your mother and I've never seen that. Why have I never seen that?",needle:"That's dangerous. Be careful where you point it."},
+ ama:{blade:"A sword? Out of your hand? {N}, what is that?",aegis:"What are those lights going round you? Are they yours?",comet:"You went over the roof. People don't go over roofs!"},
+ varga:{blade:"A sword. Your papers say projectile. Explain the sword.",aegis:"Shields. You don't have shields. And yet. Shields.",comet:"Mr Vey. Where are you going? Up? Why up?"},
+ corin:{blade:"Where did that blade come from? That's not in your file.",aegis:"Those shields aren't Registry issue. What are they?",comet:"You left the ground. Nobody told me you could leave the ground."},
+ penhallow:{blade:"A sword now. Where was the sword hiding?",aegis:"Shields that move on their own. Interesting.",comet:"Up and down like a siege stone. Very interesting."},
  bran:{blade:"Sword out of thin air. Right. Of course it is.",aegis:"Shields. Good. Means I don't have to be one.",comet:"Next time you go up, take me. No. Don't.",starfall:"Long time doing this job. Never seen the sky help.",thousand:"I've stood next to B-ranks. None of them did that.",needle:"Clean hole. I respect a clean hole."}
 };
+/* After the fight: the watcher asks about the move they saw, not just the sparks. W = the watcher. */
+const ASK={
+ _:{starfall:[['W',"And the lights that fell out of the sky. Right where you pointed. Was that you?"],['me',"Maybe a little."],['W',"There's no 'a little' with the sky."]],
+  thousand:[['W',"And that last thing. The air went white. How many sparks was that? A hundred?"],['me',"I don't really count them."],['W',"Somebody will. Somebody always counts."]],
+  needle:[['W',"And that line of light. It went through three of them, then the wall."],['me',"I aimed it."],['W',"That's what worries me. You aimed it."]]},
+ ama:{blade:[['ama',"And the sword. Don't tell me there was no sword. It came out of your hand. Then it was gone."],['me',"It just comes when I need it."],['ama',"Give me your hand. ... It's hot. Of course it's hot. Does it burn after?"],['me',"A bit."],['ama',"Then that's one more thing for my notes."]],
+  aegis:[['ama',"And those lights going round you. Things hit them and bounced off. What are they?"],['me',"Shields. I think. They just turn up."],['ama',"Good. I like anything that keeps you in one piece. I'd still like to know where they come from."]],
+  comet:[['ama',"And you jumped. Over the roofs. Then you came down like a dropped anvil."],['me',"I landed okay."],['ama',"Knees, {N}. Nobody's knees do that. Sit. I'm looking at your knees."]]},
+ varga:{blade:[['varga',"And then there's the sword."],['varga',"Your papers say projectile. A sword made of lightning is not a projectile, Mr Vey. I don't have a form for it."],['me',"Maybe it's a very short projectile."],['varga',"Don't be clever. It makes me want to write things down."]],
+  aegis:[['varga',"And the shields. Four of them. They caught the shots and sent them back."],['varga',"Projectile casters throw things. They don't catch them. Who taught you to catch?"],['me',"Nobody. They just started."],['varga',"That is the worst answer you could give me. Thank you for it."]],
+  comet:[['varga',"You also jumped about forty feet straight up."],['varga',"Then you came down on them like a bell off a tower. The floor is cracked. I checked."],['me',"I can pay for the floor."],['varga',"It's a sewer, Mr Vey. I'm not worried about the floor."]]},
+ corin:{blade:[['corin',"And the blade. Where does a projectile caster get a blade?"],['me',"It's just light. Shaped a bit."],['corin',"Light doesn't cut through a shield. I'll have to write 'blade, origin unknown'. I hate writing 'unknown'."]],
+  aegis:[['corin',"The shields too. One stopped a bolt at the back of your head. You never turned round."],['me',"They look out for me."],['corin',"Shields don't look. Unless yours do. Then that's another line in my report."]],
+  comet:[['corin',"And you left the ground. Higher than the culvert roof. I watched you go up and come down."],['me',"Big jump."],['corin',"I've trained jumpers for ten years. That wasn't a jump. That was a fall you picked."]]},
+ maren:{blade:[['maren',"And that sword. Out of your hand, like pulling a thread out of a sleeve."],['maren',"Does it hurt? Tell me the truth."],['me',"It tingles. Like when your foot goes to sleep."],['maren',"Then be careful with it. You only get two hands."]],
+  aegis:[['maren',"The little lights going round you. They stopped every stone."],['me',"They keep me safe."],['maren',"Good. Then I'll stop holding my breath every time you go out. A little."]],
+  comet:[['maren',"And you jumped over the washing lines. Over the roofs."],['me',"Sorry about the sheets."],['maren',"Forget the sheets. You flew, {N}. My son flew, and I was holding a peg."]]},
+ penhallow:{blade:[['penhallow',"And a sword out of nowhere. Your file doesn't mention a sword."],['me',"It's new-ish."],['penhallow',"The army would pay a lot for new-ish."]],
+  aegis:[['penhallow',"Shields that think for themselves. Do you know how many soldiers I'd trade for that?"],['me',"Please don't."],['penhallow',"I said 'would'. Listen to my words."]],
+  comet:[['penhallow',"You dropped out of the sky like a siege stone. On a field, that breaks a line of men."],['me',"I don't want to break lines."],['penhallow',"Nobody does. Then one day they do."]]}
+};
+/* Which moves a watcher saw. The one he used most is saved as flag ask_<who>_<move>, so later scenes can ask about it ({ask:'who'} in a story step). */
+const ASKK=['blade','aegis','comet','starfall','thousand','needle'];
+function abSeen(ab){if(!B||!B.witness||!DYN[ab])return;B.abN=B.abN||{};B.abN[ab]=(B.abN[ab]||0)+1;B.lastAb=ab;if(B.seen)askMark()}
+function askMark(){const w=B&&B.witness;if(!w||w==='crowd'||!B.abN)return;let best=null,n=0;for(const k of ASKK){const c=(B.abN[k]||0)+(k===P.kit?.5:0);if(B.abN[k]&&c>n){n=c;best=k}}if(!best)return;for(const k of ASKK)delete P.flags['ask_'+w+'_'+k];P.flags['ask_'+w+'_'+best]=1}
+function askSteps(w){const L=(ASK[w]||{}),out=[];let tail=out;for(const k of ASKK){const lines=L[k]||(ASK._[k]||[]).map(x=>[x[0]==='W'?w:x[0],x[1]]);if(!lines.length)continue;const node={if:'ask_'+w+'_'+k,then:lines,else:[]};tail.push(node);tail=node.else}return out}
 function dynBand(){const t=+P.tier||0,r=P.rk?1:0;return t+r>=6?'hi':t+r>=3?'mid':'lo'}
 function dynWho(){if(!B)return null;if(B.helper&&CAST[B.helper.id])return B.helper.id;if(B.prot&&CAST[B.prot.id])return B.prot.id;if(B.witness&&B.witness!=='crowd'&&B.seen&&CAST[B.witness])return B.witness;return null}
-function dynSay(ab){if(!B||B.ended||!DYN[ab])return false;B.bk=B.bk||{};const now=B.t;if(B.bk.last&&now-B.bk.last<6)return false;const who=dynWho();if(!who)return false;
+function dynSay(ab,force){if(!B||B.ended||!DYN[ab])return false;B.bk=B.bk||{};const now=B.t;if(B.bk.last&&now-B.bk.last<6)return false;const who=force&&CAST[force]?force:dynWho();if(!who)return false;
   P.flags.dynS=P.flags.dynS||{};const key=who+':'+ab,hall=P.flags.c1_show&&ab===P.kit&&['pia','quill','a1_coat'].includes(who),first=!P.flags.dynS[key]&&!hall;if(!first&&B.bk['d_'+ab]&&now-B.bk['d_'+ab]<25)return false;
   const line=first?((DYNP[who]&&DYNP[who][ab])||bkPick(DYN[ab].first)):bkPick(DYN[ab][dynBand()]);
   P.flags.dynS[key]=1;B.bk.last=now;B.bk['d_'+ab]=now;bark(who,line);
@@ -1185,6 +1215,7 @@ function compile(steps){
     if(s.cine)out.push({op:'cine',k:s.cine});
     if(s.battle)out.push({op:'battle',cfg:s.battle});
     if(s.pop)out.push({op:'pop'});
+    if(s.ask)emit(askSteps(s.ask));
     if(Array.isArray(s.choice)){const ci=out.length;const c={op:'choice',opts:[]};out.push(c);const jumps=[];
       for(const o of s.choice){c.opts.push({t:o.t||o.text||'…',set:o.set,add:o.add,note:o.note,need:o.need,to:out.length});emit(o.steps);const j={op:'jmp',to:0};out.push(j);jumps.push(j)}
       for(const j of jumps)j.to=out.length}
@@ -1630,7 +1661,7 @@ function startBattle(q,onEnd,opt){
   try{B.S=SP.create(spellApi())}catch(e){console.warn('spells',e);B.S=FBS.create(spellApi())}
   rlInit();B.kc=kitNew();kitBtn();
   for(const s of SPL()){const el=$('k_'+s.id);if(el)el.classList.toggle('locked',P.tier<s.tier)}
-  if(B.witness&&rmKnown()){B.seen=1;B.known=1;P.flags['seen_'+B.witness]=1;P.flags['seen_'+B.q.id]=1}
+  if(B.witness&&(rmKnown()||(B.witness!=='crowd'&&(P.flags['seen_'+B.witness]||P.knows.includes(B.witness))))){B.seen=1;B.known=1;B.knew=!rmKnown();P.flags['seen_'+B.witness]=1;P.flags['seen_'+B.q.id]=1}
   show('susp',!!B.witness&&!B.known);show('prot',!!B.prot);
   {const rs=document.documentElement.style;rs.setProperty('--bars',((B.witness&&!B.known?1:0)+(B.prot?1:0))*40+'px');rs.setProperty('--bossh',(B.q.boss?44:0)+'px')}
   if(B.witness){$('suspL').textContent=(B.witness==='crowd'?'The crowd':(CAST[B.witness]?fillN(CAST[B.witness].name):'Someone'))+' is watching';}
@@ -1638,7 +1669,7 @@ function startBattle(q,onEnd,opt){
   atkHeld=false;joy.id=null;Object.keys(_dc).forEach(k=>{if(k!=='box')delete _dc[k]});
   const tips=[];
   if(!P.seenTut){tips.push('Drag on the left side to move','Hold CAST. The motes find targets on their own.');P.seenTut=1}
-  if(B.known)tips.push(fillN(CAST[B.witness]?CAST[B.witness].name:'Everyone')+' has read your papers. No need to hold back.');else if(B.witness&&!P.flags._seenWit){tips.push('Someone is watching. Skills draw attention. If the bar fills, they see what you can really do.');P.flags._seenWit=1}
+  if(B.known)tips.push(B.knew?fillN(CAST[B.witness].name)+' already saw what you can do. No need to hold back.':fillN(CAST[B.witness]?CAST[B.witness].name:'Everyone')+' has read your papers. No need to hold back.');else if(B.witness&&!P.flags._seenWit){tips.push('Someone is watching. Skills draw attention. If the bar fills, they see what you can really do.');P.flags._seenWit=1}
   if(mission==='hold')tips.push('Stay inside the circle. The clock only runs while you hold it.');
   if(mission==='escape')tips.push('Hold out until the way opens, then reach the exit.');
   if(mission==='protect'&&B.prot)tips.push('Keep '+fillN(CAST[B.prot.id].name)+' alive.');
@@ -1731,7 +1762,7 @@ function useNaswar(){if(!B||B.ended||B.paused)return;if(dmv('noPot',0)){au.sfx('
   if(!(P.nas>0)){au.sfx('deny');toast(STX.nsNone);return}if(B.nasT>0){au.sfx('deny');toast(STX.nsBusy);return}
   P.nas--;hk('pot');save();B.nasT=6;B.nasH=B.p.max*.45/6;au.sfx('heal');puff(B.p.x,B.p.y-20,'#7fae4a',22);addNum(B.p.x,B.p.y-80,STX.nsPop,'#a8d86a',1)}
 function useSkill(id){if(!B||B.ended||B.paused||!B.S)return;const s=SPL().find(k=>k.id===id);if(!s)return;if(P.tier<s.tier){au.sfx('deny');return}
-  let ok=false;try{ok=B.S.use(id)}catch(e){console.warn(e)}if(!ok)au.sfx('deny');else{bty('skill');B.skId=id;rlOnCast();asxOnCast();bkSkill(id==='starfall'||id==='thousand'||id==='needle'?1:0);if(DYN[id])setTimeout(()=>{if(B&&!B.ended)dynSay(id)},450);if(id==='skip'&&adOn()){B.ad.pulls++;if(B.ad.pulls>=2&&!B.ad.spread){B.ad.spread=1;for(const e of B.en)e.brace=1;banner(ADX.spread,ADX.spreadD,1.6)}}if(asOn().echo&&B.S.echo)try{B.S.echo()}catch(e){console.warn(e)}}}
+  let ok=false;try{ok=B.S.use(id)}catch(e){console.warn(e)}if(!ok)au.sfx('deny');else{bty('skill');B.skId=id;abSeen(id);rlOnCast();asxOnCast();bkSkill(id==='starfall'||id==='thousand'||id==='needle'?1:0);if(DYN[id])setTimeout(()=>{if(B&&!B.ended)dynSay(id)},450);if(id==='skip'&&adOn()){B.ad.pulls++;if(B.ad.pulls>=2&&!B.ad.spread){B.ad.spread=1;for(const e of B.en)e.brace=1;banner(ADX.spread,ADX.spreadD,1.6)}}if(asOn().echo&&B.S.echo)try{B.S.echo()}catch(e){console.warn(e)}}}
 function hurt(dmg){
   const p=B.p;if(p.inv>0||B.ended)return;if(rlHurtPre())return;if(B.ad)B.ad.hit+=dmg;
   if(asOn().ward&&!(B.awT>0)){B.awT=8;p.inv=.35;ring(p.x,p.y-30,'#ffa63a',70);addNum(p.x,p.y-80,FG.blocked,'#ffa63a',1);au.sfx('orb');return}
@@ -1747,7 +1778,8 @@ function wasSeen(){
   B.seen=1;const w=B.witness;P.flags['seen_'+w]=1;P.flags['seen_'+B.q.id]=1;P.flags.seenCount=(P.flags.seenCount||0)+1;
   if(w!=='crowd'&&CAST[w]&&!P.knows.includes(w)){P.knows.push(w);toast(fillN(CAST[w].name)+' knows.')}
   const who=w==='crowd'?'The crowd':(CAST[w]?fillN(CAST[w].name):'Someone');
-  banner(who+' saw that.','Too late to hide it now. Finish the fight.',2.4);$('suspL').textContent=who+' saw everything';au.sfx('bossRoar');save();
+  banner(who+' saw that.','Too late to hide it now. Finish the fight.',2.4);$('suspL').textContent=who+' saw everything';au.sfx('bossRoar');askMark();
+  if(w!=='crowd'&&CAST[w]&&B.lastAb&&DYN[B.lastAb]){const ab=B.lastAb;setTimeout(()=>{if(B&&!B.ended){B.bk=B.bk||{};B.bk.last=0;dynSay(ab,w)}},1500)}save();
 }
 const INV_MAX=120;
 /* Canal Tide (like D4's Helltide): the first 20 minutes of every hour. Enemies drop Tide pearls. */

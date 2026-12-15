@@ -42,7 +42,9 @@ Inside a JS file, an asset is written as a string placeholder:
 - `"@asset:img/portraits/pia.webp"` becomes `"data:image/webp;base64,..."`
 - `"@b64:audio/sfx/hit.mp3"` becomes the bare base64 text (used by the recorded-audio tables)
 
-Paths are relative to `src/assets/`. To swap a picture or sound, replace the file and rebuild.
+Paths are relative to `src/assets/`.
+
+Streamed music lives in `src/assets/music/` (not inlined). The build copies it to `en/music/`; `audio.js` (STREAM) fetches a track the first time it plays and falls back to a built-in track when offline. Credits are in Settings > Credits (MUSCR in engine.js). To swap a picture or sound, replace the file and rebuild.
 To add one, drop the file in `src/assets/...` and reference it the same way.
 
 ## Build

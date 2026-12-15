@@ -875,8 +875,25 @@
     if (typeof fetch === 'function') return fetch('data:' + mime + ';base64,' + str).then(function (r) { return r.arrayBuffer(); });
     return new Promise(function (ok) { var bin = atob(str), u8 = new Uint8Array(bin.length); for (var q = 0; q < bin.length; q++) u8[q] = bin.charCodeAt(q); ok(u8.buffer); });
   }
+  /* Streamed tracks: real recorded music kept next to the page (en/music/), fetched whole the first time
+     it is needed (the offline helper keeps a copy). If it can't load (offline, first visit), the built-in
+     track named as the fallback plays instead. Credits are in Settings. */
+  var STREAM = { streets: ['music/streets.m4a', 'battle'], under: ['music/under.m4a', 'tense'], bossEpic: ['music/boss-epic.m4a', 'boss'] };
+  var streamBad = {};
   function buildTrack(name) {
     if (trackUrls[name]) return trackUrls[name];
+    var st = STREAM[name];
+    if (st) {
+      if (streamBad[name]) return buildTrack(st[1]);
+      if (!trackLoad[name] && typeof fetch === 'function') {
+        trackLoad[name] = 1;
+        fetch(st[0]).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+          trackUrls[name] = URL.createObjectURL(new Blob([b], { type: 'audio/mp4' }));
+          if (cur === name) { if (musicEl) musicEl._trk = null; playMusic(); }
+        }).catch(function () { streamBad[name] = 1; if (cur === name) playMusic(); });
+      } else if (typeof fetch !== 'function') { streamBad[name] = 1; return buildTrack(st[1]); }
+      return null;
+    }
     try {
       var mr = window.ASC && ASC.MUSREC && ASC.MUSREC[name];
       if (mr) {
@@ -885,7 +902,7 @@
           trackLoad[name] = 1;
           b64(mr, 'audio/mp4').then(function (ab) {
             trackUrls[name] = URL.createObjectURL(new Blob([ab], { type: 'audio/mp4' }));
-            if (cur === name) playMusic();
+            if (cur === name || (STREAM[cur] && STREAM[cur][1] === name)) playMusic();
           }).catch(function () { trackLoad[name] = 0; });
         }
         return null;
@@ -902,7 +919,7 @@
       if (typeof document !== 'undefined' && document.hidden) return;
       var url = buildTrack(cur);
       if (!url) return;
-      if (musicEl._trk !== cur) { musicEl.src = url; musicEl._trk = cur; musicEl.loop = true; try { musicEl.currentTime = 0; } catch (e) { } }
+      if (musicEl._trk !== cur || musicEl._u !== url) { musicEl.src = url; musicEl._trk = cur; musicEl._u = url; musicEl.loop = true; try { musicEl.currentTime = 0; } catch (e) { } }
       musicEl._claimed = true; musicEl.muted = false;
       var p = musicEl.play();
       pending = false;
@@ -1048,7 +1065,7 @@
   function music(name) {
     try {
       name = name || null;
-      if (name && !TRACKS[name] && !(window.ASC && ASC.MUSREC && ASC.MUSREC[name])) return;
+      if (name && !TRACKS[name] && !STREAM[name] && !(window.ASC && ASC.MUSREC && ASC.MUSREC[name])) return;
       if (name === cur && (!musicOn || !musicEl || !musicEl.paused)) return;
       cur = name;
       if (!cur) { stopMusic(); pending = false; return; }

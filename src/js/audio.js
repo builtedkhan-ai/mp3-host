@@ -818,6 +818,22 @@
       echo(b, 0.21, 0.3, 4);
       return b;
     }],
+    // Unmeasured (above Mythical): low boom, rising choir, bright bell run, long glassy tail
+    dropU: [0.95, 1, function () {
+      var b = buf(3.6), ch = [57, 64, 69, 73, 76, 81, 85, 88], k;
+      voice(b, false, 0, 0.9, 50, { w: 'sin', v: 0.9, r: 0, fn: function (x, t) { return 32 + 90 * Math.exp(-t * 7); }, env: decEnv(1.5) });
+      noise(b, false, 0, 0.8, { v: 0.3, mode: 'lp', f: 2400, f2: 150, dec: 4 });
+      for (k = 0; k < ch.length; k++) uni(b, false, 0.12 + k * 0.06, 2.3, mtof(ch[k]), { w: 'saw', a: 0.4, d: 0.5, s: 0.75, r: 0.9, lp: 2200, lpe: 1.6, lpr: 2, v: 0.075, vib: 0.007, vr: 5 }, 3, 14);
+      var run = [88, 92, 95, 100, 104, 107, 112];
+      for (k = 0; k < run.length; k++) {
+        var f = mtof(run[k]);
+        voice(b, false, 0.25 + k * 0.07, 1.4, f, { w: 'sin', v: 0.11, a: 0.002, d: 1.4, s: 0, r: 0.1, dec: 2.4 });
+        voice(b, false, 0.25 + k * 0.07, 1.0, f * 2.76, { w: 'sin', v: 0.035, a: 0.001, d: 1, s: 0, r: 0.05, dec: 5 });
+      }
+      noise(b, false, 0.3, 2.6, { v: 0.12, mode: 'hp', f: 5000, env: sinEnv });
+      echo(b, 0.23, 0.35, 5);
+      return b;
+    }],
     text: [0.2, 3, function () {
       var b = buf(0.035);
       voice(b, false, 0, 0.025, 880, { w: 'sq', duty: 0.5, v: 0.4, r: 0, env: decEnv(2) });
@@ -942,7 +958,7 @@
     }
   }
 
-  var LAZY = { dropM: 1, dropL: 1, awaken: 1, bossRoar: 1, rankup: 1, victory: 1, defeat: 1, summon: 1, crowd: 1 };
+  var LAZY = { dropU: 1, dropM: 1, dropL: 1, awaken: 1, bossRoar: 1, rankup: 1, victory: 1, defeat: 1, summon: 1, crowd: 1 };
   var silent = null;
   var POOLN = { orb: 3, loot: 2, page: 2 };
   function REC(n) { try { return (SET_REC && window.ASC && ASC.SFXREC && ASC.SFXREC[n]) || null; } catch (e) { return null; } }

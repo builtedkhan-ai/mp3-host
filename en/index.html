@@ -19195,51 +19195,59 @@ pits:[
 },
 [
 "nar",
-"The next day, {N} visits Mosse at home. A tiny house at the end of the marsh road, with forty-one lamps hanging from the ceiling, one for every year. None of them lit."
+"The next day, {N} visits Mosse at home. Two rooms above a chandler's shop, full of lamps he's mended for other people. Lamps on the shelves. Lamps on the bed. A lamp in the sink. Every one has a paper label tied on with string. 'Mrs Abbot. Wick loose.' 'The Doyle twins. Glass cracked (football).'"
 ],
 [
 "nar",
-"Mosse is sitting in his chair, trying to light the stove with a match. He's not used to matches. He's on his fifth one."
+"Mosse is sitting in the middle of them with a screwdriver, very still."
 ],
 [
 "a2_mosse",
-"Don't say anything. I'm learning. People do this every day. Children do it. I can do it."
+"I fixed all these before the breach. Now I can't test them. You touch a lamp, it lights, you know it works. That's how I always did it. I touched them. Now I touch them and nothing happens, and I don't know if it's the lamp or me."
+],
+[
+"me",
+"I'll test them."
 ],
 [
 "nar",
-"The sixth match works. Mosse looks at the little flame for a long time."
+"So {N} goes round the room. One spark per lamp. Small. Mosse reads the labels out as each one lights. Mrs Abbot's. Works. The Doyle twins'. Works, but the glass is still cracked. Old Peter from the bakery. Works. A lamp with no label at all, very old, very small."
 ],
 [
 "a2_mosse",
-"It's not so bad, kid. Being quiet. I can hear things I couldn't hear before. The kettle. The birds. My own breathing. Forty-one years, I always had a little hum in my hands. Like a radio left on in the next room. Now it's off."
+"That one's mine. My first one. From when I was eight. I've never let anyone else light it."
+],
+[
+"nar",
+"{N} stops with his hand over it."
 ],
 {
 "choice": [
 {
-"t": "\"I'll light the lamps for you. Every night.\"",
-"note": "You offered to light Mosse's lamps for him. He said no. He wants to do it with matches. Slowly.",
+"t": "Light it anyway.",
+"note": "You lit Mosse's first lamp for him. He watched it like a kid.",
 "steps": [
 [
-"me",
-"I'll come and light them. Your lamps. Every night, if you want."
+"nar",
+"{N} lights it. Very gently. The smallest spark he's ever made."
 ],
 [
 "a2_mosse",
-"No. Thank you. No. I'll do it with matches. Forty-one of them. One a night. It'll take me forty-one nights. I've got time now. Lots of it."
+"...Huh. It looks different when somebody else does it. Nicer, maybe. I always had to look at my own hand doing it. Now I just get to look at the lamp."
 ]
 ]
 },
 {
-"t": "\"Do you regret it?\"",
-"note": "You asked Mosse if he regretted giving the wall everything. He said no. Then he said: ask me in a year.",
+"t": "Leave it for him.",
+"note": "You left Mosse's first lamp unlit. He said he'd light it himself one day, somehow.",
 "steps": [
 [
-"me",
-"Do you regret it? Giving it all?"
+"nar",
+"{N} takes his hand away and puts the little lamp back on the shelf, unlit."
 ],
 [
 "a2_mosse",
-"No. ...Ask me in a year. Ask me on a dark night when the stove won't light. But today? No. Today, two streets are dry that would be wet. That's a good trade for one old man's hum."
+"Good lad. I'll light that one myself. Somehow. One day. Give an old man something to aim at."
 ]
 ]
 }
@@ -20531,7 +20539,7 @@ pits:[
 ],
 [
 "a6_senn",
-"Hester Vey. Twelve years old. She brought my shirts back every Friday, folded so sharp you could cut bread with them. She charged me double because she said I was rude. I was."
+"Hetty Vey. Twelve years old. Her mother did my shirts. Hetty brought them back every Friday, folded so sharp you could cut bread with them. She charged me double because she said I was rude. I was."
 ],
 [
 "a6_senn",
@@ -20562,8 +20570,8 @@ pits:[
 ]
 },
 {
-"t": "\"She'd have been my great-great-something.\"",
-"note": "You told Senn that Hester was family. He said: then you owe me nothing, and I owe you a shirt.",
+"t": "\"She was a Vey. Like me.\"",
+"note": "You told Senn that Hetty was family. He said: then you owe me nothing, and I owe you a shirt.",
 "steps": [
 [
 "me",
@@ -21188,7 +21196,7 @@ pits:[
 ],
 [
 "me",
-"There was a girl. Hester. She ran back for her mom's lamp. She was twelve."
+"There was a girl. Hetty. She ran back for her mom's lamp. She was twelve."
 ],
 [
 "nar",
@@ -21378,7 +21386,7 @@ pits:[
 "pits": []
 });})();
 </script>
-<script>/* MEASURED - part a7: Act VIII, chapters 43-48. Generated from a7.py. */
+<script>/* MEASURED - part a7: Given, chapters 43-48. Generated from a python script (see notes/story-bible-act7.md). */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
 "id": "a7",
 "cast": {
@@ -21446,7 +21454,7 @@ pits:[
 "dmg": 92,
 "spd": 130,
 "r": 44,
-"s": 3.0,
+"s": 3,
 "col": "#8a7a40",
 "bul": "#ffe8a0",
 "pat": [
@@ -21466,7 +21474,7 @@ pits:[
 "dmg": 94,
 "spd": 85,
 "r": 44,
-"s": 3.0,
+"s": 3,
 "col": "#3a5a7a",
 "bul": "#a8e0ff",
 "pat": [
@@ -21590,6 +21598,46 @@ pits:[
 ],
 [
 "nar",
+"{N} goes first. Not because he's anyone special. Because Quill asked him to, very quietly, the night before. 'If the boy with the sparks does it, the kids will think it's brave. If I do it, they'll think it's paperwork.'"
+],
+[
+"nar",
+"He puts his hand on the blue felt. It's soft, like a cat's ear. He lets go of a pinch of light. Not a spark. Less. The kind of warm you feel when you stand near someone in the cold."
+],
+[
+"nar",
+"It doesn't hurt. It doesn't feel like anything, really. It feels like giving someone directions in the street. Small. Easy. Then it's gone, down the old pipes, toward the sea."
+],
+[
+"quill",
+"Name?"
+],
+[
+"me",
+"You know my name."
+],
+[
+"quill",
+"I do. I'd like to write it anyway. That's the point."
+],
+[
+"nar",
+"Quill writes it. {N}. In the book. First line. Then he looks up, and clears his throat, and goes slightly pink."
+],
+[
+"quill",
+"Thank you."
+],
+[
+"nar",
+"It's the first time a man from the Hall has ever said thank you to {N}. For anything. He doesn't know what to do with his face. Neither does Quill. They both look at the book for a while."
+],
+[
+"nar",
+"Behind him, a little girl from Tannery Lane is next. She's about six. She can barely reach the felt. Quill gets up from his chair, walks round the table, and lifts her up so she can put her hand on it. The whole queue watches. Nobody says anything. Then someone at the back starts clapping, and it goes all the way down the line and out the door."
+],
+[
+"nar",
 "The queue goes out the door anyway. Odile is first, because she wasn't going to be second. Bran is ninth. He puts his hand on the felt like it's going to bite him."
 ],
 {
@@ -21611,6 +21659,30 @@ pits:[
 [
 "quill",
 "No. That's what worries me."
+],
+{
+"L": "me",
+"R": "odile"
+},
+[
+"nar",
+"Odile is still standing by the door, watching the queue like a shopkeeper watches a crowd at a sale. She gave first. She'd like that remembered."
+],
+[
+"odile",
+"I've been thinking how to make it bigger. You need a stall outside. Hot tea. Something to look at while people wait. People will queue for anything if there's tea."
+],
+[
+"me",
+"It's not a market, Odile."
+],
+[
+"odile",
+"Everything's a market, love. That's not a bad thing. A market is just people agreeing to swap. They give a pinch, they get a thank you and a cup of tea and their name in a book. That's a very good swap. I'd take it."
+],
+[
+"nar",
+"By Thursday there's a tea stall outside the Hall. Odile runs it at cost. She says this is the most generous thing she's ever done and she'd like it in the book too, in a different colour."
 ],
 {
 "L": "me",
@@ -21654,6 +21726,84 @@ pits:[
 "L": "me",
 "R": "a2_mosse"
 },
+{
+"bg": "city"
+},
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"Hanne walks home with {N} along the canal. She's got the day's number written on her hand in ink, because she ran out of notebook. Three hundred and six. She keeps looking at it, like it might change if she checks enough times."
+],
+[
+"hanne",
+"Do you know what I hate about numbers? They don't care. I could stand in that Hall and cry, and three hundred and six would still be three hundred and six."
+],
+[
+"me",
+"That's what you like about them, too."
+],
+[
+"hanne",
+"...Yes. That's the problem. I like them because they don't lie. And right now they're telling me we're going to lose."
+],
+{
+"choice": [
+{
+"t": "\"Then we change the number.\"",
+"note": "You told Hanne you'd change the number. She said that's not how numbers work. Then she said: show me.",
+"steps": [
+[
+"me",
+"Then we change the number. It's not the weather. It's people. People change."
+],
+[
+"hanne",
+"That's not how numbers work."
+],
+[
+"me",
+"It's exactly how these ones work."
+],
+[
+"nar",
+"Hanne looks at the ink on her hand. Then she spits on her thumb and rubs it off. Clean skin."
+],
+[
+"hanne",
+"Fine. Show me. Tomorrow I'll write a new one."
+]
+],
+"set": {
+"a7_hanne_num": 1
+}
+},
+{
+"t": "\"What would you need to see? To believe it?\"",
+"note": "You asked Hanne what she'd need to see. She said: a queue that doesn't stop.",
+"steps": [
+[
+"me",
+"What would you need to see? To believe it might work?"
+],
+[
+"hanne",
+"A queue that doesn't stop. Not a big queue. Big queues are easy. People come once, for the show. I need a queue that's still there on a rainy Tuesday in week nine, when nobody's watching and nothing's on fire."
+],
+[
+"me",
+"That's a very specific dream."
+],
+[
+"hanne",
+"I'm a very specific person."
+]
+]
+}
+]
+},
 [
 "nar",
 "That evening, {N} goes to see Mosse. He lives above a chandler's shop, in two rooms full of lamps he's fixed for other people."
@@ -21681,6 +21831,22 @@ pits:[
 [
 "a2_mosse",
 "Every second. I'd do it again. Both are true. Don't make that face. Your mom makes that face."
+],
+[
+"nar",
+"Mosse blows the match out and puts it in a jar on the sill. The jar is already half full of burnt matches. He's been keeping them."
+],
+[
+"a2_mosse",
+"One for every night since. So I know how long it's been. When the jar's full, I'll start another one. When I've got ten jars, I'll stop counting and just live."
+],
+[
+"me",
+"That's a lot of jars."
+],
+[
+"a2_mosse",
+"I've got a lot of nights, kid. Turns out that's the one thing they didn't take."
 ],
 {
 "bg": "wall"
@@ -21879,6 +22045,60 @@ pits:[
 ]
 },
 {
+"bg": "wall"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "marrow"
+},
+[
+"nar",
+"After, they sit on the top of the grey mile with their legs over the sea side, which Penhallow has told them not to do eleven times. Marrow has a flask. It isn't tea."
+],
+[
+"marrow",
+"I was Rank B at sixteen. Stone. Good, strong knack. Company sent a man to my mother's house the same week. Lovely letter. Gold edges. 'We'd be honoured.'"
+],
+[
+"marrow",
+"Nobody asked me if I wanted to hold a wall for forty years. They just sent the letter with the gold edges, and my mother cried because she was proud, and that was that."
+],
+[
+"me",
+"Do you wish you hadn't?"
+],
+[
+"marrow",
+"No. I'm good at it. I like the people. I like the cold, even, which is a sickness. That's the annoying part. They were right about me. They just never checked."
+],
+[
+"nar",
+"She drinks from the flask and offers it to {N}. He shakes his head. She nods like he passed a test."
+],
+[
+"marrow",
+"That table. Quill's felt. It's the first time I've seen this city ask anyone anything. I'd like to see what happens. That's all. I'd like to stay alive long enough to see what happens."
+],
+[
+"think",
+"I'll remember she said that."
+],
+[
+"nar",
+"Below them, the sea rolls in, slow and black. Out at Saltmere, the little gold light flickers, steadies, flickers again. Like a candle someone is trying to keep alive by cupping their hands round it."
+],
+[
+"marrow",
+"Hang on, old man. A few more weeks. We're working on it."
+],
+[
+"nar",
+"She says it out loud, to the sea, like Senn can hear. Maybe he can. The light steadies. Marrow nods, satisfied, and screws the top back on her flask."
+],
+{
 "gain": {
 "gold": 1020,
 "xp": 4300
@@ -21950,6 +22170,100 @@ pits:[
 ]
 },
 {
+"bg": "city"
+},
+{
+"L": "me",
+"R": "wex"
+},
+[
+"nar",
+"That afternoon, {N} and Wex go door to door in Low Ward. Wex says it's the only way. 'You can't argue with a leaflet. You can argue with a person. Leaflets don't make tea.'"
+],
+[
+"nar",
+"The first door opens two inches. A woman with a baby on her hip looks at {N}'s face, recognises it, and shuts the door. Not hard. Just firmly. Like closing a cupboard."
+],
+[
+"nar",
+"The second door, an old man asks them in. He has a leaflet pinned to his wall with a fork. He makes them tea. He is very polite. He tells them, very politely, that his cellar was under water up to the third step, and that he's eighty, and that he'd like to die dry, thank you."
+],
+[
+"wex",
+"You could give at the table. A pinch. It'd help keep you dry."
+],
+[
+"nar",
+"The old man looks at the leaflet on his wall for a long time."
+],
+[
+"crowd",
+"And if not enough people do? I give my pinch and the wall breaks anyway, because the people on Hill Street were too busy? Then I'm wet AND a fool."
+],
+{
+"choice": [
+{
+"t": "\"Then at least you'll know you tried.\"",
+"note": "You told the old man he'd know he tried. He said that's a young man's comfort.",
+"steps": [
+[
+"me",
+"Then at least you'll know you did your bit."
+],
+[
+"crowd",
+"That's a young man's comfort, son. When you're eighty you want things to work, not to have tried."
+],
+[
+"nar",
+"But when they leave, he walks them to the door, and on the step he says, quietly, 'What time does the table open?'"
+]
+]
+},
+{
+"t": "\"I'll come and check on you. Every week.\"",
+"note": "You promised the old man in Low Ward you'd check on him every week. His name is Mr Pell.",
+"steps": [
+[
+"me",
+"I'll come and check on you. Every Tuesday. After the table. If your cellar gets wet, I'll be the first one here with a bucket."
+],
+[
+"crowd",
+"...You'd do that?"
+],
+[
+"me",
+"I've got a lot of buckets. My mom does laundry."
+],
+[
+"nar",
+"The old man laughs. It turns into a cough, and then back into a laugh. He tells them his name is Mr Pell. He tells them he'll think about it. He says it the way people say yes when they don't want to look like they've been talked into it."
+]
+],
+"set": {
+"a7_pell": 1
+}
+}
+]
+},
+{
+"L": "me",
+"R": "wex"
+},
+[
+"wex",
+"That was two doors. There's eleven hundred in Low Ward."
+],
+[
+"me",
+"Then we'll need more people knocking."
+],
+[
+"wex",
+"That's the first sensible thing you've said all week. I've already asked Odile. She's got a list. Odile always has a list."
+],
+{
 "bg": "room"
 },
 {
@@ -21990,6 +22304,34 @@ pits:[
 [
 "maren",
 "Felt like paying a bill you agree with. Strange feeling. I'd like more of it."
+],
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia goes to the table that afternoon with Mom. {N} goes too, and stands at the back, pretending he's there for something else. Quill sees him and doesn't say anything. Quill is learning."
+],
+[
+"nar",
+"Pia puts her hand on the blue felt. She's nervous. She gives too much. A whole spark, not a pinch. It pops on the felt like a firework and makes three people in the queue jump."
+],
+[
+"quill",
+"...That's very generous, Miss Vey. A pinch is fine. A pinch is plenty."
+],
+[
+"pia",
+"Sorry. I'm new."
+],
+[
+"quill",
+"Everyone's new. That's the nice thing about this table. It's only five weeks old. Nobody's an expert. Name, please."
+],
+[
+"nar",
+"She spells it out for him. P. I. A. V. E. Y. Quill writes it in his best handwriting. Then he says thank you, and Pia goes pink to the ears and walks out very fast and doesn't stop smiling for an hour."
 ],
 {
 "bg": "hall"
@@ -22118,6 +22460,22 @@ pits:[
 "nar",
 "The smoke stops turning. It sinks into the floor, down the old pipes, toward the sea wall. Somewhere a mile away, a bit of grey stone goes black."
 ],
+[
+"nar",
+"Wex sits down on the wet floor in the ashes. His hands are black. He's breathing hard."
+],
+[
+"wex",
+"I used to be that. Fire that thinks it's a person. When I was a kid, before I learned to hold it. It doesn't want to hurt anybody. It just doesn't know where it's supposed to be."
+],
+[
+"me",
+"How did you learn?"
+],
+[
+"wex",
+"Somebody talked to me. Bran, actually. Sat with me in a burnt shed for three hours and talked about fishing. I don't even like fishing. But by the end I knew where I was supposed to be."
+],
 {
 "L": "me",
 "R": "a7_daws"
@@ -22229,6 +22587,49 @@ pits:[
 "L": "me",
 "R": "quill"
 },
+{
+"bg": "hall"
+},
+{
+"L": "me",
+"R": "bran"
+},
+[
+"nar",
+"Bran doesn't go home. He goes to the back of the Hall, finds the burnt legs of the old Giving Table, and starts measuring them with a bit of string. At four in the morning, he's in his yard with a saw. At six, he's back with a new table, rough and pale and smelling of fresh wood, carried on his shoulder the whole length of Lamp Street."
+],
+[
+"bran",
+"Don't look at me like that. It's a table. It's four legs and a top. I've made worse in my sleep."
+],
+[
+"me",
+"You never make anything for the Hall. You hate the Hall."
+],
+[
+"bran",
+"I hate the Hall. I don't hate a man trying to say thank you to people. There's a difference. You'd know that if you weren't sixteen."
+],
+[
+"me",
+"I'm eighteen."
+],
+[
+"bran",
+"Same thing, from where I'm standing."
+],
+[
+"nar",
+"He sets the table down where the old one was. He checks it doesn't wobble. It wobbles. He folds up a leaflet, CHOICE DROWNED SALTMERE, and puts it under the short leg. Now it doesn't."
+],
+[
+"bran",
+"There. Now it's good for something."
+],
+[
+"nar",
+"{N} laughs. He can't help it. It's the first time he's laughed since the bang on the door at two in the morning. Bran pretends to be offended, and then laughs too, a big rough laugh like a door being kicked open."
+],
 [
 "nar",
 "By morning, Quill has a new book. The first page is blank except for a heading he's written very carefully."
@@ -22245,6 +22646,63 @@ pits:[
 "quill",
 "Not today."
 ],
+{
+"bg": "hall"
+},
+{
+"L": "me",
+"R": "a7_daws"
+},
+{
+"if": "a7_daws_table",
+"then": [
+[
+"nar",
+"At noon, Jory Daws comes back. He stands at the door of the Hall for a long time with his bandaged hands in his pockets. Then he joins the queue. People stare. Nobody says anything. Someone in front of him, an old woman, moves her bag so he has room to stand."
+],
+[
+"nar",
+"When it's his turn, he can't put his burnt hand on the felt. So a little girl with his eyes, about seven, climbs up and puts her hand on it for him, and he puts his bandage on top of hers."
+],
+[
+"a7_daws",
+"That's Lily. She was in the house. In January. She's not scared of the water. Only I am."
+],
+[
+"nar",
+"Quill writes both their names in the new book. Then he says thank you. Daws has to go outside after that, and stand by the canal for a bit."
+]
+],
+"else": [
+{
+"if": "a7_daws_grell",
+"then": [
+[
+"nar",
+"At noon, Councillor Grell walks in with Jory Daws. He's paid Daws's fine himself. They stand in the queue together, the big councillor in his good coat and the net-mender with his hands wrapped in bandages."
+],
+[
+"nar",
+"When it's Daws's turn, he can't put his hand on the felt. Grell puts his hand down first, flat. Daws puts his bandage on top. Quill writes both names. Then Grell turns and says, loud enough for the whole Hall: 'I made a mistake with that leaflet. This man paid for it. I'd like it to stop there.'"
+]
+],
+"else": [
+[
+"nar",
+"At noon, {N} goes to the Watch house. Daws is in a small room with a window and a jug of water. He doesn't look up. A little girl is sitting on the bench outside his door with her feet swinging. She's about seven. She has his eyes."
+],
+[
+"nar",
+"{N} sits next to her. She tells him her name is Lily, and that her dad is in trouble, and that she isn't scared of water. Only he is. She says it like she's explaining something very simple to someone slow."
+],
+[
+"nar",
+"{N} asks the Watch sergeant if Daws can do his time at the Hall instead. Carrying chairs. Fixing the pipes. The sergeant thinks about it, and then says yes, because the Watch house roof leaks and he's sick of hearing about the Levy."
+]
+]
+}
+]
+},
 {
 "gain": {
 "gold": 1040,
@@ -22284,6 +22742,30 @@ pits:[
 [
 "nar",
 "Corin hasn't slept properly since Saltmere. He spends his nights on the tallest tower of the Saltgate with a telescope that belonged to the Navy before there was a Navy."
+],
+[
+"nar",
+"{N} brings him tea. Corin takes it with both hands and doesn't drink it. He just holds it, for the heat."
+],
+[
+"corin",
+"They still shake. Look. Since the breach. The doctor says it's nerves. I said, my nerves have been fine for twenty years. She said, then they're making up for lost time."
+],
+[
+"me",
+"Do they hurt?"
+],
+[
+"corin",
+"No. It's not that. It's that I don't trust them now. I lit the whole wall in October without thinking. Now I think about it every time. Will it come? Will it stop? What if it doesn't stop?"
+],
+[
+"nar",
+"He finally drinks the tea. It's gone cold. He drinks it anyway."
+],
+[
+"corin",
+"That's why I'm up here. Watching the far light. It's something I can do with my eyes."
 ],
 [
 "corin",
@@ -22328,6 +22810,18 @@ pits:[
 [
 "corin",
 "They're asking if anyone survived Saltmere. Two hundred years late, but they're asking."
+],
+[
+"hanne",
+"Or they're asking how many of us there are. To see if we're worth talking to. Or worth worrying about. You can read 'how many' a lot of ways."
+],
+[
+"corin",
+"You read everything a lot of ways."
+],
+[
+"hanne",
+"That's why I'm still alive."
 ],
 {
 "bg": "room"
@@ -22397,6 +22891,88 @@ pits:[
 "L": "me",
 "R": "corin"
 },
+{
+"bg": "room"
+},
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia comes down the stairs in her socks. She's heard everything. She always does. She sits down on the bottom step and holds her hand out for the drawing. {N} gives it to her."
+],
+[
+"pia",
+"I don't remember him. At all. Not one thing. I was a baby."
+],
+[
+"pia",
+"Do you? Really? Or do you just remember Mom talking about him?"
+],
+[
+"nar",
+"{N} thinks about it. Properly. He's never let himself think about it before."
+],
+[
+"me",
+"One thing. I think. He lifted me up on his shoulders to light a lamp on the Saltgate. It was windy. I was scared of the height. He said, 'Hold on to my ears.' So I did. Really hard. He yelled. Then he laughed."
+],
+[
+"pia",
+"...That's it?"
+],
+[
+"me",
+"That's it."
+],
+{
+"choice": [
+{
+"t": "\"I'll find out the rest. For both of us.\"",
+"note": "You promised Pia you'd find out the rest about Dad. For both of you.",
+"steps": [
+[
+"me",
+"I'll find out the rest. All of it. For both of us. I'll bring it home."
+],
+[
+"pia",
+"Not just bring it. Bring HIM. If you can. I want to hold his ears too."
+]
+],
+"set": {
+"a7_pia_dad": 1
+}
+},
+{
+"t": "\"You can have the memory. It's yours too.\"",
+"note": "You gave Pia your one memory of Dad. She said she'd keep it safe.",
+"steps": [
+[
+"me",
+"You can have it. The ears. It's yours now too. I'm giving it to you."
+],
+[
+"nar",
+"Pia closes her eyes. Like she's putting it somewhere careful. Somewhere she'll find it again."
+],
+[
+"pia",
+"Okay. I've got it. Hold on to his ears. I'll keep it with my lamp stub."
+]
+]
+}
+]
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"maren",
+"Go on. Go. Corin's waiting. And bring the tin back. It lives on that shelf. It's lived on that shelf for fourteen years."
+],
 [
 "corin",
 "I can answer them. Sunline. Long and short. I can make the whole tower blink like a lighthouse."
@@ -22512,6 +23088,26 @@ pits:[
 "L": "me",
 "R": "corin"
 },
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"Hanne stands at the top of the tower with her notebook, reading the number out to Corin a digit at a time. One. One. Two. Comma. Four. Zero. Zero. Corin flashes each one out over the dark sea, long and short, long and short, his whole body shaking with the effort."
+],
+[
+"hanne",
+"Slow down. They have to write it down at the other end. Somebody over there has a pencil and a notebook. Respect the notebook."
+],
+[
+"corin",
+"How do you know?"
+],
+[
+"hanne",
+"Because I'd have one."
+],
 [
 "nar",
 "The message goes out. Every number. Corin sits down on the top step with his hands smoking a little."
@@ -22620,6 +23216,136 @@ pits:[
 ]
 },
 {
+"bg": "room"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"{N} gets home at sunrise. He doesn't know how to say it. He stands in the kitchen door for a long time while Mom puts the kettle on and doesn't turn round."
+],
+[
+"maren",
+"Just say it, love. Whatever it is. I've been waiting fourteen years. A minute more won't kill me. It might, actually. Say it."
+],
+{
+"if": "a7_alive",
+"then": [
+[
+"me",
+"They said he's alive."
+],
+[
+"nar",
+"Mom stops with the kettle in her hand. She stands like that for a long time. Then she puts the kettle down, very carefully, like it might break. Then she sits on the floor. Right there. On the kitchen floor, with her back against the cupboard."
+],
+[
+"maren",
+"Alive."
+],
+[
+"me",
+"That's what they said."
+],
+[
+"maren",
+"Fourteen years I told myself he was dead. It was easier. You can be sad about dead. You can't be sad about 'didn't come home'. That's just... waiting. Forever."
+],
+[
+"maren",
+"And now I have to be angry. Because if he's alive, he didn't come home. I don't know how to do that yet. Give me a minute. Give me a year."
+]
+],
+"else": [
+{
+"if": "a7_home",
+"then": [
+[
+"me",
+"I asked them to send him home. They said they can't."
+],
+[
+"nar",
+"Mom stops with the kettle in her hand. 'Can't' sits in the kitchen between them like a third person."
+],
+[
+"maren",
+"Can't. Not won't. Can't. ...So he's there. He's there and something's stopping him."
+],
+[
+"nar",
+"She puts the kettle down, very carefully, like it might break. Then she sits on the floor. Right there, with her back against the cupboard."
+],
+[
+"maren",
+"Fourteen years I told myself he was dead. It was easier. Now I have to think about what's stopping him. I don't know how to do that yet. Give me a minute. Give me a year."
+]
+],
+"else": [
+[
+"me",
+"They said they saw him. Fourteen years ago. They're called the First Shore."
+],
+[
+"nar",
+"Mom stops with the kettle in her hand. She stands like that for a long time. Then she puts the kettle down, very carefully, and sits on the floor with her back against the cupboard."
+],
+[
+"maren",
+"Saw him. Fourteen years ago. That's all? That's all I get?"
+],
+[
+"maren",
+"Fourteen years I told myself he was dead. It was easier. Now there's a place with a name. I don't know how to do that yet. Give me a minute. Give me a year."
+]
+]
+}
+]
+},
+[
+"nar",
+"{N} sits down on the floor next to her. They sit there, two people on a kitchen floor at sunrise, while the kettle boils and boils and nobody gets up to take it off."
+],
+[
+"nar",
+"Then Pia comes down, takes the kettle off, makes three cups of tea, too sweet, and sits down on the floor with them. Nobody says anything. Nobody needs to."
+],
+{
+"bg": "wall"
+},
+{
+"L": "me"
+},
+[
+"nar",
+"That evening, {N} climbs the oldest tower alone. Right to the top, where the lamp-men used to hang the big storm lantern. There's an iron hook in the stone, rusted, very old. Under it, someone has carved letters into the rail with a knife. Small, careful letters. The kind of handwriting that writes everything down."
+],
+[
+"nar",
+"A. V. And a date. Fifteen years ago. And under that, newer, a little line of tally marks. Fourteen of them. Then nothing."
+],
+[
+"think",
+"He counted. Every night he saw the lights, he made a mark. Fourteen nights. Then he went to look."
+],
+[
+"nar",
+"{N} takes out the pocket knife from Dad's tin. He opens it. He doesn't know what to carve. In the end he just adds one more mark, at the end of the row. Fifteen."
+],
+[
+"think",
+"I'm counting too, Dad. I'm coming to look."
+],
+[
+"nar",
+"He closes the knife and puts it back in his pocket. Out on the edge of the sea, the far light is dark now. But {N} stays up there anyway, with his hand on the cold rail, until the sun comes up and Corin climbs the stairs with two cups of tea and sits down next to him without a word."
+],
+{
 "gain": {
 "gold": 1060,
 "xp": 4500
@@ -22655,6 +23381,58 @@ pits:[
 "L": "me",
 "R": "calloway"
 },
+{
+"bg": "room"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "isolde"
+},
+[
+"nar",
+"The night before the vote, the laundry kitchen is full. The Breakwater Company. Odile and her list. Wex. Isolde, with every name from the Giving Book copied out by hand and sorted into piles of a hundred."
+],
+[
+"isolde",
+"Nine hundred and twelve this week. Up from three hundred and six. That's three times. In five weeks."
+],
+[
+"hanne",
+"The wall needs four thousand."
+],
+[
+"isolde",
+"I know what the wall needs. I'm telling you what the people did. Those are different numbers and I'd like them both written down."
+],
+[
+"nar",
+"Odile reads out her door-knocking list. Low Ward: two hundred and forty new givers. Tannery Lane: ninety. Hill Street, where the rich people live: eleven. Odile reads Hill Street twice, very slowly, so everyone hears it."
+],
+[
+"wex",
+"And Mr Pell. Low Ward. Eighty years old. Came on Tuesday in his good hat. Told Quill he was only there because the boy with the buckets made him feel guilty."
+],
+[
+"nar",
+"Everyone laughs. It's the first time anyone's laughed in that kitchen for weeks. Mom stops ironing {N}'s shirt for tomorrow and laughs too, and then goes back to ironing it, very hard, like she can iron the whole city flat if she tries."
+],
+{
+"L": "me",
+"R": "maren"
+},
+[
+"maren",
+"You're wearing the good shirt. Don't argue. If they're going to vote against my son, they can do it while he looks nice."
+],
+{
+"bg": "court"
+},
+{
+"music": "tense"
+},
 [
 "nar",
 "The Old Court on the day of the vote. Every seat full. People on the stairs. People outside in the rain, listening through the windows."
@@ -22662,6 +23440,30 @@ pits:[
 [
 "nar",
 "Eleven council members at a long table. Calloway at the end, not voting, with a little bell for when people shout. She's already rung it twice."
+],
+[
+"nar",
+"Before it starts, Calloway takes {N} by the elbow and walks him into the little room behind the bench where the clerks keep their coats. It smells of wet wool."
+],
+[
+"calloway",
+"Listen to me. Whatever happens in there, the table stays open tonight. Win or lose. If we lose, people will want to give anyway, out of spite. If we win, they'll stop, because they'll think it's done. Either way, somebody has to be behind that table at six o'clock with the book."
+],
+[
+"me",
+"Quill will be."
+],
+[
+"calloway",
+"Quill will be. I checked. I always check. I'd like it noted that I'm very nervous and I'm hiding it extremely well."
+],
+[
+"me",
+"You're shaking."
+],
+[
+"calloway",
+"I'm hiding it extremely well everywhere except my hands."
 ],
 [
 "calloway",
@@ -22801,6 +23603,26 @@ pits:[
 "L": "me",
 "R": "calloway"
 },
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"When the speaking is done, the room goes so quiet you can hear the rain on the high windows. Hanne is next to {N} in the front row with her pencil ready. She's drawn eleven boxes in her notebook. One for each councillor. She's already guessed what each one will do and written it small in the corner of each box."
+],
+[
+"hanne",
+"If I'm right, it's five-five, and it comes down to Abernathy. I've never been able to guess Abernathy. Nobody has. She's voted both ways on everything for eighty years."
+],
+[
+"me",
+"That's not very helpful."
+],
+[
+"hanne",
+"It's extremely helpful. It means I know exactly where to look."
+],
 [
 "nar",
 "Then the vote. Eleven hands, one at a time. Calloway counts them out loud, because Isolde is in the front row and would count them anyway."
@@ -22924,6 +23746,30 @@ pits:[
 "L": "me",
 "R": "penhallow"
 },
+{
+"L": "me",
+"R": "isolde"
+},
+[
+"nar",
+"Isolde comes out of the flooded side street with a councillor over her shoulder. A big one. He's wet, and furious, and still holding his voting papers in one hand above his head to keep them dry. Isolde puts him down on the dry steps like a sack of potatoes."
+],
+[
+"isolde",
+"Forty seconds. From the corner to here. With a councillor. I'd like that written down somewhere official."
+],
+[
+"crowd",
+"You could have been gentler!"
+],
+[
+"isolde",
+"I could have been slower. Those are the same thing in a flood."
+],
+{
+"L": "me",
+"R": "penhallow"
+},
 [
 "nar",
 "Penhallow stands on the court steps with water up to his belt and doesn't move one inch. His knack is called Keel. Now everyone knows why."
@@ -22977,12 +23823,64 @@ pits:[
 "R": "a6_grell"
 },
 [
+"nar",
+"Afterward, as the room empties, Councillor Abernathy waves {N} over. She's tiny. Her hat is still in the tree outside. She has river mud on her boots and she doesn't seem to mind."
+],
+[
+"nar",
+"She takes his hand in both of hers, which are dry and cold like paper."
+],
+[
+"crowd",
+"I'm ninety-one, young man. I was there when they made the fraud law, eighty years ago. I voted for it. I was eleven. They let children vote then, in a storm year. They said it would make us feel included."
+],
+[
+"crowd",
+"I've voted on every law in this city for eighty years with my eyes closed. Do you know why? Because when I close my eyes I can hear the room. Who's scared. Who's lying. Who actually believes it."
+],
+[
+"me",
+"What did you hear today?"
+],
+[
+"crowd",
+"A lot of very scared people. And a few who weren't scared, just stubborn. You, mostly. I gave the deadline because stubborn people need a deadline. Otherwise they'll be stubborn forever and drown politely."
+],
+[
+"nar",
+"She pats his hand. Then she goes out to look at her hat."
+],
+{
+"L": "me",
+"R": "a6_grell"
+},
+[
 "a6_grell",
 "That's a fair law. Better than mine. I'll be at the table on Tuesday."
 ],
 [
 "a6_grell",
 "And Mr Vey, if it falls short for two weeks, I'll be the one who builds the first lamp. I'd rather it was someone who hates doing it."
+],
+[
+"nar",
+"Grell holds out his hand. {N} shakes it. Grell's grip is very gentle, for a big man. Like he's used to holding mattresses and old ladies' elbows and not much else."
+],
+[
+"a6_grell",
+"For what it's worth, I hope you win. I hope I never build a single lamp. I'd like to go to my grave being wrong about this."
+],
+[
+"me",
+"Then help me win."
+],
+[
+"a6_grell",
+"...I'll bring Low Ward. All of it. Every door. I know every name on that street. You only know Mr Pell."
+],
+[
+"nar",
+"He says it like a joke. It isn't one. By the next Tuesday, the queue from Low Ward goes round the corner."
 ],
 {
 "gain": {
@@ -23080,6 +23978,22 @@ pits:[
 "teo",
 "Don't tell Marrow."
 ],
+[
+"nar",
+"Marrow finds out within the hour. She finds out everything within the hour. She comes down the dock, takes Teo's face in both her hands, and kisses him on the forehead, hard, like stamping a letter."
+],
+[
+"marrow",
+"Genius."
+],
+[
+"teo",
+"I asked him not to tell you."
+],
+[
+"marrow",
+"He didn't. I could see it on you. You walk differently when you've had an idea. Like a dog that's found a stick."
+],
 {
 "bg": "archive"
 },
@@ -23094,6 +24008,34 @@ pits:[
 [
 "a1_clerk",
 "I'll need my good glasses. And my tin. And someone to carry my chair."
+],
+[
+"nar",
+"{N} carries Mrs Fenn's chair down eight flights of stairs to the harbour. It's a heavy wooden chair with arms, and her name painted on the back. She won't sit in any other chair. She says she's sat in it for forty-four years and it knows her."
+],
+[
+"a1_clerk",
+"Mind the left leg, love. It's had a hard life. So have I. We get on."
+],
+[
+"nar",
+"On the way down, she tells him about Senn's handwriting. How it changes in the list. How at the top, the letters are neat and calm, and by the bottom of the first page, they're pressing so hard the pen nearly went through. How some of the names have a little mark beside them. A tiny circle."
+],
+[
+"a1_clerk",
+"I worked it out last night. With a cup of tea and nobody bothering me. The circles are people he knew. Personally. Friends. Neighbours. His barber. There's two hundred and six circles, love. Two hundred and six people he knew, and he wrote them all down himself, the night after."
+],
+[
+"a1_clerk",
+"No wonder he never let anyone read it."
+],
+[
+"nar",
+"At the bottom of the stairs, she makes him stop so she can get her breath. She looks out at the harbour, at the eleven boats, at the crowd getting in them."
+],
+[
+"a1_clerk",
+"Forty-four years at Window Three, and today's the first day I've been somewhere that mattered. Isn't that funny? You'd think I'd be scared. I'm not. I'm just glad somebody finally asked for the file."
 ],
 {
 "bg": "docks"
@@ -23141,6 +24083,49 @@ pits:[
 {
 "bg": "basin"
 },
+{
+"bg": "docks"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"Out on the water, the boats spread out in a long line, like ducks. Nobody talks much. There's only the sound of oars, and gulls, and Mrs Fenn's biscuit tin rattling every time Pim hits a wave."
+],
+[
+"nar",
+"Mom sits in the front of Pim's barge with her hands in her lap. She's never been past the harbour wall. In forty-one years, she's never been further from Canal Street than the market on the far side of the river."
+],
+[
+"maren",
+"Is this what it's like? Out here?"
+],
+[
+"me",
+"Usually there's more screaming."
+],
+[
+"maren",
+"I like it. It's very wide. I didn't know anything could be this wide."
+],
+[
+"nar",
+"She takes Dad's badge out of her coat pocket. Saltgate wall issue. She turns it over in her fingers. She's brought it, {N} realises. Without telling anyone. The way Pia hides things in her sleeves."
+],
+[
+"maren",
+"He came out here alone. In the dark. In a rowing boat. I used to be so angry about that. Now I'm out here myself, with a hundred people and the sun coming up, and I'm still scared."
+],
+[
+"maren",
+"He must have wanted to know very badly. ...I married a man who wanted to know things very badly. I should have expected it."
+],
+{
+"L": "me",
+"R": "a6_grell"
+},
 [
 "nar",
 "The sea goes out. Saltmere comes up out of the fog. Old Canal Street. The laundry yard. The Hall, dry inside, with its gold lamp."
@@ -23183,6 +24168,18 @@ pits:[
 [
 "a6_senn",
 "I never let anyone read the names. If people knew who was in the lamp, they'd want them out. And if they came out, who would feed the wall?"
+],
+[
+"a6_senn",
+"You don't know what you're asking. Two hundred years, I've held this. If I let go, they come out all at once. Afraid. Angry. Lost. They don't know what year it is. They don't know their town is gone. They'll find out in the worst way."
+],
+[
+"me",
+"Then we'll tell them gently. We've got Mrs Fenn. She's been telling scared people things gently for forty-four years."
+],
+[
+"nar",
+"Mrs Fenn, on her chair on the crate, raises one hand without looking up from the book. Like a girl in school who knows the answer."
 ],
 {
 "choice": [
@@ -23310,6 +24307,33 @@ pits:[
 "It's not going home. There's no home. It's waiting to be asked."
 ],
 {
+"music": "tense"
+},
+{
+"L": "me",
+"R": "a1_clerk"
+},
+[
+"nar",
+"Mrs Fenn reads another. And another. Abel Wick, cooper. Rose Tull, baker. Thomas Doyle, aged three. Each one drifts to the table and waits, like a queue at Window Three."
+],
+[
+"nar",
+"After twenty names, her voice starts to crack. Not from sadness. From reading. She's seventy-four and she's been shouting over the sea for twenty minutes."
+],
+[
+"a1_clerk",
+"Somebody take a turn, love. I'll need my voice for the long ones. Some of these people have three middle names. Showing off, if you ask me."
+],
+[
+"nar",
+"{N} takes the book. His hands are shaking. He reads the next name. Martha Calder, seamstress, Bell Lane. A light comes. He reads the next. And the next. Each one feels heavier than it should. Like reading out names at a funeral, except the people are in the room, and listening, and hoping you'll get it right."
+],
+[
+"think",
+"Every one of these had a mom. Every one of these had a Tuesday."
+],
+{
 "gain": {
 "gold": 1100,
 "xp": 4800
@@ -23396,6 +24420,42 @@ pits:[
 [
 "nar",
 "The gold lights come out of the Hall in ones and twos. They follow the voices. They go to their own front doors."
+],
+{
+"L": "me",
+"R": "pia"
+},
+[
+"nar",
+"Pia has a strip for Bell Lane. She reads it in a loud, careful voice, the way she reads in school when she wants the teacher to know she's practised. Halfway down, she stops."
+],
+[
+"pia",
+"Nell Abbot. Aged nine. ...Nine."
+],
+[
+"nar",
+"A tiny light comes out of a house with a blue door. It's small. Smaller than the others. It goes straight to Pia and hangs in front of her nose, bobbing a little, like it's trying to see her face."
+],
+[
+"pia",
+"Hi. I'm Pia. I'm fourteen. You would have been older than me. A lot older. Two hundred years older."
+],
+[
+"nar",
+"The light bobs. Pia holds out her hand, palm up, the way {N} showed her in the yard. And the light sits in it, for just a second, before it drifts back to its blue door to wait."
+],
+[
+"pia",
+"...She was scared. I could feel it. Not of me. Of being forgotten."
+],
+[
+"me",
+"Then don't forget her."
+],
+[
+"pia",
+"I won't. I'm writing it on my arm."
 ],
 [
 "nar",
@@ -23499,6 +24559,54 @@ pits:[
 "think",
 "Somebody's mom, two hundred years ago, hanging out sheets in this yard. And her name was ours."
 ],
+{
+"L": "me",
+"R": "a1_clerk"
+},
+[
+"me",
+"Mrs Fenn. Is there a Hetty Vey on the list? A girl. Twelve."
+],
+[
+"nar",
+"Mrs Fenn runs her finger down the V's. Twice. Then she looks up over her glasses."
+],
+[
+"a1_clerk",
+"No, love. No Hetty. Just Hester, the mother. Senn was very careful. If she'd drowned, she'd be here."
+],
+[
+"nar",
+"{N} looks at the light in front of Mom's face. Then at the marks on the wall by the back door. H. Age 12. Then nothing. Not because she drowned. Because they left. Because there was no house to make marks in any more."
+],
+[
+"think",
+"She got out. Hetty ran back for the lamp and she GOT OUT. With the lamp. With the dent in it."
+],
+[
+"think",
+"Mom's lamp. Gran's lamp. 'Somebody dropped it running.'"
+],
+[
+"nar",
+"{N} doesn't say it out loud. He just takes Mom's free hand. She looks at him, confused. Then she looks at the light. Then at the yard. Then something in her face changes, slowly, like a tide turning."
+],
+[
+"maren",
+"...Oh. Oh, she's waiting for her girl. Isn't she."
+],
+[
+"maren",
+"She made it, love. Your Hetty. She made it. She had kids. And they had kids. And one of them's standing here holding your lamp every night."
+],
+[
+"nar",
+"The light goes very still. Then it glows, warm and bright, brighter than any of the others. And then it goes back into the yard, and sits on the edge of the tub, where Teo's scarf still lies folded, and waits for the others, calm."
+],
+{
+"L": "me",
+"R": "maren"
+},
 [
 "nar",
 "Then the rest of the lights that are left in the Hall, the ones nobody has read yet, the ones from the very middle of the lamp, come out together. All at once. The oldest and the most scared. Too many for anyone to hear one voice."
@@ -23609,6 +24717,37 @@ pits:[
 "nar",
 "He goes with the others. The last light over the water, a bit behind, a bit slower, like a man walking home after a very long shift."
 ],
+[
+"nar",
+"On the boats home, nobody rows for a while. They just drift and watch the gold river go over the water toward the city. Isolde has stopped counting. Hanne has stopped writing. Grell has his hat off. Jory Daws is crying without making any sound at all, and Bran is pretending not to see, the way Bran does."
+],
+{
+"L": "me",
+"R": "isolde"
+},
+[
+"isolde",
+"Two thousand and eleven. I counted every one."
+],
+[
+"me",
+"I thought you stopped."
+],
+{
+"if": "a6_isolde_promise",
+"then": [
+[
+"isolde",
+"I stopped writing. I never stop counting. ...That's a promise kept, by the way. The third time. We didn't let a scared man decide. I'm crossing it off the list."
+]
+],
+"else": [
+[
+"isolde",
+"I stopped writing. I never stop counting. My gran would have liked tonight. She'd have flown a kite over all of it. A big one."
+]
+]
+},
 {
 "bg": "docks"
 },
@@ -23675,6 +24814,37 @@ pits:[
 [
 "think",
 "Dad."
+],
+{
+"bg": "room"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"When {N} gets home, Mom is already sitting at the kitchen table. She's put Gran's dented lamp in the middle of it, lit. Next to it, Dad's tin. She's sitting between them with her hands flat on the table, like a woman at a card game who doesn't know the rules."
+],
+[
+"maren",
+"Corin came by. He told me the word."
+],
+[
+"me",
+"Vey."
+],
+[
+"maren",
+"Vey. They know our name. Out there, past the edge of the sea, somebody knows our name."
+],
+[
+"nar",
+"She looks at the lamp. Then at the tin. Then at {N}."
+],
+[
+"maren",
+"When they come to talk, I'm going to be there. At the front. In my good coat. I'm not waiting on a step for anybody ever again. I've done enough waiting on steps for one life."
 ],
 {
 "gain": {

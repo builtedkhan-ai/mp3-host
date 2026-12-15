@@ -1678,51 +1678,59 @@
 },
 [
 "nar",
-"The next day, {N} visits Mosse at home. A tiny house at the end of the marsh road, with forty-one lamps hanging from the ceiling, one for every year. None of them lit."
+"The next day, {N} visits Mosse at home. Two rooms above a chandler's shop, full of lamps he's mended for other people. Lamps on the shelves. Lamps on the bed. A lamp in the sink. Every one has a paper label tied on with string. 'Mrs Abbot. Wick loose.' 'The Doyle twins. Glass cracked (football).'"
 ],
 [
 "nar",
-"Mosse is sitting in his chair, trying to light the stove with a match. He's not used to matches. He's on his fifth one."
+"Mosse is sitting in the middle of them with a screwdriver, very still."
 ],
 [
 "a2_mosse",
-"Don't say anything. I'm learning. People do this every day. Children do it. I can do it."
+"I fixed all these before the breach. Now I can't test them. You touch a lamp, it lights, you know it works. That's how I always did it. I touched them. Now I touch them and nothing happens, and I don't know if it's the lamp or me."
+],
+[
+"me",
+"I'll test them."
 ],
 [
 "nar",
-"The sixth match works. Mosse looks at the little flame for a long time."
+"So {N} goes round the room. One spark per lamp. Small. Mosse reads the labels out as each one lights. Mrs Abbot's. Works. The Doyle twins'. Works, but the glass is still cracked. Old Peter from the bakery. Works. A lamp with no label at all, very old, very small."
 ],
 [
 "a2_mosse",
-"It's not so bad, kid. Being quiet. I can hear things I couldn't hear before. The kettle. The birds. My own breathing. Forty-one years, I always had a little hum in my hands. Like a radio left on in the next room. Now it's off."
+"That one's mine. My first one. From when I was eight. I've never let anyone else light it."
+],
+[
+"nar",
+"{N} stops with his hand over it."
 ],
 {
 "choice": [
 {
-"t": "\"I'll light the lamps for you. Every night.\"",
-"note": "You offered to light Mosse's lamps for him. He said no. He wants to do it with matches. Slowly.",
+"t": "Light it anyway.",
+"note": "You lit Mosse's first lamp for him. He watched it like a kid.",
 "steps": [
 [
-"me",
-"I'll come and light them. Your lamps. Every night, if you want."
+"nar",
+"{N} lights it. Very gently. The smallest spark he's ever made."
 ],
 [
 "a2_mosse",
-"No. Thank you. No. I'll do it with matches. Forty-one of them. One a night. It'll take me forty-one nights. I've got time now. Lots of it."
+"...Huh. It looks different when somebody else does it. Nicer, maybe. I always had to look at my own hand doing it. Now I just get to look at the lamp."
 ]
 ]
 },
 {
-"t": "\"Do you regret it?\"",
-"note": "You asked Mosse if he regretted giving the wall everything. He said no. Then he said: ask me in a year.",
+"t": "Leave it for him.",
+"note": "You left Mosse's first lamp unlit. He said he'd light it himself one day, somehow.",
 "steps": [
 [
-"me",
-"Do you regret it? Giving it all?"
+"nar",
+"{N} takes his hand away and puts the little lamp back on the shelf, unlit."
 ],
 [
 "a2_mosse",
-"No. ...Ask me in a year. Ask me on a dark night when the stove won't light. But today? No. Today, two streets are dry that would be wet. That's a good trade for one old man's hum."
+"Good lad. I'll light that one myself. Somehow. One day. Give an old man something to aim at."
 ]
 ]
 }
@@ -3014,7 +3022,7 @@
 ],
 [
 "a6_senn",
-"Hester Vey. Twelve years old. She brought my shirts back every Friday, folded so sharp you could cut bread with them. She charged me double because she said I was rude. I was."
+"Hetty Vey. Twelve years old. Her mother did my shirts. Hetty brought them back every Friday, folded so sharp you could cut bread with them. She charged me double because she said I was rude. I was."
 ],
 [
 "a6_senn",
@@ -3045,8 +3053,8 @@
 ]
 },
 {
-"t": "\"She'd have been my great-great-something.\"",
-"note": "You told Senn that Hester was family. He said: then you owe me nothing, and I owe you a shirt.",
+"t": "\"She was a Vey. Like me.\"",
+"note": "You told Senn that Hetty was family. He said: then you owe me nothing, and I owe you a shirt.",
 "steps": [
 [
 "me",
@@ -3671,7 +3679,7 @@
 ],
 [
 "me",
-"There was a girl. Hester. She ran back for her mom's lamp. She was twelve."
+"There was a girl. Hetty. She ran back for her mom's lamp. She was twelve."
 ],
 [
 "nar",

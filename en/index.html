@@ -6574,7 +6574,8 @@ window.ASC.art = ART;
     }
     var fxSeen = new WeakMap();
     function onHit(o, e) {
-      var ang = Math.atan2(o.vy, o.vx), cr = roll(o.dmg), kb = o.fx >= 2 ? 22 : o.fx === 0 ? 4 : 12;
+      var ang = Math.atan2(o.vy, o.vx), cr = roll(o.dmg * (o.src === 4 ? (e.boss ? 0.5 : e.elite ? 0.6 : 1) : 1)), // Unmeasured Sky bolts do half to bosses: it should not delete one by itself
+          kb = o.fx >= 2 ? 22 : o.fx === 0 ? 4 : 12;
       hitE(e, cr[0], cr[1], Math.cos(ang) * kb, Math.sin(ang) * kb);
       var hx = o.x, hy = o.y, lf = fxSeen.get(e);
       if (lf !== undefined && clock - lf < 0.09) { glow(hx, hy, 30, 0.1, 1, 0.7, 12); sparks(hx, hy, 2, ang, 1.2, 150, 380, 0.25, 1.4, 400); }
@@ -7015,7 +7016,7 @@ window.ASC.art = ART;
       for (k = 0; k < enemies.length; k++) {
         var e = enemies[k]; if (e.hp <= 0) continue;
         var dx = e.x - cx, dy = e.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        hitE(e, each * (e.boss ? 1.5 : 1), true, dx / d * 80, dy / d * 80, 0.6);
+        hitE(e, each * (e.boss ? 0.75 : e.elite ? 0.8 : 1), true, dx / d * 80, dy / d * 80, 0.6);
       }
       for (k = 0; k < T.sigs.length; k++) {
         var s = T.sigs[k]; if (!inView(s.x, s.y, 60)) continue;
@@ -18908,18 +18909,19 @@ mythT:'A sealed coffer',mythD:'Left at your door, no note. One Mythical piece in
 board:'Odile has started giving you the harder jobs.',
 fast:{odile:"Odile, at the board: 'A culvert crew takes an afternoon for that. You took {t}. I'm raising the pay. And the danger.'",pia:"Pia: 'People on Canal Street say it went quiet down there. Nobody thinks it was you. Keep it that way.'",maren:"Maren: 'You came home with dry boots. Nobody comes home from the culverts with dry boots.'",bran:"Bran: 'Slow down. Not for them. For whoever is counting.'",wex:"Wex: 'Someone asked me what you've been using. I said nothing. Then I raised my prices.'"},
 slow:{odile:"Odile: 'Take the smaller jobs for a while. The board isn't going anywhere.'",pia:"Pia: 'You look terrible. Sit down before you fall down.'",bran:"Bran: 'You fought like you were on your own. You weren't.'"}};/*ADXEND*/
-function adR(){return (P&&P.adp&&P.adp.r)||1}
-function adMul(){return adR()*(1+((B&&B.ad&&B.ad.surge)||0))*((B&&B.ad&&B.ad.pw)||1)}
+function adR(){return Math.min(2.2,(P&&P.adp&&P.adp.r)||1)}
+/* balance 2026-12-15: total push capped at 2.6x. Bot tests showed it could reach 6x+ in one survive fight and wipe even well-geared players */
+function adMul(){return Math.min(2.6,adR()*(1+((B&&B.ad&&B.ad.surge)||0))*((B&&B.ad&&B.ad.pw)||1))}
 function chal(){const c=SET.ch==null?1:SET.ch;return{c,hp:[1,1.5,2.2][c]||1,dmg:[1,1.35,1.8][c]||1,el:[0,.05,.12][c]||0,rw:[1,1.15,1.35][c]||1}}
 function adOn(){return !!(B&&B.ad&&!(B.q&&B.q.uber))}
 /* live power check: time how long each normal monster lives; if they die too fast, new ones come stronger and more often elite */
-function adTick(dt){if(!adOn()||B.ended)return;const a=B.ad;a.pt=(a.pt||0)+dt;const L=a.tt||[];if(a.pt>=8&&L.length<3){a.pt=0;a.tt=[];const ag=B.en.filter(e=>e.hp>0&&!e.boss).map(e=>B.t-e.born).sort((x,y)=>x-y);if(ag.length&&ag[ag.length>>1]>5)a.pw=clamp(Math.round((a.pw-.12)*100)/100,.85,3);return}if(!(L.length>=6||(a.pt>=4&&L.length>=4)))return;a.pt=0;const s=L.slice(-10).sort((x,y)=>x-y),m=s[s.length>>1];let d=0;if(m<1.2)d=.25;else if(m<2)d=.15;else if(m<3)d=.07;else if(m>6)d=-.08;a.tt=[];if(!d)return;const o=a.pw;a.pw=clamp(Math.round((a.pw+d)*100)/100,.85,4);if(a.pw>o&&a.pw>=1.25&&!a.pwB){a.pwB=1;banner(ADX.pw,ADX.pwD,1.6)}}
+function adTick(dt){if(!adOn()||B.ended)return;const a=B.ad;a.pt=(a.pt||0)+dt;const L=a.tt||[];if(a.pt>=8&&L.length<3){a.pt=0;a.tt=[];const ag=B.en.filter(e=>e.hp>0&&!e.boss).map(e=>B.t-e.born).sort((x,y)=>x-y);if(ag.length&&ag[ag.length>>1]>5)a.pw=clamp(Math.round((a.pw-.12)*100)/100,.85,3);return}if(!(L.length>=6||(a.pt>=4&&L.length>=4)))return;a.pt=0;const s=L.slice(-10).sort((x,y)=>x-y),m=s[s.length>>1];let d=0;if(m<1.2)d=.25;else if(m<2)d=.15;else if(m<3)d=.07;else if(m>6)d=-.08;a.tt=[];if(!d)return;const o=a.pw;a.pw=clamp(Math.round((a.pw+d)*100)/100,.85,1.6);if(a.pw>o&&a.pw>=1.25&&!a.pwB){a.pwB=1;banner(ADX.pw,ADX.pwD,1.6)}}
 function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.adp||{r:1,n:0};const hpf=B.p.max?B.p.hp/B.p.max:0;P.adp.pw=Math.round(((B.ad.pw||1)-(won?(hpf<.25?.25:0):.5))*100)/100;let d=0;
   if(won){const per=B.cont?(B.kills?B.t/(B.kills/5):99):B.t/Math.max(1,B.wave+1);
     if(per<5.5&&hpf>.5)d=.25;else if(per<9&&hpf>.55)d=.12;else if(per<14&&hpf>.4)d=.04;else if(hpf<.25)d=-.06}
   else if(!lostOk)d=-.15;
   if(won&&(B.ad.pw||1)>=1.3&&hpf>.35)d=Math.min(.35,Math.max(d,0)+.08);
-  P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,3.5);P.adp.n++;
+  P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,2.2);P.adp.n++;
   let who=null,kind=d>=.12?'fast':d<0?'slow':null;
   if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(P.ch>=2&&pool.wex)c.push('wex')}
     if(c.length)who=c[Math.floor(Math.random()*c.length)]}
@@ -19295,7 +19297,7 @@ function startBattle(q,onEnd,opt){
   B={q,onEnd,opt,mission,cont,t:0,en:[],live:[],eb:[],fx:[],loot:[],lootFx:[],tele:[],num:[],wave:-1,boss:null,ended:0,endT:0,slow:1,slowF:1,slowT:0,hitstop:0,shake:0,kills:0,xp:0,gold:0,maxCombo:0,combo:0,comboT:0,
     timer:cont?(q.time||60):0,susp:0,witness:q.witness||null,reason:'',hitSfx:0,spawnCd:0,
     p:{x:AW/2,y:mission==='escape'?AH-160:AH/2,vx:0,vy:0,hp:mh,max:mh,face:-Math.PI/2,dir:1,inv:0,castT:0,walk:0,slowT:0,lastMove:-Math.PI/2},
-    cam:{x:AW/2,y:AH/2},decor:[],paused:false,banner:null,tipI:0,ad:{wt0:0,surge:0,pulls:0,spread:0,fast:0,hit:0,kt:0,k0:0,tt:[],pt:0,pw:(P&&P.adp&&P.adp.pw)?Math.max(1,1+(P.adp.pw-1)*.6):1}};
+    cam:{x:AW/2,y:AH/2},decor:[],paused:false,banner:null,tipI:0,ad:{wt0:0,surge:0,pulls:0,spread:0,fast:0,hit:0,kt:0,k0:0,tt:[],pt:0,pw:(P&&P.adp&&P.adp.pw)?Math.min(1.4,Math.max(1,1+(P.adp.pw-1)*.6)):1}};
   if(mission==='hold')B.zone={x:AW/2,y:AH/2,r:190};
   if(mission==='escape')B.exit={x:AW/2,y:110,r:95};
   if(q.ally&&CAST[q.ally])B.helper={id:q.ally,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0};
@@ -19366,7 +19368,7 @@ function nextWave(){
     if(B.q.boss&&!B.bossSpawned){B.bossSpawned=1;spawnBoss(B.q.boss)}
     B.wave=Math.max(0,B.wave);return}
   B.wave++;let sg=false;
-  if(adOn()&&B.wave>0){const dt=B.t-B.ad.wt0;if(dt<6){bkSay('fast');B.ad.surge=Math.min(.6,B.ad.surge+.15);B.ad.fast++;sg=true}}if(B.ad)B.ad.wt0=B.t;
+  if(adOn()&&B.wave>0){const dt=B.t-B.ad.wt0;if(dt<6){bkSay('fast');B.ad.surge=Math.min(.3,B.ad.surge+.1);B.ad.fast++;sg=true}}if(B.ad)B.ad.wt0=B.t;
   if(B.wave<ws.length){spawnGroup(ws[B.wave]);if(B.wave>0){if(sg&&B.ad.fast<=2)banner(ADX.surge,ADX.surgeD,1.5);else banner('Wave '+(B.wave+1)+' of '+ws.length,'',1.2)}au.sfx('summon')}
   else if(B.q.boss&&!B.boss&&!B.bossDone){spawnBoss(B.q.boss)}
   else win();
@@ -19374,7 +19376,7 @@ function nextWave(){
 function contSpawn(dt){
   const ws=waveList();if(!ws.length)return;
   B.spawnCd-=dt;const alive=B.live.length;
-  if(adOn()){B.ad.kt+=dt;if(B.ad.kt>=10){const kps=(B.kills-B.ad.k0)/B.ad.kt;if(kps>1.1&&B.ad.surge<.6){bkSay('fast');B.ad.surge=Math.min(.6,B.ad.surge+.1);B.ad.fast++;if(B.ad.fast===1)banner(ADX.surge,ADX.surgeD,1.5)}B.ad.kt=0;B.ad.k0=B.kills}}const cap=Math.min(18,6+Math.round((B.q.tier||1)*.8));
+  if(adOn()){B.ad.kt+=dt;if(B.ad.kt>=10){const kps=(B.kills-B.ad.k0)/B.ad.kt;if(kps>1.1&&B.ad.surge<.3){bkSay('fast');B.ad.surge=Math.min(.3,B.ad.surge+.1);B.ad.fast++;if(B.ad.fast===1)banner(ADX.surge,ADX.surgeD,1.5)}B.ad.kt=0;B.ad.k0=B.kills}}const cap=Math.min(18,6+Math.round((B.q.tier||1)*.8));
   if(B.spawnCd<=0&&alive<cap){B.wave=(B.wave+1)%ws.length;spawnGroup(ws[B.wave]);B.spawnCd=clamp(7-(B.q.tier||1)*.25,3,7);au.sfx('summon')}
 }
 function tierMul(t){t=Math.max(1,t||1);return{hp:(1+.75*(t-1))*1.5,dmg:(1+.3*(t-1))*1.6,xp:1+.55*(t-1),gold:1+.4*(t-1)}}
@@ -19385,20 +19387,22 @@ function spawnAtEdge(type,tier,delay,elite){
   return spawn(type,tier,x,y,delay,elite);
 }
 function spawn(type,tier,x,y,delay,forceElite){
-  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||!B._noEl&&(Math.random()<.03+dmv('eliteP',0)+(adOn()?Math.min(.3,(adMul()-1)*.1)+chal().el:0)&&(tier>1||(adOn()&&adMul()>=1.3)));
+  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||!B._noEl&&(Math.random()<.03+dmv('eliteP',0)+(adOn()?Math.min(.12,(adMul()-1)*.08)+chal().el:0)&&(tier>1||(adOn()&&adMul()>=1.3)));
   const e={type,d,x,y,vx:0,vy:0,hp:d.hp*m.hp*(elite?2.6:1),max:0,dmg:d.dmg*m.dmg*(elite?1.3:1),spd:d.spd,r:d.r*(elite?1.25:1),s:d.s*(elite?1.25:1),xp:d.xp*m.xp*(elite?3:1),gold:d.gold*m.gold*(elite?3:1),
     st:'move',t:rnd(.2,1),cd:rnd(1,2.5),ph:rnd(0,6),face:1,flash:0,spawnT:delay||0,elite,alpha:1,tier,stun:0};
-  if(elite)eliteAff(e,eliteAffN(tier));
+  if(elite){eliteAff(e,eliteAffN(tier));e.hp*=1.25*(1+.35*(e.aff.length-1))} // champions with more powers are tougher (2026-12-15: they died in 1-3s)
   if(B.prot&&Math.random()<.45)e.tg=B.prot;
   if(DM()){e.hp*=dmv('hp',1);e.dmg*=dmv('dmg',1);e.spd*=dmv('spd',1)}
   e.born=B.t+(delay||0);if(adOn()){const r=adMul(),C=chal();e.hp*=r*C.hp;e.dmg*=(1+(r-1)*.6)*C.dmg;e.xp*=C.rw;e.gold*=C.rw;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
   e.max=e.hp;B.en.push(e);return e;
 }
+/* per-boss health tuning from bot playtests (2026-12-15): aim for a 30-60s fight with normal gear */
+const BHPX={a1_deacon:1.6,a1_tallow:2,a1_lamp:2.5,a1_gannet:3.3,a1_lamb:2.8,a2_tally:3,a2_porter:2.2,a2_reference:2.9,a2_corin:1.8,a2_tidewalker:2.9,a2_breaker:3.5,a3_gallow:1.7,a3_bell:1.6,a3_corin:3.8,a3_hale_b:1.7,a3_lock:2,a3_canopy:1.4,a3_penhallow:2.2,a3_crest:1.1,a3_mirror_b:1.4,a4_nest:1.9,a4_lamp:1.2,a4_last:1.4,a5_choir:1.5,a5_index:1.2,a5_sea:1,a5_crowd:1.25};
 function spawnBoss(id){
   const d=BOSS[id];if(!d){B.bossDone=1;if(!B.cont)win();return}
-  const tier=B.q.tier||1;const mul=Math.max(1,1+.66*(tier-3))*(B.q.duel?1.25:1);
-  const b={boss:1,id,d,type:d.draw,x:AW/2,y:Math.max(160,B.p.y-420),vx:0,vy:0,hp:(d.hp||500)*mul,max:0,dmg:(d.dmg||12)*(1+.04*tier),spd:d.spd||100,r:d.r||30,s:d.s||2,st:'idle',t:1.4,pi:0,pat:null,ps:0,pt:0,face:1,flash:0,ph:0,alpha:1,enr:0,sa:0,tier,xp:90*tier,gold:30*tier,spawnT:0,stun:0};
-  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}if(adOn()){const r=adR()*(1+B.ad.surge)*Math.min(1.5,B.ad.pw||1),C=chal();b.hp*=r*C.hp;b.dmg*=(1+(r-1)*.4)*C.dmg}if(B.q.uber){b.hp*=B.q.uber.hp;b.dmg*=B.q.uber.dmg;b.uber=1;b.uph=0;B.ubT=0}hk('boss',b);b.max=b.hp;B.boss=b;B.en.push(b);
+  const tier=B.q.tier||1;const mul=Math.max(1,1+.66*(tier-3))*(B.q.duel?1.25:1)*(B.q.uber?1:2.2); // x2.2 (2026-12-15): bosses died in 1-15s to a full skill opener. Ubers keep their own tuning
+  const b={boss:1,id,d,type:d.draw,x:AW/2,y:Math.max(160,B.p.y-420),vx:0,vy:0,hp:(d.hp||500)*mul*(B.q.uber?1:BHPX[id]||1),max:0,dmg:(d.dmg||12)*(1+.04*tier)*(B.q.uber?1:1.6),spd:d.spd||100,r:d.r||30,s:d.s||2,st:'idle',t:1.4,pi:0,pat:null,ps:0,pt:0,face:1,flash:0,ph:0,alpha:1,enr:0,sa:0,tier,xp:90*tier,gold:30*tier,spawnT:0,stun:0};
+  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}if(adOn()){const r=Math.min(2,adR()*(1+B.ad.surge)*Math.min(1.5,B.ad.pw||1)),C=chal();b.hp*=r*C.hp;b.dmg*=(1+(r-1)*.4)*C.dmg}if(B.q.uber){b.hp*=B.q.uber.hp;b.dmg*=B.q.uber.dmg;b.uber=1;b.uph=0;B.ubT=0}hk('boss',b);b.max=b.hp;B.boss=b;B.en.push(b);
   $('bN').textContent=fillN(d.name||'?');$('bT').textContent=fillN(d.title||'');$('boss').classList.remove('hide');
   {const nm=fillN(d.name||'Boss'),fv=ASC.loot?ASC.loot.bossFav(nm):[];P.bseen=P.bseen||{};P.bseen[nm]=1;banner(nm,fillN(d.title||'')+(fv.length?' · Can drop: '+fv.map(ASC.loot.chaseName).join(', '):''),2.6)}au.sfx('bossRoar');au.music('boss');B.shake=.5;
 }

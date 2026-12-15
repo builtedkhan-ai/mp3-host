@@ -448,7 +448,8 @@
     }
     var fxSeen = new WeakMap();
     function onHit(o, e) {
-      var ang = Math.atan2(o.vy, o.vx), cr = roll(o.dmg), kb = o.fx >= 2 ? 22 : o.fx === 0 ? 4 : 12;
+      var ang = Math.atan2(o.vy, o.vx), cr = roll(o.dmg * (o.src === 4 ? (e.boss ? 0.5 : e.elite ? 0.6 : 1) : 1)), // Unmeasured Sky bolts do half to bosses: it should not delete one by itself
+          kb = o.fx >= 2 ? 22 : o.fx === 0 ? 4 : 12;
       hitE(e, cr[0], cr[1], Math.cos(ang) * kb, Math.sin(ang) * kb);
       var hx = o.x, hy = o.y, lf = fxSeen.get(e);
       if (lf !== undefined && clock - lf < 0.09) { glow(hx, hy, 30, 0.1, 1, 0.7, 12); sparks(hx, hy, 2, ang, 1.2, 150, 380, 0.25, 1.4, 400); }
@@ -889,7 +890,7 @@
       for (k = 0; k < enemies.length; k++) {
         var e = enemies[k]; if (e.hp <= 0) continue;
         var dx = e.x - cx, dy = e.y - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        hitE(e, each * (e.boss ? 1.5 : 1), true, dx / d * 80, dy / d * 80, 0.6);
+        hitE(e, each * (e.boss ? 0.75 : e.elite ? 0.8 : 1), true, dx / d * 80, dy / d * 80, 0.6);
       }
       for (k = 0; k < T.sigs.length; k++) {
         var s = T.sigs[k]; if (!inView(s.x, s.y, 60)) continue;

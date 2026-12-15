@@ -320,7 +320,7 @@ function openBag(){if(P&&P.newN){P.newN=0;bagDot()}const sc=$('shB').scrollTop,a
     if(again)b.scrollTop=sc});
 }
 /* ---- forge: re-roll a bonus, imprint an aspect, salvage ---- */
-function itemLines(x){const L=ASC.loot,st=L.stats(x),p=[];if(st.atk)p.push('+'+st.atk+' '+FG.atk);if(st.hp)p.push('+'+st.hp+' '+FG.hp);
+function itemLines(x){const L=ASC.loot,st=L.stats(x),p=[];if(st.atk)p.push('+'+st.atk+' '+FG.atk);if(st.hp)p.push('+'+st.hp+' '+FG.hp);{const im=L.imText&&L.imText(x);if(im)p.push('<span class="dim">◇ base:</span> '+esc(im))}
   for(const l of L.affLines(x))p.push((l.g?'<span class="gtr">★</span> ':'')+esc(l.t)+(l.tier?` <span class="tt t${l.tier}">T${l.tier}</span>`:'')+(l.pb?' <span class="gr">✚</span>':'')+(bagRg&&l.rg?` <span class="dim">(${l.rg[0]} to ${l.rg[1]})</span>`:'')+(l.q>=.85?' <span class="gr" title="'+FG.great+'">✦</span>':''));return p.join(' · ')}
 let fgPend=null,fgArm=null,fgSoak=null;
 function forgeHtml(it){const L=ASC.loot,r=L.RAR[it.r],ec=L.enchantCost(it),worn=Object.values(P.eq).includes(it.u),dust=P.dust||0;
@@ -622,7 +622,7 @@ function asxOnKill(e){const as=asOn(),X=axS();if(!X)return;
   if(as.ember&&e.brn>0){let n=0;for(const o of B.live)if(o!==e&&o.hp>0&&dist(o,e)<120){o.brn=3;n++}puff(e.x,e.y-e.r,'#ff8a3a',10);if(n)B.rl.waves.push({x:e.x,y:e.y,t:0,l:.4,r:120,col:'#ff8a3a',k:'fire'})}
   if(as.venom&&(e.psn||0)>=3&&X.rot.length<8)X.rot.push({x:e.x,y:e.y,t:0,l:3,r:90});
   if(as.grav&&X.holes.length<6&&rlC('grav')!==1)(fxS('vort',e.x,e.y,{l:2,sc:.7,sy:.6,vr:-4,f0:2,fi:.1,fo:.2,a:.35}),X.holes.push({x:e.x,y:e.y,t:0,l:2}))}
-function asxOnCast(){const as=asOn(),X=axS();if(!X)return;if(as.blood){const p=B.p,c=Math.round(p.max*.06);if(p.hp>c+1){p.hp-=c;addNum(p.x,p.y-60,'-'+c,'#d0384a')}X.bloodT=3;rlC('blood')}}
+function asxOnCast(){xuOnCast();const as=asOn(),X=axS();if(!X)return;if(as.blood){const p=B.p,c=Math.round(p.max*.06);if(p.hp>c+1){p.hp-=c;addNum(p.x,p.y-60,'-'+c,'#d0384a')}X.bloodT=3;rlC('blood')}}
 function asxTick(dt){const X=axS();if(!X||B.ended)return;const as=asOn(),p=B.p,D=rlDps();
   X.pk+=dt;const pulse=X.pk>=.5;if(pulse)X.pk-=.5;if(X.bloodT>0)X.bloodT-=dt;if(X.zap){X.zap.t-=dt;if(X.zap.t<=0)X.zap=null}
   // fire and rot ticks (these run whatever is worn, so effects already on enemies finish)
@@ -709,7 +709,7 @@ function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
-  bty('skill');rlOnCast();asxOnCast();suspAdd(28);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else{bkSkill(1);setTimeout(()=>{if(B&&!B.ended)dynSay(k)},450)}}
+  bty('skill');B.skId='kit';rlOnCast();asxOnCast();suspAdd(28);B.kitN=(B.kitN||0)+1;if(B.helper&&!B.mkA&&Math.random()<.6){B.mkA=1;const h=B.helper.id;setTimeout(()=>{if(B&&!B.ended)bark(h,MK.ally[k])},900)}else{bkSkill(1);setTimeout(()=>{if(B&&!B.ended)dynSay(k)},450)}}
 const VFXI={};function vfxImg(k){const v=ASC.VFX&&ASC.VFX[k];if(!v)return null;let im=VFXI[k];if(!im){im=VFXI[k]=new Image();im.src=v.d}return im.complete&&im.naturalWidth?im:null}
 function vfxDraw(k,row,fr,x,y,rot,sc,al,flip){const im=vfxImg(k),v=ASC.VFX&&ASC.VFX[k];if(!im||al<=0)return;fr=Math.max(0,Math.min(v.n-1,fr|0));g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,al);g.translate(x,y);g.rotate(rot);g.scale(flip?-sc:sc,sc);g.drawImage(im,fr*v.fw,row*v.fh,v.fw,v.fh,-v.fw/2,-v.fh/2,v.fw,v.fh);g.restore()}
 /* Sharp slash crescent: white-hot cutting edge, thin blue body, soft outer glow. aT = tail angle, aH = head angle. */
@@ -777,36 +777,166 @@ function kitTick(dt){const K=B&&B.kc;if(!K||K.falls)return;const cr=B.rl&&B.rl.o
       B.rl.waves.push({x:p.x,y:p.y,t:0,l:.55,r:240,col:'#ffb35a',k:'slam'});B.rl.waves.push({x:p.x,y:p.y,t:-.08,l:.5,r:150,col:'#ffffff',k:'slam'});puff(p.x,p.y-10,'#ffcf8a',30);fxT(p.x,p.y-20,'star_09','#fff4d0',260,80,.3,1,0);fxT(p.x,p.y-10,'scorch_01','#ff9a3a',60,380,.5,.75);fxT(p.x,p.y-30,'fire_01','#ff7a2a',80,300,.7,.6);fxT(p.x,p.y-40,'smoke_04','#a0502a',120,340,1.2,.35);fxS('nova',p.x,p.y-30,{l:.75,sc:1.9,f0:3,a:.7});fxS('boom',p.x,p.y-20,{l:.5,sc:1.5,f0:3,a:.55,dl:.04});fxS('sigG',p.x,p.y,{l:.9,sc:2.1,sy:.55,f0:1,vr:1.2,fi:.1,fo:.5,a:.55});fxS('crack',p.x,p.y+4,{l:.7,sc:1.6,sy:.6,fo:.5,a:.5});fxT(p.x,p.y-10,'spark_02','#ffe0a0',200,260,.25,.8);for(let i=0;i<6;i++){const a=i*1.047+rnd(-.3,.3);fxT(p.x+Math.cos(a)*70,p.y-10+Math.sin(a)*30,'flame_02','#ffb04a',40,70,.6,.7,a+1.57)}K.crater={x:p.x,y:p.y,t:3+.1*(P.tier||0),zt:0};
       B.shake=Math.max(B.shake,.8);B.hitstop=Math.max(B.hitstop,.1);K.flash=.25;kitFx(p.x,p.y-10,'#8a5a3a',18,420);kitFx(p.x,p.y-10,'#ffcf6a',22,360);au.sfx('explode');au.sfx('tslam')}}
   const C=K.crater;if(C&&!B.ended){C.t-=dt;C.zt-=dt;if(C.zt<=0){C.zt=.3;for(const e of B.live.slice())if(e.hp>0&&Math.hypot(e.x-C.x,e.y-C.y)<140+e.r)hitEnemy(e,D*.35,angTo(C,e),0,false)}if(C.t<=0)K.crater=null}}
-function kitTaken(){return B&&B.kc&&B.kc.aeT>0?.8:1}
+function kitTaken(){return (B&&B.kc&&B.kc.aeT>0?.8:1)*xuTaken()}
 /* ---- Loot 2.0: knack uniques and new bonuses (powers live here, text in loot.js KU) ---- */
 function guOn(){return (B&&B.witness&&!B.seen)?{}:(GB().ku||{})}
 function guS(){if(!B)return null;return B.gu||(B.gu={n:0,fm:0,gates:[],mv:0,sh:0})}
-function guKit(){const u=guOn(),S=guS(),p=B.p;if(!S)return;
+function guKit(){xuKit();const u=guOn(),S=guS(),p=B.p;if(!S)return;
   if(u.tide){const c=Math.round(p.max*.06);if(p.hp>c+1){p.hp-=c;addNum(p.x,p.y-70,'-'+c,'#9fd8ff')}}
   if(u.ferry&&S.fm>=10){S.fm=0;B.fmT=3;ring(p.x,p.y-30,'#ffd86a',110);addNum(p.x,p.y-90,ASC.loot.KU.ferry.n,'#ffd86a',1);au.sfx('coin')}
   if(u.gate){S.gates.push({x:p.x,y:p.y,t:0,l:4,hit:new Set()});fxT(p.x,p.y-20,'circle_05','#c9a25a',30,140,.5,.7,0);au.sfx('tele')}}
-function guHitMul(e){const g=GB(),p=B.p;let m=1;if(g.cls&&dist(e,p)<170)m*=1+g.cls/100;if(g.eli&&(e.elite||e.boss))m*=1+g.eli/100;if(g.ovr&&p.hp>=p.max*.95)m*=1+g.ovr/100;if(e.wm>B.t)m*=1.25;return m}
-function guOnHit(e,dmg){if(B._dot||B._gu)return;const u=guOn(),S=guS();if(!S)return;
+function guHitMul(e){const g=GB(),p=B.p;let m=1;if(g.cls&&dist(e,p)<170)m*=1+g.cls/100;if(g.eli&&(e.elite||e.boss))m*=1+g.eli/100;if(g.ovr&&p.hp>=p.max*.95)m*=1+g.ovr/100;if(e.wm>B.t)m*=1.25;return m*xuHitMul(e)}
+function guOnHit(e,dmg){if(B._dot||B._gu)return;xuOnHit(e,dmg);const u=guOn(),S=guS();if(!S)return;
   if(u.match){if(!(e.wm>B.t))fxT(e.x,e.y-e.r,'fire_01','#ff8a2a',30,70,.35,.8);e.wm=B.t+3}
   if(u.brine&&++S.n%4===0){B._gu=1;try{ring(e.x,e.y-e.r*.5,'#4fd2c2',110);puff(e.x,e.y-e.r,'#9ff0e6',12);fxT(e.x,e.y-e.r,'circle_05','#7fe8dc',30,160,.35,.8,0);for(const o of B.live.slice())if(o!==e&&o.hp>0&&dist(e,o)<110)hitEnemy(o,dmg*.6,angTo(e,o),50,false)}finally{B._gu=0}}}
-function guOnKill(e){const g=GB(),u=guOn(),S=guS(),p=B.p;if(!S)return;
+function guOnKill(e){xuOnKill(e);const g=GB(),u=guOn(),S=guS(),p=B.p;if(!S)return;
   if(g.shld){S.sh=Math.min(p.max*.25,S.sh+p.max*g.shld/100)}
   if(u.ferry&&S.fm<10){S.fm++;if(S.fm===10){addNum(p.x,p.y-90,'10 coins ready','#ffd86a',1);au.sfx('coin')}}}
 /* shield soaks damage first. Returns what is left. */
-function guShield(dmg){const S=guS();if(!S||!(S.sh>0))return dmg;const a=Math.min(S.sh,dmg);S.sh-=a;if(a>0){fxT(B.p.x,B.p.y-28,'circle_03','#9fe6ff',40,70,.25,.6,0)}return dmg-a}
-function guHurt(){const u=guOn(),p=B.p;if(u.coat&&Math.random()<.2&&p.hp>0){const ox=p.x,oy=p.y,n=nearest(p,400),a=n?angTo(n,p):rnd(0,6.283);
+function guShield(dmg){dmg=xuShield(dmg);const S=guS();if(!S||!(S.sh>0))return dmg;const a=Math.min(S.sh,dmg);S.sh-=a;if(a>0){fxT(B.p.x,B.p.y-28,'circle_03','#9fe6ff',40,70,.25,.6,0)}return dmg-a}
+function guHurt(dmg){xuHurt(dmg||0);const u=guOn(),p=B.p;if(u.coat&&Math.random()<.2&&p.hp>0){const ox=p.x,oy=p.y,n=nearest(p,400),a=n?angTo(n,p):rnd(0,6.283);
   p.x=clamp(p.x+Math.cos(a)*150,40,AW-40);p.y=clamp(p.y+Math.sin(a)*150,60,AH-30);p.inv=Math.max(p.inv||0,.5);
   ring(ox,oy-20,'#c9a25a',120);puff(ox,oy-20,'#e8d2a0',16);fxS('boom',ox,oy-20,{l:.45,sc:1,f0:3,a:.7});B._gu=1;try{rlHitAll(ox,oy,110,atk()*1.5,90,.3)}finally{B._gu=0}au.sfx('blink')}}
-function guTick(dt){const S=guS();if(!S)return;const u=guOn(),p=B.p;
+function guTick(dt){xuTick(dt);const S=guS();if(!S)return;const u=guOn(),p=B.p;
   if(B.fmT>0)B.fmT-=dt;
   for(let i=S.gates.length-1;i>=0;i--){const G=S.gates[i];G.t+=dt;for(const e of B.live)if(!G.hit.has(e)&&e.hp>0&&Math.hypot(e.x-G.x,e.y-G.y)<70+e.r){G.hit.add(e);e.stun=Math.max(e.stun||0,e.boss?.5:2);puff(e.x,e.y-e.r,'#e8d2a0',6)}if(G.t>=G.l)S.gates.splice(i,1)}
   if(u.match&&(S.bt=(S.bt||0)+dt)>=.5){S.bt=0;B._dot=1;try{for(const e of B.live)if(e.wm>B.t&&e.hp>0){hitEnemy(e,atk()*.18,0,.01,false);if(Math.random()<.4)fxT(e.x+rnd(-6,6),e.y-e.r,'flame_02','#ff7a2a',20,40,.4,.7,0,-40)}}finally{B._dot=0}}
   if(u.toll){const mv=B.mvIn>.3;if(mv)S.mv=Math.min(1.6,S.mv+dt);else if(S.mv>=.6){const pw=S.mv/1.6;ring(p.x,p.y-10,'#c9a25a',150+90*pw);fxS('crack',p.x,p.y+6,{l:.5,sc:1+pw*.6,sy:.6,a:.6});B.shake=Math.max(B.shake,.25+pw*.3);B.hitstop=Math.max(B.hitstop,.04);B._gu=1;try{rlHitAll(p.x,p.y,140+80*pw,atk()*(1.2+1.8*pw),110,.4)}finally{B._gu=0}au.sfx('slam');S.mv=0}else S.mv=0}}
-function guDraw(){const S=B&&B.gu,p=B&&B.p;if(!S||!p)return;
+function guDraw(){xuDraw();const S=B&&B.gu,p=B&&B.p;if(!S||!p)return;
   for(const G of S.gates){const a=Math.min(1,(G.l-G.t)*2)*.8;g.save();g.globalAlpha=a;g.strokeStyle='#e8c77a';g.lineWidth=3;g.setLineDash([10,6]);g.lineDashOffset=-T*30;g.beginPath();g.ellipse(G.x,G.y,72,40,0,0,6.283);g.stroke();g.setLineDash([]);g.fillStyle='rgba(201,162,90,.12)';g.fill();g.restore()}
   if(S.sh>0){const a=Math.min(.7,.25+S.sh/p.max);g.save();g.globalAlpha=a;g.strokeStyle='#9fe6ff';g.lineWidth=2.5;g.beginPath();g.ellipse(p.x,p.y-28,30+Math.sin(T*6)*2,40,0,0,6.283);g.stroke();g.restore()}
   if(S.mv>.2){const f=S.mv/1.6;g.save();g.globalAlpha=.35+f*.5;g.strokeStyle='#e8c77a';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y-2,26,-1.57,-1.57+6.283*f);g.stroke();g.restore()}
   if(B.fmT>0){g.save();g.globalAlpha=.5+.3*Math.sin(T*10);g.fillStyle='#ffd86a';g.font='700 16px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText('x2.5',p.x,p.y-82);g.restore()}}
+/* ---- Loot 3.0: late uniques, late Mythicals, set powers and new aspects (text in loot.js KU3/RELIC3/SETS/ASP). State in B.xu. ---- */
+function xuS(){if(!B)return null;return B.xu||(B.xu={n:0,cn:0,arm:0,sn:0,kl:0,led:0,ledT:0,hw:0,nm:0,hk:[],tg:null,still:0,lx:0,ly:0,walk:0,st3:0,hunt:0,soup:0,wt:0,wy:0,wyT:0,fistCd:2,fist:0,echo:[],hb:0,hbT:0,lpT:0,lpN:0,sk:[],cn4:0,ping:6,lash:5,store:0,brCd:0,door:5,dk:0,fs:0,bolts:[],nine:0,sc:0,beam:null,heart:0,lightT:0,flr:0,irK:0,gun:8,pools:[],orb:0,und:7,brimT:0,brim:0,rv:0,motes:[],fx:[]})}
+function xuSet(k){const s=GB().set;return s?(s[k]||0):0}
+function xuNear(r){const p=B.p;let n=0;for(const e of B.live)if(e.hp>0&&dist(e,p)<r)n++;return n}
+function xuBurst(x,y,r,dmg,col,stun,kb){B._gu=1;try{rlHitAll(x,y,r,dmg,kb==null?120:kb,stun||0)}finally{B._gu=0}B.rl&&B.rl.waves.push({x,y,t:0,l:.45,r,col,k:'slam'});ring(x,y-10,col,r);puff(x,y-16,col,14)}
+function xuHit(e,dmg,a,kb){B._gu=1;try{hitEnemy(e,dmg,a==null?angTo(B.p,e):a,kb==null?40:kb,false)}finally{B._gu=0}}
+/* damage multiplier (called from guHitMul). Charges are only used up by real hits, not by procs. */
+function xuHitMul(e){const X=xuS();if(!X)return 1;const u=guOn(),as=asOn(),p=B.p,real=!B._gu&&!B._dot&&!B._arc;let m=1;
+  if(u.third)m*=1+.4*Math.max(0,e.hp/e.max);
+  if(u.spy&&dist(e,p)>300)m*=1.35;
+  if(u.tether&&X.tg===e)m*=1.3;
+  if(u.lure&&Math.hypot(e.x-p.x,e.y-p.y+90)<170)m*=1.2;
+  if(e.snd>B.t)m*=1.2;
+  if(u.hiwat)m*=1+.03*X.hw;
+  if(u.names)m*=1+.03*Math.min(10,Math.floor(X.nm/10));
+  if(X.hk.length)m*=1+.1*X.hk.length;
+  if(u.weight)m*=1+.02*X.wt;
+  if(X.ledT>0)m*=1.25;
+  if(X.lpT>0)m*=1+.04*X.lpN;
+  if(X.lightT>0)m*=2;
+  if(e.flr>B.t)m*=1.3;
+  for(const q of X.pools)if(Math.hypot(e.x-q.x,(e.y-q.y)*1.4)<q.r+e.r){m*=1.3;break}
+  if(as.mote&&!e._mt){m*=1.8;if(real)e._mt=1}
+  if(as.heavy&&(e.stun>0||e.frz>B.t))m*=1.25;
+  if(as.crowd)m*=1+.04*Math.min(8,xuNear(250));
+  if(as.giver&&p.hp>=p.max*.99)m*=1.08;
+  if(X.brim>0){m*=1.6;if(real)X.brim--}
+  if(u.stair&&X.st3>0){m*=2.5;if(real){X.st3--;fxT(e.x,e.y-e.r,'star_08','#e8d2a0',40,80,.3,.9)}}
+  if(u.council&&X.cn4>=4&&real){m*=4;X.cn4=0;X.sk=[];fxS('xcut',e.x,e.y-e.r,{l:.35,sc:.9,a:.85});ring(e.x,e.y-e.r,'#ffd86a',120);addNum(e.x,e.y-e.r*2-30,'x4','#ffd86a',1);au.sfx('rankup')}
+  if(u.hunt&&X.hunt>=3&&real){X.hunt=0;const ox=p.x,oy=p.y,a=angTo(e,p);p.x=clamp(e.x+Math.cos(a)*(e.r+26),40,AW-40);p.y=clamp(e.y+Math.sin(a)*(e.r+16),60,AH-30);p.inv=Math.max(p.inv||0,.3);m*=2;puff(ox,oy-20,'#c9a25a',10);fxT(e.x,e.y-e.r,'scratch_01','#ffd0a0',90,110,.3,1);au.sfx('blink')}
+  return m}
+/* damage taken multiplier (from kitTaken) */
+function xuTaken(){const X=xuS();if(!X)return 1;const u=guOn(),as=asOn();let m=1;
+  if(u.chainb)m*=.85;
+  if(u.ballast&&X.still>=1)m*=.7;
+  if(u.names)m*=1-.03*Math.min(10,Math.floor(X.nm/10));
+  if(u.weight)m*=1+.01*X.wt;
+  if(u.wyrm)m*=1-.05*X.wy;
+  if(as.iron)m*=1-.03*Math.min(5,xuNear(220));
+  return Math.max(.45,m)}
+/* the Hollow Heart's light shield soaks first */
+function xuShield(dmg){const X=xuS();if(!X)return dmg;X.hbT=4;if(!(X.hb>0))return dmg;const a=Math.min(X.hb,dmg);X.hb-=a;fxT(B.p.x,B.p.y-28,'circle_03','#e8e4ff',44,76,.25,.6,0);return dmg-a}
+function xuOnHit(e,dmg){const X=xuS();if(!X||B._dot||B._gu)return;const u=guOn(),as=asOn(),on=rlOn(),p=B.p,cr=!!B.lcr;X.n++;
+  if(u.gavel&&X.n%4===0&&e.hp>0){xuHit(e,dmg*.8,null,60);if(!e.boss)e.stun=Math.max(e.stun||0,1);fxS('crack',e.x,e.y,{l:.4,sc:.6,sy:.6,a:.6});addNum(e.x,e.y-e.r*2-24,'Ruling','#c9a25a',1);au.sfx('slam')}
+  if(u.crack&&cr){if(e.crk&&e.hp>0){e.crk=0;xuBurst(e.x,e.y,120,dmg*2,'#dff6ff',.3);fxS('boom',e.x,e.y-e.r,{l:.4,sc:.8,f0:3,a:.6});au.sfx('crit')}else e.crk=1}
+  if(u.deepeye&&cr)e.dmk=1;
+  if(u.tether&&(!X.tg||X.tg.hp<=0)&&e.hp>0){X.tg=e}
+  if(u.tether&&X.tg===e)e.slw=Math.max(e.slw||0,.6);
+  if(u.ballast&&X.still>=1&&!e.boss){const a=angTo(p,e);e.vx+=Math.cos(a)*260;e.vy+=Math.sin(a)*260}
+  if(u.arm&&++X.arm%6===0){let far=null,fd=0;for(const o of B.live)if(o.hp>0&&!o.boss){const d=dist(o,p);if(d>fd&&d<520){fd=d;far=o}}if(far){const a=angTo(p,far);fxBolt(p.x,p.y-26,far.x,far.y-far.r,'#c9a25a',.25);far.x=clamp(p.x+Math.cos(a)*70,40,AW-40);far.y=clamp(p.y+Math.sin(a)*50,60,AH-30);far.stun=Math.max(far.stun||0,1.2);puff(far.x,far.y-far.r,'#e8d2a0',10);au.sfx('tele')}}
+  if(u.snap){if(!e.boss){const a=angTo(e,p);e.x+=Math.cos(a)*8;e.y+=Math.sin(a)*8}e.snN=(e.snN||0)+1;if(e.snN>=6&&e.hp>0){e.snN=0;xuHit(e,dmg*2,null,90);if(!e.boss)e.stun=Math.max(e.stun||0,1);fxS('zap',e.x,e.y-e.r,{l:.3,sc:.5,f0:3,a:.7});addNum(e.x,e.y-e.r*2-24,'Snap','#9fe6ff',1)}}
+  if(u.siege&&++X.sn%5===0){xuBurst(e.x,e.y,110,dmg*1.4,'#ffb35a',0,220);fxS('boom',e.x,e.y-e.r,{l:.45,sc:1,f0:3,a:.7});B.shake=Math.max(B.shake,.2);au.sfx('explode')}
+  if(u.fist&&X.fist&&e.hp>=0){X.fist=0;X.fistCd=8;xuBurst(e.x,e.y,150,atk()*3,'#fff4c0',1);fxT(e.x,e.y-80,'light_01','#fff4c0',80,260,.5,.9,0);fxS('crack',e.x,e.y+4,{l:.7,sc:1.4,sy:.6,fo:.5,a:.6});B.shake=Math.max(B.shake,.45);B.hitstop=Math.max(B.hitstop,.06);au.sfx('tslam')}
+  if(u.took&&X.echo.length<30)X.echo.push({e,d:dmg*.35,t:.25,x:p.x-20,y:p.y});
+  if(xuSet('gold')>=4&&cr&&e.hp>0){e.gw=(e.gw||0)+1;if(e.gw>=7){e.gw=0;xuHit(e,dmg*2,null,60);ring(e.x,e.y-e.r,'#ffd86a',100);addNum(e.x,e.y-e.r*2-30,'Weighed','#ffd86a',1);p.hp=Math.min(p.max,p.hp+p.max*.03);au.sfx('coin')}}
+  if(on.nine&&++X.nine%9===0&&e.hp>0){xuHit(e,e.max*(e.boss?.003:.04),null,30);fxT(e.x,e.y-e.r*1.6,'star_09','#ff4f7b',50,120,.35,1,0);addNum(e.x,e.y-e.r*2-34,'IX','#ff4f7b',1)}
+  if(on.scale&&!X.beam){X.sc++;if(X.sc>=20){X.sc=0;let big=null;for(const o of B.live)if(o.hp>0&&(!big||o.hp>big.hp))big=o;if(big){X.beam={x:big.x,y:big.y,t:.5};xuHit(big,atk()*15,-1.57,20);big.stun=Math.max(big.stun||0,big.boss?.4:1);fxT(big.x,big.y-200,'light_01','#ff9fc0',60,360,.5,1,0);B.flashS=Math.max(B.flashS||0,.15);B.flashC='#ff4f7b';B.shake=Math.max(B.shake,.5);au.sfx('bolt')}}}
+  if(as.rivet&&++X.rv%6===0){const a=angTo(p,e);B._gu=1;try{for(const o of B.live.slice()){if(o===e||o.hp<=0)continue;const dx=o.x-e.x,dy=o.y-e.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<420&&pe<o.r+22)hitEnemy(o,dmg*1.5,a,60,false)}}finally{B._gu=0}fxBolt(e.x,e.y-e.r,e.x+Math.cos(a)*420,e.y-e.r+Math.sin(a)*420,'#ffb35a',.2)}
+  if(as.linked){const o=nearest(e,160,e);if(o){fxBolt(e.x,e.y-e.r,o.x,o.y-o.r,'#c8c4bc',.15);xuHit(o,dmg*.25,null,10)}}}
+function xuOnKill(e){const X=xuS();if(!X)return;const u=guOn(),as=asOn(),on=rlOn(),p=B.p,heal=f=>{if(p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*f)};
+  if(u.ledger&&++X.led>=12){X.led=0;X.ledT=8;addNum(p.x,p.y-90,'+25% damage','#c9a25a',1);ring(p.x,p.y-30,'#c9a25a',100);au.sfx('rankup')}
+  if(u.names){X.nm++;if(X.nm%10===0&&X.nm<=100)addNum(p.x,p.y-90,(X.nm/10)+' of 10','#e8d2a0',1)}
+  if(u.hook&&e.elite){X.hk.push(B.t+20);if(X.hk.length>5)X.hk.shift();addNum(p.x,p.y-90,'Stolen x'+X.hk.length,'#ffd86a',1);au.sfx('coin')}
+  if(u.drinker){if(p.hp>=p.max*.99){const S=guS();if(S)S.sh=Math.min(p.max*.2,S.sh+p.max*.03)}else heal(.02)}
+  if(u.weight&&X.wt<15){X.wt++;if(X.wt===15)addNum(p.x,p.y-90,'Full weight','#ffd86a',1)}
+  if(u.ladle&&++X.soup>=10){X.soup=0;heal(B.helper?.18:.12);addNum(p.x,p.y-90,'Soup!','#a8e8a0',1);puff(p.x,p.y-20,'#e8d2a0',16);au.sfx('heal')}
+  if(u.deepeye&&e.dmk){for(let i=0;i<3;i++)X.motes.push({x:e.x,y:e.y-e.r,vx:rnd(-200,200),vy:rnd(-260,-80),t:0,tg:null})}
+  if(on.forty){X.fs++;if(X.fs>=40){X.fs=0;const ts=B.live.filter(o=>o.hp>0);for(let i=0;i<40;i++)X.bolts.push({x:p.x,y:p.y-30,vx:Math.cos(i*.157)*420,vy:Math.sin(i*.157)*420,t:0,tg:ts.length?ts[i%ts.length]:null});addNum(p.x,p.y-100,'40 sparks','#ffd86a',1);B.flashS=Math.max(B.flashS||0,.12);B.flashC='#ffd86a';au.sfx('rankup')}}
+  if(on.door)X.dk++;
+  if(xuSet('ironrow')>=4&&++X.irK>=15){X.irK=0;const D=rlDps();B._gu=1;try{for(const o of B.live.slice())if(o.hp>0){o.stun=Math.max(o.stun||0,o.boss?.4:1.5);hitEnemy(o,atk()*2,angTo(p,o),0,false);fxBolt(clamp(o.x+rnd(-200,200),0,AW),AH,o.x,o.y-o.r,'#c8c4bc',.3)}}finally{B._gu=0}addNum(p.x,p.y-110,'Iron Row!','#e8d2a0',1);B.shake=Math.max(B.shake,.4);au.sfx('slam')}
+  if(as.giver)heal(.01)}
+function xuOnCast(){const X=xuS();if(!X)return;const u=guOn(),on=rlOn(),as=asOn(),p=B.p,id=B.skId||'?';
+  X.brimT=0;
+  if(u.council&&X.cn4<4){if(X.sk.indexOf(id)<0){X.sk.push(id);X.cn4=X.sk.length;if(X.cn4>=4){addNum(p.x,p.y-90,'Chain full','#ffd86a',1);au.sfx('coin')}}else{X.sk=[id];X.cn4=1}}
+  if(on.flare&&++X.flr%3===0){let far=null,fd=0;for(const o of B.live)if(o.hp>0){const d=dist(o,p);if(d>fd){fd=d;far=o}}if(far){fxBolt(p.x,p.y-30,far.x,far.y-far.r,'#ff9fc0',.35);for(const o of B.live)if(o.hp>0&&dist(o,far)<170)o.flr=B.t+5;xuBurst(far.x,far.y,170,rlDps()*.8,'#ff9fc0',0);au.sfx('bolt')}}}
+function xuKit(){const X=xuS();if(!X)return;const u=guOn(),p=B.p,K=B.kc;
+  if(u.ninth&&K&&Math.random()<.35){K.cd=Math.min(K.cd,.4);addNum(p.x,p.y-90,'Ready again','#c9a25a',1)}
+  if(u.wick){for(const e of B.live)if(e.hp>0&&dist(e,p)<300){e.brn=4;e.wk=1}ring(p.x,p.y-20,'#ff8a3a',300);fxT(p.x,p.y-20,'fire_01','#ff8a3a',60,300,.6,.7)}
+  if(u.lampeat){let n=0;for(const e of B.live)if(e.hp>0&&dist(e,p)<340){n++;if(!e.boss){const a=angTo(e,p),d=dist(e,p);e.x+=Math.cos(a)*Math.max(0,d-70)*.8;e.y+=Math.sin(a)*Math.max(0,d-70)*.8}}X.lpN=Math.min(10,n);X.lpT=6;fxS('vort',p.x,p.y,{l:.8,sc:1.2,sy:.6,vr:-6,f0:2,a:.5});if(n)addNum(p.x,p.y-90,'+'+X.lpN*4+'%','#d0a0ff',1)}
+  if(xuSet('diver')>=4)X.pools.push({x:p.x,y:p.y,t:0,l:5,r:130})}
+function xuHurt(dmg){const X=xuS();if(!X)return;const u=guOn(),on=rlOn(),p=B.p;
+  if(u.chainb)X.store+=dmg;
+  if(u.hiwat&&X.hw<10)X.hw++;
+  if(u.wyrm){X.wy=Math.min(6,X.wy+1);X.wyT=2}
+  if(on.heart&&p.hp<=0&&!(X.heart>0)){X.heart=60;X.lightT=4;p.hp=Math.round(p.max*.4);p.inv=4;B.flashS=.4;B.flashC='#e8e4ff';ring(p.x,p.y-30,'#e8e4ff',220);fxT(p.x,p.y-40,'light_01','#ffffff',80,320,.8,.9,0);addNum(p.x,p.y-110,ASC.loot.RELIC.heart.n,'#ff4f7b',1);au.sfx('rankup')}
+  if(u.breach&&p.hp>0&&p.hp<p.max*.4&&!(X.brCd>0)){X.brCd=20;p.hp=Math.min(p.max,p.hp+p.max*.15);B._gu=1;try{rlHitAll(p.x,p.y,220,rlDps()*.6,320,.6)}finally{B._gu=0}B.rl&&B.rl.waves.push({x:p.x,y:p.y,t:0,l:.6,r:230,col:'#4fd2c2',k:'slam'});puff(p.x,p.y-10,'#9ff0e6',24);addNum(p.x,p.y-90,'Breach!','#9ff0e6',1);au.sfx('slam')}}
+function xuTick(dt){const X=xuS();if(!X||B.ended)return;const u=guOn(),as=asOn(),on=rlOn(),p=B.p,D=rlDps(),mv=B.mvIn>.3;
+  if(X.ledT>0)X.ledT-=dt;if(X.lpT>0)X.lpT-=dt;if(X.lightT>0)X.lightT-=dt;if(X.heart>0)X.heart-=dt;if(X.brCd>0)X.brCd-=dt;
+  while(X.hk.length&&X.hk[0]<B.t)X.hk.shift();
+  // standing still / walking / running
+  if(mv){X.still=0;X.walk+=dt;if(u.hunt)X.hunt=Math.min(3,X.hunt+dt)}else{X.still+=dt;X.walk=0}
+  if(u.stair&&X.walk>=5&&X.st3<=0){X.st3=3;X.walk=0;addNum(p.x,p.y-90,'Step 912','#e8d2a0',1);au.sfx('orb')}
+  if(u.sound&&(X.ping-=dt)<=0){X.ping=6;B.rl&&B.rl.waves.push({x:p.x,y:p.y,t:0,l:.9,r:420,col:'#9fe6ff',k:'storm'});for(const e of B.live)if(e.hp>0&&dist(e,p)<420)e.snd=B.t+4;au.sfx('tele')}
+  if(u.chainb&&(X.lash-=dt)<=0){X.lash=5;if(X.store>0){const t=nearest(p,520);if(t){fxBolt(p.x,p.y-26,t.x,t.y-t.r,'#c8c4bc',.3);xuHit(t,X.store*3,null,90);au.sfx('slam')}X.store=0}}
+  if(u.wyrm&&X.wy>0&&(X.wyT-=dt)<=0){X.wy--;X.wyT=2}
+  if(u.hiwat&&p.hp>=p.max*.99)X.hw=Math.max(0,X.hw-dt*2);
+  if(u.lure)for(const e of B.live)if(e.hp>0&&!e.boss){const d=dist(e,p);if(d>60&&d<500){const a=angTo(e,p);e.x+=Math.cos(a)*28*dt;e.y+=Math.sin(a)*28*dt}}
+  if(u.fist&&!X.fist&&(X.fistCd-=dt)<=0)X.fist=1;
+  if(u.hollow){X.hbT-=dt;const cap=p.max*.6;if(X.hbT<=0&&X.hb<cap){X.hb=cap;ring(p.x,p.y-28,'#e8e4ff',60)}}else X.hb=0;
+  if(u.wick&&(X.wkT=(X.wkT||0)+dt)>=1){X.wkT=0;for(const e of B.live)if(e.hp>0&&e.wk&&e.brn>0)for(const o of B.live)if(o!==e&&o.hp>0&&!(o.brn>0)&&dist(o,e)<110){o.brn=3;o.wk=1;fxT(o.x,o.y-o.r,'flame_02','#ff8a3a',20,50,.4,.8)}}
+  if(on.door&&(X.door-=dt)<=0){X.door=5;const f=1+.4*Math.min(10,X.dk);X.dk=0;if(p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*.04);xuBurst(p.x,p.y,200,atk()*3*f,'#fff4c0',0,90);fxT(p.x,p.y-30,'star_09','#fff4d0',120,60,.3,1,0);au.sfx('halo')}
+  if(xuSet('wall')>=4&&(X.gun-=dt)<=0){X.gun=8;const ts=B.live.filter(o=>o.hp>0).sort(()=>Math.random()-.5).slice(0,3);ts.forEach((o,i)=>X.fx.push({k:'shell',x:o.x,y:o.y,t:-.25*i,l:.7}))}
+  for(let i=X.fx.length-1;i>=0;i--){const f=X.fx[i];const t0=f.t;f.t+=dt;if(t0<f.l&&f.t>=f.l){xuBurst(f.x,f.y,120,atk()*3,'#ffb35a',.8,200);fxS('boom',f.x,f.y-20,{l:.45,sc:1.2,f0:3,a:.7});B.shake=Math.max(B.shake,.3);au.sfx('explode')}if(f.t>f.l+.3)X.fx.splice(i,1)}
+  for(let i=X.pools.length-1;i>=0;i--){const q=X.pools[i];q.t+=dt;if(q.t>=q.l){X.pools.splice(i,1);continue}if(Math.hypot(p.x-q.x,(p.y-q.y)*1.4)<q.r&&p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*.02*dt)}
+  if(as.brim){X.brimT+=dt;if(X.brimT>=4&&X.brim<=0){X.brim=5;X.brimT=-99;ring(p.x,p.y-30,'#ffa63a',60)}}
+  if(as.undert&&(X.und-=dt)<=0){X.und=7;for(const e of B.live)if(e.hp>0&&!e.boss&&dist(e,p)<320){const a=angTo(e,p),d=dist(e,p);e.x+=Math.cos(a)*(d-60)*.6;e.y+=Math.sin(a)*(d-60)*.6;e.slw=Math.max(e.slw||0,2)}fxS('vort',p.x,p.y,{l:.9,sc:1.4,sy:.6,vr:-5,f0:2,a:.45});au.sfx('tele')}
+  if(as.orbit){X.orb+=dt;if((X.obT=(X.obT||0)+dt)>=.25){X.obT=0;for(let k=0;k<2;k++){const a=X.orb*3+k*Math.PI,ox=p.x+Math.cos(a)*90,oy=p.y-26+Math.sin(a)*55;for(const e of B.live)if(e.hp>0&&Math.hypot(e.x-ox,e.y-e.r-oy)<e.r+24){xuHit(e,atk()*.4,null,10);break}}}}
+  // shadow echoes (What She Took)
+  for(let i=X.echo.length-1;i>=0;i--){const q=X.echo[i];q.t-=dt;if(q.t<=0){X.echo.splice(i,1);if(q.e.hp>0){xuHit(q.e,q.d,null,10);fxT(q.e.x,q.e.y-q.e.r,'scratch_01','#6a5a8a',60,70,.25,.8)}}}
+  // seeking motes and sparks
+  const seek=(arr,dmg,col)=>{for(let i=arr.length-1;i>=0;i--){const m=arr[i];m.t+=dt;if(!m.tg||m.tg.hp<=0)m.tg=nearest(m,700);if(m.tg){const a=Math.atan2(m.tg.y-m.tg.r-m.y,m.tg.x-m.x),sp=m.t<.25?0:900*dt;m.vx+=Math.cos(a)*sp*2;m.vy+=Math.sin(a)*sp*2;const v=Math.hypot(m.vx,m.vy),mx=620;if(v>mx){m.vx*=mx/v;m.vy*=mx/v}}m.x+=m.vx*dt;m.y+=m.vy*dt;if(m.tg&&Math.hypot(m.x-m.tg.x,m.y-m.tg.y+m.tg.r)<m.tg.r+10){xuHit(m.tg,dmg,null,20);fxT(m.x,m.y,'spark_02',col,30,60,.2,.9);arr.splice(i,1);continue}if(m.t>3)arr.splice(i,1)}};
+  seek(X.motes,D*.3,'#9fe6ff');seek(X.bolts,atk()*.6,'#ffd86a');
+  if(X.beam){X.beam.t-=dt;if(X.beam.t<=0)X.beam=null}}
+function xuDraw(){const X=B&&B.xu,p=B&&B.p;if(!X||!p)return;const u=guOn();g.save();
+  for(const q of X.pools){const a=Math.min(1,(q.l-q.t))*.5;g.globalAlpha=a;g.fillStyle='rgba(159,230,255,.18)';g.strokeStyle='#9fe6ff';g.lineWidth=2;g.beginPath();g.ellipse(q.x,q.y,q.r,q.r*.7,0,0,6.283);g.fill();g.stroke()}
+  g.globalAlpha=1;
+  if(u.tether&&X.tg&&X.tg.hp>0){g.strokeStyle='rgba(201,162,90,.75)';g.lineWidth=2;g.setLineDash([8,5]);g.lineDashOffset=-T*40;g.beginPath();g.moveTo(p.x,p.y-30);g.lineTo(X.tg.x,X.tg.y-X.tg.r);g.stroke();g.setLineDash([])}
+  if(u.lure){const ly=p.y-90+Math.sin(T*3)*4;g.globalAlpha=.25;g.fillStyle='#9fe6ff';g.beginPath();g.arc(p.x,ly,26,0,6.283);g.fill();g.globalAlpha=.95;g.fillStyle='#e8fbff';g.beginPath();g.arc(p.x,ly,5,0,6.283);g.fill();g.strokeStyle='rgba(232,251,255,.4)';g.lineWidth=1;g.beginPath();g.moveTo(p.x,p.y-48);g.quadraticCurveTo(p.x+10,ly+20,p.x,ly);g.stroke()}
+  if(X.hb>0){g.globalAlpha=Math.min(.75,.3+X.hb/p.max);g.strokeStyle='#e8e4ff';g.lineWidth=3;g.beginPath();g.ellipse(p.x,p.y-28,34+Math.sin(T*5)*2,44,0,0,6.283);g.stroke()}
+  if(X.lightT>0){g.globalAlpha=.35+.2*Math.sin(T*14);g.fillStyle='#ffffff';g.beginPath();g.ellipse(p.x,p.y-28,40,52,0,0,6.283);g.fill()}
+  if(asOn().orbit)for(let k=0;k<2;k++){const a=X.orb*3+k*Math.PI;g.globalAlpha=.9;g.fillStyle='#ffd86a';g.beginPath();g.arc(p.x+Math.cos(a)*90,p.y-26+Math.sin(a)*55,6,0,6.283);g.fill();g.globalAlpha=.25;g.beginPath();g.arc(p.x+Math.cos(a)*90,p.y-26+Math.sin(a)*55,16,0,6.283);g.fill()}
+  g.globalAlpha=1;
+  for(const m of X.motes){g.fillStyle='#9fe6ff';g.beginPath();g.arc(m.x,m.y,4,0,6.283);g.fill()}
+  for(const m of X.bolts){g.fillStyle='#ffd86a';g.beginPath();g.arc(m.x,m.y,3,0,6.283);g.fill()}
+  for(const f of X.fx)if(f.t<f.l&&f.t>-0.01){const k=f.t/f.l;g.globalAlpha=.4+.4*k;g.strokeStyle='#ffb35a';g.lineWidth=2;g.beginPath();g.ellipse(f.x,f.y,70*(1-k)+20,40*(1-k)+12,0,0,6.283);g.stroke();g.fillStyle='#ffcf8a';g.beginPath();g.arc(f.x,f.y-400*(1-k),6,0,6.283);g.fill()}
+  if(X.beam){g.globalAlpha=Math.min(1,X.beam.t*3);g.fillStyle='rgba(255,159,192,.5)';g.fillRect(X.beam.x-18,X.beam.y-600,36,600);g.fillStyle='rgba(255,255,255,.8)';g.fillRect(X.beam.x-5,X.beam.y-600,10,600)}
+  // small counters over Ren
+  const tags=[];if(u.fist&&X.fist)tags.push(['FIST','#fff4c0']);if(u.stair&&X.st3>0)tags.push(['x2.5 ×'+X.st3,'#e8d2a0']);if(u.council&&X.cn4)tags.push(['◆'.repeat(X.cn4),'#ffd86a']);if(u.weight&&X.wt)tags.push([X.wt+'⚖','#ffd86a']);if(X.hk.length)tags.push(['⚓'+X.hk.length,'#ffd86a']);if(u.hunt&&X.hunt>=3)tags.push(['HUNT','#c9a25a']);if(u.wyrm&&X.wy)tags.push(['◈'+X.wy,'#9fd8a0']);if(rlOn().forty&&X.fs)tags.push([X.fs+'/40','#ffd86a']);if(X.brim>0)tags.push(['+60% ×'+X.brim,'#ffa63a']);
+  if(tags.length){g.globalAlpha=.9;g.font='700 13px "Barlow Condensed",sans-serif';g.textAlign='center';tags.forEach((t,i)=>{g.fillStyle=t[1];g.fillText(t[0],p.x+(i-(tags.length-1)/2)*44,p.y-96)})}
+  g.restore()}
 function kitMul(){return 1}
 function kitCd(){return 1}
 function kitKill(e){}
@@ -1003,7 +1133,7 @@ function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.
 function mythOffer(){if(mode!=='hub'||!P||(P.flags&&P.flags.mythT))return;if(!$('sheet').classList.contains('hide'))return;const L=ASC.loot;if(!L||!L.BOX.myth)return;
   sheet(ADX.mythT,`<div class="card" style="border-left:3px solid #ff4f7b"><div class="tx"><b style="color:#ff4f7b">${esc(L.BOX.myth.name)}</b><small>${ADX.mythD}</small></div><button class="btn p" id="mythGo">${ADX.mythC}</button></div>`,
   b=>{b.querySelector('#mythGo').addEventListener('click',()=>{P.flags=P.flags||{};if(P.flags.mythT)return;P.flags.mythT=1;P.box.myth=(P.box.myth||0)+1;save();closeSheet();au.sfx('unlock');toast(ADX.mythOk);refreshHub()})})}
-/*CRT*/const CRT={t:'Credits',d:'The people behind the art.',b:'Open',sprT:'Goblin, orc and skeleton sprites',sprD:'From the Liberated Pixel Cup (LPC) and the Universal LPC Spritesheet Character Generator. Ren\'s body, the cast\'s fight bodies and their animations: Flare avatar art by Clint Bellanger and the Flare team (flarerpg.org, github.com/flareteam/flare-game), CC-BY-SA 3.0. Dressed, recoloured and arranged for this game. Monster bosses: Flare enemy art by Clint Bellanger and the Flare team (CC-BY-SA 3.0); wolves from \'Wolf monsters animated\' by Danimal, Micket and Poss (opengameart.org/content/wolf-monsters-animated, CC-BY-SA). Recoloured per boss (chapters 1-36). Every monster boss from chapter 37 on, and the late enemies, were modelled and rendered from scratch for this game with three.js (MIT licence, threejs.org).',lic:'Licences',by:'Artists',src:'Source: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator and opengameart.org',monT:'Monster sprites',monD:'Free art from OpenGameArt.org.',porT:'Character portraits',porD:'Made from the Flare Portrait Packs 1 to 5 by Justin Nichol. Faces were blended, recoloured and relit for this game. Licence: CC-BY-SA 3.0 (also GPL 2.0/3.0). Our changed portraits are shared under the same licence.',porS:'Source: opengameart.org/content/flare-portrait-pack-number-one (and packs two to five)',icT:'Icons',icD:'Skill, item, gear and menu icons by Lorc, Delapouite, Skoll, Lucas MS, DarkZaitzev and Cathelineau, from game-icons.net. Licence: CC BY 3.0. Recoloured for this game.',icS:'Source: game-icons.net · creativecommons.org/licenses/by/3.0',vfxT:'Spell and sword effects',vfxD:'"Weapon Slash Effect", "Arcane Magic Effect", "Cosmic Time", "Earth Impact" and "Angel Shield Effect" by Cethiel; "Radial lightning effect" by 13rice; "Plasma Electric Effect Animations" by Reactorcore; "2D Explosion Animations" by Sinestesia (recoloured). Spell glows, sparks, fire and smoke from the "Particle Pack" by Kenney (kenney.nl). Licence: CC0 (public domain). Thank you.',vfxS:'Source: opengameart.org/content/weapon-slash-effect, opengameart.org/content/radial-lightning-effect and opengameart.org/content/particle-pack-80-sprites',sfxT:'Sounds',sfxD:'Hit, crit and heavy-kill sounds are mixed from the "Punch" and "Impact" packs by qubodup on OpenGameArt.org. Gear, chest and salvage sounds: "RPG Sound Pack" by artisticdude and "50 RPG sound effects" by Kenney. Temper hammer: "Hammer on Anvil" by themightyglider. Magic chime made with jsfxr. Other sounds: SFX Kit by Wyzowl. Licence: CC0 (public domain). Thank you.',sfxS:'Source: opengameart.org/content/punch, opengameart.org/content/impact, opengameart.org/content/rpg-sound-pack, opengameart.org/content/50-rpg-sound-effects and opengameart.org/content/hammer-on-anvil'};/*CRTEND*/
+/*CRT*/const CRT={t:'Credits',d:'The people behind the art.',b:'Open',sprT:'Goblin, orc and skeleton sprites',sprD:'From the Liberated Pixel Cup (LPC) and the Universal LPC Spritesheet Character Generator. Ren\'s body, the cast\'s fight bodies and their animations: Flare avatar art by Clint Bellanger and the Flare team (flarerpg.org, github.com/flareteam/flare-game), CC-BY-SA 3.0. Dressed, recoloured and arranged for this game. Monster bosses: Flare enemy art by Clint Bellanger and the Flare team (CC-BY-SA 3.0); wolves from \'Wolf monsters animated\' by Danimal, Micket and Poss (opengameart.org/content/wolf-monsters-animated, CC-BY-SA). Recoloured per boss (chapters 1-36). Every monster boss from chapter 37 on, and the late enemies, were modelled and rendered from scratch for this game with three.js (MIT licence, threejs.org).',lic:'Licences',by:'Artists',src:'Source: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator and opengameart.org',monT:'Monster sprites',monD:'Free art from OpenGameArt.org.',porT:'Character portraits',porD:'Made from the Flare Portrait Packs 1 to 5 by Justin Nichol. Faces were blended, recoloured and relit for this game. Licence: CC-BY-SA 3.0 (also GPL 2.0/3.0). Our changed portraits are shared under the same licence.',porS:'Source: opengameart.org/content/flare-portrait-pack-number-one (and packs two to five)',icT:'Icons',icD:'Skill, item, gear and menu icons by Lorc, Delapouite, Skoll, Lucas MS, DarkZaitzev, Cathelineau and Willdabeast, from game-icons.net. Licence: CC BY 3.0. Recoloured for this game.',icS:'Source: game-icons.net · creativecommons.org/licenses/by/3.0',vfxT:'Spell and sword effects',vfxD:'"Weapon Slash Effect", "Arcane Magic Effect", "Cosmic Time", "Earth Impact" and "Angel Shield Effect" by Cethiel; "Radial lightning effect" by 13rice; "Plasma Electric Effect Animations" by Reactorcore; "2D Explosion Animations" by Sinestesia (recoloured). Spell glows, sparks, fire and smoke from the "Particle Pack" by Kenney (kenney.nl). Licence: CC0 (public domain). Thank you.',vfxS:'Source: opengameart.org/content/weapon-slash-effect, opengameart.org/content/radial-lightning-effect and opengameart.org/content/particle-pack-80-sprites',sfxT:'Sounds',sfxD:'Hit, crit and heavy-kill sounds are mixed from the "Punch" and "Impact" packs by qubodup on OpenGameArt.org. Gear, chest and salvage sounds: "RPG Sound Pack" by artisticdude and "50 RPG sound effects" by Kenney. Temper hammer: "Hammer on Anvil" by themightyglider. Magic chime made with jsfxr. Other sounds: SFX Kit by Wyzowl. Licence: CC0 (public domain). Thank you.',sfxS:'Source: opengameart.org/content/punch, opengameart.org/content/impact, opengameart.org/content/rpg-sound-pack, opengameart.org/content/50-rpg-sound-effects and opengameart.org/content/hammer-on-anvil'};/*CRTEND*/
 const MUSCR={t:'Music',d:'Free music from OpenGameArt.org, all CC0 (public domain). The other tracks were made for this game. Thank you.',
   l:[['Streets and docks','"Dark Alleys, Dark Times" by Section 31','opengameart.org/content/dark-alleys-dark-times'],
      ['Sewers, mines and the seam','"When the Shadows Gather" by Tsorthan Grove','opengameart.org/content/when-the-shadows-gather'],
@@ -1501,11 +1631,11 @@ function useNaswar(){if(!B||B.ended||B.paused)return;if(dmv('noPot',0)){au.sfx('
   if(!(P.nas>0)){au.sfx('deny');toast(STX.nsNone);return}if(B.nasT>0){au.sfx('deny');toast(STX.nsBusy);return}
   P.nas--;hk('pot');save();B.nasT=6;B.nasH=B.p.max*.45/6;au.sfx('heal');puff(B.p.x,B.p.y-20,'#7fae4a',22);addNum(B.p.x,B.p.y-80,STX.nsPop,'#a8d86a',1)}
 function useSkill(id){if(!B||B.ended||B.paused||!B.S)return;const s=SPL().find(k=>k.id===id);if(!s)return;if(P.tier<s.tier){au.sfx('deny');return}
-  let ok=false;try{ok=B.S.use(id)}catch(e){console.warn(e)}if(!ok)au.sfx('deny');else{bty('skill');rlOnCast();asxOnCast();bkSkill(id==='starfall'||id==='thousand'||id==='needle'?1:0);if(DYN[id])setTimeout(()=>{if(B&&!B.ended)dynSay(id)},450);if(id==='skip'&&adOn()){B.ad.pulls++;if(B.ad.pulls>=2&&!B.ad.spread){B.ad.spread=1;for(const e of B.en)e.brace=1;banner(ADX.spread,ADX.spreadD,1.6)}}if(asOn().echo&&B.S.echo)try{B.S.echo()}catch(e){console.warn(e)}}}
+  let ok=false;try{ok=B.S.use(id)}catch(e){console.warn(e)}if(!ok)au.sfx('deny');else{bty('skill');B.skId=id;rlOnCast();asxOnCast();bkSkill(id==='starfall'||id==='thousand'||id==='needle'?1:0);if(DYN[id])setTimeout(()=>{if(B&&!B.ended)dynSay(id)},450);if(id==='skip'&&adOn()){B.ad.pulls++;if(B.ad.pulls>=2&&!B.ad.spread){B.ad.spread=1;for(const e of B.en)e.brace=1;banner(ADX.spread,ADX.spreadD,1.6)}}if(asOn().echo&&B.S.echo)try{B.S.echo()}catch(e){console.warn(e)}}}
 function hurt(dmg){
   const p=B.p;if(p.inv>0||B.ended)return;if(rlHurtPre())return;if(B.ad)B.ad.hit+=dmg;
   if(asOn().ward&&!(B.awT>0)){B.awT=8;p.inv=.35;ring(p.x,p.y-30,'#ffa63a',70);addNum(p.x,p.y-80,FG.blocked,'#ffa63a',1);au.sfx('orb');return}
-  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));{const left=Math.round(guShield(dmg));if(left<=0){p.inv=.2;addNum(p.x,p.y-60,'0','#9fe6ff');return}dmg=left}p.hp-=dmg;guHurt();buzz(dmg>p.max*.15?60:30);p.inv=.35;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);
+  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));{const left=Math.round(guShield(dmg));if(left<=0){p.inv=.2;addNum(p.x,p.y-60,'0','#9fe6ff');return}dmg=left}p.hp-=dmg;guHurt(dmg);buzz(dmg>p.max*.15?60:30);p.inv=.35;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);
   B.combo=0;
   const ab=GB().ab||{};
   if(ab.thorns){const t=nearest(p,420);if(t){hitEnemy(t,dmg*.8,Math.atan2(t.y-p.y,t.x-p.x),30,false);fxT(t.x,t.y-t.r,'scratch_01','#ff6a5a',70,80,.3,1);fxT(p.x,p.y-26,'star_04','#ff8a7a',60,30,.2,.8,0)}}
@@ -1550,7 +1680,7 @@ function hitEnemy(e,dmg,a,kb,crit){
     if(A.includes('farguard')&&dist(B.p,e)>200)dmg=Math.max(1,Math.round(dmg*.35));
     if(A.includes('sparking')&&B.t-(e.spT||0)>.9&&B.eb.length<200){e.spT=B.t;for(let i=0;i<3;i++)shoot(e.x,e.y-e.r,Math.random()*6.283,230,e.dmg*.45,'#cfefff',{r:6,l:1.8});fxS('zap',e.x,e.y-e.r,{l:.24,sc:.4,f0:3,a:.6})}
     if(e.bar>0){const ab0=Math.min(e.bar,dmg);e.bar-=ab0;dmg-=ab0;if(e.bar<=0){e.bar=0;ring(e.x,e.y-e.r,'#6ab8ff',e.r*2);puff(e.x,e.y-e.r,'#9fd0ff',10)}if(dmg<=0){e.flash=.08;addNum(e.x+rnd(-8,8),e.y-e.r*1.6-14,ab0,'#6ab8ff');return}}}
-  const e0=Math.max(0,e.hp);e.hp-=dmg;e.flash=.12;rlOnHit(e);asxOnHit(e);guOnHit(e,dmg);if(GB().leech&&B.p.hp>0){/* leech: no overkill, and at most 3% of max health per second (PoE-style leech rate cap) */const lh=Math.min(Math.min(dmg,e0)*GB().leech/100,B.lchB==null?B.p.max*.03:B.lchB);B.lchB=(B.lchB==null?B.p.max*.03:B.lchB)-lh;B.p.hp=Math.min(B.p.max,B.p.hp+lh)};
+  const e0=Math.max(0,e.hp);e.hp-=dmg;e.flash=.12;B.lcr=crit;rlOnHit(e);asxOnHit(e);guOnHit(e,dmg);if(GB().leech&&B.p.hp>0){/* leech: no overkill, and at most 3% of max health per second (PoE-style leech rate cap) */const lh=Math.min(Math.min(dmg,e0)*GB().leech/100,B.lchB==null?B.p.max*.03:B.lchB);B.lchB=(B.lchB==null?B.p.max*.03:B.lchB)-lh;B.p.hp=Math.min(B.p.max,B.p.hp+lh)};
   const k=(e.boss?.12:1)*(e.aff&&e.aff.includes('unstoppable')?0:1)*(kb||60);e.vx+=Math.cos(a)*k;e.vy+=Math.sin(a)*k;
   addNum(e.x+rnd(-8,8),e.y-e.r*1.6-14,dmg,crit?'#ffe08a':'#ffffff',crit);
   hitFeel(e,dmg,a,crit);

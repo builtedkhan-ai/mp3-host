@@ -112,7 +112,17 @@
     glass: { n: 'Glass Aspect', d: 'You deal 50% more damage. You also take 35% more.' },
     still: { n: 'Aspect of Standing Ground', d: 'While you stand still and attack, your damage climbs, up to 80% more. Moving resets it.' },
     storm: { n: 'Storm-Step Aspect', d: 'Moving builds charge. When it is full, your next hit sets off a ring of lightning around you.' },
-    cull: { n: 'Aspect of the Last Count', d: 'Normal enemies under 15% health die at once. Each one you finish this way heals you a little.' }
+    cull: { n: 'Aspect of the Last Count', d: 'Normal enemies under 15% health die at once. Each one you finish this way heals you a little.' },
+    orbit: { n: 'Aspect of the Wall Lamps', d: 'Two small lamps circle you. Enemies they touch take 40% of your attack.' },
+    giver: { n: 'Aspect of the Giving Table', d: 'Kills heal 1% of your max health. While you are at full health, you deal 8% more damage.' },
+    mote: { n: 'One Mote Aspect', d: 'Your first hit on each enemy deals 80% more damage.' },
+    heavy: { n: 'Aspect of the Heavy Hand', d: 'Hits on stunned or frozen enemies deal 25% more damage.' },
+    brim: { n: 'Brimming Aspect', d: 'Go 4 seconds without using a skill and your next 5 hits deal 60% more damage.' },
+    rivet: { n: 'Rivet Aspect', d: 'Every 6th hit fires a hot rivet straight through the enemy, hitting everything behind it for 150%.' },
+    linked: { n: 'Aspect of Linked Iron', d: 'Each hit also strikes the closest other enemy for 25% of the damage.' },
+    crowd: { n: 'Aspect of the Asked', d: 'You deal 4% more damage for each enemy near you, up to 32%.' },
+    undert: { n: 'Undertow Aspect', d: 'Every 7 seconds, the water pulls every enemy near you closer and slows them.' },
+    iron: { n: 'Iron Row Aspect', d: 'You take 3% less damage for each enemy near you, up to 15%.' }
   };
   var TXT = { great: 'great roll', dust: 'Seam dust', locked: 'fixed' };
   /*ASP_END*/
@@ -198,6 +208,104 @@
     crown: { n: 'Gutter Crown', s: 'hood', b: 'kl', d: '+2 to your knack level. The rarest thing in the canals.', l: 'Found in a storm drain. Worn by a king of nothing.', w: .25 }
   };
   var KUK = Object.keys(KU);
+  /*LOOT3*/
+  // ===== Loot 3.0 (chapters 37-100): late knack uniques, late Mythicals, sets, late bases, boss signature drops =====
+  // Late knack uniques. lv = lowest item level they drop at from normal loot (21 = chapter 37). Bosses with them as signature always can.
+  var KU3 = {
+    gavel: { n: "Grell's Council Gavel", s: 'focus', b: 'boss', d: 'Every 4th hit is a ruling: it hits a second time and stuns normal enemies for 1 second.', l: 'Order. Order. He banged it so hard the table split.' },
+    crack: { n: 'The Hairline', s: 'ring', b: 'crd', d: 'Crits crack an enemy. Crit a cracked enemy again and it shatters, hitting everyone near it for 2x.', l: 'A crack so thin you only see it when the light is wrong.' },
+    breach: { n: 'Breach Waders', s: 'boots', b: 'regen', d: 'When you drop under 40% health, a wave bursts out of you. It shoves enemies away and heals you 15%. Every 20 seconds.', l: 'The wall broke. These kept walking.' },
+    sound: { n: 'Sounding Line', s: 'amulet', b: 'eli', d: 'Every 6 seconds you ping the room. Enemies the ping touches take 20% more damage for 4 seconds.', l: 'Drop the line. Count. Listen for what answers.' },
+    wick: { n: "Lamp Zero's Wick", s: 'focus', b: 'knk', d: 'Your knack sets everything near you on fire. Every second, the fire jumps to enemies standing close.', l: 'The first lamp. It was never meant to go out.' },
+    ledger: { n: 'The Founding Ledger', s: 'amulet', b: 'xp', d: 'Each kill writes a line. Every 12 lines, you deal 25% more damage for 8 seconds.', l: 'Every name in the city, in one hand. Most were spelled wrong.' },
+    arm: { n: 'The Long Arm', s: 'gloves', b: 'atkf', d: 'Every 6th hit grabs the farthest enemy near you, drags it to your feet and stuns it.', l: 'The Watch never let anyone get far.' },
+    lure: { n: 'Lanternfish Lure', s: 'hood', b: 'luck', d: 'A small light hangs over your head. It slowly draws enemies in, and enemies close to it take 20% more damage.', l: 'Pretty light. Big teeth. Guess which one you see first.' },
+    hiwat: { n: 'High Water Mark', s: 'coat', b: 'mhp', d: 'Each time you get hit, the water rises: +3% damage, up to 30%. Healing back to full lets it drain.', l: 'Painted on the wall the night the sea came in.' },
+    names: { n: 'Two Thousand Names', s: 'amulet', b: 'boss', d: 'Every 10 kills in a fight: +3% damage and 3% less damage taken. Up to 10 times.', l: 'They read every name out loud. It took all night.' },
+    hook: { n: "Corvo's Prize Hook", s: 'gloves', b: 'eli', d: 'Killing a champion steals its strength: +10% damage for 20 seconds. Stacks 5 times.', l: 'A sailor takes what he can carry. Corvo can carry a lot.' },
+    tether: { n: 'The Tether', s: 'focus', b: 'cdr', d: 'Your hit ties a glowing line to one enemy. Until it dies, it is slowed and takes 30% more damage from you.', l: 'Pulled tight between two shores.' },
+    ballast: { n: 'Ballast Boots', s: 'boots', b: 'hpf', d: 'Stand still for 1 second and you get heavy: you take 30% less damage and your hits knock enemies far back.', l: 'Iron in the heels. You will not be moved.' },
+    deepeye: { n: "The Deepling's Eye", s: 'focus', b: 'crit', d: 'Crits mark enemies with Deep light. When a marked enemy dies, it bursts into 3 motes that hunt down other enemies.', l: 'It looked at Ren like it knew him. It did.' },
+    chainb: { n: 'Chainbound Shackle', s: 'ring', b: 'armor', d: 'You take 15% less damage. Damage you take is stored. Every 5 seconds the chain lashes the nearest enemy for 3x the stored damage.', l: 'Broken off a sailor who never asked to be there.' },
+    third: { n: 'The Third Scale', s: 'amulet', b: 'boss', d: 'The heavier the enemy, the harder you hit: up to 40% more damage to enemies with lots of health left.', l: 'It always tips toward the heavy side. That is the problem.' },
+    ninth: { n: 'Crown of the Ninth Scale', s: 'hood', b: 'kcd', d: 'After you use your knack, 35% chance it is ready again almost at once.', l: 'Nine floors up, the air is thin and the rules are thinner.' },
+    hunt: { n: 'Cliff Hound Collar', s: 'amulet', b: 'mvs', d: 'Run for 3 seconds and you start to hunt. Your next hit leaps you onto the target and bites for 2x.', l: 'Good dog. Bad master. Better now.' },
+    snap: { n: 'The Snapline', s: 'gloves', b: 'crd', d: 'Every hit pulls the enemy a little closer. The 6th hit on the same enemy snaps the line: 2x damage, and normal enemies are stunned.', l: 'It held the lift for ninety years. Then it did not.' },
+    drinker: { n: "First Drinker's Cup", s: 'ring', b: 'leech', d: 'Kills heal 2% of your max health. If you are already full, you get a shield instead, up to 20% of max health.', l: 'The first one to drink the light. Thirsty ever since.' },
+    stair: { n: 'Step 912', s: 'boots', b: 'mvs', d: 'Walk for 5 seconds and your next 3 hits deal 2.5x damage.', l: 'Marrow held this step. Count them. Every one.' },
+    ladle: { n: "Sabe's Soup Ladle", s: 'focus', b: 'hpf', d: 'Every 10 kills, you ladle out soup and heal 12% of your max health. With a crew friend along, 18%.', l: 'Who here has ever been asked? Sabe asked. Then fed them.' },
+    weight: { n: "Magistra's Gold Seal", s: 'ring', b: 'gold', d: 'Each kill adds a gold weight: +2% damage, up to 30%. But you also take 1% more damage per weight.', l: 'Weighed gold at sixteen. It never felt light again.' },
+    spy: { n: "Vask's Spyglass", s: 'hood', b: 'crit', d: 'Enemies far away from you take 35% more damage.', l: 'An admiral sees you long before you see him.' },
+    siege: { n: 'Siege-Tower Gauntlets', s: 'gloves', b: 'cls', d: 'Every 5th hit fires a cannon blast at the target. It hits everything near it and knocks them back.', l: 'Bolted onto the tower so it could punch the wall.' },
+    wyrm: { n: 'Stair Wyrm Scales', s: 'coat', b: 'armor', d: 'Each hit you take grows a scale, up to 6. Each scale means 5% less damage taken. One falls off every 2 seconds you are not hit.', l: 'It climbed the stair for a thousand years and wore it like armor.' },
+    fist: { n: "The Deep's Fist", s: 'gloves', b: 'dmg', d: 'Every 8 seconds, your next hit calls down a giant fist of light: 3x your attack to everything near the target, and a stun.', l: 'The Deep is tired. It still has a punch.' },
+    took: { n: 'What She Took', s: 'ring', b: 'crit', d: 'A shadow of you copies each of your hits a moment later, for 35% damage.', l: 'Half of your light, walking around without you.' },
+    hollow: { n: 'Hollow Heart', s: 'amulet', b: 'mhp', d: 'Your max health is cut in half. You get a light shield worth 60% of max health. It refills fully 4 seconds after you last got hit.', l: 'Nothing inside. That is what makes it light.' },
+    lampeat: { n: "Lamp Eater's Jaw", s: 'focus', b: 'knk', d: 'Your knack drags nearby enemies in. For 6 seconds you deal +4% damage for each one dragged, up to 40%.', l: 'It ate every lamp on the wall. Then it ate the wall.' },
+    council: { n: 'Gold Council Chain', s: 'amulet', b: 'cdr', d: 'Use 4 different skills in a row to fill the chain. Your next hit then deals 4x damage.', l: 'Nine seats. Nine votes. Always the same answer.' }
+  };
+  for (var k3 in KU3) { KU3[k3].w = .6; KU3[k3].lv = 21; KU[k3] = KU3[k3]; }
+  KUK = Object.keys(KU);
+  // Late Mythicals (relics). Same rules as the first twelve, but only from item level 21 up.
+  var RELIC3 = {
+    door: { n: 'The Door, Not the Cup', s: 'amulet', d: 'Every 5 seconds you give light away: a ring heals you 4% and hits every enemy near you for 3x your attack. Each kill since the last ring makes it 40% stronger.', l: 'Ren kept one laughing spark. He gave the rest back.' },
+    forty: { n: 'Forty Thousand Sparks', s: 'hood', d: 'Each kill gives you a spark, up to 40. At 40, they all fly out as hunting bolts, each one hitting for 60% of your attack.', l: 'Iron Row gave. Nobody had ever asked them before.' },
+    nine: { n: 'The Nine Scales', s: 'ring', d: 'Every 9th hit weighs the enemy: extra damage equal to 4% of its max health (0.3% on bosses).', l: 'Nine floors. Nine tests. One answer: enough.' },
+    heart: { n: 'Heart of the Deep', s: 'coat', d: 'When a hit would drop you, you turn into pure light for 4 seconds: you cannot be hurt, you deal double damage, and you heal to 40%. Every 60 seconds.', l: 'It poured into him as it died. It wanted to be carried.' },
+    flare: { n: "Aran's Signal Lamp", s: 'focus', d: 'Every 3rd skill fires a flare at the farthest enemy. It bursts, and everything near it takes 30% more damage for 5 seconds.', l: "Dad's idea. One lamp, across the whole sea." },
+    scale: { n: 'The Empty Scale', s: 'gloves', d: 'Each hit pours light into the scale. At 20 hits it tips: a beam crushes the toughest enemy for 15x your attack.', l: 'It weighed everything and held nothing.' }
+  };
+  for (var r3 in RELIC3) { RELIC3[r3].lv = 21; RELIC[r3] = RELIC3[r3]; }
+  RLK = Object.keys(RELIC);
+  // Sets (4 pieces each). Wear 2 for the stat bonus, 4 for the power. They drop from the bosses of their acts.
+  var SETCOL = '#3fd48a';
+  var SETS = {
+    ironrow: { n: 'Iron Row Kit', b2: { mhp: 12, cls: 10 }, d2: '+12% max health, +10% damage to close enemies', d4: 'Iron Row stands with you. Every 15 kills, the crowd throws chains: every enemy is stunned for 1.5 seconds and takes 2x your attack.',
+      p: [{ n: 'Iron Row Cap', s: 'hood', b: 'hpf', l: 'Everyone on the Row has one. Nobody remembers buying it.' }, { n: 'Soup-Line Coat', s: 'coat', b: 'mhp', l: 'Smells of onions and smoke. Warm all the way through.' }, { n: 'Chainbreaker Gloves', s: 'gloves', b: 'cls', l: 'For taking chains off. Other people\'s first.' }, { n: 'Barricade Boots', s: 'boots', b: 'armor', l: 'Stood on the barricade three nights. Did not step back.' }] },
+    gold: { n: 'Weighing House Regalia', b2: { crit: 4, crd: 20 }, d2: '+4% crit chance, +20% crit damage', d4: 'Crits add a gold weight to the enemy. At 7 weights it is Weighed: a 2x burst, and you heal 3%.',
+      p: [{ n: 'Gold Robe of Calder', s: 'coat', b: 'crd', l: 'Heavy. Gold thread is always heavy.' }, { n: 'Scale Circlet', s: 'hood', b: 'crit', l: 'A tiny scale sits on the brow. It never stops moving.' }, { n: 'Measure Ring', s: 'ring', b: 'crit', l: 'Tin, iron, gold. It reads you every time you make a fist.' }, { n: 'Gilt Weighing Rod', s: 'focus', b: 'dmg', l: 'Used to point at people. Then at their papers.' }] },
+    diver: { n: "Deep Diver's Gear", b2: { knk: 15, kcd: 8 }, d2: '+15% knack damage, +8% faster knack', d4: 'Your knack leaves a pool of Deep light for 5 seconds. Inside it you heal 2% a second, and enemies inside take 30% more damage.',
+      p: [{ n: 'Brass Diving Helm', s: 'hood', b: 'kcd', l: 'The glass is scratched from the inside.' }, { n: "Diver's Lamp Rig", s: 'amulet', b: 'knk', l: 'One lamp every twenty steps. This one went all the way down.' }, { n: 'Glass-Step Boots', s: 'boots', b: 'mvs', l: 'The floor of the Deep is glass. These do not slip.' }, { n: "Diver's Mitts", s: 'gloves', b: 'knk', l: 'Thick enough to hold the light. Almost.' }] },
+    wall: { n: 'Wall-Watch Colours', b2: { armor: 6, mhp: 8 }, d2: '6% less damage taken, +8% max health', d4: 'Every 8 seconds the wall guns fire: 3 shells land on enemies, each for 3x your attack, and knock them down.',
+      p: [{ n: 'Watch Greatcoat', s: 'coat', b: 'armor', l: 'Salt-white at the shoulders from the spray.' }, { n: 'Wall Signal Lamp', s: 'focus', b: 'boss', l: 'Three flashes: ships. Two: fire. One: hold.' }, { n: 'Wall Ring', s: 'ring', b: 'regen', l: 'Cut from a cannon ring. Still warm.' }, { n: 'Sea-Wall Boots', s: 'boots', b: 'hpf', l: 'Twenty steps between lamps. Walk them all night.' }] }
+  };
+  var SETK = Object.keys(SETS);
+  // Late bases: better gear from chapter 37 on. Each base has a built-in bonus (implicit, PoE style). Bands open at item level 21, 32 and 44.
+  var LBASE = {
+    focus: [['Ironwood rod', 'dmg'], ['Deep-glass orb', 'crit'], ['Weigh-house sceptre', 'boss'], ['Shaft-lamp lantern', 'knk'], ['Brass signal rod', 'crd'], ['First Light prism', 'dmg']],
+    gloves: [['Rivet gauntlets', 'atkf'], ['Chain-wrap grips', 'cls'], ['Gilded cuffs', 'crit'], ['Deep-diver mitts', 'knk'], ['Siege knuckles', 'eli'], ['Tide-iron gauntlets', 'crd']],
+    coat: [['Iron-plate coat', 'armor'], ['Calder robe', 'mhp'], ['Chainmail duster', 'armor'], ['Deep-silk mail', 'shld'], ['Siege greatcoat', 'hpf'], ['Sea-wall breastplate', 'armor']],
+    hood: [['Rivet helm', 'hpf'], ['Gold circlet', 'cdr'], ['Brass dive helm', 'kcd'], ['Lamp crown', 'cdr'], ['Siege visor', 'armor'], ['Undertow cowl', 'knk']],
+    boots: [['Iron-shod boots', 'hpf'], ['Stair treads', 'mvs'], ['Glass-step boots', 'mvs'], ['Chain greaves', 'armor'], ['Deck boots', 'regen'], ['Tidewalk striders', 'mvs']],
+    ring: [['Rivet band', 'atkf'], ['Gold weight ring', 'crit'], ['Deep-light loop', 'knk'], ['Chain-link ring', 'dmg'], ['Spark signet', 'crd'], ['Undertow coil', 'dmg']],
+    amulet: [['Iron Row token', 'mhp'], ['Scale pendant', 'crit'], ['Deep-lamp locket', 'knk'], ['Siege medal', 'boss'], ['Spark torc', 'crd'], ['Present charm', 'dmg']]
+  };
+  var LBAND = [21, 32, 44], LBM = [.8, 1, 1.25];
+  function lateBand(lv) { return lv >= LBAND[2] ? 2 : lv >= LBAND[1] ? 1 : lv >= LBAND[0] ? 0 : -1; }
+  function imVal(it) { if (!it.im) return 0; var k = it.im[0], b = Math.floor(it.lb / 2); return AFF[k].v * lvS(k, it.lv) * LBM[b] * it.im[1]; }
+  function imText(it) { if (!it.im || !AFF[it.im[0]]) return ''; var d = AFF[it.im[0]]; return '+' + fmtV(d, imVal(it)) + d.u + ' ' + d.n; }
+  // Boss signature drops (D4 style): each late boss has its own items. They drop more often from that boss.
+  var BSIG = {
+    a13_commodore: ['k_spy', 's_wall_1'], a6_senn_b: ['k_sound'], a8_corvo_b: ['k_hook'], a8_ossery_b: ['k_hook'], a10_seren_b: ['s_gold_3', 's_gold_2'], a10_seren_c: ['s_gold_3', 's_gold_0'], a12_weigher_b: ['k_weight', 's_gold_1'], a13_vask_b: ['k_spy', 's_wall_0'],
+    a6_grell: ['k_gavel'], a6_senn: ['k_sound'], a6_hairline: ['k_crack'], a6_ledger: ['k_ledger'], a6_breach: ['k_breach'], a6_sounding: ['k_sound'], a6_zero: ['k_wick'],
+    a7_daws: ['k_arm'], a7_arm: ['k_arm'], a7_kindled: ['k_ledger'], a7_lantern: ['k_lure'], a7_highwater: ['k_hiwat'], a7_unbound: ['k_wick', 'r_flare'], a7_twothousand: ['k_names'],
+    a8_rhee: ['k_hook'], a8_lio: ['k_hunt'], a8_ossery: ['k_hook'], a8_corvo: ['k_hook'], a8_wake: ['k_ballast'], a8_ballast: ['k_ballast'], a8_tether: ['k_tether'], a8_deepling: ['k_deepeye'],
+    a8_aran: ['r_flare'], a9_sabe: ['k_ladle', 's_ironrow_1'], a9_orrel: ['k_ninth', 's_gold_0'], a10_seren: ['s_gold_3', 's_gold_2'], a9_chainbound: ['k_chainb', 's_ironrow_2'], a9_overseer: ['k_chainb', 's_ironrow_3'],
+    a9_scale3: ['k_third', 's_gold_1'], a9_yourweight: ['k_third'], a9_hound: ['k_hunt'], a9_ninth: ['k_ninth', 'r_nine'],
+    a11_snapline: ['k_snap', 's_diver_0'], a11_lampless: ['k_drinker', 's_diver_1'], a11_drinker: ['k_drinker', 's_diver_2'], a11_warden: ['k_stair', 's_diver_3'], a11_gilded: ['k_stair', 's_gold_2'], a11_harbour: ['k_snap'], a11_hunter: ['k_stair', 'k_hunt'],
+    a12_weigher: ['k_weight', 's_gold_1'], a12_newlamp: ['s_wall_1', 'k_wick'], a12_seam: ['k_ladle', 's_ironrow_0'], a12_tally: ['s_wall_2'], a12_layer: ['k_snap', 's_wall_3'], a12_ram: ['k_ballast', 's_wall_0'],
+    a13_vask: ['k_spy', 's_wall_0'], a13_taker: ['k_siege'], a13_tower: ['k_siege', 's_wall_3'], a13_flagtaker: ['k_siege', 's_wall_1'], a13_gold: ['k_spy', 's_wall_2'], a13_hound: ['k_hunt'],
+    a14_orrel: ['k_weight', 's_diver_1'], a14_tallow: ['k_took'], a14_seam: ['s_diver_0', 's_diver_3'], a14_quarry: ['k_fist'], a14_fist: ['k_fist', 's_diver_2'], a14_took: ['k_took'],
+    a15_vanguard: ['k_wyrm', 's_ironrow_3'], a15_surge: ['k_council', 's_ironrow_2'], a15_council: ['k_council', 'r_forty'], a15_wyrm: ['k_wyrm', 's_ironrow_1'], a15_orrel1: ['k_weight', 's_gold_0'], a15_dark: ['r_heart', 's_ironrow_0'], a15_orrel2: ['r_forty', 'r_heart'],
+    a16_hollow: ['k_hollow'], a16_maw: ['k_hollow', 'k_lampeat'], a16_chainship: ['k_lampeat', 'k_chainb'], a16_lampeater: ['k_lampeat', 'r_flare'], a16_scale: ['r_scale', 'r_door'], a16_seren: ['s_gold_3', 'r_door']
+  };
+  var bsName = null;
+  function bossSig(name) {
+    if (!name) return null;
+    if (!bsName) { var E = A.eng; if (!E || !E.BOSS) return null; bsName = {}; for (var id in BSIG) { var b = E.BOSS[id]; if (b && b.name) { var nm = E.fillN ? E.fillN(b.name) : b.name; bsName[nm] = (bsName[nm] || []).concat(BSIG[id].filter(function (x) { return (bsName[nm] || []).indexOf(x) < 0; })); } } }
+    return bsName[name] || null;
+  }
+  /*LOOT3END*/
   var UCOL = '#c9a25a';
   function fmtName(pre, base) { return pre + ' ' + base; }
   /*NM_END*/
@@ -259,52 +367,69 @@
     if (!P.lfv) { P.lfv = 1; for (i = 0; i < P.inv.length; i++) seen(P, P.inv[i]); }
   }
   // the chase list: every unique, knack unique and relic. Found = ever owned.
-  function chaseKey(it) { return it.ku ? 'k_' + it.ku : it.rl ? 'r_' + it.rl : (it.q != null && !it.tr) ? 'q' + it.q : null; }
+  function chaseKey(it) { return it.st ? 's_' + it.st + '_' + it.sp : it.ku ? 'k_' + it.ku : it.rl ? 'r_' + it.rl : (it.q != null && !it.tr) ? 'q' + it.q : null; }
   function seen(P, it) { var k = chaseKey(it); if (k && P) { P.found = P.found || {}; P.found[k] = 1; } }
   function chaseList() {
     var out = [], k;
     for (k in KU) out.push({ id: 'k_' + k, n: KU[k].n, s: KU[k].s, d: KU[k].d, col: UCOL, kind: 'Knack unique' });
     for (var i = 0; i < UNIQ.length; i++) out.push({ id: 'q' + i, n: UNIQ[i][0], s: UNIQ[i][1], d: '+big ' + AFF[UNIQ[i][2]].n, col: UCOL, kind: 'Unique' });
     for (k in RELIC) out.push({ id: 'r_' + k, n: RELIC[k].n, s: RELIC[k].s, d: RELIC[k].d, col: RAR[5].col, kind: 'Mythical' });
+    for (k in SETS) for (var j = 0; j < 4; j++) out.push({ id: 's_' + k + '_' + j, n: SETS[k].p[j].n, s: SETS[k].p[j].s, d: SETS[k].n + '. 2 pieces: ' + SETS[k].d2 + '. 4 pieces: ' + SETS[k].d4, col: SETCOL, kind: 'Set: ' + SETS[k].n });
     return out;
   }
   // boss loot tables (D4 style): every boss likes 2 uniques. Same boss, same favourites, every time.
   function hash(str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h; }
   function bossFav(name) {
     if (!name) return [];
+    var sig = bossSig(name); if (sig) return sig.slice();
     var all = KUK.filter(function (k) { return k !== 'crown'; }).map(function (k) { return 'k_' + k; }).concat(UNIQ.map(function (u, i) { return 'q' + i; }));
     var h = hash(String(name)), a = all[h % all.length], b = all[(h >>> 8) % all.length];
     if (b === a) b = all[(all.indexOf(a) + 7) % all.length];
     return [a, b];
   }
-  function chaseName(id) { if (id.indexOf('k_') === 0) return KU[id.slice(2)].n; if (id.indexOf('r_') === 0) return RELIC[id.slice(2)].n; return UNIQ[+id.slice(1)][0]; }
+  function chaseName(id) { if (id.indexOf('s_') === 0) { var q = id.split('_'); return SETS[q[1]].p[+q[2]].n; } if (id.indexOf('k_') === 0) return KU[id.slice(2)].n; if (id.indexOf('r_') === 0) return RELIC[id.slice(2)].n; return UNIQ[+id.slice(1)][0]; }
   function pickW(ws) { var t = 0, i; for (i = 0; i < ws.length; i++) t += ws[i]; var r = Math.random() * t; for (i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return i; } return ws.length - 1; }
   function rollRarity(luck) { // luck multiplies the higher tiers
     return pickW(RAR.map(function (r, i) { return r.w * Math.pow(luck, i); }));
   }
-  function pickUnique(fav) {
-    if (fav && fav.length && Math.random() < 0.5) return fav[Math.floor(Math.random() * fav.length)];
-    if (Math.random() < 0.45) { var k = KUK[pickW(KUK.map(function (x) { return KU[x].w; }))]; return 'k_' + k; }
+  function pickUnique(fav, lv) {
+    lv = lv || 1;
+    if (fav && fav.length && Math.random() < 0.5) { var fv = fav.filter(function (x) { return x.charAt(0) !== 'r'; }); if (fv.length) return fv[Math.floor(Math.random() * fv.length)]; }
+    if (lv >= LBAND[0] && Math.random() < 0.2) { var sk = SETK[Math.floor(Math.random() * SETK.length)]; return 's_' + sk + '_' + Math.floor(Math.random() * 4); }
+    if (Math.random() < (lv >= LBAND[0] ? 0.6 : 0.45)) { var ks = KUK.filter(function (x) { return (KU[x].lv || 0) <= lv; }), k = ks[pickW(ks.map(function (x) { return KU[x].w; }))]; return 'k_' + k; }
     return 'q' + Math.floor(Math.random() * UNIQ.length);
   }
+  function pickRelic(fav, lv) {
+    var fr = (fav || []).filter(function (x) { return x.charAt(0) === 'r'; });
+    if (fr.length && Math.random() < 0.5) return fr[Math.floor(Math.random() * fr.length)].slice(2);
+    var ks = RLK.filter(function (k) { return (RELIC[k].lv || 0) <= (lv || 1); });
+    return ks[Math.floor(Math.random() * ks.length)];
+  }
   function makeItem(type, gi, r, lv, trophy, fav) {
-    var t = TAB[type] ? type : 'slime', sl, it, uq = -1, ku = null, rk = null;
+    var t = TAB[type] ? type : 'slime', sl, it, uq = -1, ku = null, rk = null, st = null, sp = 0, force = typeof fav === 'string' ? fav : null;
+    if (force) fav = null;
     if (trophy) sl = 'amulet';
-    else if (r >= 5) { rk = RLK[Math.floor(Math.random() * RLK.length)]; sl = RELIC[rk].s; }
-    else if (r >= 4 && Math.random() < 0.35) { var u = pickUnique(fav); if (u.charAt(0) === 'k') { ku = u.slice(2); sl = KU[ku].s; } else { uq = +u.slice(1); sl = UNIQ[uq][1]; } }
+    else if (force && force.charAt(0) === 'r') { r = 5; rk = force.slice(2); sl = RELIC[rk].s; }
+    else if (r >= 5) { rk = pickRelic(fav, lv); sl = RELIC[rk].s; }
+    else if (force || (r >= 4 && Math.random() < 0.35)) { var u = force || pickUnique(fav, lv); r = Math.max(r, 4);
+      if (u.charAt(0) === 'k') { ku = u.slice(2); sl = KU[ku].s; } else if (u.charAt(0) === 's') { var sp2 = u.split('_'); st = sp2[1]; sp = +sp2[2]; sl = SETS[st].p[sp].s; } else { uq = +u.slice(1); sl = UNIQ[uq][1]; } }
     else sl = SLOTK[Math.floor(Math.random() * SLOTK.length)];
     var def = SLOT[sl];
     it = { u: Date.now().toString(36) + (uid++).toString(36), k: t, s: sl, r: r, lv: lv, t: 0, af: [], p: Math.floor(Math.random() * 4), b: Math.floor(Math.random() * 10) };
     var n = Math.min(6, r + def.extra + (r >= 5 ? 1 : 0)), used = {}, order = [];
     if (uq >= 0) { it.q = uq; used[UNIQ[uq][2]] = 3; order.push(UNIQ[uq][2]); }
     if (ku) { it.ku = ku; var kb = KU[ku].b; used[kb] = kb === 'kl' ? 2 : 3; order.push(kb); }
+    if (st) { it.st = st; it.sp = sp; var sb = SETS[st].p[sp].b; used[sb] = 3; order.push(sb); }
+    // late bases (chapter 37 on): a better base with a built-in bonus
+    var band = lateBand(lv);
+    if (band >= 0 && !trophy && LBASE[sl] && Math.random() < 0.75) { it.lb = band * 2 + Math.floor(Math.random() * 2); it.im = [LBASE[sl][it.lb][1], +(0.9 + Math.random() * 0.2).toFixed(2)]; }
     for (var i = 0; i < n; i++) { var a = def.aff[Math.floor(Math.random() * def.aff.length)]; if (a === 'kl') continue; if (!used[a]) order.push(a); used[a] = (used[a] || 0) + 1; }
     // greater bonuses: Legendary 5% each, Mythical one for sure
     var gi2 = r >= 5 ? Math.floor(Math.random() * order.length) : -1;
     for (i = 0; i < order.length; i++) { var k = order[i]; it.af.push(rollAff(k, used[k], lv, null, r >= 4 && !AFF[k].int && (i === gi2 || Math.random() < 0.05))); }
     // "+1 knack level": rare, focus and amulet only
     if (!ku && r >= 2 && (sl === 'focus' || sl === 'amulet') && Math.random() < 0.06) it.af.push(rollAff('kl', 1, lv));
-    if (r >= 4 && uq < 0 && !ku) it.sx = Math.floor(Math.random() * SUFFIX.length);
+    if (r >= 4 && uq < 0 && !ku && !st) it.sx = Math.floor(Math.random() * SUFFIX.length);
     if (rk) it.rl = rk; else if (r >= 5) it.ab = ABK[Math.floor(Math.random() * ABK.length)];
     if (r >= 4) it.as = ASK[Math.floor(Math.random() * ASK.length)];
     if (it.rl === 'teth' && ['tally', 'last', 'echo', 'ward'].indexOf(it.as) < 0) it.as = ['tally', 'last', 'echo', 'ward'][Math.floor(Math.random() * 4)];
@@ -318,6 +443,7 @@
     var d = SLOT[it.s] || SLOT.amulet;
     if (d.main) o[d.main] = Math.round((d.base + lv * d.per) * m * 0.8); // gear main stat trimmed: gear should add to Ren, not replace him
     for (var i = 0; i < it.af.length; i++) { var a = it.af[i], d = AFF[a[0]]; if (!d) continue; var key = d.to || a[0], v = d.int ? a[1] : a[1] * affMul(it, i); if (d.to || d.int) v = Math.round(v); o[key] = +((o[key] || 0) + v).toFixed(1); }
+    if (it.im && AFF[it.im[0]]) { var di = AFF[it.im[0]], ki = di.to || it.im[0], vi = imVal(it) * (1 + (it.t || 0) * 0.08); if (di.to) vi = Math.round(vi); o[ki] = +((o[ki] || 0) + vi).toFixed(1); }
     return o;
   }
   function name(it) {
@@ -326,14 +452,17 @@
     if (it.rl && RELIC[it.rl]) return RELIC[it.rl].n + plus;
     if (it.ku && KU[it.ku]) return KU[it.ku].n + plus;
     if (it.q != null && UNIQ[it.q]) return UNIQ[it.q][0] + plus;
+    if (it.st && SETS[it.st]) return SETS[it.st].p[it.sp].n + plus;
     var sx = typeof it.sx === 'number' ? ' ' + SUFFIX[it.sx] : (it.sx ? ' ' + it.sx : '');
+    if (it.lb != null && LBASE[it.s] && LBASE[it.s][it.lb]) return LBASE[it.s][it.lb][0] + sx + plus;
     if (it.b != null) { var n = fmtName((PRE[it.k] || PRE.slime)[it.p || 0], BASE[it.s][it.b]); return n.charAt(0).toUpperCase() + n.slice(1) + sx + plus; }
     var g = (TAB[it.k] || TAB.slime).gear[it.g] || ['Old trinket'];
     return g[0] + sx + plus;
   }
-  function kuText(it) { var k = it.ku && KU[it.ku]; return k ? '✪ ' + k.d : ''; }
+  function setCount(st) { var P = A.loot && A.loot._P, n = 0; if (!P || !P.eq || !P.inv) return 0; for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var x = P.inv.find(function (y) { return y.u === P.eq[s]; }); if (x && x.st === st) n++; } return n; }
+  function kuText(it) { var k = it.ku && KU[it.ku]; if (k) return '✪ ' + k.d; var S = it.st && SETS[it.st]; if (S) { var c = setCount(it.st); return '⬢ ' + S.n + ' (' + c + '/4) · 2 pieces: ' + S.d2 + ' · 4 pieces: ' + S.d4; } return ''; }
   function abText(it) { var r = it.rl && RELIC[it.rl]; if (r) return '★ ' + RTXT.word + ': ' + r.d + (it.ab && ABIL[it.ab] ? '  ★ ' + ABIL[it.ab].n + ': ' + ABIL[it.ab].d : ''); var a = it.ab && ABIL[it.ab]; return a ? '★ ' + a.n + ': ' + a.d : ''; }
-  function lore(it) { if (it.rl && RELIC[it.rl]) return RELIC[it.rl].l; if (it.ku && KU[it.ku]) return KU[it.ku].l; return it.q != null && UNIQ[it.q] ? UNIQ[it.q][3] : ''; }
+  function lore(it) { if (it.rl && RELIC[it.rl]) return RELIC[it.rl].l; if (it.ku && KU[it.ku]) return KU[it.ku].l; if (it.st && SETS[it.st]) return SETS[it.st].p[it.sp].l; return it.q != null && UNIQ[it.q] ? UNIQ[it.q][3] : ''; }
   function sell(it) { return Math.round((6 + it.lv * 4) * Math.pow(it.r + 1, 2.1) * (1 + it.t * 0.1)); }
   function temperCost(it) { var t = it.t + 1; return { gold: Math.round((40 + it.lv * 12) * t * (it.r + 1)), mat: it.k, n: 2 + t * 2 + it.r }; }
   var matInfo = {}; for (var k in TAB) matInfo[k] = { name: TAB[k].mat[0], r: TAB[k].mat[1], price: [4, 9, 18, 35][TAB[k].mat[1]] };
@@ -359,6 +488,9 @@
       for (var i = 0; i < 2; i++) { var r = Math.max(1, rollR(1.8 * lb, lv, pity)); out.push(makeItem(t, null, r, lv + 2, null, fav)); best = Math.max(best, r); }
       // bad luck: a Mythical for sure after 40 bosses without one
       if (pity) { pity.m = (pity.m || 0) + 1; if (best < 5 && pity.m >= 40) { out[0] = makeItem(t, null, 5, lv + 2); best = 5; } }
+      // signature drop: the boss's own item (Mythical ones are rarer)
+      var sig = bossSig(bossName);
+      if (sig && sig.length) { var sk = sig[Math.floor(Math.random() * sig.length)], mythS = sk.charAt(0) === 'r'; if (Math.random() < (mythS ? 0.06 : 0.2) * lb) { out.push(makeItem(t, null, mythS ? 5 : 4, lv + 2, null, sk)); best = Math.max(best, mythS ? 5 : 4); } }
       // a trophy named after the boss: at least rare
       out.push(makeItem(t, 0, Math.max(2, rollR(2.2, lv)), lv + 2, 'Trophy: ' + bossName));
       out.push({ mat: t, n: 4 + Math.floor(Math.random() * 4) });
@@ -434,7 +566,7 @@
   function power(it) {
     var st = stats(it), p = 0;
     for (var k in st) p += (PW[k] || 0) * st[k];
-    if (it.as) p += 10; if (it.ab) p += 14; if (it.rl) p += 22; if (it.ku) p += 18;
+    if (it.as) p += 10; if (it.ab) p += 14; if (it.rl) p += 22; if (it.ku) p += 18; if (it.st) p += 14;
     return Math.round(p);
   }
   function compare(it, P) {
@@ -451,10 +583,13 @@
   }
   // total bonus from equipped gear
   function bonus(P) {
-    var o = { atk: 0, hp: 0, crit: 0, cdr: 0, gold: 0, xp: 0, regen: 0, boss: 0, dmg: 0, armor: 0, mhp: 0, leech: 0, luck: 0, knk: 0, kcd: 0, crd: 0, mvs: 0, cls: 0, eli: 0, shld: 0, ovr: 0, kl: 0, ab: {}, as: {}, rl: {}, ku: {} };
+    var o = { atk: 0, hp: 0, crit: 0, cdr: 0, gold: 0, xp: 0, regen: 0, boss: 0, dmg: 0, armor: 0, mhp: 0, leech: 0, luck: 0, knk: 0, kcd: 0, crd: 0, mvs: 0, cls: 0, eli: 0, shld: 0, ovr: 0, kl: 0, ab: {}, as: {}, rl: {}, ku: {}, set: {} };
+    A.loot._P = P;
     if (!P || !P.eq || !P.inv) return o;
-    for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var it = P.inv.find(function (x) { return x.u === P.eq[s]; }); if (!it) continue; if (it.ab) o.ab[it.ab] = 1; if (it.ku && KU[it.ku]) o.ku[it.ku] = 1; if (it.rl && RELIC[it.rl]) o.rl[it.rl] = 1; if (it.as && ASP[it.as]) o.as[it.as] = 1; var st = stats(it); for (var k in st) o[k] = (o[k] || 0) + st[k]; }
+    for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var it = P.inv.find(function (x) { return x.u === P.eq[s]; }); if (!it) continue; if (it.ab) o.ab[it.ab] = 1; if (it.ku && KU[it.ku]) o.ku[it.ku] = 1; if (it.rl && RELIC[it.rl]) o.rl[it.rl] = 1; if (it.as && ASP[it.as]) o.as[it.as] = 1; if (it.st && SETS[it.st]) o.set[it.st] = (o.set[it.st] || 0) + 1; var st = stats(it); for (var k in st) o[k] = (o[k] || 0) + st[k]; }
+    for (var sid in o.set) if (o.set[sid] >= 2) { var b2 = SETS[sid].b2; for (var bk in b2) o[bk] += b2[bk]; }
     o.crit = Math.min(o.crit, 40); o.cdr = Math.min(o.cdr, 45); o.armor = Math.min(o.armor, 45); o.leech = Math.min(o.leech, 6); o.luck = Math.min(o.luck, 100); o.kcd = Math.min(o.kcd, 30); o.mvs = Math.min(o.mvs, 25); o.crd = Math.min(o.crd, 150); o.shld = Math.min(o.shld, 6); o.kl = Math.min(o.kl, 4);
+    if (o.ku.hollow) o.mhp -= 50;
     return o;
   }
   function statText(it) {
@@ -487,7 +622,8 @@
   }
   function price(it) { return Math.round(sell(it) * 4); }
   A.loot = { KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
-    col: function (it) { return it.ku || (it.q != null && !it.tr) ? UCOL : RAR[it.r].col; }, rname: function (it) { return it.ku || (it.q != null && !it.tr) ? 'Unique' : RAR[it.r].name; },
+    SETS: SETS, SETK: SETK, SETCOL: SETCOL, LBASE: LBASE, imText: imText, BSIG: BSIG, bossSig: bossSig, makeItem: makeItem,
+    col: function (it) { return it.st && SETS[it.st] ? SETCOL : it.ku || (it.q != null && !it.tr) ? UCOL : RAR[it.r].col; }, rname: function (it) { return it.st && SETS[it.st] ? 'Set' : it.ku || (it.q != null && !it.tr) ? 'Unique' : RAR[it.r].name; },
     RELIC: RELIC, RLK: RLK, ASP: ASP, ASK: ASK, TXT: TXT, affLines: affLines, affText: affText, rerollOpts: rerollOpts, enchantCost: enchantCost, salvage: salvage, imprintCost: imprintCost, asText: asText, migrate: migrate, ABIL: ABIL, abText: abText, lore: lore, UNIQ: UNIQ, PRE: PRE, BASE: BASE, SUFFIX: SUFFIX, SLOT: SLOT, EQS: EQS, slotOf: slotOf, BOX: BOX, boxValue: boxValue, openBox: openBox, shopStock: shopStock, price: price, RAR: RAR, AFF: AFF, TAB: TAB, drops: drops, bonus: bonus, stats: stats, statText: statText, name: name, sell: sell, temperCost: temperCost, matInfo: matInfo };
 })();
 

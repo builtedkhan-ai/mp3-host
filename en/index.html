@@ -20690,6 +20690,7 @@ const FEATS=[
   ['t6','Row builder','Open 6 spots on Lantern Row.','Row Builder',()=>townBuilt().length>=6],
   ['tall','Heart of the Row','Open every spot on Lantern Row.','Heart of the Row',()=>townBuilt().length>=TOWN.length],
   ['ev5','Good neighbor','Do 5 street events.','Good Neighbor',w=>w.st.ev>=5],
+  ['tkt','Nineteen knots','Get a letter from the Canal Watch. Let Bran sort it out.','Nineteen Knots',w=>(w.st.tkt||0)>=1],
   ['ev25','Street legend','Do 25 street events.','Street Legend',w=>w.st.ev>=25],
   ['rich','Rent forever','Have 10,000 coin at once.','Landlord\'s Dream',()=>E.P.gold>=10000]];
 let featQ=[];
@@ -20798,6 +20799,12 @@ const EV=[
   {id:'flood',ch:13,t:'Drains backing up',d:'Water is coming up through the drains on Canal Street. Shops are flooding.',o:[['Help bail water',{xp:2},'Three hours of buckets. The whole street owes you one.'],['Clear the drain below',{fight:'drain'},'']]},
   {id:'flyer',ch:8,t:'Get re-measured!',d:'A Registry clerk hands out flyers. "Get re-measured! Only 200 coins!"',o:[['Laugh',{xp:.4},'The clerk does not laugh.'],['Take a flyer',{gold:.1},'You use it to start the stove. It burns nicely.']]},
   {id:'spar',t:'Roof sparring',d:'Your crew wants to spar on the roof. "Just for fun." Sure.',need:'crew',o:[['Spar',{bond:1,xp:.6},'You lose twice and win once. Everyone is happy.'],['Not today',{},'"Coward," they say. Nicely.']]},
+  {id:'ticket',ch:3,t:'A letter from the Canal Watch',d:'A letter is waiting under the door. Red wax seal. Very official. CANAL WATCH · NOTICE TO APPEAR. "Skiff 31 was seen doing NINETEEN knots in a FIVE-knot canal, up past the Long Canal locks. Fine: {fine} coin. Or come to court on Tuesday." That was last week, when you were out of town on a job. You were late. You were very late.',o:[['Hide it under the bed',{to:'hide'}],['Read it again. Slower.',{to:'read'}],['Pay it yourself ({fine} coin)',{pay:1},'You pay the whole thing yourself. The clerk stamps it without looking up. Bran hears about it later and nods once. From Bran, that\'s a lot.']],
+   s:{hide:{d:'Under the bed. Then under the mattress. Then inside a boot. Somehow it is still there. Every knock on the door could be the Canal Watch. It\'s the milk lady. It\'s the milk lady four times in one day.',o:[['Pack a bag and run off to sea, like Uncle Tam',{to:'mom'}],['Go ask Bran what to do',{to:'bran'}]]},
+      read:{d:'Small print at the bottom: "If you do not come, you may be arrested." You read "arrested" eleven times. Pia reads it over your shoulder. "Ooh. Jail. Can I have your bed?"',o:[['Practice looking innocent in the mirror',{to:'mirror'}],['Go ask Bran what to do',{to:'bran'}]]},
+      mirror:{d:'You practice your innocent face for an hour. Pia says you look "like a guy who did nineteen knots". She\'s right.',o:[['Go ask Bran',{to:'bran'}]]},
+      mom:{d:'You get as far as the corner. Mom is standing there. She has the letter. She reads it out loud, on the stairs, so the whole Row can hear. "NINETEEN knots?" Then she points down the street. "Go ask Bran. I am not paying for this."',o:[['Go ask Bran',{to:'bran'}]]},
+      bran:{d:'Bran reads the letter. He reads it again. He eats a whole onion while he thinks. "Nineteen knots." "The boat was fast!" "You were fast." "There were ducks! I slowed down for the ducks!" Bran lets out the longest sigh in the city.',o:[['"I\'ll pay you back. Promise."',{xp:1,tkt:1},'Bran walks to the Canal Watch office and pays it. He grumbles the whole way there. He grumbles the whole way back. He drops the receipt in your lap. "Five knots. Count them." He says he will never bring it up again. He brings it up at dinner.'],['"Can you just... pay it?"',{xp:1,tkt:1},'"No." He pays it anyway. You find the receipt nailed to your door the next morning. It says: PAID. FIVE KNOTS. DUCKS ARE NOT AN EXCUSE. -B']]}}},
   {id:'kids',ch:6,t:'Pit fans',d:'Some kids from the Row saw you at the Pit. They want to learn a move.',o:[['Show them a little',{xp:1},'You show them how to dodge. They dodge into a wall. Progress.'],['Tell them to go home',{},'They go. They come back tomorrow.']]}];
 const FIGHTS={
   thief:{name:'Alley chase',area:'city',w:[[['goblin',5],['archer',2]],[['goblin',4],['knight',1]]],gold:2.2,tip:'Get the bag back.'},
@@ -20810,6 +20817,8 @@ function evGive(r,note){const P=E.P,w=WD(),t=curTier(),out=[];
   if(r.gold){const v=r.gold>0&&r.gold<5?Math.round(r.gold*60*t):r.gold;P.gold=Math.max(0,P.gold+v);out.push((v>0?'+':'')+v+' coin')}
   if(r.xp){const v=Math.round(r.xp*(30+P.lv*8));E.gainXP(v);out.push('+'+v+' XP')}
   if(r.pot){P.pot=Math.min(E.POT_MAX,P.pot+1);out.push('+1 tonic')}
+  if(r.pay){const f=evFine();P.gold-=f;out.push('-'+f+' coin')}
+  if(r.tkt)stat('tkt');
   if(r.bond){const c=crewNow();if(c){w.bond[c]=(w.bond[c]||0)+1;out.push('+1 bond')}}
   if(r.box){if(Math.random()<r.box){P.box=P.box||{};P.box.plain=(P.box.plain||0)+1;note='Inside: a real cache! Wex looks surprised too.';out.push('Plain cache')}else note='Inside: a box of spoons. Nice spoons, at least.'}
   if(r.dice){if(P.gold<r.dice){note='You don\'t have twenty coins. They laugh. You leave.'}else if(Math.random()<.5){P.gold+=r.dice*2;note='Double six! They pay up, grumbling.';out.push('+'+r.dice*2+' coin')}else{P.gold-=r.dice;note='Snake eyes. They take your coins and say "thanks, Projectile".';out.push('-'+r.dice+' coin')}}
@@ -20819,12 +20828,18 @@ function evFight(k,ev){const f=FIGHTS[k],t=curTier();
   const go=()=>E.startBattle(q,won=>{if(!won){E.toHub('That went badly. Patch up.');return}const P=E.P,gold=Math.round(f.gold*40*t);P.gold+=gold;let msg=ev.t+': done · '+gold+' coin';
     if(f.box){P.box=P.box||{};P.box[f.box]=(P.box[f.box]||0)+1;msg+=' · Plain cache'}stat('ev');checkFeats();E.save();E.toHub(msg)},{retry:()=>go()});
   go()}
-function evShow(){const w=WD();if(!w||!w.ev.pend||E.mode!=='hub')return;if(E.isOpen()){setTimeout(evShow,2500);return}
-  const ev=evPick();w.ev.pend=0;w.ev.seen.push(ev.id);E.save();E.au.sfx('ui');
-  E.sheet('On the Row · '+ev.t,`<p class="note" style="font-size:22px">${esc(ev.d)}</p>`+ev.o.map((o,i)=>`<button class="btn wide ${i?'':'p'}" data-ev="${i}" style="margin-bottom:8px;width:100%">${esc(o[0])}</button>`).join(''),
-    el=>el.querySelectorAll('[data-ev]').forEach(x=>x.addEventListener('click',()=>{const o=ev.o[+x.dataset.ev];E.au.sfx('select');
+const evFine=()=>Math.round(80*curTier());
+const evTx=x=>String(x||'').replace(/\{fine\}/g,evFine());
+function evStep(ev,node){const T='On the Row · '+ev.t;
+  E.sheet(T,`<p class="note" style="font-size:22px">${esc(evTx(node.d))}</p>`+node.o.map((o,i)=>`<button class="btn wide ${i?'':'p'}" data-ev="${i}" style="margin-bottom:8px;width:100%">${esc(evTx(o[0]))}</button>`).join(''),
+    el=>el.querySelectorAll('[data-ev]').forEach(x=>x.addEventListener('click',()=>{const o=node.o[+x.dataset.ev];E.au.sfx('select');
+      if(o[1].to){evStep(ev,ev.s[o[1].to]);return}
       if(o[1].fight){E.closeSheet();evFight(o[1].fight,ev);return}
-      const r=evGive(o[1],o[2]);E.sheet('On the Row · '+ev.t,`<p class="note" style="font-size:22px">${esc(r.note||'')}</p>`+(r.out.length?`<p class="wd-dim">${esc(r.out.join(' · '))}</p>`:'')+`<button class="btn p wide" id="evOk" style="width:100%">Back home</button>`,e2=>e2.querySelector('#evOk').addEventListener('click',()=>{E.au.sfx('ui');E.closeSheet()}))})))}
+      if(o[1].pay&&E.P.gold<evFine()){const b=ev.s.bran;evStep(ev,{d:'You have '+E.P.gold+' coin. You count it twice. It doesn\'t help. You fold the letter very small and go find Bran. '+b.d,o:b.o});return}
+      const r=evGive(o[1],o[2]);
+      E.sheet(T,`<p class="note" style="font-size:22px">${esc(r.note||'')}</p>`+(r.out.length?`<p class="wd-dim">${esc(r.out.join(' · '))}</p>`:'')+`<button class="btn p wide" id="evOk" style="width:100%">Back home</button>`,e2=>e2.querySelector('#evOk').addEventListener('click',()=>{E.au.sfx('ui');E.closeSheet()}))})))}
+function evShow(force){const w=WD();if(!w||(!w.ev.pend&&!force)||E.mode!=='hub')return;if(E.isOpen()){setTimeout(()=>evShow(force),2500);return}
+  const ev=typeof force==='string'?EV.find(e=>e.id===force):evPick();w.ev.pend=0;w.ev.seen.push(ev.id);E.save();E.au.sfx('ui');evStep(ev,ev)}
 
 /* =====================================================================
    BATTLE HOOKS

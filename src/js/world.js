@@ -234,7 +234,7 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
 function openJournal(){const w=WD();E.sheet('Journal',journalHtml(),el=>{
   el.querySelectorAll('[data-jt]').forEach(x=>x.addEventListener('click',()=>{jTab=x.dataset.jt;E.au.sfx('ui');openJournal()}));
   el.querySelectorAll('[data-wt]').forEach(x=>x.addEventListener('click',()=>{w.wt=x.dataset.wt||null;E.au.sfx('select');E.save();E.refreshHub();openJournal()}));
-  el.querySelectorAll('[data-bc]').forEach(cv=>{const k=cv.dataset.bc;if(!(w.bst[k]>0))return;try{const c=cv.getContext('2d');E.art.enemy(c,k,60,84,1.55,{t:0})}catch(e){}})})}
+  el.querySelectorAll('[data-bc]').forEach(cv=>{const k=cv.dataset.bc;if(!(w.bst[k]>0))return;try{E.bodyIcon(cv.getContext('2d'),k,60,90,80)}catch(e){}})})}
 
 /* =====================================================================
    LANTERN ROW: the hub street grows with the story. Daily gifts + small perks.

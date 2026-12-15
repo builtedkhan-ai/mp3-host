@@ -43,7 +43,7 @@ const lookOf=id=>id==='me'?Object.assign({},MLOOK,(CAST.me&&CAST.me.look)||{},{w
 const SPECIAL={nar:'',think:'',log:'Notebook',crowd:'Crowd'};
 const nameOf=id=>id==='me'?P.name:(id in SPECIAL)?SPECIAL[id]:fillN((CAST[id]&&CAST[id].name)||id);
 const fillN=s=>{s=String(s).split('{N}').join(P?P.name:'Ren');return s.indexOf('{RK}')<0?s:s.split('{RK}').join(P&&P.rk?rkWord(P.rk).toUpperCase():'E-MINUS')};
-const ACTS=['','Act I · Negligible','Act II · Below the Line','Act III · Rank Fraud','Act IV · Measured','Act V · Second Papers','Act VI · Walk-ins','Act VII · The Black Stone'];
+const ACTS=['','Act I · Negligible','Act II · Below the Line','Act III · Rank Fraud','Act IV · Measured','Act V · Second Papers','Act VI · Walk-ins','Act VII · The Black Stone','Act VIII · Given'];
 const SPL=()=>(ASC.spells&&ASC.spells.list&&ASC.spells.list.length?ASC.spells.list:FBS.list);
 
 const WEAP=[{n:'Work gloves',a:0,c:0},{n:'Wire-wrapped ring',a:4,c:150},{n:"Clerk's brass ring",a:9,c:420},{n:'Warden-issue focus band',a:15,c:950},{n:'Old Collegium focus',a:22,c:1900},{n:'Seamglass ring',a:31,c:3400},{n:'Ledger-steel band',a:42,c:5800}];
@@ -77,7 +77,13 @@ let P=null;
 /* world hooks: js/world.js (crew, chapter stars, rematches, journal, town, feats, Ren's lines, street events) */
 const HK=ASC.hk=ASC.hk||{};function hk(n,a,b,c){const f=HK[n];if(typeof f==='function')try{return f(a,b,c)}catch(e){console.warn('hk',n,e)}}
 function fresh(name){return{v:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null}}
-function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=Object.assign(fresh(s.name),s);if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
+/* tidy a save: bad numbers, negative counts, broken or doubled items (a doubled item id is how dupes happen) */
+function cleanSave(p){const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
+  p.gold=Math.floor(n(p.gold,0,1e9));p.xp=n(p.xp,0,1e12);p.lv=Math.floor(n(p.lv,1,MAXLV));p.tier=Math.floor(n(p.tier,0,99));p.ch=Math.floor(n(p.ch,0,9999));p.dust=Math.floor(n(p.dust,0,1e9));p.sp=Math.floor(n(p.sp,0,999));p.pot=Math.floor(n(p.pot,0,POT_MAX));p.nas=Math.floor(n(p.nas,0,NAS_MAX));
+  for(const o of ['box','cm','mat']){const m=p[o];if(!m||typeof m!=='object'||Array.isArray(m)){p[o]={};continue}for(const k in m)m[k]=Math.floor(n(m[k],0,1e6))}
+  const seen=new Set();p.inv=(Array.isArray(p.inv)?p.inv:[]).filter(x=>{if(!x||typeof x!=='object'||typeof x.u!=='string'||seen.has(x.u)||!Array.isArray(x.af))return false;seen.add(x.u);x.r=Math.floor(n(x.r,0,5));x.lv=Math.floor(n(x.lv,1,999));x.t=Math.floor(n(x.t,0,10));return true});
+  if(!p.eq||typeof p.eq!=='object')p.eq={};for(const k in p.eq)if(!seen.has(p.eq[k]))delete p.eq[k];return p}
+function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
 function save(){if(TR)return;if(P){P.at=Date.now();store.set(SKEY,P);pushCloud()}}
 /* cloud save: the phone's own storage can be wiped (app updates, iOS clean-ups), so each save is also kept
    in the player's private slot on the artifact's server. On start, whichever copy is newer wins. */
@@ -101,15 +107,18 @@ window.addEventListener('pagehide',()=>{if(P){cloudT=0;save()}});
     if(mode==='title')toTitle();else if(!P||(P.at||0)<(remote.at||0))toast('A newer save was found. Open the title screen to load it.');
   }else if(loc&&!(snap.metadata&&snap.metadata.fromCache&&!snap.exists))pushCloud();
 }catch(e){cloudState='error';console.warn('cloud',e)}})();
-const need=lv=>40+lv*30+lv*lv*4;
-const MAXLV=50;
+/* level cap 100 (was 50). Past 50 each level costs a little more, so level 100 lands near the end of the story. */
+const need=lv=>{const b=40+lv*30+lv*lv*4;return lv<50?b:Math.round(b*(1+(lv-50)*.015))};
+const MAXLV=100;
+/* story chapters past 36 need a higher level, rising to 100 near chapter 98 */
+const chReq=c=>{const i=CHAP.indexOf(c),r=(c&&c.req)||1;return i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
 let GBc=null,GBp=null;const NOG={atk:0,hp:0,crit:0,cdr:0,gold:0,xp:0,regen:0,boss:0};
-const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):NOG;return GBc};
+const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):Object.assign({},NOG);rnApply(GBc);return GBc};
 function gearDirty(){GBc=null}
 const maxHp=()=>Math.round((80+P.lv*12+P.tier*20+ARM[P.a].h+GB().hp)*(1+GB().mhp/100)*rnMul());
 const atk=()=>Math.round((8+P.lv*1.6+P.tier*2+WEAP[P.w].a+GB().atk)*(P.flags&&P.flags.drills?1.05:1)*rnMul());
 const skLv=id=>P.sk[id]||1;
-function gainXP(n){const ups=[];P.xp+=Math.round(n);while(P.lv<MAXLV&&P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;P.sp++;ups.push(P.lv)}if(ups.length)hk('lvup',ups);if(P.lv>=MAXLV){while(P.xp>=rnNeed()){P.xp-=rnNeed();P.rn=(P.rn||0)+1;gearDirty()}}return ups}
+function gainXP(n){const ups=[];P.xp+=Math.round(n);while(P.lv<MAXLV&&P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;P.sp++;ups.push(P.lv)}if(ups.length)hk('lvup',ups);if(P.lv>=MAXLV){let r=0;while(P.xp>=rnNeed()){P.xp-=rnNeed();P.rn=(P.rn||0)+1;r++;gearDirty()}if(r){au.sfx('rankup');setTimeout(()=>toast(fmt(DT.rnUp,{n:P.rn})),ups.length?1600:200)}}return ups}
 const flag=c=>{c=String(c||'');if(c.includes('&'))return c.split('&').every(flag);const m=c.match(/^(\w+)(>=|<)(\d+)$/);if(m){const v=+(P.flags&&P.flags[m[1]])||0;return m[2]==='>='?v>=+m[3]:v<+m[3]}const neg=c[0]==='!';const k=neg?c.slice(1):c;const v=k.slice(0,4)==='kit_'?P.kit===k.slice(4):!!(P.flags&&P.flags[k]);return neg?!v:v};
 const addFlags=a=>{if(!a)return;P.flags=P.flags||{};for(const k in a)P.flags[k]=(+P.flags[k]||0)+a[k]};
 
@@ -165,13 +174,13 @@ function refreshHub(){bagDot();
   $('hTitle').textContent=(P.rn?fmt(DT.rn,{n:P.rn})+' · ':'')+(P.rk?rkWord(P.rk)+' on file · Projectile · '+RKD[rkIdx(P.rk)]+(P.titles.length?' · Ring-name "'+P.titles[P.titles.length-1]+'"':''):P.titles.length?'E-minus on paper · Ring-name "'+P.titles[P.titles.length-1]+'"':'E-minus · Projectile · Negligible');
   {const n=bReady();$('btDot').innerHTML=n?'<span class="dot">'+n+'</span>':'';$('mDepth').classList.toggle('lock',!dOpen());$('mUber').classList.toggle('lock',!P||P.lv<30)}
   $('hLv').textContent=P.lv;$('hHp').textContent=maxHp();$('hAtk').textContent=atk();$('hGold').textContent=P.gold;
-  $('hXp').style.width=(P.lv>=MAXLV?100:P.xp/need(P.lv)*100)+'%';
-  $('spDot').innerHTML=P.sp>0?'<span class="dot">'+P.sp+'</span>':'';
+  $('hXp').style.width=Math.min(100,P.xp/(P.lv>=MAXLV?rnNeed():need(P.lv))*100)+'%';$('hXp').classList.toggle('rn',P.lv>=MAXLV);
+  {const n=P.sp+rnFree();$('spDot').innerHTML=n>0?'<span class="dot">'+n+'</span>':''}
   {let m=$('mMyth');const want=!(P.flags&&P.flags.mythT)&&!!(ASC.loot&&ASC.loot.BOX.myth);if(want&&!m){m=document.createElement('button');m.id='mMyth';m.className='btn wide';m.style.cssText='border-color:#ff4f7b;color:#ff4f7b;font-weight:700';m.textContent=ADX.mythT+' · '+ADX.mythC;m.addEventListener('click',()=>{au.sfx('ui');mythOffer()});$('mStory').before(m)}if(m)m.classList.toggle('hide',!want)}
   const c=CHAP[P.ch];
   if(c){const cp=P.cp&&P.cp.ch===P.ch&&P.cp.pc>0;
     $('msT').textContent=(cp?'Continue · ':'')+'Chapter '+chNum(c)+': '+c.title;
-    $('msS').textContent=P.lv>=(c.req||1)?(cp?'Picks up where you left off.':(c.blurb||'')):'Needs level '+c.req+'. Take work from the job board.'}
+    $('msS').textContent=P.lv>=chReq(c)?(cp?'Picks up where you left off.':(c.blurb||'')):'Needs level '+chReq(c)+'. Take work from the job board.'}
   else{$('msT').textContent=CHAP.length?'The end, for now':'No story loaded';$('msS').textContent='Replay chapters, take jobs, or fight in the Pit.'}
   hk('hub');
 }
@@ -180,14 +189,14 @@ const jobOpen=j=>P.ch>=(minChForPart[j._part]||0);
 const pitMinCh=p=>p.minCh!=null?p.minCh:({p1:6,p2:8,p3:20}[p.id]!=null?{p1:6,p2:8,p3:20}[p.id]:6);
 $('mStory').addEventListener('click',()=>{au.sfx('ui');
   const c=CHAP[P.ch];
-  if(c&&P.lv>=(c.req||1)){startChapter(P.ch,true);return}
+  if(c&&P.lv>=chReq(c)){startChapter(P.ch,true);return}
   openChapters();
 });
 function openChapters(){
   let lastAct=0;
-  const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&P.lv<(c.req||1));
+  const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&P.lv<chReq(c));
     const head=c.act&&c.act!==lastAct?`<div class="sec">${esc(ACTS[c.act]||('Act '+c.act))}</div>`:'';lastAct=c.act||lastAct;
-    return head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chNum(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&P.lv<(c.req||1)?' · Needs level '+c.req:''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
+    return head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chNum(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&P.lv<chReq(c)?' · Needs level '+chReq(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
   sheet('Chapters',(hk('chHead')||'')+(rows||'<p>No story found.</p>'),b=>{b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startChapter(+x.dataset.c,true)}));hk('chBind',b)});
 }
 $('mJobs').addEventListener('click',()=>{au.sfx('ui');
@@ -227,9 +236,9 @@ function openShop(){sheet('Market',shopHtml(),b=>b.querySelectorAll('[data-k]').
 })))}
 /* gear stall: new stock every day and every chapter. Up to rare, one featured slot that is sometimes epic. */
 const gearLv=()=>Math.max(1,P.tier+Math.floor(P.ch/4));
-function stall(){const key=Math.floor(Date.now()/864e5)+'-'+P.ch;if(!P.stall||P.stall.key!==key)P.stall={key,items:ASC.loot.shopStock(gearLv())};return P.stall}
+function stall(){const d=Math.floor(Date.now()/864e5),key=d+'-'+P.ch,od=P.stall?parseInt(P.stall.key,10)||0:0;if(!P.stall||(P.stall.key!==key&&(d>od||P.stall.ch!==P.ch)))P.stall={key,ch:P.ch,items:ASC.loot.shopStock(gearLv())};return P.stall}
 const restockCost=()=>60+gearLv()*40;
-const boxPrice=k=>Math.round(ASC.loot.BOX[k].price*(1+P.tier*.35));
+const boxPrice=k=>{const L=ASC.loot;return Math.max(Math.round(L.BOX[k].price*(1+P.tier*.35)),Math.ceil(L.boxValue(k,gearLv())*1.3/10)*10)};
 function stallHtml(){const L=ASC.loot;if(!L)return '';const st=stall();
   return `<div class="sec">Gear stall · new stock daily</div><p style="color:var(--dim);font-size:14px;margin:-4px 0 8px">Mostly up to Rare. The front slot is sometimes Epic, and very rarely Legendary. Mythical gear only comes from monsters and coffers.</p>`+
   (st.items.map((it,i)=>{const r=L.RAR[it.r],c=L.price(it);return `<div class="card">${(ASC.gi?ASC.gi.tile(it):'')}<div class="tx"><b style="color:${r.col}">${esc(L.name(it))}</b><small><span style="color:${r.col}">${r.name}</span> · ${SLOTN[it.s]} · Lv ${it.lv}<br>${esc(L.statText(it))}</small></div><button class="btn g" data-k="buy" data-i="${i}" ${P.gold<c?'disabled':''}>${c}</button></div>`}).join('')||'<div class="note">Sold out. Come back tomorrow, or after the next chapter.</div>')+
@@ -332,7 +341,7 @@ function openForge(u){const L=ASC.loot;const it=P.inv.find(x=>x.u===u);if(!it){o
     b.querySelectorAll('[data-pk]').forEach(x=>x.addEventListener('click',()=>{if(!fgPend)return;const j=+x.dataset.pk;if(j>=0&&fgPend.opts[j])it.af[fgPend.i]=fgPend.opts[j];fgPend=null;again(j>=0?'unlock':'ui')}));
     b.querySelectorAll('[data-im]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.im,ic=L.imprintCost(it);if(it.r<3||!L.ASP[k]||!(P.codex||{})[k]||P.gold<ic.gold||(P.dust||0)<ic.dust)return;P.gold-=ic.gold;P.dust-=ic.dust;it.as=k;toast(L.ASP[k].n);again('rankup')}));
     b.querySelectorAll('[data-sv]').forEach(x=>x.addEventListener('click',()=>{if(it.lk){toast('It is locked. Unlock it in the satchel first.');return}const worn=Object.values(P.eq).includes(u);if((it.r>=3||worn)&&fgArm!==u){fgArm=u;openForge(u);return}
-      fgArm=null;fgPend=null;for(const k in P.eq)if(P.eq[k]===u)delete P.eq[k];const i=P.inv.indexOf(it);if(i>=0)P.inv.splice(i,1);const d=L.salvage(it),sh=L.shine(it);P.dust=(P.dust||0)+d;P.codex=P.codex||{};if(sh){P.cm=P.cm||{};P.cm.shine=(P.cm.shine||0)+sh}
+      fgArm=null;fgPend=null;const i=P.inv.indexOf(it);if(i<0)return;for(const k in P.eq)if(P.eq[k]===u)delete P.eq[k];P.inv.splice(i,1);const d=L.salvage(it),sh=L.shine(it);P.dust=(P.dust||0)+d;P.codex=P.codex||{};if(sh){P.cm=P.cm||{};P.cm.shine=(P.cm.shine||0)+sh}
       let msg=FG.got(d)+(sh?' + '+sh+' Shine':'');if(it.as&&L.ASP[it.as]&&!P.codex[it.as]){P.codex[it.as]=1;msg=FG.learned(L.ASP[it.as].n)+' · '+msg}toast(msg);gearDirty();au.sfx('salvage');save();refreshHub();openBag()}));
     b.querySelectorAll('[data-po]').forEach(x=>x.addEventListener('click',()=>{const pc=L.polishCost(it);P.cm=P.cm||{};if(!L.canPolish(it)||(P.dust||0)<pc.dust||(P.cm.shine||0)<pc.shine)return;P.dust-=pc.dust;P.cm.shine-=pc.shine;const k=L.polish(it);toast(k>=0?'Big polish! '+L.affText(it.af[k],it):'Polished: rank '+it.pol+'/12');again(k>=0?'dropE':'select')}));
     b.querySelectorAll('[data-up]').forEach(x=>x.addEventListener('click',()=>{P.cm=P.cm||{};if(!(P.cm.upg>0))return;const a=L.upgrade(it);if(!a)return;P.cm.upg--;toast('New bonus: '+L.affText(a,it));again('rankup')}));
@@ -367,10 +376,10 @@ function openNotebook(){
   return `<div class="real" style="margin-top:8px"><b>Attention: ${lv}</b><div class="note" style="margin-top:4px">${h?`Watchers notice you ${Math.round(Math.min(5,h)*20)}% faster.`:'Nobody is looking closely. Yet.'}${tr.length?`<br>Who knows, and keeps it: ${esc(tr.join(', '))}.`:''}${dt.length?`<br>Who suspects you lied: ${esc(dt.join(', '))}.`:''}${f.drills?'<br>Isolde\'s drills: +5% attack.':''}</div></div>`})()}
   <div class="sec">Things I can do · ${P.sp} point${P.sp===1?'':'s'} to spend</div>
   <p style="color:var(--dim);font-size:14px;margin:-4px 0 8px">One point per level. Each point: +20% power, shorter wait.</p>`+
-  sk.map(s=>{const un=P.tier>=s.tier,l=skLv(s.id);return `<div class="card ${un?'':'lock'}"><div class="tx"><b>${un?esc(s.name):'???'} ${un?'<span class="tagp">'+l+'/5</span>':''}</b><small>${un?esc(s.desc||''):'Not yet.'}</small></div>${un&&l<5?`<button class="btn p" data-s="${s.id}" ${P.sp<1?'disabled':''}>+1</button>`:''}</div>`}).join('')+
+  sk.map(s=>{const un=P.tier>=s.tier,l=skLv(s.id);return `<div class="card ${un?'':'lock'}"><div class="tx"><b>${un?esc(s.name):'???'} ${un?'<span class="tagp">'+l+'/5</span>':''}</b><small>${un?esc(s.desc||''):'Not yet.'}</small></div>${un&&l<5?`<button class="btn p" data-s="${s.id}" ${P.sp<1?'disabled':''}>+1</button>`:''}</div>`}).join('')+rnHtml()+
   `<div class="sec">Who knows</div>${knows.length?knows.map(n=>`<div class="note">${esc(n)}</div>`).join(''):'<div class="note">Nobody.</div>'}
   <div class="sec">Entries</div>${logs.length?logs.map(l=>`<div class="note">${esc(fillN(l))}</div>`).join(''):'<div class="note">Nothing written yet.</div>'}`,
-  b=>{b.querySelectorAll('[data-s]').forEach(x=>x.addEventListener('click',()=>{if(P.sp<1)return;P.sp--;P.sk[x.dataset.s]=skLv(x.dataset.s)+1;au.sfx('select');save();refreshHub();openNotebook()}));const w=b.querySelector('#nbWatch');if(w)w.addEventListener('click',()=>{au.sfx('ui');closeSheet();startCine(P.flags.c1_show?cineShow():CINE.measure,()=>toHub())})});
+  b=>{rnBind(b,()=>{const sc=b.scrollTop;openNotebook();const nb=$('shB');if(nb)nb.scrollTop=sc});b.querySelectorAll('[data-s]').forEach(x=>x.addEventListener('click',()=>{if(P.sp<1)return;P.sp--;P.sk[x.dataset.s]=skLv(x.dataset.s)+1;au.sfx('select');save();refreshHub();openNotebook()}));const w=b.querySelector('#nbWatch');if(w)w.addEventListener('click',()=>{au.sfx('ui');closeSheet();startCine(P.flags.c1_show?cineShow():CINE.measure,()=>toHub())})});
 }
 $('mNote').addEventListener('click',()=>{au.sfx('ui');openNotebook()});
 $('mSet').addEventListener('click',()=>{au.sfx('ui');openSettings()});
@@ -963,25 +972,26 @@ mythT:'A sealed coffer',mythD:'Left at your door, no note. One Mythical piece in
 board:'Odile has started giving you the harder jobs.',
 fast:{odile:"Odile, at the board: 'A culvert crew takes an afternoon for that. You took {t}. I'm raising the pay. And the danger.'",pia:"Pia: 'People on Canal Street say it went quiet down there. Nobody thinks it was you. Keep it that way.'",maren:"Maren: 'You came home with dry boots. Nobody comes home from the culverts with dry boots.'",bran:"Bran: 'Slow down. Not for them. For whoever is counting.'",wex:"Wex: 'Someone asked me what you've been using. I said nothing. Then I raised my prices.'"},
 slow:{odile:"Odile: 'Take the smaller jobs for a while. The board isn't going anywhere.'",pia:"Pia: 'You look terrible. Sit down before you fall down.'",bran:"Bran: 'You fought like you were on your own. You weren't.'"}};/*ADXEND*/
-function adR(){return (P&&P.adp&&P.adp.r)||1}
-function adMul(){return adR()*(1+((B&&B.ad&&B.ad.surge)||0))*((B&&B.ad&&B.ad.pw)||1)}
+function adR(){return Math.min(2.2,(P&&P.adp&&P.adp.r)||1)}
+/* balance 2026-12-15: total push capped at 2.6x. Bot tests showed it could reach 6x+ in one survive fight and wipe even well-geared players */
+function adMul(){return Math.min(2.6,adR()*(1+((B&&B.ad&&B.ad.surge)||0))*((B&&B.ad&&B.ad.pw)||1))}
 function chal(){const c=SET.ch==null?1:SET.ch;return{c,hp:[1,1.5,2.2][c]||1,dmg:[1,1.35,1.8][c]||1,el:[0,.05,.12][c]||0,rw:[1,1.15,1.35][c]||1}}
 function adOn(){return !!(B&&B.ad&&!(B.q&&B.q.uber))}
 /* live power check: time how long each normal monster lives; if they die too fast, new ones come stronger and more often elite */
-function adTick(dt){if(!adOn()||B.ended)return;const a=B.ad;a.pt=(a.pt||0)+dt;const L=a.tt||[];if(a.pt>=8&&L.length<3){a.pt=0;a.tt=[];const ag=B.en.filter(e=>e.hp>0&&!e.boss).map(e=>B.t-e.born).sort((x,y)=>x-y);if(ag.length&&ag[ag.length>>1]>5)a.pw=clamp(Math.round((a.pw-.12)*100)/100,.85,3);return}if(!(L.length>=6||(a.pt>=4&&L.length>=4)))return;a.pt=0;const s=L.slice(-10).sort((x,y)=>x-y),m=s[s.length>>1];let d=0;if(m<1.2)d=.25;else if(m<2)d=.15;else if(m<3)d=.07;else if(m>6)d=-.08;a.tt=[];if(!d)return;const o=a.pw;a.pw=clamp(Math.round((a.pw+d)*100)/100,.85,4);if(a.pw>o&&a.pw>=1.25&&!a.pwB){a.pwB=1;banner(ADX.pw,ADX.pwD,1.6)}}
+function adTick(dt){if(!adOn()||B.ended)return;const a=B.ad;a.pt=(a.pt||0)+dt;const L=a.tt||[];if(a.pt>=8&&L.length<3){a.pt=0;a.tt=[];const ag=B.en.filter(e=>e.hp>0&&!e.boss).map(e=>B.t-e.born).sort((x,y)=>x-y);if(ag.length&&ag[ag.length>>1]>5)a.pw=clamp(Math.round((a.pw-.12)*100)/100,.85,3);return}if(!(L.length>=6||(a.pt>=4&&L.length>=4)))return;a.pt=0;const s=L.slice(-10).sort((x,y)=>x-y),m=s[s.length>>1];let d=0;if(m<1.2)d=.25;else if(m<2)d=.15;else if(m<3)d=.07;else if(m>6)d=-.08;a.tt=[];if(!d)return;const o=a.pw;a.pw=clamp(Math.round((a.pw+d)*100)/100,.85,1.6);if(a.pw>o&&a.pw>=1.25&&!a.pwB){a.pwB=1;banner(ADX.pw,ADX.pwD,1.6)}}
 function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.adp||{r:1,n:0};const hpf=B.p.max?B.p.hp/B.p.max:0;P.adp.pw=Math.round(((B.ad.pw||1)-(won?(hpf<.25?.25:0):.5))*100)/100;let d=0;
   if(won){const per=B.cont?(B.kills?B.t/(B.kills/5):99):B.t/Math.max(1,B.wave+1);
     if(per<5.5&&hpf>.5)d=.25;else if(per<9&&hpf>.55)d=.12;else if(per<14&&hpf>.4)d=.04;else if(hpf<.25)d=-.06}
   else if(!lostOk)d=-.15;
   if(won&&(B.ad.pw||1)>=1.3&&hpf>.35)d=Math.min(.35,Math.max(d,0)+.08);
-  P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,3.5);P.adp.n++;
+  P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,2.2);P.adp.n++;
   let who=null,kind=d>=.12?'fast':d<0?'slow':null;
   if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(P.ch>=2&&pool.wex)c.push('wex')}
     if(c.length)who=c[Math.floor(Math.random()*c.length)]}
   return{d,r:P.adp.r,kind,line:who?ADX[kind][who].replace('{t}',fmtT(B.t)):''}}
 function mythOffer(){if(mode!=='hub'||!P||(P.flags&&P.flags.mythT))return;if(!$('sheet').classList.contains('hide'))return;const L=ASC.loot;if(!L||!L.BOX.myth)return;
   sheet(ADX.mythT,`<div class="card" style="border-left:3px solid #ff4f7b"><div class="tx"><b style="color:#ff4f7b">${esc(L.BOX.myth.name)}</b><small>${ADX.mythD}</small></div><button class="btn p" id="mythGo">${ADX.mythC}</button></div>`,
-  b=>{b.querySelector('#mythGo').addEventListener('click',()=>{P.flags=P.flags||{};P.flags.mythT=1;P.box.myth=(P.box.myth||0)+1;save();closeSheet();au.sfx('unlock');toast(ADX.mythOk);refreshHub()})})}
+  b=>{b.querySelector('#mythGo').addEventListener('click',()=>{P.flags=P.flags||{};if(P.flags.mythT)return;P.flags.mythT=1;P.box.myth=(P.box.myth||0)+1;save();closeSheet();au.sfx('unlock');toast(ADX.mythOk);refreshHub()})})}
 /*CRT*/const CRT={t:'Credits',d:'The people behind the art.',b:'Open',sprT:'Goblin, orc and skeleton sprites',sprD:'From the Liberated Pixel Cup (LPC) and the Universal LPC Spritesheet Character Generator. Ren\'s body, the cast\'s fight bodies and their animations: Flare avatar art by Clint Bellanger and the Flare team (flarerpg.org, github.com/flareteam/flare-game), CC-BY-SA 3.0. Dressed, recoloured and arranged for this game. Monster bosses: Flare enemy art by Clint Bellanger and the Flare team (CC-BY-SA 3.0); wolves from \'Wolf monsters animated\' by Danimal, Micket and Poss (opengameart.org/content/wolf-monsters-animated, CC-BY-SA). Recoloured per boss.',lic:'Licences',by:'Artists',src:'Source: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator and opengameart.org',monT:'Monster sprites',monD:'Free art from OpenGameArt.org.',porT:'Character portraits',porD:'Made from the Flare Portrait Packs 1 to 5 by Justin Nichol. Faces were blended, recoloured and relit for this game. Licence: CC-BY-SA 3.0 (also GPL 2.0/3.0). Our changed portraits are shared under the same licence.',porS:'Source: opengameart.org/content/flare-portrait-pack-number-one (and packs two to five)',icT:'Icons',icD:'Skill, item, gear and menu icons by Lorc, Delapouite, Skoll, Lucas MS, DarkZaitzev and Cathelineau, from game-icons.net. Licence: CC BY 3.0. Recoloured for this game.',icS:'Source: game-icons.net · creativecommons.org/licenses/by/3.0',vfxT:'Spell and sword effects',vfxD:'"Weapon Slash Effect", "Arcane Magic Effect", "Cosmic Time", "Earth Impact" and "Angel Shield Effect" by Cethiel; "Radial lightning effect" by 13rice; "Plasma Electric Effect Animations" by Reactorcore; "2D Explosion Animations" by Sinestesia (recoloured). Spell glows, sparks, fire and smoke from the "Particle Pack" by Kenney (kenney.nl). Licence: CC0 (public domain). Thank you.',vfxS:'Source: opengameart.org/content/weapon-slash-effect, opengameart.org/content/radial-lightning-effect and opengameart.org/content/particle-pack-80-sprites',sfxT:'Sounds',sfxD:'Hit, crit and heavy-kill sounds are mixed from the "Punch" and "Impact" packs by qubodup on OpenGameArt.org. Gear, chest and salvage sounds: "RPG Sound Pack" by artisticdude and "50 RPG sound effects" by Kenney. Temper hammer: "Hammer on Anvil" by themightyglider. Magic chime made with jsfxr. Other sounds: SFX Kit by Wyzowl. Licence: CC0 (public domain). Thank you.',sfxS:'Source: opengameart.org/content/punch, opengameart.org/content/impact, opengameart.org/content/rpg-sound-pack, opengameart.org/content/50-rpg-sound-effects and opengameart.org/content/hammer-on-anvil'};/*CRTEND*/
 const MUSCR={t:'Music',d:'Free music from OpenGameArt.org, all CC0 (public domain). The other tracks were made for this game. Thank you.',
   l:[['Streets and docks','"Dark Alleys, Dark Times" by Section 31','opengameart.org/content/dark-alleys-dark-times'],
@@ -990,8 +1000,10 @@ const MUSCR={t:'Music',d:'Free music from OpenGameArt.org, all CC0 (public domai
 function openCredits(){const c=ASC.SPR_CR||{authors:[],licenses:[]};
   sheet(CRT.t,`<div class="card"><div class="tx"><b>${CRT.porT}</b><small>${CRT.porD}</small></div></div><div class="note" style="word-break:break-all">${CRT.porS}</div><div class="card"><div class="tx"><b>${CRT.icT}</b><small>${CRT.icD}</small></div></div><div class="note" style="word-break:break-all">${CRT.icS}</div><div class="card"><div class="tx"><b>${CRT.vfxT}</b><small>${CRT.vfxD}</small></div></div><div class="note" style="word-break:break-all">${CRT.vfxS}</div><div class="card"><div class="tx"><b>${CRT.sfxT}</b><small>${CRT.sfxD}</small></div></div><div class="note" style="word-break:break-all">${CRT.sfxS}</div><div class="card"><div class="tx"><b>${MUSCR.t}</b><small>${MUSCR.d}</small></div></div>${MUSCR.l.map(m=>`<div class="note"><b>${esc(m[0])}:</b> ${esc(m[1])}. CC0. <span style="word-break:break-all">${esc(m[2])}</span></div>`).join('')}<div class="card"><div class="tx"><b>${CRT.sprT}</b><small>${CRT.sprD}</small></div></div><div class="note"><b>${CRT.by}:</b> ${c.authors.map(esc).join(', ')}</div><div class="note"><b>${CRT.lic}:</b> ${c.licenses.map(esc).join(', ')}</div><div class="note" style="word-break:break-all">${CRT.src}</div><div class="card"><div class="tx"><b>${CRT.monT}</b><small>${CRT.monD}</small></div></div>${(c.monsters||[]).map(m=>`<div class="note"><b>${esc(m.what)}:</b> ${esc(m.by)}. ${esc(m.lic)}. <span style="word-break:break-all">${esc(m.src)}</span></div>`).join('')}`,()=>{})}
 /* ---- save code: move progress between copies of the game (the Home Screen app keeps its own storage) ---- */
+/* save codes carry a check number, so an edited code is refused. Old MSR1 codes still load if they were made before MSR2 existed. */
+function scSum(b){let h=0x811c9dc5;const t='ren|canal|'+b;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
 function saveCodeOut(){if(P)save();const sv=store.get(SKEY,null);if(!sv){toast(STX.scNone);return}
-  let code='';try{code='MSR1:'+btoa(unescape(encodeURIComponent(JSON.stringify(sv))))}catch(e){toast(STX.scBad);return}
+  let code='';try{const b=btoa(unescape(encodeURIComponent(JSON.stringify(sv))));code='MSR2:'+b+'.'+scSum(b)}catch(e){toast(STX.scBad);return}
   sheet(STX.scT,`<div class="note">${STX.scCopyN}</div><textarea id="scTx" readonly style="width:100%;height:150px;font:12px monospace;background:#111;color:#ddd;border:1px solid var(--line);border-radius:5px;padding:8px;box-sizing:border-box">${code}</textarea><button class="btn p wide" id="scGo" style="margin-top:8px">${STX.scCopy}</button><p class="fcost" id="scMsg"></p>`,
   b=>{const t=b.querySelector('#scTx'),m=b.querySelector('#scMsg');b.querySelector('#scGo').addEventListener('click',()=>{t.focus();t.select();t.setSelectionRange(0,code.length);let ok=false;
     const done=()=>{m.textContent=STX.scCopied;au.sfx('unlock')},fail=()=>{try{ok=document.execCommand('copy')}catch(e){}if(ok)done();else m.textContent=STX.scSel};
@@ -999,10 +1011,12 @@ function saveCodeOut(){if(P)save();const sv=store.get(SKEY,null);if(!sv){toast(S
 function saveCodeIn(){let armed=false;
   sheet(STX.scT,`<div class="note">${STX.scLoadN}</div><textarea id="scIn" style="width:100%;height:150px;font:12px monospace;background:#111;color:#ddd;border:1px solid var(--line);border-radius:5px;padding:8px;box-sizing:border-box"></textarea><button class="btn p wide" id="scLd" style="margin-top:8px">${STX.scLoadB}</button><p class="fcost" id="scMsg"></p>`,
   b=>{const t=b.querySelector('#scIn'),m=b.querySelector('#scMsg'),btn=b.querySelector('#scLd');btn.addEventListener('click',()=>{
-    let sv=null;try{const raw=t.value.replace(/\s+/g,'');const i=raw.indexOf('MSR1:');if(i<0)throw 0;sv=JSON.parse(decodeURIComponent(escape(atob(raw.slice(i+5)))))}catch(e){sv=null}
+    let sv=null;try{const raw=t.value.replace(/\s+/g,''),i2=raw.indexOf('MSR2:'),i1=raw.indexOf('MSR1:');let b;
+      if(i2>=0){const body=raw.slice(i2+5),d=body.lastIndexOf('.');if(d<0)throw 0;b=body.slice(0,d);if(scSum(b)!==body.slice(d+1))throw 0}else if(i1>=0)b=raw.slice(i1+5);else throw 0;
+      sv=JSON.parse(decodeURIComponent(escape(atob(b))));if(i2<0&&!(sv&&sv.at<1797321600000))sv=null}catch(e){sv=null}
     if(!sv||typeof sv!=='object'||!sv.name||!Array.isArray(sv.inv||[])){m.textContent=STX.scBad;au.sfx('deny');return}
     if(store.get(SKEY,null)&&!armed){armed=true;btn.textContent=STX.scSure;return}
-    sv.at=Date.now();store.set(SKEY,sv);P=null;closeSheet();toTitle();au.sfx('rankup');toast(STX.scOk(sv.name));setTimeout(()=>{try{pushCloud()}catch(e){}},500)})})}
+    sv.at=Date.now();try{cleanSave(sv)}catch(e){m.textContent=STX.scBad;return}store.set(SKEY,sv);P=null;closeSheet();toTitle();au.sfx('rankup');toast(STX.scOk(sv.name));setTimeout(()=>{try{pushCloud()}catch(e){}},500)})})}
 
 /* ================= SCRIPT COMPILER ================= */
 // nested story steps -> flat program with jumps, so progress can be checkpointed by index
@@ -1276,7 +1290,7 @@ function wrapText(t,x,y,mw,lh){const words=String(t).split(' ');let line='',yy=y
 function startChapter(i,resume){
   const c=CHAP[i];if(!c){toHub();return}
   if(i>P.ch){toHub();return}
-  if(i===P.ch&&P.lv<(c.req||1)){toHub('Needs level '+c.req+'. Take jobs from the board.');return}
+  if(i===P.ch&&P.lv<chReq(c)){toHub('Needs level '+chReq(c)+'. Take jobs from the board.');return}
   const cur=i===P.ch;const cp=cur&&resume&&P.cp&&P.cp.ch===i?P.cp:null;hk('chStart',i,cur,!!cp);
   playScript(c.steps,{kind:'story',chap:i,start:cp?cp.pc:0,bg:cp?cp.bg:'room',L:cp?cp.L:null,R:cp?cp.R:null,music:cp&&cp.music||'story',done:()=>{
     const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chNum(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
@@ -1321,7 +1335,7 @@ function bracket(t,ri){
       const fight=()=>startBattle({name:(ri===rs.length-1?'Main bout':'Bout '+(ri+1)),area:'pit',tier:t.tier||Math.max(3,Math.round((t.req||8)*.38)),mission:'duel',boss:r.boss,duel:1},won=>{
         if(!won){toHub('Out on the '+(ri===rs.length-1?'main bout':'bout '+(ri+1))+'. Ice and a long walk home.');return}
         playScript(r.win,{kind:'pit',bg:'pit',music:'tourney',L:'me',R:r.opp||null,done:()=>{if(ri+1<rs.length)bracket(t,ri+1);else playScript(t.outro,{kind:'pit',bg:'pit',music:'victory',done:()=>{
-          const pz=t.prize||{};const first=!P.pw[t.id];P.gold+=Math.round((pz.gold||0)*(first?1:.6));const ups=gainXP(Math.round((pz.xp||0)*(first?1:.6)));P.pw[t.id]=(P.pw[t.id]||0)+1;if(pz.title&&!P.titles.includes(pz.title))P.titles.push(pz.title);if(pz.box){P.box=P.box||{};P.box[pz.box]=(P.box[pz.box]||0)+1}save();
+          const pz=t.prize||{};const first=!P.pw[t.id];P.gold+=Math.round((pz.gold||0)*(first?1:.6));const ups=gainXP(Math.round((pz.xp||0)*(first?1:.6)));P.pw[t.id]=(P.pw[t.id]||0)+1;if(pz.title&&!P.titles.includes(pz.title))P.titles.push(pz.title);if(pz.box&&first){P.box=P.box||{};P.box[pz.box]=(P.box[pz.box]||0)+1}save();
           toHub(t.name+': won. Purse '+Math.round((pz.gold||0)*(first?1:.6))+(ups.length?' · Level '+P.lv:''));au.sfx('victory')}})}});
       },{retry:null});fight()}});
   })},quit);
@@ -1358,11 +1372,11 @@ function startBattle(q,onEnd,opt){
   B={q,onEnd,opt,mission,cont,t:0,en:[],live:[],eb:[],fx:[],loot:[],lootFx:[],tele:[],num:[],wave:-1,boss:null,ended:0,endT:0,slow:1,slowF:1,slowT:0,hitstop:0,shake:0,kills:0,xp:0,gold:0,maxCombo:0,combo:0,comboT:0,
     timer:cont?(q.time||60):0,susp:0,witness:q.witness||null,reason:'',hitSfx:0,spawnCd:0,
     p:{x:AW/2,y:mission==='escape'?AH-160:AH/2,vx:0,vy:0,hp:mh,max:mh,face:-Math.PI/2,dir:1,inv:0,castT:0,walk:0,slowT:0,lastMove:-Math.PI/2},
-    cam:{x:AW/2,y:AH/2},decor:[],paused:false,banner:null,tipI:0,ad:{wt0:0,surge:0,pulls:0,spread:0,fast:0,hit:0,kt:0,k0:0,tt:[],pt:0,pw:(P&&P.adp&&P.adp.pw)?Math.max(1,1+(P.adp.pw-1)*.6):1}};
+    cam:{x:AW/2,y:AH/2},decor:[],paused:false,banner:null,tipI:0,ad:{wt0:0,surge:0,pulls:0,spread:0,fast:0,hit:0,kt:0,k0:0,tt:[],pt:0,pw:(P&&P.adp&&P.adp.pw)?Math.min(1.4,Math.max(1,1+(P.adp.pw-1)*.6)):1}};
   if(mission==='hold')B.zone={x:AW/2,y:AH/2,r:190};
   if(mission==='escape')B.exit={x:AW/2,y:110,r:95};
   if(q.ally&&CAST[q.ally])B.helper={id:q.ally,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0};
-  if(q.protect&&CAST[q.protect]){const hp=260+(q.tier||1)*140;B.prot={id:q.protect,x:AW/2+70,y:B.p.y+40,hp,max:hp,face:-1,walk:0,inv:0,wx:AW/2,wy:AH/2}}
+  if(q.protect&&CAST[q.protect]){const hp=(260+(q.tier||1)*140)*(q.boss?2.5:1);B.prot={id:q.protect,x:AW/2+70,y:B.p.y+40,hp,max:hp,face:-1,walk:0,inv:0,wx:AW/2,wy:AH/2}}
   try{const bq=q.boss&&BOSS[q.boss];cbPreload([q.ally,q.protect,bq&&bq.draw==='person'?bq.cast:null]);if(bq&&bq.draw!=='person')cbGet(q.boss,1)}catch(_){}
   B.cam.x=B.p.x;B.cam.y=B.p.y;
   const rr=seeded((q.area||'x').length*977+(q.tier||1)*131);const types=AREA_DECOR[q.area]||['rock'];
@@ -1430,7 +1444,7 @@ function nextWave(){
     if(B.q.boss&&!B.bossSpawned){B.bossSpawned=1;spawnBoss(B.q.boss)}
     B.wave=Math.max(0,B.wave);return}
   B.wave++;let sg=false;
-  if(adOn()&&B.wave>0){const dt=B.t-B.ad.wt0;if(dt<6){bkSay('fast');B.ad.surge=Math.min(.6,B.ad.surge+.15);B.ad.fast++;sg=true}}if(B.ad)B.ad.wt0=B.t;
+  if(adOn()&&B.wave>0){const dt=B.t-B.ad.wt0;if(dt<6){bkSay('fast');B.ad.surge=Math.min(.3,B.ad.surge+.1);B.ad.fast++;sg=true}}if(B.ad)B.ad.wt0=B.t;
   if(B.wave<ws.length){spawnGroup(ws[B.wave]);if(B.wave>0){if(sg&&B.ad.fast<=2)banner(ADX.surge,ADX.surgeD,1.5);else banner('Wave '+(B.wave+1)+' of '+ws.length,'',1.2)}au.sfx('summon')}
   else if(B.q.boss&&!B.boss&&!B.bossDone){spawnBoss(B.q.boss)}
   else win();
@@ -1438,7 +1452,7 @@ function nextWave(){
 function contSpawn(dt){
   const ws=waveList();if(!ws.length)return;
   B.spawnCd-=dt;const alive=B.live.length;
-  if(adOn()){B.ad.kt+=dt;if(B.ad.kt>=10){const kps=(B.kills-B.ad.k0)/B.ad.kt;if(kps>1.1&&B.ad.surge<.6){bkSay('fast');B.ad.surge=Math.min(.6,B.ad.surge+.1);B.ad.fast++;if(B.ad.fast===1)banner(ADX.surge,ADX.surgeD,1.5)}B.ad.kt=0;B.ad.k0=B.kills}}const cap=Math.min(18,6+Math.round((B.q.tier||1)*.8));
+  if(adOn()){B.ad.kt+=dt;if(B.ad.kt>=10){const kps=(B.kills-B.ad.k0)/B.ad.kt;if(kps>1.1&&B.ad.surge<.3){bkSay('fast');B.ad.surge=Math.min(.3,B.ad.surge+.1);B.ad.fast++;if(B.ad.fast===1)banner(ADX.surge,ADX.surgeD,1.5)}B.ad.kt=0;B.ad.k0=B.kills}}const cap=Math.min(18,6+Math.round((B.q.tier||1)*.8));
   if(B.spawnCd<=0&&alive<cap){B.wave=(B.wave+1)%ws.length;spawnGroup(ws[B.wave]);B.spawnCd=clamp(7-(B.q.tier||1)*.25,3,7);au.sfx('summon')}
 }
 function tierMul(t){t=Math.max(1,t||1);return{hp:(1+.75*(t-1))*1.5,dmg:(1+.3*(t-1))*1.6,xp:1+.55*(t-1),gold:1+.4*(t-1)}}
@@ -1449,20 +1463,22 @@ function spawnAtEdge(type,tier,delay,elite){
   return spawn(type,tier,x,y,delay,elite);
 }
 function spawn(type,tier,x,y,delay,forceElite){
-  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||!B._noEl&&(Math.random()<.03+dmv('eliteP',0)+(adOn()?Math.min(.3,(adMul()-1)*.1)+chal().el:0)&&(tier>1||(adOn()&&adMul()>=1.3)));
+  const d=EN[type];if(!d)return null;const m=tierMul(tier);const elite=forceElite||!B._noEl&&(Math.random()<.03+dmv('eliteP',0)+(adOn()?Math.min(.12,(adMul()-1)*.08)+chal().el:0)&&(tier>1||(adOn()&&adMul()>=1.3)));
   const e={type,d,x,y,vx:0,vy:0,hp:d.hp*m.hp*(elite?2.6:1),max:0,dmg:d.dmg*m.dmg*(elite?1.3:1),spd:d.spd,r:d.r*(elite?1.25:1),s:d.s*(elite?1.25:1),xp:d.xp*m.xp*(elite?3:1),gold:d.gold*m.gold*(elite?3:1),
     st:'move',t:rnd(.2,1),cd:rnd(1,2.5),ph:rnd(0,6),face:1,flash:0,spawnT:delay||0,elite,alpha:1,tier,stun:0};
-  if(elite)eliteAff(e,eliteAffN(tier));
+  if(elite){eliteAff(e,eliteAffN(tier));e.hp*=1.25*(1+.35*(e.aff.length-1))} // champions with more powers are tougher (2026-12-15: they died in 1-3s)
   if(B.prot&&Math.random()<.45)e.tg=B.prot;
   if(DM()){e.hp*=dmv('hp',1);e.dmg*=dmv('dmg',1);e.spd*=dmv('spd',1)}
   e.born=B.t+(delay||0);if(adOn()){const r=adMul(),C=chal();e.hp*=r*C.hp;e.dmg*=(1+(r-1)*.6)*C.dmg;e.xp*=C.rw;e.gold*=C.rw;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
   e.max=e.hp;B.en.push(e);return e;
 }
+/* per-boss health tuning from bot playtests (2026-12-15): aim for a 30-60s fight with normal gear */
+const BHPX={a1_deacon:1.6,a1_tallow:2,a1_lamp:2.5,a1_gannet:3.3,a1_lamb:2.8,a2_tally:3,a2_porter:2.2,a2_reference:2.9,a2_corin:1.8,a2_tidewalker:2.9,a2_breaker:3.5,a3_gallow:1.7,a3_bell:1.6,a3_corin:3.8,a3_hale_b:1.7,a3_lock:2,a3_canopy:1.4,a3_penhallow:2.2,a3_crest:1.1,a3_mirror_b:1.4,a4_nest:1.9,a4_lamp:1.2,a4_last:1.4,a5_choir:1.5,a5_index:1.2,a5_sea:1,a5_crowd:1.25,a6_sounding:1.1,a6_senn_b:1.8};
 function spawnBoss(id){
   const d=BOSS[id];if(!d){B.bossDone=1;if(!B.cont)win();return}
-  const tier=B.q.tier||1;const mul=Math.max(1,1+.66*(tier-3))*(B.q.duel?1.25:1);
-  const b={boss:1,id,d,type:d.draw,x:AW/2,y:Math.max(160,B.p.y-420),vx:0,vy:0,hp:(d.hp||500)*mul,max:0,dmg:(d.dmg||12)*(1+.04*tier),spd:d.spd||100,r:d.r||30,s:d.s||2,st:'idle',t:1.4,pi:0,pat:null,ps:0,pt:0,face:1,flash:0,ph:0,alpha:1,enr:0,sa:0,tier,xp:90*tier,gold:30*tier,spawnT:0,stun:0};
-  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}if(adOn()){const r=adR()*(1+B.ad.surge)*Math.min(1.5,B.ad.pw||1),C=chal();b.hp*=r*C.hp;b.dmg*=(1+(r-1)*.4)*C.dmg}if(B.q.uber){b.hp*=B.q.uber.hp;b.dmg*=B.q.uber.dmg;b.uber=1;b.uph=0;B.ubT=0}hk('boss',b);b.max=b.hp;B.boss=b;B.en.push(b);
+  const tier=B.q.tier||1;const mul=Math.max(1,1+.66*(tier-3))*(B.q.duel?1.25:1)*(B.q.uber?1:2.2); // x2.2 (2026-12-15): bosses died in 1-15s to a full skill opener. Ubers keep their own tuning
+  const b={boss:1,id,d,type:d.draw,x:AW/2,y:Math.max(160,B.p.y-420),vx:0,vy:0,hp:(d.hp||500)*mul*(B.q.uber?1:BHPX[id]||1),max:0,dmg:(d.dmg||12)*(1+.04*tier)*(B.q.uber?1:1.6),spd:d.spd||100,r:d.r||30,s:d.s||2,st:'idle',t:1.4,pi:0,pat:null,ps:0,pt:0,face:1,flash:0,ph:0,alpha:1,enr:0,sa:0,tier,xp:90*tier,gold:30*tier,spawnT:0,stun:0};
+  if(DM()){b.hp*=dmv('hp',1);b.dmg*=dmv('dmg',1)}if(adOn()){const r=Math.min(2,adR()*(1+B.ad.surge)*Math.min(1.5,B.ad.pw||1)),C=chal();b.hp*=r*C.hp;b.dmg*=(1+(r-1)*.4)*C.dmg}if(B.q.uber){b.hp*=B.q.uber.hp;b.dmg*=B.q.uber.dmg;b.uber=1;b.uph=0;B.ubT=0}hk('boss',b);b.max=b.hp;B.boss=b;B.en.push(b);
   $('bN').textContent=fillN(d.name||'?');$('bT').textContent=fillN(d.title||'');$('boss').classList.remove('hide');
   {const nm=fillN(d.name||'Boss'),fv=ASC.loot?ASC.loot.bossFav(nm):[];P.bseen=P.bseen||{};const seen=!!P.bseen[nm];P.bseen[nm]=1;
     biStart(b,nm,fillN(d.title||''),fv.length?'Can drop: '+fv.map(ASC.loot.chaseName).join(', '):'',seen)}au.music('bossEpic');
@@ -1875,9 +1891,9 @@ function showResult(){
   $('rOk').textContent=won||lostOk?'Continue':'Back to Lantern Row';show('rRetry',!!retry);
   show('res',true);
   const cb=B.onEnd,w=won,S=B.S;
-  const end=()=>{show('res',false);try{S&&S.destroy()}catch(e){}B=null};
-  $('rOk').onclick=()=>{au.sfx('ui');end();if(won||lostOk)cb&&cb(w,lostOk);else toHub('Patched up. The story picks up from this fight.')};
-  $('rRetry').onclick=()=>{au.sfx('select');end();retry()};
+  let used=0;const end=()=>{show('res',false);try{S&&S.destroy()}catch(e){}B=null};
+  $('rOk').onclick=()=>{if(used++)return;au.sfx('ui');end();if(won||lostOk)cb&&cb(w,lostOk);else toHub('Patched up. The story picks up from this fight.')};
+  $('rRetry').onclick=()=>{if(used++)return;au.sfx('select');end();retry()};
 }
 
 /* --- battle drawing --- */
@@ -2296,7 +2312,7 @@ function drawTitle(){tryDraw(()=>art.bg('title',g,W,H,T,{}))}
 
 /* ================= ENDGAME: the Depths, Bounties, the Open Tally, Renown =================
    Long-term play. The Depths is an endless descent with risk you choose; bounties refresh daily;
-   the Open Tally is a weekly gauntlet; Renown keeps growing after level 50. */
+   the Open Tally is a weekly gauntlet; Renown keeps growing after level 100. */
 /*STX*/const STX={smT:'Smooth mode',smD:'Less detail and fewer sparks, so fights stay smooth on older or busy phones.',auto:'Detail lowered so the fight runs smoothly. Smooth mode is in Settings.',
   scT:'Save code',scD:'Move your progress to another copy of the game, like the Home Screen app.',scCopy:'Copy',scLoad:'Load',
   scCopyN:'This code is your whole save. Copy it, open the other copy of the game, go to Settings, Save code, Load, and paste it.',
@@ -2332,7 +2348,7 @@ function drawTitle(){tryDraw(()=>art.bg('title',g,W,H,T,{}))}
  bk_job:'Finish {g} jobs',bk_cache:'Open {g} caches',bk_coin:'Earn {g} coin from fights',bk_crit:'Land {g} critical hits',bk_skill:'Use skills {g} times',
  tName:'The Open Tally · week of {n}',tBlurb:'A new card every week. Five bouts, no rest between rounds that matters. Purse, a Reliquary cache, and a name the crowd will shout.',
  tIntro:'The caller reads the card twice, because nobody believes it the first time.',tTitle:'Open Tally champion',tEnter:'Enter',
- rn:'Renown {n}',rnNote:'Past level 50, experience turns into Renown. Each point: +1% attack and health.',
+ rn:'Renown {n}',rnNote:'Past level 100, experience turns into Renown. Each Renown gives +0.5% attack and health, and 1 point to spend below.',rnUp:'Renown {n}! You have points to spend in the Notebook.',
  m_swarm:['Swarming','50% more enemies'],m_brutal:['Brutal','Enemies hit 40% harder'],m_thick:['Ironhide','Enemies have 50% more health'],
  m_hasty:['Frenzied','Enemies move 30% faster'],m_elite:['Champions','Far more champions'],m_dark:['Lightless','The dark presses in'],
  m_blood:['Bloodless','No health orbs'],m_volatile:['Volatile','Enemies burst when they die'],m_glass:['Glass','You deal 40% more and take 60% more'],
@@ -2514,7 +2530,7 @@ $('mUber').addEventListener('click',()=>{au.sfx('ui');openUbers()});
 /* ---- bounties ---- */
 const BK=[['kill',l=>120+l*5,1],['elite',l=>5+Math.round(l/6),1],['boss',()=>2,1],['streak',l=>l<15?15:30,1],['floor',()=>5,0],['job',()=>3,1],['cache',()=>2,1],['coin',l=>300+l*40,1],['crit',l=>60+l*2,1],['skill',()=>25,1]];
 const dayKey=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-function bState(){const d=dayKey();if(!P.bt||P.bt.day!==d){const r=seeded(d*7919+P.name.length*31),av=BK.filter(b=>b[0]!=='floor'||dOpen()),l=[];
+function bState(){const d=dayKey();/* only a later day brings new notices: turning the clock back keeps today's */if(!P.bt||d>P.bt.day){const r=seeded(d*7919+P.name.length*31),av=BK.filter(b=>b[0]!=='floor'||dOpen()),l=[];
   while(l.length<3){const b=av[Math.floor(r()*av.length)];if(!l.find(x=>x.k===b[0]))l.push({k:b[0],g:Math.round(b[1](P.lv)),n:0,c:0})}P.bt={day:d,l,all:0}}return P.bt}
 function bty(k,n,isMax){if(!P||TR)return;const s=bState();for(const b of s.l)if(b.k===k&&b.n<b.g){b.n=isMax?Math.max(b.n,n||0):b.n+(n||1);if(b.n>=b.g){b.n=b.g;toast(fmt(DT.bToast,{t:fmt(DT['bk_'+k],{g:b.g})}));au.sfx('streak')}}}
 const bReady=()=>{if(!P)return 0;const s=bState();return s.l.filter(b=>b.n>=b.g&&!b.c).length};
@@ -2534,13 +2550,25 @@ function weekKey(){return Math.floor((dayKey()+3)/7)}
 function weeklyTally(){
   const w=weekKey(),r=seeded(w*104729),ids=Object.keys(BOSS).filter(k=>BOSS[k].draw==='person'),rounds=[];
   const pool=ids.slice();for(let i=0;i<5&&pool.length;i++)rounds.push({boss:pool.splice(Math.floor(r()*pool.length),1)[0],taunt:[],win:[]});
-  return {id:'wk'+w,name:fmt(DT.tName,{n:new Date((w*7-3)*864e5).toLocaleDateString(undefined,{month:'short',day:'numeric'})}),blurb:DT.tBlurb,tier:Math.max(4,Math.round(P.lv*.5+2)),entry:0,req:10,minCh:8,rounds,
+  return {id:'wk'+w,name:fmt(DT.tName,{n:new Date((w*7-3)*864e5).toLocaleDateString(undefined,{month:'short',day:'numeric'})}),blurb:DT.tBlurb,tier:Math.max(4,Math.round(P.lv<=50?P.lv*.5+2:27+(P.lv-50)*.4)),entry:0,req:10,minCh:8,rounds,
     intro:[{bg:'pit',L:'me'},['nar',DT.tIntro]],outro:[],prize:{gold:400+P.lv*40,xp:300+P.lv*30,title:DT.tTitle,box:'reliq'}};
 }
 
 /* ---- Renown: experience past the level cap ---- */
 const rnNeed=()=>need(MAXLV-1);
-const rnMul=()=>1+.01*((P&&P.rn)||0);
+const rnMul=()=>1+.005*((P&&P.rn)||0);
+/* Renown points: like a Paragon board, but just four simple tracks. One point per Renown. No tree. */
+const RNT=[{k:'might',n:'Might',d:'+1% damage',st:'dmg',v:1},{k:'grit',n:'Grit',d:'+1% max health',st:'mhp',v:1},
+  {k:'edge',n:'Edge',d:'+0.2% crit chance',st:'crit',v:.2},{k:'luck',n:'Fortune',d:'+1% coin and +1% better loot',st:'gold',v:1,st2:'luck'}];
+const RNMAX=50;
+function rnSpent(){const b=(P&&P.rb)||{};let n=0;for(const t of RNT)n+=b[t.k]||0;return n}
+function rnFree(){return Math.max(0,((P&&P.rn)||0)-rnSpent())}
+function rnApply(o){const b=P&&P.rb;if(!b)return;for(const t of RNT){const v=(b[t.k]||0)*t.v;if(!v)continue;o[t.st]=(o[t.st]||0)+v;if(t.st2)o[t.st2]=(o[t.st2]||0)+v}}
+function rnHtml(){if(!P||(P.lv<MAXLV&&!P.rn))return '';const b=P.rb||{},f=rnFree(),pc=Math.min(100,P.lv>=MAXLV?P.xp/rnNeed()*100:0);
+  return `<div class="sec">Renown ${P.rn||0} · ${f} point${f===1?'':'s'} to spend</div><p style="color:var(--dim);font-size:14px;margin:-4px 0 6px">${esc(DT.rnNote)}</p>`+
+  `<div style="height:6px;border-radius:3px;background:#0006;margin:0 0 8px;overflow:hidden"><div style="height:100%;width:${pc}%;background:linear-gradient(90deg,#c9a25a,#ffe7a0)"></div></div>`+
+  RNT.map(t=>{const n=b[t.k]||0;return `<div class="card"><div class="tx"><b>${t.n} <span class="tagp">${n}/${RNMAX}</span></b><small>${t.d} per point${n?' · now '+(+(n*t.v).toFixed(1))+(t.st==='crit'?'%':'%'):''}</small></div>${n<RNMAX?`<button class="btn p" data-rn="${t.k}" ${f<1?'disabled':''}>+1</button>`:''}</div>`}).join('')}
+function rnBind(b,re){b.querySelectorAll('[data-rn]').forEach(x=>x.addEventListener('click',()=>{if(rnFree()<1)return;P.rb=P.rb||{};const k=x.dataset.rn;if((P.rb[k]||0)>=RNMAX)return;P.rb[k]=(P.rb[k]||0)+1;gearDirty();au.sfx('select');save();refreshHub();re()}))}
 $('mDepth').addEventListener('click',()=>{au.sfx('ui');openDepths()});
 $('mBty').addEventListener('click',()=>{au.sfx('ui');openBounties()});
 

@@ -468,6 +468,14 @@
     for (var i = 0; i < b.n; i++) out.push(makeItem(types[Math.floor(Math.random() * types.length)], null, b.odds ? pickW(b.odds) : Math.max(b.min, rollRarity(b.luck)), lv));
     return out;
   }
+  // average coin you get by selling everything in one cache (no temper). The market keeps cache prices above this,
+  // so buying caches and selling what is inside can never make money.
+  function boxValue(k, lv) {
+    var b = BOX[k] || BOX.plain, w = b.odds ? b.odds.slice() : RAR.map(function (r, i) { return r.w * Math.pow(b.luck, i); }), t = 0, v = 0, i;
+    if (!b.odds) for (i = 0; i < (b.min || 0); i++) { w[b.min] += w[i]; w[i] = 0; }
+    for (i = 0; i < w.length; i++) { t += w[i]; v += w[i] * sell({ lv: lv, r: i, t: 0 }); }
+    return Math.round(b.n * v / t);
+  }
   // market stock: common to rare, one featured slot that is sometimes epic. Never legendary or mythical.
   function shopStock(lv) {
     var out = [], types = Object.keys(TAB);
@@ -480,6 +488,6 @@
   function price(it) { return Math.round(sell(it) * 4); }
   A.loot = { KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
     col: function (it) { return it.ku || (it.q != null && !it.tr) ? UCOL : RAR[it.r].col; }, rname: function (it) { return it.ku || (it.q != null && !it.tr) ? 'Unique' : RAR[it.r].name; },
-    RELIC: RELIC, RLK: RLK, ASP: ASP, ASK: ASK, TXT: TXT, affLines: affLines, affText: affText, rerollOpts: rerollOpts, enchantCost: enchantCost, salvage: salvage, imprintCost: imprintCost, asText: asText, migrate: migrate, ABIL: ABIL, abText: abText, lore: lore, UNIQ: UNIQ, PRE: PRE, BASE: BASE, SUFFIX: SUFFIX, SLOT: SLOT, EQS: EQS, slotOf: slotOf, BOX: BOX, openBox: openBox, shopStock: shopStock, price: price, RAR: RAR, AFF: AFF, TAB: TAB, drops: drops, bonus: bonus, stats: stats, statText: statText, name: name, sell: sell, temperCost: temperCost, matInfo: matInfo };
+    RELIC: RELIC, RLK: RLK, ASP: ASP, ASK: ASK, TXT: TXT, affLines: affLines, affText: affText, rerollOpts: rerollOpts, enchantCost: enchantCost, salvage: salvage, imprintCost: imprintCost, asText: asText, migrate: migrate, ABIL: ABIL, abText: abText, lore: lore, UNIQ: UNIQ, PRE: PRE, BASE: BASE, SUFFIX: SUFFIX, SLOT: SLOT, EQS: EQS, slotOf: slotOf, BOX: BOX, boxValue: boxValue, openBox: openBox, shopStock: shopStock, price: price, RAR: RAR, AFF: AFF, TAB: TAB, drops: drops, bonus: bonus, stats: stats, statText: statText, name: name, sell: sell, temperCost: temperCost, matInfo: matInfo };
 })();
 

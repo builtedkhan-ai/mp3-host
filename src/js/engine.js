@@ -1151,7 +1151,7 @@ slow:{odile:"Odile: 'Take the smaller jobs for a while. The board isn't going an
 function adR(){return Math.min(2.2,(P&&P.adp&&P.adp.r)||1)}
 /* balance 2026-12-15: total push capped at 2.6x. Bot tests showed it could reach 6x+ in one survive fight and wipe even well-geared players */
 function adMul(){return Math.min(2.6,adR()*(1+((B&&B.ad&&B.ad.surge)||0))*((B&&B.ad&&B.ad.pw)||1))}
-function chal(){const c=SET.ch==null?1:SET.ch;return{c,hp:[1,1.5,2.2][c]||1,dmg:[1,1.35,1.8][c]||1,el:[0,.05,.2][c]||0,rw:[1,1.15,1.5][c]||1}}
+function chal(){const c=SET.ch==null?1:SET.ch;return{c,hp:[1,1.5,2.2][c]||1,dmg:[1,1.35,1.8][c]||1,el:[0,.05,.15][c]||0,rw:[1,1.15,1.5][c]||1}}
 function adOn(){return !!(B&&B.ad&&!(B.q&&B.q.uber))}
 /* live power check: time how long each normal monster lives; if they die too fast, new ones come stronger and more often elite */
 function adTick(dt){if(!adOn()||B.ended)return;const a=B.ad;a.pt=(a.pt||0)+dt;const L=a.tt||[];if(a.pt>=8&&L.length<3){a.pt=0;a.tt=[];const ag=B.en.filter(e=>e.hp>0&&!e.boss).map(e=>B.t-e.born).sort((x,y)=>x-y);if(ag.length&&ag[ag.length>>1]>5)a.pw=clamp(Math.round((a.pw-.12)*100)/100,.85,3);return}if(!(L.length>=6||(a.pt>=4&&L.length>=4)))return;a.pt=0;const s=L.slice(-10).sort((x,y)=>x-y),m=s[s.length>>1];let d=0;if(m<1.2)d=.25;else if(m<2)d=.15;else if(m<3)d=.07;else if(m>6)d=-.08;a.tt=[];if(!d)return;const o=a.pw;a.pw=clamp(Math.round((a.pw+d)*100)/100,.85,1.6);if(a.pw>o&&a.pw>=1.25&&!a.pwB){a.pwB=1;banner(ADX.pw,ADX.pwD,1.6)}}
@@ -1730,7 +1730,7 @@ function useSkill(id){if(!B||B.ended||B.paused||!B.S)return;const s=SPL().find(k
 function hurt(dmg){
   const p=B.p;if(p.inv>0||B.ended)return;if(rlHurtPre())return;if(B.ad)B.ad.hit+=dmg;
   if(asOn().ward&&!(B.awT>0)){B.awT=8;p.inv=.35;ring(p.x,p.y-30,'#ffa63a',70);addNum(p.x,p.y-80,FG.blocked,'#ffa63a',1);au.sfx('orb');return}
-  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));{const left=Math.round(guShield(dmg));if(left<=0){p.inv=.2;addNum(p.x,p.y-60,'0','#9fe6ff');return}dmg=left}p.hp-=dmg;guHurt(dmg);buzz(dmg>p.max*.15?60:30);p.inv=.35;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);if(brutal())p.inv=.2;
+  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));{const left=Math.round(guShield(dmg));if(left<=0){p.inv=.2;addNum(p.x,p.y-60,'0','#9fe6ff');return}dmg=left}p.hp-=dmg;guHurt(dmg);buzz(dmg>p.max*.15?60:30);p.inv=.35;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);
   B.combo=0;
   const ab=GB().ab||{};
   if(ab.thorns){const t=nearest(p,420);if(t){hitEnemy(t,dmg*.8,Math.atan2(t.y-p.y,t.x-p.x),30,false);fxT(t.x,t.y-t.r,'scratch_01','#ff6a5a',70,80,.3,1);fxT(p.x,p.y-26,'star_04','#ff8a7a',60,30,.2,.8,0)}}
@@ -1844,7 +1844,7 @@ function fxBolt(x1,y1,x2,y2,col,l){const d=Math.hypot(x2-x1,y2-y1),a=Math.atan2(
 function addNum(x,y,t,col,big){if(typeof t==='number'&&!big){for(let i=B.num.length-1;i>=Math.max(0,B.num.length-14);i--){const q=B.num[i];if(q.n!=null&&!q.big&&q.col===col&&q.l>.45&&Math.abs(q.x-x)<38&&Math.abs(q.y-y)<38){q.n+=t;q.t=String(Math.round(q.n));q.l=Math.max(q.l,.7);return}}}
   if(B.num.length>50)B.num.shift();B.num.push({x,y,t:String(typeof t==='number'?Math.round(t):t),n:typeof t==='number'&&!big?t:null,col,l:.8,big})}
 function tele(o){B.tele.push(Object.assign({t:0},o))}
-function shoot(x,y,a,spd,dmg,col,o){if(B.eb.length>260)return;if(brutal())spd*=1.15;B.eb.push(Object.assign({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:7,dmg,col:col||'#ff5a7a',l:4},o||{}))}
+function shoot(x,y,a,spd,dmg,col,o){if(B.eb.length>260)return;if(brutal())spd*=1+.08*brF();B.eb.push(Object.assign({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:7,dmg,col:col||'#ff5a7a',l:4},o||{}))}
 function nearest(from,maxD,exclude){let best=null,bd=maxD||1e9;for(const e of B.live){if(e.hp<=0||e===exclude)continue;const d=dist(from,e);if(d<bd){bd=d;best=e}}return best}
 
 /* --- input --- */
@@ -1958,7 +1958,7 @@ function enemyAI(e,dt){
   e.face=dx>=0?1:-1;e.ph+=dt*6;
   const toward=(sp)=>{e.vx+=(ux*sp-e.vx)*Math.min(1,dt*4);e.vy+=(uy*sp-e.vy)*Math.min(1,dt*4)};
   const away=(sp)=>{e.vx+=(-ux*sp-e.vx)*Math.min(1,dt*3);e.vy+=(-uy*sp-e.vy)*Math.min(1,dt*3)};
-  e.t-=dt;e.cd-=dt*(brutal()?1.35:1);
+  e.t-=dt;e.cd-=dt*(brutal()?1+.2*brF():1);
   const ai=e.d.ai;
   if(ai==='hop'){e.vx*=1-dt*3.5;e.vy*=1-dt*3.5;if(e.t<=0){e.vx=ux*e.spd*2.8;e.vy=uy*e.spd*2.8;e.t=rnd(.8,1.2);e.st='attack'}else if(e.t<.3)e.st='wind';else e.st='move'}
   else if(ai==='flit'){const a=Math.atan2(dy,dx)+Math.sin(e.ph*.5)*.9;e.vx+=(Math.cos(a)*e.spd-e.vx)*dt*3;e.vy+=(Math.sin(a)*e.spd-e.vy)*dt*3;e.st='move'}
@@ -2045,17 +2045,19 @@ function bossAI(b,dt){
    bosses get 1-3 champion powers, can't be stun-locked, chain moves faster, use extra Brutal moves (cage, cross, hunt, comet),
    get furious at 66% and 33% health and call a champion, and lose patience after 80s (hit harder every second).
    Monsters attack and shoot faster, more of them are champions with one more power. Ren: shorter hit grace, tonics heal less, slower leech. */
+/* 1 up to tier 25, fading to 0 by tier 45: the late game is already crowded, so the generic Brutal boosts fade out */
+function brF(){const t=(B&&B.q&&B.q.tier)||1;return t<=25?1:t>=45?0:(45-t)/20}
 function brutal(){return !!(B&&B.ad&&!(B.q&&B.q.uber)&&chal().c===2)}
 const BRA=['frost','mortar','burning','toxic','sparking','blazing','saw','hexer','gilded','berserk']; // champion powers that work on a boss
 const BRP=['cage','cross','hunt','comet','wrath'];
 const BRX={pat:'Out of patience',patD:'It hits harder every second now. Finish it.',wr:'{n} is furious',wrD:'It calls for help.'};
-function brBoss(b){const t=b.tier||1;eliteAff(b,t>=25?3:t>=10?2:1,BRA);b.xp*=1.5;b.gold*=1.5;b.brW=t>=4?[.66,.33]:[.5];b.brI=Math.floor(Math.random()*4)}
+function brBoss(b){const t=b.tier||1;eliteAff(b,t>=10&&t<30?2:1,BRA);b.xp*=1.5;b.gold*=1.5;if(t>=30)b.dmg*=.78;b.brW=t>=4?[.66,.33]:[.5];b.brI=Math.floor(Math.random()*4)}
 /* bosses and champions: a short stun, then 3s (champions 1.5s) where nothing stuns them again */
 function brStun(e){if(B.t<(e.stE||0)){e.stun=Math.min(e.stun,e.stE-B.t);return}if(B.t<(e.stI||0)){e.stun=0;return}
   e.stun=Math.min(e.stun,e.boss?.3:.8);e.stE=B.t+e.stun;e.stI=e.stE+(e.boss?3:1.5)}
 function brTick(b,dt){b.age=(b.age||0)+dt;
   if(b.brW&&b.brW.length&&b.hp<b.max*b.brW[0]&&b.pat!=='wrath'){b.brW.shift();b.pat='wrath';b.ps=0;b.t=0;b.alpha=1;b.l2=0}
-  if(b.age>80){if(!b.brP){b.brP=1;banner(BRX.pat,BRX.patD,1.6);au.sfx('bossRoar')}b.dmg*=1+.012*dt}
+  if(b.age>95){if(!b.brP){b.brP=1;banner(BRX.pat,BRX.patD,1.6);au.sfx('bossRoar')}b.dmg*=1+.012*dt}
   return false}
 function brNext(b,pats){b.brN=(b.brN||0)+1;if(b.brN%(b.tier>=20?2:3))return pats[b.pi%pats.length];
   const L=b.tier>=6?BRP.slice(0,4):['comet','hunt'];b.brI=(b.brI||0)+1;return L[b.brI%L.length]}
@@ -2080,7 +2082,7 @@ function brPat(b,dt,done,col,bs){const p=B.p,E=b.enr,pat=b.pat;
     if(b.t<=-2.7){b.bt=0;done()}}
   else if(pat==='wrath'){b.vx*=.8;b.vy*=.8;b.st='wind';  // at 66% and 33%: roar, a champion joins, two rings of shots
     if(b.ps===0){b.ps=1;b.dmg*=1.08;banner(fmt(BRX.wr,{n:fillN(b.d.name||'It')}),BRX.wrD,1.4);au.sfx('bossRoar');B.shake=.5;ring(b.x,b.y,col,260);
-      const n=b.tier>=20?2:1;for(let i=0;i<n;i++){const a=rnd(0,6.28),e=spawn(brAdd(),b.tier,clamp(b.x+Math.cos(a)*140,50,AW-50),clamp(b.y+Math.sin(a)*140,50,AH-50),.6,true);if(e){e.hp*=.7;e.max=e.hp}}}
+      const n=1;for(let i=0;i<n;i++){const a=rnd(0,6.28),e=spawn(brAdd(),b.tier,clamp(b.x+Math.cos(a)*140,50,AW-50),clamp(b.y+Math.sin(a)*140,50,AH-50),.6,true);if(e){e.hp*=.45;e.max=e.hp;e.dmg*=.75}}}
     if(b.ps===1&&b.t<=-.6){b.ps=2;const n=E?24:18;for(let k=0;k<2;k++)for(let i=0;i<n;i++)shoot(b.x,b.y-b.r,i/n*6.283+k*.17,bs*(.7+k*.25),b.dmg*.6,col);au.sfx('shoot')}
     if(b.t<=-1.3)done()}
   else done()}
@@ -2785,7 +2787,7 @@ function dFloor(f,m){
 const EAF=['hasty','armored','shielded','vampiric','volatile','warping','frost','mortar','burning','toxic','sparking','blazing','saw','summoner','splitter','berserk','barrier','farguard','rally','spiteful','gilded','unstoppable','hexer'];
 const EAFX={hasty:['unstoppable'],unstoppable:['hasty'],shielded:['barrier'],barrier:['shielded'],burning:['toxic'],toxic:['burning'],mortar:['gilded'],gilded:['mortar']}; // pairs that feel the same, never on one champion
 /* how many powers: 1 early, 2 from tier 3, 2-3 from tier 6, 3-4 from tier 10 (Diablo 4 elites have 2-4, PoE2 rares up to 4) */
-function eliteAffN(t){const n=eliteAffN0(t);return brutal()?Math.min(4,n+1):n}
+function eliteAffN(t){const n=eliteAffN0(t);return brutal()&&t<8?Math.min(4,n+1):n}
 function eliteAffN0(t){return t>=10?(Math.random()<.3?4:3):t>=6?(Math.random()<.45?3:2):t>=3?2:1}
 function eliteAff(e,n,pool0){let pool=(pool0||EAF).slice();e.aff=[];while(e.aff.length<n&&pool.length){const a=pool.splice(Math.floor(Math.random()*pool.length),1)[0];e.aff.push(a);const x=EAFX[a];if(x)pool=pool.filter(k=>!x.includes(k))}
   const A=e.aff;if(A.includes('hasty'))e.spd*=1.45;if(A.includes('armored'))e.arm=1;e.shCd=rnd(2,5);e.wpCd=rnd(3,5);
@@ -2834,7 +2836,7 @@ function affDraw(g,e,topY){const a=e.aff;if(!a)return;
   if(a.includes('rally')){g.save();g.globalAlpha=.25;g.strokeStyle='#ff6a4a';g.lineWidth=2;g.beginPath();g.ellipse(e.x,e.y,230*(.6+.4*((T*.8)%1)),142*(.6+.4*((T*.8)%1)),0,0,6.283);g.stroke();g.restore()}
   if(e.bar>0){const w=e.r*2;g.fillStyle='#6ab8ff';g.fillRect(e.x-w/2,topY-e.r*2.4-8,w*e.bar/e.barM,3)}}
 const packOK=()=>B&&!B.q.duel&&!B.q.uber&&!TR&&(B.q.tier||1)>=2;
-const packP=()=>Math.min(.8,.3+dmv('eliteP',0)*1.5+(brutal()?.2:0));
+const packP=()=>Math.min(.8,.3+dmv('eliteP',0)*1.5+(brutal()?.1*brF():0));
 function spawnPack(type,tier,delay){const L=spawnAtEdge(type,tier,delay,true);if(!L)return;
   if(L.aff.length<2&&tier>=5)eliteAff(L,2);
   const n=2+Math.floor(Math.random()*2)+(tier>=8?1:0);

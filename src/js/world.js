@@ -11,6 +11,8 @@ const esc=E.esc,CH=E.CHAP;
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const DAY=()=>Math.floor(Date.now()/864e5);
 const ROMAN=['','I','II','III'];
+/* gifts are ready only on a day AFTER the last one collected, so moving the phone clock back and forth can't repeat them */
+const giftReady=w=>DAY()>(w.town.day||0);
 
 /* ---------- save data (lives on the player, P.wd) ---------- */
 function WD(){const p=E.P;if(!p)return null;const w=p.wd||(p.wd={});
@@ -256,10 +258,10 @@ function giftList(){const P=E.P,w=WD(),out=[];for(const s of townBuilt()){switch
   case 'pot':if(P.pot<E.POT_MAX)out.push(['pot',1]);break;case 'nas':if((P.nas||0)<E.NAS_MAX)out.push(['nas',1]);break;
   case 'bond':if(crewNow())out.push(['bond',1]);break;case 'cache':out.push(['plain',1]);break;case 'lock':if(DAY()%3===0)out.push(['lock',1]);break}}return out}
 function giftText(g){return g.map(([k,n])=>({coin:n+' coin',xp:'+'+n+' XP',pot:'+1 tonic',nas:'+1 naswar',bond:'+1 bond with '+castName(crewNow()||'bran'),plain:'Plain cache',lock:'Warden lockbox'})[k]).join(' · ')}
-function collect(){const P=E.P,w=WD();if(w.town.day===DAY())return;const gl=giftList();w.town.day=DAY();
+function collect(){const P=E.P,w=WD();if(!giftReady(w))return;const gl=giftList();w.town.day=DAY();
   for(const [k,n] of gl){if(k==='coin')P.gold+=n;else if(k==='xp')E.gainXP(n);else if(k==='pot')P.pot=Math.min(E.POT_MAX,P.pot+1);else if(k==='nas')P.nas=Math.min(E.NAS_MAX,(P.nas||0)+1);else if(k==='bond'){const c=crewNow();if(c)w.bond[c]=(w.bond[c]||0)+1}else{P.box=P.box||{};P.box[k]=(P.box[k]||0)+1}}
   E.au.sfx('coin');E.toast('Collected: '+giftText(gl),3600);checkFeats();E.save();E.refreshHub()}
-function openTown(){const w=WD(),built=townBuilt(),ready=w.town.day!==DAY();
+function openTown(){const w=WD(),built=townBuilt(),ready=giftReady(w);
   E.sheet('Lantern Row',`<p class="wd-dim">Your street. It grows as the story goes on. ${built.length}/${TOWN.length} spots open.</p>`+
     (ready?`<button class="btn p wide" id="wdCol" style="width:100%;margin-bottom:10px">Collect today's gifts<small>${esc(giftText(giftList()))}</small></button>`:`<p class="note">Gifts collected. Come back tomorrow.</p>`)+
     TOWN.map(s=>{const on=E.P.ch>=s.ch;return `<div class="card ${on?'':'lock'}"><div class="tx"><b>${on?esc(s.n):'???'}</b><small>${on?esc(s.d):'Opens after chapter '+s.ch+'.'}</small></div>${on?'<span class="tagp">Open</span>':''}</div>`}).join(''),
@@ -401,7 +403,7 @@ function hubButtons(){const menu=document.querySelector('#hub .menu');if(!menu||
   const set=$('mSet');[mk('mCrew','Crew',openCrew),mk('mTown','Lantern Row <span id="twDot"></span>',openTown),mk('mJrn','Journal',openJournal)].forEach(b=>menu.insertBefore(b,set))}
 HK.hub=()=>{const P=E.P,w=WD();if(!P||!w)return;hubButtons();
   const c=crewNow(),cb=$('mCrew');if(cb)cb.innerHTML=c?'Crew <small style="display:block;font-size:11px;opacity:.75">'+esc(castName(c))+'</small>':'Crew';
-  const td=$('twDot');if(td)td.innerHTML=w.town.day!==DAY()&&giftList().length?'<span class="dot">!</span>':'';
+  const td=$('twDot');if(td)td.innerHTML=giftReady(w)&&giftList().length?'<span class="dot">!</span>':'';
   if(w.wt){const t=$('hTitle');if(t&&t.textContent.indexOf('"'+w.wt+'"')!==0)t.textContent='"'+w.wt+'" · '+t.textContent}};
 HK.toHub=()=>{if(!E.P||!E.P.wd&&!WD())return;checkFeats();setTimeout(flushFeats,900);const w=WD();if(w&&w.ev.pend)setTimeout(evShow,3200)};
 

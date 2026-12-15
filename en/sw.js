@@ -2,8 +2,8 @@
 // The game page always comes from the network when there is one (so a phone can never get stuck on an
 // old version); the copy kept for offline play is refreshed every time the page loads online.
 <<<<<<< HEAD
-const V='measured-en-31562740d9',FILES=["./fonts.css", "./manifest.webmanifest", "./app/icon-180.png", "./app/icon-192.png", "./app/icon-512.png", "../fonts/07c3c732a90e.woff2", "../fonts/1957dea77b23.woff2", "../fonts/4197af6fbbb4.woff2", "../fonts/4230ff7b3da0.woff2", "../fonts/61ebb3b0391d.woff2", "../fonts/6b2267579203.woff2", "../fonts/7a5693062055.woff2", "../fonts/7f529b00a20c.woff2", "../fonts/9eab880d018f.woff2", "../fonts/ac25a2ed8401.woff2", "../fonts/ced6a51bc8c2.woff2", "../fonts/d61f1d49a117.woff2", "../fonts/e05ecec046b8.woff2", "../fonts/eb4f37277612.woff2"];
-const TOTAL=12656644;
+const V='measured-en-1dbb824208',FILES=["./fonts.css", "./manifest.webmanifest", "./app/icon-180.png", "./app/icon-192.png", "./app/icon-512.png", "../fonts/07c3c732a90e.woff2", "../fonts/1957dea77b23.woff2", "../fonts/4197af6fbbb4.woff2", "../fonts/4230ff7b3da0.woff2", "../fonts/61ebb3b0391d.woff2", "../fonts/6b2267579203.woff2", "../fonts/7a5693062055.woff2", "../fonts/7f529b00a20c.woff2", "../fonts/9eab880d018f.woff2", "../fonts/ac25a2ed8401.woff2", "../fonts/ced6a51bc8c2.woff2", "../fonts/d61f1d49a117.woff2", "../fonts/e05ecec046b8.woff2", "../fonts/eb4f37277612.woff2"];
+const TOTAL=12681772;
 =======
 const V='measured-en-182a187a17',FILES=["./fonts.css", "./manifest.webmanifest", "./app/icon-180.png", "./app/icon-192.png", "./app/icon-512.png", "../fonts/07c3c732a90e.woff2", "../fonts/1957dea77b23.woff2", "../fonts/4197af6fbbb4.woff2", "../fonts/4230ff7b3da0.woff2", "../fonts/61ebb3b0391d.woff2", "../fonts/6b2267579203.woff2", "../fonts/7a5693062055.woff2", "../fonts/7f529b00a20c.woff2", "../fonts/9eab880d018f.woff2", "../fonts/ac25a2ed8401.woff2", "../fonts/ced6a51bc8c2.woff2", "../fonts/d61f1d49a117.woff2", "../fonts/e05ecec046b8.woff2", "../fonts/eb4f37277612.woff2"];
 const TOTAL=12385362;

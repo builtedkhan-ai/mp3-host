@@ -21,7 +21,10 @@ battle, the result box, any cutscene, act card or panel) and `log-FROM-TO.txt`.
 - **Watchdog:** if nothing on screen changes for 3 seconds, it looks at what is on top (cutscene, sheet, result box,
   card, or any visible Continue / OK / Skip / Close / Done button that is really on top) and taps it, then the screen
   centre. Each try is logged as `UNSTICK` with a screenshot. Only after 4 failed rounds does it log `STUCK` (a real bug)
-  and move on. A chapter also gives up after 4 minutes (`TIMEOUT`).
+  and move on. A chapter also gives up after 4 minutes (`TIMEOUT`). A battle that has already ended gets 6 seconds
+  before the watchdog steps in, since the DONE banner lingers on a slow machine.
+- The offline cache (service worker) is blocked, so the bot always tests the build on disk. If the page reloads anyway
+  (a new build served mid-run), it logs `RELOAD`, starts a fresh run and redoes that chapter once.
 
 ## Log lines
 
@@ -39,3 +42,11 @@ battle, the result box, any cutscene, act card or panel) and `log-FROM-TO.txt`.
 | `ERRS` | page errors / console errors during that chapter |
 
 Look at the screenshots too; numbers alone miss broken art.
+
+## Menus
+
+    node tools/playtest/menus.js por /tmp/pt   # or lan
+
+Makes a late-game save with a full satchel, opens every hub button and the first two things inside each, then the
+satchel and its first few slots and caches. Screenshots go to `<out>/menus-<por|lan>/`; `OFF` lines in `log.txt`
+flag anything sticking out of the screen or cut off, `ERRS` lists page errors, `SKIP` a menu it could not finish.

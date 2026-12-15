@@ -147,11 +147,13 @@ const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 /* ---------- UI helpers ---------- */
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 let toastT=0;
-function toast(t,ms){const e=$('toast');e.classList.toggle('low',mode!=='battle');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms||2400)}
+/* pop-ups sit low only where nothing reads down there: not over a fight's buttons, a story line or an open menu */
+function toastSpot(){const e=$('toast'),sh=!$('sheet').classList.contains('hide');e.classList.toggle('low',mode!=='battle'&&mode!=='scene'&&!sh);e.classList.toggle('top',sh)}
+function toast(t,ms){const e=$('toast');toastSpot();e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),ms||2400)}
 function skipRecap(){if(!SC||!SC.recap)return;const r=SC.recap;SC.recap=null;const t=r.log||r.nar;if(t)toast((r.log?'📓 ':'')+fillN(t),5200)}
 let sheetLock=null;
-function sheet(title,html,bind,lock){sheetLock=lock||null;$('shT').textContent=title;$('shB').innerHTML=html;show('sheet',true);$('shB').scrollTop=0;if(bind)bind($('shB'))}
-function closeSheet(){show('sheet',false);$('shB').innerHTML=''}
+function sheet(title,html,bind,lock){sheetLock=lock||null;$('shT').textContent=title;$('shB').innerHTML=html;show('sheet',true);toastSpot();$('shB').scrollTop=0;if(bind)bind($('shB'))}
+function closeSheet(){show('sheet',false);$('shB').innerHTML='';toastSpot()}
 $('shX').addEventListener('click',()=>{au.sfx('ui');if(sheetLock){const f=sheetLock;sheetLock=null;closeSheet();f();return}closeSheet()});
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!sheetLock)closeSheet()});
 
@@ -163,6 +165,7 @@ function setMode(m){
   show('hud',m==='battle');show('tapc',m==='growth'||m==='cine');
   if(m!=='scene'){show('choice',false);show('card',false)}
   if(m!=='battle'){show('pause',false)}
+  toastSpot();
 }
 
 /* ================= TITLE ================= */
@@ -239,7 +242,7 @@ document.addEventListener('fullscreenchange',()=>setTimeout(()=>window.dispatchE
 function openShop(){sheet('Market',shopHtml(),b=>b.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('click',()=>{
   const k=x.dataset.k;
   if(k==='pot'){if(P.gold>=POT_COST&&P.pot<POT_MAX){P.gold-=POT_COST;P.pot++}}
-  if(k==='nas'){if(P.gold>=NAS_COST&&(P.nas||0)<NAS_MAX){P.gold-=NAS_COST;P.nas=(P.nas||0)+1}}
+  else if(k==='nas'){if(P.gold>=NAS_COST&&(P.nas||0)<NAS_MAX){P.gold-=NAS_COST;P.nas=(P.nas||0)+1}}
   else if(k==='buy'){const st=stall(),i=+x.dataset.i,it=st.items[i];if(!it)return;const c=ASC.loot.price(it);if(P.gold<c)return;if(P.inv.length>=INV_MAX){toast('Your satchel is full.');return}P.gold-=c;st.items.splice(i,1);P.inv.push(it);ASC.loot.seen(P,it);gearDirty();toast('Bought: '+ASC.loot.name(it))}
   else if(k==='box'){const b=ASC.loot.BOX[x.dataset.b],c=boxPrice(x.dataset.b);if(P.gold<c)return;P.gold-=c;P.box[x.dataset.b]=(P.box[x.dataset.b]||0)+1;toast(b.name+' added to your satchel')}
   else if(k==='restock'){const c=restockCost();if(P.gold<c)return;P.gold-=c;P.stall=null;stall()}
@@ -279,7 +282,7 @@ function bagHtml(){const L=ASC.loot;if(!L)return '<p>No loot yet.</p>';P.inv=P.i
   const rest=P.inv.filter(x=>!worn.has(x.u)&&(want==='all'||x.s===want)).sort((a,b)=>b.r-a.r||b.lv-a.lv);
   const cheap=P.inv.filter(x=>x.r===0&&!worn.has(x.u)&&!x.lk).length,low=P.inv.filter(x=>isJunk(x,worn)).length,cdxN=Object.keys(P.codex||{}).filter(k=>L.ASP[k]).length;
   const chips=['all','focus','gloves','coat','hood','boots','ring','amulet'].map(f=>`<button class="chip ${want===f?'on':''}" data-f="${f}">${f==='all'?'All':SLOTN[f]}</button>`).join('');
-  const boxes=Object.keys(L.BOX).filter(k=>P.box[k]>0).map(k=>{const b=L.BOX[k];return `<div class="card" style="border-left:3px solid ${b.col}">${ASC.gi?ASC.gi.box(k,b.col,k==='plain'?1:k==='lock'?2:4):''}<div class="tx"><b style="color:${b.col}">${esc(b.name)} ×${P.box[k]}</b><small>${b.odds?b.n+' pieces: Epic, Legendary or Mythical':b.n+' pieces of gear'+(b.min?', at least '+L.RAR[b.min].name:'')}.</small></div><button class="btn p" data-ob="${k}">Open</button></div>`}).join('');
+  const boxes=Object.keys(L.BOX).filter(k=>P.box[k]>0).map(k=>{const b=L.BOX[k];return `<div class="card" style="border-left:3px solid ${b.col}">${ASC.gi?ASC.gi.box(k,b.col,k==='plain'?1:k==='lock'?2:4):''}<div class="tx"><b style="color:${b.col}">${esc(b.name)} ×${P.box[k]}</b><small>${b.odds?b.n+' pieces: Epic, Legendary or Mythical':b.n+(b.n===1?' piece':' pieces')+' of gear'+(b.min?', at least '+L.RAR[b.min].name:'')}.</small></div><button class="btn p" data-ob="${k}">Open</button></div>`}).join('');
   const mats=Object.keys(P.mat).filter(k=>P.mat[k]>0).map(k=>{const m=L.matInfo[k];return `<div class="card">${ASC.gi?ASC.gi.mat(k,L.RAR[m.r].col,m.r):''}<div class="tx"><b style="color:${L.RAR[m.r].col}">${esc(m.name)} ×${P.mat[k]}</b><small>${m.price} coin each. Used to temper gear from the same monster.</small></div><div class="msb"><button class="btn" data-ms="${k}">Sell 1</button>${P.mat[k]>1?`<button class="btn" data-msa="${k}">Sell all</button>`:''}</div></div>`}).join('');
   const matN=Object.keys(P.mat).reduce((a,k)=>a+(P.mat[k]>0?P.mat[k]:0),0),matC=Object.keys(P.mat).reduce((a,k)=>a+(P.mat[k]>0?P.mat[k]*L.matInfo[k].price:0),0);
   P.cm=P.cm||{};P.lf=P.lf||{0:1};
@@ -463,6 +466,7 @@ function biDraw(){const I=B.intro;if(!I)return;const t=I.t,L=I.L,inA=Math.min(1,
     g.globalAlpha=a*ease;
     const sp=Math.min(6,1+ct*2.2);try{g.letterSpacing=sp+'px'}catch(_){}
     g.font=`600 ${fs}px Spectral,Georgia,serif`;const nm=I.name.toUpperCase(),y=cy+(1-ease)*18;
+    {const wd=g.measureText(nm).width+sp*nm.length;if(wd>W*.92)g.font=`600 ${Math.max(16,Math.floor(fs*W*.92/wd))}px Spectral,Georgia,serif`}// long names shrink to fit a narrow phone
     g.lineWidth=6;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(nm,W/2,y);
     gr=g.createLinearGradient(0,y-fs,0,y);gr.addColorStop(0,'#fff4d6');gr.addColorStop(.6,'#f0c878');gr.addColorStop(1,'#b0702a');g.fillStyle=gr;g.fillText(nm,W/2,y);
     try{g.letterSpacing='0px'}catch(_){}

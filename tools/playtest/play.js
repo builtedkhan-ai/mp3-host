@@ -14,7 +14,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  const opt={};if(process.env.PW_CHROMIUM){opt.executablePath=process.env.PW_CHROMIUM;opt.args=(process.env.PW_ARGS||'--no-sandbox --disable-gpu --use-gl=swiftshader').split(' ')}
  const b=await pw.chromium.launch(opt);
- const ctx=await b.newContext({viewport:VP,isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ const ctx=await b.newContext({viewport:VP,isMobile:true,hasTouch:true,deviceScaleFactor:1,serviceWorkers:'block'})// no offline cache: always test the build on disk;
  const p=await ctx.newPage();let errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console '+m.text().slice(0,200))});
  await p.goto(URL);await sleep(2500);
  await p.tap('#tNew');await sleep(500);await p.tap('#nmGo');await sleep(800);
@@ -43,7 +43,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    L(`UNSTICK c${ch+1} round${round} ${JSON.stringify({mode:st.mode,wait:st.wait,pc:st.pc,ov:st.ov})} -> ${tried.join(', ')}`);
    await shot(`unstick-c${ch+1}-r${round}-${Date.now()%100000}`);
  }
- for(let ch=s0;ch<=s1;ch++){
+ const retried=new Set();
+ for(let ch=s0;ch<=s1;ch++){try{
   await p.evaluate(ch=>{const D=ASC.dbg,P=D.P,c=D.CHAP[ch];const req=c.req||1;const r2=ch>=36?Math.max(req,Math.min(100,50+Math.round((ch-35)*.8))):req;
      if(P.lv<r2)P.lv=r2;P.pot=3;if(P.ch<ch)P.ch=ch;if(D.mode!=='hub')D.toHub();D.startChapter(ch,false)},ch);
   await sleep(200);
@@ -55,7 +56,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    if(st.chap===ch&&st.mode!=='hub')started=true;
    const sig=JSON.stringify([st.mode,st.wait,st.pc,st.cx,st.ov,st.sheet,st.res,st.bt,st.ended]);
    if(sig!==lastSig){lastSig=sig;lastMove=Date.now();round=0}
-   else if(Date.now()-lastMove>3000){round++;if(round>4){L(`STUCK c${ch+1} ${sig}`);await shot(`stuck-c${ch+1}`);break}await unstick(st,ch,round);lastMove=Date.now();await sleep(300);continue}
+   else if(Date.now()-lastMove>(st.ended?6000:3000)){round++;if(round>4){L(`STUCK c${ch+1} ${sig}`);await shot(`stuck-c${ch+1}`);break}await unstick(st,ch,round);lastMove=Date.now();await sleep(300);continue}
    if(st.mode==='hub'&&!st.cx&&st.sheet==null&&(started||st.ch>ch)){break}
    if(st.cx){if(!shots['cx-'+st.cx]){shots['cx-'+st.cx]=1;await sleep(900);await shot(`c${ch+1}-cx-${st.cx}`)}await sleep(400);continue}  // let cinematics play; watchdog taps if they hang
    if(st.sheet!=null){L(`SHEET c${ch+1} "${st.sheet}"`);await shot(`sheet-c${ch+1}-${st.pc}`);await p.evaluate(()=>{const x=document.querySelector('#shX');x&&x.click()});await sleep(150);continue}
@@ -99,6 +100,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   if(process.env.TIMING)console.error(JSON.stringify(TM));
   console.error(`done c${ch+1} ${Math.round((Date.now()-t0)/1000)}s`);
   fs.writeFileSync(OUT+`/log-${S0}-${S1}.txt`,log.join('\n'));
- }
+ }catch(e){
+  // the game reloads itself when a new build is served; start a fresh run and redo this chapter once
+  if(!/ASC is not defined|context was destroyed|navigat/i.test(e.message)||retried.has(ch))throw e;
+  retried.add(ch);L(`RELOAD c${ch+1} (new build served), redoing it`);
+  await p.waitForFunction(()=>typeof ASC!=='undefined'&&ASC.dbg,null,{timeout:30000});await sleep(1500);
+  if(await p.$('#tNew')){await p.tap('#tNew');await sleep(500);await p.tap('#nmGo');await sleep(800)}
+  await p.evaluate(c=>{const D=ASC.dbg;D.P.flags.seenTut=1;D.P.seenTut=1;D.P.ch=c;D.P.tier=[1,3,5,7,9,13,15,19].filter(g=>g<=c).length},ch);
+  ch--}}
  await shot(`end-hub-${S1}`);
  fs.writeFileSync(OUT+`/log-${S0}-${S1}.txt`,log.join('\n'));await b.close()})().catch(e=>{console.log('FATAL',e.message.slice(0,400));process.exit(1)});

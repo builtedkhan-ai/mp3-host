@@ -134,6 +134,9 @@ input.nm{width:100%;height:54px;border-radius:5px;border:1px solid var(--line);b
 #toast{position:fixed;pointer-events:none;left:50%;top:calc(150px + var(--sat));transform:translate(-50%,-20px);opacity:0;transition:transform .35s,opacity .35s;z-index:40;padding:10px 18px;font-weight:600;max-width:90vw;width:max-content;text-align:center}
 #toast.on{transform:translate(-50%,0);opacity:1}
 #toast.low{top:auto;bottom:calc(22px + var(--sab))}
+#toast.top{top:calc(6px + var(--sat))!important}/* over an open menu: sit on its title, not its buttons */
+/* short landscape phones: the battle toast sat right on top of the fight's title banner (top 33%), so lift it under the health bar */
+@media (orientation:landscape) and (max-height:500px){#toast:not(.low){top:calc(58px + var(--sat))}#banner b{font-size:clamp(28px,11vh,52px);max-width:66vw;margin:0 auto}#banner small{max-width:46vw;margin-left:auto;margin-right:auto}/* keep the fight's subtitle clear of the skill buttons */}
 #banner{padding:0 74px;box-sizing:border-box}
 #pause{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.7)}
 #pause .panel{padding:22px;width:min(340px,92vw);display:grid;gap:10px;text-align:center}
@@ -191,7 +194,7 @@ body.trailer #hud,body.trailer #banner,body.trailer #combo,body.trailer #toast{d
 .hpb em{border-radius:9px;background:linear-gradient(180deg,#fff4d0,#f0b860);opacity:.9}
 .hpb span{font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-shadow:0 1px 2px #000,0 0 4px #000;z-index:2}
 #boss .hpb{height:14px}#boss .hpb i{background:linear-gradient(180deg,#e7a0ff 0%,#a43ac0 45%,#5a1670 100%)}
-.susp .hpb{height:10px}.susp .hpb i{background:linear-gradient(180deg,#ffe0a0,#e0a040 50%,#b8602a)}
+.susp small{margin-bottom:6px}/* the bar's gold ring is drawn 5px outside it and was cutting the label in half */.susp .hpb{height:10px}.susp .hpb i{background:linear-gradient(180deg,#ffe0a0,#e0a040 50%,#b8602a)}
 .wav{font-size:17px;color:#f3e7cc;text-shadow:0 2px 6px #000,0 0 2px #000}
 .pz{border-radius:50%;border:2px solid transparent;background:radial-gradient(circle at 50% 35%,#2c3a44,#0c1216) padding-box,conic-gradient(from 210deg,#4f6672,#eef8ff,#7e97a3,#26343c,#d3e6ef,#4f6672) border-box;color:#e8f6ff;box-shadow:0 4px 10px rgba(0,0,0,.6)}
 .slot{background:radial-gradient(circle at 50% 30%,rgba(60,52,40,.55),rgba(14,12,10,.85));border:1px solid rgba(201,164,98,.35);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 2px 8px rgba(255,230,180,.06)}

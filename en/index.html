@@ -55740,7 +55740,7 @@ function useSkill(id){if(!B||B.ended||B.paused||!B.S)return;const s=SPL().find(k
 function hurt(dmg){
   const p=B.p;if(p.inv>0||B.ended)return;if(rlHurtPre())return;if(B.ad)B.ad.hit+=dmg;
   if(asOn().ward&&!(B.awT>0)){B.awT=8;p.inv=.35;ring(p.x,p.y-30,'#ffa63a',70);addNum(p.x,p.y-80,FG.blocked,'#ffa63a',1);au.sfx('orb');return}
-  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));dmg=umCap(dmg);{const left=Math.round(guShield(dmg));if(left<=0){p.inv=.2;addNum(p.x,p.y-60,'0','#9fe6ff');return}dmg=left}p.hp-=dmg;guHurt(dmg);buzz(dmg>p.max*.15?60:30);p.inv=.35;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);
+  dmg=Math.max(1,Math.round(dmg*(1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken()));if(brutal())dmg=Math.min(dmg,Math.round(p.max*BRK.cap));dmg=umCap(dmg);{const left=Math.round(guShield(dmg));if(left<=0){p.inv=.2;addNum(p.x,p.y-60,'0','#9fe6ff');return}dmg=left}p.hp-=dmg;guHurt(dmg);buzz(dmg>p.max*.15?60:30);p.inv=.35;p.hitT=.55;B.shake=Math.max(B.shake,.22);au.sfx('hurt');addNum(p.x,p.y-60,'-'+dmg,'#ff7a6a');rlHurtPost(dmg);
   B.combo=0;
   const ab=GB().ab||{};
   if(ab.thorns){const t=nearest(p,420);if(t){hitEnemy(t,dmg*.8,Math.atan2(t.y-p.y,t.x-p.x),30,false);fxT(t.x,t.y-t.r,'scratch_01','#ff6a5a',70,80,.3,1);fxT(p.x,p.y-26,'star_04','#ff8a7a',60,30,.2,.8,0)}}
@@ -56066,14 +56066,18 @@ function bossAI(b,dt){
 /* 1 up to tier 25, fading to 0 by tier 45: the late game is already crowded, so the generic Brutal boosts fade out */
 function brF(){const t=(B&&B.q&&B.q.tier)||1;return t<=25?1:t>=45?0:(45-t)/20}
 function brutal(){return !!(B&&B.ad&&!(B.q&&B.q.uber)&&chal().c===2)}
-/* late easing (2026-12-15): bot tests had ch 64-100 bosses winning only 0-25% on Brutal while Hard won ~100%. From tier 30 to 44 Brutal bosses get a short rest between moves again (readable, like good ARPG bosses), hit softer and have a bit less health, and monsters hit a little softer,
-   so late Brutal lands at about 50-75% bot wins (hard but winnable). Escorts: the person you protect takes less damage on Brutal (they lost almost every escort). */
-const BRK={ld:.56,lh:.8,lm:.88,pt:.45,gp:.12,t0:30,t1:44};
+/* Brutal tuning (Z, 2026-12-15: "brutal should be brutal", the bot should win only about 20%). Checked with tools/balance-sim: every chapter band and escorts land near 20% bot wins.
+   dm: boss damage (col 1) and health (col 2) by tier. ld/lh/lm/gp: from tier t0 to t1 bosses get a short readable rest between moves and the raw boosts ease, so the table above sets the real strength.
+   cap: no single hit takes more than 45% of Ren's health, so a death is always two mistakes, never one. pt: how hard hits land on the person you protect in escorts. */
+const BRK={cap:.45,ld:.56,lh:.8,lm:.88,pt:1.1,gp:.12,t0:30,t1:44,dm:[[1,2.3,1.4],[21,2.4,1.4],[26,1.55,1.12],[34,1.65,1.12],[44,1.95,1.15],[100,1.95,1.15]]};
+/* Brutal boss hit strength and health by tier (Z, 2026-12-15: "brutal should be brutal", bot should win only ~20%). Tuned with the balance bot; moves stay telegraphed,
+   and no single hit takes more than 45% of Ren's health (cap), so a death is always two mistakes, never one. */
+function brDm(t,k){k=k||1;const D=BRK.dm;if(t<=D[0][0])return D[0][k];for(let i=1;i<D.length;i++)if(t<=D[i][0]){const a=D[i-1],b=D[i];return a[k]+(b[k]-a[k])*(t-a[0])/(b[0]-a[0])}return D[D.length-1][k]}
 function brL(){const t=(B&&B.q&&B.q.tier)||1;return t<=BRK.t0?0:t>=BRK.t1?1:(t-BRK.t0)/(BRK.t1-BRK.t0)}
 const BRA=['frost','mortar','burning','toxic','sparking','blazing','saw','hexer','gilded','berserk']; // champion powers that work on a boss
 const BRP=['cage','cross','hunt','comet','wrath'];
 const BRX={pat:'Out of patience',patD:'It hits harder every second now. Finish it.',wr:'{n} is furious',wrD:'It calls for help.'};
-function brBoss(b){const t=b.tier||1;eliteAff(b,t>=10&&t<30?2:1,BRA);b.xp*=1.5;b.gold*=1.5;if(t>=30)b.dmg*=.78;{const l=brL();b.dmg*=1-(1-BRK.ld)*l;b.hp*=1-(1-BRK.lh)*l}b.brW=t>=4?[.66,.33]:[.5];b.brI=Math.floor(Math.random()*4)}
+function brBoss(b){const t=b.tier||1;eliteAff(b,t>=10&&t<30?2:1,BRA);b.xp*=1.5;b.gold*=1.5;if(t>=30)b.dmg*=.78;{const l=brL();b.dmg*=(1-(1-BRK.ld)*l)*brDm(t);b.hp*=(1-(1-BRK.lh)*l)*brDm(t,2)}b.brW=t>=4?[.66,.33]:[.5];b.brI=Math.floor(Math.random()*4)}
 /* bosses and champions: a short stun, then 3s (champions 1.5s) where nothing stuns them again */
 function brStun(e){if(B.t<(e.stE||0)){e.stun=Math.min(e.stun,e.stE-B.t);return}if(B.t<(e.stI||0)){e.stun=0;return}
   e.stun=Math.min(e.stun,e.boss?.3:.8);e.stE=B.t+e.stun;e.stI=e.stE+(e.boss?3:1.5)}
@@ -56413,7 +56417,7 @@ function drawBattle(){
     else drawWaiting(e);
     const topY=cbb&&e._cbTop!=null?e._cbTop+e.r*2.4:!ss?e.y:ss.t.mon?e.y-(ss.t.walk[4]*.7*ss.t.k+(ss.t.lift||0))*e.s+e.r*2.4:e.y-50*SPK*e.s+e.r*2.4;
     if(!e.boss&&e.hp<e.max){const w=e.r*2;g.fillStyle='rgba(0,0,0,.6)';g.fillRect(e.x-w/2,topY-e.r*2.4-12,w,4);g.fillStyle=e.elite?'#ffcf4a':'#e8645a';g.fillRect(e.x-w/2,topY-e.r*2.4-12,w*e.hp/e.max,4)}
-    if(e.affL){g.save();g.font='600 12px "Barlow Condensed",sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';const L2=e.affL2||[e.affL];L2.forEach((ln,i)=>{const y=topY-e.r*2.4-18-(L2.length-1-i)*13;g.strokeText(ln,e.x,y);g.fillStyle='#ffd27a';g.fillText(ln,e.x,y)});g.restore()}
+    if(e.affL)affTag(e,topY);
     if(e.aff)tryDraw(()=>affDraw(g,e,topY));
     if(e.shOn>0){g.save();g.globalAlpha=.55+.25*Math.sin(T*12);g.strokeStyle='#9fe6ff';g.lineWidth=3;g.beginPath();if(ss)g.ellipse(e.x,e.y-25*SPK*e.s,24*SPK*e.s,33*SPK*e.s,0,0,6.283);else g.ellipse(e.x,e.y-e.r,e.r*1.7,e.r*1.9,0,0,6.283);g.stroke();g.restore()}
   }
@@ -56871,6 +56875,16 @@ function hazDraw(g){const H=B.haz;if(!H||!H.length)return;g.save();for(const h o
   if(h.k==='fire'&&Math.random()<.08&&B.fx.length<240)fxT(h.x+rnd(-h.r*.5,h.r*.5),h.y-6,'fire_01','#ff8a3a',14,30,.4,.6,0,0,1.4);
   if(h.k==='pois'&&Math.random()<.05&&B.fx.length<240)B.fx.push({k:'p',x:h.x+rnd(-h.r*.6,h.r*.6),y:h.y,vx:0,vy:-30,l:.6,m:.6,col:'#b8ff8a',s:3})}g.restore()}
 /* power visuals drawn on the champion: saw blade, barrier bar, far-guard and hexer rings */
+/* champion name tags: when champions bunch up their tags used to pile on top of each other (unreadable on phones).
+   Each frame, tags are placed one by one; a tag that would overlap one already drawn moves up a step, and if there is still no room it shrinks to its first power, then to a small gold star. */
+function affTag(e,topY){if(B._tgT!==tgFr){B._tgT=tgFr;B._tg=[]}const P=B._tg;g.save();g.font='600 12px "Barlow Condensed",sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.fillStyle='#ffd27a';
+  const base=topY-e.r*2.4-18,hit=r=>P.some(q=>r.x0<q.x1&&r.x1>q.x0&&r.y0<q.y1&&r.y1>q.y0);
+  const box=(L,dy)=>{let w=0;for(const l of L)w=Math.max(w,g.measureText(l).width);const y1=base+dy+4,y0=y1-L.length*13-2;return{x0:e.x-w/2-3,x1:e.x+w/2+3,y0,y1,L,dy}};
+  const full=e.affL2||[e.affL],short=[UB['a_'+e.aff[0]]||e.affL];let pick=null;
+  for(const L of [full,short]){for(const dy of [0,-14,-28]){const r=box(L,dy);if(!hit(r)){pick=r;break}}if(pick)break}
+  if(pick){P.push(pick);pick.L.forEach((ln,i)=>{const y=base+pick.dy-(pick.L.length-1-i)*13;g.strokeText(ln,e.x,y);g.fillText(ln,e.x,y)})}
+  else{g.font='700 13px sans-serif';g.strokeText('★',e.x,base);g.fillText('★',e.x,base)}
+  g.restore()}
 function affDraw(g,e,topY){const a=e.aff;if(!a)return;
   if(a.includes('saw')&&e.sawX!=null){g.save();g.translate(e.sawX,e.sawY);g.rotate(T*14);g.fillStyle='#cfd6dc';g.strokeStyle='#5a646c';g.lineWidth=2;g.beginPath();for(let i=0;i<16;i++){const r=i%2?10:16,an=i/16*6.283;g.lineTo(Math.cos(an)*r,Math.sin(an)*r)}g.closePath();g.fill();g.stroke();g.fillStyle='#5a646c';g.beginPath();g.arc(0,0,4,0,6.283);g.fill();g.restore()}
   if(a.includes('farguard')){g.save();g.globalAlpha=.22;g.setLineDash([8,10]);g.lineDashOffset=-T*20;g.strokeStyle='#bfe9ff';g.lineWidth=2;g.beginPath();g.ellipse(e.x,e.y,200,124,0,0,6.283);g.stroke();g.restore()}
@@ -57059,7 +57073,7 @@ $('trSkip').addEventListener('click',e=>{e.stopPropagation();endTrailer()});
 
 /* ================= LOOP ================= */
 let last=performance.now();
-function loop(now){
+let tgFr=0;function loop(now){tgFr++;
   /* battery: menus and the title only need 30 frames a second (fights and story keep full speed) */
   if((mode==='hub'||mode==='title')&&now-last<30&&now>=last){requestAnimationFrame(loop);return}
   const raw=(now-last)/1000;const dt=Math.min(.05,raw);last=now;T+=dt;

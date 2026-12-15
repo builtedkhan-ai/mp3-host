@@ -50,10 +50,10 @@ function botStep(B,sk){const p=B.p;let vx=0,vy=0;const live=B.live;
 async function fight(q,opt){opt=opt||{};window.__noLoop=1;window.__fast=1;q=JSON.parse(JSON.stringify(q));
   D.P.adp={r:1,n:0};D.P.pot=3;D.P.nas=1;D.startBattle(q,()=>{},{story:0});const B=D.B;B.sd=1;
   const bnd=ASC.eng?{w:ASC.eng.AW,h:ASC.eng.AH}:{w:1200,h:1200};B._aw=bnd.w;B._ah=bnd.h;
-  let dmg=0,lastHp=B.p.hp,minHp=1,sk={t:0},steps=0;const ext=opt.onStep;
-  while(!B.ended&&B.t<(opt.max||300)){for(let i=0;i<6&&!B.ended;i++){botStep(B,sk);if(ext)ext(B);D.ub(1/30);steps++;const h=B.p.hp;if(h<lastHp)dmg+=lastHp-h;lastHp=h;minHp=Math.min(minHp,h/B.p.max)}await sleep()}
+  let big=0,dmg=0,lastHp=B.p.hp,minHp=1,sk={t:0},steps=0;const ext=opt.onStep;
+  while(!B.ended&&B.t<(opt.max||300)){for(let i=0;i<6&&!B.ended;i++){botStep(B,sk);if(ext)ext(B);D.ub(1/30);steps++;const h=B.p.hp;if(h<lastHp){dmg+=lastHp-h;big=Math.max(big,(lastHp-h)/B.p.max)}lastHp=h;minHp=Math.min(minHp,h/B.p.max)}await sleep()}
   for(const k of ['a','d','w','s'])D.keys[k]=false;D.setAtk(false);
-  return {won:B.won?1:0,to:B.ended?0:1,t:Math.round(B.t),hp:+(B.p.hp/B.p.max).toFixed(2),min:+minHp.toFixed(2),pots:B._pots||0,dps:Math.round(dmg/Math.max(1,B.t)/B.p.max*1000)/10,kills:B.kills,why:B.reason,wit:B.witness||"",prot:B.prot?Math.round(B.prot.hp):"",pw:B.ad&&B.ad.pw,sg:B.ad&&B.ad.surge,el:B.en.filter(e=>e.elite&&e.hp>0).length,n:B.live.length}}
+  return {big:+big.toFixed(2),won:B.won?1:0,to:B.ended?0:1,t:Math.round(B.t),hp:+(B.p.hp/B.p.max).toFixed(2),min:+minHp.toFixed(2),pots:B._pots||0,dps:Math.round(dmg/Math.max(1,B.t)/B.p.max*1000)/10,kills:B.kills,why:B.reason,wit:B.witness||"",prot:B.prot?Math.round(B.prot.hp):"",pw:B.ad&&B.ad.pw,sg:B.ad&&B.ad.surge,el:B.en.filter(e=>e.elite&&e.hp>0).length,n:B.live.length}}
 window.SIM={_mk:(c,g)=>mkP(c,g,null),_fight:(q,o)=>fight(q,o),_battles:battles,
  async story(chs,gear,reps,crew,bond){chs=String(chs).split(',').map(Number);reps=+reps||3;const out=[];
   for(const ch of chs){const bs=battles(ch);for(const q of bs){let W=0,T=0,H=0,M=0,Po=0,TO=0;let g='';
@@ -62,9 +62,9 @@ window.SIM={_mk:(c,g)=>mkP(c,g,null),_fight:(q,o)=>fight(q,o),_battles:battles,
   return out.join('\n')}
 };
 })();
-window.SIM.bossall=async function(from,to,gear,reps){const D=ASC.dbg;const out=[];for(let c=+from;c<=+to;c++){for(const s of D.CHAP[c].steps){if(!s.battle||!s.battle.boss)continue;const q=s.battle;let T=0,M=0,W=0,bm=0;const n=+reps||3;
- for(let r=0;r<n;r++){window.SIM._mk(c,gear);const f=await window.SIM._fight(q,{max:240,onStep:B=>{if(B.boss)bm=Math.max(bm,B.boss.max)}});T+=f.t;M+=f.min;W+=f.won}
- out.push(`${q.boss} ch${c+1} t${q.tier} ${q.mission}${q.protect?' prot':''} waves${(q.waves||[]).length} hp${Math.round(bm)} win ${W}/${n} T ${Math.round(T/n)} minHp ${(M/n).toFixed(2)} pHP ${D.maxHp()}`)}}return out.join('\n')};
+window.SIM.bossall=async function(from,to,gear,reps){const D=ASC.dbg;const out=[];for(let c=+from;c<=+to;c++){for(const s of D.CHAP[c].steps){if(!s.battle||!s.battle.boss)continue;const q=s.battle;let T=0,M=0,W=0,bm=0,bg=0;const n=+reps||3;
+ for(let r=0;r<n;r++){window.SIM._mk(c,gear);const f=await window.SIM._fight(q,{max:240,onStep:B=>{if(B.boss)bm=Math.max(bm,B.boss.max)}});T+=f.t;M+=f.min;W+=f.won;bg=Math.max(bg,f.big)}
+ out.push(`big ${bg} ${q.boss} ch${c+1} t${q.tier} ${q.mission}${q.protect?' prot':''} waves${(q.waves||[]).length} hp${Math.round(bm)} win ${W}/${n} T ${Math.round(T/n)} minHp ${(M/n).toFixed(2)} pHP ${D.maxHp()}`)}}return out.join('\n')};
 window.SIM.one=async function(ch,gear,id,reps){const D=ASC.dbg;const out=[];for(let r=0;r<(+reps||2);r++){window.SIM._mk(+ch,gear);const q=D.CHAP[+ch].steps.find(s=>s.battle&&s.battle.id===id).battle;out.push(JSON.stringify(await window.SIM._fight(q)))}return out.join('\n')};
 window.SIM.prot=async function(from,to,gear,reps){const D=ASC.dbg;const out=[];for(let c=+from;c<=+to;c++){for(const s of D.CHAP[c].steps){if(!s.battle||!s.battle.protect)continue;const q=s.battle;let T=0,M=0,W=0,P=0,why='';const n=+reps||3;
  for(let r=0;r<n;r++){window.SIM._mk(c,gear);const f=await window.SIM._fight(q,{max:240});T+=f.t;M+=f.min;W+=f.won;if(!f.won)why=f.why||why}

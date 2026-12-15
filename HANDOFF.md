@@ -210,7 +210,7 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 **Live on main:** 100 chapters at full length (Part 1 complete), level cap 100 with Renown, Loot 2.0 and 3.0 (uniques, sets, Mythicals, Unmeasured), hit feel, skill cinematic, NPC mark system, elite powers, boss intros and area music, 123 fighter bodies and 3D monster bosses, old sprites removed, simple English throughout.
 
 **Paused now (Z said: pause everything except this handoff):**
-1. **Brutal difficulty rework.** DONE and on `main` (Dec 15). Late easing lives in `BRK`/`brL()` in `engine.js` (tier 30-44: readable rest between boss moves, softer boss hits, a bit less boss health; escorted people take less damage on Brutal). Bot results on Brutal, avg gear, 4 runs per boss: ch 1-12 97%, ch 13-38 89%, ch 39-61 59%, ch 62-79 63%, ch 80-100 71%; escorts 68%. Early chapters may still be too easy for Z's taste.
+1. **Brutal difficulty rework.** DONE and on `main` (Dec 15). Z's target: "brutal should be brutal", the bot wins only about 20%. All knobs live in `BRK` in `engine.js`: `dm` (boss damage and health by tier), `cap` (no single hit takes more than 45% of Ren's health, so no one-shots), `pt` (escort damage), plus the tier 30-44 rest gap between boss moves. Bot results on Brutal, avg gear, 4 runs per boss: ch 1-12 19%, ch 13-38 20%, ch 39-61 17%, ch 62-79 22%, ch 80-100 15%; escorts about 20%. Rerun with `CH=2 node tools/balance-sim/sim.js bossall 0 99 avg 4` (or `prot` for escorts); `BRK='{"pt":1}'` overrides knobs for a test. Champion name tags no longer pile up (`affTag`).
 2. **Five new cinematics**: DONE and live on main (Dec 15, 2026). See section 7, Cinematics.
 3. **Full visual playtest** of all 100 chapters, hub, menus, loot and cinematics at phone sizes, with screenshots; fix overlapping text, broken icons, old sprites, stuck bars, repeated story prompts. Free for the other Claude.
 
@@ -220,7 +220,6 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 
 ## 12. Known issues
 
-- Brutal is not tuned (above).
 - Late bosses (chapters 49+) were not fully battle-tested; the balance bot has only spot checks.
 - The README is out of date: it says story files are `a1-a5` (there are `a1-a15`) and lists fewer sprite files than exist.
 - `tools/cast-bodies/__pycache__/*.pyc` is committed by mistake. Harmless; remove it.

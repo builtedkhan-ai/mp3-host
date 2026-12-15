@@ -1427,3 +1427,189 @@ DEF.a16_scale = {
     s.post.position.y = y; s.beam.rotation.z = tip; s.pans.forEach(h => h.rotation.z = -tip);
   }
 };
+
+/* ================= late-game enemies (ids e_<type>, go to ASC.ENB) ================= */
+/* Gold guard: Calder soldier in gold half-plate, a brass weight on a chain */
+DEF.e_goldguard = {
+  h: 66, R: 1.5, cy: 0.9,
+  build(r) {
+    const gold = M.gold(), cloth = M.cloth('#6a1a24'), dark = M.dark(), skin = M.flesh('#c89878');
+    const s = biped(r, { hip: 0.82, shW: 0.3, shY: 0.78, ua: 0.33, fa: 0.3, th: 0.38, sh: 0.38, lean: 0.06, armOut: 0.18, legW: 0.14,
+      pelvis: h => { add(h, G.cyl(0.18, 0.24, 0.22, 10), cloth); add(h, G.box(0.22, 0.35, 0.03), cloth, [0, -0.22, 0.16]); },
+      torso: t => { add(t, G.lathe([[0.18, 0], [0.22, 0.3], [0.27, 0.62], [0.15, 0.75], [0.001, 0.77]], 12), gold); [-1, 1].forEach(sd => add(t, G.sph(0.13, 10, 8), gold, [sd * 0.3, 0.7, 0], [0, 0, 0], [1.2, 0.6, 1])); add(t, G.box(0.03, 0.4, 0.02), dark, [0, 0.38, 0.25]); },
+      neck: [0, 0.82, 0.02],
+      head: h => { add(h, G.sph(0.11, 12, 10), skin, [0, 0.08, 0.01]); add(h, G.lathe([[0.001, 0.26], [0.1, 0.24], [0.14, 0.12], [0.14, 0.04]], 12), gold); add(h, G.box(0.02, 0.12, 0.25), cloth, [0, 0.3, -0.02]); },
+      arm: (a, sd) => { add(a.sh, G.cap(0.06, 0.2, 6), gold, [0, -0.15, 0]); add(a.el, G.cap(0.055, 0.18, 6), skin, [0, -0.14, 0]); add(a.hand, G.sph(0.06, 6, 5), dark); if (sd > 0) a.hand.userData.f = grp(a.hand); else add(a.hand, G.cyl(0.18, 0.18, 0.03, 16), gold, [-0.03, 0, 0.06], [0, 0, PI / 2]); },
+      leg: (L, sd) => { add(L.root, G.cap(0.07, 0.24, 6), cloth, [0, -0.18, 0]); add(L.knee, G.cyl(0.07, 0.09, 0.3, 8), gold, [0, -0.15, 0]); add(L.foot, G.box(0.11, 0.06, 0.2), dark, [0, -0.01, 0.04]); } });
+    s.wpn = 'right'; s.iron = M.iron(); s.gold = gold; return s;
+  },
+  pose(s, an, p) { bipedPose(s, an, p); const f = s.arms[1].hand.userData.f, k = an === 'swing' ? strike(p) : 0;
+    rebuild(f, g => { const sw = an === 'stance' ? wave(p) * 0.25 : an === 'run' ? 0.6 + wave(p, 2) * 0.2 : an === 'swing' ? -k * 2.4 : an === 'cast' ? p * TAU : 0, L = 0.5, end = [Math.sin(an === 'cast' ? sw : 0) * L, -L * Math.cos(sw), Math.sin(an === 'cast' ? 0 : sw) * L];
+      chain(g, [[0, 0, 0], [end[0] * 0.5, end[1] * 0.5, end[2] * 0.5], end], 0.05, s.iron); add(g, G.lathe([[0.001, -0.1], [0.1, -0.09], [0.11, 0.04], [0.05, 0.1], [0.001, 0.11]], 12), s.gold, end); }); }
+};
+
+/* Chainbound sailor: hunched, iron collar, broken chain wrapped round one fist, a hook on the end */
+DEF.e_chainbound = {
+  h: 70, R: 1.6, cy: 0.85,
+  build(r) {
+    const skin = M.flesh('#9a7458'), rag = M.cloth('#4a4a50'), iron = M.iron(), rust = M.rust();
+    const s = biped(r, { hip: 0.78, shW: 0.38, shY: 0.72, ua: 0.4, fa: 0.36, th: 0.36, sh: 0.38, lean: 0.35, armOut: 0.25, legW: 0.17,
+      pelvis: h => add(h, G.cyl(0.2, 0.26, 0.25, 10), rag),
+      torso: t => { add(t, lump(G.sph(0.34, 16, 12), 0.03, 3, 300), skin, [0, 0.45, 0], [0, 0, 0], [1.2, 1.1, 0.95]); add(t, G.box(0.5, 0.3, 0.4), rag, [0, 0.2, 0]); add(t, G.tor(0.17, 0.05, 6, 14), iron, [0, 0.76, 0.06], [PI / 2 - 0.3, 0, 0]); chain(t, [[0.1, 0.74, 0.2], [0.3, 0.5, 0.35], [0.1, 0.25, 0.38]], 0.06, rust); },
+      neck: [0, 0.8, 0.14],
+      head: h => { add(h, lump(G.sph(0.14, 12, 10), 0.02, 5, 301), skin, [0, 0.06, 0]); add(h, G.cyl(0.15, 0.15, 0.05, 12, 1, true), rag, [0, 0.13, 0]); eyes(h, [[0.05, 0.08, 0.12], [-0.05, 0.08, 0.12]], 0.018, '#e8d0a0'); },
+      arm: (a, sd) => { add(a.sh, lump(G.cap(0.1, 0.28, 8), 0.02, 4, 302 + sd), skin, [0, -0.2, 0]); add(a.el, lump(G.cap(0.09, 0.26, 8), 0.02, 4, 304 + sd), skin, [0, -0.18, 0]); add(a.el, G.cyl(0.12, 0.12, 0.12, 10), iron, [0, -0.26, 0]); add(a.hand, G.sph(0.09, 8, 6), skin);
+        if (sd > 0) { const c = grp(a.hand); chain(c, [[0, 0, 0], [0.05, -0.2, 0.1], [0, -0.42, 0.15]], 0.05, rust); add(c, G.tor(0.09, 0.02, 4, 10, PI * 1.3), iron, [0, -0.52, 0.15], [0, PI / 2, 0]); } },
+      leg: (L, sd) => { add(L.root, G.cap(0.1, 0.22, 8), rag, [0, -0.18, 0]); add(L.knee, G.cap(0.08, 0.24, 8), skin, [0, -0.17, 0]); add(L.knee, G.cyl(0.09, 0.09, 0.08, 8), iron, [0, -0.32, 0]); add(L.foot, G.box(0.12, 0.06, 0.2), skin, [0, -0.01, 0.04]); } });
+    s.wpn = 'right'; return s;
+  },
+  pose(s, an, p) { bipedPose(s, an, p); }
+};
+
+/* Weigher: a robed scale-mage, hood and veil, a small brass scale held up in one hand, weights hanging at the belt */
+DEF.e_weigher = {
+  h: 70, R: 1.5, cy: 0.9,
+  build(r) {
+    const robe = m('#a89468', { kind: 'cloth', rough: 0.95, side: 1 }), trim = M.gold(), dark = M.dark(), brass = M.brass();
+    const s = biped(r, { hip: 0.8, shW: 0.24, shY: 0.75, ua: 0.33, fa: 0.3, th: 0.38, sh: 0.38, lean: 0.04, armOut: 0.2, legW: 0.1,
+      pelvis: h => { add(h, G.lathe([[0.15, 0.1], [0.28, -0.4], [0.36, -0.78], [0.33, -0.8], [0.12, 0.08]], 14), robe); add(h, G.tor(0.34, 0.015, 4, 20), trim, [0, -0.76, 0], [PI / 2, 0, 0]);
+        for (let i = 0; i < 3; i++) add(h, G.lathe([[0.001, -0.05], [0.04, -0.045], [0.045, 0.02], [0.02, 0.05], [0.001, 0.05]], 8), brass, [Math.sin(i * 0.8 - 0.8) * 0.19, -0.08 - i * 0.03, Math.cos(i * 0.8 - 0.8) * 0.19]); },
+      torso: t => { add(t, G.lathe([[0.14, 0], [0.19, 0.4], [0.2, 0.68], [0.08, 0.8], [0.001, 0.8]], 12), robe); add(t, G.box(0.05, 0.6, 0.02), trim, [0, 0.36, 0.18]); },
+      neck: [0, 0.8, 0.02],
+      head: h => { add(h, G.lathe([[0.001, 0.32], [0.08, 0.3], [0.15, 0.15], [0.15, -0.02], [0.13, -0.04]], 12), robe); add(h, G.sph(0.09, 10, 8), m('#0a0806'), [0, 0.1, 0.06]); add(h, G.box(0.16, 0.12, 0.01), m('#e8e0c8', { op: 0.6, side: 1 }), [0, 0.05, 0.15]); eyes(h, [[0.035, 0.12, 0.13], [-0.035, 0.12, 0.13]], 0.014, '#ffe090'); },
+      arm: (a, sd) => { add(a.sh, G.lathe([[0.04, 0], [0.08, -0.2], [0.1, -0.34]], 10), robe); add(a.el, G.cap(0.035, 0.2, 6), robe, [0, -0.12, 0]); add(a.hand, G.sph(0.04, 6, 5), m('#c8a888'));
+        if (sd > 0) { const sc = grp(a.hand, [0, 0.02, 0.05]); add(sc, G.cyl(0.008, 0.008, 0.3, 4), brass, [0, 0.15, 0]); const bm = grp(sc, [0, 0.3, 0]); add(bm, G.box(0.3, 0.015, 0.015), brass); [-1, 1].forEach(k => { add(bm, G.cyl(0.004, 0.004, 0.15, 3), dark, [k * 0.14, -0.075, 0]); add(bm, G.cyl(0.05, 0.04, 0.012, 10), brass, [k * 0.14, -0.15, 0]); }); add(sc, G.sph(0.025, 6, 5), glowM('#ffe090'), [0, 0.3, 0.02]); a.hand.userData.bm = bm; } },
+      leg: (L, sd) => { add(L.foot, G.box(0.08, 0.04, 0.14), dark, [0, 0.02, 0.06]); } });
+    s.wpn = 'right'; return s;
+  },
+  pose(s, an, p) { bipedPose(s, an, p, { bob: 1.5 }); const bm = s.arms[1].hand.userData.bm; bm.rotation.z = an === 'cast' ? wave(p, 2) * 0.4 : wave(p) * 0.2;
+    if (an === 'cast') { s.arms[1].sh.rotation.x = -1.6 - p * 0.6; s.arms[1].el.rotation.x = -0.3; } }
+};
+
+/* Lampless: a crawling grey thing from the dark, long arms, a round mouth that glows faintly when it eats light */
+DEF.e_lampless = {
+  h: 60, R: 1.5, cy: 0.6,
+  build(r) {
+    const skin = m('#6a6a72', { kind: 'flesh', rough: 0.7, seed: 310 }), dark = glowM('#0a0a0e');
+    const body = grp(r, [0, 0.5, 0]);
+    add(body, lump(G.cap(0.18, 0.5, 10), 0.03, 4, 311), skin, [0, 0.1, 0], [PI / 2 - 0.4, 0, 0]);
+    for (let i = 0; i < 5; i++) add(body, G.sph(0.04, 6, 5), skin, [0, 0.27 - i * 0.02, -0.15 + i * 0.1]);
+    const head = grp(body, [0, 0.3, 0.4]); add(head, lump(G.sph(0.15, 12, 10), 0.02, 5, 312), skin, [0, 0, 0], [0, 0, 0], [0.9, 0.9, 1.1]);
+    add(head, G.cyl(0.08, 0.08, 0.03, 12), dark, [0, -0.02, 0.15], [PI / 2, 0, 0]); add(head, G.tor(0.08, 0.015, 4, 12), glowM('#a8b0d0'), [0, -0.02, 0.16]);
+    for (let i = 0; i < 6; i++) add(head, G.sph(0.012, 4, 3), glowM('#e8ecff'), [Math.sin(i * 1.1) * 0.08, 0.08 + (i % 2) * 0.02, 0.12]);
+    const limbs = []; [[0.15, 0.25, 0.6], [-0.15, 0.25, 0.6], [0.14, 0.0, 0.45], [-0.14, 0.0, 0.45]].forEach(([x, z, l], i) => { const L = limb(body, [x, 0.05, z - 0.1], l, l * 0.9, 0.04, 0.03, skin, G.box(0.06, 0.02, 0.12)); L.root.rotation.z = x > 0 ? 1.2 : -1.2; L.knee.rotation.z = x > 0 ? -1.3 : 1.3; L.base = i < 2 ? -0.6 : 0.6; limbs.push(L); });
+    return { body, head, limbs };
+  },
+  pose(s, an, p) {
+    s.limbs.forEach((L, i) => { L.root.rotation.x = L.base; L.knee.rotation.x = 0; }); let y = 0.5, pitch = 0;
+    if (an === 'stance') { y += wave(p) * 0.02; s.head.rotation.y = wave(p) * 0.3; }
+    if (an === 'run') { s.limbs.forEach((L, i) => L.root.rotation.x = L.base + wave(p, 1, (i % 2) * 0.5 + (i < 2 ? 0 : 0.25)) * 0.7); y += Math.abs(wave(p, 2)) * 0.04; }
+    if (an === 'swing') { const k = strike(p); pitch = k * 0.4; s.limbs[0].root.rotation.x = s.limbs[1].root.rotation.x = -0.6 - Math.max(0, -k) * 1.5 + Math.max(0, k) * 1.2; s.head.scale.setScalar(1 + Math.max(0, k) * 0.2); } else s.head.scale.setScalar(1);
+    if (an === 'cast') { pitch = -p * 0.5; y += p * 0.1; }
+    s.body.position.y = y; s.body.rotation.x = pitch;
+  }
+};
+
+/* Deep eel: a long glowing eel that swims through the air, frilled fins, light running down its sides */
+DEF.e_deepeel = {
+  h: 54, R: 1.6, cy: 0.6,
+  build(r) {
+    const skin = m('#2a4a6a', { kind: 'scale', rough: 0.3, seed: 320, glow: '#1a4a7a', gi: 0.5 }), lite = m('#a8f4ff', { glow: '#60e0ff', gi: 2 }), fin = m('#4ab0e0', { op: 0.6, side: 1, glow: '#2a90c0', gi: 0.8 });
+    const s = serpent(r, { r0: 0.1, mat: skin, seg: 40, taper: f => 0.3 + 0.7 * Math.sin(Math.min(1, f * 1.2) * PI * 0.5),
+      head: h => { add(h, lump(G.sph(0.14, 12, 10), 0.01, 5, 321), skin, [0, 0, 0.06], [0, 0, 0], [0.85, 0.7, 1.4]); eyes(h, [[0.07, 0.04, 0.12], [-0.07, 0.04, 0.12]], 0.025, '#e8ffff');
+        const jaw = grp(h, [0, -0.04, 0.05]); add(jaw, G.cone(0.08, 0.2, 8), skin, [0, -0.01, 0.1], [PI / 2, 0, 0], [1, 0.4, 1]); h.userData.jaw = jaw; halo(h, [0, 0, 0], 0.6, '#70e0ff', 0.4); },
+      extra: (g, cu) => { for (let i = 0; i < 14; i++) { const t = 0.08 + i * 0.065, q = cu.getPointAt(t); add(g, G.sph(0.02, 5, 4), lite, [q.x, q.y + 0.06, q.z]); }
+        for (let i = 0; i < 5; i++) { const t = 0.2 + i * 0.14, q = cu.getPointAt(t), tg = cu.getTangentAt(t); const f = add(g, G.ext([[0, 0], [0.12, 0.05], [0.05, -0.1]], 0.005, 0), fin, [q.x, q.y + 0.08, q.z]); f.rotation.y = Math.atan2(tg.x, tg.z) + PI / 2; } } });
+    return s;
+  },
+  pose(s, an, p) {
+    const sp = an === 'run' ? 2 : 1, k = an === 'swing' ? strike(p) : 0, lift = an === 'cast' ? p * 0.3 : 0;
+    const pts = []; for (let j = 0; j <= 8; j++) { const f = j / 8; pts.push([Math.sin(f * 5 - p * TAU * sp) * 0.22 * (1.1 - f * 0.6) * (an === 'swing' && k > 0 ? 0.3 : 1), 0.45 + Math.sin(p * TAU + f) * 0.05 + f * lift, -0.8 + f * 1.2 + Math.max(0, k) * f * 0.5 - Math.max(0, -k) * f * 0.2]); }
+    serpentPose(s, pts); s.head.userData.jaw.rotation.x = an === 'swing' ? Math.max(0, -k) * 0.9 : 0.1;
+  }
+};
+
+/* Hollowling: a small grey person-shape with nothing inside, ash drifting off it, a hole where the heart should be */
+DEF.e_hollowling = {
+  h: 58, R: 1.3, cy: 0.7,
+  build(r) {
+    const ash = m('#9a9894', { kind: 'stone', rough: 1, seed: 330 }), hole = glowM('#000000');
+    const s = biped(r, { hip: 0.62, shW: 0.2, shY: 0.6, ua: 0.28, fa: 0.26, th: 0.3, sh: 0.3, lean: 0.12, armOut: 0.15, legW: 0.08,
+      pelvis: h => add(h, lump(G.sph(0.13, 10, 8), 0.02, 5, 331), ash, [0, 0, 0], [0, 0, 0], [1.1, 0.8, 0.8]),
+      torso: t => { add(t, lump(G.tor(0.13, 0.08, 8, 14), 0.02, 5, 332), ash, [0, 0.35, 0], [0, 0, 0], [1, 1.3, 0.9]); add(t, G.sph(0.1, 10, 8), hole, [0, 0.35, 0], [0, 0, 0], [1, 1.2, 0.4]); add(t, lump(G.sph(0.15, 10, 8), 0.02, 5, 333), ash, [0, 0.55, 0], [0, 0, 0], [1.4, 0.5, 0.8]); },
+      neck: [0, 0.64, 0.02],
+      head: h => { add(h, lump(G.sph(0.11, 10, 8), 0.015, 6, 334), ash, [0, 0.07, 0], [0, 0, 0], [0.9, 1.1, 1]); add(h, G.sph(0.025, 5, 4), hole, [0.04, 0.08, 0.09]); add(h, G.sph(0.025, 5, 4), hole, [-0.04, 0.08, 0.09]); },
+      arm: (a) => { add(a.sh, G.cap(0.035, 0.2, 6), ash, [0, -0.14, 0]); add(a.el, G.cap(0.03, 0.2, 6), ash, [0, -0.13, 0]); },
+      leg: (L) => { add(L.root, G.cap(0.045, 0.2, 6), ash, [0, -0.15, 0]); add(L.knee, G.cap(0.04, 0.2, 6), ash, [0, -0.14, 0]); } });
+    s.fl = []; for (let i = 0; i < 10; i++) s.fl.push(add(r, G.box(0.03, 0.003, 0.025), ash));
+    return s;
+  },
+  pose(s, an, p) { bipedPose(s, an, p, { bob: 2 }); if (an === 'swing') { s.arms.forEach(a => { a.sh.rotation.z = a.sd * (0.3 + Math.max(0, strike(p)) * 1.4); a.sh.rotation.x = 0; }); }
+    s.fl.forEach((f, i) => { const q = ((i / 10) + p * 0.5) % 1, a = i * 2.4; f.position.set(Math.cos(a) * (0.15 + q * 0.3), 0.3 + q * 0.9, Math.sin(a) * (0.15 + q * 0.3)); f.rotation.set(q * 5, i, 0); }); }
+};
+
+/* Siege marine: a fleet boarder in a black coat and gold-trimmed helm, grapple hook in one hand, cutlass in the other */
+DEF.e_siegemarine = {
+  h: 68, R: 1.5, cy: 0.9,
+  build(r) {
+    const coat = M.cloth('#22242c'), gold = M.gold(), steel = m('#c8ccd4', { metal: 0.9, rough: 0.25 }), skin = M.flesh('#b88868'), leather = M.cloth('#4a3424'), iron = M.iron();
+    const s = biped(r, { hip: 0.82, shW: 0.27, shY: 0.75, ua: 0.33, fa: 0.3, th: 0.38, sh: 0.38, lean: 0.1, armOut: 0.2, legW: 0.12,
+      pelvis: h => { add(h, G.lathe([[0.17, 0.05], [0.22, -0.2], [0.26, -0.4], [0.15, 0.05]], 12), coat); add(h, G.tor(0.18, 0.02, 4, 16), leather, [0, 0, 0], [PI / 2, 0, 0]); },
+      torso: t => { add(t, G.lathe([[0.17, 0], [0.2, 0.35], [0.23, 0.62], [0.12, 0.75], [0.001, 0.76]], 12), coat); add(t, G.box(0.02, 0.6, 0.02), gold, [0.06, 0.35, 0.21]); for (let i = 0; i < 4; i++) add(t, G.sph(0.015, 5, 4), gold, [-0.04, 0.2 + i * 0.13, 0.21]);
+        add(t, G.tube([[-0.2, 0.68, 0.05], [0.05, 0.4, 0.22], [0.2, 0.05, 0.12]], 0.025, 10, 4), leather); },
+      neck: [0, 0.8, 0.02],
+      head: h => { add(h, G.sph(0.1, 10, 8), skin, [0, 0.07, 0.01]); add(h, G.lathe([[0.001, 0.22], [0.1, 0.2], [0.13, 0.1], [0.17, 0.06], [0.17, 0.04]], 14), iron, [0, 0, 0]); add(h, G.tor(0.13, 0.012, 4, 16), gold, [0, 0.08, 0], [PI / 2, 0, 0]); add(h, G.box(0.12, 0.02, 0.02), m('#3a2a20'), [0, 0.02, 0.09]); },
+      arm: (a, sd) => { add(a.sh, G.cap(0.055, 0.2, 6), coat, [0, -0.15, 0]); add(a.el, G.cap(0.05, 0.18, 6), coat, [0, -0.14, 0]); add(a.hand, G.sph(0.05, 6, 5), skin);
+        if (sd > 0) { add(a.hand, G.box(0.03, 0.04, 0.5), steel, [0, 0, 0.27], [0, 0, 0]); add(a.hand, G.box(0.12, 0.03, 0.03), gold, [0, 0, 0.03]); }
+        else { add(a.hand, G.cyl(0.01, 0.01, 0.25, 4), leather, [0, -0.12, 0]); [0, 1, 2].forEach(k => add(a.hand, G.tor(0.06, 0.012, 4, 8, PI), iron, [0, -0.26, 0], [0, k * TAU / 3, PI])); } },
+      leg: (L) => { add(L.root, G.cap(0.06, 0.24, 6), m('#3a3a44', { kind: 'cloth' }), [0, -0.18, 0]); add(L.knee, G.cyl(0.06, 0.07, 0.32, 8), leather, [0, -0.15, 0]); add(L.foot, G.box(0.1, 0.06, 0.18), leather, [0, -0.01, 0.04]); } });
+    s.wpn = 'right'; return s;
+  },
+  pose(s, an, p) { bipedPose(s, an, p); if (an === 'cast') { s.hip.position.y += Math.sin(p * PI) * 0.35; s.legs.forEach(L => { L.root.rotation.x = -0.8; L.knee.rotation.x = 1.2; }); s.arms[0].sh.rotation.x = -2.4; } }
+};
+
+/* Taker: a small brass machine on three legs, a glass globe full of drunk light, a nozzle that drinks */
+DEF.e_taker = {
+  h: 66, R: 1.5, cy: 0.75,
+  build(r) {
+    const brass = M.brass(), iron = M.iron(), glass = m('#d8f8ff', { op: 0.35, rough: 0.05, side: 1 }), lite = glowM('#a8f0ff');
+    const legs = []; for (let i = 0; i < 3; i++) { const a = i / 3 * TAU; const L = limb(r, [Math.sin(a) * 0.15, 0.62, Math.cos(a) * 0.15], 0.38, 0.38, 0.035, 0.03, iron, G.cyl(0.06, 0.08, 0.03, 6)); L.root.rotation.order = 'YXZ'; L.root.rotation.y = a; L.root.rotation.x = -0.55; L.knee.rotation.x = 0.75; legs.push(L); }
+    const body = grp(r, [0, 0.65, 0]); add(body, G.cyl(0.24, 0.2, 0.12, 12), brass, [0, 0, 0]);
+    add(body, G.sph(0.24, 16, 12), glass, [0, 0.28, 0]); const core = add(body, G.sph(0.14, 12, 10), lite, [0, 0.26, 0]); halo(body, [0, 0.27, 0], 0.9, '#8ae8ff', 0.45);
+    add(body, G.tor(0.24, 0.02, 4, 18), brass, [0, 0.28, 0], [PI / 2, 0, 0]); add(body, G.cyl(0.05, 0.08, 0.06, 8), brass, [0, 0.53, 0]);
+    const noz = grp(body, [0, 0.15, 0.2]); add(noz, G.tube([[0, 0, 0], [0, 0.0, 0.15], [0, -0.05, 0.3]], 0.04, 10, 6), brass); add(noz, G.lathe([[0.03, 0], [0.05, 0.04], [0.09, 0.1]], 12), brass, [0, -0.05, 0.32], [PI / 2, 0, 0]);
+    return { body, legs, core, noz };
+  },
+  pose(s, an, p) {
+    s.legs.forEach(L => { L.root.rotation.x = -0.55; L.knee.rotation.x = 0.75; }); s.core.scale.setScalar(1 + wave(p, 2) * 0.1); s.noz.rotation.x = 0;
+    if (an === 'run') { s.legs.forEach((L, i) => L.root.rotation.x = -0.55 + wave(p, 1, i / 3) * 0.4); s.body.position.y = 0.65 + Math.abs(wave(p, 3)) * 0.03; } else s.body.position.y = 0.65;
+    if (an === 'swing' || an === 'cast') { const q = an === 'cast' ? p : Math.max(0, strike(p)); s.core.scale.setScalar(1 + q * 0.5); s.noz.rotation.x = -q * 0.4; }
+  }
+};
+
+/* The Gold Commodore: the last gold officer of the fleet, long gold-braided coat, tricorne, swinging the flagship's spare Taker cage on a chain */
+DEF.a13_commodore = {
+  h: 112, R: 2.3, cy: 1.2,
+  build(r) {
+    const coat = m('#2a1e3a', { kind: 'cloth', rough: 0.85, side: 1 }), gold = M.gold(), skin = M.flesh('#c89878'), boot = M.cloth('#1a1414'), brass = M.brass(), white = M.cloth('#e8e0d0');
+    const s = biped(r, { hip: 1.0, shW: 0.42, shY: 0.95, ua: 0.45, fa: 0.42, th: 0.48, sh: 0.48, lean: 0.06, armOut: 0.18, legW: 0.17,
+      pelvis: h => { add(h, G.lathe([[0.25, 0.1], [0.34, -0.3], [0.44, -0.7], [0.4, -0.72], [0.22, 0.1]], 16), coat); add(h, G.tor(0.27, 0.035, 4, 16), gold, [0, 0.05, 0], [PI / 2, 0, 0]); },
+      torso: t => { add(t, G.lathe([[0.25, 0], [0.3, 0.45], [0.34, 0.85], [0.18, 1.0], [0.001, 1.02]], 14), coat); add(t, G.box(0.2, 0.7, 0.04), white, [0, 0.45, 0.28]);
+        for (let i = 0; i < 6; i++) [-1, 1].forEach(sd => add(t, G.sph(0.025, 6, 4), gold, [sd * 0.14, 0.2 + i * 0.12, 0.3]));
+        [-1, 1].forEach(sd => { add(t, G.cyl(0.2, 0.22, 0.06, 14), gold, [sd * 0.38, 0.95, 0], [0, 0, sd * 0.3]); for (let i = 0; i < 6; i++) add(t, G.cyl(0.008, 0.008, 0.14, 3), gold, [sd * (0.28 + i * 0.04), 0.86, 0.12]); });
+        add(t, G.tube([[-0.3, 0.92, 0.18], [0, 0.55, 0.32], [0.3, 0.2, 0.25]], 0.03, 12, 4), m('#a81a2a', { kind: 'cloth' })); halo(t, [0, 0.5, 0.35], 0.8, '#ffd060', 0.15); },
+      neck: [0, 1.06, 0.03],
+      head: h => { add(h, G.sph(0.16, 14, 10), skin, [0, 0.08, 0.01]); add(h, G.box(0.18, 0.05, 0.04), m('#d8d0c0'), [0, -0.02, 0.13]);
+        const hat = grp(h, [0, 0.22, 0]); add(hat, G.cyl(0.13, 0.15, 0.14, 12), coat, [0, 0.05, 0]); for (let i = 0; i < 3; i++) add(hat, G.box(0.42, 0.12, 0.03), coat, [Math.sin(i * TAU / 3) * 0.12, 0.04, Math.cos(i * TAU / 3) * 0.12], [0.3, i * TAU / 3, 0]);
+        add(hat, G.tor(0.2, 0.012, 4, 3), gold, [0, 0.0, 0], [PI / 2, 0, 0]); add(hat, G.sph(0.04, 6, 5), gold, [0, 0.13, 0.12]); eyes(h, [[0.055, 0.1, 0.14], [-0.055, 0.1, 0.14]], 0.02, '#ffe8a0'); },
+      arm: (a, sd) => { add(a.sh, G.cap(0.09, 0.3, 8), coat, [0, -0.2, 0]); add(a.el, G.cap(0.085, 0.28, 8), coat, [0, -0.19, 0]); add(a.el, G.cyl(0.1, 0.1, 0.08, 10), gold, [0, -0.34, 0]); add(a.hand, G.sph(0.07, 8, 6), m('#e8e0d0'));
+        if (sd > 0) a.hand.userData.f = grp(a.hand); else { add(a.hand, G.cyl(0.02, 0.02, 0.5, 6), gold, [0, 0, 0.2], [PI / 2, 0, 0]); } },
+      leg: (L) => { add(L.root, G.cap(0.09, 0.3, 8), white, [0, -0.22, 0]); add(L.knee, G.cyl(0.09, 0.1, 0.45, 10), boot, [0, -0.2, 0]); add(L.foot, G.box(0.13, 0.08, 0.26), boot, [0, -0.01, 0.05]); } });
+    s.wpn = 'right'; s.iron = M.iron(); s.brass = brass; s.lite = glowM('#a8f0ff'); return s;
+  },
+  pose(s, an, p) { bipedPose(s, an, p); const f = s.arms[1].hand.userData.f, k = an === 'swing' ? strike(p) : 0;
+    rebuild(f, g => { const sw = an === 'stance' ? wave(p) * 0.2 : an === 'run' ? 0.7 : an === 'swing' ? -k * 2.0 : an === 'cast' ? p * 2.5 : 0, L = 0.8, end = [0, -L * Math.cos(sw), Math.sin(sw) * L];
+      chain(g, [[0, 0, 0], [0, end[1] * 0.5, end[2] * 0.5], end], 0.06, s.iron);
+      const cg = grp(g, [end[0], end[1] - 0.25, end[2]]); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; add(cg, G.box(0.018, 0.42, 0.018), s.brass, [Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2]); }
+      add(cg, G.cyl(0.22, 0.22, 0.03, 12), s.brass, [0, 0.21, 0]); add(cg, G.cone(0.22, 0.15, 12), s.brass, [0, 0.3, 0]); add(cg, G.cyl(0.22, 0.22, 0.03, 12), s.brass, [0, -0.21, 0]); add(cg, G.ico(0.09, 1), s.lite); halo(cg, [0, 0, 0], 0.9, '#9ae8ff', 0.5); }); }
+};

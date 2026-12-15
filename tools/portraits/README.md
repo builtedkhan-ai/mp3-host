@@ -47,3 +47,4 @@ remake.py rebuilds them (mild colour grade, 576px). All 35 Flare portraits are n
 - Script: clothes_recolor.py (colour change only inside a clothing mask; face and hair kept).
 - Not changed: Slake (his base painting has a faint second eye on one cheek; recolours came out patchy), Sal, Fenn hair (recolours looked muddy), Mirror/Me and Senn (meant to look alike).
 - Checked: JustinNichol/questquest and fiveheroes on GitHub (CC-BY 4.0) are chibi/full-body art, not a style match; Flare devlab portraits are photos of real people, not usable.
+- a1_tilda: the cut-off ear on the left was filled with hair mirrored from her right side (tilda_ear_fill.py).

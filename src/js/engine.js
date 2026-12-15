@@ -43,7 +43,7 @@ const lookOf=id=>id==='me'?Object.assign({},MLOOK,(CAST.me&&CAST.me.look)||{},{w
 const SPECIAL={nar:'',think:'',log:'Notebook',crowd:'Crowd'};
 const nameOf=id=>id==='me'?P.name:(id in SPECIAL)?SPECIAL[id]:fillN((CAST[id]&&CAST[id].name)||id);
 const fillN=s=>{s=String(s).split('{N}').join(P?P.name:'Ren');return s.indexOf('{RK}')<0?s:s.split('{RK}').join(P&&P.rk?rkWord(P.rk).toUpperCase():'E-MINUS')};
-const ACTS=['','Act I · Negligible','Act II · Below the Line','Act III · Rank Fraud','Act IV · Measured','Act V · Second Papers','Act VI · Walk-ins','Act VII · The Black Stone','Act VIII · Given','Act IX · Strangers','Act X · The First Shore'];
+const ACTS=['','Act I · Negligible','Act II · Below the Line','Act III · Rank Fraud','Act IV · Measured','Act V · Second Papers','Act VI · Walk-ins','Act VII · The Black Stone','Act VIII · Given','Act IX · Strangers','Act X · The First Shore','Act XI · The Deep'];
 const SPL=()=>(ASC.spells&&ASC.spells.list&&ASC.spells.list.length?ASC.spells.list:FBS.list);
 
 const WEAP=[{n:'Work gloves',a:0,c:0},{n:'Wire-wrapped ring',a:4,c:150},{n:"Clerk's brass ring",a:9,c:420},{n:'Warden-issue focus band',a:15,c:950},{n:'Old Collegium focus',a:22,c:1900},{n:'Seamglass ring',a:31,c:3400},{n:'Ledger-steel band',a:42,c:5800}];

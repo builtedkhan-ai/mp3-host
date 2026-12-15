@@ -193,6 +193,7 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 - `tools/playtest/play.js`: `node play.js por|lan startCh endCh` walks chapters in portrait (390x844) or landscape (844x390) and takes screenshots into `/tmp/pt/`. Use it for the visual playtest.
 - Run these with Playwright (preinstalled in cloud sessions, `NODE_PATH=$(npm root -g)` may be needed).
 - Cutscenes: see section 7, Cinematics, "For people and test bots" (tap `#cx` or press Space to skip; `?cx=off` turns them off).
+- **Story so far recap** (`src/js/recap.js`, `src/css/recap.css`): shows after Continue on the title screen, and from the Notebook ("The story so far"). While it is up, `<html data-cx="recap">` is set; tap **Carry on** (`#rcGo`) or press Space / Enter / Escape. It is off with `?cx=off` or `measured.cxoff`, like cutscenes. Players can turn it off from the screen (`measured.recapOff`). **When you change or add chapters, update its words:** one line per act in `ACT`, one per chapter id in `CH`.
 - Handy console API: `ASC.dbg` (P, B, SC, CHAP, JOBS, BOSS, CAST, startChapter, startJob, startPit, toHub, gainXP, save, spawn, win, kill, ...).
 
 ## 10. Rules of thumb for changes

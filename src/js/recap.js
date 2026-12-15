@@ -1,0 +1,217 @@
+/* MEASURED — "The story so far". A short recap that shows when you tap Continue on the title screen
+   (and from the Notebook, any time). Lives on its own: it talks to engine.js only through ASC.eng and one
+   hook, ASC.hk.cont(go). Text is simple and casual. {N} is the player's name.
+   Off for test bots with ?cx=off / localStorage['measured.cxoff']='1' / ASC.cx.off, like the cutscenes.
+   While it is up, <html data-cx="recap"> is set; Space, Enter or Escape (or the Carry on button) closes it.
+   Keep ACT and CH in step with the story files: one line per act, one per chapter (by chapter id). */
+(function(){
+'use strict';
+const ASC=window.ASC=window.ASC||{},HK=ASC.hk=ASC.hk||{};
+
+/* ---------- the words ---------- */
+const ACT={
+1:"{N} got measured at sixteen: E-minus, the lowest rank there is. Sewer work, forty a night, Mom sick, rent late. But the little spell kept growing, and nobody is supposed to grow. Bran found out the hard way, in Culvert Nine.",
+2:"Friday pit fights against the Tally, Isolde, who is growing too and trained {N} in a flooded quarry. Seams kept opening, then one ripped through the market. With Varga's help, {N} broke into the Registry's secret files: everyone's rank was frozen on purpose, to keep people drafted for the sea wall. Lieutenant Vasse made the arrest.",
+3:"A quiet trial sent {N} to the sea wall with the Fraud Company: Marrow, Teo, Hanne and Mosse, all rated lower than they are. Hanne proved that all the magic nobody was allowed to use drains into the seams. A huge tide was coming early, right where Lantern Row sits.",
+4:"Home, and no more hiding. Calloway gave a licence: for twelve hours anyone could cast. Two thousand people drained the flood together. The last of it waited at the bottom, wearing {N}'s face, and {N} went down alone and cast until it was empty. The papers still say E-minus. {N} kept them.",
+5:"Measuring Day, and the lamp in the Hall started to hum. Under the Collegium, the first lamp had been keeping a piece of everyone it ever measured, a little of {N} too. {N} cracked it, every lamp in the city broke, and the kept light went home.",
+6:"No more lamps, just plates and felt. Light from people who had died had nowhere to go: it pooled in wells, turned into fires and lost files. Mrs Fenn read names, and Quill gave every light a word, all night. Rule fourteen is gone. Nobody is a fraud for growing.",
+7:"The sea wall started going grey. Its oldest stone told the truth: after Saltmere drowned, this city fed its wall from everyone, in secret. At the lowest tide {N} walked into drowned Saltmere, beat Hollin Senn at Lamp Zero, and bought one winter. Then the city had to choose. And far out at sea: another wall, with lights.",
+8:"The Giving Table: a pinch of light, given on purpose. Leaflets, a fire, and a vote won six to five. The far wall signalled about Dad: WE SAW YOUR MAN. The whole town read Saltmere's 2,011 names, and the drowned went into the wall. Then: WE ARE COMING TO TALK.",
+9:"A ship from the First Shore, where people are Weighed gold, brass, tin or iron. Dad was alive there, weighed iron. Envoy Rhee wanted a share of the wall's light, and his mate Corvo tried to take it by force. {N} stopped him, got invited across the sea, and sailed.",
+10:"Calder: black cliffs and chains into the sea. {N} found Dad on Iron Row, climbed the Nine Scales, lost to Seren Gald, then beat her. At the top Magistra Orrel told the truth: all light comes from the Deep, Calder is draining it dry, and she plans to hold it all herself. Dad went free.",
+11:"Down Shaft Forty with Dad, to the glass floor over the Deep. It knew {N}. Marrow held step 912 so everyone else got out, and never came home. Iron Row dropped their weights, Seren stood with them, and six ships brought two thousand iron people home. Orrel's fleet followed.",
+12:"Home: Mom and Dad together again, two thousand guests on the Row, and the Levy's brass lamps back on the wall. Grell finally broke his own lamp. Then forty ships came over the horizon.",
+13:"The siege. The Saltmere dead stood up out of the wall and held on. Penhallow held the falling gate until the street was empty, and let go. Pia flashed THE ROW IS FREE all night, and the iron crews turned on their own fleet. Truce. But Orrel was never on the ships.",
+14:"Orrel Weighed {N} and took almost everything: one slow mote, like the first day. So {N} started over, sewers and quarry and all. New rule: show everyone. When the Deep hit the wall, the whole city gave {N} a spark, and {N} beat the stolen light on Orrel's black ship.",
+15:"Back to Calder. Forty thousand people on Iron Row each gave {N} a spark. Down to the opened Deep, where Dad broke his leg and stayed as a lamp. {N} used Undertow, the very first trick, with forty thousand sparks, and pulled the stolen light out of Orrel. Then the dying Deep poured into {N}.",
+16:"Holding the whole Deep, like the sea in a cup. The Hollow came up every shaft. At midnight both shores gave one spark each, on purpose. At the bottom, the Empty Scale. {N} broke it, gave everything back, and kept one spark. Two years later, a white ship came asking for {N}."
+};
+const CH={
+c1:"{N} got measured at sixteen: E-minus, the lowest rank there is. One slow little shot that stings like a wasp. The only job going was the sewers, forty coins a night, and the rent was already late.",
+c2:"Weeks of sewer slime with Bran, a partner who eats raw onions. Then the spell started doing things it shouldn't: two shots, then a ball of light that pulls everything in and bursts. {N} called it Undertow and told nobody.",
+c3:"{N} guarded Ama's medicine cart from thieves and one very big dog, and kept the power small. Ama noticed anyway. Mom got her medicine. Then a job came up with double pay: Culvert Nine.",
+c4:"Culvert Nine hid a seam, a crack where monsters come out. A giant wax thing broke Bran's knee, and {N} had to use everything. Bran saw it all. He kept quiet, and took 70% of the pay from then on.",
+c5:"Inspector Varga came about the dead monster. She counted 63 shots in it and read {N}'s papers with her bare hand. They were honest. That seemed to scare her more than a lie would have.",
+c6:"Rent went up and Mom couldn't work. Wex knew a place where nobody asks for papers: the Tannery Pit. They named {N} Mote. Two wins paid the rent, and the spell learned to aim by itself and fire a beam.",
+c7:"Friday fights. The champion, Isolde, called the Tally, counts every cast out loud. Her papers say C, but she is growing too, the first person {N} has met who is. Her orders: Sunday, the quarry. Bring dry socks.",
+c8:"Night training in a flooded quarry with Isolde and her stopwatch. Five shots at once now, and a ring of shots that guards {N}'s head. Her rules: no papers, stop at her number, it grows when it's hard, show no one.",
+c9:"Registry soldiers needed guides to close a seam under Saltgate. Lieutenant Vasse saw {N} aim, wrote it down, and left a gap in his report. Seams used to open four times a year. Now it's four a month.",
+c10:"Market day. {N} was buying Pia a coat for her test when a seam ripped open in the middle of the market, and a monster made of crates climbed out. Odile got everyone out. Varga saw everything.",
+c11:"Varga came with her own tea and one question: were you tested honestly? Yes. She showed {N} an old testing room under the Registry. Everyone used to be re-tested every year, and ranks went up. Then it stopped.",
+c12:"{N}, Isolde and Varga broke into the Registry's secret files. Eighty years ago they froze everyone's rank on purpose, to keep drafting people for the sea wall. Lieutenant Vasse caught {N}, and made the arrest himself.",
+c13:"The trial took 47 minutes. Varga said {N}'s papers were real, and that was the whole case. Calloway, who runs the Registry, agreed, and signed a transfer to the sea wall. Pia's test was put on hold.",
+c14:"The Breakwater: 206 people whose papers say D or E, and a storm coming in. {N} joined the Fraud Company: Marrow, Teo, Hanne and Mosse, all rated lower than they really are. The shots grew into lances.",
+c15:"A Warden team was lost in the Gallow seam, and the Registry decided not to save them. The Fraud Company went in anyway, with Lieutenant Corin Vasse on {N}'s rope, and brought three people out.",
+c16:"Hanne proved it with nine years of records: all the magic nobody was allowed to use drains down into the seams. The big tide is coming early. And {N} learned to let everything go at once.",
+c17:"Corin asked {N} to spar and hold nothing back. He got everything. His report went out on the mail boat, honest this time. He says he's not a lock anymore.",
+c18:"Mail day on the wall. Pia tested E and is copying {N}'s moves behind the laundry. The tide is six days out, and Lantern Row sits right in the basin. {N} still hadn't told Pia the truth.",
+c19:"Home by coal barge, in the fog. Mom saw {N} cast in the yard, and remembered lamp sparks from when {N} was a baby. Odile had a list of everyone on the Row who can't walk fast. A long list.",
+c20:"Sixty secret pit fighters came up out of the tannery. {N} cast in the market in front of everyone, and nobody could tell. Mom fixed {N}'s collar and said those sparks were {N}'s own.",
+c21:"{N} climbed to the ninth floor to see Calloway, who keeps fire numbers in a drawer. She gave a licence: for twelve hours, anyone may cast, any rank.",
+c22:"Two thousand people on the Row cast at once and drained most of the basin. Wex found a blue flame. The last fifth sank to the bottom, waiting for whoever casts most. {N} went down alone.",
+c23:"At the bottom waited a thing with {N}'s own face. It knew the magic and nothing else, and read {N}'s notebook out loud. {N} cast until it was empty. Bran said {N} came up looking thin.",
+c24:"A week later the Row was drying out. Varga had copied records, and Calloway wanted a word. {N}'s papers still say E-minus. {N} kept them. And Pia's sparks are growing.",
+c25:"Spring Measuring Day. Wex tested D and ran down the steps. But the lamp in the Hall had started to hum, and a crack under it ran uphill to the Collegium. A professor there wanted Pia.",
+c26:"At the Collegium, eleven researchers get measured every Monday, and nobody has left in nine years. Tuck the porter knew another way in: Sewer Five, where an old form was never signed.",
+c27:"Under the Collegium sat the first lamp. It keeps a bit of everyone it measures, and a wasp-sized piece of {N} was in there. {N} cracked it. It stopped humming.",
+c28:"Every lamp in the city cracked at once, and what they had kept went home. The researchers moved into Isolde's yard. Pia gave back a spark that wasn't hers.",
+c29:"No more lamps. Quill measures people at an old table with plates and felt, and almost everyone asks to be read lower. Something under the Hall still wanted to be heard.",
+c30:"Not all the kept light went home. The bits of people who had died pooled in the old wells under the Row, then drifted down to the river.",
+c31:"Commander Penhallow walked {N} along the Saltgate. He needs nineteen hundred people on the wall and trusts twelve hundred. Something in the sea keeps hitting it.",
+c32:"Lost lights turn into heat. One took over a chimney on Coal Street, a fire that thought it was a person. Wex talked it down, and Pia gave back a spark that was somebody's grandad.",
+c33:"The lost lights came up into the Registry files, each one wanting its own record. Mrs Fenn read them their names, one by one, and they left. Nine thousand drawers to go.",
+c34:"The wall list went up and nineteen hundred and four people came. The wall held through its first storm, and nobody drowned. But there were lights out at sea, waiting.",
+c35:"Every light the sea had sent back in two hundred years sat in one room under the Breakwater. You can't fight a room. {N} went for help while Corin held the stairs.",
+c36:"Quill gave every light a proper word, all night, with half the Row helping. Rule fourteen is gone. Anyone can be measured again, any year, and nobody is a fraud for growing.",
+c37:"Winter. A mile of the sea wall turned grey, hit once an hour. Mosse says the wall is a lamp lying down, running out of oil. The hits started when the lamps broke.",
+c38:"Varga touched the city's oldest stone. It said: feed the wall every week, from everyone, and tell nobody. Before this city there was Saltmere. People stopped giving there, and two thousand drowned.",
+c39:"A storm broke the grey mile. Mosse gave everything to close the gap, and now his hands are just hands. Councillor Grell wants the lamps back, by law. 'Nobody will feel it.'",
+c40:"All of Hanne's lines cross a mile out to sea. Under the water lies Saltmere, with a gold light still on. Pim had a barge. Pia hid on it.",
+c41:"At the lowest tide in eighteen years, {N} walked into drowned Saltmere. Lantern Row is a copy of it. Hollin Senn, the first Registrar, was still there, holding Lamp Zero. {N} beat him, and the lamp woke up.",
+c42:"They knocked Lamp Zero back to sleep. Senn can hold it one more winter, then the city must choose: feed the wall by choice, or by law. Far out at sea stood another wall, with lights on it.",
+c43:"Quill opened the Giving Table: blue felt, a book, a pinch of light given on purpose, and a thank you. About three hundred came on day one. The wall needs four thousand a week.",
+c44:"Grey leaflets everywhere: CHOICE DROWNED SALTMERE. Jory Daws burned the Giving Table, and the burnt names became a fire that thought it was a person. Wex talked it to the wall. Mom gave at the table anyway.",
+c45:"The far wall blinked in Saltmere's old boat code. Mom opened Dad's tin. He was the Saltgate lamp-man who rowed out fourteen years ago 'just to look'. The far wall said: WE SAW YOUR MAN.",
+c46:"The council voted six to five: no Levy, and the Giving Table stays. But if givers fall short two weeks running, the Levy starts by itself. Then Lamp Zero sent the sea up Court Street.",
+c47:"Teo worked it out: Lamp Zero isn't hungry, it's full. Two thousand drowned people of Saltmere are in there, trying to reach a town that moved away and forgot them.",
+c48:"The whole town read 2,011 names in the drowned streets. The Saltmere lights went into the wall, and the grey mile turned warm. Senn's name was last. He said Present. Then the far wall: WE ARE COMING TO TALK. VEY.",
+c49:"A ship came from the First Shore, grey sails with a brass weight painted on them. Envoy Rhee and Lio, his interpreter, were looking for the Vey family. Dad is alive, in a city called Calder.",
+c50:"On the First Shore everyone is Weighed: gold, brass, tin or iron. Dad weighed iron. Rhee wants a tenth of Saltmere's light in exchange for Dad. {N} beat Thane Ossery, who hadn't lost in eleven years.",
+c51:"Lio brought Dad's drawing of {N} asleep. 'Mine. Left behind.' {N} snuck onto the grey ship and found the Taker, a machine that pulls light out of anyone.",
+c52:"Rhee came with a choice: talk or take. His wall is failing too. His first mate, Corvo, ran the Taker on his own, and its chains bit the wall. {N} beat Corvo.",
+c53:"Their law: cross uninvited and you stay forever. But someone invited can ask the Magistra in person. Rhee invited {N}. On the last night, everyone came to the laundry door to say goodbye.",
+c54:"{N} sailed. Mom didn't wave. Over the Deep, old and hurting light shone under the sea, and a Deepling looked at {N} like it knew {N}. Then Calder: a black city carved into the cliffs.",
+c55:"In Calder you get Weighed on the dock with the whole city watching. When {N} stepped on the scale, the chains shook and something under the sea woke up. Seren Gald, the Magistra's ward, wants a fight.",
+c56:"Iron Row is the bottom of Calder: chains into the sea, and machines that run on iron people's light. {N} found Dad there, grey in his hair, with drawings of {N} at four on every wall.",
+c57:"Magistra Orrel is kind and calm. The old law says: climb the Nine Scales and you may ask for one thing. {N} cleared scales one to three, with Iron Row cheering.",
+c58:"Scale Four was a fight against what they wrote about {N} long ago: E-minus. Scale Six was Seren Gald, and she won. 'Come back when you're heavier.'",
+c59:"Dad told the story: when {N} was a baby he brought home a spark from the leaking wall stone, and {N} grabbed it. Sabe trained {N} on the chain ledges. Seren came down to Iron Row and heard people sing.",
+c60:"{N} came back to the scales. Scale Seven: put in what you can't live without. Scale Eight: Seren again, no holding back. {N} won, and she laughed.",
+c61:"At the ninth scale, the truth. All light comes from the Deep and goes back when you die. Calder drinks it, and it's dying. Orrel plans to hold all of it herself. Dad is free.",
+c62:"The Deep pulled the ship back, and chains snapped all over Iron Row. Orrel is drinking harder than ever. {N} and Dad set off for Shaft Forty.",
+c63:"Two thousand steps down Shaft Forty, with Dad lighting every lamp. The deeper they went, the brighter they got. The Lampless, every drained iron worker stuck together, finally went home.",
+c64:"{N} touched the Deep through the glass floor. Everyone borrows a little light, grows it and gives it back. It knew {N}: the spark that laughed. {N} broke the First Drinker pipe.",
+c65:"Orrel's brass guards came down the shaft. At step 912, only one person could hold the stair. Marrow did. She said it was maths.",
+c66:"Iron Row dropped their weights, a thousand at once. Seren turned her back on the Gilded Guard and stood with them. Rhee has six ships with room for two thousand. Sabe stays.",
+c67:"Six ships, two thousand iron people. Seren stayed to guard the Row. {N} broke the harbour chain, and behind them shone forty thousand lamps.",
+c68:"A goodbye for Marrow at sea. Her last page: 'Five. All out. Good.' Orrel's fleet is coming. And at home, the wall has brass Measuring lamps on it again. The Levy has started.",
+c69:"Home. Mom hit Dad on the arm and didn't let go. Grell's new lamps tried to drain the iron refugees, so {N} broke the big one. The fleet is four days out.",
+c70:"Odile put up two thousand guests, rent free. Some people whispered. Then a seam opened in the market, the first in two years, and the iron kids helped get everyone out.",
+c71:"Four thousand givers in one day, half of them iron. Grell turned his lamps off, Orrel's agent the Weigher turned them back on, and Grell smashed his own lamp with a hammer.",
+c72:"One quiet evening: dinner on Canal Street, Bran liking Dad, a friendly fight with Isolde in the old pit. At midnight Penhallow swung the lamp. Ships.",
+c73:"Orrel's scouts laid chains in the shallows to bite the wall, and the iron people pulled every one of them up. Forty ships, eight thousand fighters. Penhallow will hold the main gate.",
+c74:"Rhee rowed out under a white flag, and they fired on him. {N} stopped the Ram at the gate, and day one held. Then forty Takers came over the sides.",
+c75:"Day two. The Saltmere dead stood up out of the wall and held on. {N} broke Taker Prime on a barge under the wall. Thirty-nine to go.",
+c76:"Day three. Boarding towers dropped bridges onto the wall, and Daws and the net-menders fished boarders off the roofs. {N} brought down a living siege tower.",
+c77:"Day four. Admiral Vask rammed the gate, and {N} beat him on the broken stones. Penhallow held both halves of the falling gate until the street was empty. Then he let go.",
+c78:"Penhallow's little book had one last line: 'Didn't have to do the maths. Wonderful.' Dad told {N} the fleet's rowers are iron, forced to sail, and they don't know the Row is free.",
+c79:"Corin's hands were done, so Pia flashed the boat code from the tower and didn't stop: THE ROW IS FREE. COME HOME. {N} beat the Gold Hunters, and six ships lowered their sails.",
+c80:"The fleet turned on itself. Rhee took his old ship back with one arm. Twenty-six ships gave up, and Admiral Vask ended up tied to a coil of rope.",
+c81:"A truce: no Takers, no chains, and whoever wants to stay can stay. The whole city held up a spark for Penhallow. Corin is Commander now. But Orrel was never on the fleet. She's sitting on the yard step.",
+c82:"Orrel asked {N} to hold the Deep's light with her. {N} said no. So she Weighed {N} and took almost everything: one slow mote, like the first day. Then she left on a black ship.",
+c83:"Bran kicked the door in: sewer job, forty a night. Eleven shots for the first slime, same as day one. Then Culvert Nine and the wax monster, again. Two motes now. It grows when it's hard.",
+c84:"A seam opened on Coal Street, and Pia led twelve iron kids into it. Seren's letter came: Orrel is opening the Deep. 'Bring the boy, even if he's empty. Especially if.'",
+c85:"Back at the quarry with Isolde. New rule four: show everyone. {N} can't hit hard yet, but can help other people hit. 'That's a captain.' Three motes now, and Dad is coming to Calder.",
+c86:"The Deep hit the wall from a hundred miles away, and every seam opened at once. Mom put a little spark in {N}'s hand. Then Pia, then Dad, then everyone. Given, not taken.",
+c87:"On Orrel's black ship, {N} fought their own stolen light, shaped like {N}. It knew every move, but not the sparks people gave. Calder has gone dark. Iron Row's lamps are still lit.",
+c88:"Iron Row is a fortress now. Seren cut her own hair with a sword. With Seren and Sabe, {N} held the top of Shaft Forty, and the last of Orrel's gold broke.",
+c89:"Sabe asked Iron Row: who here has ever been asked? Nobody had. So she asked. Forty thousand people each gave {N} a spark, all night. And Orrel is emptying the Deep into herself.",
+c90:"Ships came from home. Quill set up a Giving Table on Iron Row, and the line went round the cliff. The Gold Council came down to take the Row back, and lost.",
+c91:"Down Shaft Forty again. Marrow's light is still pressed into the rock at step 912. {N} beat the Stair Wyrm there. Hanne says the Deep has one day left.",
+c92:"The glass floor is smashed, and Orrel floats in a waterfall of light, filling up. 'Asking doesn't scale.' {N} beat her once, and she dropped into the Deep. The backlash broke Dad's leg.",
+c93:"Dad stayed at the edge as a lamp, where everyone can see him. {N} held the lamp line against the Dark Tide, then went down under the waterfall. Look up, see Dad. That's the way home.",
+c94:"Under the waterfall, Orrel was drinking the Deep. {N} used Undertow, the very first trick from the sewer, with forty thousand sparks, and pulled out every pinch she took. Then the dying Deep poured into {N}.",
+c95:"The whole Deep in one pair of hands, like the sea in a cup. Seren carried Orrel out. {N} beat the Hollow, the empty thing taking leaves behind. Let go and the Deep dies. Hold on and {N} burns out.",
+c96:"The Hollow came up all forty shafts at once. Corin can't hold a sword, so he shouted orders. {N} beat the Hollow Maw. In Sabe's kitchen, Orrel: 'I was the only one willing to burn.' 'Or everyone. A little.'",
+c97:"Orrel was born on Iron Row, weighed tin at six, then weighed again as gold and taken up the steps. She wanted no child to be weighed wrong ever again. It was the same mistake, only bigger.",
+c98:"Dad's idea: light goes faster than boats. Lamp to lamp across the whole sea: 'Midnight. One spark. If you want to.' At midnight both shores gave at once. {N} isn't the cup. {N} is the door.",
+c99:"{N} fell to the bottom of the Deep on a tide of sparks, and Seren jumped too. The Hollow became a scale with both pans empty. {N} broke it, gave everything back, and kept one spark. It laughed.",
+c100:"Two years later. Lamps on the wall, and Dad lights them twice. Pia got measured and won't say what it says. Then a white ship: the Assessors. 'We'll be back to check your work.' They're asking for {N}."
+};
+
+/* ---------- helpers ---------- */
+const E=()=>ASC.eng||{};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const fill=s=>{try{const f=E().fillN;return f?f(s):String(s).split('{N}').join('Ren')}catch(e){return String(s)}};
+const sfx=n=>{try{E().au.sfx(n)}catch(e){}};
+const KOFF='measured.recapOff';
+function botOff(){try{if(ASC.cx&&ASC.cx.off)return true;if(/[?&]cx=off\b/.test(location.search))return true;if(localStorage.getItem('measured.cxoff')==='1')return true}catch(e){}return false}
+function userOff(){try{return localStorage.getItem(KOFF)==='1'}catch(e){return false}}
+function setUserOff(v){try{if(v)localStorage.setItem(KOFF,'1');else localStorage.removeItem(KOFF)}catch(e){}}
+const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
+function firstBg(c){let bg=null;(function walk(st){for(const s of st||[]){if(bg)return;if(s&&!Array.isArray(s)&&typeof s==='object'){if(s.bg){bg=s.bg;return}if(s.then)walk(s.then)}}})(c&&c.steps);return bg||'title'}
+function actParts(n){const a=(E().ACTS||[])[n]||'';const p=a.split(' · ');return{num:(p[0]||'').replace(/^Act\s*/,''),name:p[1]||''}}
+
+/* what the player has seen */
+function state(){const e=E(),P=e.P,C=e.CHAP||[];if(!P||!C.length)return null;
+  const done=Math.max(0,Math.min(P.ch|0,C.length)),mid=!!(P.cp&&P.cp.ch===P.ch&&P.cp.pc>0&&done<C.length);
+  const next=done<C.length?C[done]:null,here=next||C[C.length-1];
+  return{P,C,done,mid,next,here,act:here.act|0}}
+
+/* ---------- the screen ---------- */
+let root=null,bgc=null,curGo=null,from='';
+function build(){if(root)return root;
+  root=document.createElement('div');root.id='rcp';root.className='hide';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','The story so far');
+  root.innerHTML='<canvas class="rcBg" aria-hidden="true"></canvas><div class="rcShade" aria-hidden="true"></div><div class="rcMotes" aria-hidden="true"></div>'+
+    '<div class="rcWrap"><header class="rcHead"></header><section class="rcCard"><div class="rcScroll"></div><div class="rcFoot"><button class="btn p" id="rcGo">Carry on</button><button class="rcOff" id="rcOff"></button></div></section></div>';
+  document.body.appendChild(root);bgc=root.querySelector('.rcBg');
+  {const m=root.querySelector('.rcMotes');let h='';for(let i=0;i<14;i++){const x=(i*37+11)%100,d=(i*1.7)%9,s=7+(i*13)%8,z=2+(i*7)%4;h+=`<i style="left:${x}%;animation-delay:-${d.toFixed(1)}s;animation-duration:${s}s;width:${z}px;height:${z}px"></i>`}m.innerHTML=h}
+  root.querySelector('#rcGo').addEventListener('click',e=>{e.stopPropagation();close()});
+  root.querySelector('#rcOff').addEventListener('click',e=>{e.stopPropagation();setUserOff(!userOff());offLabel();sfx('ui')});
+  root.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rcMore');if(!b)return;sfx('page');root.querySelectorAll('.rcOld').forEach(x=>x.classList.remove('hide'));b.remove()});
+  addEventListener('keydown',e=>{if(!isOpen())return;if(e.key===' '||e.key==='Enter'||e.key==='Escape'){if(e.target&&e.target.closest&&e.target.closest('.rcMore,#rcOff')&&e.key!=='Escape')return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)close()}},true);
+  let rt=0;addEventListener('resize',()=>{if(!isOpen())return;clearTimeout(rt);rt=setTimeout(paint,160)});
+  return root}
+function offLabel(){const b=root&&root.querySelector('#rcOff');if(!b)return;b.classList.toggle('hide',from!=='cont'&&!userOff());b.textContent=userOff()?'Show this again when I continue':'Don’t show this when I continue'}
+const isOpen=()=>!!(root&&!root.classList.contains('hide'));
+
+let paintBg='';
+function paint(){if(!bgc)return;const dpr=Math.min(1.5,window.devicePixelRatio||1),w=innerWidth*1.12,h=innerHeight*1.12;
+  bgc.width=Math.max(1,Math.round(w*dpr));bgc.height=Math.max(1,Math.round(h*dpr));const x=bgc.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  try{const a=E().art||ASC.art;if(a&&a.bg)a.bg(paintBg||'title',x,w,h,3,{});else{x.fillStyle='#14161b';x.fillRect(0,0,w,h)}}catch(e){x.fillStyle='#14161b';x.fillRect(0,0,w,h)}}
+
+function html(s){const{P,C,done,mid,next,act}=s;let out='';
+  // acts finished before the act of the oldest "last time" chapter
+  const first=Math.max(0,done-3),shownAct=done?C[first].act|0:act;
+  const doneActs=[];for(let a=1;a<shownAct;a++){if(ACT[a])doneActs.push(a)}
+  if(doneActs.length){out+='<div class="rcSec">Before that</div>';
+    doneActs.forEach((a,i)=>{const ap=actParts(a),old=i<doneActs.length-1;out+=`<div class="rcAct${old?' rcOld hide':''}"><div class="rcAh"><span>Act ${esc(ap.num)}</span>${esc(ap.name)}</div><p>${esc(fill(ACT[a]))}</p></div>`});
+    if(doneActs.length>1)out+=`<button class="rcMore">The whole story · ${doneActs.length} acts</button>`}
+  if(done){out+='<div class="rcSec">Last time</div><ol class="rcLine">';
+    for(let i=first;i<done;i++){const c=C[i],t=CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
+      out+=`<li class="rcCh${i===done-1?' rcNew':''}"><div class="rcCt"><b>Chapter ${chNum(c)}</b>${esc(fill(c.title))}</div><p>${esc(fill(t||c.blurb||''))}</p>${nb?`<div class="rcNb">${esc(fill(nb))}</div>`:''}</li>`}
+    out+='</ol>'}
+  if(next){out+=`<div class="rcSec">${mid?'You stopped in the middle of':'Up next'}</div><div class="rcNext"><div class="rcCt"><b>Chapter ${chNum(next)}</b>${esc(fill(next.title))}</div><p>${esc(fill(mid?'Pick it up from where you left off.':(next.blurb||'')))}</p></div>`}
+  else out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part One</b>is done</div><p>Part Two is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
+  return out}
+function head(s){const ap=actParts(s.act),n=s.next?chNum(s.next):s.C.length;
+  return `<div class="rcStamp">The story so far</div><div class="rcA">Act</div><div class="rcN">${esc(ap.num)}</div><div class="rcRule"><i></i></div><div class="rcName">${esc(ap.name)}</div><div class="rcSub">Part One · ${s.next?'Chapter '+n+' of '+s.C.length:'All '+s.C.length+' chapters done'}</div>`}
+
+/* show(go, opts): go runs when the player taps Carry on. Returns false if there is nothing to show. */
+function show(go,opts){opts=opts||{};const s=state();if(!s||(!s.done&&!s.mid&&!opts.any))return false;
+  build();from=opts.from||'';curGo=go||null;paintBg=firstBg(s.done&&!s.next?s.C[s.done-1]:s.here);
+  root.querySelector('.rcHead').innerHTML=head(s);const sc=root.querySelector('.rcScroll');sc.innerHTML=html(s);offLabel();
+  root.querySelector('#rcGo').textContent=opts.from==='note'?'Close':'Carry on';
+  root.classList.remove('hide','out');root.classList.remove('in');void root.offsetWidth;root.classList.add('in');
+  document.documentElement.setAttribute('data-cx','recap');paint();sfx('page');
+  // land on "Last time": the newest chapter near the bottom of view, with the act story above it to scroll back to
+  requestAnimationFrame(()=>{const n=sc.querySelector('.rcNew')||sc.querySelector('.rcNext');sc.scrollTop=n?Math.max(0,n.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-14):0;
+    const b=root.querySelector('#rcGo');try{b.focus({preventScroll:true})}catch(e){}});
+  return true}
+function close(){if(!isOpen()||root.classList.contains('out'))return;sfx('select');root.classList.add('out');
+  const go=curGo;curGo=null;setTimeout(()=>{root.classList.add('hide');root.classList.remove('out','in');if(bgc){bgc.width=bgc.height=1}
+    if(document.documentElement.getAttribute('data-cx')==='recap')document.documentElement.removeAttribute('data-cx');if(go)try{go()}catch(e){console.warn('recap',e)}},260)}
+
+/* Continue on the title screen */
+HK.cont=go=>{if(botOff()||userOff())return false;return show(go,{from:'cont'})};
+
+/* a button in the Notebook, so the recap is there any time */
+function nbButton(){const t=document.getElementById('shT'),b=document.getElementById('shB');if(!t||!b||t.textContent!=='Notebook'||b.querySelector('#rcNb'))return;
+  const s=state();if(!s||!s.done)return;const btn=document.createElement('button');btn.id='rcNb';btn.className='btn';btn.textContent='The story so far';
+  btn.addEventListener('click',()=>{sfx('ui');show(null,{from:'note',any:true})});const p=b.querySelector('#nbWatch');if(p)p.after(btn);else b.prepend(btn)}
+function watch(){const sh=document.getElementById('sheet');if(!sh){setTimeout(watch,300);return}new MutationObserver(nbButton).observe(sh,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();
+
+ASC.recap={ACT,CH,show,close,isOpen,get off(){return userOff()},set off(v){setUserOff(!!v)}};
+})();

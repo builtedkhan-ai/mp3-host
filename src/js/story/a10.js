@@ -157,7 +157,85 @@
 "title": "Pulled Back"
 },
 {
-"bg": "docks"
+"music": "story"
+},
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"nar",
+"The ship pulls away from Calder in the dark. Dad stands at the rail with both hands on it. He doesn't look back at the cliff. He looks forward, at the open sea, the way you'd look at a door you thought was locked."
+],
+[
+"a8_aran",
+"Fourteen years, I could see the sea every day. From the bottom of the cliff. I never once looked at it. If you look at it, you start thinking about the other side."
+],
+[
+"a8_aran",
+"Now look at it. It's enormous. I'd forgotten it was enormous."
+],
+{
+"choice": [
+{
+"t": "Stand next to him. Say nothing.",
+"note": "You stood next to Dad at the rail and said nothing. After a while he put his arm round you.",
+"steps": [
+[
+"nar",
+"{N} leans on the rail next to him. They don't say anything. The ship creaks. The wind is cold. After a long time, Dad puts one arm round {N}'s shoulders, carefully, like he's not sure he's allowed."
+],
+[
+"nar",
+"He's allowed."
+]
+],
+"add": {
+"a8_family": 1
+}
+},
+{
+"t": "\"What did you miss most?\"",
+"note": "You asked Dad what he missed most. The answer was the smell of the laundry on a Tuesday.",
+"steps": [
+[
+"me",
+"What did you miss most? Of home?"
+],
+[
+"a8_aran",
+"...The laundry. On a Tuesday. When the big copper's going and the steam comes out the door into the street. It smells like soap and coal and your mother being cross about something."
+],
+[
+"a8_aran",
+"I used to stand at the bottom of the cliff and try to remember it. Some years I could. Some years I couldn't. Those were bad years."
+]
+],
+"add": {
+"a8_family": 1
+}
+},
+{
+"t": "\"Mom's going to shout at you.\"",
+"note": "You warned Dad that Mom is going to shout. He said he's been looking forward to it for fourteen years.",
+"steps": [
+[
+"me",
+"Mom's going to shout at you. A lot."
+],
+[
+"a8_aran",
+"I know. I've been looking forward to it for fourteen years. I've practised what I'll say back. I won't say any of it. She'll win. She always won."
+]
+],
+"add": {
+"a8_family": 1
+}
+}
+]
+},
+{
+"bg": "ironship"
 },
 {
 "music": "tense"
@@ -174,6 +252,61 @@
 "nar",
 "The water goes the wrong way. Back toward the cliff. The ship turns around by itself, like a leaf in a drain."
 ],
+[
+"nar",
+"Every rope on the ship goes tight at once. The sails go flat. Under the hull, the sea hisses like a kettle.",
+"shake"
+],
+[
+"nar",
+"Things come up the sides of the ship. Not climbing. Flowing. Light-eels, dozens of them, pulled up out of the water by the wrong-way current, thrashing on the deck, blind and frightened and biting anything warm."
+],
+{
+"music": "battle"
+},
+{
+"battle": {
+"id": "c62b0",
+"name": "Wrong-Way Water",
+"area": "ironship",
+"tier": 34,
+"mission": "survive",
+"waves": [
+[
+[
+"deepeel",
+20
+],
+[
+"bat",
+12
+]
+],
+[
+[
+"deepeel",
+18
+],
+[
+"lampless",
+8
+]
+],
+[
+[
+"deepeel",
+22
+]
+]
+],
+"ally": "a8_lio",
+"time": 55,
+"tip": "The sea is running backwards and throwing light-eels onto the deck. Survive until the ship stops turning!"
+}
+},
+{
+"music": "tense"
+},
 [
 "a8_lio",
 "The Deep is pulling. Everything. Toward the chains."
@@ -201,7 +334,7 @@
 "battle": {
 "id": "c62b1",
 "name": "Snapping Chains",
-"area": "mine",
+"area": "ironrow",
 "tier": 34,
 "mission": "protect",
 "waves": [
@@ -227,7 +360,7 @@
 ],
 [
 [
-"knight",
+"goldguard",
 10
 ],
 [
@@ -248,7 +381,7 @@
 "battle": {
 "id": "c62b2",
 "name": "The Snapline",
-"area": "mine",
+"area": "ironrow",
 "tier": 34,
 "mission": "boss",
 "waves": [
@@ -305,8 +438,157 @@
 ],
 [
 "nar",
+"All night, the Row carries its hurt up from the ledges. {N} carries too. A man with a broken leg. A woman who won't stop saying the name of her chain, the Twelfth, the Twelfth, like it's a person. A boy with no shoes who isn't hurt at all, just lost, and holds {N}'s sleeve until his mother finds him."
+],
+[
+"nar",
+"Dad sets up in a doorway with lamp oil and clean rags. He cleans cuts the same way he cleans glass: slowly, carefully, talking the whole time about nothing. The weather. The price of bread. A dog he knew once. People stop shaking when he talks to them. {N} watches him do it for an hour."
+],
+[
+"think",
+"That's where I get it. The talking while you fix things. I thought it was Mom. It's both of them."
+],
+{
+"L": "me",
+"R": "a9_sabe"
+},
+[
+"nar",
+"Near dawn, Sabe and Dad stand in the doorway arguing in low voices. {N} hears only bits."
+],
+[
+"a9_sabe",
+"...two thousand steps, Aran, with a boy who's only just got you back..."
+],
+[
+"a8_aran",
+"...fourteen years on that stair, Sabe, and I never once went to the bottom because I was scared. I'm done being scared of the bottom of things."
+],
+[
+"nar",
+"Sabe looks at him for a long time. Then she goes and gets her map."
+],
+{
+"bg": "ironrow"
+},
+{
+"L": "me",
+"R": "a10_seren"
+},
+[
+"nar",
+"Later, when the Row is quiet, Seren comes down the steps again in her dark cloak. She sits on a crate next to {N} and doesn't say hello."
+],
+[
+"a10_seren",
+"The Gold Council met all night. Half of them want to send the Guard down to make the Row wind again. The other half want to send the Guard down to arrest you. Nobody wants to stop drinking from the Deep."
+],
+[
+"a10_seren",
+"And the Magistra hasn't said a word. Not one. She's sitting at the window on Nine, looking down. She hasn't moved since you left."
+],
+[
+"me",
+"What do you think she's doing?"
+],
+[
+"a10_seren",
+"I think she's waiting. She's very good at it. I used to think it was patience. Now I think it's something else."
+],
+[
+"nar",
 "Rhee stays up top. He's going to get as many iron people onto ships as he can. It's the first order he's given himself in twenty years."
 ],
+{
+"bg": "ironrow"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "a8_rhee"
+},
+[
+"nar",
+"Before he goes, Rhee finds {N} by the broken wheel of the Ninth Chain. His good coat is torn. There's iron dust on his face. He looks better than he's ever looked."
+],
+[
+"a8_rhee",
+"I went home. Up the cliff. To get my family onto a ship. My wife was already packing. Mira had packed for herself. A bag with a toy, a jumper, and a wooden weight that says SALTGATE."
+],
+{
+"if": "a9_rhee_friend",
+"then": [
+[
+"a8_rhee",
+"I'm going to need you to keep telling me the truth, Mr Vey. I've started to need it. Like coffee."
+]
+],
+"else": [
+[
+"a8_rhee",
+"I don't know what I am now. But I know what I'm going to do. That's a start."
+]
+]
+},
+[
+"a8_rhee",
+"Six ships in the harbour belong to the Envoy's office. That's me. I'm going to fill them. With iron. The Council will call it theft. Let them."
+],
+{
+"choice": [
+{
+"t": "\"Take your family first.\"",
+"note": "You told Rhee to put his own family on the first ship. He said he would, and then he didn't.",
+"steps": [
+[
+"me",
+"Take your family first. Get them safe."
+],
+[
+"a8_rhee",
+"...I'll put them on the first ship. Of course."
+],
+[
+"nar",
+"Later, Lio will tell {N} that Rhee put his family on the LAST ship. The first five went to iron. His wife didn't argue. Mira said it was only fair."
+]
+],
+"add": {
+"rhee_trust": 1
+}
+},
+{
+"t": "\"Ask the Row who goes first.\"",
+"note": "You told Rhee to let the Row decide who boards. He went to find Sabe.",
+"steps": [
+[
+"me",
+"Don't decide who goes. Ask the Row. They know who needs it most."
+],
+[
+"nar",
+"Rhee opens his mouth to say something. Probably 'that's not how it's done.' Then he closes it again."
+],
+[
+"a8_rhee",
+"...Where would I find Sabe?"
+],
+[
+"me",
+"Follow the shouting."
+]
+],
+"set": {
+"a11_rowchose": 1
+},
+"add": {
+"rhee_trust": 1
+}
+}
+]
+},
 {
 "gain": {
 "gold": 1840,
@@ -334,7 +616,65 @@
 "title": "Shaft Forty"
 },
 {
-"bg": "seam"
+"bg": "room"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "marrow"
+},
+[
+"nar",
+"The night before Shaft Forty, they pack in Dad's room. Lamp oil. Rope. Bread. Hanne's notebook. Spare wicks. Dad packs lamps like other people pack socks, testing each one, holding it up to the light."
+],
+[
+"nar",
+"Marrow sits in the corner with Teo, showing him how to count landings. Out loud. Six. Six. Six. Teo moves his lips along with her."
+],
+[
+"marrow",
+"You count every time. Every landing. Even when you're tired. Especially when you're tired. Tired is when people go missing."
+],
+[
+"teo",
+"Why?"
+],
+[
+"marrow",
+"Because nobody counted me. On the Breakwater, when I was new. I fell asleep behind a crate on the night shift and they locked the gate and went home. Six hours in the cold. Nobody noticed I wasn't there."
+],
+[
+"marrow",
+"So now I count. Everyone. Every time. So nobody's ever behind a crate."
+],
+[
+"nar",
+"Teo thinks about that. Then he puts his big green hand on top of her head, very gently, like a hat."
+],
+[
+"teo",
+"Counted."
+],
+{
+"L": "me",
+"R": "a9_sabe"
+},
+[
+"nar",
+"Sabe comes in with a roll of paper. It's a map of Shaft Forty, drawn by hand, very old, with notes in five different handwritings."
+],
+[
+"a9_sabe",
+"Iron's been going down Forty for four hundred years to fix the chain. Each one added what they found. Here, 'loose step.' Here, 'don't look over.' Here, 'Ottile cried here, be nice to this step.'"
+],
+[
+"a9_sabe",
+"Nobody's ever been to the bottom. The last note, step one thousand nine hundred: 'warm. too bright. came back.'"
+],
+{
+"bg": "shaft"
 },
 {
 "music": "tense"
@@ -355,6 +695,65 @@
 "a8_aran",
 "Fourteen years. Two thousand steps. I know where every crack is."
 ],
+[
+"nar",
+"On the way down, Dad tells them about the lamps. Not all of them. Just the ones that matter."
+],
+[
+"a8_aran",
+"Step four hundred. That's where I sat the first winter and cried. Every night for a month. I cleaned that lamp very well. You clean very well when you're crying."
+],
+[
+"a8_aran",
+"Step one thousand. I scratched your names there. Look. Maren. Ren. Pia. Small, under the bracket, where the guards don't look."
+],
+[
+"nar",
+"{N} looks. They're there. Scratched into the rock with the tip of a knife. Pia's is the biggest. Dad must have gone over it a lot. He never saw her face."
+],
+{
+"choice": [
+{
+"t": "Scratch Dad's name next to them.",
+"note": "You scratched Dad's name next to yours on step one thousand. Now all four of you are there.",
+"steps": [
+[
+"nar",
+"{N} takes Dad's knife out of his pocket. Under the bracket, next to the other three, he scratches: ARAN."
+],
+[
+"a8_aran",
+"...That's not how you spell it."
+],
+[
+"me",
+"I know. I never learned. You weren't there."
+],
+[
+"nar",
+"Dad laughs. Then he takes the knife and fixes it. One letter. His hand shakes a little."
+]
+],
+"add": {
+"a8_family": 1
+}
+},
+{
+"t": "Ask which step he nearly gave up on.",
+"note": "You asked Dad which step he nearly gave up on. He said all of them, and none of them.",
+"steps": [
+[
+"me",
+"Which step did you nearly give up on?"
+],
+[
+"a8_aran",
+"All of them. And none of them. You don't give up on a step. You just stop. And then the lamp needs trimming, and you get up again. That's the trick. Find a lamp that needs trimming."
+]
+]
+}
+]
+},
 {
 "L": "me",
 "R": "hanne"
@@ -375,6 +774,30 @@
 "me",
 "Everything's stronger down here."
 ],
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"Corin is staring at his own hands. They're shining like two lamps. He turns them over and over."
+],
+[
+"corin",
+"They haven't done this since the night of the October Sea. When I held the gate. I thought I'd used it all up. I thought that was it, for my hands. Done."
+],
+[
+"a8_aran",
+"Nobody uses it up. It goes round. You just get tired. Down here, you're close to the start of it. It remembers you."
+],
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"hanne",
+"I'm writing with my pencil glowing. I'm writing that my pencil is glowing, with my glowing pencil. That's a sentence nobody's ever written. I want it noted."
+],
 [
 "a8_aran",
 "We're close to where it comes from. Like standing near a fire."
@@ -390,7 +813,7 @@
 "battle": {
 "id": "c63b1",
 "name": "Two Thousand Steps",
-"area": "seam",
+"area": "shaft",
 "tier": 34,
 "mission": "escape",
 "waves": [
@@ -416,11 +839,11 @@
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
-"mage",
+"weigher",
 10
 ]
 ]
@@ -434,6 +857,29 @@
 "L": "me",
 "R": "a8_aran"
 },
+{
+"music": "tense"
+},
+{
+"L": "me",
+"R": "hanne"
+},
+[
+"nar",
+"Hanne stops on step one thousand nine hundred. She's reading Sabe's map by the light of her own pencil."
+],
+[
+"hanne",
+"'Warm. Too bright. Came back.' This is where they turned around. Four hundred years of iron, and they all turned around here."
+],
+[
+"me",
+"Do you want to turn around?"
+],
+[
+"hanne",
+"Yes. Very much. I'm writing that down. Then I'm going on."
+],
 [
 "nar",
 "At the bottom of the stair, the grey thing waits. Up close, it isn't one thing. It's faces. Hundreds of them, pressed together. Grey, tired faces."
@@ -446,6 +892,14 @@
 "a8_aran",
 "They didn't send her home. They sent her light down here."
 ],
+[
+"a8_aran",
+"She used to bring me apples. Little sour ones, from a tree on the fifth terrace that nobody owned. She said iron should have apples sometimes, even sour ones."
+],
+[
+"a8_aran",
+"When she got sick, I covered her shift for a month. Then one day she wasn't there. They said she went home. I believed them. I wanted to."
+],
 {
 "music": "boss"
 },
@@ -453,7 +907,7 @@
 "battle": {
 "id": "c63b2",
 "name": "The Lampless",
-"area": "seam",
+"area": "shaft",
 "tier": 35,
 "mission": "boss",
 "waves": [
@@ -523,7 +977,7 @@
 "title": "Glass Floor"
 },
 {
-"bg": "seam"
+"bg": "deep"
 },
 {
 "music": "tense"
@@ -547,6 +1001,22 @@
 [
 "nar",
 "He's right. Around every pipe, the light is darker. Purple and grey. Hurting."
+],
+[
+"nar",
+"They walk across the glass. It's thick, and old, and so clear it's like walking on nothing. Hanne walks on her toes. Corin walks like he's on ice. Marrow counts the pipes out loud and gives up at four hundred."
+],
+[
+"nar",
+"And far down in the light, something big turns over, slowly. A long shape. A gentle shape. It comes up, closer and closer, until it's right under the glass where {N} is standing. A Deepling. Maybe the same one from the voyage. It looks up at him."
+],
+[
+"a8_lio",
+"...It followed you. All the way here. It's been waiting."
+],
+[
+"think",
+"Hello again."
 ],
 [
 "nar",
@@ -583,8 +1053,20 @@
 "nar",
 "Then something looks at him. Something huge, and very tired, and kind. It knows him. It's always known him. He's the spark that laughed."
 ],
+[
+"nar",
+"It doesn't speak. It doesn't have words. But {N} understands it the way you understand someone you've known all your life, without either of you saying anything."
+],
+[
+"think",
+"It's not angry. It's never been angry. It's tired. It's been tired for a hundred years. And it's scared."
+],
+[
+"think",
+"Scared of her. Of the hand coming down to hold it. Of being kept."
+],
 {
-"bg": "seam"
+"bg": "deep"
 },
 {
 "music": "tense"
@@ -599,12 +1081,62 @@
 ],
 [
 "nar",
+"{N} comes back to himself on his back on the glass, with Corin's face over him and his own face wet. He doesn't remember crying. He's been crying for a while, Hanne says later. Quietly. Like rain on a window."
+],
+[
+"nar",
 "Down the glass floor, a brass machine the size of a house is waking up. It's sitting on top of the biggest pipe. It has a mouth."
 ],
 [
 "corin",
 "That's a drinker. Hanne counted forty down here. That's the first one. The biggest."
 ],
+[
+"me",
+"Which one do we break first? There are forty."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+{
+"choice": [
+{
+"t": "The biggest. Make it count.",
+"note": "You went for the biggest drinker first. If the Deep was going to feel one thing, it should feel that.",
+"steps": [
+[
+"me",
+"The biggest. If the Deep's going to feel one thing today, let it be that."
+],
+[
+"a8_aran",
+"Your mother's son. Go big or don't bother."
+]
+],
+"set": {
+"a11_big": 1
+}
+},
+{
+"t": "The one over the darkest bruise.",
+"note": "You went for the drinker over the darkest bruise first. Where it hurt most.",
+"steps": [
+[
+"me",
+"That one. Over there. The bruise under it is nearly black. It hurts most there."
+],
+[
+"a8_aran",
+"You can feel that? ...Of course you can."
+]
+],
+"set": {
+"a11_bruise": 1
+}
+}
+]
+},
 {
 "music": "battle"
 },
@@ -612,38 +1144,38 @@
 "battle": {
 "id": "c64b1",
 "name": "The Brass Pipes",
-"area": "seam",
+"area": "deep",
 "tier": 35,
 "mission": "clear",
 "waves": [
 [
 [
-"knight",
+"taker",
+8
+],
+[
+"lampless",
+12
+]
+],
+[
+[
+"weigher",
+8
+],
+[
+"taker",
+6
+]
+],
+[
+[
+"lampless",
 16
 ],
 [
-"golem",
-4
-]
-],
-[
-[
-"mage",
-12
-],
-[
-"knight",
-12
-]
-],
-[
-[
-"golem",
+"taker",
 6
-],
-[
-"spider",
-14
 ]
 ]
 ],
@@ -658,17 +1190,17 @@
 "battle": {
 "id": "c64b2",
 "name": "The First Drinker",
-"area": "seam",
+"area": "deep",
 "tier": 35,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"goldguard",
 12
 ],
 [
-"mage",
+"weigher",
 6
 ]
 ]
@@ -693,6 +1225,91 @@
 "nar",
 "One pipe out of thousands. But the Deep feels it. The whole floor sighs."
 ],
+[
+"nar",
+"{N} kneels on the glass again. Under him, the gold is coming back around the broken pipe, slowly, like colour coming back into a cold hand."
+],
+{
+"choice": [
+{
+"t": "Give it a spark. Just one.",
+"note": "On the glass floor you gave the Deep one spark, freely. It gave something back.",
+"steps": [
+[
+"nar",
+"{N} holds his hand flat on the glass and lets one spark go. Not thrown. Not used. Just given. It sinks through the glass like a pebble through water, down, down, into the light."
+],
+[
+"nar",
+"And the Deep answers. A wave of warmth comes up through the floor, through their boots, through all of them. Corin's cut hand closes. Hanne's headache goes. Teo, who has been limping since step one thousand, stops limping.",
+"flash"
+],
+[
+"marrow",
+"...Did it just say thank you?"
+],
+[
+"me",
+"I think it said 'you asked.' I didn't. I just gave. Maybe that's the same thing, to it."
+]
+],
+"set": {
+"a11_gave": 1
+}
+},
+{
+"t": "Just listen.",
+"note": "On the glass floor you just listened to the Deep. It was breathing. Slowly. Badly. Like someone very old.",
+"steps": [
+[
+"nar",
+"{N} doesn't do anything. He just kneels there and listens, with his hand on the glass."
+],
+[
+"nar",
+"It's breathing. Slow. Very slow. In, and a long wait, and out. With a catch in it, every few breaths, like someone very old and very ill, trying not to cough so nobody worries."
+],
+[
+"think",
+"It's not going to last long like this. Months, maybe. Not years."
+]
+],
+"set": {
+"a11_listened": 1
+}
+}
+]
+},
+{
+"music": "tense"
+},
+[
+"nar",
+"Then a voice comes up out of the broken brass pipe. Thin and echoing, like a voice down a well. A calm voice. A kind one."
+],
+[
+"a9_orrel",
+"Mr Vey. You're in my cellar. Every pipe down there goes up to me. I can hear you breathing."
+],
+[
+"a9_orrel",
+"You broke a drinker. One of forty. The Deep felt it. So did I. It's like having a tooth pulled. I don't mind. I have plenty of teeth."
+],
+[
+"a9_orrel",
+"Come up when you're ready. Or don't. Everything comes up in the end. Or down. I've never been sure which."
+],
+[
+"nar",
+"The pipe goes quiet. Nobody moves. Marrow is gripping her spear so tight her knuckles crack."
+],
+[
+"marrow",
+"...Right. I'm going to count now. I'm going to count very loudly. Six."
+],
+{
+"music": "story"
+},
 [
 "a8_aran",
 "What did it show you? Your face went somewhere."
@@ -791,7 +1408,99 @@
 "title": "Marrow Counts"
 },
 {
-"bg": "seam"
+"bg": "deep"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "marrow"
+},
+[
+"nar",
+"Before they start back up, they rest on the glass floor. Marrow sits next to {N} with her spear across her knees, eating a heel of Dad's bread and looking down into the light."
+],
+[
+"marrow",
+"D on my papers. Did I ever tell you? Definitely D. Spear. Ordinary. They didn't even write 'Negligible.' They just wrote 'Ordinary.' I think that's worse."
+],
+[
+"me",
+"You never told me."
+],
+[
+"marrow",
+"I never told anyone. My mum framed it. Put it on the wall. Her girl, Ordinary. She was so proud. She thought it meant I'd be safe. Nobody hurts Ordinary."
+],
+[
+"marrow",
+"Then you lot came along and made Ordinary hold a wall in a storm. Fraud Company. Best thing that ever happened to me."
+],
+{
+"choice": [
+{
+"t": "\"You were never ordinary.\"",
+"note": "You told Marrow she was never ordinary. She told you to shut up. She was smiling.",
+"steps": [
+[
+"me",
+"You were never ordinary, Marrow."
+],
+[
+"marrow",
+"Shut up. ...Shut up. I'm eating."
+],
+[
+"nar",
+"She's smiling, though. Into the bread. She thinks he can't see. He can."
+]
+],
+"set": {
+"a11_marrow_told": 1
+}
+},
+{
+"t": "\"What would you be, if you weren't anything?\"",
+"note": "You asked Marrow what she'd be, if nobody had written anything. She said: a woman who counts.",
+"steps": [
+[
+"me",
+"If nobody had ever written anything on a paper. What would you be?"
+],
+[
+"nar",
+"Marrow thinks about it for a long time. Much longer than she thinks about most things."
+],
+[
+"marrow",
+"A woman who counts. That's it. That's all I want to be. Somebody who counts everyone, so nobody's left behind a crate."
+],
+[
+"me",
+"You are that."
+],
+[
+"marrow",
+"Yeah. I know. Funny, isn't it? I am that."
+]
+],
+"set": {
+"a11_marrow_counts": 1
+}
+}
+]
+},
+[
+"nar",
+"She finishes the bread. She stands up and brushes off her hands and picks up her spear."
+],
+[
+"marrow",
+"Right. Two thousand steps. I'll count."
+],
+{
+"bg": "shaft"
 },
 {
 "music": "tense"
@@ -816,6 +1525,14 @@
 "marrow",
 "Six. Good. Up."
 ],
+[
+"nar",
+"Step one hundred. 'Six. Good. Up.' Step two hundred. 'Six. Good. Up.' Hanne starts saying it with her. Then Corin. Then Dad. By step two hundred and fifty, they're all saying it, all of them, at every landing, like a song with only four words."
+],
+[
+"nar",
+"Teo doesn't say it. He holds up fingers. Six. Every time."
+],
 {
 "music": "battle"
 },
@@ -823,13 +1540,13 @@
 "battle": {
 "id": "c65b1",
 "name": "Step Three Hundred",
-"area": "seam",
+"area": "shaft",
 "tier": 35,
 "mission": "hold",
 "waves": [
 [
 [
-"knight",
+"goldguard",
 18
 ],
 [
@@ -839,27 +1556,27 @@
 ],
 [
 [
-"golem",
+"taker",
 5
 ],
 [
-"knight",
+"goldguard",
 14
 ]
 ],
 [
 [
-"mage",
+"weigher",
 12
 ],
 [
-"knight",
+"goldguard",
 14
 ]
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
@@ -882,6 +1599,30 @@
 },
 [
 "nar",
+"Step six hundred. They stop to breathe. Below, they can hear the guards. Brass feet on stone. Patient. Not running. Like they know there's only one way up."
+],
+{
+"L": "me",
+"R": "marrow"
+},
+[
+"marrow",
+"They're not trying to catch us. They're herding us. They want us up there, on the narrow bit. Nine hundred and twelve. Sabe's map says 'one person only. go slow.'"
+],
+[
+"me",
+"Then we go fast."
+],
+[
+"marrow",
+"You can't go fast on a one-person ledge with six people, Vey. Maths. Penhallow's always on about it."
+],
+[
+"nar",
+"She says it lightly. She's already thinking. {N} can see her doing it. Counting. Not people this time. Something else."
+],
+[
+"nar",
 "Step nine hundred. The guards are still coming. And something bigger behind them. Something that fills the whole stair."
 ],
 [
@@ -895,13 +1636,13 @@
 "battle": {
 "id": "c65b2",
 "name": "The Shaft Warden",
-"area": "seam",
+"area": "shaft",
 "tier": 36,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"goldguard",
 14
 ],
 [
@@ -962,6 +1703,21 @@
 "nar",
 "Teo doesn't say anything. He puts his big green hand on her shoulder. She puts hers on top. Then she pushes him up the stairs."
 ],
+{
+"if": "a11_marrow_told",
+"then": [
+[
+"marrow",
+"Hey. Vey. You were right. Never ordinary. I'm telling you now so you remember I said it."
+]
+],
+"else": [
+[
+"marrow",
+"Hey. Vey. A woman who counts. Remember. I want that on whatever they put up."
+]
+]
+},
 [
 "nar",
 "They climb. Behind them, Marrow's spear lights up the whole shaft, white and steady. Then the stone comes down."
@@ -978,12 +1734,82 @@
 "think",
 "Five."
 ],
+[
+"nar",
+"They wait at the top. Nobody says they're waiting. They just don't leave. An hour. Two. The dust settles in the shaft. Below, where step nine hundred and twelve was, there's only rock now. No light."
+],
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"Corin gets up three times to go back down. The third time, Dad puts a hand on his chest. Not hard. Just there."
+],
+[
+"a8_aran",
+"She did the maths, Lieutenant. Don't make it wrong."
+],
+[
+"nar",
+"Corin sits back down. He puts his shining hands over his face. They light up his fingers from the inside, red, like holding a torch under your hand when you're a kid."
+],
+[
+"think",
+"Two years ago I didn't know any of these people. I was E-minus in a laundry."
+],
+[
+"think",
+"Now there's a hole in me the exact shape of a woman who counts."
+],
 {
 "gain": {
 "gold": 1960,
 "xp": 6700
 }
 },
+{
+"bg": "ironrow"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"At the top of Shaft Forty, in the grey light, they sit on the edge of the stair. Nobody says anything for a long time."
+],
+[
+"nar",
+"Teo has Marrow's little counting book in his hands. She must have dropped it, or pushed it into his pocket when she pushed him. He opens it. Every page is landings. Six, six, six. Her handwriting, small and fast."
+],
+[
+"nar",
+"He takes the stub of pencil out of the spine. And at the bottom of the last page, very slowly, in big clumsy letters, he writes: FIVE."
+],
+[
+"nar",
+"Then he closes the book and puts it inside his shirt, against his chest, and doesn't take it out again."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"a8_aran",
+"I've lost people on the chain. You'd think you'd get used to it. You don't. You just get better at standing up after."
+],
+[
+"me",
+"How?"
+],
+[
+"a8_aran",
+"Find a lamp that needs trimming. ...Then another. Then another. One day you look up and you've been standing for a while."
+],
 [
 "log",
 "Orrel sent brass guards down Shaft Forty. Marrow counted us up every landing, like always."
@@ -1005,7 +1831,7 @@
 "title": "Iron Rising"
 },
 {
-"bg": "city"
+"bg": "ironrow"
 },
 {
 "music": "tense"
@@ -1025,6 +1851,26 @@
 [
 "nar",
 "The sound of a thousand iron weights hitting stone is the loudest thing {N} has ever heard."
+],
+[
+"nar",
+"Then the Row does something {N} has never seen. Every single person turns toward Shaft Forty, and puts one hand flat on the stone of the cliff, and stands like that. Nobody says why. Nobody needs to."
+],
+[
+"a9_sabe",
+"That's for the ones the chains took. We do it on the Row when someone doesn't come up. We've done it a lot. Never this many hands at once."
+],
+[
+"a9_sabe",
+"She counted you all the way up, didn't she? We heard. The Row always hears. 'Six. Good. Up.'"
+],
+[
+"me",
+"Five."
+],
+[
+"a9_sabe",
+"...Five. Good. Up. That's what she'd say."
 ],
 [
 "a9_sabe",
@@ -1054,6 +1900,18 @@
 "a10_seren",
 "If you want the Row, you go through me. I'm gold. Go on. Weigh me."
 ],
+[
+"nar",
+"The Gilded Guard looks at her. Fifty of them, in gold armour. They've known her since she was small. They've watched her train. They've saluted her. Some of them taught her to ride."
+],
+[
+"crowd",
+"Miss Gald. Please. The Magistra raised you."
+],
+[
+"a10_seren",
+"She did. She raised me to know what everything weighs. I'm using it. Iron Row weighs more than you. Than me. Than her. I didn't know. Now I do."
+],
 {
 "if": "a8_ossery",
 "then": [
@@ -1076,13 +1934,13 @@
 "battle": {
 "id": "c66b1",
 "name": "The First Stair",
-"area": "city",
+"area": "calder",
 "tier": 36,
 "mission": "hold",
 "waves": [
 [
 [
-"knight",
+"goldguard",
 20
 ],
 [
@@ -1092,31 +1950,31 @@
 ],
 [
 [
-"golem",
+"taker",
 6
 ],
 [
-"knight",
+"goldguard",
 14
 ]
 ],
 [
 [
-"mage",
+"weigher",
 14
 ],
 [
-"knight",
+"goldguard",
 14
 ]
 ],
 [
 [
-"ogre",
+"chainbound",
 4
 ],
 [
-"golem",
+"taker",
 4
 ]
 ]
@@ -1133,13 +1991,13 @@
 "battle": {
 "id": "c66b2",
 "name": "The Gilded Guard",
-"area": "city",
+"area": "calder",
 "tier": 36,
 "mission": "boss",
 "waves": [
 [
 [
-"knight",
+"goldguard",
 14
 ],
 [
@@ -1170,6 +2028,123 @@
 ],
 {
 "L": "me",
+"R": "a8_ossery"
+},
+[
+"nar",
+"Thane Ossery stays. He sits down on the bottom step of the first stair, big and tired, with his club across his knees."
+],
+[
+"a8_ossery",
+"Eleven years I've been gold's champion. I thought it meant I was protecting something. It turns out it meant I was standing in front of it so nobody could see."
+],
+[
+"a10_seren",
+"You taught me to stand like that. Feet wide. Chin up. Like a door."
+],
+[
+"a8_ossery",
+"I did. I'm sorry. ...Not sorry about the feet. The feet were good."
+],
+{
+"if": "a8_ossery",
+"then": [
+[
+"a8_ossery",
+"Champion. You helped me up, on your shore. In front of everyone. I've thought about it every day. Today I helped someone else up. Her."
+],
+[
+"a8_ossery",
+"It's easier than I thought. You just hold out your hand. Why did nobody tell me it was that easy?"
+]
+],
+"else": [
+[
+"a8_ossery",
+"Champion. I've been on the wrong side of a door for eleven years. It's good to be on this side. It's colder. I don't mind."
+]
+]
+},
+{
+"L": "me",
+"R": "a10_seren"
+},
+[
+"nar",
+"Seren sits down on the step, very suddenly, like her legs just decided for her. Her hands are shaking. She looks at them like she did after Scale Eight."
+],
+[
+"a10_seren",
+"I fought the Gilded Guard. I fought my own guard. For iron. In front of everyone."
+],
+[
+"nar",
+"A guard runs down the steps, not to fight. He's holding a letter. Gold seal. He gives it to Seren without a word, bows, and runs back up."
+],
+[
+"nar",
+"Seren opens it. She reads it. Her face does nothing at all."
+],
+[
+"me",
+"What does it say?"
+],
+[
+"a10_seren",
+"'Come home, Seren. All is forgiven. O.' That's all. Seven words."
+],
+{
+"choice": [
+{
+"t": "\"Do you want to go home?\"",
+"note": "You asked Seren if she wanted to go home. She asked where that was.",
+"steps": [
+[
+"me",
+"Do you want to?"
+],
+[
+"a10_seren",
+"...Where's home? The top floor of a tower, where nobody touches you and there's a letter on your birthday? Or here, where everyone touches you all the time and they gave me soup?"
+],
+[
+"a10_seren",
+"I don't know. Nobody ever asked me where home was. I thought it was wherever I was put."
+]
+],
+"set": {
+"a11_seren_home": 1
+}
+},
+{
+"t": "\"All is forgiven. For what?\"",
+"note": "You pointed out Orrel's letter forgave Seren for something. Seren got very angry.",
+"steps": [
+[
+"me",
+"'All is forgiven.' For what? For standing in front of the Row?"
+],
+[
+"nar",
+"Seren reads the letter again. Her jaw goes tight. Then tighter."
+],
+[
+"a10_seren",
+"For being right. She's forgiving me for being right. I've been forgiven for things my whole life. I never once asked what I did."
+],
+[
+"nar",
+"She tears the letter in half. Then in half again. Then she stops, and puts the pieces in her pocket, carefully. She can't throw it away. Not yet."
+]
+],
+"set": {
+"a11_seren_angry": 1
+}
+}
+]
+},
+{
+"L": "me",
 "R": "a8_rhee"
 },
 [
@@ -1184,6 +2159,53 @@
 "a9_sabe",
 "The rest of us stay. Someone has to keep the chains from snapping. And someone has to be here when she comes down."
 ],
+{
+"choice": [
+{
+"t": "\"I'll stay too.\"",
+"note": "You said you'd stay on the Row. Sabe told you to go home. Your wall needs you more.",
+"steps": [
+[
+"me",
+"Then I'll stay too."
+],
+[
+"a9_sabe",
+"No. You won't. You've got a wall of your own, with two thousand dead people in it that she wants. If she wants them, she'll go for them. Go home. Hold it."
+],
+[
+"a9_sabe",
+"We'll hold this end. You hold that end. That's how a chain works, Vey. Two ends."
+]
+]
+},
+{
+"t": "\"Then we'll come back for the rest.\"",
+"note": "You promised to come back for the rest of the Row. Sabe said she'd hold you to it.",
+"steps": [
+[
+"me",
+"Then we'll come back for the rest. All of you."
+],
+[
+"a9_sabe",
+"Forty thousand people. On six ships. That's a lot of trips."
+],
+[
+"me",
+"Then it's a lot of trips."
+],
+[
+"a9_sabe",
+"...I'll hold you to that. Iron remembers. We've got nothing else to do down here but remember."
+]
+],
+"set": {
+"a11_promise_row": 1
+}
+}
+]
+},
 {
 "gain": {
 "gold": 2000,
@@ -1211,7 +2233,7 @@
 "title": "Breakwater"
 },
 {
-"bg": "docks"
+"bg": "calder"
 },
 {
 "music": "tense"
@@ -1224,6 +2246,80 @@
 "nar",
 "Night. Six ships, packed. Kids asleep on coils of rope. Old people wrapped in sails. Lio walking the decks with a list, like Marrow would have."
 ],
+[
+"nar",
+"Lio walks along the dock with a list on a board, ticking names. Every name, he reads out loud, and the person says 'here,' and walks up the gangplank. He's doing it the way Marrow would. He never knew her long. He heard."
+],
+[
+"nar",
+"A little girl with a tin weight on a string won't let go of her grandmother's hand. The grandmother isn't going. She's too old for the sea, she says. She's staying with the Row."
+],
+[
+"crowd",
+"Go on, pet. Go with the Saltgate boy. They have laundries over there. Warm ones."
+],
+[
+"nar",
+"The girl looks at {N}. He doesn't know what to say. Then he does."
+],
+{
+"choice": [
+{
+"t": "\"I'll bring her back to see you.\"",
+"note": "You promised the little girl you'd bring her back to see her grandmother. She let go.",
+"steps": [
+[
+"me",
+"I'll bring you back. To see her. I promise."
+],
+[
+"nar",
+"The girl looks at him very seriously, like Pia does. Then she lets go of her grandmother's hand, one finger at a time, and walks up the gangplank."
+]
+],
+"add": {
+"promises": 1
+}
+},
+{
+"t": "Let her grandmother decide.",
+"note": "You let the grandmother decide. She came too, in the end. Teo carried her.",
+"steps": [
+[
+"nar",
+"{N} doesn't say anything. He just waits. The grandmother looks at the girl, and at the ship, and at the cliff she's lived under for seventy years."
+],
+[
+"crowd",
+"...Oh, blast it. Fine. Fine! Somebody carry me. My knees are iron too."
+],
+[
+"nar",
+"Teo carries her up the gangplank like she's made of glass. She complains the whole way. She's delighted."
+]
+]
+}
+]
+},
+{
+"L": "me",
+"R": "a8_rhee"
+},
+{
+"if": "a11_rowchose",
+"then": [
+[
+"nar",
+"Sabe's lists, not Rhee's. The old first, then the kids, then the ones Orrel knows by name. Rhee reads them out with his own mouth, in his brass voice, and gets every iron name right."
+]
+],
+"else": [
+[
+"nar",
+"Rhee's family are on the last ship. Mira waves from the rail with the wooden weight round her neck. Rhee doesn't wave back. He's too busy getting the next iron family aboard."
+]
+]
+},
 [
 "a10_seren",
 "I'm not coming."
@@ -1240,6 +2336,22 @@
 "a10_seren",
 "Beat me again some time. I want to see if I'm heavier."
 ],
+[
+"nar",
+"She holds out her hand to shake, the gold way. Stiff, formal. {N} looks at it. Then he spits on his own palm, the iron way, Sabe's way, and holds it out."
+],
+[
+"a10_seren",
+"...That's disgusting."
+],
+[
+"me",
+"That's the Row."
+],
+[
+"nar",
+"Seren looks at his hand for a long time. Then she spits on hers. Badly. She's never done it before. And they shake."
+],
 {
 "if": "a9_seren_row",
 "then": [
@@ -1250,6 +2362,16 @@
 [
 "a10_seren",
 "...It was really good soup."
+]
+],
+"else": [
+[
+"me",
+"Next time I come, I'm bringing soup."
+],
+[
+"a10_seren",
+"...Bring a lot."
 ]
 ]
 },
@@ -1265,6 +2387,30 @@
 "nar",
 "As he says it, the chain comes up out of the water. Black, dripping, thick as a tower. And on it, things that live on chains."
 ],
+[
+"nar",
+"And on the dock behind them, the gate to the upper steps opens. The last of the Gilded Guard, the ones who didn't walk away, come pouring down to stop the ships."
+],
+[
+"nar",
+"Seren is standing between them and the dock. Alone. In gold armour. She doesn't look back at the ships. She draws her sword."
+],
+[
+"a10_seren",
+"GO. I've got these. I've been training for eleven years to fight exactly these people. I just didn't know it."
+],
+[
+"think",
+"She's alone. She's never been alone in a fight. She's always had a whole city behind her."
+],
+[
+"think",
+"Now she's got the Row. Look."
+],
+[
+"nar",
+"Behind Seren, out of the dark, iron people with crowbars and chain-hooks and soup ladles come and stand with her. Sabe at the front, weight unwrapped for once, swinging it on its chain like a club."
+],
 {
 "music": "battle"
 },
@@ -1272,7 +2418,7 @@
 "battle": {
 "id": "c67b1",
 "name": "The Harbour Mouth",
-"area": "docks",
+"area": "calder",
 "tier": 36,
 "mission": "escape",
 "waves": [
@@ -1292,7 +2438,7 @@
 16
 ],
 [
-"knight",
+"goldguard",
 10
 ]
 ],
@@ -1302,7 +2448,7 @@
 5
 ],
 [
-"mage",
+"weigher",
 10
 ]
 ]
@@ -1319,7 +2465,7 @@
 "battle": {
 "id": "c67b2",
 "name": "The Harbour Chain",
-"area": "docks",
+"area": "calder",
 "tier": 37,
 "mission": "boss",
 "waves": [
@@ -1363,6 +2509,56 @@
 "Look at that."
 ],
 {
+"bg": "ironship"
+},
+{
+"music": "story"
+},
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"nar",
+"Out past the harbour mouth, the six ships spread out into the dark. Lio stands at the stern with his list, looking back at the cliff."
+],
+[
+"a8_lio",
+"Two thousand and six. I counted. Everyone said 'here.' I've never been in charge of a list before. Tin checks lists. Tin doesn't make them."
+],
+[
+"a8_lio",
+"I've got no weight now. I took it off on the Ninth floor and left it there. I keep touching my neck. Like a tooth that's gone."
+],
+[
+"me",
+"What are you, then?"
+],
+[
+"a8_lio",
+"...The man with the list. That'll do for now."
+],
+[
+"nar",
+"Then something else. On the dock, at the very end, small and grey and very still, someone is watching the ships leave. Not gold. Not iron. A small old woman in a plain dark coat, with a gold weight the size of a fingernail on a worn chain."
+],
+[
+"nar",
+"She doesn't wave. She doesn't call the guards. She just watches, with her hands folded, like someone watching a play they've seen before."
+],
+[
+"think",
+"Orrel. Down at the dock. Alone."
+],
+[
+"think",
+"Seren said she never came down. Not once. Not in seventeen years."
+],
+[
+"nar",
+"By the time {N} looks again, she's gone."
+],
+{
 "gain": {
 "gold": 2040,
 "xp": 6900
@@ -1389,7 +2585,7 @@
 "title": "Wake"
 },
 {
-"bg": "docks"
+"bg": "ironship"
 },
 {
 "music": "story"
@@ -1420,6 +2616,95 @@
 ],
 [
 "nar",
+"Then everyone says something. One at a time. Nobody planned it. Hanne goes first, because Hanne always has her notes."
+],
+[
+"hanne",
+"She was the only one who ever asked to see my crack logs. She read all nine years. She said they were the most boring thing she'd ever read. She read them twice."
+],
+{
+"L": "me",
+"R": "corin"
+},
+[
+"corin",
+"She called me 'Lieutenant' every time, even when I told her not to. Especially when I told her not to. Nobody else ever made it sound like a joke and a compliment at the same time."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+[
+"a8_aran",
+"I only knew her a week. She counted me on every landing. Fourteen years, nobody counted me. Six. Good. Up. I'll never forget that."
+],
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"Then it's {N}'s turn."
+],
+{
+"choice": [
+{
+"t": "\"Never ordinary.\"",
+"note": "At Marrow's goodbye you said: never ordinary. Teo nodded.",
+"steps": [
+[
+"me",
+"D on her papers. Spear. Ordinary. That's what they wrote."
+],
+[
+"me",
+"Never ordinary. Not once. Not one day."
+],
+[
+"nar",
+"Teo nods. Just once. Hard."
+]
+]
+},
+{
+"t": "\"A woman who counts.\"",
+"note": "At Marrow's goodbye you said: a woman who counts. It's what she wanted.",
+"steps": [
+[
+"me",
+"She told me once what she'd be, if nobody had ever written anything on a paper. She said: a woman who counts."
+],
+[
+"me",
+"She was. All the way to the top. She was."
+]
+]
+},
+{
+"t": "Count out loud. All of you.",
+"note": "At Marrow's goodbye you counted everyone out loud, the way she did. Everyone on the ship said 'here'.",
+"steps": [
+[
+"nar",
+"{N} doesn't make a speech. He just starts counting. Out loud. Everyone on the deck. One. Two. Three. And each person, when he gets to them, says 'here.'"
+],
+[
+"nar",
+"Iron sailors. Kids. Old people in sails. Lio. Rhee. Mira, with her wooden weight. Two hundred and eleven people, on one ship, saying 'here.'"
+],
+[
+"nar",
+"It takes a long time. Nobody minds."
+]
+],
+"set": {
+"a11_counted": 1
+}
+}
+]
+},
+[
+"nar",
 "Teo drops the spear into the sea. It sinks. And down below, very far down, the water lights up. Gently. Like someone catching it."
 ],
 [
@@ -1442,6 +2727,64 @@
 "a8_aran",
 "She wants it for when the Deep dies. Two thousand Saltmere souls. Enough to tip any scale."
 ],
+{
+"L": "me",
+"R": "corin"
+},
+[
+"corin",
+"Twenty ships, maybe more. We've got six, full of kids and grandmothers. We can't fight. We can only run. Where do we run?"
+],
+{
+"choice": [
+{
+"t": "\"Through the drowned town. Saltmere.\"",
+"note": "You led the ships home through the drowned streets of Saltmere, where the big ships couldn't follow.",
+"steps": [
+[
+"me",
+"Through Saltmere. The drowned town. It's shallow. Roofs everywhere. Their big ships can't follow us in. Ours are small."
+],
+[
+"a8_rhee",
+"...Through a town. Under the water. In the dark."
+],
+[
+"me",
+"The people there know us. They'll help."
+],
+[
+"nar",
+"Rhee looks at him like he's mad. Then he goes to the helm himself."
+]
+],
+"set": {
+"a11_saltmere": 1
+}
+},
+{
+"t": "\"Straight home. As fast as we can.\"",
+"note": "You told the ships to run straight home, flat out. Every sail. No tricks.",
+"steps": [
+[
+"me",
+"Straight home. Every sail up. Every oar out. No tricks. Just fast."
+],
+[
+"a8_rhee",
+"They're faster than us."
+],
+[
+"me",
+"Not if we don't stop. Not if we don't look back."
+]
+],
+"set": {
+"a11_straight": 1
+}
+}
+]
+},
 [
 "nar",
 "In front of the fleet, something huge is swimming. On a chain again. The Wake. They've caught it and sent it after the ships."
@@ -1453,7 +2796,7 @@
 "battle": {
 "id": "c68b1",
 "name": "Rear Deck",
-"area": "docks",
+"area": "ironship",
 "tier": 37,
 "mission": "survive",
 "waves": [
@@ -1479,17 +2822,17 @@
 ],
 [
 [
-"knight",
+"goldguard",
 12
 ],
 [
-"mage",
+"weigher",
 10
 ]
 ],
 [
 [
-"ogre",
+"chainbound",
 5
 ],
 [
@@ -1510,7 +2853,7 @@
 "battle": {
 "id": "c68b2",
 "name": "The Hunter",
-"area": "docks",
+"area": "ironship",
 "tier": 37,
 "mission": "boss",
 "waves": [
@@ -1549,14 +2892,110 @@
 "me",
 "It wasn't hunting us. It was being dragged."
 ],
+[
+"a8_lio",
+"Like the Wake. Like Corvo. Like the iron on the chains. Like us, for fourteen years, your dad says."
+],
+[
+"a8_lio",
+"Do you think it knows it's free? Do you think it understands?"
+],
+[
+"me",
+"I think it's going home. I don't think it has to understand. It just has to go."
+],
+[
+"nar",
+"Far below the ship, the water glows, for a second, warm and gold, and then goes dark. Like a door closing softly behind someone."
+],
+{
+"L": "me",
+"R": "a8_aran"
+},
+{
+"music": "story"
+},
 {
 "L": "me",
 "R": "a8_aran"
 },
 [
 "nar",
+"That last night at sea, {N} can't sleep. He finds Dad on the deck, trimming the wick of the ship's lamp. It doesn't need trimming. Dad's doing it anyway."
+],
+[
+"a8_aran",
+"Tomorrow, then."
+],
+[
+"me",
+"Tomorrow."
+],
+[
+"a8_aran",
+"What if she doesn't want me back? Fourteen years. She's got a life. You've all got lives. I'm a man who went out on a boat to look at some lights."
+],
+{
+"choice": [
+{
+"t": "\"She kept your knife.\"",
+"note": "You reminded Dad that Mom kept his knife in the drawer for fourteen years. He held it for the rest of the night.",
+"steps": [
+[
+"me",
+"She kept your knife. Fourteen years. In the kitchen drawer. She never used it. She cleaned it."
+],
+[
+"nar",
+"Dad takes the knife out of his pocket and looks at it. He doesn't say anything else that night. He just holds it."
+]
+]
+},
+{
+"t": "\"Then ask her.\"",
+"note": "You told Dad to ask Mom if she wants him back. Like the Row taught you.",
+"steps": [
+[
+"me",
+"Then ask her. Don't decide for her. Ask. That's the whole thing, isn't it? That's what we keep finding out. Ask."
+],
+[
+"a8_aran",
+"...When did you get wise?"
+],
+[
+"me",
+"I've been around a lot of people who weren't."
+]
+],
+"set": {
+"a11_ask_mom": 1
+}
+}
+]
+},
+{
+"music": "tense"
+},
+[
+"nar",
 "At dawn on the fourth day, the Saltgate comes up out of the sea. Home."
 ],
+{
+"if": "a11_saltmere",
+"then": [
+[
+"nar",
+"They come in through Saltmere at first light, over the drowned roofs. And under the water, in the streets, very faintly, the town's old lamps flicker on, one after another, lighting the way. Two thousand people in a wall can't come out. But a few, it turns out, stayed behind to light the streets."
+]
+],
+"else": [
+[
+"nar",
+"They come in flat out, every sail full, the fleet's grey sails a smudge on the horizon behind them. Close. Too close. But not close enough."
+]
+]
+},
 [
 "nar",
 "But something's wrong. The wall should be black and warm. It's black. But along the top, every twenty steps, there's a brass lamp. Lit. Humming."

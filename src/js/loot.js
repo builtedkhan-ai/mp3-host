@@ -286,7 +286,7 @@
   function imText(it) { if (!it.im || !AFF[it.im[0]]) return ''; var d = AFF[it.im[0]]; return '+' + fmtV(d, imVal(it)) + d.u + ' ' + d.n; }
   // Boss signature drops (D4 style): each late boss has its own items. They drop more often from that boss.
   var BSIG = {
-    a6_senn_b: ['k_sound'], a8_corvo_b: ['k_hook'], a8_ossery_b: ['k_hook'], a10_seren_b: ['s_gold_3', 's_gold_2'], a10_seren_c: ['s_gold_3', 's_gold_0'], a12_weigher_b: ['k_weight', 's_gold_1'], a13_vask_b: ['k_spy', 's_wall_0'],
+    a13_commodore: ['k_spy', 's_wall_1'], a6_senn_b: ['k_sound'], a8_corvo_b: ['k_hook'], a8_ossery_b: ['k_hook'], a10_seren_b: ['s_gold_3', 's_gold_2'], a10_seren_c: ['s_gold_3', 's_gold_0'], a12_weigher_b: ['k_weight', 's_gold_1'], a13_vask_b: ['k_spy', 's_wall_0'],
     a6_grell: ['k_gavel'], a6_senn: ['k_sound'], a6_hairline: ['k_crack'], a6_ledger: ['k_ledger'], a6_breach: ['k_breach'], a6_sounding: ['k_sound'], a6_zero: ['k_wick'],
     a7_daws: ['k_arm'], a7_arm: ['k_arm'], a7_kindled: ['k_ledger'], a7_lantern: ['k_lure'], a7_highwater: ['k_hiwat'], a7_unbound: ['k_wick', 'r_flare'], a7_twothousand: ['k_names'],
     a8_rhee: ['k_hook'], a8_lio: ['k_hunt'], a8_ossery: ['k_hook'], a8_corvo: ['k_hook'], a8_wake: ['k_ballast'], a8_ballast: ['k_ballast'], a8_tether: ['k_tether'], a8_deepling: ['k_deepeye'],

@@ -358,8 +358,11 @@ function drawPanels(o,dt){const t=o.t,r=R(),out=o.L!=null?clamp((o.L-t)/.38,0,1)
   const all=o.shown>=o.list.length&&t-(o.ts[o.shown-1]||0)>.6;
   {g.save();g.globalAlpha=A*(.5+.3*Math.sin(TT*4));g.fillStyle='#f3e8d0';const x=W-22,y=H-20;g.beginPath();g.moveTo(x-7,y-6);g.lineTo(x+3,y);g.lineTo(x-7,y+6);g.closePath();g.fill();g.font=`600 12px ${COND}`;g.textAlign='right';spacing(2);g.fillText(all?'TAP':'NEXT',x-12,y+4);spacing(0);g.restore()}
   g.globalAlpha=1}
-function panelPerson(id,b,side,age,flip){const im=portrait(id);if(!im)return;const sz=Math.min(b.h*1.18,b.w*(side==='c'?.95:.62)),cx=side==='l'?b.x+b.w*.27:side==='r'?b.x+b.w*.73:b.x+b.w*.5,bottom=b.y+b.h+sz*.07+(1-ez(age/.6))*sz*.05;
-  g.save();g.translate(cx,bottom);if(flip)g.scale(-1,1);g.shadowColor='rgba(0,0,0,.65)';g.shadowOffsetX=flip?-6:6;g.shadowOffsetY=4;g.shadowBlur=0;g.drawImage(im,-sz/2,-sz,sz,sz);g.restore()}
+function panelPerson(id,b,side,age,flip){const im=portrait(id);if(!im)return;
+  // keep the whole head inside the panel, never stretch, never mirror (a mirrored face reads as a different, lopsided face),
+  // and never blow the painting up past about 1.6x its own pixels
+  const sz=Math.min(b.h*.96,b.w*(side==='c'?.8:.56),(im.width||576)/Math.max(1,DPR)*1.6),cx=side==='l'?b.x+b.w*.27:side==='r'?b.x+b.w*.73:b.x+b.w*.5,bottom=b.y+b.h+(1-ez(age/.6))*sz*.05;
+  g.save();g.imageSmoothingEnabled=true;try{g.imageSmoothingQuality='high'}catch(e){}g.translate(Math.round(cx),Math.round(bottom));g.shadowColor='rgba(0,0,0,.55)';g.shadowOffsetX=0;g.shadowOffsetY=0;g.shadowBlur=Math.round(sz*.05);g.drawImage(im,-sz/2,-sz,sz,sz);g.restore()}
 function panelFx(p,b,age){const fx=p.fx;if(!fx)return;g.save();
   if(fx==='glow'){g.globalCompositeOperation='lighter';const pul=.75+.25*Math.sin(TT*2.3),gr=g.createRadialGradient(b.x+b.w*.5,b.y+b.h*.45,0,b.x+b.w*.5,b.y+b.h*.45,Math.max(b.w,b.h)*.7);gr.addColorStop(0,`rgba(255,170,70,${.32*pul})`);gr.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=gr;g.fillRect(b.x,b.y,b.w,b.h);
     const r=rng(5);for(let i=0;i<14;i++){const x=b.x+r()*b.w,y=b.y+r()*b.h*.7;g.globalAlpha=.4+.3*Math.sin(TT*3+i);g.fillStyle='#ffcf7a';g.beginPath();g.arc(x,y,2+r()*3,0,TAU);g.fill();g.globalAlpha*=.25;g.beginPath();g.arc(x,y,12+r()*10,0,TAU);g.fill()}}

@@ -13,7 +13,9 @@
     { id: 'rare', name: 'Rare', col: '#5aa8ff', mul: 1.45, w: 130 },
     { id: 'epic', name: 'Epic', col: '#b67aff', mul: 1.75, w: 42 },
     { id: 'legendary', name: 'Legendary', col: '#ffa63a', mul: 2.15, w: 11 },
-    { id: 'mythical', name: 'Mythical', col: '#ff4f7b', mul: 2.7, w: 1 }
+    { id: 'mythical', name: 'Mythical', col: '#ff4f7b', mul: 2.7, w: 1 },
+    // above Mythical. Weight 0: never from normal rolls, only from its own roll in drops() (bosses and elites, item level 20+)
+    { id: 'unmeasured', name: 'Unmeasured', col: '#9ef3ff', mul: 3.3, w: 0 }
   ];
   // bonus stats an item can roll (value per roll, before rarity)
   var AFF = {
@@ -307,6 +309,20 @@
   }
   /*LOOT3END*/
   var UCOL = '#c9a25a';
+  /*UNMEASURED*/
+  // Unmeasured: the rarity above Mythical. Seven items, one per slot. Each has a power that breaks the usual rules,
+  // plus a Mythical ability, an aspect and two greater bonuses. Only from bosses and elites at item level 20+. Powers live in engine.js um* code.
+  var UM = {
+    sky: { n: 'The Open Sky', s: 'focus', d: 'Every 6th hit calls down a pillar of light. It hits everything near the target for 260% attack.', l: 'The lamps measured the light. Nobody measured the sky.' },
+    hands: { n: 'Uncounted Hands', s: 'gloves', d: '25% of your hits land twice. The second hit does 70% damage.', l: 'The Registry counted every hand in the city. It missed these.' },
+    tithe: { n: 'Nobody\'s Tithe', s: 'coat', d: 'No single hit can take more than 18% of your max health.', l: 'For two hundred years the wall took a pinch from everyone. This coat never paid.' },
+    clear: { n: 'Clear Head', s: 'hood', d: 'Your knack is ready 30% sooner. Every kill takes 0.6 seconds off its wait.', l: 'No lamp ever sat in this head. The thoughts are all your own.' },
+    tide: { n: 'Free Tide', s: 'boots', d: 'Every 7 seconds a wave rolls out from you. It hits for 220% attack and pushes enemies back.', l: 'The sea does not ask the wall for leave.' },
+    beyond: { n: 'Beyond Measure', s: 'amulet', d: 'Each kill gives +2% damage and heals 1% health. Stacks 25 times. Lasts the whole fight.', l: 'Senn wrote the first number. Nobody can write the last one.' },
+    blank: { n: 'The Blank Page', s: 'ring', d: 'Every 6 seconds your next hit is a sure crit for 6 times the damage.', l: 'A Registry page with no name on it. Whoever wears it is not on the books.' }
+  };
+  var UMK = Object.keys(UM), UMC = '#9ef3ff';
+  function umText(it) { var u = it.um && UM[it.um]; return u ? '✦ Unmeasured: ' + u.d + ' (You can wear only one Unmeasured item.)' : ''; }
   function fmtName(pre, base) { return pre + ' ' + base; }
   /*NM_END*/
   var uid = 0;
@@ -349,8 +365,8 @@
   }
   function affText(a, it) { var d = AFF[a[0]], i = it ? it.af.indexOf(a) : -1, v = d.int ? a[1] : a[1] * (it ? affMul(it, i) : 1); return (a[4] ? '★ ' : '') + '+' + fmtV(d, v) + d.u + ' ' + d.n; }
   function enchantCost(it) { var n = it.rr || 0; return { gold: Math.round((50 + it.lv * 14) * (it.r + 1) * (1 + n * 0.3)), dust: 2 + it.r * 2 + n }; }
-  function salvage(it) { return Math.round([1, 2, 4, 8, 15, 28][it.r] * (1 + it.lv / 25) + it.t * (it.r + 1)); }
-  function shine(it) { return [0, 0, 0, 1, 2, 4][it.r] || 0; }
+  function salvage(it) { return Math.round([1, 2, 4, 8, 15, 28, 50][it.r] * (1 + it.lv / 25) + it.t * (it.r + 1)); }
+  function shine(it) { return [0, 0, 0, 1, 2, 4, 8][it.r] || 0; }
   function imprintCost(it) { return { gold: Math.round((120 + it.lv * 25) * (it.r - 1)), dust: 12 + it.r * 4 }; }
   function asText(it) { var a = it.as && ASP[it.as]; return a ? '◆ ' + a.n + ': ' + a.d : ''; }
   // old saves: legendary gear made before aspects existed gets one now. Loot 2.0: old bonuses become tier 2, no greater. Never deletes items.
@@ -359,7 +375,7 @@
     for (var i = 0; i < P.inv.length; i++) {
       var it = P.inv[i];
       if (it.r >= 4 && !it.as) it.as = ASK[Math.floor(Math.random() * ASK.length)];
-      if (it.r >= 5 && !it.rl && !it.tr) { var ks = RLK.filter(function (k) { return RELIC[k].s === slotOf(it.s); }); if (ks.length) it.rl = ks[Math.floor(Math.random() * ks.length)]; }
+      if (it.r === 5 && !it.rl && !it.tr) { var ks = RLK.filter(function (k) { return RELIC[k].s === slotOf(it.s); }); if (ks.length) it.rl = ks[Math.floor(Math.random() * ks.length)]; }
       for (var j = 0; j < it.af.length; j++) { var a = it.af[j]; if (a[3] == null) { a[2] = affCount(a, it.lv); a[3] = 2; a[4] = 0; } }
     }
     P.codex = P.codex || {}; P.dust = P.dust || 0; P.cm = P.cm || {}; P.found = P.found || {}; P.pity = P.pity || { l: 0, m: 0 };
@@ -367,13 +383,14 @@
     if (!P.lfv) { P.lfv = 1; for (i = 0; i < P.inv.length; i++) seen(P, P.inv[i]); }
   }
   // the chase list: every unique, knack unique and relic. Found = ever owned.
-  function chaseKey(it) { return it.st ? 's_' + it.st + '_' + it.sp : it.ku ? 'k_' + it.ku : it.rl ? 'r_' + it.rl : (it.q != null && !it.tr) ? 'q' + it.q : null; }
+  function chaseKey(it) { return it.um ? 'u_' + it.um : it.st ? 's_' + it.st + '_' + it.sp : it.ku ? 'k_' + it.ku : it.rl ? 'r_' + it.rl : (it.q != null && !it.tr) ? 'q' + it.q : null; }
   function seen(P, it) { var k = chaseKey(it); if (k && P) { P.found = P.found || {}; P.found[k] = 1; } }
   function chaseList() {
     var out = [], k;
     for (k in KU) out.push({ id: 'k_' + k, n: KU[k].n, s: KU[k].s, d: KU[k].d, col: UCOL, kind: 'Knack unique' });
     for (var i = 0; i < UNIQ.length; i++) out.push({ id: 'q' + i, n: UNIQ[i][0], s: UNIQ[i][1], d: '+big ' + AFF[UNIQ[i][2]].n, col: UCOL, kind: 'Unique' });
     for (k in RELIC) out.push({ id: 'r_' + k, n: RELIC[k].n, s: RELIC[k].s, d: RELIC[k].d, col: RAR[5].col, kind: 'Mythical' });
+    for (k in UM) out.push({ id: 'u_' + k, n: UM[k].n, s: UM[k].s, d: UM[k].d, col: UMC, kind: 'Unmeasured' });
     for (k in SETS) for (var j = 0; j < 4; j++) out.push({ id: 's_' + k + '_' + j, n: SETS[k].p[j].n, s: SETS[k].p[j].s, d: SETS[k].n + '. 2 pieces: ' + SETS[k].d2 + '. 4 pieces: ' + SETS[k].d4, col: SETCOL, kind: 'Set: ' + SETS[k].n });
     return out;
   }
@@ -387,7 +404,7 @@
     if (b === a) b = all[(all.indexOf(a) + 7) % all.length];
     return [a, b];
   }
-  function chaseName(id) { if (id.indexOf('s_') === 0) { var q = id.split('_'); return SETS[q[1]].p[+q[2]].n; } if (id.indexOf('k_') === 0) return KU[id.slice(2)].n; if (id.indexOf('r_') === 0) return RELIC[id.slice(2)].n; return UNIQ[+id.slice(1)][0]; }
+  function chaseName(id) { if (id.indexOf('u_') === 0) return UM[id.slice(2)].n; if (id.indexOf('s_') === 0) { var q = id.split('_'); return SETS[q[1]].p[+q[2]].n; } if (id.indexOf('k_') === 0) return KU[id.slice(2)].n; if (id.indexOf('r_') === 0) return RELIC[id.slice(2)].n; return UNIQ[+id.slice(1)][0]; }
   function pickW(ws) { var t = 0, i; for (i = 0; i < ws.length; i++) t += ws[i]; var r = Math.random() * t; for (i = 0; i < ws.length; i++) { r -= ws[i]; if (r <= 0) return i; } return ws.length - 1; }
   function rollRarity(luck) { // luck multiplies the higher tiers
     return pickW(RAR.map(function (r, i) { return r.w * Math.pow(luck, i); }));
@@ -408,7 +425,9 @@
   function makeItem(type, gi, r, lv, trophy, fav) {
     var t = TAB[type] ? type : 'slime', sl, it, uq = -1, ku = null, rk = null, st = null, sp = 0, force = typeof fav === 'string' ? fav : null;
     if (force) fav = null;
+    var um = null;
     if (trophy) sl = 'amulet';
+    else if ((force && force.charAt(0) === 'u') || r >= 6) { r = 6; um = force && force.charAt(0) === 'u' ? force.slice(2) : UMK[Math.floor(Math.random() * UMK.length)]; sl = UM[um].s; }
     else if (force && force.charAt(0) === 'r') { r = 5; rk = force.slice(2); sl = RELIC[rk].s; }
     else if (r >= 5) { rk = pickRelic(fav, lv); sl = RELIC[rk].s; }
     else if (force || (r >= 4 && Math.random() < 0.35)) { var u = force || pickUnique(fav, lv); r = Math.max(r, 4);
@@ -416,7 +435,7 @@
     else sl = SLOTK[Math.floor(Math.random() * SLOTK.length)];
     var def = SLOT[sl];
     it = { u: Date.now().toString(36) + (uid++).toString(36), k: t, s: sl, r: r, lv: lv, t: 0, af: [], p: Math.floor(Math.random() * 4), b: Math.floor(Math.random() * 10) };
-    var n = Math.min(6, r + def.extra + (r >= 5 ? 1 : 0)), used = {}, order = [];
+    var n = Math.min(r >= 6 ? 7 : 6, r + def.extra + (r >= 5 ? 1 : 0)), used = {}, order = [];
     if (uq >= 0) { it.q = uq; used[UNIQ[uq][2]] = 3; order.push(UNIQ[uq][2]); }
     if (ku) { it.ku = ku; var kb = KU[ku].b; used[kb] = kb === 'kl' ? 2 : 3; order.push(kb); }
     if (st) { it.st = st; it.sp = sp; var sb = SETS[st].p[sp].b; used[sb] = 3; order.push(sb); }
@@ -425,14 +444,16 @@
     if (band >= 0 && !trophy && LBASE[sl] && Math.random() < 0.75) { it.lb = band * 2 + Math.floor(Math.random() * 2); it.im = [LBASE[sl][it.lb][1], +(0.9 + Math.random() * 0.2).toFixed(2)]; }
     for (var i = 0; i < n; i++) { var a = def.aff[Math.floor(Math.random() * def.aff.length)]; if (a === 'kl') continue; if (!used[a]) order.push(a); used[a] = (used[a] || 0) + 1; }
     // greater bonuses: Legendary 5% each, Mythical one for sure
-    var gi2 = r >= 5 ? Math.floor(Math.random() * order.length) : -1;
-    for (i = 0; i < order.length; i++) { var k = order[i]; it.af.push(rollAff(k, used[k], lv, null, r >= 4 && !AFF[k].int && (i === gi2 || Math.random() < 0.05))); }
+    // Unmeasured: two for sure
+    var gi2 = r >= 5 ? Math.floor(Math.random() * order.length) : -1, gi3 = r >= 6 && order.length > 1 ? (gi2 + 1 + Math.floor(Math.random() * (order.length - 1))) % order.length : -1;
+    for (i = 0; i < order.length; i++) { var k = order[i]; it.af.push(rollAff(k, used[k], lv, null, r >= 4 && !AFF[k].int && (i === gi2 || i === gi3 || Math.random() < 0.05))); }
     // "+1 knack level": rare, focus and amulet only
     if (!ku && r >= 2 && (sl === 'focus' || sl === 'amulet') && Math.random() < 0.06) it.af.push(rollAff('kl', 1, lv));
-    if (r >= 4 && uq < 0 && !ku && !st) it.sx = Math.floor(Math.random() * SUFFIX.length);
+    if (r >= 4 && uq < 0 && !ku && !st && !um) it.sx = Math.floor(Math.random() * SUFFIX.length);
     if (rk) it.rl = rk; else if (r >= 5) it.ab = ABK[Math.floor(Math.random() * ABK.length)];
     if (r >= 4) it.as = ASK[Math.floor(Math.random() * ASK.length)];
     if (it.rl === 'teth' && ['tally', 'last', 'echo', 'ward'].indexOf(it.as) < 0) it.as = ['tally', 'last', 'echo', 'ward'][Math.floor(Math.random() * 4)];
+    if (um) it.um = um;
     if (trophy) it.tr = trophy;
     return it;
   }
@@ -449,6 +470,7 @@
   function name(it) {
     if (it.tr) return it.tr;
     var plus = it.t ? ' +' + it.t : '';
+    if (it.um && UM[it.um]) return UM[it.um].n + plus;
     if (it.rl && RELIC[it.rl]) return RELIC[it.rl].n + plus;
     if (it.ku && KU[it.ku]) return KU[it.ku].n + plus;
     if (it.q != null && UNIQ[it.q]) return UNIQ[it.q][0] + plus;
@@ -462,7 +484,7 @@
   function setCount(st) { var P = A.loot && A.loot._P, n = 0; if (!P || !P.eq || !P.inv) return 0; for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var x = P.inv.find(function (y) { return y.u === P.eq[s]; }); if (x && x.st === st) n++; } return n; }
   function kuText(it) { var k = it.ku && KU[it.ku]; if (k) return '✪ ' + k.d; var S = it.st && SETS[it.st]; if (S) { var c = setCount(it.st); return '⬢ ' + S.n + ' (' + c + '/4) · 2 pieces: ' + S.d2 + ' · 4 pieces: ' + S.d4; } return ''; }
   function abText(it) { var r = it.rl && RELIC[it.rl]; if (r) return '★ ' + RTXT.word + ': ' + r.d + (it.ab && ABIL[it.ab] ? '  ★ ' + ABIL[it.ab].n + ': ' + ABIL[it.ab].d : ''); var a = it.ab && ABIL[it.ab]; return a ? '★ ' + a.n + ': ' + a.d : ''; }
-  function lore(it) { if (it.rl && RELIC[it.rl]) return RELIC[it.rl].l; if (it.ku && KU[it.ku]) return KU[it.ku].l; if (it.st && SETS[it.st]) return SETS[it.st].p[it.sp].l; return it.q != null && UNIQ[it.q] ? UNIQ[it.q][3] : ''; }
+  function lore(it) { if (it.um && UM[it.um]) return UM[it.um].l; if (it.rl && RELIC[it.rl]) return RELIC[it.rl].l; if (it.ku && KU[it.ku]) return KU[it.ku].l; if (it.st && SETS[it.st]) return SETS[it.st].p[it.sp].l; return it.q != null && UNIQ[it.q] ? UNIQ[it.q][3] : ''; }
   function sell(it) { return Math.round((6 + it.lv * 4) * Math.pow(it.r + 1, 2.1) * (1 + it.t * 0.1)); }
   function temperCost(it) { var t = it.t + 1; return { gold: Math.round((40 + it.lv * 12) * t * (it.r + 1)), mat: it.k, n: 2 + t * 2 + it.r }; }
   var matInfo = {}; for (var k in TAB) matInfo[k] = { name: TAB[k].mat[0], r: TAB[k].mat[1], price: [4, 9, 18, 35][TAB[k].mat[1]] };
@@ -476,6 +498,9 @@
     if (r === 0 && lv >= 10) r = 1; // no more grey junk later on
     return r;
   }
+  // Unmeasured roll: its own tiny chance, on top of the normal drops. Item level 20+ only. Tide and luck help.
+  var UMLV = 20;
+  function umChance(kind, lv, lb, tide) { if (lv < UMLV) return 0; return (kind === 'boss' ? 0.006 : kind === 'elite' ? 0.0006 : 0) * lb * (tide ? 2 : 1); }
   function stones(kind, out) {
     var ch = kind === 'boss' ? [.3, .3, .18] : kind === 'elite' ? [.04, .04, .025] : [.004, .004, .002], ks = ['upg', 'rrl', 'soak'];
     for (var i = 0; i < 3; i++) if (Math.random() < ch[i]) out.push({ cm: ks[i], n: 1 });
@@ -488,6 +513,8 @@
       for (var i = 0; i < 2; i++) { var r = Math.max(1, rollR(1.8 * lb, lv, pity)); out.push(makeItem(t, null, r, lv + 2, null, fav)); best = Math.max(best, r); }
       // bad luck: a Mythical for sure after 40 bosses without one
       if (pity) { pity.m = (pity.m || 0) + 1; if (best < 5 && pity.m >= 40) { out[0] = makeItem(t, null, 5, lv + 2); best = 5; } }
+      // the rarity above Mythical. Bad luck: one for sure after 90 late bosses without one
+      if (lv + 2 >= UMLV) { if (pity) pity.u = (pity.u || 0) + 1; if (Math.random() < umChance('boss', lv + 2, lb, cx.tide) || (pity && pity.u >= 90)) { out.unshift(makeItem(t, null, 6, lv + 2)); best = 6; } }
       // signature drop: the boss's own item (Mythical ones are rarer)
       var sig = bossSig(bossName);
       if (sig && sig.length) { var sk = sig[Math.floor(Math.random() * sig.length)], mythS = sk.charAt(0) === 'r'; if (Math.random() < (mythS ? 0.06 : 0.2) * lb) { out.push(makeItem(t, null, mythS ? 5 : 4, lv + 2, null, sk)); best = Math.max(best, mythS ? 5 : 4); } }
@@ -500,6 +527,7 @@
     } else {
       var gearChance = kind === 'elite' ? 0.55 : 0.045 + lv * 0.003, luck = (kind === 'elite' ? 1.6 : 1 + lv * 0.02) * lb;
       if (Math.random() < gearChance) { var r2 = rollR(luck, lv + (kind === 'elite' ? 1 : 0), pity); out.push(makeItem(t, null, r2, lv + (kind === 'elite' ? 1 : 0))); best = r2; }
+      if (Math.random() < umChance(kind, lv + 1, lb, cx.tide)) { out.push(makeItem(t, null, 6, lv + 1)); best = 6; }
       var bx = Math.random(); if (kind === 'elite' ? bx < 0.18 : bx < 0.02) out.push({ box: Math.random() < (kind === 'elite' ? 0.3 : 0.08) ? 'lock' : 'plain' });
       if (Math.random() < (kind === 'elite' ? 0.9 : 0.28)) out.push({ mat: t, n: kind === 'elite' ? 2 : 1 });
       stones(kind, out);
@@ -507,6 +535,7 @@
     }
     if (pity && (kind === 'boss' || kind === 'elite')) { if (best >= 4) pity.l = 0; else pity.l++; }
     if (pity && best >= 5) pity.m = 0;
+    if (pity && best >= 6) pity.u = 0;
     return out;
   }
   /* ---- Crafting 2.0: Polish (D4 masterwork), Upgrade stone, Reroll stone, Canal Water gamble ---- */
@@ -528,7 +557,7 @@
     if (!idx.length) return -1;
     var k = idx[Math.floor(Math.random() * idx.length)]; (it.pb = it.pb || []).push(k); return k;
   }
-  function room(it) { return it.af.length < Math.min(6, it.r + 2); }
+  function room(it) { return it.af.length < Math.min(it.r >= 6 ? 7 : 6, it.r + 2); }
   function addAff(it, greater) {
     var def = SLOT[it.s] || SLOT.amulet, have = {}, pool;
     for (var i = 0; i < it.af.length; i++) have[it.af[i][0]] = 1;
@@ -566,7 +595,7 @@
   function power(it) {
     var st = stats(it), p = 0;
     for (var k in st) p += (PW[k] || 0) * st[k];
-    if (it.as) p += 10; if (it.ab) p += 14; if (it.rl) p += 22; if (it.ku) p += 18; if (it.st) p += 14;
+    if (it.as) p += 10; if (it.ab) p += 14; if (it.rl) p += 22; if (it.um) p += 34; if (it.ku) p += 18; if (it.st) p += 14;
     return Math.round(p);
   }
   function compare(it, P) {
@@ -583,10 +612,10 @@
   }
   // total bonus from equipped gear
   function bonus(P) {
-    var o = { atk: 0, hp: 0, crit: 0, cdr: 0, gold: 0, xp: 0, regen: 0, boss: 0, dmg: 0, armor: 0, mhp: 0, leech: 0, luck: 0, knk: 0, kcd: 0, crd: 0, mvs: 0, cls: 0, eli: 0, shld: 0, ovr: 0, kl: 0, ab: {}, as: {}, rl: {}, ku: {}, set: {} };
+    var o = { atk: 0, hp: 0, crit: 0, cdr: 0, gold: 0, xp: 0, regen: 0, boss: 0, dmg: 0, armor: 0, mhp: 0, leech: 0, luck: 0, knk: 0, kcd: 0, crd: 0, mvs: 0, cls: 0, eli: 0, shld: 0, ovr: 0, kl: 0, ab: {}, as: {}, rl: {}, ku: {}, set: {}, um: {} };
     A.loot._P = P;
     if (!P || !P.eq || !P.inv) return o;
-    for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var it = P.inv.find(function (x) { return x.u === P.eq[s]; }); if (!it) continue; if (it.ab) o.ab[it.ab] = 1; if (it.ku && KU[it.ku]) o.ku[it.ku] = 1; if (it.rl && RELIC[it.rl]) o.rl[it.rl] = 1; if (it.as && ASP[it.as]) o.as[it.as] = 1; if (it.st && SETS[it.st]) o.set[it.st] = (o.set[it.st] || 0) + 1; var st = stats(it); for (var k in st) o[k] = (o[k] || 0) + st[k]; }
+    for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var it = P.inv.find(function (x) { return x.u === P.eq[s]; }); if (!it) continue; if (it.ab) o.ab[it.ab] = 1; if (it.um && UM[it.um] && !Object.keys(o.um).length) o.um[it.um] = 1; if (it.ku && KU[it.ku]) o.ku[it.ku] = 1; if (it.rl && RELIC[it.rl]) o.rl[it.rl] = 1; if (it.as && ASP[it.as]) o.as[it.as] = 1; if (it.st && SETS[it.st]) o.set[it.st] = (o.set[it.st] || 0) + 1; var st = stats(it); for (var k in st) o[k] = (o[k] || 0) + st[k]; }
     for (var sid in o.set) if (o.set[sid] >= 2) { var b2 = SETS[sid].b2; for (var bk in b2) o[bk] += b2[bk]; }
     o.crit = Math.min(o.crit, 40); o.cdr = Math.min(o.cdr, 45); o.armor = Math.min(o.armor, 45); o.leech = Math.min(o.leech, 6); o.luck = Math.min(o.luck, 100); o.kcd = Math.min(o.kcd, 30); o.mvs = Math.min(o.mvs, 25); o.crd = Math.min(o.crd, 150); o.shld = Math.min(o.shld, 6); o.kl = Math.min(o.kl, 4);
     if (o.ku.hollow) o.mhp -= 50;
@@ -621,7 +650,7 @@
     return out;
   }
   function price(it) { return Math.round(sell(it) * 4); }
-  A.loot = { KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
+  A.loot = { UM: UM, UMK: UMK, UMC: UMC, umText: umText, KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
     SETS: SETS, SETK: SETK, SETCOL: SETCOL, LBASE: LBASE, imText: imText, BSIG: BSIG, bossSig: bossSig, makeItem: makeItem,
     col: function (it) { return it.st && SETS[it.st] ? SETCOL : it.ku || (it.q != null && !it.tr) ? UCOL : RAR[it.r].col; }, rname: function (it) { return it.st && SETS[it.st] ? 'Set' : it.ku || (it.q != null && !it.tr) ? 'Unique' : RAR[it.r].name; },
     RELIC: RELIC, RLK: RLK, ASP: ASP, ASK: ASK, TXT: TXT, affLines: affLines, affText: affText, rerollOpts: rerollOpts, enchantCost: enchantCost, salvage: salvage, imprintCost: imprintCost, asText: asText, migrate: migrate, ABIL: ABIL, abText: abText, lore: lore, UNIQ: UNIQ, PRE: PRE, BASE: BASE, SUFFIX: SUFFIX, SLOT: SLOT, EQS: EQS, slotOf: slotOf, BOX: BOX, boxValue: boxValue, openBox: openBox, shopStock: shopStock, price: price, RAR: RAR, AFF: AFF, TAB: TAB, drops: drops, bonus: bonus, stats: stats, statText: statText, name: name, sell: sell, temperCost: temperCost, matInfo: matInfo };

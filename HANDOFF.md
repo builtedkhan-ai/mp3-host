@@ -157,6 +157,8 @@ Done: skill cinematic (`cine`), and five cutscene moments in `src/js/cinema.js` 
 
 **Art and references:** all cutscene art is drawn in code (new art, no sprites). Ideas taken from: loot beams in Diablo (a pillar of light in the drop's colour), hit-stop and punch-in on killing blows (Sekiro deathblows, Doom glory kills: the kill must read clearly and be a reward, and repeats are shorter). Free asset sites (kenney.nl, opengameart.org) could not be reached from the cloud computer on Dec 15, 2026, so no outside files are used; if one is added later, list its source and licence here.
 
+**Portraits in comic panels:** drawn at their own square shape, never mirrored, whole head inside the panel, and never blown up past about 1.6x their pixels (blown-up or mirrored faces look deformed). Some portrait paintings themselves have odd faces (for example marrow, a9_sabe, a1_tilda, a8_lio); fixing those means repainting them.
+
 **For people and test bots:**
 - Every cutscene ends by itself (about 2 to 5 seconds; shorter after the first time) and a tap or Space / Enter / Escape skips it. Comic panels wait for taps (one per panel), like dialogue.
 - While one plays, `<html data-cx="act|drop|fin|panel">` is set, and the overlay `#cx` is a button named "Cutscene playing...". A bot should tap it (or press Space) and carry on.

@@ -69,7 +69,7 @@
 "dmg": 100,
 "spd": 130,
 "r": 44,
-"s": 3.0,
+"s": 3,
 "col": "#2a4a5a",
 "bul": "#9fe0ff",
 "pat": [
@@ -171,7 +171,7 @@
 "dmg": 110,
 "spd": 120,
 "r": 44,
-"s": 3.0,
+"s": 3,
 "col": "#2a6a80",
 "bul": "#bff6ff",
 "pat": [
@@ -733,6 +733,53 @@
 "L": "me",
 "R": "teo"
 },
+{
+"bg": "docks"
+},
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"nar",
+"When the Envoy goes up the steps to find Calloway, Lio stays behind on the dock. He's staring at everything. The lamp posts. The canal boats. A dog asleep on a coil of rope. Mrs Doyle hanging out washing on a balcony across the water."
+],
+[
+"a8_lio",
+"Where are your weights?"
+],
+[
+"me",
+"Our what?"
+],
+[
+"a8_lio",
+"Your weights. Round your necks. How do you know who to bow to? How do you know who goes first at the bread shop?"
+],
+[
+"me",
+"Whoever gets there first goes first."
+],
+[
+"nar",
+"Lio stares at him like he's just said the sea is made of soup."
+],
+[
+"a8_lio",
+"...That's mad. How does anyone know where they stand?"
+],
+[
+"me",
+"Mostly they don't. We used to have papers. Ranks. Letters on a card. We stopped. It's been about a year. It's still a bit of a mess, honestly."
+],
+[
+"nar",
+"Lio looks at the dog on the rope. Then at the old woman. Then at a boy on the canal bank, maybe ten, throwing stones at a bottle and missing every time. Nobody is bowing to anybody."
+],
+[
+"a8_lio",
+"A mess. Yeah. ...It looks nice, though. As messes go."
+],
 [
 "nar",
 "That afternoon, the grey ship sends its iron sailors ashore to buy bread. Thirty of them, in grey jackets with the sleeves cut off, each with a dull dark weight on a string around the neck. They walk in a line. They don't look at anyone. They pay in exact coins and wait to be told they can go."
@@ -871,6 +918,10 @@
 ],
 [
 "nar",
+"{N} watches her look at the empty chair at the end of the table. Dad's chair. The one Pia stands on to reach the jam. Mom pulls it out. She doesn't sit in it. She just pulls it out, a little way, like you'd do for somebody who's about to come in."
+],
+[
+"nar",
 "She puts the iron down. Her hands are shaking. She looks at them like they belong to someone else."
 ],
 {
@@ -883,7 +934,7 @@
 ],
 [
 "pia",
-"What's he like? Dad. I don't remember him at all. I was a baby."
+"Tell me more about Dad. Not the ears. I've had the ears all month. What's he LIKE?"
 ],
 {
 "choice": [
@@ -1240,6 +1291,45 @@
 "L": "me",
 "R": "a8_lio"
 },
+{
+"bg": "pit"
+},
+{
+"L": "me",
+"R": "isolde"
+},
+[
+"nar",
+"Isolde finds {N} before he can go home. She doesn't ask. She just walks him to the old tannery pit and stands at the top with her stopwatch."
+],
+[
+"isolde",
+"One hour. Then you sleep. I've seen the big man on the dock. He moves like a cart going downhill. Slow to start. Impossible to stop. You won't beat him by being stronger."
+],
+[
+"me",
+"Then how?"
+],
+[
+"isolde",
+"By not being where he's going. Again. Go."
+],
+[
+"nar",
+"She makes him dodge rocks for an hour. Not fast ones. Big, slow ones, rolled down the side of the pit. He has to see where they'll be, not where they are. By the end he's covered in dust and his legs are shaking and he hasn't been hit for ten minutes."
+],
+[
+"isolde",
+"Eleven years undefeated means eleven years of people standing in front of him. Brave people. Stupid people. Don't be brave. Be somewhere else."
+],
+[
+"me",
+"That's your whole advice?"
+],
+[
+"isolde",
+"That's my whole advice. I clocked it. It took four seconds to say. Very efficient."
+],
 [
 "nar",
 "The duel is set for noon tomorrow, in the arena behind the Old Court. Nobody's used it since the Pit closed. By that evening, Wex has already printed tickets."
@@ -1542,6 +1632,37 @@
 "L": "me",
 "R": "a8_lio"
 },
+{
+"bg": "arena"
+},
+{
+"L": "me",
+"R": "a8_ossery"
+},
+[
+"nar",
+"In the tunnel under the seats, Ossery is sitting on a bench with ice on his shoulder. He waves {N} over with his good arm."
+],
+[
+"a8_ossery",
+"Can I tell you something, champion? When I was twelve, I was brass, and I fought an iron boy in a training yard. He was quicker than me. Much quicker. He beat me. Fair."
+],
+[
+"a8_ossery",
+"They Weighed us both again, after, because it was so strange. He was still iron. I was still brass. They gave me the medal. They said it was an accident. That iron can't beat brass, so it didn't really happen."
+],
+[
+"me",
+"What happened to him?"
+],
+[
+"a8_ossery",
+"Cliffs. Fourth Chain. I don't know his name. I never asked. I've been winning for eleven years, and every time, I think, I hope this one isn't iron. Today you weren't anything. It was the best fight of my life."
+],
+{
+"L": "me",
+"R": "a8_lio"
+},
 [
 "nar",
 "On the way out, Lio catches up with {N} in the tunnel under the seats. He's grinning so wide it looks like it hurts."
@@ -1689,6 +1810,33 @@
 "L": "me",
 "R": "hanne"
 },
+{
+"bg": "room"
+},
+{
+"L": "me",
+"R": "teo"
+},
+[
+"nar",
+"They plan it in the laundry, around the kitchen table, with Hanne's drawing of the ship weighed down at the corners with Mom's mugs. Teo volunteers first. He doesn't say anything. He just puts his hand on the drawing, flat, on the hold."
+],
+[
+"teo",
+"If there's a machine that takes light, I want to see it. My nan's light went somewhere. Everybody's did. I want to see one of the places it goes."
+],
+[
+"marrow",
+"That's a terrible reason to climb onto an enemy ship."
+],
+[
+"teo",
+"It's the only one I've got."
+],
+[
+"marrow",
+"...Fine. It's a good terrible reason. I'll stay on the steps with a rope and a loud voice. If anything goes wrong, I'll shout. I'm very good at shouting."
+],
 [
 "nar",
 "That night, a rowing boat slides out from the Saltgate steps with its oars wrapped in rags. {N}, Teo and Lio. Hanne stays on the dock with her notebook, counting the guards on deck by their lanterns."
@@ -1859,6 +2007,34 @@
 "L": "me",
 "R": "a8_lio"
 },
+[
+"nar",
+"At the foot of the last ladder, a guard steps out of the dark. Iron weight. Young. His bread is in his pocket. {N} knows him. The boy from the fish market. The one on his knees."
+],
+[
+"nar",
+"They look at each other. The boy's hand is on the bell rope. One pull, and the whole ship wakes up."
+],
+[
+"nar",
+"He doesn't pull it. He looks at {N} for a long time. Then he takes his hand off the rope, turns around, and walks away down the dark passage, slowly, whistling, like a man who has seen nothing at all."
+],
+[
+"a8_lio",
+"...That's Tam. From the market. He's never done anything wrong in his whole life. He just did."
+],
+[
+"teo",
+"Will he be in trouble?"
+],
+[
+"a8_lio",
+"Only if anyone finds out. On a ship, everyone finds out. ...But iron keeps iron's secrets. Usually. We'll see."
+],
+[
+"think",
+"Somebody stood in front of him once. Now he's standing aside for us. That's how it spreads."
+],
 [
 "nar",
 "At the very bottom of the hold, in the dark, is the Taker."
@@ -2156,6 +2332,41 @@
 "L": "me",
 "R": "a8_rhee"
 },
+{
+"bg": "wall"
+},
+{
+"L": "me",
+"R": "corin"
+},
+[
+"nar",
+"Corin is on the wall before {N}. He hasn't slept again. He's watching the grey ship through his telescope, and every few seconds he lowers it and rubs his eyes and lifts it again."
+],
+[
+"corin",
+"They're counting their chains. Over and over. Somebody on that deck is very nervous. I know what nervous looks like through a telescope. It looks like me."
+],
+[
+"me",
+"Is the Envoy coming?"
+],
+[
+"corin",
+"He's in a rowing boat on his own. No Lio. No guards. Rowing himself. Badly."
+],
+[
+"nar",
+"They watch him come. The Envoy of the First Shore, brass weight bouncing on his chest, rowing in circles for the first fifty yards before he gets the hang of it. A fishing boat goes past and the fisherman shouts advice. Rhee doesn't look up. But he takes the advice."
+],
+[
+"corin",
+"I almost like him. Don't tell anyone."
+],
+{
+"L": "me",
+"R": "a8_rhee"
+},
 [
 "a8_rhee",
 "So. Now you know what the hold is for."
@@ -2254,6 +2465,18 @@
 {
 "music": "tense"
 },
+[
+"nar",
+"For a while, neither of them says anything. They sit side by side on the cold stone of the Saltgate, the Envoy and the laundry boy, looking at the same grey ship from the same side of the wall."
+],
+[
+"a8_rhee",
+"Your Mr Mosse showed me the stone yesterday. Where the old man fixed the lamp. He made me put my hand on it. It's warm. It's like putting your hand on a sleeping animal."
+],
+[
+"a8_rhee",
+"Our wall is cold, Mr Vey. It has been cold my whole life. We feed it and feed it and it's never warm. I didn't know a wall could feel like that. I didn't know that was allowed."
+],
 [
 "nar",
 "Then, out in the harbour, the grey ship's chains start to move. All at once. Rising up out of the water, dripping, swinging, pointing at the Saltgate like long black fingers."
@@ -2373,6 +2596,14 @@
 ],
 [
 "nar",
+"{N} puts both hands flat on the wall, either side of the little light. He doesn't take. He gives. A pinch. Then more. Then a whole spark, the way Pia did at the Giving Table, too much, too fast."
+],
+[
+"nar",
+"The light stops slipping. It sinks back into the black stone like someone pulling a blanket up to their chin. Warm. Home. It stays."
+],
+[
+"nar",
 "Down on the deck of the grey ship, a man in a black coat is turning the big wheel of the Taker with both hands. He looks up. He sees {N} coming down the harbour steps. He doesn't run. He picks up two long knives."
 ],
 {
@@ -2399,6 +2630,10 @@
 [
 "nar",
 "Corvo goes down on the wet deck. The chains go limp and slide back into the sea, one by one, like snakes going home. In the wall, Hester Vey slips back into the stone with the others, like someone getting back into a warm bed."
+],
+[
+"nar",
+"At the rail of the grey ship, a line of iron sailors has gathered to watch. Nobody cheers. Nobody helps Corvo up, either. They just look at him, then at {N}, with faces that don't give anything away. Tam is at the end of the line. When {N} looks at him, he looks at the deck."
 ],
 [
 "nar",
@@ -2609,6 +2844,41 @@
 }
 ]
 },
+{
+"bg": "wall"
+},
+{
+"L": "me",
+"R": "maren"
+},
+[
+"nar",
+"Late that night, Mom comes up onto the Saltgate in her coat and slippers. She's never been up on the wall at night. Hanne told her where Hester's light sits. Third tower, a hand's width above the old founding stone."
+],
+[
+"nar",
+"She puts her hand on the stone. It's warm there. Warmer than anywhere else on the wall."
+],
+[
+"maren",
+"Somebody tried to take her. Again. Two hundred years later. The same family has to keep fighting the same fight."
+],
+[
+"me",
+"We won."
+],
+[
+"maren",
+"This time. I'm learning that's all you ever get, love. This time."
+],
+[
+"nar",
+"She stays there a long while with her hand on the stone. When she takes it away, there's a faint gold print of her fingers left behind, that fades very slowly, like breath on a window."
+],
+[
+"maren",
+"Goodnight, Hester. Don't let them push you around. We never do."
+],
 {
 "gain": {
 "gold": 1420,
@@ -2866,6 +3136,50 @@
 "L": "me",
 "R": "a1_clerk"
 },
+{
+"L": "me",
+"R": "odile"
+},
+[
+"nar",
+"Odile brings a coat. A proper sailor's coat, thick wool, with a hood and deep pockets. She holds it up against {N} like a tailor."
+],
+[
+"odile",
+"Second hand. Don't ask whose. He doesn't need it any more. It's paid for, so don't try. I keep a list too, you know. Different from Bran's. Mine's people I owe. You're on it. You've been on it since you stopped the fire on Coal Street."
+],
+{
+"L": "me",
+"R": "wex"
+},
+[
+"wex",
+"I've brought chestnuts. And this."
+],
+[
+"nar",
+"Wex hands him a small iron box with holes in the lid. Inside, a single coal, glowing. It doesn't burn the box. It doesn't burn anything. It's just warm."
+],
+[
+"wex",
+"Fire that knows where it belongs. It'll stay lit for a month. For the cold nights. Don't talk to it. It gets clingy."
+],
+{
+"L": "me",
+"R": "calloway"
+},
+[
+"calloway",
+"I've written you a letter of introduction. From the city. Official. It took me three days and eleven drafts. I'd like it noted that it says 'with respect' and not 'with love', because I'm a professional."
+],
+[
+"nar",
+"She hands it over. On the back of the envelope, small, in pencil, where the official seal doesn't reach, it says: 'With love. Come back. C.'"
+],
+[
+"nar",
+"{N} reads it twice. Then he puts it in the inside pocket of Odile's coat, against his chest, next to the little bone-handled knife from Mom."
+],
 [
 "nar",
 "Mrs Fenn from the Hall comes with a tin of her own. Inside: twenty sheets of good paper, two pencils, and a list of words in the First Shore language, copied out in her neat clerk's hand from a book nobody's opened in sixty years."
@@ -3015,6 +3329,26 @@
 [
 "nar",
 "Corin, Hanne, Teo and Marrow are coming. Nobody asked them to. Marrow said someone has to count everyone twice. Teo didn't say anything at all, which is how Teo volunteers."
+],
+{
+"L": "me",
+"R": "marrow"
+},
+[
+"nar",
+"Marrow packs like a soldier. Two shirts. One knife. A flask that isn't tea. A tin of boot polish she says is for emergencies. She won't say what kind."
+],
+[
+"marrow",
+"I've never been across the sea. Forty years on that wall, looking at it. Never once went to see what it was keeping out. Seems rude, when you put it like that."
+],
+[
+"me",
+"You don't have to come."
+],
+[
+"marrow",
+"I know. That's why I'm coming. First thing I've done in forty years nobody sent me a letter about."
 ],
 {
 "bg": "docks"
@@ -3303,6 +3637,30 @@
 },
 [
 "nar",
+"In the afternoon, {N} sits with the iron sailors on the lower deck, because nobody tells him he can't. They're mending ropes. Their hands move so fast he can't follow them. Tam is there, the boy from the fish market and the hold. He doesn't say anything about the hold. Neither does {N}."
+],
+[
+"nar",
+"Tam shows him the iron knot. It's a knot that gets tighter the harder you pull it, and comes loose with one flick if you know where to touch it. {N} gets it wrong eleven times. On the twelfth, the whole lower deck claps, slowly, the way you clap for a toddler who's walked."
+],
+[
+"crowd",
+"Iron knot. Holds anything. Holds a ship to a cliff in a storm. Brass don't know it. Brass never needed to."
+],
+[
+"nar",
+"Then an old iron woman starts singing while she works. A long, low song with no words. The others join in, one by one, until the whole lower deck is humming."
+],
+[
+"crowd",
+"Ninth Chain song. Your dad's song. He sings it so badly we had to learn it right, just to drown him out."
+],
+[
+"think",
+"Dad's song. I'm hearing Dad's song."
+],
+[
+"nar",
 "That evening, Rhee invites {N} to eat in the officers' cabin. White cloth. Silver forks. Four kinds of bread. Through the floor, very faintly, {N} can hear the iron sailors in the hold below, eating whatever iron eats, singing something low and slow."
 ],
 [
@@ -3511,6 +3869,26 @@
 "L": "me",
 "R": "hanne"
 },
+{
+"L": "me",
+"R": "a8_ossery"
+},
+[
+"nar",
+"Ossery comes up from below and sits down on the deck next to {N}, which makes the boards creak. He's holding the little iron girl's toy weight. She's asleep in a pile of sailcloth, and she's dropped it."
+],
+[
+"a8_ossery",
+"She'll be Weighed next year. Six. I hope she's iron. Isn't that a strange thing to hope? Iron's hard. But iron is together. Brass is alone. Gold is very, very alone."
+],
+[
+"nar",
+"He puts the toy weight back in the little girl's hand, very gently, without waking her."
+],
+{
+"L": "me",
+"R": "hanne"
+},
 [
 "nar",
 "Later, when the deck is quiet, Hanne finds {N} at the rail. She has her notebook open to a clean page. At the top, in her small square writing, it says 'Sea.' Under it, she's drawn the field of light, as well as she can, with a pencil."
@@ -3584,6 +3962,30 @@
 [
 "corin",
 "No. They're milking it."
+],
+{
+"L": "me",
+"R": "a8_lio"
+},
+[
+"a8_lio",
+"Weighing's on the dock. Right when we land. Keep your hands at your sides. Don't look at the gold robes. Don't make jokes. They don't have jokes in the Weighing House."
+],
+[
+"me",
+"None?"
+],
+[
+"a8_lio",
+"One. It's about a tin man and a bucket. Nobody laughs at it. It's been the same joke for three hundred years."
+],
+[
+"nar",
+"{N} looks up at the cliffs, at the thousands of chains running down into the sea, at the city carved into rock and wrapped in fog. Somewhere up there, on the Ninth Chain, a man is singing badly to the iron."
+],
+[
+"think",
+"I'm here, Dad. I'm on the dock. Hold on to my ears."
 ],
 {
 "gain": {

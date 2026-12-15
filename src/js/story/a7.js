@@ -1866,11 +1866,11 @@
 ],
 [
 "maren",
-"Fourteen years I told myself he was dead. It was easier. You can be sad about dead. You can't be sad about 'didn't come home'. That's just... waiting. Forever."
+"For a year I set his place at the table. Every night. Then one night Pia needed his chair to reach the jam, and I let her, and I never set it again. That chair's been a step-ladder for thirteen years."
 ],
 [
 "maren",
-"And now I have to be angry. Because if he's alive, he didn't come home. I don't know how to do that yet. Give me a minute. Give me a year."
+"Alive. And not here. I don't know which one to feel first. Give me a minute. Give me a year."
 ]
 ],
 "else": [
@@ -1895,7 +1895,7 @@
 ],
 [
 "maren",
-"Fourteen years I told myself he was dead. It was easier. Now I have to think about what's stopping him. I don't know how to do that yet. Give me a minute. Give me a year."
+"For a year I set his place at the table. Then I stopped. Now I have to think about what's been stopping him all this time. Give me a minute. Give me a year."
 ]
 ],
 "else": [
@@ -1913,7 +1913,7 @@
 ],
 [
 "maren",
-"Fourteen years I told myself he was dead. It was easier. Now there's a place with a name. I don't know how to do that yet. Give me a minute. Give me a year."
+"For a year I set his place at the table. Then I stopped. Now there's a place with a name, and I don't know if I should set it again. Give me a minute. Give me a year."
 ]
 ]
 }

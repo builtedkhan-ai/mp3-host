@@ -34,8 +34,9 @@ if (/data-inline/.test(html)) throw new Error('A data-inline tag in src/index.ht
 
 const buf = Buffer.from(html, 'utf8');
 const outFile = path.join(OUT, 'index.html');
-// Files served next to the page and fetched when needed (cast fight bodies): src/assets/cast -> en/cast
-const LAZY = [['cast', path.join(SRC, 'assets', 'cast'), path.join(OUT, 'cast')]];
+// Files served next to the page and fetched when needed: cast fight bodies (src/assets/cast -> en/cast)
+// and streamed music (src/assets/music -> en/music)
+const LAZY = [['cast', path.join(SRC, 'assets', 'cast'), path.join(OUT, 'cast')], ['music', path.join(SRC, 'assets', 'music'), path.join(OUT, 'music')]];
 const lazyFiles = [];
 for (const [name, from] of LAZY) if (fs.existsSync(from)) for (const f of fs.readdirSync(from).sort()) lazyFiles.push([name, f, fs.readFileSync(path.join(from, f))]);
 function lazySame() {

@@ -111,7 +111,7 @@ input.nm{width:100%;height:54px;border-radius:5px;border:1px solid var(--line);b
 #banner{position:absolute;left:0;right:0;top:33%;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}
 #banner b{display:block;font:600 clamp(34px,10vw,64px)/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.9)}
 #banner small{display:block;color:#f0e6d2;font:italic 17px Spectral,serif;margin-top:6px;text-shadow:0 2px 6px #000;padding:0 20px}
-#pad{position:absolute;right:calc(8px + var(--sar));bottom:calc(12px + var(--sab));width:240px;height:240px;pointer-events:none}
+#pad{position:absolute;right:calc(8px + var(--sar));bottom:calc(12px + var(--sab));width:240px;height:240px;pointer-events:none;transform:scale(var(--padS,1));transform-origin:bottom right}
 .sk{position:absolute;width:58px;height:58px;border-radius:50%;border:2px solid rgba(190,240,255,.35);background:radial-gradient(circle at 35% 30%,rgba(90,150,170,.6),rgba(14,26,32,.9));pointer-events:auto;font:600 12px/1.05 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8fbff;display:grid;place-items:center;text-align:center;overflow:hidden;touch-action:none;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .sk::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(0,0,0,.72) calc(var(--p,0)*1turn),transparent 0)}
 .sk i{font-style:normal;font-size:21px;display:block;line-height:1;margin-bottom:1px}
@@ -137,7 +137,7 @@ input.nm{width:100%;height:54px;border-radius:5px;border:1px solid var(--line);b
 #pause{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;background:rgba(5,5,6,.7)}
 #pause .panel{padding:22px;width:min(340px,92vw);display:grid;gap:10px;text-align:center}
 #tapc{position:fixed;left:0;right:0;bottom:calc(40px + var(--sab));text-align:center;color:#e8f6fa;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;z-index:12;text-shadow:0 2px 6px #000}
-@media (orientation:landscape) and (max-height:500px){#dlg{min-height:100px;padding:12px 14px}#dlg .txt{font-size:16px}#pad{transform:scale(.82);transform-origin:bottom right}.menu{grid-template-columns:repeat(3,1fr)}#choice{bottom:calc(118px + var(--sab))}
+@media (orientation:landscape) and (max-height:500px){#dlg{min-height:100px;padding:12px 14px}#dlg .txt{font-size:16px}#pad{transform:scale(calc(.82*var(--padS,1)));transform-origin:bottom right}.menu{grid-template-columns:repeat(3,1fr)}#choice{bottom:calc(118px + var(--sab))}
 #hub{padding-left:calc(12px + var(--sal,0px));padding-right:calc(12px + var(--sar,0px))}#hub>*{width:min(470px,60vw);margin-left:auto!important;margin-right:0!important}
 #title{padding:12px 22px calc(14px + var(--sab))}#title h1{font-size:min(15vw,24vh)}#title .stamp{margin:0 0 8px}#title p{margin:6px 0 12px;font-size:15px;max-width:40em}#title .row{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));width:min(560px,100%)}
 #sheet{padding-top:calc(8px + var(--sat))}#sheet .doll{grid-template-columns:repeat(8,1fr)}#sheet .slot{min-height:66px;padding:6px 2px 4px}#sheet .slot .si{font-size:19px}#sheet .panel{width:min(760px,100%)}
@@ -229,3 +229,7 @@ body.trailer #hud,body.trailer #banner,body.trailer #combo,body.trailer #toast{d
 .wd-beast.lock{opacity:.45}
 .wd-res{margin:8px 0;padding:8px 10px;border-left:2px solid #ffd27a;background:rgba(60,48,28,.35);text-align:left;font-size:14px;line-height:1.45}
 #wdCol small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+
+/* boss intro: fight buttons and HUD step back while the name card shows */
+body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bintro #hud .top{opacity:.0;transition:opacity .25s}
+#pad,#potB,#nasB,#boss,#hud .top{transition:opacity .35s}

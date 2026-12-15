@@ -148,7 +148,19 @@ Settings-style modifiers exist for endgame runs (swarm, brutal +40% damage, iron
 - `cleanSave` sanitises values on load. A cloud copy is also kept in the player's slot on the artifact host (`pushCloud`; newer copy wins on start). **[unverified]** whether the cloud copy still works on plain GitHub Pages; it only does something if the host provides `db`.
 
 ### Cinematics
-Done: skill cinematic (`cine`). **Paused / not built** (plan only): the five new cinematics, see section 11.
+Done: skill cinematic (`cine`), and five cutscene moments in `src/js/cinema.js` (live Dec 15, 2026):
+1. **Mythical / Unmeasured drop**: falling star, gauge ring (Unmeasured breaks it), item icon and name. Fires from `dropFx` in engine.js for rank 5+ drops.
+2. **Boss finisher**: the screen splits along a white cut, "FALLEN", boss name and title. Fires from `kill()` for story bosses; the win screen waits for it.
+3. **Act title cards**: ink-wipe of the act's place, big act numeral and name. Fires in `startChapter` when a chapter starts a new act.
+4. **Low health**: grey-out, heartbeat red edges and cracks under 30% health. VISUAL ONLY, no stat change. Drawn inside the battle canvas.
+5. **Comic panels**: painted 3-panel pages, from a story step `{"panel":[{bg,who,side,cap,say,fx}, ...]}` (now in a9 Iron Row, a10 Marrow Counts, a15 Present).
+
+**For people and test bots:**
+- Every cutscene ends by itself (about 2 to 5 seconds; shorter after the first time) and a tap or Space / Enter / Escape skips it. Comic panels wait for taps (one per panel), like dialogue.
+- While one plays, `<html data-cx="act|drop|fin|panel">` is set, and the overlay `#cx` is a button named "Cutscene playing...". A bot should tap it (or press Space) and carry on.
+- Battles pause underneath while a drop or finisher plays, so a bot's fight timer will see a few seconds with no action.
+- Turn cutscenes off for a bot run with `?cx=off` in the address, `localStorage['measured.cxoff']='1'`, or `ASC.cx.off=true` (low health still draws; it never blocks input).
+- `?cxdemo=drop|um|boss|act|panel|low` links are **look-check pictures for screenshots, not the game**. With `&cxt=` they are frozen on purpose and show a "LOOK CHECK" tag; reload without `cxdemo` to play.
 
 ### Endgame **[checked]**
 `engine.js` around line 2769: the Depths (endless descent), daily Bounties, the weekly Open Tally, Renown.
@@ -176,6 +188,7 @@ In the repo: only the build tools above. Test tools live in the project files fo
 - `tools/playtest/static.js` is the **story checker**: loads `http://localhost:8765/en/` and checks every chapter and job for missing backgrounds, portraits, unknown speakers, unknown areas, and broken text ("undefined", "NaN", double spaces). **[checked]** I ran it on `main`: no missing backgrounds, portraits or speakers, no bad text, 100 chapters. It lists 8 enemy ids (deepeel, goldguard, taker, chainbound, lampless, weigher, siegemarine, hollowling) as "not in EN table". I confirmed these are real enemies from the 3D enemy bodies (`enemy-bodies.js`), so that is a harmless warning from an out-of-date check. **[unverified]** for the other five; only deepeel, goldguard and hollowling were grepped.
 - `tools/playtest/play.js`: `node play.js por|lan startCh endCh` walks chapters in portrait (390x844) or landscape (844x390) and takes screenshots into `/tmp/pt/`. Use it for the visual playtest.
 - Run these with Playwright (preinstalled in cloud sessions, `NODE_PATH=$(npm root -g)` may be needed).
+- Cutscenes: see section 7, Cinematics, "For people and test bots" (tap `#cx` or press Space to skip; `?cx=off` turns them off).
 - Handy console API: `ASC.dbg` (P, B, SC, CHAP, JOBS, BOSS, CAST, startChapter, startJob, startPit, toHub, gainXP, save, spawn, win, kill, ...).
 
 ## 10. Rules of thumb for changes
@@ -193,7 +206,7 @@ In the repo: only the build tools above. Test tools live in the project files fo
 
 **Paused now (Z said: pause everything except this handoff):**
 1. **Brutal difficulty rework.** Branch `claude/project-thread-bfsvgk`, one commit `6c2d35d` (unmerged, the only unmerged work branch **[checked]**). Bosses get champion powers, new moves and wrath phases; no stun-lock, faster monsters, weaker tonics. Status from the project coordinator (**[unverified]** by me): chapters 13-61 are tuned (the bot wins about 50-75% with 15-50% health left). Chapters 80-100 are still too hard (bot wins 25-50%), and escort fights lose too often. Next steps: ease chapters 80+, re-run the 100-boss test, then merge/push. Target: "hard but winnable". (The commit message itself says "late chapters too hard".) Z says plain Brutal was too easy. Simulation notes: `brutal-difficulty.md` and `sim-brutal.js` (project files).
-2. **Five new cinematics** (plan: `notes/cinematics-plan.md`). I found **no WIP branch** and the plan says no code was written, so treat it as not started. The five: Mythical/Unmeasured drop, boss finishers, act title cards, a low-health moment (VISUAL ONLY, no damage boost), comic panels (Ren finds Dad in a9 "Iron Row"; Marrow holds the stair in a10). The plan lists where each goes in `engine.js`.
+2. **Five new cinematics**: DONE and live on main (Dec 15, 2026). See section 7, Cinematics.
 3. **Full visual playtest** of all 100 chapters, hub, menus, loot and cinematics at phone sizes, with screenshots; fix overlapping text, broken icons, old sprites, stuck bars, repeated story prompts. Free for the other Claude.
 
 **Planned, not approved:** Part 2 (ch 101-200), `notes/part2-plan.md`.

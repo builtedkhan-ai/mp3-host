@@ -1705,7 +1705,7 @@ function spawn(type,tier,x,y,delay,forceElite){
   if(elite){eliteAff(e,eliteAffN(tier));e.hp*=1.25*(1+.35*(e.aff.length-1))} // champions with more powers are tougher (2026-12-15: they died in 1-3s)
   if(B.prot&&Math.random()<.45)e.tg=B.prot;
   if(DM()){e.hp*=dmv('hp',1);e.dmg*=dmv('dmg',1);e.spd*=dmv('spd',1)}
-  e.born=B.t+(delay||0);if(adOn()){const r=adMul(),C=chal();e.hp*=r*C.hp;e.dmg*=(1+(r-1)*.6)*C.dmg;e.xp*=C.rw;e.gold*=C.rw;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
+  e.born=B.t+(delay||0);if(adOn()){const r=adMul(),C=chal();e.hp*=r*C.hp;e.dmg*=(1+(r-1)*.6)*C.dmg*(C.c===2?1-(1-BRK.lm)*brL():1);e.xp*=C.rw;e.gold*=C.rw;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
   e.max=e.hp;B.en.push(e);return e;
 }
 /* per-boss health tuning from bot playtests (2026-12-15): aim for a 30-60s fight with normal gear */
@@ -1764,7 +1764,7 @@ function lootHtml(got){if(!ASC.loot)return '';const L=ASC.loot;const it=got.item
   const more=got.items.length>8?`<div class="loot">+${got.items.length-8} more</div>`:'';const m=Object.keys(got.mats).map(k=>`${esc(L.matInfo[k].name)} ×${got.mats[k]}`).join(' · ');
   const bx=Object.keys(got.boxes||{}).map(k=>`<div class="loot" style="color:${L.BOX[k].col}"><b>Cache</b> ${esc(L.BOX[k].name)} ×${got.boxes[k]}</div>`).join('');
   return (it||m||bx||cmx||brk)?`<div class="lootbox"><div class="sec">Loot</div>${bx}${it}${more}${cmx?`<div class="loot">${cmx}</div>`:''}${brk}${m?`<div class="loot" style="color:var(--dim)">${m}</div>`:''}${got.sold?`<div class="loot" style="color:var(--dim)">Satchel full: sold for ${got.sold} coin</div>`:''}</div>`:''}
-function hurtProt(dmg){const t=B.prot;if(!t||t.inv>0||B.ended)return;dmg=Math.round(dmg*.8);t.hp-=dmg;t.inv=.4;addNum(t.x,t.y-60,'-'+dmg,'#ffb08a');if(t.hp<=0){t.hp=0;B.reason=fillN(CAST[t.id].name)+' went down.';lose()}}
+function hurtProt(dmg){const t=B.prot;if(!t||t.inv>0||B.ended)return;dmg=Math.round(dmg*(brutal()?BRK.pt:.8));t.hp-=dmg;t.inv=.4;addNum(t.x,t.y-60,'-'+dmg,'#ffb08a');if(t.hp<=0){t.hp=0;B.reason=fillN(CAST[t.id].name)+' went down.';lose()}}
 function hurtT(t,dmg){if(t===B.prot)hurtProt(dmg);else hurt(dmg)}
 function asOn(){return (B&&B.witness&&!B.seen)?{}:(GB().as||{})}
 function hitEnemy(e,dmg,a,kb,crit){
@@ -2021,7 +2021,7 @@ function bossAI(b,dt){
   const BR=brutal();if(BR&&brTick(b,dt))return;
   b.t-=dt*sp;
   if(!b.pat){b.vx*=.9;b.vy*=.9;b.vx+=dx/d*30*dt;b.vy+=dy/d*30*dt;b.st='idle';if(b.t<=0){const pats=b.d.pats&&b.d.pats.length?b.d.pats:['chase','fan'];b.pat=BR?brNext(b,pats):pats[b.pi%pats.length];b.pi++;b.ps=0;b.t=0;startPat(b)}return}
-  const pat=b.pat,done=()=>{b.pat=null;b.t=BR?(b.enr?.1:.22):b.enr?.25:.45;b.st='idle';b.alpha=1};
+  const pat=b.pat,done=()=>{b.pat=null;b.t=BR?(b.enr?.1:.22)+BRK.gp*brL():b.enr?.25:.45;b.st='idle';b.alpha=1};
   if(pat==='chase'){b.st='move';b.vx+=(dx/d*b.spd*1.15-b.vx)*dt*4;b.vy+=(dy/d*b.spd*1.15-b.vy)*dt*4;if(b.t<=-2.1)done()}
   else if(pat==='lunge'){if(b.ps===0){b.st='wind';b.vx*=.8;b.vy*=.8;if(b.t<=-.6){b.ps=1;b.t=0;b.vx=Math.cos(b.la)*b.spd*4.6;b.vy=Math.sin(b.la)*b.spd*4.6;b.st='attack'}}
     else if(b.ps===1){if(b.t<=-.45){b.ps=2;b.t=0}}else{b.vx*=.85;b.vy*=.85;if(b.t<=-.35){if(b.enr&&!b.l2){b.l2=1;b.ps=0;b.t=0;startPat(b)}else{b.l2=0;done()}}}}
@@ -2048,10 +2048,14 @@ function bossAI(b,dt){
 /* 1 up to tier 25, fading to 0 by tier 45: the late game is already crowded, so the generic Brutal boosts fade out */
 function brF(){const t=(B&&B.q&&B.q.tier)||1;return t<=25?1:t>=45?0:(45-t)/20}
 function brutal(){return !!(B&&B.ad&&!(B.q&&B.q.uber)&&chal().c===2)}
+/* late easing (2026-12-15): bot tests had ch 64-100 bosses winning only 0-25% on Brutal while Hard won ~100%. From tier 30 to 44 Brutal bosses get a short rest between moves again (readable, like good ARPG bosses), hit softer and have a bit less health, and monsters hit a little softer,
+   so late Brutal lands at about 50-75% bot wins (hard but winnable). Escorts: the person you protect takes less damage on Brutal (they lost almost every escort). */
+const BRK={ld:.56,lh:.8,lm:.88,pt:.45,gp:.12,t0:30,t1:44};
+function brL(){const t=(B&&B.q&&B.q.tier)||1;return t<=BRK.t0?0:t>=BRK.t1?1:(t-BRK.t0)/(BRK.t1-BRK.t0)}
 const BRA=['frost','mortar','burning','toxic','sparking','blazing','saw','hexer','gilded','berserk']; // champion powers that work on a boss
 const BRP=['cage','cross','hunt','comet','wrath'];
 const BRX={pat:'Out of patience',patD:'It hits harder every second now. Finish it.',wr:'{n} is furious',wrD:'It calls for help.'};
-function brBoss(b){const t=b.tier||1;eliteAff(b,t>=10&&t<30?2:1,BRA);b.xp*=1.5;b.gold*=1.5;if(t>=30)b.dmg*=.78;b.brW=t>=4?[.66,.33]:[.5];b.brI=Math.floor(Math.random()*4)}
+function brBoss(b){const t=b.tier||1;eliteAff(b,t>=10&&t<30?2:1,BRA);b.xp*=1.5;b.gold*=1.5;if(t>=30)b.dmg*=.78;{const l=brL();b.dmg*=1-(1-BRK.ld)*l;b.hp*=1-(1-BRK.lh)*l}b.brW=t>=4?[.66,.33]:[.5];b.brI=Math.floor(Math.random()*4)}
 /* bosses and champions: a short stun, then 3s (champions 1.5s) where nothing stuns them again */
 function brStun(e){if(B.t<(e.stE||0)){e.stun=Math.min(e.stun,e.stE-B.t);return}if(B.t<(e.stI||0)){e.stun=0;return}
   e.stun=Math.min(e.stun,e.boss?.3:.8);e.stE=B.t+e.stun;e.stI=e.stE+(e.boss?3:1.5)}

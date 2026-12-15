@@ -35,7 +35,7 @@ for(const x of (ASC.extra||[])){try{const c=CHAP.find(c=>c.id===x.ch);if(!c||!Ar
   else if(x.after==='start'){i=0;while(i<st.length&&!Array.isArray(st[i])&&!st[i].battle&&!st[i].choice)i++}
   else{i=st.findIndex(s=>s&&s.battle&&s.battle.id===x.after);if(i<0)continue;i++}
   st.splice(i,0,...body)}catch(e){console.warn('extra',e)}}JOBS.sort((a,b)=>(a.req||0)-(b.req||0));PITS.sort((a,b)=>(a.req||0)-(b.req||0));
-for(const k in BOSS){const b=BOSS[k];if(!b.pats)b.pats=b.pat||['chase','fan']}
+for(const k in BOSS){const b=BOSS[k];b.bid=k;if(!b.pats)b.pats=b.pat||['chase','fan']}
 const GROWTH=CORE.growth&&CORE.growth.length?CORE.growth:['One mote.','Two motes.','Darts.','Homing.','Five, piercing.','Shards.','Lances.','Sigils.','Chains.'];
 const MLOOK={hair:'#1f1d1c',hairStyle:'short',skin:'#e6bf9c',top:'#4a4f58',top2:'#8a6a48',pants:'#2b2e35',eye:'#6fb6d8',weapon:'none',weaponCol:'#bff3ff'};
 if(ASC.PORTLOOK)for(const k in ASC.PORTLOOK){const c=CAST[k];if(c&&c.look)Object.assign(c.look,ASC.PORTLOOK[k])}
@@ -980,7 +980,7 @@ function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.
 function mythOffer(){if(mode!=='hub'||!P||(P.flags&&P.flags.mythT))return;if(!$('sheet').classList.contains('hide'))return;const L=ASC.loot;if(!L||!L.BOX.myth)return;
   sheet(ADX.mythT,`<div class="card" style="border-left:3px solid #ff4f7b"><div class="tx"><b style="color:#ff4f7b">${esc(L.BOX.myth.name)}</b><small>${ADX.mythD}</small></div><button class="btn p" id="mythGo">${ADX.mythC}</button></div>`,
   b=>{b.querySelector('#mythGo').addEventListener('click',()=>{P.flags=P.flags||{};P.flags.mythT=1;P.box.myth=(P.box.myth||0)+1;save();closeSheet();au.sfx('unlock');toast(ADX.mythOk);refreshHub()})})}
-/*CRT*/const CRT={t:'Credits',d:'The people behind the art.',b:'Open',sprT:'Goblin, orc and skeleton sprites',sprD:'From the Liberated Pixel Cup (LPC) and the Universal LPC Spritesheet Character Generator. Ren\'s body, the cast\'s fight bodies and their animations: Flare avatar art by Clint Bellanger and the Flare team (flarerpg.org, github.com/flareteam/flare-game), CC-BY-SA 3.0. Dressed, recoloured and arranged for this game.',lic:'Licences',by:'Artists',src:'Source: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator and opengameart.org',monT:'Monster sprites',monD:'Free art from OpenGameArt.org.',porT:'Character portraits',porD:'Made from the Flare Portrait Packs 1 to 5 by Justin Nichol. Faces were blended, recoloured and relit for this game. Licence: CC-BY-SA 3.0 (also GPL 2.0/3.0). Our changed portraits are shared under the same licence.',porS:'Source: opengameart.org/content/flare-portrait-pack-number-one (and packs two to five)',icT:'Icons',icD:'Skill, item and menu icons by Lorc and Delapouite, from game-icons.net. Licence: CC BY 3.0. Recoloured for this game.',icS:'Source: game-icons.net · creativecommons.org/licenses/by/3.0',vfxT:'Spell and sword effects',vfxD:'"Weapon Slash Effect", "Arcane Magic Effect", "Cosmic Time", "Earth Impact" and "Angel Shield Effect" by Cethiel; "Radial lightning effect" by 13rice; "Plasma Electric Effect Animations" by Reactorcore; "2D Explosion Animations" by Sinestesia (recoloured). Spell glows, sparks, fire and smoke from the "Particle Pack" by Kenney (kenney.nl). Licence: CC0 (public domain). Thank you.',vfxS:'Source: opengameart.org/content/weapon-slash-effect, opengameart.org/content/radial-lightning-effect and opengameart.org/content/particle-pack-80-sprites',sfxT:'Hit sounds',sfxD:'Hit, crit and heavy-kill sounds are mixed from the "Punch" and "Impact" packs by qubodup on OpenGameArt.org. Other sounds: SFX Kit by Wyzowl. Licence: CC0 (public domain). Thank you.',sfxS:'Source: opengameart.org/content/punch and opengameart.org/content/impact'};/*CRTEND*/
+/*CRT*/const CRT={t:'Credits',d:'The people behind the art.',b:'Open',sprT:'Goblin, orc and skeleton sprites',sprD:'From the Liberated Pixel Cup (LPC) and the Universal LPC Spritesheet Character Generator. Ren\'s body, the cast\'s fight bodies and their animations: Flare avatar art by Clint Bellanger and the Flare team (flarerpg.org, github.com/flareteam/flare-game), CC-BY-SA 3.0. Dressed, recoloured and arranged for this game. Monster bosses: Flare enemy art by Clint Bellanger and the Flare team (CC-BY-SA 3.0); wolves from \'Wolf monsters animated\' by Danimal, Micket and Poss (opengameart.org/content/wolf-monsters-animated, CC-BY-SA). Recoloured per boss.',lic:'Licences',by:'Artists',src:'Source: github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator and opengameart.org',monT:'Monster sprites',monD:'Free art from OpenGameArt.org.',porT:'Character portraits',porD:'Made from the Flare Portrait Packs 1 to 5 by Justin Nichol. Faces were blended, recoloured and relit for this game. Licence: CC-BY-SA 3.0 (also GPL 2.0/3.0). Our changed portraits are shared under the same licence.',porS:'Source: opengameart.org/content/flare-portrait-pack-number-one (and packs two to five)',icT:'Icons',icD:'Skill, item and menu icons by Lorc and Delapouite, from game-icons.net. Licence: CC BY 3.0. Recoloured for this game.',icS:'Source: game-icons.net · creativecommons.org/licenses/by/3.0',vfxT:'Spell and sword effects',vfxD:'"Weapon Slash Effect", "Arcane Magic Effect", "Cosmic Time", "Earth Impact" and "Angel Shield Effect" by Cethiel; "Radial lightning effect" by 13rice; "Plasma Electric Effect Animations" by Reactorcore; "2D Explosion Animations" by Sinestesia (recoloured). Spell glows, sparks, fire and smoke from the "Particle Pack" by Kenney (kenney.nl). Licence: CC0 (public domain). Thank you.',vfxS:'Source: opengameart.org/content/weapon-slash-effect, opengameart.org/content/radial-lightning-effect and opengameart.org/content/particle-pack-80-sprites',sfxT:'Hit sounds',sfxD:'Hit, crit and heavy-kill sounds are mixed from the "Punch" and "Impact" packs by qubodup on OpenGameArt.org. Other sounds: SFX Kit by Wyzowl. Licence: CC0 (public domain). Thank you.',sfxS:'Source: opengameart.org/content/punch and opengameart.org/content/impact'};/*CRTEND*/
 const MUSCR={t:'Music',d:'Free music from OpenGameArt.org, all CC0 (public domain). The other tracks were made for this game. Thank you.',
   l:[['Streets and docks','"Dark Alleys, Dark Times" by Section 31','opengameart.org/content/dark-alleys-dark-times'],
      ['Sewers, mines and the seam','"When the Shadows Gather" by Tsorthan Grove','opengameart.org/content/when-the-shadows-gather'],
@@ -1361,7 +1361,7 @@ function startBattle(q,onEnd,opt){
   if(mission==='escape')B.exit={x:AW/2,y:110,r:95};
   if(q.ally&&CAST[q.ally])B.helper={id:q.ally,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0};
   if(q.protect&&CAST[q.protect]){const hp=260+(q.tier||1)*140;B.prot={id:q.protect,x:AW/2+70,y:B.p.y+40,hp,max:hp,face:-1,walk:0,inv:0,wx:AW/2,wy:AH/2}}
-  try{const bq=q.boss&&BOSS[q.boss];cbPreload([q.ally,q.protect,bq&&bq.draw==='person'?bq.cast:null])}catch(_){}
+  try{const bq=q.boss&&BOSS[q.boss];cbPreload([q.ally,q.protect,bq&&bq.draw==='person'?bq.cast:null]);if(bq&&bq.draw!=='person')cbGet(q.boss,1)}catch(_){}
   B.cam.x=B.p.x;B.cam.y=B.p.y;
   const rr=seeded((q.area||'x').length*977+(q.tier||1)*131);const types=AREA_DECOR[q.area]||['rock'];
   for(let i=0;i<34;i++){const x=60+rr()*(AW-120),y=60+rr()*(AH-120);if(Math.hypot(x-AW/2,y-AH/2)<200||(B.exit&&Math.hypot(x-B.exit.x,y-B.exit.y)<140))continue;B.decor.push({x,y,t:types[Math.floor(rr()*types.length)],s:.8+rr()*.6})}
@@ -2015,14 +2015,14 @@ function drawBattle(){
     if(e.spawnT>0){g.strokeStyle='rgba(220,200,255,.6)';g.lineWidth=2;g.beginPath();g.arc(e.x,e.y,Math.max(1,e.r*(1-Math.min(1,e.spawnT))),0,6.283);g.stroke();continue}
     g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(e.x,e.y,e.r*1.05,e.r*.35,0,0,6.283);g.fill();
     const o={t:T,face:e.face,phase:e.ph,state:e.stun>0?'idle':e.st==='wind'||e.st==='cast'||e.st==='fade'?'wind':e.st==='attack'?'attack':(Math.hypot(e.vx,e.vy)>20?'move':'idle'),hurt:e.flash>0?.5:0,alpha:e.alpha,col:e.elite?'#ffcf4a':(e.boss?e.d.col:undefined),crown:!!(e.elite||(e.boss&&e.d.draw!=='person'))};
-    const sid=sprEnemyId(e),ss=sid&&sprGet(sid),cbb=e.boss&&e.d.draw==='person'&&cbGet(e.d.cast);
+    const sid=sprEnemyId(e),ss=sid&&sprGet(sid),cbb=e.boss&&(e.d.draw==='person'?cbGet(e.d.cast):cbGet(e.d.bid||e.id,1));
     if(cbb)drawCastBoss(e);
     else if(ss)drawEnemySpr(e,ss);
     else if(ENLOOK[e.d.draw||e.type]&&!(e.boss&&e.d.draw==='person')){const lk=e.boss&&e.d.col?Object.assign({},ENLOOK[e.d.draw||e.type],{top:e.d.col}):ENLOOK[e.d.draw||e.type],mv=Math.hypot(e.vx,e.vy);if(mv>25)e._pw=(e._pw||0)+mv*.0011;
       tryDraw(()=>art.person(g,e.x,e.y,.95*e.s,lk,{t:T+e.ph,face:e.face,walk:mv>25&&e.st!=='attack'?e._pw*12:0,swing:e.st==='attack'||e.st==='cast'?(T*2.2+e.ph)%1:e.st==='wind'?.12:-1,hurt:o.hurt,alpha:e.alpha,aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':undefined}))}
     else if(e.boss&&e.d.draw==='person'){tryDraw(()=>art.person(g,e.x,e.y,e.s,lookOf(e.d.cast),{t:T,face:e.face,walk:Math.hypot(e.vx,e.vy)>30?T*12:0,swing:e.st==='attack'?(T*3)%1:-1,hurt:o.hurt,alpha:e.alpha,aura:e.enr?(e.d.bul||'#ff3a5a'):undefined}))}
     else tryDraw(()=>art.enemy(g,e.d.draw||e.type,e.x,e.y,e.s,o));
-    const topY=cbb?e.y-80*CB_K*(1+(e.s-1)*.7)*(cbb.D.k||1)+e.r*2.4:!ss?e.y:ss.t.mon?e.y-(ss.t.walk[4]*.7*ss.t.k+(ss.t.lift||0))*e.s+e.r*2.4:e.y-50*SPK*e.s+e.r*2.4;
+    const topY=cbb&&e._cbTop!=null?e._cbTop+e.r*2.4:!ss?e.y:ss.t.mon?e.y-(ss.t.walk[4]*.7*ss.t.k+(ss.t.lift||0))*e.s+e.r*2.4:e.y-50*SPK*e.s+e.r*2.4;
     if(!e.boss&&e.hp<e.max){const w=e.r*2;g.fillStyle='rgba(0,0,0,.6)';g.fillRect(e.x-w/2,topY-e.r*2.4-12,w,4);g.fillStyle=e.elite?'#ffcf4a':'#e8645a';g.fillRect(e.x-w/2,topY-e.r*2.4-12,w*e.hp/e.max,4)}
     if(e.affL){g.save();g.font='600 12px "Barlow Condensed",sans-serif';g.textAlign='center';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';const L2=e.affL2||[e.affL];L2.forEach((ln,i)=>{const y=topY-e.r*2.4-18-(L2.length-1-i)*13;g.strokeText(ln,e.x,y);g.fillStyle='#ffd27a';g.fillText(ln,e.x,y)});g.restore()}
     if(e.aff)tryDraw(()=>affDraw(g,e,topY));
@@ -2147,14 +2147,14 @@ function drawAllyBody(id,h,hurt){const b=flbBuild(id);if(!b)return false;const m
 /* CAST BODIES: Flare bodies dressed and baked per character (sprites/cast-bodies.js, tools/cast-bodies/), 8 directions like Ren.
    Sheets are separate files (cast/<id>.webp), fetched the first time someone is needed; until then the old body is drawn. */
 const CBS={};
-function cbGet(id){const D=ASC.CASTB&&ASC.CASTB[id];if(!D)return null;let o=CBS[id];
-  if(!o){const im=new Image();im.decoding='async';o=CBS[id]={im,D,ok:0,t:{}};im.onload=()=>{o.ok=1};im.onerror=()=>{o.ok=-1};im.src=D.u}
+function cbGet(id,mon){const T0=mon?ASC.BOSSB:ASC.CASTB,D=T0&&T0[id];if(!D)return null;const ck=(mon?'b:':'')+id;let o=CBS[ck];
+  if(!o){const im=new Image();im.decoding='async';o=CBS[ck]={im,D,ok:0,t:{}};im.onload=()=>{o.ok=1};im.onerror=()=>{o.ok=-1};im.src=D.u}
   return o.ok===1?o:null}
 function cbPreload(ids){for(const id of ids)if(id)cbGet(id)}
 function cbTintC(o,col){let c=o.t[col];if(!c){const im=o.im;c=o.t[col]=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=col;x.fillRect(0,0,c.width,c.height)}return c}
 /* draw one frame: an = stance|run|swing|cast, i = frame, a = facing angle (null keeps the last), k = size */
 function cbDraw(o,h,an,i,a,k,fx){const F=o.D.fr[an]||o.D.fr.stance;i=Math.max(0,Math.min(F.length-1,i|0));if(a!=null)h.cbd=renDir(a);if(h.cbd==null)h.cbd=h.face<0?0:4;
-  const f=F[i][h.cbd];if(!f||f[2]<2)return;k*=o.D.k||1;const dx=h.x+f[4]*k,dy=h.y+f[5]*k,w=f[2]*k,hh=f[3]*k;
+  const f=F[i][h.cbd];if(!f||f[2]<2)return;k*=o.D.k||1;const dx=h.x+f[4]*k,dy=h.y+f[5]*k,w=f[2]*k,hh=f[3]*k;h._cbTop=dy;
   g.save();if(fx&&fx.alpha!=null&&fx.alpha<1)g.globalAlpha*=Math.max(0,fx.alpha);
   if(fx&&fx.aura){g.save();g.globalAlpha*=.4+.2*Math.sin(T*6);g.drawImage(cbTintC(o,fx.aura),f[0],f[1],f[2],f[3],dx-1.5,dy-1.5,w+3,hh+3);g.restore()}
   g.drawImage(o.im,f[0],f[1],f[2],f[3],dx,dy,w,hh);
@@ -2170,7 +2170,7 @@ function drawCastAlly(id,h,hurt){const o=cbGet(id);if(!o)return false;const mv=M
   if(h.swT>0&&o.D.w!=='none'&&o.D.w!=='bow'){const p=1-h.swT/.28;if(p<.75){const aa=a+(-1.2+2.4*Math.min(1,p*1.6)),len=o.D.w==='staff'?40:o.D.w==='fist'?22:32;g.save();g.globalAlpha=.35*(1-p);crescent(h.x+Math.cos(a)*7,h.y-34,len*.95,a-1.2,aa,5,1,.7,0);g.restore()}}
   return true}
 /* bosses who are people */
-function drawCastBoss(e){const o=cbGet(e.d.cast);if(!o)return false;if(e._st!==e.st){e._st=e.st;e._sT=T}const age=T-(e._sT||0),mv=Math.hypot(e.vx,e.vy);
+function drawCastBoss(e){const mon=e.d.draw!=='person',o=mon?cbGet(e.d.bid||e.id,1):cbGet(e.d.cast);if(!o)return false;if(e._st!==e.st){e._st=e.st;e._sT=T}const age=T-(e._sT||0),mv=Math.hypot(e.vx,e.vy);
   let an='stance',i=cbStance(e),a=null;const toP=Math.atan2(B.p.y-e.y,B.p.x-e.x);
   if(e.stun>0){a=toP}
   else if(e.st==='attack'){an=o.D.w==='bow'?'cast':'swing';i=Math.min(3,Math.floor(age*12));a=toP}
@@ -2179,7 +2179,7 @@ function drawCastBoss(e){const o=cbGet(e.d.cast);if(!o)return false;if(e._st!==e
   else if(mv>25){an='run';e._wk=(e._wk||0)+Math.min(.1,T-(e._lt||T))*(9+mv*.02);i=Math.floor(e._wk)%8;a=Math.atan2(e.vy,e.vx)}
   else a=toP;
   e._lt=T;const fl=e.flash>0;
-  cbDraw(o,e,an,i,a,CB_K*(1+(e.s-1)*.7)*(1+(e.hk>0?e.hk*1.4:0)),{alpha:e.alpha,aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':null,tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):null,tintA:fl?(e.flash>.07?.8:.4):0});
+  cbDraw(o,e,an,i,a,(mon?e.s/(e.d.s||e.s):CB_K*(1+(e.s-1)*.7))*(1+(e.hk>0?e.hk*1.4:0)),{alpha:(e.alpha==null?1:e.alpha)*(o.D.g?.8:1),aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':null,tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):null,tintA:fl?(e.flash>.07?.8:.4):0});
   return true}
 function drawPersonSpr(id,h,dirHint,hurt){const s=sprGet(id);if(!s)return false;
   const mv=Math.hypot(h.vx||0,h.vy||0);const dir=mv>25?dir4(h.vx,h.vy):dirHint;

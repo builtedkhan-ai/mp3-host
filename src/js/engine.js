@@ -157,7 +157,7 @@ $('tNew').addEventListener('click',()=>{au.init();au.on();au.sfx('select');
 $('tCont').addEventListener('click',()=>{au.init();au.on();au.sfx('select');P=load();if(!P){toTitle();return}toHub()});
 
 /* ================= HUB ================= */
-function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.mythT))setTimeout(mythOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);hk('toHub',msg)}
+function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.mythT))setTimeout(mythOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);setTimeout(()=>{try{memTrim()}catch(e){}},1200);hk('toHub',msg)}
 function bagDot(){const b=$('mBag');if(b)b.classList.toggle('dot',!!(P&&P.newN))}
 function refreshHub(){bagDot();
   $('hRk').textContent=rmOff();rmBtn();
@@ -1390,7 +1390,7 @@ function startBattle(q,onEnd,opt){
   B.tips=tips;
   setTimeout(()=>{if(B&&B.q===q)nextWave()},300);
   banner(fillN(q.name||'Fight'),fillN(q.tip||tips[0]||''),2.4);
-  B.tipI=q.tip?-1:0;hk('battle',q,opt);
+  B.tipI=q.tip?-1:0;try{memTrim(120000)}catch(e){}hk('battle',q,opt);
 }
 function spellApi(){
   return{
@@ -2123,7 +2123,7 @@ function flbSex(sx){const F=ASC.FLB&&ASC.FLB[sx];if(!F)return null;let o=flbImg[
   return o.n>=Object.keys(F.L).length?o:null}
 function flbHex(c,m){c=String(c||'#888');if(c[0]!=='#')return '#888';if(c.length===4)c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3];
   const v=[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.substr(i,2),16)*m))));return 'rgb('+v.join(',')+')'}
-function flbBuild(id){if(flbBody[id]!==undefined)return flbBody[id];const L=lookOf(id)||{};const sx=L.female?'female':'male',S=flbSex(sx);if(!S)return null;
+function flbBuild(id){if(flbBody[id]!==undefined){if(flbBody[id])flbBody[id].lu=performance.now();return flbBody[id]}const L=lookOf(id)||{};const sx=L.female?'female':'male',S=flbSex(sx);if(!S)return null;
   const any=S.L.boots,W=any.naturalWidth,H=any.naturalHeight,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   const t=document.createElement('canvas');t.width=W;t.height=H;const y=t.getContext('2d');
   const bald=L.hairStyle==='bald'&&S.L.baldSkin,skin=L.skin||'#e0b48e',pants=L.pants||'#2a2a30';
@@ -2132,7 +2132,7 @@ function flbBuild(id){if(flbBody[id]!==undefined)return flbBody[id];const L=look
   for(const r of lay){if(!r||!S.L[r[0]])continue;y.globalCompositeOperation='source-over';y.clearRect(0,0,W,H);y.drawImage(S.L[r[0]],0,0);
     y.globalCompositeOperation='multiply';y.fillStyle=flbHex(r[1],r[2]);y.fillRect(0,0,W,H);y.globalCompositeOperation='destination-in';y.drawImage(S.L[r[0]],0,0);x.drawImage(t,0,0)}
   const red=document.createElement('canvas');red.width=W;red.height=H;const rx=red.getContext('2d');rx.drawImage(c,0,0);rx.globalCompositeOperation='source-atop';rx.fillStyle='#ff5a4a';rx.fillRect(0,0,W,H);
-  return flbBody[id]={c,red,fr:ASC.FLB[sx].fr}}
+  return flbBody[id]={c,red,fr:ASC.FLB[sx].fr,lu:performance.now()}}
 function drawAllyBody(id,h,hurt){const b=flbBuild(id);if(!b)return false;const mv=Math.hypot(h.vx||0,h.vy||0)>30;let an,i,a=null;
   if(h.swT>0){an='swing';a=h.fa!=null?h.fa:(h.face<0?Math.PI:0);i=Math.min(3,Math.floor((1-h.swT/.28)*4.5))}
   else if(mv){an='run';a=Math.atan2(h.vy,h.vx);i=Math.floor((h.walk||T*12)*1.1)%8}
@@ -2152,7 +2152,7 @@ function drawAllyBody(id,h,hurt){const b=flbBuild(id);if(!b)return false;const m
 const CBS={};
 function cbGet(id,mon){const T0=mon?ASC.BOSSB:ASC.CASTB,D=T0&&T0[id];if(!D)return null;const ck=(mon?'b:':'')+id;let o=CBS[ck];
   if(!o){const im=new Image();im.decoding='async';o=CBS[ck]={im,D,ok:0,t:{}};im.onload=()=>{o.ok=1};im.onerror=()=>{o.ok=-1};im.src=D.u}
-  return o.ok===1?o:null}
+  o.lu=performance.now();return o.ok===1?o:null}
 function cbPreload(ids){for(const id of ids)if(id)cbGet(id)}
 function cbTintC(o,col){let c=o.t[col];if(!c){const im=o.im;c=o.t[col]=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=col;x.fillRect(0,0,c.width,c.height)}return c}
 /* draw one frame: an = stance|run|swing|cast, i = frame, a = facing angle (null keeps the last), k = size */
@@ -2195,7 +2195,14 @@ const PIMG={};
 function hasPort(id){return !!(ASC.PORT&&ASC.PORT[id])}
 function portImg(id){if(!hasPort(id))return null;let o=PIMG[id];
   if(!o){const im=new Image();o=PIMG[id]={im,c:null,d:null};im.onload=()=>{o.c=bustCanvas(im,0);o.d=bustCanvas(im,1)};im.src=ASC.PORT[id]}
-  return o.c?o:null}
+  o.lu=performance.now();return o.c?o:null}
+/* PHONE MEMORY: portraits, ally bodies and cast sheets are big pictures kept in memory once used. iPhone Safari
+   closes the tab when pictures use too much memory, so anything not drawn for a while is let go (it reloads when needed). */
+function memTrim(age){const now=performance.now(),old=o=>o&&now-(o.lu||0)>(age==null?90000:age),free=c=>{if(c){c.width=c.height=0}};let n=0;
+  for(const k in PIMG){const o=PIMG[k];if(o.c&&old(o)){free(o.c);free(o.d);delete PIMG[k];n++}}
+  for(const k in flbBody){const o=flbBody[k];if(o&&old(o)){free(o.c);free(o.red);delete flbBody[k];n++}}
+  for(const k in CBS){const o=CBS[k];if(o.ok&&old(o)){for(const c in o.t)free(o.t[c]);delete CBS[k];n++}}
+  return n}
 function bustCanvas(im,dim){const n=im.naturalWidth||448,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d');x.drawImage(im,0,0,n,n);
   x.globalCompositeOperation='destination-in';const gr=x.createLinearGradient(0,n*.8,0,n);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,n,n);
   if(dim){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(10,12,20,.5)';x.fillRect(0,0,n,n)}
@@ -2633,6 +2640,8 @@ $('trSkip').addEventListener('click',e=>{e.stopPropagation();endTrailer()});
 /* ================= LOOP ================= */
 let last=performance.now();
 function loop(now){
+  /* battery: menus and the title only need 30 frames a second (fights and story keep full speed) */
+  if((mode==='hub'||mode==='title')&&now-last<30&&now>=last){requestAnimationFrame(loop);return}
   const raw=(now-last)/1000;const dt=Math.min(.05,raw);last=now;T+=dt;
   /* full detail always: the game never lowers quality on its own (Smooth mode in Settings is the player's choice only) */
   if(Q!==qTop()){Q=qTop();resize()}
@@ -2654,7 +2663,7 @@ padSize();
 toTitle();
 requestAnimationFrame(loop);
 ASC.eng={get P(){return P},get B(){return B},get SC(){return SC},get mode(){return mode},get T(){return T},CHAP,JOBS,CAST,BOSS,EN,ACTS,art,au,sheet,closeSheet,toast,esc,fillN,fmtT,chNum,startBattle,toHub,save,refreshHub,gainXP,bark,hitEnemy,ring,puff,fxT,addNum,banner,atk,maxHp,gearLv,lookOf,drawStill,hexA,POT_MAX,NAS_MAX,AW,AH,isOpen:()=>!$('sheet').classList.contains('hide')};hk('ready');
-ASC.dbg={get P(){return P},camK:()=>camK(),spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
+ASC.dbg={memTrim,get P(){return P},camK:()=>camK(),spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
   next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}else if(mode==='cine'&&CN)cineEnd()},trueRank,rmRun,rmSheet,rmOpen,cine:k=>{startCine(CINE[k]||k,()=>setMode('hub'))},cn:()=>CN&&{t:CN.t,ready:CN.ready}};
 })();
 

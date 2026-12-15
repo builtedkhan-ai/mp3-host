@@ -66,3 +66,6 @@ Everyone who fights next to Ren, everyone he protects, and every boss who is a p
 (src/js/sprites/cast-bodies.js + src/assets/cast/*.webp, copied to en/cast/ by the build and loaded on demand).
 They are baked from Flare's avatar art (CC-BY-SA 3.0) by `python3 tools/cast-bodies/bake.py <flare-game checkout> [id ...]`;
 outfits and colours live in tools/cast-bodies/outfits.json. Needs Python 3 with numpy and Pillow.
+The 22 monster bosses work the same way: `python3 tools/cast-bodies/bake_bosses.py <flare-game> <wolf pack folder> [boss ...]`
+with tools/cast-bodies/bosses.json (Flare fantasycore/empyrean_campaign enemies; wolves from opengameart.org/content/wolf-monsters-animated).
+A boss with no sheet falls back to the old drawing.

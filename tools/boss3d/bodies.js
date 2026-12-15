@@ -1613,3 +1613,14 @@ DEF.a13_commodore = {
       const cg = grp(g, [end[0], end[1] - 0.25, end[2]]); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; add(cg, G.box(0.018, 0.42, 0.018), s.brass, [Math.cos(a) * 0.2, 0, Math.sin(a) * 0.2]); }
       add(cg, G.cyl(0.22, 0.22, 0.03, 12), s.brass, [0, 0.21, 0]); add(cg, G.cone(0.22, 0.15, 12), s.brass, [0, 0.3, 0]); add(cg, G.cyl(0.22, 0.22, 0.03, 12), s.brass, [0, -0.21, 0]); add(cg, G.ico(0.09, 1), s.lite); halo(cg, [0, 0, 0], 0.9, '#9ae8ff', 0.5); }); }
 };
+
+// ===== PART TWO bodies, group A (acts XVII-XXII and enemies pruner..unlit). Only the group A job edits between these lines. =====
+// ===== end of group A =====
+
+// (spacer: keep these lines so the two groups merge cleanly)
+// (spacer)
+// (spacer)
+// (spacer)
+
+// ===== PART TWO bodies, group B (acts XXIII-XXVIII and enemies rootspawn, whitemarine, petalguard). Only the group B job edits between these lines. =====
+// ===== end of group B =====

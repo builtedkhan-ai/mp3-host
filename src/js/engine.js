@@ -76,6 +76,7 @@ Object.assign(EN,{
 });
 const AREA_DECOR={sewer:['puddle','crate','bones','lamp','pipe'],forest:['tree','grass','mushroom','rock'],court:['pillar','banner','grass','crate'],city:['lamp','crate','crack','barrel'],arena:['banner','torch','pillar'],mine:['rock','lamp','crate','puddle'],rift:['crack','rock','bones'],void:['crack','rock'],swamp:['lily','tree','mushroom','puddle'],tower:['pillar','chimney'],hall:['pillar','banner','torch'],
  docks:['barrel','rope','crate','lamp'],pit:['torch','cage','barrel'],office:['desk','ledger','pillar'],archive:['ledger','desk','pillar'],wall:['sandbag','torch','crack'],seam:['crack','rock','puddle'],market:['stall','crate','barrel','lamp'],basin:['puddle','crack','rock','barrel'],rooftop:['chimney','pipe','crate'],room:['crate','barrel'],clinic:['cot','crate']};
+  Object.assign(AREA_DECOR,{ironship:['chains','barrel','rope','cagelamp'],calder:['weight','lamp','banner','pillar'],ironrow:['chains','crate','torch','barrel'],weighhouse:['pillar','weight','banner'],scaletower:['weight','pillar','cagelamp'],shaft:['cagelamp','rock','crack'],deep:['glass','puddle','glass'],siegewall:['sandbag','torch','crack','chains'],blackship:['chains','cage','cagelamp','rope'],hollow:['ash','crack','rock','ash'],epilogue:['lamp','sandbag','cagelamp']});
 const AW=1000,AH=1300;
 
 /* ---------- save / settings ---------- */
@@ -1503,6 +1504,7 @@ let atkHeld=false;
 /* Battle music by area: streets and docks, the dark places underground, the rest keep the game's own tracks. */
 const AREA_MUS={docks:'streets',market:'streets',city:'streets',rooftop:'streets',office:'streets',court:'streets',archive:'streets',wall:'streets',
   sewer:'under',mine:'under',basin:'under',seam:'under',rift:'under',void:'under',swamp:'under'};
+  Object.assign(AREA_MUS,{calder:'streets',ironrow:'streets',weighhouse:'streets',epilogue:'streets',shaft:'under',deep:'under',hollow:'under'});
 function areaTrack(a){return AREA_MUS[a]||'battle'}
 const MISSION_TXT={survive:'Survive',hold:'Hold the circle',escape:'Get out',protect:'Keep them alive',clear:'',boss:'',duel:''};
 function startBattle(q,onEnd,opt){
@@ -2102,6 +2104,7 @@ function showResult(){
 /* --- battle drawing --- */
 /* ================= FEEL: lighting, impact, gibs, orbs, kill streaks ================= */
 const DARK={sewer:.86,mine:.85,rift:.8,void:.82,hall:.72,tower:.7,arena:.62,docks:.7,swamp:.72,forest:.62,city:.66,court:.6,basin:.84,seam:.86,pit:.72,wall:.66,market:.58};
+  Object.assign(DARK,{ironship:.68,calder:.5,ironrow:.78,weighhouse:.6,scaletower:.66,shaft:.84,deep:.72,siegewall:.7,blackship:.8,hollow:.62,epilogue:.55});
 let LC=null,LG=null;
 function glowDot(c,x,y,r,a){const gr=c.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(0,0,0,${a})`);gr.addColorStop(.45,`rgba(0,0,0,${a*.8})`);gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
 function lightPass(k,sx,sy){
@@ -2142,6 +2145,7 @@ const ATM={sewer:{fog:'#5a6e58',fa:.2,m:'#a8e07a',mk:'spore',mn:26},mine:{fog:'#
   court:{fog:'#8a8070',fa:.1,m:'#ffe6b0',mk:'dust',mn:24},rooftop:{fog:'#6a6e7a',fa:.2,m:'#ffb060',mk:'ember',mn:16},
   forest:{fog:'#4a5a4a',fa:.22,m:'#d8ff7a',mk:'fly',mn:20},hall:{fog:'#5a5468',fa:.12,m:'#c8e8ff',mk:'dust',mn:24},
   tower:{fog:'#5a5468',fa:.16,m:'#c8e8ff',mk:'spark',mn:22},arena:{fog:'#6a6e78',fa:.16,m:'#ffb060',mk:'ember',mn:18}};
+  Object.assign(ATM,{ironship:{fog:'#7a8ca0',fa:.18,m:'#d8e6f4',mk:'dust',mn:18},calder:{fog:'#c8a070',fa:.1,m:'#ffe6a0',mk:'dust',mn:24},ironrow:{fog:'#5a4a40',fa:.2,m:'#ffa050',mk:'ember',mn:30},weighhouse:{fog:'#b0a890',fa:.1,m:'#fff2d0',mk:'dust',mn:26},scaletower:{fog:'#6a5a70',fa:.14,m:'#ffe0b0',mk:'dust',mn:22},shaft:{fog:'#3a5a70',fa:.2,m:'#8fe9ff',mk:'spark',mn:26},deep:{fog:'#3a9ab8',fa:.2,m:'#c8f8ff',mk:'spark',mn:40},siegewall:{fog:'#6a3a2a',fa:.22,m:'#ff9a40',mk:'ember',mn:36},blackship:{fog:'#8a8a98',fa:.24,m:'#b8b8c8',mk:'dust',mn:24},hollow:{fog:'#9a9aa0',fa:.28,m:'#d0d0d4',mk:'dust',mn:44},epilogue:{fog:'#c88a6a',fa:.1,m:'#ffe0a0',mk:'dust',mn:18}});
 function mixHex(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
 function atmosInit(){const a=ATM[B.q.area]||{fog:'#5a5a64',fa:.16,m:'#ffe6b0',mk:'dust',mn:22};
   const fog=[],tx=['smoke_04','smoke_07','smoke_09'];

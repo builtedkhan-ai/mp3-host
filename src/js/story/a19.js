@@ -357,13 +357,13 @@
          16
         ],
         [
-         "wolf",
+         "frostthing",
          6
         ]
        ],
        [
         [
-         "wolf",
+         "frostthing",
          10
         ],
         [
@@ -377,7 +377,7 @@
          20
         ],
         [
-         "wolf",
+         "frostthing",
          8
         ]
        ]
@@ -527,7 +527,7 @@
            14
           ],
           [
-           "wolf",
+           "frostthing",
            6
           ]
          ]
@@ -555,7 +555,7 @@
            14
           ],
           [
-           "wolf",
+           "frostthing",
            6
           ]
          ]
@@ -1172,7 +1172,7 @@
          22
         ],
         [
-         "wolf",
+         "frostthing",
          4
         ]
        ],
@@ -1188,7 +1188,7 @@
          18
         ],
         [
-         "wolf",
+         "frostthing",
          8
         ]
        ]
@@ -1355,13 +1355,13 @@
              20
             ],
             [
-             "wolf",
+             "frostthing",
              6
             ]
            ],
            [
             [
-             "wolf",
+             "frostthing",
              10
             ],
             [
@@ -1469,13 +1469,13 @@
              24
             ],
             [
-             "wolf",
+             "frostthing",
              6
             ]
            ],
            [
             [
-             "wolf",
+             "frostthing",
              12
             ],
             [
@@ -1489,7 +1489,7 @@
              26
             ],
             [
-             "wolf",
+             "frostthing",
              8
             ]
            ]
@@ -1815,7 +1815,7 @@
       "waves": [
        [
         [
-         "wolf",
+         "frostthing",
          10
         ],
         [
@@ -1829,13 +1829,13 @@
          20
         ],
         [
-         "wolf",
+         "frostthing",
          8
         ]
        ],
        [
         [
-         "wolf",
+         "frostthing",
          14
         ],
         [
@@ -1894,7 +1894,7 @@
          22
         ],
         [
-         "wolf",
+         "frostthing",
          6
         ]
        ],
@@ -2454,7 +2454,7 @@
          22
         ],
         [
-         "wolf",
+         "frostthing",
          4
         ]
        ],
@@ -2468,7 +2468,7 @@
          2
         ],
         [
-         "wolf",
+         "frostthing",
          6
         ]
        ],
@@ -3994,7 +3994,7 @@
      "choice": [
       {
        "t": "Take the hearth-coal.",
-       "note": "Leaving Kell, you took a coal from the long hall's fire in a clay pot. The warmth of Kell goes with you, and with anyone who stands near you.",
+       "note": "Leaving Kell, you took a coal from the long hall's fire in a clay pot. The warmth of Kell goes with you, and with anyone who stands near you. This choice is permanent.",
        "set": {
         "p2_gift_hearth": 1
        },
@@ -4014,7 +4014,7 @@
       },
       {
        "t": "Take the black glass.",
-       "note": "Leaving Kell, you took a spear tip of black Kell glass. It bites cold. Whatever you hit hard, it slows.",
+       "note": "Leaving Kell, you took a spear tip of black Kell glass. It bites cold. Whatever you hit hard, it slows. This choice is permanent.",
        "set": {
         "p2_gift_frostbite": 1
        },
@@ -4107,7 +4107,7 @@
       20
      ],
      [
-      "wolf",
+      "frostthing",
       5
      ]
     ],
@@ -4117,7 +4117,7 @@
       18
      ],
      [
-      "wolf",
+      "frostthing",
       8
      ]
     ],

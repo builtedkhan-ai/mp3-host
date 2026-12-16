@@ -17,7 +17,7 @@
    "bul": "#fff2b0",
    "pat": [
     "spiral",
-    "summon:wraith",
+    "summon:unlit",
     "chase",
     "ring",
     "teleport",
@@ -779,31 +779,31 @@
       "waves": [
        [
         [
-         "wraith",
+         "unlit",
          16
         ],
         [
-         "hollowling",
+         "rootspawn",
          6
         ]
        ],
        [
         [
-         "lampless",
+         "unlit",
          5
         ],
         [
-         "wraith",
+         "unlit",
          14
         ]
        ],
        [
         [
-         "hollowling",
+         "rootspawn",
          10
         ],
         [
-         "wraith",
+         "unlit",
          14
         ]
        ]
@@ -853,11 +853,11 @@
       "waves": [
        [
         [
-         "wraith",
+         "unlit",
          14
         ],
         [
-         "hollowling",
+         "rootspawn",
          6
         ]
        ]
@@ -1137,13 +1137,13 @@
          16
         ],
         [
-         "wraith",
+         "unlit",
          8
         ]
        ],
        [
         [
-         "deepeel",
+         "rooteel",
          5
         ],
         [
@@ -1153,7 +1153,7 @@
        ],
        [
         [
-         "wraith",
+         "unlit",
          12
         ],
         [
@@ -3946,7 +3946,7 @@
       20
      ],
      [
-      "wraith",
+      "unlit",
       6
      ]
     ],

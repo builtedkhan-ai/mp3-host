@@ -19,7 +19,7 @@
     "lunge",
     "slam",
     "fan",
-    "summon:goldguard",
+    "summon:whitemarine",
     "ring",
     "rain",
     "chase"
@@ -63,7 +63,7 @@
     "spiral",
     "fan",
     "chase",
-    "summon:deepeel",
+    "summon:rooteel",
     "rain",
     "ring",
     "teleport"
@@ -468,7 +468,7 @@
          22
         ],
         [
-         "deepeel",
+         "rooteel",
          8
         ]
        ],
@@ -478,7 +478,7 @@
          26
         ],
         [
-         "deepeel",
+         "rooteel",
          8
         ]
        ],
@@ -488,7 +488,7 @@
          28
         ],
         [
-         "deepeel",
+         "rooteel",
          10
         ]
        ]
@@ -637,7 +637,7 @@
          20
         ],
         [
-         "deepeel",
+         "rooteel",
          6
         ]
        ],
@@ -647,7 +647,7 @@
          24
         ],
         [
-         "deepeel",
+         "rooteel",
          8
         ]
        ],
@@ -657,7 +657,7 @@
          26
         ],
         [
-         "deepeel",
+         "rooteel",
          10
         ]
        ]
@@ -1021,31 +1021,31 @@
       "waves": [
        [
         [
-         "goldguard",
+         "whitemarine",
          18
         ],
         [
-         "archer",
+         "pruner",
          14
         ]
        ],
        [
         [
-         "goldguard",
+         "whitemarine",
          20
         ],
         [
-         "weigher",
+         "ledgerling",
          8
         ]
        ],
        [
         [
-         "goldguard",
+         "whitemarine",
          22
         ],
         [
-         "archer",
+         "pruner",
          16
         ]
        ]
@@ -1086,11 +1086,11 @@
       "waves": [
        [
         [
-         "goldguard",
+         "whitemarine",
          14
         ],
         [
-         "archer",
+         "pruner",
          10
         ]
        ]
@@ -1380,7 +1380,7 @@
        ],
        [
         [
-         "deepeel",
+         "rooteel",
          14
         ],
         [
@@ -1515,7 +1515,7 @@
          22
         ],
         [
-         "deepeel",
+         "rooteel",
          10
         ]
        ],
@@ -1842,7 +1842,7 @@
          24
         ],
         [
-         "deepeel",
+         "rooteel",
          8
         ]
        ],
@@ -1858,7 +1858,7 @@
        ],
        [
         [
-         "deepeel",
+         "rooteel",
          12
         ],
         [
@@ -2718,7 +2718,7 @@
       "waves": [
        [
         [
-         "deepeel",
+         "rooteel",
          18
         ],
         [
@@ -2728,7 +2728,7 @@
        ],
        [
         [
-         "deepeel",
+         "rooteel",
          20
         ],
         [
@@ -2738,7 +2738,7 @@
        ],
        [
         [
-         "deepeel",
+         "rooteel",
          22
         ],
         [
@@ -2892,7 +2892,7 @@
       "waves": [
        [
         [
-         "deepeel",
+         "rooteel",
          14
         ],
         [
@@ -3152,7 +3152,7 @@
          26
         ],
         [
-         "deepeel",
+         "rooteel",
          5
         ]
        ],
@@ -3172,7 +3172,7 @@
          32
         ],
         [
-         "deepeel",
+         "rooteel",
          6
         ]
        ]
@@ -3333,7 +3333,7 @@
          22
         ],
         [
-         "deepeel",
+         "rooteel",
          4
         ]
        ]
@@ -3649,7 +3649,7 @@
          30
         ],
         [
-         "spider",
+         "frostthing",
          6
         ]
        ],
@@ -3659,7 +3659,7 @@
          32
         ],
         [
-         "bat",
+         "ledgerling",
          8
         ]
        ],
@@ -3669,7 +3669,7 @@
          34
         ],
         [
-         "spider",
+         "frostthing",
          8
         ]
        ]
@@ -4552,7 +4552,7 @@
       22
      ],
      [
-      "deepeel",
+      "rooteel",
       6
      ]
     ],
@@ -4626,7 +4626,7 @@
       26
      ],
      [
-      "deepeel",
+      "rooteel",
       4
      ]
     ],
@@ -4646,7 +4646,7 @@
       32
      ],
      [
-      "deepeel",
+      "rooteel",
       6
      ]
     ]

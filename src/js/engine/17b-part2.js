@@ -2,7 +2,7 @@
 /* ================= PART TWO (chapters 101-200, acts XVII-XXVIII) =================
    Everything Part Two needs from the engine, in one place:
    1. Renown gates for chapters and jobs, Renown cost past 50, the per-track cap, the Part Two card.
-   2. Story Gifts: three pairs, earned in the story ({"gift":"hearth"} step or a p2_gift_<name> flag), swapped in the Notebook.
+   2. Story Gifts: three pairs, earned in the story ({"gift":"hearth"} step or a p2_gift_<name> flag). Locked once chosen (Z's rule): no swapping.
    3. Nine new enemy types (EN + their own AI in LATEAI). Their 3D bodies use the id e_<type> (ASC.ENB[type]) and
       show the old `draw` body until the sheet lands.
    4. Fight styles, battle key `style` (see P2_STYLE_KEYS below for every key a writer can use).
@@ -52,19 +52,19 @@ const GIFT={hearth:{p:'kell',n:'Hearth',d:'Friends near you heal a little every 
 const GPAIR={kell:{n:'Gift of Kell',k:['hearth','frostbite']},hush:{n:'Gift of Hush',k:['lantern','handtalk']},shore:{n:'Gift of Every Shore',k:['opendoor','hold']}};
 const gfFlag=k=>!!(P&&P.flags&&P.flags['p2_gift_'+k]);
 function giftEarned(p){const g=GPAIR[p];return !!g&&(gfFlag(g.k[0])||gfFlag(g.k[1]))}
-function giftAct(p){const g=GPAIR[p];if(!g||!giftEarned(p))return null;const s=P.gift&&P.gift[p];return g.k.includes(s)?s:(gfFlag(g.k[0])?g.k[0]:g.k[1])}
+function giftAct(p){const g=GPAIR[p];if(!g||!giftEarned(p))return null;const s=P.gift&&P.gift[p];if(g.k.includes(s))return s;const k=gfFlag(g.k[0])?g.k[0]:g.k[1];P.gift=P.gift||{};P.gift[p]=k;return k}
 function giftOn(k){const d=GIFT[k];return !!d&&giftAct(d.p)===k}
 /* the story step {"gift":"hearth"}: earns the gift, makes it the active side, shows a short card */
-function p2Gift(k,quiet){const d=GIFT[k];if(!d)return false;P.flags=P.flags||{};P.flags['p2_gift_'+k]=1;P.gift=P.gift||{};P.gift[d.p]=k;save();
+function p2Gift(k,quiet){const d=GIFT[k];if(!d)return false;P.gift=P.gift||{};const had=P.gift[d.p];if(had&&had!==k&&GPAIR[d.p].k.includes(had))return false;/* locked: the first pick stands */
+  P.flags=P.flags||{};P.flags['p2_gift_'+k]=1;P.gift[d.p]=k;save();
   if(quiet)return false;const c=$('card');let s=$('cardS');if(!s){s=document.createElement('small');s.id='cardS';c.appendChild(s)}
-  $('cardT').textContent=d.n;s.innerHTML=esc(d.d)+'<em>You can swap it in the Notebook.</em>';c.classList.add('gift');
+  $('cardT').textContent=d.n;s.innerHTML=esc(d.d)+'<em>This gift is yours for good. It can not be changed.</em>';c.classList.add('gift');
   c.addEventListener('click',()=>{c.classList.remove('gift');s.innerHTML=''},{once:true,capture:true});
   SC.wait='card';show('card',true);au.sfx('awaken');return true}
 function giftHtml(){if(!P)return '';const ps=Object.keys(GPAIR).filter(giftEarned);if(!ps.length)return '';
-  return `<div class="sec">Story Gifts</div><p style="color:var(--dim);font-size:14px;margin:-4px 0 6px">Gifts from the story. Each one comes as a pair. Pick which side is on. You can switch any time.</p>`+
-    ps.map(p=>{const a=giftAct(p);return `<div class="gfpair"><small>${esc(GPAIR[p].n)}</small>`+GPAIR[p].k.map(k=>{const on=a===k;
-      return `<div class="card${on?' gfon':''}"><div class="tx"><b>${esc(GIFT[k].n)}${on?' <span class="tagp">On</span>':''}</b><small>${esc(GIFT[k].d)}</small></div>${on?'':`<button class="btn" data-gf="${k}">Use</button>`}</div>`}).join('')+'</div>'}).join('')}
-function giftBind(b,re){b.querySelectorAll('[data-gf]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.gf,d=GIFT[k];if(!d||!giftEarned(d.p))return;P.gift=P.gift||{};P.gift[d.p]=k;au.sfx('select');save();re()}))}
+  return `<div class="sec">Story Gifts</div><p style="color:var(--dim);font-size:14px;margin:-4px 0 6px">Gifts from the story. Each one was a choice between two, and the choice is final.</p>`+
+    ps.map(p=>{const k=giftAct(p);return `<div class="gfpair"><small>${esc(GPAIR[p].n)}</small><div class="card gfon"><div class="tx"><b>${esc(GIFT[k].n)} <span class="tagp">Chosen</span></b><small>${esc(GIFT[k].d)}</small></div></div></div>`}).join('')}
+function giftBind(b,re){/* gifts are locked once chosen: nothing to bind */}
 rnHtml=(function(o){return function(){return o()+giftHtml()}})(rnHtml);
 rnBind=(function(o){return function(b,re){o(b,re);giftBind(b,re)}})(rnBind);
 

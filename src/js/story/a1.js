@@ -165,10 +165,10 @@ chapters:[
 ["think","Probably I just got better at aiming. ...Probably."]
 ]},
 /* ===================================================== CHAPTER 2 */
-{id:'c2', act:1, title:'Forty a Night', blurb:'Weeks in the sewers. A new partner who eats raw onions. And suddenly, two shots instead of one.', req:2, steps:[
-{title:"Five weeks later"},
+{id:'c2', act:1, title:'Forty a Night', blurb:'Weeks in the sewers. A new partner who eats raw onions. And suddenly, two shots instead of one.', req:4, steps:[
+{title:"Saturday"},
 {bg:"sewer"},{L:"me",R:null},{music:"story"},
-["nar","Five weeks in the sewers. {N} knows every tunnel now. Which ones flood. Which ladder rung is loose."],
+["nar","Five weeks of two lives. Up the hill by day, down the drains by night. {N} knows every tunnel now. Which ones flood. Which ladder rung is loose."],
 ["nar","He's learned to shoot early, wait at corners, and always carry a spare lamp wick."],
 ["nar","He's also learned that 'mostly safe' means 'bad night once a week'."],
 ["log","Week five. Rent owed: 140. Seven shots per slime now. My aim is better. That's all it is."],
@@ -256,7 +256,7 @@ chapters:[
 ["me","It's the same cough."],
 ["pia","It's the same cough with a new bit on the end."],
 ["nar","He doesn't have an answer. So he changes the subject, like Mom always does."],
-["pia","Next year I get tested too. If I get a D, I can go to the Collegium. The fancy school."],
+["pia","Next year I get tested too. If I get a D, I can go to the Collegium too. A paying seat. With money we don't have."],
 ["me","You'll get a D."],
 ["pia","You don't know that. Hey... what if the test is wrong about someone?"],
 ["me","It can't be wrong. That's the whole point of it."],
@@ -301,9 +301,9 @@ chapters:[
 ["odile","Then it's you, {N}. She asked for someone reliable. You've paid rent on time three weeks in a row. Around here, that's reliable."]
 ]},
 /* ===================================================== CHAPTER 3 */
-{id:'c3', act:1, title:'Lantern Row', blurb:'Rent, Mom\'s cough, a kid who sells rumors, and a medicine cart that needs a bodyguard.', req:3, steps:[
+{id:'c3', act:1, title:'Lantern Row', blurb:'Rent, Mom\'s cough, a kid who sells rumors, and a medicine cart that needs a bodyguard.', req:5, steps:[
 {bg:"room"},{L:"me",R:"maren"},{music:"story"},
-["nar","Mom gets home from her laundry job at 7 AM, right when {N} gets home from the sewers. They pass on the stairs most mornings."],
+["nar","Mom gets home from her laundry job at 7 AM, right when {N} heads out for the hill. They pass on the stairs most mornings."],
 ["nar","Her hands are red and raw. She holds them over the stove to warm up."],
 ["maren","Forty tonight?"],
 ["me","Forty. Twenty-four after Bran takes his cut."],
@@ -450,7 +450,7 @@ chapters:[
 ["log","Culvert Nine. Double pay. Nobody says why."]
 ]},
 /* ===================================================== CHAPTER 4 */
-{id:'c4', act:1, title:'Culvert Nine', blurb:'Double pay for Culvert Nine. Nobody says why. Then the wall starts glowing.', req:5, steps:[
+{id:'c4', act:1, title:'Culvert Nine', blurb:'Double pay for Culvert Nine. Nobody says why. Then the wall starts glowing.', req:6, steps:[
 {bg:"hub"},{L:"me",R:"odile"},{music:"hub"},
 ["nar","Odile stands by the job board with her arms crossed. That's what she does when she doesn't like a job."],
 ["odile","Two teams already said no to this one. Mancy said no TWICE. Mancy once cleaned a toilet pit for a bet."],
@@ -590,9 +590,10 @@ chapters:[
 ["pia","You always say that when it isn't."]
 ]},
 /* ===================================================== CHAPTER 5 */
-{id:'c5', act:1, title:'Paperwork', blurb:'An inspector who can read the history of anything written. And the monster had 211 holes in it.', req:6, steps:[
+{id:'c5', act:1, title:'Paperwork', blurb:'An inspector who can read the history of anything written. And the monster had 211 holes in it.', req:7, steps:[
 {bg:"hub"},{L:"me",R:"odile"},{music:"story"},
 ["nar","Inspector Varga shows up Tuesday at 10 AM. Exactly. Odile has been ready since 8. She even dusted her stuffed parrot."],
+["nar","{N} should be in drill right now. He told Master Coyle his mother was sick. It isn't even a lie."],
 ["odile","Sit where I put you. Don't offer her anything. Especially not information."],
 {R:"varga"},
 ["nar","The Inspector is tall, in a grey coat buttoned to the neck. Her hair is pulled back so tight it looks like a decision."],
@@ -652,7 +653,7 @@ chapters:[
 {gain:{gold:120,xp:80}},
 
 {bg:"sewer"},{L:"me",R:"varga"},{music:"tense"},
-["nar","The Inspector climbs down into Culvert Nine in brand new boots. Bran follows with a walking stick he refuses to call a walking stick."],
+["nar","Varga picks a Saturday for the wall, so {N} only has to lie to Coyle once. The Inspector climbs down into Culvert Nine in brand new boots. Bran follows with a walking stick he refuses to call a walking stick."],
 {R:"bran"},
 ["bran","I'm here for the money. And so you don't say anything stupid."],
 {R:"varga"},
@@ -796,7 +797,7 @@ chapters:[
 ["me","Friday."],
 
 {bg:"sewer"},{L:"me",R:"bran"},{music:"tense"},
-["nar","Thursday night: a double shift with Bran, under the fancy Collegium school."],
+["nar","Thursday night: a double shift with Bran, right under the Collegium. His own school. Somewhere up there, Ansel Thorne is asleep in a bed that costs more than Lantern Row."],
 ["bran","Pia says you're short on money."],
 ["me","Pia says a lot of things."],
 ["bran","Pia's usually right."],

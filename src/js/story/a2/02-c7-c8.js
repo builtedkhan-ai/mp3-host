@@ -6,6 +6,7 @@ chapters:[
   {title:'Three weeks of pit fights'},
   {bg:'room'},{music:'story'},{L:'me',R:'maren'},
   ["nar","Three weeks of secret fights. The money smells like the tannery. So does {N}, no matter how hard he scrubs."],
+  ["nar","First term is over. He kept his seat on the hill. Now the Collegium is shut for the winter break, so every hour he isn't asleep is an hour he can work."],
   ["nar","Mom sits at the table with the money tin and a tiny pencil."],
   ["maren","Night shift again?"],
   ["me","Double pay. Odile got a contract for the Saltgate drains."],

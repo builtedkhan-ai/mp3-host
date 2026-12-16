@@ -4,6 +4,8 @@
   steps:[
   {bg:'office'},{music:'story'},{L:'me',R:'a2_clerk'},
   ["nar","Three nights in a Registry jail cell. It's clean. Folded blankets. Breakfast is oatmeal plus a printed card explaining the oatmeal."],
+  ["nar","On the second day a letter comes up from the hill. THE BURSARY SEAT IS WITHDRAWN. A printed signature. Under it, in pencil, very small: 'I'm sorry. E.K.'"],
+  ["think","Somebody up there is painting over his name on the board right now. Rook is going to be furious with a ladder."],
   ["nar","On day four, a man shows up hugging his briefcase like a hot water bottle."],
   ["a2_clerk","Mr. Vey. I'm Penney. Your lawyer. I've read your whole file. Both pages."],
   ["me","It's only two pages?"],

@@ -336,7 +336,7 @@
 ],
 [
 "a4_ashe",
-"Linnet Ashe. Professor at the Collegium. I study Measuring. You're the dart boy from the basin."
+"Linnet Ashe. Professor at the Collegium. I study Measuring. We never met when you were on the hill, but I watched your First Sitting. And now you're the dart boy from the basin."
 ],
 [
 "me",
@@ -554,7 +554,7 @@
 ],
 [
 "pia",
-"The books. They have a whole room just for books. Wex says it has a ladder on wheels."
+"The books. They have a whole room just for books. You said it has nine ladders on wheels. Nine."
 ],
 [
 "think",

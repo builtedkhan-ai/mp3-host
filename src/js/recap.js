@@ -10,7 +10,7 @@ const ASC=window.ASC=window.ASC||{},HK=ASC.hk=ASC.hk||{};
 
 /* ---------- the words ---------- */
 const ACT={
-1:"{N} got measured at sixteen: E-minus, the lowest rank there is. Sewer work, forty a night, Mom sick, rent late. But the little spell kept growing, and nobody is supposed to grow. Bran found out the hard way, in Culvert Nine.",
+1:"{N} got measured at sixteen: E-minus, the lowest rank there is. Then the Collegium on the hill gave him its one free seat, so it was school by day and sewer work by night, forty a night, Mom sick, rent late. The little spell kept growing, and nobody is supposed to grow. Bran found out the hard way, in Culvert Nine.",
 2:"Friday pit fights against the Tally, Isolde, who is growing too and trained {N} in a flooded quarry. Seams kept opening, then one ripped through the market. With Varga's help, {N} broke into the Registry's secret files: everyone's rank was frozen on purpose, to keep people drafted for the sea wall. Lieutenant Vasse made the arrest.",
 3:"A quiet trial sent {N} to the sea wall with the Fraud Company: Marrow, Teo, Hanne and Mosse, all rated lower than they are. Hanne proved that all the magic nobody was allowed to use drains into the seams. A huge tide was coming early, right where Lantern Row sits.",
 4:"Home, and no more hiding. Calloway gave a licence: for twelve hours anyone could cast. Two thousand people drained the flood together. The last of it waited at the bottom, wearing {N}'s face, and {N} went down alone and cast until it was empty. The papers still say E-minus. {N} kept them.",
@@ -34,8 +34,15 @@ const ACT={
 22:"Inside the Press, a white city that smiles at everyone, {N} found the counting floors, the Keeper school, and the Keeper-Mother: Maud Vey, Hester's sister, who has held the southern Root down for two hundred years. He beat Mercer a third time and opened the Press, and Hush saw light. Then the sea came back taller than the cliff, and Maud held it over the bay until she turned to dust.",
 };
 const CH={
-c1:"{N} got measured at sixteen: E-minus, the lowest rank there is. One slow little shot that stings like a wasp. The only job going was the sewers, forty coins a night, and the rent was already late.",
-c2:"Weeks of sewer slime with Bran, a partner who eats raw onions. Then the spell started doing things it shouldn't: two shots, then a ball of light that pulls everything in and bursts. {N} called it Undertow and told nobody.",
+c1:"{N} got measured at sixteen: E-minus, the lowest rank there is. One slow little shot that stings like a wasp. The only job going was the sewers, forty coins a night, and the rent was already late. Up in the gallery, someone wrote something down.",
+ka2:"Edda Kestrel, a tutor from the Collegium, came to Lantern Row with the Bursary Seat: free school on the hill for one kid who tested low. Mom said yes for him. Master Coyle, the drill master, said he wouldn't last.",
+ka3:"First day on the hill. Sixtieth of sixty on the rank board, with BURSARY painted next to his name. He met Rook Haddow, fifty-seventh and loud about it, and learned that Ansel Thorne is first and plans to stay first.",
+ka4:"Brice Langley tricked {N} into the Pens and locked the door. Mother Scrape, the old beast kept down there, didn't make it out. Coyle gave {N} a mark. Three marks and the seat is gone.",
+ka5:"Punishment runs for Coyle at dawn, a listening plate in Kestrel's room, and the first hint of what the research floors under the library are for.",
+ka6:"Cellar duty with Rook. They killed the Coal Wife under the kitchen chute together, and Rook told {N} why he can't afford to be sent down.",
+ka7:"Ansel Thorne worked out that {N} misses on purpose. Then he made him dance through a drill demonstration in front of the whole year.",
+ka8:"Bout week. {N} climbed from sixty to fifty-two: high enough to have a chance at the First Sitting, low enough that nobody looks twice. Somebody from downstairs asked Kestrel about him anyway.",
+c2:"Weeks of school by day and sewer slime by night with Bran, a partner who eats raw onions. Then the spell started doing things it shouldn't: two shots, then a ball of light that pulls everything in and bursts. {N} called it Undertow and told nobody.",
 c3:"{N} guarded Ama's medicine cart from thieves and one very big dog, and kept the power small. Ama noticed anyway. Mom got her medicine. Then a job came up with double pay: Culvert Nine.",
 c4:"Culvert Nine hid a seam, a crack where monsters come out. A giant wax thing broke Bran's knee, and {N} had to use everything. Bran saw it all. He kept quiet, and took 70% of the pay from then on.",
 c5:"Inspector Varga came about the dead monster. She counted 63 shots in it and read {N}'s papers with her bare hand. They were honest. That seemed to scare her more than a lie would have.",

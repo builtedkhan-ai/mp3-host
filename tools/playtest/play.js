@@ -19,7 +19,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  await p.goto(URL);await sleep(2500);
  await p.tap('#tNew');await sleep(500);await p.tap('#nmGo');await sleep(800);
  const s0=+S0,s1=+S1;
- await p.evaluate(s0=>{const D=ASC.dbg;D.P.flags.seenTut=1;D.P.seenTut=1;if(s0>0){D.P.ch=s0;D.P.tier=[1,3,5,7,9,13,15,19].filter(g=>g<=s0).length}},s0);
+ await p.evaluate(s0=>{const D=ASC.dbg;D.P.flags.seenTut=1;D.P.seenTut=1;if(s0>0){D.P.ch=s0;const lg=ASC.eng&&ASC.eng.LGC?ASC.eng.LGC(s0):s0;D.P.tier=[1,3,5,7,9,13,15,19].filter(g=>g<=lg).length}},s0);
  const shot=async n=>{try{await p.screenshot({path:`${OUT}/${n}.jpg`,type:'jpeg',quality:60})}catch(e){}};
  // what is on screen right now
  const STATE=()=>p.evaluate(()=>{const D=ASC.dbg,SC=D.SC,B=D.B,q=s=>document.querySelector(s);
@@ -45,8 +45,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  }
  const retried=new Set();
  for(let ch=s0;ch<=s1;ch++){try{
-  await p.evaluate(ch=>{const D=ASC.dbg,P=D.P,c=D.CHAP[ch];const req=c.req||1;const r2=ch>=36?Math.max(req,Math.min(100,50+Math.round((ch-35)*.8))):req;
-     if(P.lv<r2)P.lv=r2;if(ch>=100){const rn=Math.floor((ch+1-100)*.8);if((P.rn||0)<rn)P.rn=rn}P.pot=3;if(P.ch<ch)P.ch=ch;if(D.mode!=='hub')D.toHub();D.startChapter(ch,false)},ch);
+  await p.evaluate(ch=>{const D=ASC.dbg,P=D.P,c=D.CHAP[ch],E=ASC.eng,lg=E&&E.LGC?E.LGC(ch):ch,p2=E&&E.P2I!=null?E.P2I:100;const req=c.req||1;const r2=lg>=36&&ch<p2?Math.max(req,Math.min(100,50+Math.round((lg-35)*.8))):req;
+     if(P.lv<r2)P.lv=r2;if(ch>=p2){const rn=Math.floor((ch+1-p2)*.8);if((P.rn||0)<rn)P.rn=rn}P.pot=3;if(P.ch<ch)P.ch=ch;if(D.mode!=='hub')D.toHub();D.startChapter(ch,false)},ch);
   await sleep(200);
   const TM={};const t0=Date.now();let lastSig='',lastMove=Date.now(),round=0,started=false,shots={},choiceSeen=new Map(),lines=new Map();
   while(true){
@@ -106,7 +106,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   retried.add(ch);L(`RELOAD c${ch+1} (new build served), redoing it`);
   await p.waitForFunction(()=>typeof ASC!=='undefined'&&ASC.dbg,null,{timeout:30000});await sleep(1500);
   if(await p.$('#tNew')){await p.tap('#tNew');await sleep(500);await p.tap('#nmGo');await sleep(800)}
-  await p.evaluate(c=>{const D=ASC.dbg;D.P.flags.seenTut=1;D.P.seenTut=1;D.P.ch=c;D.P.tier=[1,3,5,7,9,13,15,19].filter(g=>g<=c).length},ch);
+  await p.evaluate(c=>{const D=ASC.dbg;D.P.flags.seenTut=1;D.P.seenTut=1;D.P.ch=c;const lg=ASC.eng&&ASC.eng.LGC?ASC.eng.LGC(c):c;D.P.tier=[1,3,5,7,9,13,15,19].filter(g=>g<=lg).length},ch);
   ch--}}
  await shot(`end-hub-${S1}`);
  fs.writeFileSync(OUT+`/log-${S0}-${S1}.txt`,log.join('\n'));await b.close()})().catch(e=>{console.log('FATAL',e.message.slice(0,400));process.exit(1)});

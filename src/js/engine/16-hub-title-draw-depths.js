@@ -86,7 +86,7 @@ const D_AREAS=['sewer','mine','city','swamp','hall','tower','rift'];
 const D_POOL=[['slime','bat','spider','goblin'],['bat','spider','wolf','goblin','archer'],['wolf','goblin','archer','wraith','golem','spider'],['wraith','knight','mage','golem','spider','ogre'],['wraith','knight','mage','drake','ogre','golem','archer']];
 const dTier=f=>1.4+.42*f;
 function dState(){P.dp=P.dp||{best:0,runs:0};return P.dp}
-const dOpen=()=>P.ch>=4||P.lv>=8;
+const dOpen=()=>LGC(P.ch)>=4||P.lv>=8;
 function dBosses(f){const ids=Object.keys(BOSS);const a=f<=10?'a1_':f<=25?'a2_':'a3_';const l=ids.filter(k=>k.startsWith(a)&&!/_b$/.test(k));return l.length?l:ids}
 function dMakeMods(keys){const m={keys,hp:1,dmg:1,spd:1,count:1,eliteP:0,r:0};for(const k of keys){const d=DMODS[k];for(const x in d){if(x==='r'||x==='good')continue;if(typeof d[x]==='number'&&['hp','dmg','spd','count','patk','taken','goldM'].includes(x))m[x]=(m[x]||1)*d[x];else m[x]=(m[x]||0)+d[x]}m.r+=d.r}return m}
 function dOptions(f){

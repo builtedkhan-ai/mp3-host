@@ -56,7 +56,7 @@ function payStars(){const w=WD(),P=E.P,out=[];const due=Math.floor(starTotal()/S
 HK.chStart=(i,cur,resumed)=>{const w=WD();if(!w)return;if(!resumed||!w.run||w.run.i!==i)w.run={i,pot:0,g3:0}};
 HK.chDone=(i,cur)=>{const w=WD();if(!w)return '';const r=w.run&&w.run.i===i?w.run:null;w.run=null;
   const m=1|(r&&r.pot===0?2:0)|(r&&r.g3?4:0),id=CH[i].id,old=w.cs[id]||0;w.cs[id]=old|m;
-  if(cur){stat('chDone');if(E.P.ch>=2&&Math.random()<(townHas('notice')?1:.6))w.ev.pend=1}
+  if(cur){stat('chDone');if(E.LGC(E.P.ch)>=2&&Math.random()<(townHas('notice')?1:.6))w.ev.pend=1}
   const gain=starN(w.cs[id])-starN(old),pz=payStars();
   if(pz.length)setTimeout(()=>E.toast('Star prize: '+pz.join(', ')+'. Open your satchel.',4200),5200);
   checkFeats();
@@ -162,7 +162,10 @@ const PEOPLE=[['maren',0,'Ren\'s mom. Runs a laundry on Canal Street. Says the c
   ['varga',4,'Registry inspector. She can read the history of anything written. Brings her own tea.'],['isolde',6,'The Tally. Sat in the front row at the Pit and counted every spell out loud.'],
   ['corin',8,'Registry lieutenant. Papers say A. Reads everything twice.'],['calloway',12,'Runs the Registry from the ninth floor. Nobody raises their voice near her.'],
   ['marrow',13,'Sergeant on the Breakwater. Fraud Company. Keeps the line tidy.'],['teo',13,'Fraud Company. Papers say E. Fights like they say A.'],['hanne',14,'Fraud Company. Nine years of seam notes and one pencil.'],
-  ['penhallow',20,'Papers say S. Walked into Lantern Row alone once. Brought maths.'],['quill',24,'Proctor at the Measurement Hall. Always has an offer.']];
+  ['penhallow',20,'Papers say S. Walked into Lantern Row alone once. Brought maths.'],['quill',24,'Proctor at the Measurement Hall. Always has an offer.'],
+  ['ka_kestrel',0,'A tutor up at the Collegium. Papers say C. Listens more than she talks, and writes in a little book.','ka2'],['ka_coyle',0,'Drill Master on the hill. Papers say B. Shouts, then waits to see if you get up.','ka2'],
+  ['ka_haddow',0,'Fifty-seventh on the rank board. Papers say D. Never stops talking. Makes walls out of Glass.','ka3'],['ka_thorne',0,'First on the rank board. Papers say A. Calls down storms like other people whistle for a dog.','ka3'],
+  ['ka_langley',0,'Papers say B. Fire in his hands and a lot to say about bursary boys.','ka3']];
 const LORE=[
   [0,'Papers','At sixteen everyone gets measured. The Registry writes your rank on your papers, from E-minus up to S. Your papers decide your job and your pay.'],
   [0,'E-minus','The lowest rank there is. The papers call it "negligible". That\'s what Ren got.'],
@@ -170,6 +173,8 @@ const LORE=[
   [1,'Motes','Ren\'s power. Little lights that sting. They were small at first. They didn\'t stay small.'],
   [2,'Lantern Row','Ren\'s street. Laundry, tea, gossip, and rent that only goes up.'],
   [3,'Seams','Cracks where the walls start to glow. Things come through them.'],
+  [0,'The Collegium','The school on the hill. Four hundred and twelve steps up. Most seats cost money. One seat is free, and it\'s called the Bursary.','ka2'],
+  [0,'The rank board','Sixty names in gold paint on a black slate in the great hall. Fall into the bottom ten at the First Sitting and you go home.','ka3'],
   [5,'The Pit','Fights under the old tannery. Masks on, no papers, no questions.'],
   [7,'Ranks are guesses','A fighter is more than a letter. Some people with low papers can do a lot more than they should.'],
   [11,'The Archive','The Registry\'s secret files. Eighty years of records that don\'t add up.'],
@@ -196,9 +201,9 @@ const FEATS=[
   ['lv75','Past the paper','Reach level 75.','Past the Paper',()=>E.P.lv>=75],
   ['lv100','Measured in full','Reach level 100.','Measured in Full',()=>E.P.lv>=100],
   ['rn10','Known by name','Reach Renown 10.','Known by Name',()=>(E.P.rn||0)>=10],
-  ['ch6','Rent paid','Finish Act I.','Rent Payer',()=>E.P.ch>=6],
-  ['ch24','Measured','Finish Act IV.','Measured',()=>E.P.ch>=24],
-  ['ch36','Present','Finish chapter 36.','Present',()=>E.P.ch>=36],
+  ['ch6','Rent paid','Finish Act I.','Rent Payer',()=>E.LGC(E.P.ch)>=6&&(E.CHAP[E.P.ch]||{}).act!==1],
+  ['ch24','Measured','Finish Act IV.','Measured',()=>E.LGC(E.P.ch)>=24],
+  ['ch36','Present','Finish chapter '+E.lgLbl(36)+'.','Present',()=>E.LGC(E.P.ch)>=36],
   ['s10','Show-off','Get 10 chapter stars.','Show-off',()=>starTotal()>=10],
   ['s50','Perfectionist','Get 50 chapter stars.','Perfectionist',()=>starTotal()>=50],
   ['r1','Grudge','Win a boss rematch.','Grudge Holder',w=>w.st.rmWin>=1],
@@ -226,8 +231,8 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
       return `<div class="wd-beast ${n?'':'lock'}"><canvas data-bc="${k}" width="120" height="96"></canvas><b>${n?esc(b[0]):'???'}</b><small>${n?esc(b[1]):'Not seen yet.'}</small><em>${n} down · ${'★'.repeat(m)}${'☆'.repeat(3-m)}</em></div>`}).join('')+'</div>'}
   else if(jTab==='bosses'){const ids=Object.keys(E.BOSS),seen=ids.filter(k=>w.bss[k]>0);
     h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+(b.lives?` · Beaten ×${n}`:` · Slain`+(n>1?` · Fought ×${n}`:''))+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
-  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.P.ch>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
-  else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.P.ch>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+(x[0]+1)+'.'}</small></div></div>`}).join('')}
+  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=x[3]?E.P.ch>E.CHAP.findIndex(c=>c.id===x[3]):E.LGC(E.P.ch)>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
+  else if(jTab==='lore'){h+=LORE.map(x=>{const open=x[3]?E.P.ch>E.CHAP.findIndex(c=>c.id===x[3]):E.LGC(E.P.ch)>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+E.lgLbl(x[0]+1)+'.'}</small></div></div>`}).join('')}
   else{const n=FEATS.filter(f=>w.ach[f[0]]).length;
     h+=`<p class="wd-dim">${n}/${FEATS.length} feats. Each one gives a title. Wear one and it shows under your name.</p>`+(w.wt?`<button class="btn wide" data-wt="">Take off title "${esc(w.wt)}"</button>`:'')+FEATS.map(f=>{const ok=!!w.ach[f[0]];return `<div class="card ${ok?'':'lock'}"><div class="tx"><b>${esc(f[1])}</b><small>${esc(f[2])}<br>Title: "${esc(f[3])}"</small></div>${ok?`<button class="btn ${w.wt===f[3]?'g':''}" data-wt="${esc(f[3])}">${w.wt===f[3]?'Wearing':'Wear'}</button>`:''}</div>`}).join('')}
   return h}
@@ -251,10 +256,10 @@ const TOWN=[
   {k:'watch',ch:15,n:'Breakwater post',d:'The wall crew sends a plain cache every day.',g:'cache'},
   {k:'hall',ch:20,n:'Row meeting hall',d:'The Row looks out for you. +5% XP and coin from fights.'},
   {k:'bridge',ch:25,n:'Tenpenny market',d:'A Warden lockbox every third day.',g:'lock'}];
-const townBuilt=()=>TOWN.filter(s=>E.P.ch>=s.ch);
-const townHas=k=>{const s=TOWN.find(x=>x.k===k);return !!(s&&E.P&&E.P.ch>=s.ch)};
+const townBuilt=()=>TOWN.filter(s=>E.LGC(E.P.ch)>=s.ch);
+const townHas=k=>{const s=TOWN.find(x=>x.k===k);return !!(s&&E.P&&E.LGC(E.P.ch)>=s.ch)};
 function giftList(){const P=E.P,w=WD(),out=[];for(const s of townBuilt()){switch(s.g){
-  case 'coin':out.push(['coin',40+12*P.ch]);break;case 'xp':out.push(['xp',25+P.lv*6]);break;
+  case 'coin':out.push(['coin',40+12*E.LGC(P.ch)]);break;case 'xp':out.push(['xp',25+P.lv*6]);break;
   case 'pot':if(P.pot<E.POT_MAX)out.push(['pot',1]);break;case 'nas':if((P.nas||0)<E.NAS_MAX)out.push(['nas',1]);break;
   case 'bond':if(crewNow())out.push(['bond',1]);break;case 'cache':out.push(['plain',1]);break;case 'lock':if(DAY()%3===0)out.push(['lock',1]);break}}return out}
 function giftText(g){return g.map(([k,n])=>({coin:n+' coin',xp:'+'+n+' XP',pot:'+1 tonic',nas:'+1 naswar',bond:'+1 bond with '+castName(crewNow()||'bran'),plain:'Plain cache',lock:'Warden lockbox'})[k]).join(' · ')}
@@ -264,7 +269,7 @@ function collect(){const P=E.P,w=WD();if(!giftReady(w))return;const gl=giftList(
 function openTown(){const w=WD(),built=townBuilt(),ready=giftReady(w);
   E.sheet('Lantern Row',`<p class="wd-dim">Your street. It grows as the story goes on. ${built.length}/${TOWN.length} spots open.</p>`+
     (ready?`<button class="btn p wide" id="wdCol" style="width:100%;margin-bottom:10px">Collect today's gifts<small>${esc(giftText(giftList()))}</small></button>`:`<p class="note">Gifts collected. Come back tomorrow.</p>`)+
-    TOWN.map(s=>{const on=E.P.ch>=s.ch;return `<div class="card ${on?'':'lock'}"><div class="tx"><b>${on?esc(s.n):'???'}</b><small>${on?esc(s.d):'Opens after chapter '+s.ch+'.'}</small></div>${on?'<span class="tagp">Open</span>':''}</div>`}).join(''),
+    TOWN.map(s=>{const on=E.LGC(E.P.ch)>=s.ch;return `<div class="card ${on?'':'lock'}"><div class="tx"><b>${on?esc(s.n):'???'}</b><small>${on?esc(s.d):'Opens after chapter '+E.lgLbl(s.ch)+'.'}</small></div>${on?'<span class="tagp">Open</span>':''}</div>`}).join(''),
     el=>{const b=el.querySelector('#wdCol');if(b)b.addEventListener('click',()=>{collect();openTown()})})}
 function townPerk(){let xp=0,gold=0;if(townHas('lamps'))xp+=.05;if(townHas('stall'))gold+=.05;if(townHas('hall')){xp+=.05;gold+=.05}return {xp,gold}}
 
@@ -292,6 +297,7 @@ const REN={
   loot3:['Ooh. That\'s nice.','That\'s going in the bag.','Wex would sell that for double.'],
   loot4:['Wait. Is that... yeah. It is.','Okay, that one\'s mine.','Nobody saw that, right?','Rent money. Or not. It\'s too nice.'],
   boss:['Okay. Big one.','Right. Here we go.','Don\'t look at its size. Look at its feet.','Deep breath.'],
+  bossNF:['Okay. Big one.','Right. Here we go.','Don\'t look at its size. Watch where it moves.','Deep breath.'],
   rm:['Round two.','I remember you.','Let\'s do this properly this time.','You got meaner. Me too.'],
   down:['Down. Breathe.','Stay down.','That\'s that.','Okay. Okay. We\'re good.'],
   low:['Ow. Okay. Careful now.','Bad idea. Keep moving.','Not today.','Tonic. Tonic would be good.']};
@@ -331,7 +337,7 @@ const FIGHTS={
   toll:{name:'Bridge toll',area:'city',w:[[['goblin',6]],[['knight',2],['archer',3]]],gold:1.8,tip:'They wanted ten coins. Make it expensive.'},
   crack:{name:'Cellar seam',area:'seam',w:[[['slime',6],['bat',5]],[['spider',5],['wraith',2]]],gold:2,box:'plain',tip:'Close it before it gets bigger.'},
   drain:{name:'Under Canal Street',area:'sewer',w:[[['slime',8]],[['spider',6],['bat',6]],[['golem',1],['slime',6]]],gold:2.6,tip:'Clear the drain. Then everyone can go home.'}};
-function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=P.ch&&(e.need!=='crew'||crewNow())&&w.ev.seen.indexOf(e.id)<0);
+function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=E.LGC(P.ch)&&(e.need!=='crew'||crewNow())&&w.ev.seen.indexOf(e.id)<0);
   if(!pool.length){w.ev.seen=[];return evPick()}return rnd(pool)}
 function evGive(r,note){const P=E.P,w=WD(),t=curTier(),out=[];
   if(r.gold){const v=r.gold>0&&r.gold<5?Math.round(r.gold*60*t):r.gold;P.gold=Math.max(0,P.gold+v);out.push((v>0?'+':'')+v+' coin')}
@@ -375,7 +381,7 @@ HK.battle=(q,opt)=>{const B=E.B,P=E.P,w=WD();if(!B||!w||!P.wd)return;opt=opt||{}
 HK.tick=dt=>{const B=E.B;if(!B||B.paused)return;crewTick(dt);
   const p=B.p;if(!B.ended&&p.hp>0&&p.hp<p.max*.25&&!(B.helper))renSay('low',0)};
 HK.pot=()=>{const w=WD(),B=E.B;if(w&&B&&B._ch!=null&&w.run)w.run.pot++};
-HK.boss=b=>{const B=E.B;if(!B)return;const L=B.q.rm;if(L){b.hp*=RM.hp[L];b.dmg*=RM.dmg[L];b.spd*=RM.spd[L]}B._bt0=B.t;renSay(L?'rm':'boss',2400)};
+HK.boss=b=>{const B=E.B;if(!B)return;const L=B.q.rm;if(L){b.hp*=RM.hp[L];b.dmg*=RM.dmg[L];b.spd*=RM.spd[L]}B._bt0=B.t;renSay(L?'rm':/^(drake|wraith|slime|bat|worm|eel|ghost|eye)$/.test(b.type||'')?'bossNF':'boss',2400)};
 HK.kill=e=>{const w=WD(),B=E.B;if(!w||!E.P.wd)return;stat('k');
   if(e.boss){stat('bk');w.bss[e.id]=(w.bss[e.id]||0)+1;renSay('down',1300)}
   else if(e.type){if(e.elite)stat('el');const n=w.bst[e.type]=(w.bst[e.type]||0)+1,mi=MARKS.indexOf(n);

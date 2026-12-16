@@ -11,7 +11,7 @@
    01 ACTS, 02 chapter/job lock text, 09 the gift step, 14 drawing style props in depth order, 17 Renown cap/cost, 18 debug. */
 
 /* ---------- 1. Renown gates ---------- */
-const P2_FIRST=100; // CHAP index of chapter 101
+const P2_FIRST=P2I; // CHAP index of chapter 101 (c101); old rules count 100 old chapters before it
 const p2ChN=c=>chNum(c)||(CHAP.indexOf(c)+1);
 /* Renown a Part Two chapter needs: c101 0, c102 1 ... c150 40, c200 80 */
 function chRn(c){const n=p2ChN(c);return n>100?Math.floor((n-100)*.8):0}
@@ -22,7 +22,7 @@ const P2PART=/^a(1[6-9]|2[0-7])$/;
 function jobP2(j){return !!(j&&(j.p2||P2PART.test(j._part||'')||/^j_a(1[6-9]|2[0-7])(_|$)/.test(j.id||'')))}
 function jobLock(j){if(jobP2(j)){const a=[];if(P.lv<MAXLV)a.push('Needs level '+MAXLV);if((P.rn||0)<(j.req||0))a.push('Needs Renown '+j.req);return a.join(' · ')}
   return P.lv<(j.req||1)?'Needs level '+j.req:''}
-for(let i=16;i<=27;i++)minChForPart['a'+i]=P2_FIRST;
+for(let i=16;i<=27;i++)minChForPart['a'+i]=100;
 JOBS.sort((a,b)=>(jobP2(a)-jobP2(b))||((a.req||0)-(b.req||0)));
 /* Renown points per track: 50 in Part One, 100 once chapter 101 is reached */
 function rnMaxT(){return P&&P.ch>=P2_FIRST?100:50}
@@ -35,7 +35,7 @@ startChapter=(function(o){return function(i,resume){const c=CHAP[i];p2CxPatch();
   const cur=P&&i===P.ch,cp=cur&&resume&&P.cp&&P.cp.ch===i;
   if(c&&P&&i===P2_FIRST&&i<=P.ch&&!cp&&!p2CardBusy&&ASC.cx&&!ASC.cx.off&&!ASC.cx.busy()){
     const fb=(c.steps||[]).find(s=>s&&!Array.isArray(s)&&s.bg);p2CardBusy=1;au.music('story');
-    ASC.cx.act({n:'p2',label:'PART',num:'II',name:'Balance Owing',bg:fb?fb.bg:'harbourdusk',sub:'Chapters 101 to 200',replay:!cur},()=>{
+    ASC.cx.act({n:'p2',label:'PART',num:'II',name:'Balance Owing',bg:fb?fb.bg:'harbourdusk',sub:'Chapters 1 to 100',replay:!cur},()=>{
       p2CardBusy=0;const X=ASC.cx,ob=X.busy;X.busy=()=>false;try{o(i,resume)}finally{X.busy=ob}});return}
   return o(i,resume)}})(startChapter);
 /* a row above the first chapter of each part in the chapter list */
@@ -179,7 +179,7 @@ Object.assign(LATEAI,{
    vault   : rule:'quiet'|'books'|'page', noise:per skill (25), guards:[wave group] (default first wave), shelves:6-10 (8);
              'page' = your own page as the boss (set boss, e.g. a24_page): each skill you use comes back at that spot
    chase   : harpoon:hull per shot (0.15-0.2)
-   rally   : rally:[cast ids]
+   rally   : rally:[cast ids] (only ONE friend ever joins: Z, Dec 16 "Cap it at one". Extra beacons heal Ren instead)
    flood   : rise:seconds until the water is highest (80, or `time`), dryMin:radius (220), dryX/dryY: centre of the dry ground
    given   : -                                                            */
 const P2_STYLE_KEYS={hooks:[],givers:['givers'],deck:['roll','push'],cold:['braziers','chill'],dark:['light'],machine:['beams','switches'],camp:['tents'],
@@ -194,7 +194,7 @@ const P2TIP={hooks:'Pruners throw white hooks. Watch the white line and step asi
   quiet:'Quiet! Skills make noise. If the noise bar fills, more guards come. Your motes are silent.',
   books:'Don\'t break the shelves. Skills that hit foes near a shelf smash it. Pull foes away first. Five broken and you\'re out.',
   chase:'A white cutter is alongside. Stand on a harpoon mount to fire it. Sink the cutter and clear the boarders.',
-  rally:'Stand in a beacon to light it. Each light calls a friend into the fight.',
+  rally:'Stand in a beacon to light it. The first light calls a friend to fight with you. The rest heal you.',
   page:'Your page answers you. Every skill you use comes back where you stood. Cast, then move.',
   flood:'The water is rising. It slows you and hurts. Stay on the dry ground.',
   given:'Pick up the given sparks. The Count fills and your hits grow stronger. Getting hit loses some.'};
@@ -379,7 +379,7 @@ function p2Chase(S,dt){const p=B.p;
 function p2Rally(S,dt){const p=B.p;
   for(const b of S.bc){if(b.lit)continue;const on=Math.hypot(p.x-b.x,p.y-b.y)<56;b.on=on;b.ch=on?b.ch+dt:Math.max(0,b.ch-dt*1.5);
     if(b.ch>=2.5){b.lit=1;b.litT=B.t;ring(b.x,b.y,'#ffe7a0',160);puff(b.x,b.y-60,'#fff0c0',26);au.sfx('awaken');B.shake=Math.max(B.shake,.25);
-      const id=S.rl[S.ri++];if(id){const a={id,x:b.x,y:b.y+10,vx:0,vy:0,face:1,cd:.4,sw:-1,swT:0,walk:0,p2d:drawRallyAlly,kind:'ally',inT:B.t};S.allies.push(a);S.ents.push(a);banner(fillN(CAST[id].name)+' answers the light','',1.6)}
+      const id=!B.helper&&!S.allies.length?S.rl[S.ri++]:null;if(id){const a={id,x:b.x,y:b.y+10,vx:0,vy:0,face:1,cd:.4,sw:-1,swT:0,walk:0,p2d:drawRallyAlly,kind:'ally',inT:B.t};S.allies.push(a);S.ents.push(a);banner(fillN(CAST[id].name)+' answers the light','',1.6)}
       else{p.hp=Math.min(p.max,p.hp+p.max*.12);banner('The beacon burns','',1.2)}}}}
 function p2Given(S,dt){const p=B.p;S.spT-=dt;if(S.spT<=0&&S.sp.length<30){S.spT=1.6;const side=Math.floor(Math.random()*4),x=side===1?AW-30:side===3?30:rnd(60,AW-60),y=side===0?40:side===2?AH-30:rnd(60,AH-60);
     const a=Math.atan2(AH/2-y,AW/2-x)+rnd(-.5,.5);S.sp.push({x,y,vx:Math.cos(a)*42,vy:Math.sin(a)*42,l:14})}

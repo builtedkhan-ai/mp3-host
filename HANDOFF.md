@@ -264,3 +264,12 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 ## 14. Reference files (project files; not in the repo unless copied)
 
 `notes/handoff.md` (short version), `notes/story-bible-act7.md`, `notes/part2-plan.md`, `notes/cinematics-plan.md`, `notes/fun-and-simple-text-plan.md`, `plans/loot-system-plan.md`, `tools/balance-sim/*`, `tools/playtest/*`. The repo copy of this guide is `HANDOFF.md` on main.
+
+## 15. Academy opening (Dec 16)
+
+- 14 new chapters live: `src/js/story/academy-a.js` (ka2-ka8, ord 1.2-1.8, after c1) and `academy-b.js` (kb9-kb15, ord 6.1-6.7, after c6). Shown numbers come from `chLbl`; old chapter thresholds must use `E.LGC(i)` (count of old `c` chapters before index i), Part Two start is `E.P2I`.
+- Save migration `migCh` (chv:2): old ch 1-5 restart at ka2; ch 6+ go to the same old chapter, flag `ka_new` shows "New" on the academy chapters in the chapter list.
+- New boss bodies (ka_scrape, ka_coalwife, kb_*) in `tools/boss3d/bodies.js`; fighter bodies ka_thorne, ka_haddow in `tools/cast-bodies/outfits.json`. Faces of ka_* people use the drawn look (no portraits yet).
+- Brutal: all six new bosses tuned to about 3/16 bot wins, biggest hit 0.45. Drops in `loot.js` BSIG.
+- Balance bot `mkP` now uses LGC/P2I, so it gives the right level/tier/shop for any chapter index.
+- Part 2 writers must use LGC/P2I too; see measured-part2/split/paused-state.md (Dec 16 ~12:55Z) for Part 2 lines that now clash.

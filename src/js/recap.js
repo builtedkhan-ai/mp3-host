@@ -10,7 +10,7 @@ const ASC=window.ASC=window.ASC||{},HK=ASC.hk=ASC.hk||{};
 
 /* ---------- the words ---------- */
 const ACT={
-1:"{N} got measured at sixteen: E-minus, the lowest rank there is. Sewer work, forty a night, Mom sick, rent late. But the little spell kept growing, and nobody is supposed to grow. Bran found out the hard way, in Culvert Nine.",
+1:"{N} got measured at sixteen: E-minus, the lowest rank there is. Then the Collegium on the hill gave him its one free seat, so it was school by day and sewer work by night, forty a night, Mom sick, rent late. The little spell kept growing, and nobody is supposed to grow. Bran found out the hard way, in Culvert Nine.",
 2:"Friday pit fights against the Tally, Isolde, who is growing too and trained {N} in a flooded quarry. Seams kept opening, then one ripped through the market. With Varga's help, {N} broke into the Registry's secret files: everyone's rank was frozen on purpose, to keep people drafted for the sea wall. Lieutenant Vasse made the arrest.",
 3:"A quiet trial sent {N} to the sea wall with the Fraud Company: Marrow, Teo, Hanne and Mosse, all rated lower than they are. Hanne proved that all the magic nobody was allowed to use drains into the seams. A huge tide was coming early, right where Lantern Row sits.",
 4:"Home, and no more hiding. Calloway gave a licence: for twelve hours anyone could cast. Two thousand people drained the flood together. The last of it waited at the bottom, wearing {N}'s face, and {N} went down alone and cast until it was empty. The papers still say E-minus. {N} kept them.",
@@ -36,12 +36,26 @@ const ACT={
 24:"Tithe, the white island where nobody runs or shouts. {N} got in as a petitioner from Hush and went down the Archive with the crew: Saltmere was written off on purpose, the first Flower drowned a world that was asked but lied to, and {N}'s own page said Door, born of a stolen sliver. Dad told the truth at last. Caught, {N} faced Comptroller Sallow and made a bet: thirty days to ask every shore and count it out loud, or the Keepers take them all. Crane walked out.",
 };
 const CH={
-c1:"{N} got measured at sixteen: E-minus, the lowest rank there is. One slow little shot that stings like a wasp. The only job going was the sewers, forty coins a night, and the rent was already late.",
-c2:"Weeks of sewer slime with Bran, a partner who eats raw onions. Then the spell started doing things it shouldn't: two shots, then a ball of light that pulls everything in and bursts. {N} called it Undertow and told nobody.",
+c1:"{N} got measured at sixteen: E-minus, the lowest rank there is. One slow little shot that stings like a wasp. The only job going was the sewers, forty coins a night, and the rent was already late. Up in the gallery, someone wrote something down.",
+ka2:"Edda Kestrel, a tutor from the Collegium, came to Lantern Row with the Bursary Seat: free school on the hill for one kid who tested low. Mom said yes for him. Master Coyle, the drill master, said he wouldn't last.",
+ka3:"First day on the hill. Sixtieth of sixty on the rank board, with BURSARY painted next to his name. He met Davy Haddow, fifty-seventh and loud about it, and learned that Ansel Thorne is first and plans to stay first.",
+ka4:"Brice Langley tricked {N} into the Pens and locked the door. Mother Scrape, the old beast kept down there, didn't make it out. Coyle gave {N} a mark. Three marks and the seat is gone.",
+ka5:"Punishment runs for Coyle at dawn, a listening plate in Kestrel's room, and the first hint of what the research floors under the library are for.",
+ka6:"Cellar duty with Davy. They killed the Coal Wife under the kitchen chute together, and Davy told {N} why he can't afford to be sent down.",
+ka7:"Ansel Thorne worked out that {N} misses on purpose. Then he made him dance through a drill demonstration in front of the whole year.",
+ka8:"Bout week. {N} climbed from sixty to fifty-two: high enough to have a chance at the First Sitting, low enough that nobody looks twice. Somebody from downstairs asked Kestrel about him anyway.",
+c2:"Weeks of school by day and sewer slime by night with Bran, a partner who eats raw onions. Then the spell started doing things it shouldn't: two shots, then a ball of light that pulls everything in and bursts. {N} called it Undertow and told nobody.",
 c3:"{N} guarded Ama's medicine cart from thieves and one very big dog, and kept the power small. Ama noticed anyway. Mom got her medicine. Then a job came up with double pay: Culvert Nine.",
 c4:"Culvert Nine hid a seam, a crack where monsters come out. A giant wax thing broke Bran's knee, and {N} had to use everything. Bran saw it all. He kept quiet, and took 70% of the pay from then on.",
 c5:"Inspector Varga came about the dead monster. She counted 63 shots in it and read {N}'s papers with her bare hand. They were honest. That seemed to scare her more than a lie would have.",
 c6:"Rent went up and Mom couldn't work. Wex knew a place where nobody asks for papers: the Tannery Pit. They named {N} Mote. Two wins paid the rent, and the spell learned to aim by itself and fire a beam.",
+kb9:"Coyle put {N} on Pen duty. Under the Pens he found a round iron door with a brass hand on it and old tally marks, and it hummed like the test plates. His palm mark answered. He walked away. That night Bran stopped him at the X in Culvert Five: \"Don't.\"",
+kb10:"The First Sitting was set: the bottom ten get sent down, and a sent-down Bursary Seat owes the Collegium 260 coins. {N} is 52nd. Thorne told him to quit while it was cheap. Pia did the sums anyway.",
+kb11:"{N} trained with Davy and won small on purpose. Mote won a Friday at the Tannery for 42 coins. Kestrel offered to help him get ready, and he had to choose how much to let her see.",
+kb12:"The First Sitting began. Fourth up the tower stair, then seventy seconds holding the ring while a pen beast came at him. Davy hurt his arm. The board moved: {N} 46th, Davy 51st.",
+kb13:"The last trial went wrong. The pen beast ate Thorne's lightning, broke its chains and killed its keeper. Coyle's leg broke and Davy's glass covered Mom and Pia. Under the steam, {N} put the Lancet up through its throat. Thorne got the credit, and Thorne knows.",
+kb14:"The board was fixed for the year: {N} 38th, Davy 49th, both safe. Coyle, on crutches, warned him he is being watched. A woman with a notebook sat with Kestrel in the gallery. Thorne said thank you and kept the secret.",
+kb15:"End of term. A report card, a glass present from Davy, a Friday win over the Brick, and an eel the size of the tunnel at the X. {N} has 135 coins in a sock and needs a story for Mom with drains in it.",
 c7:"Friday fights. The champion, Isolde, called the Tally, counts every cast out loud. Her papers say C, but she is growing too, the first person {N} has met who is. Her orders: Sunday, the quarry. Bring dry socks.",
 c8:"Night training in a flooded quarry with Isolde and her stopwatch. Five shots at once now, and a ring of shots that guards {N}'s head. Her rules: no papers, stop at her number, it grows when it's hard, show no one.",
 c9:"Registry soldiers needed guides to close a seam under Saltgate. Lieutenant Vasse saw {N} aim, wrote it down, and left a gap in his report. Seams used to open four times a year. Now it's four a month.",
@@ -215,7 +229,8 @@ const KOFF='measured.recapOff';
 function botOff(){try{if(ASC.cx&&ASC.cx.off)return true;if(/[?&]cx=off\b/.test(location.search))return true;if(localStorage.getItem('measured.cxoff')==='1')return true}catch(e){}return false}
 function userOff(){try{return localStorage.getItem(KOFF)==='1'}catch(e){return false}}
 function setUserOff(v){try{if(v)localStorage.setItem(KOFF,'1');else localStorage.removeItem(KOFF)}catch(e){}}
-const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
+const chNum=c=>{const e=E();return e&&e.chLbl?e.chLbl(c):parseInt(String(c&&c.id).replace(/\D/g,''),10)||0};
+const p2i=()=>{const e=E();return e&&e.P2I!=null?e.P2I:100};
 function firstBg(c){let bg=null;(function walk(st){for(const s of st||[]){if(bg)return;if(s&&!Array.isArray(s)&&typeof s==='object'){if(s.bg){bg=s.bg;return}if(s.then)walk(s.then)}}})(c&&c.steps);return bg||'title'}
 function actParts(n){const a=(E().ACTS||[])[n]||'';const p=a.split(' · ');return{num:(p[0]||'').replace(/^Act\s*/,''),name:p[1]||''}}
 
@@ -258,13 +273,13 @@ function html(s){const{P,C,done,mid,next,act}=s;let out='';
     for(let i=first;i<done;i++){const c=C[i],t=CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
       out+=`<li class="rcCh${i===done-1?' rcNew':''}"><div class="rcCt"><b>Chapter ${chNum(c)}</b>${esc(fill(c.title))}</div><p>${esc(fill(t||c.blurb||''))}</p>${nb?`<div class="rcNb">${esc(fill(nb))}</div>`:''}</li>`}
     out+='</ol>'}
-  if(next&&!mid&&chNum(next)===101)out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 101, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;
+  if(next&&!mid&&C.indexOf(next)===p2i())out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 1, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;
   else if(next){out+=`<div class="rcSec">${mid?'You stopped in the middle of':'Up next'}</div><div class="rcNext"><div class="rcCt"><b>Chapter ${chNum(next)}</b>${esc(fill(next.title))}</div><p>${esc(fill(mid?'Pick it up from where you left off.':(next.blurb||'')))}</p></div>`}
-  else if(C.length>100)out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is done</div><p>Part Three is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
+  else if(C.length>p2i())out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is done</div><p>Part Three is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   else out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part One</b>is done</div><p>Part Two is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   return out}
-/* parts are 100 chapters each: Part One is 1-100, Part Two is 101-200 */
-function head(s){const ap=actParts(s.act),n=s.next?chNum(s.next):s.C.length,two=n>100,tot=two?s.C.length:Math.min(100,s.C.length),k=n;
+/* Part One is everything before c101 (114 chapters), Part Two counts again from 1 */
+function head(s){const ap=actParts(s.act),pi=p2i(),two=s.done>=pi&&s.C.length>pi,tot=two?s.C.length-pi:Math.min(pi,s.C.length),k=s.next?chNum(s.next):tot;
   return `<div class="rcStamp">The story so far</div><div class="rcA">Act</div><div class="rcN">${esc(ap.num)}</div><div class="rcRule"><i></i></div><div class="rcName">${esc(ap.name)}</div><div class="rcSub">${two?'Part Two':'Part One'} · ${s.next?'Chapter '+k+' of '+tot:'All '+tot+' chapters done'}</div>`}
 
 /* show(go, opts): go runs when the player taps Carry on. Returns false if there is nothing to show. */

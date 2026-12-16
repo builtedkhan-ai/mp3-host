@@ -63,3 +63,7 @@ Rebuild: a Python venv with `bpy numpy scipy pillow pykuwahara opencv-contrib-py
 Looks follow the `cast` block of `src/js/story/a16.js`. Credits: the game's Credits sheet (portraits card) and the header of `src/js/sprites/portraits.js`.
 
 Fight bodies for six of them (`p2_tamsin`, `p2_mercer`, `p2_crane`, `p2_ulla`, `p2_brannoch`, `p2_oke`) are baked by `tools/cast-bodies/bake.py` from Flare's avatar layers (flarerpg.org, github.com/flareteam/flare-game, **CC-BY-SA 3.0**, Clint Bellanger and the Flare team, already in the credits), with new outfit, weapon and colour combinations listed at the end of `tools/cast-bodies/outfits.json`.
+
+
+## Academy opening (Dec 16, 2026): five more faces
+`ka_kestrel`, `ka_coyle`, `ka_thorne`, `ka_haddow`, `ka_langley`, made the same way as the Part Two faces (MakeHuman CC0 mesh, Blender render, painted in code). Specs are at the end of `p2/specs.py`; looks follow the `cast` block of `src/js/story/academy-a.js`. Nothing outside is used beyond the sources listed above.

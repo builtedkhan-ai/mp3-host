@@ -84829,7 +84829,7 @@ Object.assign(LATEAI,{
    vault   : rule:'quiet'|'books'|'page', noise:per skill (25), guards:[wave group] (default first wave), shelves:6-10 (8);
              'page' = your own page as the boss (set boss, e.g. a24_page): each skill you use comes back at that spot
    chase   : harpoon:hull per shot (0.15-0.2)
-   rally   : rally:[cast ids]
+   rally   : rally:[cast ids] (only ONE friend ever joins: Z, Dec 16 "Cap it at one". Extra beacons heal Ren instead)
    flood   : rise:seconds until the water is highest (80, or `time`), dryMin:radius (220), dryX/dryY: centre of the dry ground
    given   : -                                                            */
 const P2_STYLE_KEYS={hooks:[],givers:['givers'],deck:['roll','push'],cold:['braziers','chill'],dark:['light'],machine:['beams','switches'],camp:['tents'],
@@ -84844,7 +84844,7 @@ const P2TIP={hooks:'Pruners throw white hooks. Watch the white line and step asi
   quiet:'Quiet! Skills make noise. If the noise bar fills, more guards come. Your motes are silent.',
   books:'Don\'t break the shelves. Skills that hit foes near a shelf smash it. Pull foes away first. Five broken and you\'re out.',
   chase:'A white cutter is alongside. Stand on a harpoon mount to fire it. Sink the cutter and clear the boarders.',
-  rally:'Stand in a beacon to light it. Each light calls a friend into the fight.',
+  rally:'Stand in a beacon to light it. The first light calls a friend to fight with you. The rest heal you.',
   page:'Your page answers you. Every skill you use comes back where you stood. Cast, then move.',
   flood:'The water is rising. It slows you and hurts. Stay on the dry ground.',
   given:'Pick up the given sparks. The Count fills and your hits grow stronger. Getting hit loses some.'};
@@ -85029,7 +85029,7 @@ function p2Chase(S,dt){const p=B.p;
 function p2Rally(S,dt){const p=B.p;
   for(const b of S.bc){if(b.lit)continue;const on=Math.hypot(p.x-b.x,p.y-b.y)<56;b.on=on;b.ch=on?b.ch+dt:Math.max(0,b.ch-dt*1.5);
     if(b.ch>=2.5){b.lit=1;b.litT=B.t;ring(b.x,b.y,'#ffe7a0',160);puff(b.x,b.y-60,'#fff0c0',26);au.sfx('awaken');B.shake=Math.max(B.shake,.25);
-      const id=S.rl[S.ri++];if(id){const a={id,x:b.x,y:b.y+10,vx:0,vy:0,face:1,cd:.4,sw:-1,swT:0,walk:0,p2d:drawRallyAlly,kind:'ally',inT:B.t};S.allies.push(a);S.ents.push(a);banner(fillN(CAST[id].name)+' answers the light','',1.6)}
+      const id=!B.helper&&!S.allies.length?S.rl[S.ri++]:null;if(id){const a={id,x:b.x,y:b.y+10,vx:0,vy:0,face:1,cd:.4,sw:-1,swT:0,walk:0,p2d:drawRallyAlly,kind:'ally',inT:B.t};S.allies.push(a);S.ents.push(a);banner(fillN(CAST[id].name)+' answers the light','',1.6)}
       else{p.hp=Math.min(p.max,p.hp+p.max*.12);banner('The beacon burns','',1.2)}}}}
 function p2Given(S,dt){const p=B.p;S.spT-=dt;if(S.spT<=0&&S.sp.length<30){S.spT=1.6;const side=Math.floor(Math.random()*4),x=side===1?AW-30:side===3?30:rnd(60,AW-60),y=side===0?40:side===2?AH-30:rnd(60,AH-60);
     const a=Math.atan2(AH/2-y,AW/2-x)+rnd(-.5,.5);S.sp.push({x,y,vx:Math.cos(a)*42,vy:Math.sin(a)*42,l:14})}

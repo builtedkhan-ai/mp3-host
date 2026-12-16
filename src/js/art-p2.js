@@ -212,7 +212,7 @@ BG.harbourdusk = {
   }
 };
 
-/* =============================================================== WHITESAILS: the Assessor ship's deck, white sails overhead, silver sea */
+/* =============================================================== WHITESAILS: a white ship's deck, white sails overhead, silver sea */
 function bigSail(c, x, y, w, d, u, o) { /* a square sail seen from aft, light coming through it */
   var tw = w * 0.92, i;
   c.save(); c.beginPath(); c.moveTo(x - tw / 2, y); c.lineTo(x + tw / 2, y); c.quadraticCurveTo(x + w * 0.56, y + d * 0.5, x + w / 2, y + d); c.quadraticCurveTo(x, y + d * 0.86, x - w / 2, y + d); c.quadraticCurveTo(x - w * 0.56, y + d * 0.5, x - tw / 2, y); c.closePath();
@@ -246,7 +246,7 @@ BG.whitesails = {
     /* shadows of the sails and mast thrown across the deck by the high sun */
     c.fillStyle = 'rgba(70,80,110,0.16)'; poly(c, [W * 0.38, dk + (H - dk) * 0.08, W * 0.95, dk + (H - dk) * 0.12, W * 1.1, dk + (H - dk) * 0.55, W * 0.45, dk + (H - dk) * 0.5]); c.fill();
     poly(c, [W * 0.52, dk + 2 * u, W * 0.56, dk + 2 * u, W * 0.95, H, W * 0.86, H]); c.fill();
-    /* brass deck seams of the Assessors: a measuring line down the middle */
+    /* brass deck seams: a measuring line down the middle */
     c.strokeStyle = 'rgba(190,150,70,0.7)'; c.lineWidth = 1.6 * u; c.beginPath(); c.moveTo(vx, dk); c.lineTo(vx, H); c.stroke();
     for (i = 1; i < 9; i++) { var ty = dk + (H - dk) * pow(i / 9, 1.5), tw = (4 + 18 * pow(i / 9, 1.5)) * u; c.beginPath(); c.moveTo(vx - tw, ty); c.lineTo(vx + tw, ty); c.stroke(); }
     /* bulwarks: white painted rails converging to the bow */
@@ -266,7 +266,7 @@ BG.whitesails = {
     var so = { top: '#e6e9ee', mid: '#f6f6f4', bot: '#d4d8de', glow: '#ffffff', seam: 'rgba(120,130,150,0.22)', yard: '#a89a80', lx: -0.15 };
     bigSail(c, mx, H * (wd ? -0.04 : 0.02), sw * 0.62, H * (wd ? 0.2 : 0.17), u, so);
     bigSail(c, mx, H * (wd ? 0.2 : 0.21), sw, H * (wd ? 0.27 : 0.24), u, so);
-    /* the Assessors' white weight hanging from the yard on a chain, a red cord on it */
+    /* a white weight hanging from the yard on a chain, a red cord on it */
     var wx = mx + sw * 0.32, wy0 = H * (wd ? 0.2 : 0.21), wy = H * (wd ? 0.62 : 0.6);
     c.strokeStyle = '#8a8270'; c.lineWidth = 1.2 * u; c.beginPath(); c.moveTo(wx, wy0); c.lineTo(wx, wy - 14 * u); c.stroke();
     /* coils and a capstan near the viewer */
@@ -480,7 +480,7 @@ BG.saltmerelow = {
   }
 };
 
-/* =============================================================== LAMPZERO: a round vault deep down; the first lamp asleep on its dais */
+/* =============================================================== LAMPZERO: a round vault deep down; the great lamp asleep on its dais */
 BG.lampzero = {
   st: function (c, W, H, R) {
     var u = U(W, H), wd = wide(W, H), cx = W / 2, fh = H * (wd ? 0.6 : 0.56), i, k;
@@ -552,9 +552,9 @@ BG.rootway = {
     cloudBank(c, R, W, hz * 0.4, hz * 0.85, 5, u, 'rgba(14,22,40,0.75)', 'rgba(150,180,230,0.22)', true);
     /* the sea from the horizon down: dark glassy water */
     vgrad(c, W, H, hz, H, [[0, '#0e1a2c'], [0.3, '#071624'], [1, '#03080e']]);
-    /* the Root beneath: branching light, deeper (dimmer, smaller) toward the horizon */
+    /* glowing roots beneath: branching light, deeper (dimmer, smaller) toward the horizon */
     var segs = [], op = c.globalCompositeOperation;
-    /* one great Root: a trunk winding up from the deep toward the horizon, limbs spreading sideways off it */
+    /* one great root: a trunk winding up from the deep toward the horizon, limbs spreading sideways off it */
     var tr = [], P0 = [W * (wd ? 0.25 : 0.1), H * 1.08], P1 = [W * 0.95, H * 0.78], P2 = [W * 0.5, hz + 10 * u], NT = 18;
     for (i = 0; i <= NT; i++) { var f0 = pow(i / NT, 0.8), q0 = (1 - f0) * (1 - f0), q1 = 2 * f0 * (1 - f0), q2 = f0 * f0, tx = q0 * P0[0] + q1 * P1[0] + q2 * P2[0] + sin(i * 1.7) * 12 * u * (1 - f0), ty = q0 * P0[1] + q1 * P1[1] + q2 * P2[1]; tr.push([tx, ty, max(0, (ty - hz) / (H - hz))]); }
     for (i = 0; i < tr.length - 1; i++) { var tdf = tr[i][2]; segs.push([tr[i][0], tr[i][1], tr[i + 1][0], tr[i + 1][1], 14 * u * (0.2 + tdf)]);
@@ -1092,7 +1092,7 @@ BG.charter = {
     var u = U(W, H), wd = wide(W, H), hz = H * (wd ? 0.46 : 0.42), vx = W * 0.5, i, k;
     vgrad(c, W, H, 0, hz, [[0, '#060a14'], [0.6, '#122038'], [1, '#22364e']]);
     stars(c, R, 80, W, hz * 0.5, '#dfe8ff');
-    /* the white tower of the Charter at the end of the street, floodlit */
+    /* the white tower at the end of the street, floodlit */
     var tx = vx, tb = hz + 4 * u, th = hz * 0.75, tw = 22 * u;
     glow(c, tx, tb - th * 0.6, 160 * u, '#c8dcff', 0.25);
     c.fillStyle = lin(c, tx - tw, 0, tx + tw, 0, [[0, '#c8d4e4'], [0.5, '#ffffff'], [1, '#8a9ab0']]); c.fillRect(tx - tw / 2, tb - th, tw, th); poly(c, [tx - tw * 0.6, tb - th, tx + tw * 0.6, tb - th, tx, tb - th - 30 * u]); c.fill();
@@ -1115,7 +1115,7 @@ BG.charter = {
           c.fillStyle = 'rgba(120,130,150,0.35)'; c.fillRect(bnx + bnw * 0.75, bny, bnw * 0.25, bnh * 0.94); c.fillStyle = '#8a7a5a'; c.fillRect(bnx - 2 * u * sc, bny - 2 * u * sc, bnw + 4 * u * sc, 2 * u * sc);
           c.save(); c.translate(bnx + bnw / 2, bny + bnh * 0.4); c.strokeStyle = '#1a2436'; c.lineWidth = max(1, 1.6 * u * sc); c.beginPath(); c.arc(0, 0, bnw * 0.26, 0, TAU); c.moveTo(-bnw * 0.36, bnw * 0.36); c.lineTo(bnw * 0.36, -bnw * 0.36); c.stroke(); c.restore(); }
         if (j % 2 === 0) { var lpx = sd < 0 ? x + w + 8 * u * sc : x - 8 * u * sc; lamps.push(lampPost(c, lpx, base + 4 * u * sc, 46 * u * sc, u * sc, '#f4f8ff', '#0c1018')); chalkMark(c, lpx, base - 20 * u * sc, sc * u * 0.7, R); } } });
-    /* a long white banner of the Charter hung across the street */
+    /* a long white banner hung across the street */
     /* the street: wet cobbles holding the lamp light */
     for (i = 0; i < lamps.length; i++) { var lp = lamps[i], rf = (lp[1] - hz) / (H - hz); c.fillStyle = lin(c, 0, lp[1], 0, H, [[0, 'rgba(220,230,255,0.15)'], [1, 'rgba(220,230,255,0)']]); c.fillRect(lp[0] - 3 * u, hz + (lp[1] - hz) * 1.4 + 40 * u * rf, 6 * u, H * 0.3 * (0.4 + rf)); }
     /* a big chalk mark on the cobbles near us */
@@ -1315,7 +1315,7 @@ P2F.harbourdusk = { out: '#1c1626', paint: function (c, R, W, H, M) {
   c.fillStyle = '#3e3440'; c.fillRect(-M, H - 6, W + 2 * M, M + 6); c.fillStyle = 'rgba(255,190,150,0.25)'; c.fillRect(-M, H - 6, W + 2 * M, 3);
 } };
 
-/* ---------- whitesails: the Assessor ship's deck, pale planks, white bulwarks, a brass line ---------- */
+/* ---------- whitesails: a white ship's deck, pale planks, white bulwarks, a brass line ---------- */
 GT.whitesails = function (c, R) { tlf(c, '#c8c0b0'); for (var i = 0; i < 8; i++) { c.fillStyle = ['#ccc4b4', '#c4bcac', '#d0c8b8', '#c6beae'][floor(R() * 4)]; c.fillRect(i * 8 + 0.5, 0, 7, 64); c.fillStyle = 'rgba(90,76,60,0.3)'; c.fillRect(i * 8, 0, 0.8, 64); var jy = floor(R() * 64); c.fillRect(i * 8, jy, 8, 0.8); c.fillStyle = 'rgba(80,70,60,0.5)'; c.fillRect(i * 8 + 2, jy + 2, 0.9, 0.9); c.fillRect(i * 8 + 5, jy + 2, 0.9, 0.9); } X.speck(c, R, 20, ['rgba(110,96,80,0.15)'], 1); };
 P2F.whitesails = { out: '#4e6278', paint: function (c, R, W, H, M) {
   c.fillStyle = 'rgba(70,80,110,0.08)'; poly(c, [W * 0.05, H * 0.15, W * 0.7, H * 0.08, W * 0.95, H * 0.42, W * 0.3, H * 0.5]); c.fill(); poly(c, [W * 0.2, H * 0.6, W * 0.85, H * 0.55, W, H * 0.8, W * 0.4, H * 0.86]); c.fill();
@@ -1361,7 +1361,7 @@ P2F.saltmerelow = { out: '#2e2a26', paint: function (c, R, W, H, M) {
   [['l', -1], ['r', 1]].forEach(function (s) { c.fillStyle = 'rgba(54,70,40,0.6)'; for (var y2 = 0; y2 < H; y2 += 30) { ell(c, s[1] < 0 ? 10 + R() * 20 : W - 10 - R() * 20, y2, 20 + R() * 20, 8); c.fill(); } });
 } };
 
-/* ---------- lampzero: bronze plates under the dome, engraved rings round the first lamp ---------- */
+/* ---------- lampzero: bronze plates under the dome, engraved rings round the great lamp ---------- */
 GT.lampzero = function (c, R) { tlf(c, '#3a2a1a'); for (var j = 0; j < 2; j++) for (var i = 0; i < 2; i++) { c.fillStyle = ['#3e2c1c', '#36261a', '#42301e'][floor(R() * 3)]; c.fillRect(i * 32 + 1, j * 32 + 1, 30, 30); c.fillStyle = 'rgba(255,200,120,0.08)'; c.fillRect(i * 32 + 1, j * 32 + 1, 30, 1.2); c.fillStyle = 'rgba(255,200,120,0.25)'; [[4, 4], [27, 4], [4, 27], [27, 27]].forEach(function (p) { c.fillRect(i * 32 + p[0], j * 32 + p[1], 1.4, 1.4); }); } };
 P2F.lampzero = { out: '#0c0806', paint: function (c, R, W, H, M) {
   var cx = W / 2, cy = H / 2;
@@ -1376,7 +1376,7 @@ P2F.lampzero = { out: '#0c0806', paint: function (c, R, W, H, M) {
   [0, W].forEach(function (x) { c.fillStyle = '#1e140c'; c.fillRect(x === 0 ? -M : W - 24, -M, M + 24, H + 2 * M); c.fillStyle = 'rgba(255,190,110,0.3)'; c.fillRect(x === 0 ? 22 : W - 24, -M, 3, H + 2 * M); for (var y = 40; y < H; y += 160) { c.fillStyle = '#5a3c1c'; c.fillRect(x === 0 ? -6 : W - 22, y, 28, 28); } });
 } };
 
-/* ---------- rootway: black wet reef at night, the Root glowing through the rock and water ---------- */
+/* ---------- rootway: black wet reef at night, roots glowing through the rock and water ---------- */
 GT.rootway = function (c, R) { tlf(c, '#141a22'); for (var k = 0; k < 9; k++) X.wrapEll(c, R() * 64, R() * 64, 6 + R() * 12, 4 + R() * 8, R() * 3, R() < 0.5 ? 'rgba(30,40,50,0.6)' : 'rgba(10,14,20,0.5)'); X.speck(c, R, 20, ['rgba(140,220,210,0.12)', 'rgba(200,230,255,0.1)'], 1); };
 P2F.rootway = { out: '#060c14', paint: function (c, R, W, H, M) {
   var segs = [];
@@ -1630,13 +1630,13 @@ DEC.p2weed = function (g, t, lw, x) { g.fillStyle = 'rgba(30,40,20,0.35)'; ell(g
 DEC.p2slate = function (g) { var cs = ['#4a4a54', '#3e3e48', '#56565e']; for (var i = 0; i < 4; i++) { var x = -10 + i * 6, y = -1 - (i % 2) * 2; poly(g, [x, y, x + 3, y - 6, x + 11, y - 5, x + 8, y + 1]); fillS(g, cs[i % 3]); } };
 DEC.p2stub = function (g) { shadowE(g, 2, 0, 14, 3.5); poly(g, [-12, 0, -12, -14, -6, -18, -2, -13, 3, -16, 10, -10, 10, 0]); fillS(g, '#5e5a5a'); g.strokeStyle = C('#3a3636'); g.lineWidth = 1; for (var y = -4; y > -15; y -= 4.5) { g.beginPath(); g.moveTo(-12, y); g.lineTo(10, y); g.stroke(); } g.fillStyle = C('#5a6e30'); g.fillRect(-12, -3, 22, 3); ol(g); g.lineWidth = 1.4; };
 DEC.p2bell = function (g) { shadowE(g, 0, 0, 12, 3); g.save(); g.rotate(0.5); g.beginPath(); g.moveTo(-9, 0); g.quadraticCurveTo(-8, -14, 0, -15); g.quadraticCurveTo(8, -14, 9, 0); g.closePath(); fillS(g, '#4a6a5a'); g.fillStyle = C('#6a8a6a'); g.fillRect(-8, -3, 16, 2); g.restore(); g.fillStyle = 'rgba(40,50,40,0.4)'; ell(g, 2, 0, 10, 2); g.fill(); };
-/* the first lamp's hall */
+/* the lamp hall */
 DEC.p2brazier = function (g, t, lw, x) { var fl = 0.85 + 0.1 * sin(t * 10 + x) + 0.05 * sin(t * 23); addL(g, 0, -26, 32 * fl, '#ffb050', 0.6 * fl); shadowE(g, 0, 0, 9, 2.6);
   poly(g, [-2, 0, -1, -16, 1, -16, 2, 0]); fillS(g, '#6a4a22'); poly(g, [-7, 0, 0, -6, 7, 0]); fillS(g, '#6a4a22'); poly(g, [-9, -16, 9, -16, 6, -22, -6, -22]); fillS(g, '#b8823a');
   var fh = 8 * fl; g.fillStyle = C('#ff8a30'); g.beginPath(); g.moveTo(-6, -22); g.quadraticCurveTo(-4, -22 - fh, sin(t * 8 + x), -24 - fh * 1.3); g.quadraticCurveTo(4, -22 - fh, 6, -22); g.fill(); g.fillStyle = C('#ffe08a'); ell(g, 0, -24, 3, 2.4 * fl); g.fill(); }; LIT.p2brazier = [26, 1, 'torch'];
 DEC.p2plinth = function (g) { shadowE(g, 2, 0, 12, 3); box(g, -9, 0, 16, 18, 4, '#8a6a42', '#3a2814', '#5a4024'); g.strokeStyle = C('#e0a85a'); g.lineWidth = 1; ell(g, -1, -9, 4, 4); g.stroke(); ol(g); g.lineWidth = 1.4; };
 DEC.p2gear = function (g) { g.fillStyle = 'rgba(10,5,20,0.28)'; ell(g, 0, 0, 13, 3.5); g.fill(); g.save(); g.scale(1, 0.35); g.beginPath(); for (var i = 0; i < 24; i++) { var a = i / 24 * TAU, r = i % 2 ? 11 : 13; g.lineTo(cos(a) * r, -4 + sin(a) * r); } g.closePath(); fillS(g, '#8a6230'); g.fillStyle = C('#3a2814'); circ(g, 0, -4, 4); g.fill(); g.restore(); };
-/* the reef of the Root */
+/* the glowing reef */
 DEC.p2coral = function (g, t, lw, x) { var p = 0.7 + 0.3 * sin(t * 1.6 + x * 0.07); addL(g, 0, -12, 22 * p, '#5af0d0', 0.45 * p); g.fillStyle = 'rgba(0,0,0,0.35)'; ell(g, 0, 0, 10, 3); g.fill();
   g.lineCap = 'round'; for (var i = 0; i < 5; i++) { var a = -PI / 2 + (i - 2) * 0.4; g.strokeStyle = C(OUT); g.lineWidth = 4.4; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(cos(a) * 6, -6, cos(a) * 12, -6 + sin(a) * 10); g.stroke(); g.strokeStyle = C('#1e6a6a'); g.lineWidth = 2.6; g.stroke(); g.fillStyle = C('#b8fff0'); circ(g, cos(a) * 12, -6 + sin(a) * 10, 1.6 * p + 0.4); g.fill(); } ol(g); g.lineWidth = 1.4; };
 DEC.p2reefrock = function (g) { shadowE(g, 1, 0, 14, 3.6); poly(g, [-13, 0, -10, -8, -3, -12, 6, -9, 12, -4, 13, 0]); fillS(g, '#1a2430'); g.fillStyle = C('#3a5060'); poly(g, [-9, -8, -3, -11.5, 4, -9, -2, -7]); g.fill(); g.fillStyle = 'rgba(160,240,230,0.5)'; g.fillRect(-4, -4, 6, 1); };

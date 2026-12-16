@@ -104,7 +104,7 @@ function fresh(name){return{v:2,chv:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,
    done) starts again at the first academy chapter; later saves land right after the last old chapter they finished. */
 function migCh(p){if(p.chv===2)return;const ix=id=>CHAP.findIndex(x=>x.id===id);if(ix('ka2')<0)return;p.chv=2;const k=p.ch|0;if(k<=0)return;
   if(k<=5){p.ch=ix('c1')+1;p.cp=null;return}
-  const a=ix('c'+k);if(a<0)return;p.ch=a+1;
+  const a=ix('c'+k);if(a<0)return;p.ch=a+1;if(k>=6){p.flags=p.flags||{};p.flags.ka_new=1}
   if(p.cp){if(p.cp.ch===k&&ix('c'+(k+1))===p.ch)p.cp.ch=p.ch;else p.cp=null}}
 function cleanSave(p){migCh(p);const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
   p.gold=Math.floor(n(p.gold,0,1e9));p.xp=n(p.xp,0,1e12);p.lv=Math.floor(n(p.lv,1,MAXLV));p.tier=Math.floor(n(p.tier,0,99));p.ch=Math.floor(n(p.ch,0,9999));p.dust=Math.floor(n(p.dust,0,1e9));p.sp=Math.floor(n(p.sp,0,999));p.pot=Math.floor(n(p.pot,0,POT_MAX));p.nas=Math.floor(n(p.nas,0,NAS_MAX));

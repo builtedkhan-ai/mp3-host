@@ -113,12 +113,12 @@ const crewOpen=id=>{const c=CREW[id],i=chIdx(c.ch);return i>=0&&E.P.ch>i};
 function crewNow(){const w=WD();return w&&w.crew&&CREW[w.crew]&&crewOpen(w.crew)?w.crew:null}
 function openCrew(){const w=WD(),now=crewNow();
   const rows=Object.keys(CREW).map(id=>{const c=CREW[id],open=crewOpen(id),bl=open?bondLv(id):0,n=w.bond[id]||0,nx=BOND[bl+1];
-    return `<div class="card ${open?'':'lock'}" style="${id===now?'border-color:var(--amber)':''}"><div class="tx"><b>${open?esc(castName(id)):'???'} <span class="wd-dim">· ${esc(c.role)}</span></b><small>${open?`<span class="tagp">${esc(c.sp)}</span>${esc(c.d)}<br>Bond ${bl}/5 <span class="wd-hearts">${'♥'.repeat(bl)}${'♡'.repeat(5-bl)}</span>${nx?` · ${n}/${nx} wins together`:' · Max bond'}${bl>=3?' · Saves you once a fight when you\'re low':''}`:'You meet them in chapter '+(chIdx(c.ch)+1)+'.'}</small></div>${open?`<button class="btn ${id===now?'g':'p'}" data-cr="${id}">${id===now?'With you':'Bring'}</button>`:''}</div>`}).join('');
+    return `<div class="card ${open?'':'lock'}" style="${id===now?'border-color:var(--amber)':''}"><div class="tx"><b>${open?esc(castName(id)):'???'} <span class="wd-dim">· ${esc(c.role)}</span></b><small>${open?`<span class="tagp">${esc(c.sp)}</span>${esc(c.d)}<br>Bond ${bl}/5 <span class="wd-hearts">${'♥'.repeat(bl)}${'♡'.repeat(5-bl)}</span>${nx?` · ${n}/${nx} wins together`:' · Max bond'}${bl>=3?' · Saves you once a fight when you\'re low':''}${ASC.gifts?ASC.gifts.crewLine(id):''}`:'You meet them in chapter '+(chIdx(c.ch)+1)+'.'}</small></div>${open?`<button class="btn ${id===now?'g':'p'}" data-cr="${id}">${id===now?'With you':'Bring'}</button>`:''}</div>`}).join('');
   E.sheet('Crew',`<p class="wd-dim">Bring one friend along. They fight next to you on jobs, in the Depths, rematches, replays and street fights. Not in the Pit, and not in a story fight the first time. Winning together grows your bond. More bond = stronger special.</p>`+rows+(now?`<button class="btn wide" data-cr="none">Go alone</button>`:''),
-    el=>el.querySelectorAll('[data-cr]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.cr;w.crew=k==='none'||k===now?null:k;E.au.sfx('select');E.save();if(w.crew)E.bark(w.crew,rnd(CREW[w.crew].hi));openCrew();E.refreshHub()})))}
+    el=>{el.querySelectorAll('[data-cr]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.cr;w.crew=k==='none'||k===now?null:k;E.au.sfx('select');E.save();if(w.crew)E.bark(w.crew,rnd(CREW[w.crew].hi));openCrew();E.refreshHub()}));if(ASC.gifts)ASC.gifts.bindCrew(el)})}
 
 /* specials */
-function crewSpecial(h){const B=E.B,c=CREW[h.id],bl=bondLv(h.id),D=E.atk()*(1+.12*bl),live=B.live.filter(e=>e.hp>0);if(!live.length)return false;
+function crewSpecial(h){const B=E.B,c=CREW[h.id],bl=bondLv(h.id),D=E.atk()*(1+.12*bl)*(h.gm||1),live=B.live.filter(e=>e.hp>0);if(!live.length)return false;
   const near=(x,y,r)=>live.filter(e=>Math.hypot(e.x-x,e.y-y)<r+e.r);
   const close=live.slice().sort((a,b)=>Math.hypot(a.x-h.x,a.y-h.y)-Math.hypot(b.x-h.x,b.y-h.y));
   if(Math.hypot(close[0].x-h.x,close[0].y-h.y)>520)return false;
@@ -137,7 +137,7 @@ function crewSpecial(h){const B=E.B,c=CREW[h.id],bl=bondLv(h.id),D=E.atk()*(1+.1
   }
   return true}
 function crewTick(dt){const B=E.B,h=B&&B.helper;if(!h||!h.crew||B.ended)return;
-  h.scd-=dt;if(h.scd<=0){if(crewSpecial(h))h.scd=CREW[h.id].cd*(1-.06*bondLv(h.id));else h.scd=.6}
+  h.scd-=dt;if(h.scd<=0){if(crewSpecial(h))h.scd=CREW[h.id].cd*(1-.06*bondLv(h.id))*(h.gc||1);else h.scd=.6}
   const p=B.p;if(!B._cov&&bondLv(h.id)>=3&&p.hp>0&&p.hp<p.max*.3){B._cov=1;const hp=Math.round(p.max*.15);p.hp=Math.min(p.max,p.hp+hp);E.addNum(p.x,p.y-70,'+'+hp,'#a8e8a0');E.puff(p.x,p.y-20,'#a8e8a0',16);E.bark(h.id,rnd(CREW[h.id].cov))}}
 
 /* =====================================================================
@@ -370,7 +370,7 @@ HK.battle=(q,opt)=>{const B=E.B,P=E.P,w=WD();if(!B||!w||!P.wd)return;opt=opt||{}
   /* crew */
   const firstStory=opt.story&&SC&&SC.chap===P.ch;const c=crewNow();
   if(c&&!B.helper&&!firstStory&&!q.duel&&B.mission!=='duel'&&!q.uber&&!B.witness&&E.CAST[c]){
-    B.helper={id:c,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0,crew:1,scd:3};
+    B.helper={id:c,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0,crew:1,scd:3};if(ASC.gifts)ASC.gifts.arm(B.helper);
     setTimeout(()=>{if(E.B===B&&!B.ended)E.bark(c,rnd(CREW[c].hi))},2600)}};
 HK.tick=dt=>{const B=E.B;if(!B||B.paused)return;crewTick(dt);
   const p=B.p;if(!B.ended&&p.hp>0&&p.hp<p.max*.25&&!(B.helper))renSay('low',0)};
@@ -408,5 +408,5 @@ HK.hub=()=>{const P=E.P,w=WD();if(!P||!w)return;hubButtons();
 HK.toHub=()=>{if(!E.P||!E.P.wd&&!WD())return;checkFeats();setTimeout(flushFeats,900);const w=WD();if(w&&w.ev.pend)setTimeout(evShow,3200)};
 
 /* expose for testing */
-ASC.world={openCrew,openTown,openJournal,openRematch,evShow,starDef,starTotal,CREW,FEATS,TOWN,EV,checkFeats};
+ASC.world={crewOpen,bondLv,castName,openCrew,openTown,openJournal,openRematch,evShow,starDef,starTotal,CREW,FEATS,TOWN,EV,checkFeats};
 })();

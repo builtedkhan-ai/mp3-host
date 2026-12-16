@@ -67,7 +67,7 @@ function helperAI(h,dt){
   h.x=clamp(h.x+h.vx*dt,30,AW-30);h.y=clamp(h.y+h.vy*dt,40,AH-20);
   if(Math.abs(h.vx)>15)h.face=h.vx>0?1:-1;h.walk=Math.hypot(h.vx,h.vy)>30?h.walk+dt*12:0;
   h.cd-=dt;h.swT=Math.max(0,h.swT-dt);
-  if(tgt&&bd<62&&h.cd<=0){h.cd=.75;h.swT=.28;h.face=tgt.x>=h.x?1:-1;h.fa=angTo(h,tgt);hitEnemy(tgt,atk()*1.05,angTo(h,tgt),150,false);ring(tgt.x,tgt.y-tgt.r,'#e8d8b0',36)}
+  if(tgt&&bd<62&&h.cd<=0){h.cd=.75;h.swT=.28;h.face=tgt.x>=h.x?1:-1;h.fa=angTo(h,tgt);hitEnemy(tgt,atk()*1.05*(h.gm||1),angTo(h,tgt),150,false);ring(tgt.x,tgt.y-tgt.r,'#e8d8b0',36)}
 }
 function protAI(t,dt){
   t.inv=Math.max(0,t.inv-dt);

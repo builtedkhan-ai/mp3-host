@@ -36,10 +36,10 @@ const ACT={
 const CH={
 c1:"{N} got measured at sixteen: E-minus, the lowest rank there is. One slow little shot that stings like a wasp. The only job going was the sewers, forty coins a night, and the rent was already late. Up in the gallery, someone wrote something down.",
 ka2:"Edda Kestrel, a tutor from the Collegium, came to Lantern Row with the Bursary Seat: free school on the hill for one kid who tested low. Mom said yes for him. Master Coyle, the drill master, said he wouldn't last.",
-ka3:"First day on the hill. Sixtieth of sixty on the rank board, with BURSARY painted next to his name. He met Rook Haddow, fifty-seventh and loud about it, and learned that Ansel Thorne is first and plans to stay first.",
+ka3:"First day on the hill. Sixtieth of sixty on the rank board, with BURSARY painted next to his name. He met Davy Haddow, fifty-seventh and loud about it, and learned that Ansel Thorne is first and plans to stay first.",
 ka4:"Brice Langley tricked {N} into the Pens and locked the door. Mother Scrape, the old beast kept down there, didn't make it out. Coyle gave {N} a mark. Three marks and the seat is gone.",
 ka5:"Punishment runs for Coyle at dawn, a listening plate in Kestrel's room, and the first hint of what the research floors under the library are for.",
-ka6:"Cellar duty with Rook. They killed the Coal Wife under the kitchen chute together, and Rook told {N} why he can't afford to be sent down.",
+ka6:"Cellar duty with Davy. They killed the Coal Wife under the kitchen chute together, and Davy told {N} why he can't afford to be sent down.",
 ka7:"Ansel Thorne worked out that {N} misses on purpose. Then he made him dance through a drill demonstration in front of the whole year.",
 ka8:"Bout week. {N} climbed from sixty to fifty-two: high enough to have a chance at the First Sitting, low enough that nobody looks twice. Somebody from downstairs asked Kestrel about him anyway.",
 c2:"Weeks of school by day and sewer slime by night with Bran, a partner who eats raw onions. Then the spell started doing things it shouldn't: two shots, then a ball of light that pulls everything in and bursts. {N} called it Undertow and told nobody.",

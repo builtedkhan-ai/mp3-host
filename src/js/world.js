@@ -162,7 +162,10 @@ const PEOPLE=[['maren',0,'Ren\'s mom. Runs a laundry on Canal Street. Says the c
   ['varga',4,'Registry inspector. She can read the history of anything written. Brings her own tea.'],['isolde',6,'The Tally. Sat in the front row at the Pit and counted every spell out loud.'],
   ['corin',8,'Registry lieutenant. Papers say A. Reads everything twice.'],['calloway',12,'Runs the Registry from the ninth floor. Nobody raises their voice near her.'],
   ['marrow',13,'Sergeant on the Breakwater. Fraud Company. Keeps the line tidy.'],['teo',13,'Fraud Company. Papers say E. Fights like they say A.'],['hanne',14,'Fraud Company. Nine years of seam notes and one pencil.'],
-  ['penhallow',20,'Papers say S. Walked into Lantern Row alone once. Brought maths.'],['quill',24,'Proctor at the Measurement Hall. Always has an offer.']];
+  ['penhallow',20,'Papers say S. Walked into Lantern Row alone once. Brought maths.'],['quill',24,'Proctor at the Measurement Hall. Always has an offer.'],
+  ['ka_kestrel',0,'A tutor up at the Collegium. Papers say C. Listens more than she talks, and writes in a little book.','ka2'],['ka_coyle',0,'Drill Master on the hill. Papers say B. Shouts, then waits to see if you get up.','ka2'],
+  ['ka_haddow',0,'Fifty-seventh on the rank board. Papers say D. Never stops talking. Makes walls out of Glass.','ka3'],['ka_thorne',0,'First on the rank board. Papers say A. Calls down storms like other people whistle for a dog.','ka3'],
+  ['ka_langley',0,'Papers say B. Fire in his hands and a lot to say about bursary boys.','ka3']];
 const LORE=[
   [0,'Papers','At sixteen everyone gets measured. The Registry writes your rank on your papers, from E-minus up to S. Your papers decide your job and your pay.'],
   [0,'E-minus','The lowest rank there is. The papers call it "negligible". That\'s what Ren got.'],
@@ -170,6 +173,8 @@ const LORE=[
   [1,'Motes','Ren\'s power. Little lights that sting. They were small at first. They didn\'t stay small.'],
   [2,'Lantern Row','Ren\'s street. Laundry, tea, gossip, and rent that only goes up.'],
   [3,'Seams','Cracks where the walls start to glow. Things come through them.'],
+  [0,'The Collegium','The school on the hill. Four hundred and twelve steps up. Most seats cost money. One seat is free, and it\'s called the Bursary.','ka2'],
+  [0,'The rank board','Sixty names in gold paint on a black slate in the great hall. Fall into the bottom ten at the First Sitting and you go home.','ka3'],
   [5,'The Pit','Fights under the old tannery. Masks on, no papers, no questions.'],
   [7,'Ranks are guesses','A fighter is more than a letter. Some people with low papers can do a lot more than they should.'],
   [11,'The Archive','The Registry\'s secret files. Eighty years of records that don\'t add up.'],
@@ -226,8 +231,8 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
       return `<div class="wd-beast ${n?'':'lock'}"><canvas data-bc="${k}" width="120" height="96"></canvas><b>${n?esc(b[0]):'???'}</b><small>${n?esc(b[1]):'Not seen yet.'}</small><em>${n} down · ${'★'.repeat(m)}${'☆'.repeat(3-m)}</em></div>`}).join('')+'</div>'}
   else if(jTab==='bosses'){const ids=Object.keys(E.BOSS),seen=ids.filter(k=>w.bss[k]>0);
     h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+(b.lives?` · Beaten ×${n}`:` · Slain`+(n>1?` · Fought ×${n}`:''))+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
-  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.LGC(E.P.ch)>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
-  else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.LGC(E.P.ch)>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+E.lgLbl(x[0]+1)+'.'}</small></div></div>`}).join('')}
+  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=x[3]?E.P.ch>E.CHAP.findIndex(c=>c.id===x[3]):E.LGC(E.P.ch)>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
+  else if(jTab==='lore'){h+=LORE.map(x=>{const open=x[3]?E.P.ch>E.CHAP.findIndex(c=>c.id===x[3]):E.LGC(E.P.ch)>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+E.lgLbl(x[0]+1)+'.'}</small></div></div>`}).join('')}
   else{const n=FEATS.filter(f=>w.ach[f[0]]).length;
     h+=`<p class="wd-dim">${n}/${FEATS.length} feats. Each one gives a title. Wear one and it shows under your name.</p>`+(w.wt?`<button class="btn wide" data-wt="">Take off title "${esc(w.wt)}"</button>`:'')+FEATS.map(f=>{const ok=!!w.ach[f[0]];return `<div class="card ${ok?'':'lock'}"><div class="tx"><b>${esc(f[1])}</b><small>${esc(f[2])}<br>Title: "${esc(f[3])}"</small></div>${ok?`<button class="btn ${w.wt===f[3]?'g':''}" data-wt="${esc(f[3])}">${w.wt===f[3]?'Wearing':'Wear'}</button>`:''}</div>`}).join('')}
   return h}

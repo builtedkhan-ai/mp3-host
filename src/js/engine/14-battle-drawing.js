@@ -129,7 +129,7 @@ function drawDead(inView){const D=B.dead;if(!D||!D.length)return;const now=B.t;
   B.dead=D.filter(d=>now-d.t0<d.hold+.8)}
 const STREAK=[[50,'Annihilation'],[30,'Carnage'],[15,'Massacre'],[6,'Slaughter']];
 const streakName=n=>{for(const s of STREAK)if(n>=s[0])return s[1];return ''};
-function streakEnd(){const n=B.st||0;if(n>=6){const xp=Math.round(n*n*.35*tierMul(B.q.tier).xp);B.xp+=xp;addNum(B.p.x,B.p.y-96,streakName(n)+' ×'+n+'  +'+xp+' XP','#ffd27a',1);au.sfx('streak')}B.st=0}
+function streakEnd(){const n=B.st||0;if(n>=6){const xp=Math.round(n*3*tierMul(B.q.tier).xp);B.xp+=xp;addNum(B.p.x,B.p.y-96,streakName(n)+' ×'+n+'  +'+xp+' XP','#ffd27a',1);au.sfx('streak')}B.st=0}
 function updateFeel(dt){
   if(B.st>0&&B.t-B.stT>1.8)streakEnd();
   if(B.orbs&&B.orbs.length){const p=B.p;for(const o of B.orbs){o.t+=dt;o.l-=dt;const d=Math.hypot(p.x-o.x,p.y-o.y);

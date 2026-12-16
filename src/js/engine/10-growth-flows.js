@@ -183,7 +183,7 @@ function startJob(j){
     if(!won){toHub('The job went badly. Half pay for the trouble.');return}
     const rw=j.reward||{};const first=!P.jd[j.id];bty('job');P.jd[j.id]=(P.jd[j.id]||0)+1;const gm=(first?1:.6)*(P.rk?1+.05*rkIdx(P.rk):1);
     P.gold+=Math.round((rw.gold||0)*gm);const ups=gainXP(Math.round((rw.xp||0)*gm));save();
-    const msg='Paid '+Math.round((rw.gold||0)*gm)+' coin · +'+Math.round((rw.xp||0)*gm)+' XP'+(ups.length?' · Level '+P.lv:'');
+    const msg='Paid '+Math.round((rw.gold||0)*gm)+' coin · +'+XPL+' XP'+(ups.length?' · Level '+P.lv:'');
     if(first&&j.outro&&j.outro.length)playScript(j.outro,{kind:'job',bg:j.bg||'hub',done:()=>toHub(msg)});else toHub(msg);
   },{retry:fight});
   if(j.intro&&j.intro.length&&!P.jd[j.id])playScript(j.intro,{kind:'job',bg:j.bg||'hub',done:fight});else fight();

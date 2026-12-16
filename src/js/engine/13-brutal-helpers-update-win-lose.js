@@ -8,7 +8,7 @@ function brutal(){return !!(B&&B.ad&&!(B.q&&B.q.uber)&&chal().c===2)}
 /* Brutal tuning (Z, 2026-12-15: "brutal should be brutal", the bot should win only about 20%). Checked with tools/balance-sim: every chapter band and escorts land near 20% bot wins.
    dm: boss damage (col 1) and health (col 2) by tier. ld/lh/lm/gp: from tier t0 to t1 bosses get a short readable rest between moves and the raw boosts ease, so the table above sets the real strength.
    cap: no single hit takes more than 45% of Ren's health, so a death is always two mistakes, never one. pt: how hard hits land on the person you protect in escorts. */
-const BRK={cap:.45,ld:.56,lh:.8,lm:.88,pt:1.1,gp:.12,t0:30,t1:44,dm:[[1,2.3,1.4],[21,2.4,1.4],[26,1.55,1.12],[34,1.65,1.12],[44,1.95,1.15],[100,1.95,1.15]]};
+const BRK={pc:.28,cap:.45,ld:.56,lh:.8,lm:.88,pt:2.3,gp:.12,t0:30,t1:44,dm:[[1,2.3,1.4],[21,2.4,1.4],[26,1.55,1.12],[34,1.65,1.12],[44,1.95,1.15],[100,1.95,1.15]]};
 /* Brutal boss hit strength and health by tier (Z, 2026-12-15: "brutal should be brutal", bot should win only ~20%). Tuned with the balance bot; moves stay telegraphed,
    and no single hit takes more than 45% of Ren's health (cap), so a death is always two mistakes, never one. */
 function brDm(t,k){k=k||1;const D=BRK.dm;if(t<=D[0][0])return D[0][k];for(let i=1;i<D.length;i++)if(t<=D[i][0]){const a=D[i-1],b=D[i];return a[k]+(b[k]-a[k])*(t-a[0])/(b[0]-a[0])}return D[D.length-1][k]}
@@ -71,6 +71,8 @@ function helperAI(h,dt){
 }
 function protAI(t,dt){
   t.inv=Math.max(0,t.inv-dt);
+  // catches their breath: left alone for 4 seconds, they slowly heal (not on Brutal)
+  if(!B.ended&&t.hp>0&&B.t-(t.hitT==null?-9:t.hitT)>4){if(!brutal())t.hp=Math.min(t.max,t.hp+t.max*.03*dt)}
   // drifts toward a safe point behind the player, slowly
   const p=B.p;const gx=clamp(p.x+(p.x<AW/2?60:-60),60,AW-60),gy=clamp(p.y+50,60,AH-40);
   const dx=gx-t.x,dy=gy-t.y,d=Math.hypot(dx,dy);const sp=d>120?90:0;
@@ -129,13 +131,13 @@ function updateBattle(rdt){
     b.x+=b.vx*dt;b.y+=b.vy*dt;
     if(b.x<-20||b.x>AW+20||b.y<-20||b.y>AH+20)b.l=0;
     if(b.l>0&&Math.hypot(b.x-p.x,b.y-(p.y-20))<b.r+13){if(p.inv<=0){hurt(b.dmg);if(b.web)p.slowT=1.8}b.l=0}
-    if(b.l>0&&pr&&Math.hypot(b.x-pr.x,b.y-(pr.y-20))<b.r+14){hurtProt(b.dmg);b.l=0}}
+    if(b.l>0&&pr&&!b.ren&&Math.hypot(b.x-pr.x,b.y-(pr.y-20))<b.r+14){hurtProt(b.dmg);b.l=0}}
   B.eb=B.eb.filter(b=>b.l>0);
   // telegraphs
   for(const t of B.tele){t.t+=dt;if(t.t>=t.max&&!t.fired){t.fired=1;
     if(t.pool)hazAdd(Object.assign({x:t.x,y:t.y},t.pool));
     if(t.dmg){const inT=o=>t.k==='circle'?Math.hypot(o.x-t.x,o.y-t.y)<t.r+8:segDist(o.x,o.y-10,t.x,t.y,t.x+Math.cos(t.a)*t.len,t.y+Math.sin(t.a)*t.len)<t.w/2+8;
-      if(inT(p)){hurt(t.dmg);if(t.chill)p.slowT=Math.max(p.slowT,1.8)}if(pr&&inT(pr))hurtProt(t.dmg);if(t.chill){puff(t.x,t.y,'#dff8ff',8);fxT(t.x,t.y-6,'star_06','#cff4ff',20,80,.35,.8)}if(t.boom){fxS('boom',t.x,t.y-10,{l:.45,sc:.7,f0:3,a:.7});B.shake=Math.max(B.shake,.15)}
+      if(inT(p)){hurt(t.dmg);if(t.chill)p.slowT=Math.max(p.slowT,1.8)}if(pr&&!t.ren&&inT(pr))hurtProt(t.dmg);if(t.chill){puff(t.x,t.y,'#dff8ff',8);fxT(t.x,t.y-6,'star_06','#cff4ff',20,80,.35,.8)}if(t.boom){fxS('boom',t.x,t.y-10,{l:.45,sc:.7,f0:3,a:.7});B.shake=Math.max(B.shake,.15)}
       if(t.k==='circle'){ring(t.x,t.y,t.col||'#ff7a5a',t.r);if(t.r>90)au.sfx('slam')}else{B.fx.push({k:'beam',x:t.x,y:t.y,a:t.a,len:t.len,w:t.w,l:.3,m:.3,col:t.col||'#ff7a5a'});au.sfx('explode')}}}}
   B.tele=B.tele.filter(t=>t.t<t.max+.05);
   hazTick(dt);
@@ -194,12 +196,12 @@ function win(){if(!B||B.ended)return;B.ended=1;B.won=1;if(B.kitN&&P&&P.kit&&MK.w
 function lose(){if(!B||B.ended)return;B.ended=1;B.won=0;B.endT=1.8;B.slow=.3;banner(B.reason?'Caught':'Down',B.reason||'',1.8);au.sfx('defeat');au.music(null)}
 function showResult(){
   const won=B.won,q=B.q,lostOk=!won&&q.canLose;const xh=hk('end',won)||'';
-  const gb=GB(),rm=1+(q.depth?dmv('r',0)/100:0),xp=Math.round((B.xp)*(won?1:.5)*(1+gb.xp/100)*rm),gold=Math.round(B.gold*(won?1:.5)*(1+gb.gold/100)*rm);
+  const gb=GB(),rm=1+(q.depth?dmv('r',0)/100:0),xp=Math.round((B.xp)*(won?1:.5)*(1+gb.xp/100)*rm*(P.lv<MAXLV?XP_FIGHT:1)),gold=Math.round(B.gold*(won?1:.5)*(1+gb.gold/100)*rm);
   const got=keepLoot(B.loot);
   const before=P.lv;P.gold+=gold+got.sold;const ups=gainXP(xp);const adx=adUpdate(won,lostOk);save();
   $('rH').textContent=won?'Done':(B.reason?'Caught':'Down');$('rH').style.color=won?'#eee6d6':'var(--red)';
   $('rSub').textContent=won?fillN(q.name||''):(lostOk?'That one was always going to hurt.':(B.reason||'Half the pay kept.'));
-  $('rRows').innerHTML=[['Taken down',B.kills],['Longest chain',B.maxCombo+' hits'],['Time',fmtT(B.t)],['XP','+'+xp],['Coin','+'+gold]].concat(adx?[[ADX.thr,'×'+(adx.r*Math.max(1,P.adp.pw||1)).toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':'')]]:[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('rRows').innerHTML=[['Taken down',B.kills],['Longest chain',B.maxCombo+' hits'],['Time',fmtT(B.t)],['XP','+'+XPL],['Coin','+'+gold]].concat(adx?[[ADX.thr,'×'+(adx.r*Math.max(1,P.adp.pw||1)).toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':'')]]:[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
   $('rLv').innerHTML=(adx&&adx.kind?`<div class="note" style="text-align:left"><b>${adx.kind==='fast'?ADX.up:ADX.down}.</b> ${adx.kind==='fast'?ADX.upD:ADX.downD}${adx.line?`<br><i>${esc(adx.line)}</i>`:''}</div>`:'')+(ups.length?`<div class="lvup">Level ${before} → ${P.lv} · +${ups.length} point${ups.length>1?'s':''} for the notebook</div>`:'')+xh+lootHtml(got);
   if(ups.length)setTimeout(()=>au.sfx('levelup'),400);
   const retry=!won&&!lostOk&&B.opt&&B.opt.retry;

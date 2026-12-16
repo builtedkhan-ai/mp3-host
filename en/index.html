@@ -58544,7 +58544,21 @@ function gearDirty(){GBc=null}
 const maxHp=()=>Math.round((80+P.lv*12+P.tier*20+ARM[P.a].h+GB().hp)*(1+GB().mhp/100)*rnMul());
 const atk=()=>Math.round((8+P.lv*1.6+P.tier*2+WEAP[P.w].a+GB().atk)*(P.flags&&P.flags.drills?1.05:1)*rnMul());
 const skLv=id=>P.sk[id]||1;
-function gainXP(n){const ups=[];P.xp+=Math.round(n);while(P.lv<MAXLV&&P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;P.sp++;ups.push(P.lv)}if(ups.length)hk('lvup',ups);if(P.lv>=MAXLV){let r=0;while(P.xp>=rnNeed()){P.xp-=rnNeed();P.rn=(P.rn||0)+1;r++;gearDirty()}if(r){au.sfx('rankup');setTimeout(()=>toast(fmt(DT.rnUp,{n:P.rn})),ups.length?1600:200)}}return ups}
+/* XP follows the story (Dec 16, 2026). Fights pay about a tenth of what they used to (XP_FIGHT, below level 100),
+   and every bit of XP slows down hard once you're at the level the NEXT chapter needs (xpGap). Under it you get a
+   small catch-up boost. Past 100 the same brake runs on Renown, against the next Part Two chapter's Renown gate.
+   Nobody loses levels: a save that is already ahead just gains very little until the story catches up. */
+const XP_FIGHT=.13;let XPL=0;
+function xpGoal(){const i=(P.ch|0)+1;return i<CHAP.length?chReq(CHAP[i]):MAXLV}
+function rnGoal(){return Math.max(0,Math.floor(((P.ch|0)+2-100)*.8))+2}
+const xpGap=g=>g<=-4?1.7:g<=-2?1.35:g<0?1.1:g===0?.4:g===1?.2:.06;
+function gainXP(n){const ups=[];let raw=Math.max(0,+n||0),got=0,r=0;
+  /* the brake is checked again after every level (or Renown) gained, so one huge payout can't jump past the story */
+  for(let k=0;k<500;k++){const lvl=P.lv<MAXLV,cost=lvl?need(P.lv):rnNeed();
+    if(P.xp<cost){if(raw<=0)break;const f=lvl?xpGap(P.lv-xpGoal()):xpGap((P.rn||0)-rnGoal()),room=cost-P.xp;if(raw*f<room){P.xp+=raw*f;got+=raw*f;raw=0;break}raw-=room/f;got+=room;P.xp=cost}
+    P.xp-=cost;if(lvl){P.lv++;P.sp++;ups.push(P.lv)}else{P.rn=(P.rn||0)+1;r++;gearDirty()}}
+  P.xp=Math.round(P.xp);XPL=Math.round(got);
+  if(ups.length)hk('lvup',ups);if(r){au.sfx('rankup');setTimeout(()=>toast(fmt(DT.rnUp,{n:P.rn})),ups.length?1600:200)}return ups}
 const flag=c=>{c=String(c||'');if(c.includes('&'))return c.split('&').every(flag);const m=c.match(/^(\w+)(>=|<)(\d+)$/);if(m){const v=+(P.flags&&P.flags[m[1]])||0;return m[2]==='>='?v>=+m[3]:v<+m[3]}const neg=c[0]==='!';const k=neg?c.slice(1):c;const v=k.slice(0,4)==='kit_'?P.kit===k.slice(4):!!(P.flags&&P.flags[k]);return neg?!v:v};
 const addFlags=a=>{if(!a)return;P.flags=P.flags||{};for(const k in a)P.flags[k]=(+P.flags[k]||0)+a[k]};
 
@@ -59766,7 +59780,7 @@ function run(){
       case 'push':SC.stack=SC.stack||[];SC.stack.push({bg:SC.bg,L:SC.L,R:SC.R,music:SC.music});continue;
       case 'pop':{const o=SC.stack&&SC.stack.pop();if(o){SC.bg=o.bg;SC.L=o.L;SC.R=o.R;if(o.music!==SC.music){SC.music=o.music;au.music(o.music)}}continue}
       case 'knows':if(s.id&&!P.knows.includes(s.id)){P.knows.push(s.id);save();if(!SC.skipping)toast((CAST[s.id]?fillN(CAST[s.id].name):s.id)+' knows.')}continue;
-      case 'gain':{const key=(SC.kind==='story'?'c'+SC.chap:SC.kind)+':'+SC.pc;if(SC.kind==='story'&&!P.gained[key]){P.gained[key]=1;const v=s.v||{};P.gold+=v.gold|0;const ups=gainXP(v.xp|0);save();toast([v.gold?'+'+v.gold+' coin':'',v.xp?'+'+v.xp+' XP':'',ups.length?'Level '+P.lv:''].filter(Boolean).join(' · '))}continue}
+      case 'gain':{const key=(SC.kind==='story'?'c'+SC.chap:SC.kind)+':'+SC.pc;if(SC.kind==='story'&&!P.gained[key]){P.gained[key]=1;const v=s.v||{};P.gold+=v.gold|0;const ups=gainXP(v.xp|0);save();toast([v.gold?'+'+v.gold+' coin':'',XPL?'+'+XPL+' XP':'',ups.length?'Level '+P.lv:''].filter(Boolean).join(' · '))}continue}
       case 'cine':{if(SC.skipping)continue;const o=s.k==='measure_show'?cineShow():CINE[s.k];if(!o)continue;startCine(o,()=>{setMode('scene');au.music(SC.music);run()});return}
       case 'growth':{if(SC.kind==='story'&&SC.chap!=null&&!P.gd[SC.chap]&&P.tier<8){P.gd[SC.chap]=1;P.tier++;save();SC.skipping=false;startGrowth(P.tier,()=>{setMode('scene');au.music(SC.music);run()});return}continue}
       case 'panel':{if(SC.skipping||!ASC.cx||ASC.cx.off)continue;const sc=SC;SC.wait='panel';ASC.cx.panels(s.v,()=>{if(SC!==sc)return;SC.wait=null;run()});return}
@@ -60139,7 +60153,7 @@ function startJob(j){
     if(!won){toHub('The job went badly. Half pay for the trouble.');return}
     const rw=j.reward||{};const first=!P.jd[j.id];bty('job');P.jd[j.id]=(P.jd[j.id]||0)+1;const gm=(first?1:.6)*(P.rk?1+.05*rkIdx(P.rk):1);
     P.gold+=Math.round((rw.gold||0)*gm);const ups=gainXP(Math.round((rw.xp||0)*gm));save();
-    const msg='Paid '+Math.round((rw.gold||0)*gm)+' coin · +'+Math.round((rw.xp||0)*gm)+' XP'+(ups.length?' · Level '+P.lv:'');
+    const msg='Paid '+Math.round((rw.gold||0)*gm)+' coin · +'+XPL+' XP'+(ups.length?' · Level '+P.lv:'');
     if(first&&j.outro&&j.outro.length)playScript(j.outro,{kind:'job',bg:j.bg||'hub',done:()=>toHub(msg)});else toHub(msg);
   },{retry:fight});
   if(j.intro&&j.intro.length&&!P.jd[j.id])playScript(j.intro,{kind:'job',bg:j.bg||'hub',done:fight});else fight();
@@ -60211,7 +60225,7 @@ function startBattle(q,onEnd,opt){
   if(mission==='hold')B.zone={x:AW/2,y:AH/2,r:190};
   if(mission==='escape')B.exit={x:AW/2,y:110,r:95};
   if(q.ally&&CAST[q.ally])B.helper={id:q.ally,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0};
-  if(q.protect&&CAST[q.protect]){const hp=(260+(q.tier||1)*140)*(q.boss?2.5:1);B.prot={id:q.protect,x:AW/2+70,y:B.p.y+40,hp,max:hp,face:-1,walk:0,inv:0,wx:AW/2,wy:AH/2}}
+  if(q.protect&&CAST[q.protect]){const hp=(400+(q.tier||1)*210)*(q.boss?2.5:1);B.prot={id:q.protect,x:AW/2+70,y:B.p.y+40,hp,max:hp,face:-1,walk:0,inv:0,wx:AW/2,wy:AH/2}}
   try{const bq=q.boss&&BOSS[q.boss];cbPreload([q.ally,q.protect,bq&&bq.draw==='person'?bq.cast:null]);if(bq&&bq.draw!=='person')cbGet(bq.bid||q.boss,1);
     // load every new body this fight will need now, so nobody shows up as a loading shape
     const qs=JSON.stringify(q);for(const t in EN)if(qs.indexOf('"'+t+'"')>=0)cbFor({type:t,d:EN[t]})}catch(_){}
@@ -60304,7 +60318,7 @@ function spawn(type,tier,x,y,delay,forceElite){
   const e={type,d,x,y,vx:0,vy:0,hp:d.hp*m.hp*(elite?2.6:1),max:0,dmg:d.dmg*m.dmg*(elite?1.3:1),spd:d.spd,r:d.r*(elite?1.25:1),s:d.s*(elite?1.25:1),xp:d.xp*m.xp*(elite?3:1),gold:d.gold*m.gold*(elite?3:1),
     st:'move',t:rnd(.2,1),cd:rnd(1,2.5),ph:rnd(0,6),face:1,flash:0,spawnT:delay||0,elite,alpha:1,tier,stun:0};
   if(elite){eliteAff(e,eliteAffN(tier));e.hp*=1.25*(1+.35*(e.aff.length-1))} // champions with more powers are tougher (2026-12-15: they died in 1-3s)
-  if(B.prot&&Math.random()<.45)e.tg=B.prot;
+  if(B.prot&&Math.random()<(brutal()?.45:.3))e.tg=B.prot;
   if(DM()){e.hp*=dmv('hp',1);e.dmg*=dmv('dmg',1);e.spd*=dmv('spd',1)}
   e.born=B.t+(delay||0);if(adOn()){const r=adMul(),C=chal();e.hp*=r*C.hp;e.dmg*=(1+(r-1)*.6)*C.dmg*(C.c===2?1-(1-BRK.lm)*brL():1);e.xp*=C.rw;e.gold*=C.rw;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
   e.max=e.hp;B.en.push(e);try{cbFor(e)}catch(_){}return e;
@@ -60365,7 +60379,8 @@ function lootHtml(got){if(!ASC.loot)return '';const L=ASC.loot;const it=got.item
   const more=got.items.length>8?`<div class="loot">+${got.items.length-8} more</div>`:'';const m=Object.keys(got.mats).map(k=>`${esc(L.matInfo[k].name)} ×${got.mats[k]}`).join(' · ');
   const bx=Object.keys(got.boxes||{}).map(k=>`<div class="loot" style="color:${L.BOX[k].col}"><b>Cache</b> ${esc(L.BOX[k].name)} ×${got.boxes[k]}</div>`).join('');
   return (it||m||bx||cmx||brk)?`<div class="lootbox"><div class="sec">Loot</div>${bx}${it}${more}${cmx?`<div class="loot">${cmx}</div>`:''}${brk}${m?`<div class="loot" style="color:var(--dim)">${m}</div>`:''}${got.sold?`<div class="loot" style="color:var(--dim)">Satchel full: sold for ${got.sold} coin</div>`:''}</div>`:''}
-function hurtProt(dmg){const t=B.prot;if(!t||t.inv>0||B.ended)return;dmg=Math.round(dmg*(brutal()?BRK.pt:.8));t.hp-=dmg;t.inv=.4;addNum(t.x,t.y-60,'-'+dmg,'#ffb08a');if(t.hp<=0){t.hp=0;B.reason=fillN(CAST[t.id].name)+' went down.';lose()}}
+/* escort damage: the game's ramp-up against Ren (adaptive difficulty) doesn't land on them, and no single hit takes more than a slice of their health */
+function hurtProt(dmg){const t=B.prot;if(!t||t.inv>0||B.ended)return;const am=adOn()?1+(adMul()-1)*.6:1;dmg=Math.round(Math.min(dmg/am*(brutal()?BRK.pt:.6),t.max*(brutal()?BRK.pc:.08)));t.hp-=dmg;t.inv=.4;t.hitT=B.t;addNum(t.x,t.y-60,'-'+dmg,'#ffb08a');if(t.hp<=0){t.hp=0;B.reason=fillN(CAST[t.id].name)+' went down.';lose()}}
 function hurtT(t,dmg){if(t===B.prot)hurtProt(dmg);else hurt(dmg)}
 function asOn(){return (B&&B.witness&&!B.seen)?{}:(GB().as||{})}
 function hitEnemy(e,dmg,a,kb,crit){
@@ -60416,13 +60431,13 @@ function hitFeel(e,dmg,a,crit){if(B._dot)return;const x=e.x,y=e.y-e.r*.9,heavy=d
   else if(heavy){B.hitstop=Math.max(B.hitstop,.022);B.shake=Math.max(B.shake,.09)}}
 function kill(e){
   if(e.boss&&!B.cont&&!B.ended&&cxOn())cxFinish(e);
-  if(e.aff&&e.aff.includes('volatile'))tele({k:'circle',x:e.x,y:e.y,r:80+e.r,max:.9,dmg:e.dmg*2.2,col:'#ffb14a'});
+  if(e.aff&&e.aff.includes('volatile'))tele({k:'circle',x:e.x,y:e.y,r:80+e.r,max:.9,dmg:e.dmg*2.2,col:'#ffb14a',ren:1});
   if(e.aff&&e.aff.includes('splitter')&&!B.ended)for(let i=0;i<2;i++){const m=spawnPlain(e.type,e.tier,e.x+(i?30:-30),e.y+rnd(-10,10),.05);if(m){m.hp*=.8;m.max=m.hp;m.xp*=.4;m.gold*=.3;m.s*=.85;m.r*=.85}}
-  if(e.aff&&e.aff.includes('spiteful')&&!B.ended){shoot(e.x,e.y-e.r,Math.atan2(B.p.y-20-e.y,B.p.x-e.x),115,e.dmg*1.3,'#c9a8ff',{r:12,home:2.4,l:5,ghost:1});puff(e.x,e.y-e.r,'#c9a8ff',14)}
+  if(e.aff&&e.aff.includes('spiteful')&&!B.ended){shoot(e.x,e.y-e.r,Math.atan2(B.p.y-20-e.y,B.p.x-e.x),115,e.dmg*1.3,'#c9a8ff',{r:12,home:2.4,l:5,ghost:1,ren:1});puff(e.x,e.y-e.r,'#c9a8ff',14)}
   if(e.aff&&e.aff.includes('gilded')){puff(e.x,e.y-e.r,'#ffd86a',24);fxT(e.x,e.y-e.r,'star_06','#ffd86a',30,120,.5,.9)}
   e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);tryDraw(()=>deathFx(e));onKillFeel(e);au.sfx('enemyDie');
   B.kills++;hk('kill',e);rlOnKill(e);asxOnKill(e);guOnKill(e);kitKill(e);bkKill();if(B.witness&&!B.seen){const q=B.t-(B._lk||-9)<1;B._lk=B.t;suspAdd(q?6:3)}if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
-  if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a'});
+  if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a',ren:1});
   if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):(!ASC.loot.TAB[e.type]&&EN[e.type]&&EN[e.type].draw)||e.type;
     P.pity=P.pity||{l:0,m:0};ASC.loot.ctx={pity:P.pity,tide:tideOn()};const dr=(ASC.loot.luckB=GB().luck+dmv('luck',0)+(B.q.depth?dmv('r',0)/2:0),ASC.loot.drops)(ty,e.boss?(B.q.tier||1):(e.tier||1),e.boss?'boss':(e.elite?'elite':'n'),e.boss?fillN(e.d.name||'Boss'):'');
     for(const x of dr){B.loot.push(x);if(x.box){const bx=ASC.loot.BOX[x.box]||{};B.lootFx.push({x:e.x,y:e.y-10,col:bx.col||'#ffffff',r:x.box==='reliq'?4:2,l:2.4,m:2.4,t:bx.name||'Cache',it:{box:x.box}});au.sfx('loot');continue}if(x.cm){const c=ASC.loot.CM[x.cm];B.lootFx.push({x:e.x+rnd(-14,14),y:e.y-6,col:c.col,r:1,l:1.8,m:1.8,t:c.n+(x.n>1?' ×'+x.n:'')});continue}if(!x.mat){if(x.r>=3)hk('loot',x);dropFx(e,x)}}}catch(err){console.warn('loot',err)}
@@ -60660,7 +60675,7 @@ function brutal(){return !!(B&&B.ad&&!(B.q&&B.q.uber)&&chal().c===2)}
 /* Brutal tuning (Z, 2026-12-15: "brutal should be brutal", the bot should win only about 20%). Checked with tools/balance-sim: every chapter band and escorts land near 20% bot wins.
    dm: boss damage (col 1) and health (col 2) by tier. ld/lh/lm/gp: from tier t0 to t1 bosses get a short readable rest between moves and the raw boosts ease, so the table above sets the real strength.
    cap: no single hit takes more than 45% of Ren's health, so a death is always two mistakes, never one. pt: how hard hits land on the person you protect in escorts. */
-const BRK={cap:.45,ld:.56,lh:.8,lm:.88,pt:1.1,gp:.12,t0:30,t1:44,dm:[[1,2.3,1.4],[21,2.4,1.4],[26,1.55,1.12],[34,1.65,1.12],[44,1.95,1.15],[100,1.95,1.15]]};
+const BRK={pc:.28,cap:.45,ld:.56,lh:.8,lm:.88,pt:2.3,gp:.12,t0:30,t1:44,dm:[[1,2.3,1.4],[21,2.4,1.4],[26,1.55,1.12],[34,1.65,1.12],[44,1.95,1.15],[100,1.95,1.15]]};
 /* Brutal boss hit strength and health by tier (Z, 2026-12-15: "brutal should be brutal", bot should win only ~20%). Tuned with the balance bot; moves stay telegraphed,
    and no single hit takes more than 45% of Ren's health (cap), so a death is always two mistakes, never one. */
 function brDm(t,k){k=k||1;const D=BRK.dm;if(t<=D[0][0])return D[0][k];for(let i=1;i<D.length;i++)if(t<=D[i][0]){const a=D[i-1],b=D[i];return a[k]+(b[k]-a[k])*(t-a[0])/(b[0]-a[0])}return D[D.length-1][k]}
@@ -60723,6 +60738,8 @@ function helperAI(h,dt){
 }
 function protAI(t,dt){
   t.inv=Math.max(0,t.inv-dt);
+  // catches their breath: left alone for 4 seconds, they slowly heal (not on Brutal)
+  if(!B.ended&&t.hp>0&&B.t-(t.hitT==null?-9:t.hitT)>4){if(!brutal())t.hp=Math.min(t.max,t.hp+t.max*.03*dt)}
   // drifts toward a safe point behind the player, slowly
   const p=B.p;const gx=clamp(p.x+(p.x<AW/2?60:-60),60,AW-60),gy=clamp(p.y+50,60,AH-40);
   const dx=gx-t.x,dy=gy-t.y,d=Math.hypot(dx,dy);const sp=d>120?90:0;
@@ -60781,13 +60798,13 @@ function updateBattle(rdt){
     b.x+=b.vx*dt;b.y+=b.vy*dt;
     if(b.x<-20||b.x>AW+20||b.y<-20||b.y>AH+20)b.l=0;
     if(b.l>0&&Math.hypot(b.x-p.x,b.y-(p.y-20))<b.r+13){if(p.inv<=0){hurt(b.dmg);if(b.web)p.slowT=1.8}b.l=0}
-    if(b.l>0&&pr&&Math.hypot(b.x-pr.x,b.y-(pr.y-20))<b.r+14){hurtProt(b.dmg);b.l=0}}
+    if(b.l>0&&pr&&!b.ren&&Math.hypot(b.x-pr.x,b.y-(pr.y-20))<b.r+14){hurtProt(b.dmg);b.l=0}}
   B.eb=B.eb.filter(b=>b.l>0);
   // telegraphs
   for(const t of B.tele){t.t+=dt;if(t.t>=t.max&&!t.fired){t.fired=1;
     if(t.pool)hazAdd(Object.assign({x:t.x,y:t.y},t.pool));
     if(t.dmg){const inT=o=>t.k==='circle'?Math.hypot(o.x-t.x,o.y-t.y)<t.r+8:segDist(o.x,o.y-10,t.x,t.y,t.x+Math.cos(t.a)*t.len,t.y+Math.sin(t.a)*t.len)<t.w/2+8;
-      if(inT(p)){hurt(t.dmg);if(t.chill)p.slowT=Math.max(p.slowT,1.8)}if(pr&&inT(pr))hurtProt(t.dmg);if(t.chill){puff(t.x,t.y,'#dff8ff',8);fxT(t.x,t.y-6,'star_06','#cff4ff',20,80,.35,.8)}if(t.boom){fxS('boom',t.x,t.y-10,{l:.45,sc:.7,f0:3,a:.7});B.shake=Math.max(B.shake,.15)}
+      if(inT(p)){hurt(t.dmg);if(t.chill)p.slowT=Math.max(p.slowT,1.8)}if(pr&&!t.ren&&inT(pr))hurtProt(t.dmg);if(t.chill){puff(t.x,t.y,'#dff8ff',8);fxT(t.x,t.y-6,'star_06','#cff4ff',20,80,.35,.8)}if(t.boom){fxS('boom',t.x,t.y-10,{l:.45,sc:.7,f0:3,a:.7});B.shake=Math.max(B.shake,.15)}
       if(t.k==='circle'){ring(t.x,t.y,t.col||'#ff7a5a',t.r);if(t.r>90)au.sfx('slam')}else{B.fx.push({k:'beam',x:t.x,y:t.y,a:t.a,len:t.len,w:t.w,l:.3,m:.3,col:t.col||'#ff7a5a'});au.sfx('explode')}}}}
   B.tele=B.tele.filter(t=>t.t<t.max+.05);
   hazTick(dt);
@@ -60846,12 +60863,12 @@ function win(){if(!B||B.ended)return;B.ended=1;B.won=1;if(B.kitN&&P&&P.kit&&MK.w
 function lose(){if(!B||B.ended)return;B.ended=1;B.won=0;B.endT=1.8;B.slow=.3;banner(B.reason?'Caught':'Down',B.reason||'',1.8);au.sfx('defeat');au.music(null)}
 function showResult(){
   const won=B.won,q=B.q,lostOk=!won&&q.canLose;const xh=hk('end',won)||'';
-  const gb=GB(),rm=1+(q.depth?dmv('r',0)/100:0),xp=Math.round((B.xp)*(won?1:.5)*(1+gb.xp/100)*rm),gold=Math.round(B.gold*(won?1:.5)*(1+gb.gold/100)*rm);
+  const gb=GB(),rm=1+(q.depth?dmv('r',0)/100:0),xp=Math.round((B.xp)*(won?1:.5)*(1+gb.xp/100)*rm*(P.lv<MAXLV?XP_FIGHT:1)),gold=Math.round(B.gold*(won?1:.5)*(1+gb.gold/100)*rm);
   const got=keepLoot(B.loot);
   const before=P.lv;P.gold+=gold+got.sold;const ups=gainXP(xp);const adx=adUpdate(won,lostOk);save();
   $('rH').textContent=won?'Done':(B.reason?'Caught':'Down');$('rH').style.color=won?'#eee6d6':'var(--red)';
   $('rSub').textContent=won?fillN(q.name||''):(lostOk?'That one was always going to hurt.':(B.reason||'Half the pay kept.'));
-  $('rRows').innerHTML=[['Taken down',B.kills],['Longest chain',B.maxCombo+' hits'],['Time',fmtT(B.t)],['XP','+'+xp],['Coin','+'+gold]].concat(adx?[[ADX.thr,'×'+(adx.r*Math.max(1,P.adp.pw||1)).toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':'')]]:[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  $('rRows').innerHTML=[['Taken down',B.kills],['Longest chain',B.maxCombo+' hits'],['Time',fmtT(B.t)],['XP','+'+XPL],['Coin','+'+gold]].concat(adx?[[ADX.thr,'×'+(adx.r*Math.max(1,P.adp.pw||1)).toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':'')]]:[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
   $('rLv').innerHTML=(adx&&adx.kind?`<div class="note" style="text-align:left"><b>${adx.kind==='fast'?ADX.up:ADX.down}.</b> ${adx.kind==='fast'?ADX.upD:ADX.downD}${adx.line?`<br><i>${esc(adx.line)}</i>`:''}</div>`:'')+(ups.length?`<div class="lvup">Level ${before} → ${P.lv} · +${ups.length} point${ups.length>1?'s':''} for the notebook</div>`:'')+xh+lootHtml(got);
   if(ups.length)setTimeout(()=>au.sfx('levelup'),400);
   const retry=!won&&!lostOk&&B.opt&&B.opt.retry;
@@ -60994,7 +61011,7 @@ function drawDead(inView){const D=B.dead;if(!D||!D.length)return;const now=B.t;
   B.dead=D.filter(d=>now-d.t0<d.hold+.8)}
 const STREAK=[[50,'Annihilation'],[30,'Carnage'],[15,'Massacre'],[6,'Slaughter']];
 const streakName=n=>{for(const s of STREAK)if(n>=s[0])return s[1];return ''};
-function streakEnd(){const n=B.st||0;if(n>=6){const xp=Math.round(n*n*.35*tierMul(B.q.tier).xp);B.xp+=xp;addNum(B.p.x,B.p.y-96,streakName(n)+' ×'+n+'  +'+xp+' XP','#ffd27a',1);au.sfx('streak')}B.st=0}
+function streakEnd(){const n=B.st||0;if(n>=6){const xp=Math.round(n*3*tierMul(B.q.tier).xp);B.xp+=xp;addNum(B.p.x,B.p.y-96,streakName(n)+' ×'+n+'  +'+xp+' XP','#ffd27a',1);au.sfx('streak')}B.st=0}
 function updateFeel(dt){
   if(B.st>0&&B.t-B.stT>1.8)streakEnd();
   if(B.orbs&&B.orbs.length){const p=B.p;for(const o of B.orbs){o.t+=dt;o.l-=dt;const d=Math.hypot(p.x-o.x,p.y-o.y);
@@ -62287,7 +62304,7 @@ let tgFr=0;function loop(now){tgFr++;
 padSize();
 toTitle();
 requestAnimationFrame(loop);
-ASC.eng={portImg,buzz,get SET(){return SET},bodyIcon,get P(){return P},get B(){return B},get SC(){return SC},get mode(){return mode},get T(){return T},CHAP,JOBS,CAST,BOSS,EN,ACTS,art,au,sheet,closeSheet,toast,esc,fillN,fmtT,chNum,startBattle,toHub,save,refreshHub,gainXP,bark,hitEnemy,ring,puff,fxT,addNum,banner,atk,maxHp,gearLv,lookOf,drawStill,hexA,POT_MAX,NAS_MAX,AW,AH,isOpen:()=>!$('sheet').classList.contains('hide')};hk('ready');
+ASC.eng={portImg,buzz,xpLast:()=>XPL,get SET(){return SET},bodyIcon,get P(){return P},get B(){return B},get SC(){return SC},get mode(){return mode},get T(){return T},CHAP,JOBS,CAST,BOSS,EN,ACTS,art,au,sheet,closeSheet,toast,esc,fillN,fmtT,chNum,startBattle,toHub,save,refreshHub,gainXP,bark,hitEnemy,ring,puff,fxT,addNum,banner,atk,maxHp,gearLv,lookOf,drawStill,hexA,POT_MAX,NAS_MAX,AW,AH,isOpen:()=>!$('sheet').classList.contains('hide')};hk('ready');
 ASC.dbg={memTrim,fresh,startGrowth,openBag,get P(){return P},camK:()=>camK(),spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
   next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}else if(mode==='cine'&&CN)cineEnd()},trueRank,rmRun,rmSheet,rmOpen,cine:k=>{startCine(CINE[k]||k,()=>setMode('hub'))},cn:()=>CN&&{t:CN.t,ready:CN.ready}};
 Object.assign(ASC.dbg,p2Dbg());
@@ -62946,7 +62963,7 @@ function rmFight(i,b,L){const tier=rmTier(b,L);
   if(b.mission==='duel')q.duel=1;
   const go=()=>E.startBattle(q,won=>{if(!won){E.toHub('Not this time. Patch up and try again.');return}
     const w=WD(),P=E.P,first=(w.rm[b.boss]||0)<L;w.rm[b.boss]=Math.max(w.rm[b.boss]||0,L);stat('rmWin');
-    const gold=Math.round((first?70:18)*tier*L),xp=Math.round((first?45:12)*tier*L);P.gold+=gold;const ups=E.gainXP(xp);let msg='Rematch '+ROMAN[L]+' won · '+gold+' coin · +'+xp+' XP';
+    const gold=Math.round((first?70:18)*tier*L),xp=Math.round((first?45:12)*tier*L);P.gold+=gold;const ups=E.gainXP(xp);let msg='Rematch '+ROMAN[L]+' won · '+gold+' coin · +'+E.xpLast()+' XP';
     if(first){const bx=['','plain','lock','reliq'][L];P.box=P.box||{};P.box[bx]=(P.box[bx]||0)+1;msg+=' · '+((ASC.loot&&ASC.loot.BOX[bx]||{}).name||'Cache')}
     if(ups.length)msg+=' · Level '+P.lv;checkFeats();E.save();E.toHub(msg)},{retry:()=>go()});
   go()}
@@ -63196,7 +63213,7 @@ function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=P.ch&&(e.need!
   if(!pool.length){w.ev.seen=[];return evPick()}return rnd(pool)}
 function evGive(r,note){const P=E.P,w=WD(),t=curTier(),out=[];
   if(r.gold){const v=r.gold>0&&r.gold<5?Math.round(r.gold*60*t):r.gold;P.gold=Math.max(0,P.gold+v);out.push((v>0?'+':'')+v+' coin')}
-  if(r.xp){const v=Math.round(r.xp*(30+P.lv*8));E.gainXP(v);out.push('+'+v+' XP')}
+  if(r.xp){const v=Math.round(r.xp*(30+P.lv*8));E.gainXP(v);out.push('+'+E.xpLast()+' XP')}
   if(r.pot){P.pot=Math.min(E.POT_MAX,P.pot+1);out.push('+1 tonic')}
   if(r.pay){const f=evFine();P.gold-=f;out.push('-'+f+' coin')}
   if(r.tkt)stat('tkt');

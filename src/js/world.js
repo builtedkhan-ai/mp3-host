@@ -85,7 +85,7 @@ function rmFight(i,b,L){const tier=rmTier(b,L);
   if(b.mission==='duel')q.duel=1;
   const go=()=>E.startBattle(q,won=>{if(!won){E.toHub('Not this time. Patch up and try again.');return}
     const w=WD(),P=E.P,first=(w.rm[b.boss]||0)<L;w.rm[b.boss]=Math.max(w.rm[b.boss]||0,L);stat('rmWin');
-    const gold=Math.round((first?70:18)*tier*L),xp=Math.round((first?45:12)*tier*L);P.gold+=gold;const ups=E.gainXP(xp);let msg='Rematch '+ROMAN[L]+' won · '+gold+' coin · +'+xp+' XP';
+    const gold=Math.round((first?70:18)*tier*L),xp=Math.round((first?45:12)*tier*L);P.gold+=gold;const ups=E.gainXP(xp);let msg='Rematch '+ROMAN[L]+' won · '+gold+' coin · +'+E.xpLast()+' XP';
     if(first){const bx=['','plain','lock','reliq'][L];P.box=P.box||{};P.box[bx]=(P.box[bx]||0)+1;msg+=' · '+((ASC.loot&&ASC.loot.BOX[bx]||{}).name||'Cache')}
     if(ups.length)msg+=' · Level '+P.lv;checkFeats();E.save();E.toHub(msg)},{retry:()=>go()});
   go()}
@@ -335,7 +335,7 @@ function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=P.ch&&(e.need!
   if(!pool.length){w.ev.seen=[];return evPick()}return rnd(pool)}
 function evGive(r,note){const P=E.P,w=WD(),t=curTier(),out=[];
   if(r.gold){const v=r.gold>0&&r.gold<5?Math.round(r.gold*60*t):r.gold;P.gold=Math.max(0,P.gold+v);out.push((v>0?'+':'')+v+' coin')}
-  if(r.xp){const v=Math.round(r.xp*(30+P.lv*8));E.gainXP(v);out.push('+'+v+' XP')}
+  if(r.xp){const v=Math.round(r.xp*(30+P.lv*8));E.gainXP(v);out.push('+'+E.xpLast()+' XP')}
   if(r.pot){P.pot=Math.min(E.POT_MAX,P.pot+1);out.push('+1 tonic')}
   if(r.pay){const f=evFine();P.gold-=f;out.push('-'+f+' coin')}
   if(r.tkt)stat('tkt');

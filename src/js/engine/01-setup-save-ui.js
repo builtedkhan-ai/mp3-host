@@ -130,7 +130,21 @@ function gearDirty(){GBc=null}
 const maxHp=()=>Math.round((80+P.lv*12+P.tier*20+ARM[P.a].h+GB().hp)*(1+GB().mhp/100)*rnMul());
 const atk=()=>Math.round((8+P.lv*1.6+P.tier*2+WEAP[P.w].a+GB().atk)*(P.flags&&P.flags.drills?1.05:1)*rnMul());
 const skLv=id=>P.sk[id]||1;
-function gainXP(n){const ups=[];P.xp+=Math.round(n);while(P.lv<MAXLV&&P.xp>=need(P.lv)){P.xp-=need(P.lv);P.lv++;P.sp++;ups.push(P.lv)}if(ups.length)hk('lvup',ups);if(P.lv>=MAXLV){let r=0;while(P.xp>=rnNeed()){P.xp-=rnNeed();P.rn=(P.rn||0)+1;r++;gearDirty()}if(r){au.sfx('rankup');setTimeout(()=>toast(fmt(DT.rnUp,{n:P.rn})),ups.length?1600:200)}}return ups}
+/* XP follows the story (Dec 16, 2026). Fights pay about a tenth of what they used to (XP_FIGHT, below level 100),
+   and every bit of XP slows down hard once you're at the level the NEXT chapter needs (xpGap). Under it you get a
+   small catch-up boost. Past 100 the same brake runs on Renown, against the next Part Two chapter's Renown gate.
+   Nobody loses levels: a save that is already ahead just gains very little until the story catches up. */
+const XP_FIGHT=.13;let XPL=0;
+function xpGoal(){const i=(P.ch|0)+1;return i<CHAP.length?chReq(CHAP[i]):MAXLV}
+function rnGoal(){return Math.max(0,Math.floor(((P.ch|0)+2-100)*.8))+2}
+const xpGap=g=>g<=-4?1.7:g<=-2?1.35:g<0?1.1:g===0?.4:g===1?.2:.06;
+function gainXP(n){const ups=[];let raw=Math.max(0,+n||0),got=0,r=0;
+  /* the brake is checked again after every level (or Renown) gained, so one huge payout can't jump past the story */
+  for(let k=0;k<500;k++){const lvl=P.lv<MAXLV,cost=lvl?need(P.lv):rnNeed();
+    if(P.xp<cost){if(raw<=0)break;const f=lvl?xpGap(P.lv-xpGoal()):xpGap((P.rn||0)-rnGoal()),room=cost-P.xp;if(raw*f<room){P.xp+=raw*f;got+=raw*f;raw=0;break}raw-=room/f;got+=room;P.xp=cost}
+    P.xp-=cost;if(lvl){P.lv++;P.sp++;ups.push(P.lv)}else{P.rn=(P.rn||0)+1;r++;gearDirty()}}
+  P.xp=Math.round(P.xp);XPL=Math.round(got);
+  if(ups.length)hk('lvup',ups);if(r){au.sfx('rankup');setTimeout(()=>toast(fmt(DT.rnUp,{n:P.rn})),ups.length?1600:200)}return ups}
 const flag=c=>{c=String(c||'');if(c.includes('&'))return c.split('&').every(flag);const m=c.match(/^(\w+)(>=|<)(\d+)$/);if(m){const v=+(P.flags&&P.flags[m[1]])||0;return m[2]==='>='?v>=+m[3]:v<+m[3]}const neg=c[0]==='!';const k=neg?c.slice(1):c;const v=k.slice(0,4)==='kit_'?P.kit===k.slice(4):!!(P.flags&&P.flags[k]);return neg?!v:v};
 const addFlags=a=>{if(!a)return;P.flags=P.flags||{};for(const k in a)P.flags[k]=(+P.flags[k]||0)+a[k]};
 

@@ -44,12 +44,12 @@ ps/                   old Pashto build, ignore
 fonts/                woff2 fonts used by en/fonts.css
 src/                  ALL the real source (big files are split into folders of parts: js/engine/, js/art/,
                       js/story/a2/, js/story/a3/, js/gear-icons/; each has a README.md map)
-tools/                build.js, extract.js (out of date), boss3d/, cast-bodies/, balance-sim/, playtest/, portraits/, vfx-look/
+tools/                build.js, lines.js (dialogue finder), extract.js (out of date), boss3d/, cast-bodies/, balance-sim/, playtest/, portraits/, vfx-look/; tools/README.md maps them
 README.md             short readme for the repo (updated Dec 15, 2026)
 ```
 
 ### src/index.html
-Page markup. `<link data-inline>` and `<script data-inline>` tags are replaced by the file contents at build time. Script order matters (they share the global `window.ASC`). Order: sfx-recorded, music-recorded, audio, art, art-late, people, spells, story/core, story/a1..a15, story/extras, loot, gear-icons, sprites/(lpc, vfx-slash, vfx-sheets, ren-body, ... particles), icons, sprites/portraits, **engine, world, phone**, badge-space, offline. Use the exact tag forms; the build throws on an unknown `data-inline`.
+Page markup. `<link data-inline>` and `<script data-inline>` tags are replaced by the file contents at build time. Script order matters (they share the global `window.ASC`). Order: dev-early (helper dev mode, does nothing without `?dev=1`), sfx-recorded, music-recorded, audio, art, art-late, people, spells, story/core, story/a1..a15, story/extras, loot, gear-icons, sprites/(lpc, vfx-slash, vfx-sheets, ren-body, ... particles), icons, sprites/portraits, **engine, cinema, world, phone**, recap, dev (helper dev mode), badge-space, offline. Use the exact tag forms; the build throws on an unknown `data-inline`.
 
 ### src/css
 - `main.css` all UI styles. `phone.css` phone layout. `badge-space.css` makes room for an outer badge frame.
@@ -204,6 +204,10 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 - Run these with Playwright (preinstalled in cloud sessions, `NODE_PATH=$(npm root -g)` may be needed).
 - Cutscenes: see section 7, Cinematics, "For people and test bots" (tap `#cx` or press Space to skip; `?cx=off` turns them off).
 - **Story so far recap** (`src/js/recap.js`, `src/css/recap.css`): shows after Continue on the title screen, and from the Notebook ("The story so far"). While it is up, `<html data-cx="recap">` is set; tap **Carry on** (`#rcGo`) or press Space / Enter / Escape. It is off with `?cx=off` or `measured.cxoff`, like cutscenes. Players can turn it off from the screen (`measured.recapOff`). **When you change or add chapters, update its words:** one line per act in `ACT`, one per chapter id in `CH`.
+- **Dev mode and dialogue finder (Dec 16, 2026). Use these instead of playing through to find or test a scene.** Full guide: `tools/README.md`.
+  - `node tools/lines.js find <words>` (or `chapter c49`, `flag <name>`, `who`, `tables`, `check`) lists every line with speaker, chapter, pc and the conditions that gate it (if / else / choice / needs / ask-about-move), plus the engine and world talk tables (battle barks, watcher asks, the home NPC mark questions, street events). No browser, no build needed. Each hit prints a jump like `ASC.dev.go('c12',21)`.
+  - Open the game with `?dev=1` (`&cx=off` skips cutscenes, `&devhud=0` hides the readout) to get `ASC.dev`: `go(ch, pc|words|{battle:id})`, `newGame`, `set`/`unset` flags, `know`/`forget`, `askFlag(who,move)`, `mark(who,answer)`, `win`, `run({to})`, `find`, `state()`; a small readout top-left shows chapter, pc, speaker and flags. `ASC.dev.help()` lists all.
+  - Dev mode is for helpers only: off without `?dev=1`, no UI or settings for players, and all storage is sandboxed (`dev:` keys) so a real save is never touched. Code: `src/js/dev-early.js` (sandbox) and `src/js/dev.js` (the API, and the line walker that lines.js shares). If `compile()` in engine/09 changes, update `LINES.walk` in dev.js; `node tools/lines.js check` tells you.
 - Handy console API: `ASC.dbg` (P, B, SC, CHAP, JOBS, BOSS, CAST, startChapter, startJob, startPit, toHub, gainXP, save, spawn, win, kill, ...).
 
 ## 10. Rules of thumb for changes

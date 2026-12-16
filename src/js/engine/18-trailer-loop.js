@@ -120,6 +120,8 @@ ASC.eng={portImg,buzz,get SET(){return SET},bodyIcon,get P(){return P},get B(){r
 ASC.dbg={memTrim,fresh,startGrowth,openBag,get P(){return P},camK:()=>camK(),spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
   next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}else if(mode==='cine'&&CN)cineEnd()},trueRank,rmRun,rmSheet,rmOpen,cine:k=>{startCine(CINE[k]||k,()=>setMode('hub'))},cn:()=>CN&&{t:CN.t,ready:CN.ready}};
 Object.assign(ASC.dbg,p2Dbg());
+/* for the helper dev mode (js/dev.js, ?dev=1 only) and tools; no effect on play */
+Object.assign(ASC.dbg,{playScript,flag,addFlags,chReq,askSteps,setMode,lose,MKW,mkLeft,ACTS});
 })();
 
 

@@ -30,7 +30,7 @@ runs between 09 and 10). Keep the old order: code near the top runs first.
 | `16-hub-title-draw-depths.js` | `drawHub`, `drawTitle`, text tables `STX`/`FG`/`DT`, the Depths |
 | `17-elites-bounties-tally-renown.js` | champion powers (`EAF`, `affTag`), hazards, Uber bosses, Bounties, Open Tally, Renown |
 | `17b-part2.js` | Part Two (chapters 101-200): Renown gates (`chRn`, `chOK`, `chLockTxt`, `jobP2`, `jobLock`, `rnMaxT`), the Part Two card, Story Gifts (`GIFT`, `giftOn`, `p2Gift`), nine new enemy types and their AI, fight styles (battle key `style`, `p2Start`, `p2Tick`, `P2_STYLE_KEYS`), bot goals `p2Bot`, debug `p2Dbg` |
-| `18-trailer-loop.js` | trailer, the main loop, and the `ASC.dbg` / exports at the very end (closes the wrapper) |
+| `18-trailer-loop.js` | trailer, the main loop, and the `ASC.dbg` / exports at the very end (closes the wrapper). The last export line adds a few names for the helper dev mode (`src/js/dev.js`) and `tools/lines.js` |
 
 Quick find: `grep -n "function hitEnemy" src/js/engine/*.js`.
 

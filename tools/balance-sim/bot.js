@@ -23,6 +23,8 @@ function mkP(ch,gear,crew,bond,kit){
   if(ch>=100){P.rn=Math.floor((ch+1-100)*.8)+4;const q=Math.floor(P.rn/4);P.rb={might:q+P.rn%4,grit:q,edge:q,luck:q}}
   P.wd={crew:crew||null,bond:{}};if(crew)P.wd.bond[crew]=bond||0;
   D.P=P;let g='';
+  /* AG=0..5 (sim.js env): dress the crew friend in three pieces of that rarity (js/gifts.js) */
+  if(crew&&window.__AG!=null&&ASC.gifts)ASC.gifts.dress(crew,+window.__AG);
   if(gear==='avg')g=mkGear(P,Math.max(1,c.req? (battles(ch)[0]||{tier:1}).tier:1),25,3);
   if(gear==='good')g=mkGear(P,(battles(ch)[0]||{tier:1}).tier+1,100,12);
   D.gearDirty();return {P,g};

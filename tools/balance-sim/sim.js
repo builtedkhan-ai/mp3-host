@@ -16,7 +16,7 @@ const BOT=fs.readFileSync(path.join(__dirname,'bot.js'),'utf8');
   const b=await chromium.launch(o);const pg=await b.newPage({viewport:{width:420,height:860}});
   pg.on('pageerror',e=>console.log('ERR',e.message));
   await pg.goto('file://'+path.join(TMP,'game.html'));await pg.waitForFunction(()=>window.ASC&&ASC.dbg&&ASC.loot,null,{timeout:120000});
-  await pg.evaluate(BOT);if(process.env.BRK)await pg.evaluate(o=>Object.assign(ASC.dbg.BRK,o),JSON.parse(process.env.BRK));await pg.evaluate(c=>{ASC.dbg.SET.ch=c},+(process.env.CH==null?2:process.env.CH));
+  await pg.evaluate(BOT);if(process.env.BRK)await pg.evaluate(o=>Object.assign(ASC.dbg.BRK,o),JSON.parse(process.env.BRK));if(process.env.AG!=null)await pg.evaluate(a=>{window.__AG=a},+process.env.AG);await pg.evaluate(c=>{ASC.dbg.SET.ch=c},+(process.env.CH==null?2:process.env.CH));
   const mode=process.argv[2],arg=process.argv.slice(3);
   const res=await pg.evaluate(([m,a])=>window.SIM[m](...a),[mode,arg]);
   console.log(typeof res==='string'?res:JSON.stringify(res,null,1));await b.close();fs.rmSync(TMP,{recursive:true,force:true})})();

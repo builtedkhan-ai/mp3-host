@@ -59,6 +59,7 @@ Page markup. `<link data-inline>` and `<script data-inline>` tags are replaced b
 |---|---|
 | `engine/` (18 parts, ~390 KB total; was `engine.js`) | The heart: save/load, settings, scenes and the step compiler, battles, enemies, bosses, skills hooks, loot hooks, jobs, pits, notebook/menus, mark system, cinematics, Renown, endgame (Depths, Bounties, Open Tally). Exposes `ASC.eng`, `ASC.dbg`. **`src/js/engine/README.md` lists what each part holds.** |
 | `world.js` | Companions (crew), chapter stars, boss rematches, Journal (beasts, bosses, people, lore, feats), "Lantern Row" town that grows with the story, Ren's own short lines, street events. Talks to engine only through `ASC.eng` and `ASC.hk` hooks. |
+| `gifts.js` | Giving gear away (Dec 16, 2026): Give button on satchel cards, crew wear gifts (three spots), home characters keep them and say thanks, tiered funny reaction panels. See section 7, "Gifts". |
 | `phone.js` | Install-to-Home-Screen help, backup file (Settings > Backup), IndexedDB spare save, persistent storage request. |
 | `art/` (9 parts; was `art.js`) | Procedural canvas art: helpers, backgrounds by place, person, enemies, decor, ground, rank badge. See `src/js/art/README.md`. |
 | `art-late.js` | Late-game painted backgrounds and props (ch 37-100). Uses `ASC.art._`. |
@@ -149,6 +150,15 @@ Settings-style modifiers exist for endgame runs (swarm, brutal +40% damage, iron
 
 ### NPC mark system **[checked]**
 `MK` and `mkAfter()` in `engine/08-ranks-mark-adx-credits-savecode.js`. After a fight where the knack was used, there is a chance (35%) ONE person at home (Pia, Maren, Odile, Wex, Bran, list `MKW`) notices the knack's mark. Ren answers truth, lie or dodge. That person never asks again. Allies and others also react to every skill. Flag: `P.flags.mkPend`.
+
+### Gifts (giving gear away) **[checked]**
+`src/js/gifts.js` (`ASC.gifts`). A **Give** button sits on every unworn, unlocked satchel card (engine/03), except Unmeasured.
+- **Crew** (everyone in `CREW` in world.js once met): they wear the piece in one of three spots by slot. Hands (focus, gloves) = `h.gm` their hit and special damage (engine/13 `helperAI`, world.js `crewSpecial`). Body (coat, hood, boots) = `h.gg` Ren takes less damage while they fight (engine/11 `hurt`). Charm (rings, amulet) = `h.gc` special cooldown (world.js `crewTick`). Power per piece `RV` by rarity, max +15% (body half), scaled down for old gear (item lv vs `gearLv()`, floor 40%). A new piece in a filled spot sends the old one back to the satchel. Crew > Gear has Take back. `arm(B.helper)` is called when the helper spawns.
+- **Home** (`HOME`: Pia, Mom, Odile, Wex): they keep it. Thank-you = 25% of sell price in coin + 25% of salvage in Seam dust for Epic+ (always less than selling, so nothing to farm). Epic+ needs a second tap.
+- **Reactions** (`RX`): Common-Rare one line on a card; Epic 1 comic panel; Legendary 2; Mythical 3, all via `ASC.cx.panels` (skippable; with `?cx=off` only the card). Lines rotate per person and tier. cinema.js panel kit gained `item` (the gift's icon with rays), `move` (bounce/shake/faint/zoom) and fx `confetti hearts stars`.
+- **New allies:** add them to `CREW` in world.js and they can take gear at once. Give them a short block in `RX` (lo/ep/lg/my) or they use the plain `RX._` lines. A character who leaves the story for good goes in `GONE` (id -> chapter id), and can't be given gifts after that chapter.
+- **Save:** `P.wd.ag` (worn gifts per ally) and `P.wd.gv` (counts, line rotation). Old saves start empty; save codes carry them.
+- **Balance:** crew only fight in jobs, Depths, rematches, replays and street fights, never in a first-time story fight. `AG=0..5` in tools/balance-sim dresses the sim's crew friend (`ASC.gifts.dress`).
 
 ### Saves **[checked]**
 - Local save: `localStorage` key `msr.save` (whole player object `P`); settings in `msr.set`. Save code (copy/paste) lives in Settings > Save code. Backup file and IndexedDB spare copy are in `phone.js`.

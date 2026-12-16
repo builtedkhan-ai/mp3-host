@@ -476,3 +476,74 @@ def dress_p2_keeper(X, R):
     top(X, R, '#efefeb', front=-1.6, mat=R.m_cloth('#ebebe7', .8, .4))
     hood(X, R, '#efefeb', off=.26, peak=.55, rx=.6, ry=.95, cy=-.12, mat=R.m_cloth('#eeeeea', .85, .45), back=.5)
     collar(X, R, -1.9, -1.35, '#c9cdd1', off=.24, flare=(.4, .1), gap=0, tilt=.4, mat=R.m_cloth('#c5c9cd', .8, .35), rows=6)
+
+# ---------- academy opening (Dec 16): five faces, same pipeline. Looks follow the cast block of src/js/story/academy-a.js
+def _uniform(X, R, trim='#3a6ab0'):
+    top(X, R, '#6a7280', front=-1.75, mat=R.m_cloth('#646b78', .85, .3), off=.08)
+    collar(X, R, -1.75, -1.3, trim, off=.1, flare=(.3, .06), gap=1.2, tilt=.35, mat=R.m_cloth(trim, .8, .3), rows=6, name='trim')
+
+C(id='ka_kestrel', mh={'gender': 0, 'years': 36, 'weight': .4, 'muscle': .35, 'race': {'caucasian': .85, 'asian': .15},
+   't': {'nose/nose-scale-vert-incr': .2, 'nose/nose-width1-decr': .3, 'eyes/l-eye-height2-decr': .25, 'eyes/r-eye-height2-decr': .25,
+         'mouth/mouth-scale-horiz-decr': .15, 'cheek/l-cheek-volume-decr': .3, 'cheek/r-cheek-volume-decr': .3, 'chin/chin-prominent-incr': .2}},
+  ex=ex(**{'eyebrows-left-inner-up': .2, 'eyebrows-right-inner-up': .2, 'mouth-compression': .1}),
+  skin='#e8c4a4', eye='#6a7a6a', lips='#b07a6c', yaw=-14, wrinkle=.12, light={'side': -1, 'keyCol': '#ffeccf'})
+def dress_ka_kestrel(X, R):
+    brows(X, R, '#4a3c32', thick=.5, n=650)
+    bun_hair(X, R, '#3e3028', bun=(0, 1.15, -1.3), size=.42, front=.55, recede=.12, rough=.4, loose=.08)
+    top(X, R, '#3a4250', front=-1.7, mat=R.m_cloth('#38404d', .85, .3))
+    collar(X, R, -1.7, -1.25, '#c8b890', off=.05, flare=(.2, 0), tilt=.25, mat=R.m_cloth('#c4b48c', .75, .25), name='band')
+    cloak(X, R, '#2f3540', off=.4, top=-1.3, openw=.5, mat=R.m_cloth('#2d333d', .9, .4), folds=.08)
+
+C(id='ka_coyle', mh={'gender': 1, 'years': 55, 'weight': .6, 'muscle': .8, 'race': {'caucasian': .6, 'african': .25, 'asian': .15},
+   't': {'head/head-square': .6, 'chin/chin-width-incr': .5, 'nose/nose-scale-horiz-incr': .3, 'nose/nose-flaring-incr': .2,
+         'eyes/l-eye-height2-decr': .5, 'eyes/r-eye-height2-decr': .5, 'forehead/forehead-scale-vert-incr': .3, 'neck/neck-scale-horiz-incr': .5}},
+  ex=ex(**{'eyebrows-left-down': .5, 'eyebrows-right-down': .5, 'mouth-compression': .4}),
+  skin='#c89a78', eye='#4a5a6a', yaw=20, wrinkle=.45, scalp=None, light={'side': 1, 'k': 1.05, 'rim': 1.3},
+  paint={'grade': {'sat': .85}})
+def dress_ka_coyle(X, R):
+    brows(X, R, '#3a3430', thick=1.1, n=1000)
+    beard(X, R, '#2a2522', ln=.22, n=9000, moust=True)
+    top(X, R, '#2e3a4a', front=-1.55, mat=R.m_cloth('#2b3646', .85, .3), off=.1)
+    collar(X, R, -1.75, -.95, '#2e3a4a', off=.18, flare=(.5, .15), gap=1.0, tilt=.35, mat=R.m_cloth('#29333f', .85, .3), name='coatcollar')
+    collar(X, R, -1.6, -1.35, '#b8a060', off=.05, flare=(.15, 0), tilt=.2, mat=R.m_cloth('#b09858', .6, .2), rows=4, name='braidband')
+
+C(id='ka_thorne', mh={'gender': 1, 'years': 17, 'weight': .3, 'muscle': .45, 'height': .7, 'race': {'caucasian': 1},
+   't': {'head/head-oval': .4, 'nose/nose-scale-vert-incr': .2, 'nose/nose-width1-decr': .4, 'chin/chin-prominent-incr': .3,
+         'cheek/l-cheek-bones-incr': .5, 'cheek/r-cheek-bones-incr': .5, 'mouth/mouth-upperlip-volume-decr': .3, 'eyes/l-eye-height2-decr': .2, 'eyes/r-eye-height2-decr': .2}},
+  ex=ex(**{'mouth-compression': .15, 'eyebrows-left-down': .1}),
+  skin='#f2d6bc', eye='#8ab8e8', lips='#c08a80', yaw=-20, pitch=3, light={'side': -1, 'rimCol': '#cfe4ff', 'rim': 1.4},
+  paint={'grade': {'sat': .9}})
+def dress_ka_thorne(X, R):
+    brows(X, R, '#b8a478', thick=.5, n=650)
+    short_hair(X, R, '#b8a46e', ln=.28, front=.66, back=(.8, -.2, -2.6), lift=.6, jit=.1)
+    _uniform(X, R)
+    tube(X, R, [[1.15, -4.2, .1], [1.2, -2.0, 0], [1.25, .2, -.1], [1.28, 1.3, -.1]], .09, '#8a6a4a', mat=R.m_cloth('#7a5c40', .6, .2), name='staff')
+    tube(X, R, [[1.28, 1.3, -.1], [1.3, 1.55, -.1]], .16, '#bfe0ff', mat=R.m_flat('#bfe0ff', .2), name='cap')
+
+C(id='ka_haddow', mh={'gender': 1, 'years': 15, 'weight': .4, 'muscle': .3, 'race': {'caucasian': 1},
+   't': {'head/head-round': .4, 'nose/nose-point-up': .4, 'nose/nose-scale-horiz-decr': .1, 'eyes/l-eye-scale-incr': .2, 'eyes/r-eye-scale-incr': .2,
+         'mouth/mouth-scale-horiz-incr': .2, 'cheek/l-cheek-volume-incr': .3, 'cheek/r-cheek-volume-incr': .3, 'ears/l-ear-flap-incr': .4, 'ears/r-ear-flap-incr': .4}},
+  ex=ex(**{'mouth-corner-puller': .45, 'eyebrows-left-inner-up': .25, 'eyebrows-right-inner-up': .25, 'eye-left-opened-up': .5, 'eye-right-opened-up': .5}),
+  skin='#f0caa8', eye='#6a8a5a', lips='#c4857a', yaw=12, freckles=1, light={'side': 1, 'keyCol': '#fff0dc'},
+  paint={'grade': {'sat': 1.0}})
+def dress_ka_haddow(X, R):
+    brows(X, R, '#6a3018', thick=.7, n=750, lift=.03)
+    k = (X.top - X.chin) / 2.05
+    P, N = X.body.sample(scalp_mask(X, front=.62, recede=.2), 11000, 43)
+    rs = np.random.RandomState(9)
+    S = geo.grow(X.body, P, N, .34 * k * (.6 + .8 * rs.rand(len(P))), 6,
+                 lambda Q, t, rr: (lambda d: d / np.linalg.norm(d, axis=1, keepdims=True))(rel(X, Q) * np.array([.6, 0, .3]) + np.array([0, 1.0, .25]) + rs.randn(len(Q), 3) * .35),
+                 lift=.9, off=.03 * k, seed=9, jitter=.45)
+    R.strands('hair', S, .0007, .0002, R.m_hair('#7a3a22', .45, .12))
+    _uniform(X, R)
+
+C(id='ka_langley', mh={'gender': 1, 'years': 17, 'weight': .55, 'muscle': .6, 'race': {'caucasian': .6, 'asian': .2, 'african': .2},
+   't': {'head/head-rectangular': .4, 'chin/chin-width-incr': .4, 'nose/nose-hump-incr': .3, 'eyes/l-eye-height2-decr': .4, 'eyes/r-eye-height2-decr': .4,
+         'mouth/mouth-scale-horiz-incr': .1, 'cheek/l-cheek-bones-incr': .3, 'cheek/r-cheek-bones-incr': .3}},
+  ex=ex(**{'mouth-corner-puller': .2, 'eyebrows-left-down': .35, 'eyebrows-right-down': .1}),
+  skin='#e6b896', eye='#7a5a3a', lips='#b07866', yaw=24, light={'side': 1, 'keyCol': '#ffeccc', 'rimCol': '#ffb070', 'rim': 1.3},
+  paint={'grade': {'sat': .95}})
+def dress_ka_langley(X, R):
+    brows(X, R, '#2a1e18', thick=.9, n=900)
+    short_hair(X, R, '#140e0b', ln=.2, front=.6, back=(-.6, -.4, -2.6), lift=.45)
+    _uniform(X, R, trim='#3a6ab0')

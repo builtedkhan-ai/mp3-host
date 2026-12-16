@@ -48,3 +48,18 @@ remake.py rebuilds them (mild colour grade, 576px). All 35 Flare portraits are n
 - Not changed: Slake (his base painting has a faint second eye on one cheek; recolours came out patchy), Sal, Fenn hair (recolours looked muddy), Mirror/Me and Senn (meant to look alike).
 - Checked: JustinNichol/questquest and fiveheroes on GitHub (CC-BY 4.0) are chibi/full-body art, not a style match; Flare devlab portraits are photos of real people, not usable.
 - a1_tilda: the cut-off ear on the left was filled with hair mirrored from her right side (tilda_ear_fill.py).
+
+## Part Two (Dec 16, 2026): twelve new faces, built from scratch
+All 35 Flare paintings were already used, no image model can be reached here, and the free painted portrait sets found on GitHub did not fit (Naev's are cartoon sci-fi composites, Wesnoth's are GPL only, Grumbel's Adonthell set is the same cartoon base). So the twelve Part Two faces (`p2_tamsin`, `p2_mercer`, `p2_sallow`, `p2_crane`, `p2_ulla`, `p2_brannoch`, `p2_oke`, `p2_fen`, `p2_maud`, `p2_hester`, `p2_pruner`, `p2_keeper`) are new pictures made for this game:
+
+1. **Bodies and faces**: MakeHuman base mesh, modifier targets (age, sex, weight, face shape, expressions) and the high-poly eyes with their iris texture, from github.com/makehumancommunity/makehuman (`makehuman/data`), released **CC0** by Data Collection AB, Joel Palmius and Jonas Hauquier (see LICENSE.ASSETS.md there). Lips, eyelid, ear and face masks for the skin shader: github.com/makehumancommunity/mpfb2 (`src/mpfb/data/textures`), **CC0** (LICENSE.ASSETS.md there).
+2. **Hair, brows, lashes, beards, fur, clothes, props**: made in code (`p2/specs.py`, `p2/geo.py`): strands grown over the scalp and clothes as offset shells of the body. Nothing outside is used.
+3. **Render**: Blender 5.3 as the pypi package `bpy` (GPL software; its output is ours), Cycles, three area lights (`p2/render.py`).
+4. **Paint-over** (`p2/paint.py`): colour grade, painter's accents (eye sockets, cheeks, lips, scars), Gaussian Kuwahara strokes (pypi `pykuwahara`, MIT) finer on the face, brush marks along the form (OpenCV), soft painted edge, 576x576 webp.
+
+Rebuild: a Python venv with `bpy numpy scipy pillow pykuwahara opencv-contrib-python-headless`, a checkout of makehuman (set `MHDATA` to its `makehuman/data`) and of mpfb2 (set `MPFBTEX` to `src/mpfb/data/textures`), then
+`python tools/portraits/p2/render.py <rdir> [id ...]` (RES=1152 SAMPLES=32 by env) and
+`python -I tools/portraits/p2/paint.py <rdir> src/assets/img/portraits [id ...]`.
+Looks follow the `cast` block of `src/js/story/a16.js`. Credits: the game's Credits sheet (portraits card) and the header of `src/js/sprites/portraits.js`.
+
+Fight bodies for six of them (`p2_tamsin`, `p2_mercer`, `p2_crane`, `p2_ulla`, `p2_brannoch`, `p2_oke`) are baked by `tools/cast-bodies/bake.py` from Flare's avatar layers (flarerpg.org, github.com/flareteam/flare-game, **CC-BY-SA 3.0**, Clint Bellanger and the Flare team, already in the credits), with new outfit, weapon and colour combinations listed at the end of `tools/cast-bodies/outfits.json`.

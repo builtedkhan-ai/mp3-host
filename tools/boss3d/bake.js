@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => {
   let u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/three/') ? path.join(THREEDIR, u.slice(7)) : u.startsWith('/addons/') ? path.join(THREEDIR, '..', 'examples', 'jsm', u.slice(8)) : u.startsWith('/boss3d/') ? path.join(HERE, u.slice(8)) : path.join(HERE, 'bake.html');
   fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': f.endsWith('.js') ? 'text/javascript' : 'text/html' }); r.end(b); });
 }).listen(0, async () => {
-  const port = srv.address().port, b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const port = srv.address().port, b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const pg = await b.newPage(); pg.on('pageerror', e => console.log('ERR', e.message)); pg.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
   await pg.goto('http://localhost:' + port + '/'); await pg.waitForFunction(() => window.ready, null, { timeout: 60000 });
   let ids = IDS; if (ids[0] === 'all') ids = await pg.evaluate(() => import('/boss3d/bodies.js').then(m => Object.keys(m.DEF)));

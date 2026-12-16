@@ -3897,3 +3897,136 @@ DEF.e_petalguard = {
 };
 } /* end of group C block */
 // ===== end of group C =====
+
+/* ===== academy opening (ka_*), lead writer ===== */
+{
+/* Mother Scrape: an old pen beast kept under the drill yard. Hunched, hairless, scarred grey hide, an iron collar with a snapped chain, knuckle-walking on long arms, tusks */
+DEF.ka_scrape = {
+  h: 100, R: 2.1, cy: 1.0,
+  build(r) {
+    const hide = M.flesh('#8c8070'), scar = M.flesh('#b8907a'), iron = M.iron(), rust = M.rust(), sack = M.cloth('#6a5638'), tusk = m('#e6dcc0', { rough: 0.4 }), nail = m('#3a3028', { rough: 0.5 });
+    const hip = grp(r, [0, 0.95, 0]);
+    add(hip, lump(G.sph(0.44, 18, 12), 0.05, 3, 71), hide, [0, 0, -0.05], [0, 0, 0], [1.1, 0.8, 1]);
+    add(hip, lump(G.cyl(0.42, 0.55, 0.45, 14, 1, true), 0.04, 4, 72), sack, [0, -0.2, 0]);
+    const torso = grp(hip, [0, 0.12, 0.05]);
+    add(torso, lump(G.sph(0.62, 22, 16), 0.06, 2.4, 73), hide, [0, 0.45, 0.2], [0.5, 0, 0], [1.2, 0.95, 1.1]);
+    add(torso, lump(G.sph(0.4, 16, 12), 0.05, 3, 74), hide, [0, 0.78, -0.05], [0, 0, 0], [1.5, 0.8, 1]);
+    for (let i = 0; i < 6; i++) add(torso, G.box(0.03, 0.4 + (i % 3) * 0.1, 0.02), scar, [-0.35 + i * 0.14, 0.5 + (i % 2) * 0.1, 0.78 - Math.abs(i - 2.5) * 0.04], [0.6, 0, 0.5 - (i % 3) * 0.4]);
+    add(torso, G.tor(0.3, 0.08, 8, 22), iron, [0, 0.82, 0.45], [PI / 2 - 0.6, 0, 0]);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; add(torso, G.cone(0.04, 0.12, 4), iron, [Math.sin(a) * 0.33, 0.82 + Math.cos(a) * 0.15, 0.45 + Math.cos(a) * 0.2], [0, 0, a]); }
+    chain(torso, [[0, 0.75, 0.7], [0.15, 0.4, 0.85], [0.1, 0.05, 0.8]], 0.08, rust);
+    const head = grp(torso, [0, 0.82, 0.68]);
+    add(head, lump(G.sph(0.25, 16, 12), 0.04, 3, 75), hide, [0, 0, 0], [0, 0, 0], [1.1, 0.85, 1.15]);
+    add(head, lump(G.sph(0.14, 12, 10), 0.03, 4, 76), hide, [0, 0.12, 0.08], [0, 0, 0], [1.6, 0.5, 1]);
+    const jaw = grp(head, [0, -0.1, 0.05]); add(jaw, lump(G.sph(0.2, 14, 10), 0.03, 3, 77), hide, [0, -0.04, 0.1], [0, 0, 0], [1.25, 0.6, 1.1]);
+    [-1, 1].forEach(sd => { add(jaw, G.cone(0.045, 0.22, 6), tusk, [sd * 0.15, 0.1, 0.22], [-0.3, 0, -sd * 0.25]); add(head, G.sph(0.05, 8, 6), hide, [sd * 0.24, 0.02, -0.02], [0, 0, 0], [0.6, 1.4, 0.5]); });
+    eyes(head, [[0.09, 0.07, 0.22], [-0.09, 0.07, 0.22]], 0.035, '#f0c030');
+    halo(head, [0, 0.07, 0.25], 0.35, '#ffcc40', 0.35);
+    const arms = [-1, 1].map(sd => {
+      const sh = grp(torso, [sd * 0.72, 0.72, 0.2]);
+      add(sh, lump(G.sph(0.26, 12, 10), 0.04, 3, 80 + sd), hide);
+      add(sh, lump(G.cap(0.17, 0.62, 10), 0.03, 3, 82 + sd), hide, [0, -0.42, 0]);
+      const el = grp(sh, [0, -0.82, 0]); add(el, lump(G.cap(0.15, 0.55, 10), 0.03, 3, 84 + sd), hide, [0, -0.32, 0]);
+      add(el, G.cyl(0.19, 0.19, 0.16, 12), rust, [0, -0.2, 0]);
+      const hand = grp(el, [0, -0.66, 0]); add(hand, lump(G.sph(0.2, 12, 10), 0.03, 3, 86 + sd), hide, [0, 0, 0.04], [0, 0, 0], [1, 0.8, 1.2]);
+      for (let i = 0; i < 4; i++) add(hand, G.cone(0.03, 0.12, 5), nail, [(i - 1.5) * 0.08, -0.12, 0.18], [PI / 2 + 0.6, 0, 0]);
+      sh.rotation.z = sd * 0.2; return { sh, el, hand, sd };
+    });
+    const legs = [-1, 1].map(sd => {
+      const L = limb(hip, [sd * 0.3, -0.15, -0.05], 0.42, 0.42, 0.2, 0.16, hide, G.box(0.28, 0.12, 0.42));
+      add(L.knee, lump(G.sph(0.17, 10, 8), 0.03, 3, 90 + sd), scar, [0, 0, 0.06]);
+      return L;
+    });
+    return { hip, torso, head, jaw, arms, legs };
+  },
+  pose(s, an, p) {
+    const [A, B] = s.arms; let lean = 0.35, y = 0.95;
+    s.legs.forEach(L => { L.root.rotation.x = -0.25; L.knee.rotation.x = 0.45; });
+    s.arms.forEach(a => { a.sh.rotation.set(-0.35, 0, a.sd * 0.2); a.el.rotation.x = -0.25; });
+    s.jaw.rotation.x = 0.1; s.head.rotation.set(-0.25, 0, 0);
+    if (an === 'stance') { y += wave(p) * 0.025; lean += wave(p) * 0.03; s.jaw.rotation.x = 0.1 + Math.max(0, wave(p)) * 0.2; s.head.rotation.y = wave(p, 1, 0.3) * 0.15; }
+    if (an === 'run') { lean = 0.6; y += Math.abs(wave(p, 2)) * 0.07 - 0.05;
+      s.legs[0].root.rotation.x = -0.25 + wave(p) * 0.65; s.legs[1].root.rotation.x = -0.25 - wave(p) * 0.65;
+      A.sh.rotation.x = -0.6 - wave(p) * 0.7; B.sh.rotation.x = -0.6 + wave(p) * 0.7; s.jaw.rotation.x = 0.35; }
+    if (an === 'swing') { const k = strike(p), up = k < 0 ? -k / 0.6 : Math.max(0, 1 - k);
+      A.sh.rotation.x = B.sh.rotation.x = -2.6 * up - (k > 0 ? 0.2 : 0); A.el.rotation.x = B.el.rotation.x = -0.6 * up - 0.2;
+      lean = 0.3 + Math.max(0, k) * 0.45; y -= Math.max(0, k) * 0.15; s.jaw.rotation.x = 0.2 + up * 0.4; }
+    if (an === 'cast') { s.head.rotation.x = -0.25 - p * 0.6; s.jaw.rotation.x = p * 0.9; lean = 0.35 - p * 0.4;
+      A.sh.rotation.z = -0.2 - p * 0.9; B.sh.rotation.z = 0.2 + p * 0.9; A.sh.rotation.x = B.sh.rotation.x = -0.3 - p * 0.5; }
+    s.hip.position.y = y; s.torso.rotation.x = lean;
+  }
+};
+
+/* The Coal Wife: a soot-black crawler living under the kitchen chute. A coal-lump body with ember cracks, eight jointed legs, a ragged sack shawl, a cluster of hot eyes */
+DEF.ka_coalwife = {
+  h: 92, R: 2.1, cy: 0.75,
+  build(r) {
+    const soot = m('#1e1a1a', { kind: 'stone', rough: 0.85, seed: 61, glow: '#ff5a10', gi: 0.12 }), coal = M.stone('#2a2624', 62), leg = m('#241e1c', { rough: 0.55, seed: 63 }),
+      ember = glowM('#ff8a30'), shawl = M.cloth('#5a4a36'), tip = m('#c8b8a0', { rough: 0.35 });
+    const body = grp(r, [0, 0.8, 0]);
+    const abd = grp(body, [0, 0.12, -0.55]);
+    add(abd, lump(G.sph(0.6, 22, 16), 0.09, 2.2, 64), coal, [0, 0, 0], [0, 0, 0], [1, 0.85, 1.2]);
+    for (let i = 0; i < 22; i++) { const a = i * 2.4, yy = Math.sin(i * 1.7) * 0.7, rr = Math.sqrt(1 - yy * yy) * 0.97; add(abd, G.sph(0.045 + (i % 3) * 0.015, 8, 6), ember, [Math.sin(a) * rr * 0.6, yy * 0.51, Math.cos(a) * rr * 0.72]); }
+    halo(abd, [0, 0.1, 0], 1.1, '#ff7020', 0.32);
+    add(body, lump(G.sph(0.36, 18, 14), 0.05, 3, 65), soot, [0, 0.05, 0.12], [0, 0, 0], [1.1, 0.8, 1.1]);
+    add(body, lump(new T.SphereGeometry(0.42, 16, 12, 0, TAU, 0, 1.3), 0.06, 4, 66), shawl, [0, 0.16, -0.08], [-0.5, 0, 0], [1.15, 0.9, 1.05]);
+    const head = grp(body, [0, 0.12, 0.46]);
+    add(head, lump(G.sph(0.22, 14, 12), 0.03, 3, 67), soot, [0, 0, 0], [0, 0, 0], [1.15, 0.85, 1]);
+    eyes(head, [[0.08, 0.08, 0.18], [-0.08, 0.08, 0.18], [0.14, 0.02, 0.15], [-0.14, 0.02, 0.15], [0.05, -0.02, 0.21], [-0.05, -0.02, 0.21]], 0.03, '#ffb040');
+    halo(head, [0, 0.05, 0.22], 0.45, '#ffa040', 0.45);
+    const fangs = [-1, 1].map(sd => { const f = grp(head, [sd * 0.07, -0.1, 0.15]); add(f, G.cone(0.035, 0.2, 6), tip, [0, -0.09, 0.02], [PI + 0.3, 0, 0]); return f; });
+    const legs = [];
+    for (let i = 0; i < 4; i++) for (const sd of [-1, 1]) {
+      const z = 0.3 - i * 0.2, root = grp(body, [sd * 0.3, 0.05, z]); root.rotation.y = sd * (0.6 - i * 0.45) + (sd < 0 ? PI : 0);
+      const up = grp(root); add(up, G.cyl(0.075, 0.055, 0.7, 8), leg, [0.33, 0.2, 0], [0, 0, -1.0]);
+      const kn = grp(up, [0.62, 0.42, 0]); add(kn, G.sph(0.085, 8, 6), soot);
+      add(kn, G.cyl(0.06, 0.02, 0.95, 8), leg, [0.25, -0.43, 0], [0, 0, 0.5]); add(kn, G.cone(0.02, 0.1, 5), tip, [0.48, -0.88, 0], [0, 0, 0.5]);
+      legs.push({ root, up, kn, i, sd });
+    }
+    return { body, head, abd, fangs, legs };
+  },
+  pose(s, an, p) {
+    let y = 0.8, pitch = 0;
+    s.legs.forEach(L => { L.up.rotation.set(0, 0, 0); L.kn.rotation.set(0, 0, 0); });
+    s.fangs.forEach((f, j) => f.rotation.set(0, 0, 0));
+    if (an === 'stance') { y += wave(p) * 0.02; s.abd.rotation.x = wave(p) * 0.05; s.legs.forEach(L => { L.up.rotation.z = wave(p, 1, L.i * 0.2) * 0.04; }); s.fangs.forEach((f, j) => f.rotation.z = (j ? 1 : -1) * Math.max(0, wave(p, 2)) * 0.3); }
+    if (an === 'run') { y += Math.abs(wave(p, 4)) * 0.03;
+      s.legs.forEach(L => { const ph = ((L.i + (L.sd > 0 ? 1 : 0)) % 2) * 0.5; L.up.rotation.y = wave(p, 1, ph) * 0.45; L.up.rotation.z = Math.max(0, wave(p, 1, ph + 0.25)) * 0.35; }); s.abd.rotation.y = wave(p) * 0.08; }
+    if (an === 'swing') { const k = strike(p); pitch = -Math.max(0, -k) * 0.35 + Math.max(0, k) * 0.25; y += Math.max(0, -k) * 0.15;
+      s.legs.filter(L => L.i === 0).forEach(L => { L.up.rotation.z = Math.max(0, -k) * 1.3 - Math.max(0, k) * 0.2; L.up.rotation.y = -L.sd * Math.max(0, k) * 0.4; });
+      s.fangs.forEach((f, j) => f.rotation.z = (j ? 1 : -1) * Math.max(0, -k) * 0.6); s.body.position.z = Math.max(0, k) * 0.25; } else s.body.position.z = 0;
+    if (an === 'cast') { s.abd.rotation.x = -p * 0.6; s.abd.scale.setScalar(1 + p * 0.12); pitch = p * 0.15; s.legs.forEach(L => { L.up.rotation.z = -p * 0.15; }); } else s.abd.scale.setScalar(1);
+    s.body.position.y = y; s.body.rotation.x = pitch;
+  }
+};
+
+/* Drill dummy: a training construct from the Collegium yard. A wooden post body with a straw sack chest and a painted ring, brass joints, a padded club and a board shield */
+DEF.e_kadrill = {
+  h: 64, R: 1.5, cy: 0.85,
+  build(r) {
+    const wood = M.wood('#7a5636'), dark = M.wood('#4a3220'), brass = M.brass(), sack = M.cloth('#b89a68'), paint = m('#a8261c', { rough: 0.8 }), white = m('#e8dcc0', { rough: 0.8 }), pad = M.cloth('#6a3a2a');
+    const s = biped(r, { hip: 0.78, shW: 0.27, shY: 0.6, ua: 0.28, fa: 0.27, th: 0.37, sh: 0.36, lean: 0.03, armOut: 0.2, legW: 0.13,
+      pelvis: h => { add(h, G.cyl(0.15, 0.17, 0.16, 10), dark); add(h, G.tor(0.16, 0.02, 4, 14), brass, [0, 0.06, 0], [PI / 2, 0, 0]); },
+      torso: t => { add(t, G.cyl(0.07, 0.08, 0.75, 8), wood, [0, 0.35, 0]);
+        add(t, lump(G.sph(0.26, 14, 12), 0.04, 3, 31), sack, [0, 0.38, 0.02], [0, 0, 0], [1, 1.1, 0.75]);
+        add(t, G.tor(0.11, 0.025, 4, 18), paint, [0, 0.4, 0.2]); add(t, G.cyl(0.05, 0.05, 0.02, 12), paint, [0, 0.4, 0.2], [PI / 2, 0, 0]); add(t, G.tor(0.17, 0.012, 4, 20), white, [0, 0.4, 0.19]);
+        for (const y of [0.18, 0.6]) add(t, G.tor(0.2, 0.018, 4, 16), M.cloth('#5a4630'), [0, y, 0], [PI / 2, 0, 0], [1, 0.75, 1]);
+        add(t, G.box(0.5, 0.06, 0.08), dark, [0, 0.62, 0]); },
+      neck: [0, 0.68, 0],
+      head: h => { add(h, G.cyl(0.11, 0.12, 0.22, 10), wood, [0, 0.1, 0]); add(h, G.cyl(0.13, 0.13, 0.03, 12), brass, [0, 0.22, 0]);
+        add(h, G.box(0.16, 0.02, 0.02), dark, [0, 0.12, 0.11]); eyes(h, [[0.045, 0.12, 0.12], [-0.045, 0.12, 0.12]], 0.018, '#ffd070'); },
+      arm: (a, sd) => { add(a.sh, G.sph(0.06, 8, 6), brass); add(a.sh, G.cyl(0.04, 0.04, 0.26, 8), wood, [0, -0.14, 0]); add(a.el, G.sph(0.045, 8, 6), brass); add(a.el, G.cyl(0.035, 0.035, 0.24, 8), wood, [0, -0.13, 0]);
+        if (sd > 0) { const W = grp(a.hand); a.hand.userData.w = W; add(W, G.cyl(0.025, 0.025, 0.5, 8), dark, [0, 0.18, 0]); add(W, lump(G.cap(0.07, 0.3, 8), 0.02, 4, 33), pad, [0, 0.5, 0]); add(W, G.tor(0.072, 0.012, 4, 12), brass, [0, 0.36, 0], [PI / 2, 0, 0]); }
+        else { const Bk = grp(a.hand, [-0.03, -0.02, 0.06], [0, -0.6, 0]); add(Bk, G.box(0.04, 0.34, 0.26), wood, [0, 0, 0]); for (const y of [-0.1, 0.1]) add(Bk, G.box(0.05, 0.03, 0.27), dark, [0, y, 0]); add(Bk, G.sph(0.03, 6, 6), brass, [-0.03, 0, 0]); } },
+      leg: L => { add(L.root, G.cyl(0.045, 0.04, 0.36, 8), wood, [0, -0.18, 0]); add(L.knee, G.sph(0.05, 8, 6), brass); add(L.knee, G.cyl(0.04, 0.035, 0.34, 8), wood, [0, -0.17, 0]); add(L.foot, G.box(0.1, 0.05, 0.18), dark, [0, -0.02, 0.03]); } });
+    s.wpn = 'right'; return s;
+  },
+  pose(s, an, p) {
+    bipedPose(s, an, p); const [A, B] = s.arms, W = B.hand.userData.w, lev = () => -(B.sh.rotation.x + B.el.rotation.x);
+    if (an === 'stance') { B.sh.rotation.set(-0.3, 0, 0.25); B.el.rotation.x = -0.7; W.rotation.set(lev() - 0.2, 0, 0); A.sh.rotation.set(-0.6, 0, -0.2); A.el.rotation.x = -0.9; s.head.rotation.y = wave(p) * 0.12; }
+    else if (an === 'run') { W.rotation.set(lev() + 0.4, 0, 0); A.sh.rotation.x = -0.6; A.el.rotation.x = -0.9; }
+    else if (an === 'swing') { W.rotation.set(0.6, 0, 0); A.sh.rotation.set(-0.6, 0, -0.25); A.el.rotation.x = -0.9; }
+    else { A.sh.rotation.set(-1.4 * p - 0.4, 0, -0.2); A.el.rotation.x = -0.6; W.rotation.set(lev(), 0, 0); s.torso.rotation.x -= p * 0.15; }
+  }
+};
+} /* end of academy opening block */

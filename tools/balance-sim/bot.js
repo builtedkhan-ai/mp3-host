@@ -15,12 +15,14 @@ function mkGear(P,tier,nEl,nBoss,uber){const pool=[];
   P.inv=[];P.eq={};let k=0;for(const sl in best){if(!best[sl])continue;const it=best[sl].it;it.u=it.u||('u'+(k++));P.inv.push(it);P.eq[sl]=it.u}
   return Object.keys(best).map(s=>best[s]&&best[s].it.r).join('')}
 function mkP(ch,gear,crew,bond,kit){
-  const c=D.CHAP[ch],lv=ch>=36?Math.max(c.req||1,Math.min(100,50+Math.round((ch-35)*.8))):Math.max(1,c.req||1),tier=tierAt(ch);
-  const P={v:2,name:'Ren',lv,xp:0,tier,ch,cp:null,gold:0,sp:0,sk:{},w:shopAt(ch),a:shopAt(ch),pot:3,nas:1,nasGift:1,flags:{seenTut:1,_seenWit:1},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:1,inv:[],eq:{},mat:{},box:{},stall:null,kit:kit||'blade',adp:{r:1,n:0}};
+  /* thresholds are in old chapter numbers: LGC(ch) counts the c<n> chapters before index ch (the academy chapters slot in after c1) */
+  const E=ASC.eng,lg=E&&E.LGC?E.LGC(ch):ch,p2=E&&E.P2I!=null?E.P2I:100;
+  const c=D.CHAP[ch],lv=lg>=36?Math.max(c.req||1,Math.min(100,50+Math.round((lg-35)*.8))):Math.max(1,c.req||1),tier=tierAt(lg);
+  const P={v:2,name:'Ren',lv,xp:0,tier,ch,cp:null,gold:0,sp:0,sk:{},w:shopAt(lg),a:shopAt(lg),pot:3,nas:1,nasGift:1,flags:{seenTut:1,_seenWit:1},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:1,inv:[],eq:{},mat:{},box:{},stall:null,kit:kit||'blade',adp:{r:1,n:0}};
   const sk=ASC.spells.list.filter(s=>s.tier<=tier);let sp=lv-1;let i=0;while(sp>0&&sk.length){const id=sk[i%sk.length].id;P.sk[id]=(P.sk[id]||1)+1;sp--;i++}
   for(const a of D.EAF)P.flags['af_'+a]=1;
   /* Part Two (index 100+): Renown at the chapter's gate plus a little, spread over the four tracks */
-  if(ch>=100){P.rn=Math.floor((ch+1-100)*.8)+4;const q=Math.floor(P.rn/4);P.rb={might:q+P.rn%4,grit:q,edge:q,luck:q}}
+  if(ch>=p2){P.rn=Math.floor((ch+1-p2)*.8)+4;const q=Math.floor(P.rn/4);P.rb={might:q+P.rn%4,grit:q,edge:q,luck:q}}
   P.wd={crew:crew||null,bond:{}};if(crew)P.wd.bond[crew]=bond||0;
   D.P=P;let g='';
   /* AG=0..5 (sim.js env): dress the crew friend in three pieces of that rarity (js/gifts.js) */

@@ -31,7 +31,7 @@
    "title": "Mud and root and claws, wedged in the drain",
    "draw": "spider",
    "bid": "a23_sluicebeast",
-   "hp": 157500,
+   "hp": 120488,
    "dmg": 388,
    "spd": 96,
    "r": 64,

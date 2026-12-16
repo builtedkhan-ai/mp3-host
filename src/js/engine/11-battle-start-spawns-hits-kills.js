@@ -176,7 +176,7 @@ function lootHtml(got){if(!ASC.loot)return '';const L=ASC.loot;const it=got.item
   const bx=Object.keys(got.boxes||{}).map(k=>`<div class="loot" style="color:${L.BOX[k].col}"><b>Cache</b> ${esc(L.BOX[k].name)} ×${got.boxes[k]}</div>`).join('');
   return (it||m||bx||cmx||brk)?`<div class="lootbox"><div class="sec">Loot</div>${bx}${it}${more}${cmx?`<div class="loot">${cmx}</div>`:''}${brk}${m?`<div class="loot" style="color:var(--dim)">${m}</div>`:''}${got.sold?`<div class="loot" style="color:var(--dim)">Satchel full: sold for ${got.sold} coin</div>`:''}</div>`:''}
 /* escort damage: the game's ramp-up against Ren (adaptive difficulty) doesn't land on them, and no single hit takes more than a slice of their health */
-function hurtProt(dmg){const t=B.prot;if(!t||t.inv>0||B.ended)return;const am=adOn()?1+(adMul()-1)*.6:1;dmg=Math.round(Math.min(dmg/am*(brutal()?BRK.pt:.6),t.max*(brutal()?BRK.pc:.08)));t.hp-=dmg;t.inv=.4;t.hitT=B.t;addNum(t.x,t.y-60,'-'+dmg,'#ffb08a');if(t.hp<=0){t.hp=0;B.reason=fillN(CAST[t.id].name)+' went down.';lose()}}
+function hurtProt(dmg){const t=B.prot;if(!t||t.inv>0||B.ended)return;const am=adOn()?1+(adMul()-1)*.6:1;dmg=Math.round(Math.min(dmg/am*(brutal()?BRK.pt*(P.ch>=P2I?BRK.p2:1):.6),t.max*(brutal()?BRK.pc*(P.ch>=P2I?BRK.p2c:1):.08)));t.hp-=dmg;t.inv=.4;t.hitT=B.t;addNum(t.x,t.y-60,'-'+dmg,'#ffb08a');if(t.hp<=0){t.hp=0;B.reason=fillN(CAST[t.id].name)+' went down.';lose()}}
 function hurtT(t,dmg){if(t===B.prot)hurtProt(dmg);else hurt(dmg)}
 function asOn(){return (B&&B.witness&&!B.seen)?{}:(GB().as||{})}
 function hitEnemy(e,dmg,a,kb,crit){

@@ -30,7 +30,7 @@
    "title": "The first lamp, built again, and still thirsty",
    "draw": "golem",
    "bid": "a25_keepers",
-   "hp": 184500,
+   "hp": 141142,
    "dmg": 435,
    "spd": 60,
    "r": 64,

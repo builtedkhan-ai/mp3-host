@@ -194,7 +194,7 @@
    "title": "The Deep never made one before",
    "draw": "drake",
    "bid": "a17_tidecalf",
-   "hp": 76500,
+   "hp": 58522,
    "dmg": 248,
    "spd": 118,
    "r": 56,

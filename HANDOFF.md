@@ -114,7 +114,7 @@ Each `src/js/story/aN.js` calls `A.parts.push({...})`. In a4/a5 and later parts 
 - Boss entries: `{name,title,draw,hp,dmg,spd,r,s,col,bul,pat:[moves],cast}`. Add `lives:true` (JSON: `"lives": true`) to a boss who is an important story character and survives that fight (23 in Part 1). Every boss WITHOUT it dies: the after-fight lines must say so, the in-battle body falls and bleeds, the finisher stamps SLAIN instead of FALLEN, the Journal says "Slain", and the dead never show up later in the story. A foe counts as important if it appears or matters later. Pits: a card you've already won replays with strangers fighting under the dead fighters' names (`pitRe` in `engine/10-growth-flows.js`); jobs only play their outro once. Pit p3 opens after chapter 24 (`minCh:24`) because its fighters appear alive up to then. Moves seen: lunge, rain, summon:X, beam, spiral, slam, chase, ring, teleport, fan.
 - Chapter level need: `chReq` in `engine/01-setup-save-ui.js`. From the 37th chapter on it is at least `min(100, 50 + round((i-35)*0.8))`.
 - Canon notes for chapters 37-100: `/mnt/project-files/notes/story-bible-act7.md` (project files, not in the repo; copy it in if the other Claude has no access).
-- Part 2 (chapters 101-200, "Balance Owing") is planned in `notes/part2-plan.md`. Z has NOT approved writing it yet.
+- Part 2 (chapters 101-200, "Balance Owing") is written and live (Dec 16). See section 16.
 - Rewrite rules used so far: full depth (about 1,440 words per chapter), simple English, third person, "Mom". Canon points: Bran's cut was 60/40 then 70/30 after chapter 4; "Ninth Company"; green scarf.
 
 ## 7. Key systems
@@ -240,7 +240,7 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 2. **Five new cinematics**: DONE and live on main (Dec 15, 2026). See section 7, Cinematics.
 3. **Full visual playtest** of all 100 chapters, hub, menus, loot and cinematics at phone sizes, with screenshots; fix overlapping text, broken icons, old sprites, stuck bars, repeated story prompts. Free for the other Claude.
 
-**Planned, not approved:** Part 2 (ch 101-200), `notes/part2-plan.md`.
+**Part 2 (ch 101-200):** live, see section 16.
 
 **Which can the other Claude take?** The playtest (3) is free. Brutal (1) and cinematics (2) are also paused and may be taken, but they both edit the engine (`src/js/engine/`), so **only one person works on engine features at a time**. Whoever starts something should say so (to Z), and the other must not start the same or an overlapping task. Do not start Part 2 writing without Z's go-ahead.
 
@@ -273,3 +273,17 @@ In the repo: the build tools above and `tools/balance-sim/` (bot.js, sim.js; `CH
 - Brutal: all six new bosses tuned to about 3/16 bot wins, biggest hit 0.45. Drops in `loot.js` BSIG.
 - Balance bot `mkP` now uses LGC/P2I, so it gives the right level/tier/shop for any chapter index.
 - Part 2 writers must use LGC/P2I too; see measured-part2/split/paused-state.md (Dec 16 ~12:55Z) for Part 2 lines that now clash.
+
+## 16. Part Two "Balance Owing" (Dec 16)
+
+No plot here on purpose (Z: no spoilers). Writers' story bible: project file `measured-part2/SPOILERS-part2-bible.md`; notes `measured-part2/split/`.
+- Files: `src/js/story/a16.js` ... `a27.js` (acts XVII-XXVIII, chapters c101-c200, `act` 17-28). a16.js defines the Part Two cast. Recap lines for every act and chapter are in `recap.js`.
+- Engine: `engine/17b-part2.js` (fight styles, Story Gifts, Part Two gating), `17c-part2-areas.js` and `17d-part2-areas-b.js` (battle tables for the new places). Art: `art-p2.js`, `art-p2b.js`. New 3D bodies in `tools/boss3d/bodies.js`; portraits `assets/img/portraits/p2_*.webp` (MakeHuman CC0 base + paint-over).
+- Fight styles are set per battle with `style` (keys in the 17b header). `rally` lets only ONE friend join (Z: "Cap it at one").
+- Story Gifts lock once chosen (Z's rule). The engine ignores a second gift from the same pair; choice notes end "This choice is permanent."
+- Only Part Two enemy types in Part Two fights (pruner, keeper, ledgerling, rooteel, frostthing, unlit, rootspawn, whitemarine, petalguard).
+- Chapter indexes: Part Two starts at `E.P2I` (the academy opening moved it). Playtest/balance tools take 0-based indexes, so c101 is P2I (114 now), c200 is P2I+99.
+- Brutal: Part Two bosses tuned per boss (`hp`/`dmg` in each story file's `bosses`) to about 20% bot wins overall; biggest hit stays 45% (`BRK.cap`).
+- Checks used: `tools/playtest/play.js` por + lan over every Part Two chapter; reuse check against Part One (8-word runs); words 1,350-1,700 per chapter.
+- Part Three: school life is meant to be a big strand (Z, Dec 16). Part Two ends with Ren's school place open.
+

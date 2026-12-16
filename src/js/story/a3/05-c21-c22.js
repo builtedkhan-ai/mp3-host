@@ -260,7 +260,7 @@
       ['nar',"Pia stares at where it went. Then she holds her hand out again, fast, before it changes its mind."]
     ]},
     {L:'me',R:'wex'},
-    ['nar',"Wex is at the top of the stairs, back to the wall, hands in his armpits. He's fourteen. Never been Measured. The licence says everyone."],
+    ['nar',"Wex is at the top of the stairs, back to the wall, hands in his armpits. He turns sixteen this spring. Never been Measured. The licence says everyone."],
     ['wex',"I don't know what mine is. Nobody ever told me."],
     ['me',"Then find out."],
     ['wex',"What if it's nothing?"],

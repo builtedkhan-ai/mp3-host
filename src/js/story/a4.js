@@ -360,7 +360,7 @@
 ],
 [
 "me",
-"She's twelve."
+"She's fourteen."
 ],
 [
 "a4_ashe",
@@ -558,7 +558,7 @@
 ],
 [
 "think",
-"She's twelve. She has two sparks. And someone offered her a ladder on wheels."
+"She's fourteen. She has two sparks. And someone offered her a ladder on wheels."
 ],
 {
 "choice": [

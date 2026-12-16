@@ -26,7 +26,7 @@ Written Dec 15, 2026, against `main` at commit `fb18d99`. Everything marked **[c
 - Everything new must be NEW art. No reskins, no recolors. No old chibi / hand-drawn sprites anywhere (they were removed).
 - Visuals matter more than music. Z usually plays muted.
 - Z wants polished "masterpiece" work. Use free web assets (game-icons.net, OpenGameArt CC0, Flare art CC-BY-SA). Credit them in Settings > Credits.
-- **Keep the hub "Sealed coffer" test offer.** Do not remove it. **[checked]** it is `BOX.myth` in `src/js/loot.js` (name "Sealed coffer"), shown by the hub button `mMyth` (`refreshHub`, `engine/02-title-hub.js`) and opened by `mythOffer` (`engine/08-ranks-mark-adx-credits-savecode.js`).
+- **Keep the hub "Unmeasured coffer" test offer.** Do not remove it. It replaced the old Mythical "Sealed coffer" (Z asked, Dec 16). `BOX.umt` in `src/js/loot.js` (`pick: 1`). Hub button `mUm` (`refreshHub`, `engine/02-title-hub.js`) shows whenever the satchel holds no Unmeasured coffer, so it can be claimed again any time; first offer pops once (flag `P.flags.umT`) via `umOffer` (`engine/08`). Opening it in the satchel calls `umPick` (`engine/08`), which lists all seven Unmeasured items; `openCache('umt', key)` makes the chosen one and plays the Unmeasured drop cinematic. An old `P.box.myth` turns into `P.box.umt` on the hub.
 - Check changes with phone-size screenshots, portrait AND landscape, not just numbers.
 - Keep work economical. Z's usage is limited. Do not load the 10 MB bundle whole; grep it. Prefer a default smaller model; use a big one only for heavy work (chapter writing, big art, tricky balance).
 - Z wants ONE summary when a batch of work finishes, not many small updates.

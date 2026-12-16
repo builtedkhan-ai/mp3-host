@@ -19,7 +19,7 @@ function bagHtml(){const L=ASC.loot;if(!L)return '<p>No loot yet.</p>';P.inv=P.i
   const rest=P.inv.filter(x=>!worn.has(x.u)&&(want==='all'||x.s===want)).sort((a,b)=>b.r-a.r||b.lv-a.lv);
   const cheap=P.inv.filter(x=>x.r===0&&!worn.has(x.u)&&!x.lk).length,low=P.inv.filter(x=>isJunk(x,worn)).length,cdxN=Object.keys(P.codex||{}).filter(k=>L.ASP[k]).length;
   const chips=['all','focus','gloves','coat','hood','boots','ring','amulet'].map(f=>`<button class="chip ${want===f?'on':''}" data-f="${f}">${f==='all'?'All':SLOTN[f]}</button>`).join('');
-  const boxes=Object.keys(L.BOX).filter(k=>P.box[k]>0).map(k=>{const b=L.BOX[k];return `<div class="card" style="border-left:3px solid ${b.col}">${ASC.gi?ASC.gi.box(k,b.col,k==='plain'?1:k==='lock'?2:4):''}<div class="tx"><b style="color:${b.col}">${esc(b.name)} ×${P.box[k]}</b><small>${b.odds?b.n+' pieces: Epic, Legendary or Mythical':b.n+(b.n===1?' piece':' pieces')+' of gear'+(b.min?', at least '+L.RAR[b.min].name:'')}.</small></div><button class="btn p" data-ob="${k}">Open</button></div>`}).join('');
+  const boxes=Object.keys(L.BOX).filter(k=>P.box[k]>0).map(k=>{const b=L.BOX[k];return `<div class="card" style="border-left:3px solid ${b.col}">${ASC.gi?ASC.gi.box(k,b.col,k==='plain'?1:k==='lock'?2:4):''}<div class="tx"><b style="color:${b.col}">${esc(b.name)} ×${P.box[k]}</b><small>${b.pick?'Pick one of the seven Unmeasured items':b.odds?b.n+' pieces: Epic, Legendary or Mythical':b.n+(b.n===1?' piece':' pieces')+' of gear'+(b.min?', at least '+L.RAR[b.min].name:'')}.</small></div><button class="btn p" data-ob="${k}">Open</button></div>`}).join('');
   const mats=Object.keys(P.mat).filter(k=>P.mat[k]>0).map(k=>{const m=L.matInfo[k];return `<div class="card">${ASC.gi?ASC.gi.mat(k,L.RAR[m.r].col,m.r):''}<div class="tx"><b style="color:${L.RAR[m.r].col}">${esc(m.name)} ×${P.mat[k]}</b><small>${m.price} coin each. Used to temper gear from the same monster.</small></div><div class="msb"><button class="btn" data-ms="${k}">Sell 1</button>${P.mat[k]>1?`<button class="btn" data-msa="${k}">Sell all</button>`:''}</div></div>`}).join('');
   const matN=Object.keys(P.mat).reduce((a,k)=>a+(P.mat[k]>0?P.mat[k]:0),0),matC=Object.keys(P.mat).reduce((a,k)=>a+(P.mat[k]>0?P.mat[k]*L.matInfo[k].price:0),0);
   P.cm=P.cm||{};P.lf=P.lf||{0:1};
@@ -116,13 +116,14 @@ function openCodex(){const L=ASC.loot,cx=P.codex||{},fd=P.found||{},bs=Object.ke
     b=>b.querySelector('[data-bk]').addEventListener('click',()=>openBag()));
 }
 /* opening a cache: items flip in one by one, rarest last */
-function openCache(k){const L=ASC.loot;if(!(P.box[k]>0))return;if(P.inv.length+L.BOX[k].n>INV_MAX){toast('Make room in your satchel first.');return}
-  P.box[k]--;bty('cache');const items=L.openBox(k,gearLv()).sort((a,b)=>a.r-b.r);items.forEach(x=>{P.inv.push(x);L.seen(P,x)});gearDirty();save();refreshHub();
+function openCache(k,pick){const L=ASC.loot;if(!L.BOX[k]||!(P.box[k]>0))return;if(L.BOX[k].pick&&!pick){umPick();return}if(P.inv.length+L.BOX[k].n>INV_MAX){toast('Make room in your satchel first.');return}
+  P.box[k]--;bty('cache');const tk=Object.keys(L.TAB),items=(pick?[L.makeItem(tk[Math.floor(Math.random()*tk.length)],null,6,gearLv(),null,'u_'+pick)]:L.openBox(k,gearLv())).sort((a,b)=>a.r-b.r);items.forEach(x=>{P.inv.push(x);L.seen(P,x)});gearDirty();save();refreshHub();
   const best=items[items.length-1].r;
-  sheet(L.BOX[k].name,`<div class="cache">${items.map((x,i)=>{const r=L.RAR[x.r];return `<div class="cflip" style="--c:${r.col};animation-delay:${.35+i*.55}s"><div class="cfh">${(ASC.gi?ASC.gi.tile(x,44):'')}<div><b style="color:${r.col}">${r.name}</b><span>${esc(L.name(x))}</span></div></div><small>${SLOTN[x.s]} · ${esc(L.statText(x))}${L.asText(x)?`<br><b style="color:#ffa63a">${esc(L.asText(x))}</b>`:''}${L.abText(x)?`<br><b style="color:#ff4f7b">${esc(L.abText(x))}</b>`:''}${L.lore(x)?`<br><i>${esc(L.lore(x))}</i>`:''}</small></div>`}).join('')}</div>
+  sheet(L.BOX[k].name,`<div class="cache">${items.map((x,i)=>{const r=L.RAR[x.r];return `<div class="cflip" style="--c:${r.col};animation-delay:${.35+i*.55}s"><div class="cfh">${(ASC.gi?ASC.gi.tile(x,44):'')}<div><b style="color:${r.col}">${r.name}</b><span>${esc(L.name(x))}</span></div></div><small>${SLOTN[x.s]} · ${esc(L.statText(x))}${L.asText(x)?`<br><b style="color:#ffa63a">${esc(L.asText(x))}</b>`:''}${L.abText(x)?`<br><b style="color:#ff4f7b">${esc(L.abText(x))}</b>`:''}${x.um?`<br><b style="color:${L.UMC}">${esc(L.umText(x))}</b>`:''}${L.lore(x)?`<br><i>${esc(L.lore(x))}</i>`:''}</small></div>`}).join('')}</div>
   <div class="bcol" style="flex-direction:row;margin-top:12px">${P.box[k]>0?`<button class="btn p" id="cAgain">Open another (${P.box[k]})</button>`:''}<button class="btn" id="cBack">Satchel</button></div>`,
   b=>{const a=b.querySelector('#cAgain');if(a)a.addEventListener('click',()=>openCache(k));b.querySelector('#cBack').addEventListener('click',()=>openBag())});
   au.sfx('chest');setTimeout(()=>au.sfx('open'),260);items.forEach((x,i)=>setTimeout(()=>au.sfx(x.r>=6?'dropU':x.r>=3&&i===items.length-1?(x.r>=4?'loot':'levelup'):'coin'),350+i*550));
+  if(best>=6)cxDrop(items[items.length-1]);
   if(best>=4)setTimeout(()=>toast(L.RAR[best].name+'.'),350+items.length*550)}
 $('mBag').addEventListener('click',()=>{au.sfx('ui');openBag()});
 function openNotebook(){

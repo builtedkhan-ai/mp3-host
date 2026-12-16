@@ -19,7 +19,7 @@ runs between 09 and 10). Keep the old order: code near the top runs first.
 | `05-knack-skills.js` | knack text `BKX`, knack pick/power (`kit*`), slash VFX, Ren's sword hands |
 | `06-loot-powers.js` | knack uniques (`gu*`), Unmeasured powers (`um*`), Loot 3.0 late uniques and sets (`xu*`), knack damage and drawing |
 | `07-reactions.js` | allies' barks and reactions to skills, watchers asking about moves |
-| `08-ranks-mark-adx-credits-savecode.js` | rank meter (`RKS`, `rm*`), NPC mark (`MK`, `mkAfter`), adaptive difficulty `ADX`, Sealed coffer `mythOffer`, credits `CRT`/`MUSCR`, save codes |
+| `08-ranks-mark-adx-credits-savecode.js` | rank meter (`RKS`, `rm*`), NPC mark (`MK`, `mkAfter`), adaptive difficulty `ADX`, Unmeasured test coffer `umOffer`/`umPick`, credits `CRT`/`MUSCR`, save codes |
 | `09-script-scenes-cine.js` | script compiler `compile`, scene player (`playScript`, dialogue, choices), measuring-stone cinematic (`cine*`) |
 | `10-growth-flows.js` | growth / new-skill reveal (`GR`, `startGrowth`), `startChapter`, `startJob`, `startPit` |
 | `11-battle-start-spawns-hits-kills.js` | battle state `B`, `startBattle`, waves and spawns, boss health `BHPX`, potions/skills, `hurt`, loot drops, `hitEnemy`, cinema hooks, `hitFeel`, `kill`, effects |

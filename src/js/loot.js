@@ -135,7 +135,8 @@
     lock: { name: 'Warden lockbox', col: '#5aa8ff', n: 3, luck: 1.8, min: 1, price: 600 },
     reliq: { name: 'Seam reliquary', col: '#ff9a3a', n: 3, luck: 2.4, min: 2 },
     gild: { name: 'Gilded coffer', col: '#ff4f7b', n: 2, odds: [0, 0, 0, 80, 17, 3], price: 4500 },
-    myth: { name: 'Sealed coffer', col: '#ff4f7b', n: 1, luck: 1, min: 5 }
+    // test coffer (Z, Dec 16): you pick which of the seven Unmeasured items comes out. Replaced the old Mythical test coffer.
+    umt: { name: 'Unmeasured coffer', col: '#9ef3ff', n: 1, luck: 1, min: 6, pick: 1 }
   };
   var AFFK = Object.keys(AFF);
   // monster type → its material + gear it can drop

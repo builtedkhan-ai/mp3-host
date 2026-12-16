@@ -11,7 +11,7 @@ $('tNew').addEventListener('click',()=>{au.init();au.on();au.sfx('select');
 $('tCont').addEventListener('click',()=>{au.init();au.on();au.sfx('select');P=load();if(!P){toTitle();return}if(!hk('cont',toHub))toHub()});
 
 /* ================= HUB ================= */
-function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.umT))setTimeout(umOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);setTimeout(()=>{try{memTrim()}catch(e){}},1200);hk('toHub',msg)}
+function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();if(msg)toast(msg);if(P&&!(P.flags&&P.flags.umT2))setTimeout(umOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);setTimeout(()=>{try{memTrim()}catch(e){}},1200);hk('toHub',msg)}
 function bagDot(){const b=$('mBag');if(b)b.classList.toggle('dot',!!(P&&P.newN))}
 function refreshHub(){bagDot();
   $('hRk').textContent=rmOff();rmBtn();
@@ -21,7 +21,7 @@ function refreshHub(){bagDot();
   $('hLv').textContent=P.lv;$('hHp').textContent=maxHp();$('hAtk').textContent=atk();$('hGold').textContent=P.gold;
   $('hXp').style.width=Math.min(100,P.xp/(P.lv>=MAXLV?rnNeed():need(P.lv))*100)+'%';$('hXp').classList.toggle('rn',P.lv>=MAXLV);
   {const n=P.sp+rnFree();$('spDot').innerHTML=n>0?'<span class="dot">'+n+'</span>':''}
-  {if(P.box&&P.box.myth>0){P.box.umt=(P.box.umt||0)+P.box.myth;delete P.box.myth}const om=$('mMyth');if(om)om.remove();let m=$('mUm');const want=!!(ASC.loot&&ASC.loot.BOX.umt)&&!(P.box&&P.box.umt>0);if(want&&!m){m=document.createElement('button');m.id='mUm';m.className='btn wide';m.style.cssText='border-color:#9ef3ff;color:#9ef3ff;font-weight:700';m.textContent=ADX.umT+' · '+ADX.umC;m.addEventListener('click',()=>{au.sfx('ui');umOffer(1)});$('mStory').before(m)}if(m)m.classList.toggle('hide',!want)}
+  {if(P.box&&P.box.myth>0){P.box.umt=(P.box.umt||0)+P.box.myth;delete P.box.myth}const om=$('mMyth');if(om)om.remove();let m=$('mUm');const want=!!(ASC.loot&&ASC.loot.BOX.umt)&&!(P.flags&&P.flags.umT2);if(want&&!m){m=document.createElement('button');m.id='mUm';m.className='btn wide';m.style.cssText='border-color:#9ef3ff;color:#9ef3ff;font-weight:700';m.textContent=ADX.umT+' · '+ADX.umC;m.addEventListener('click',()=>{au.sfx('ui');umOffer()});$('mStory').before(m)}if(m)m.classList.toggle('hide',!want)}
   const c=CHAP[P.ch];
   if(c){const cp=P.cp&&P.cp.ch===P.ch&&P.cp.pc>0;
     $('msT').textContent=(cp?'Continue · ':'')+'Chapter '+chLbl(c)+': '+c.title;

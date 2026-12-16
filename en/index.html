@@ -8443,6 +8443,12 @@ ART.p2Lit = LIT;
 <script>/* MEASURED - Part Two, more painted places (acts XXV-XXVIII: collegium, classroom, examhall, and any other new place those acts need).
    Same pattern as art-p2.js (ASC.art._ internals). Owned by the acts XXV-XXVIII writer. */
 </script>
+<script>/* MEASURED — the academy opening, painted places (lead writer): kagate, kaclass, kaboard, kayard, kapens.
+   Same pattern as art-p2.js (ASC.art._ internals). */
+</script>
+<script>/* MEASURED — the academy opening, painted places for chapters kb9-kb15 (second writer). Ids start with kb.
+   Same pattern as art-p2.js (ASC.art._ internals). */
+</script>
 <script>
 /* MEASURED — people renderer.
    Replaces the old big-head figures with properly proportioned, flat-shaded people (about six heads tall),
@@ -11358,6 +11364,18 @@ pits:[
 ]
 });})();
 
+</script>
+<script>/* MEASURED — the academy opening, part A (lead writer): Act I chapters ka2-ka8 (between c1 and c2), the academy cast
+   ka_* and bosses ka_b_*. Chapter order comes from `ord` (c1 = 1, ka2 = 1.2 ... ka8 = 1.8, then old c2). */
+(function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];
+A.parts.push({id:'ka',cast:{},bosses:{},chapters:[],jobs:[],pits:[]});
+})();
+</script>
+<script>/* MEASURED — the academy opening, part B (second writer): Act I chapters kb9-kb15 (ord 6.1-6.7, between c6 and c7),
+   cast kb_*, bosses kb_*. See /mnt/project-files/measured-academy/handoff.md. */
+(function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];
+A.parts.push({id:'kb',cast:{},bosses:{},chapters:[],jobs:[],pits:[]});
+})();
 </script>
 <script>
 /* MEASURED — story part a2: Act II "Below the Line" (c7–c12) and the start of Act III (c13–c14).
@@ -81452,7 +81470,17 @@ const PARTS=(ASC.parts||[]).slice().sort((a,b)=>String(a.id).localeCompare(Strin
 const CAST=Object.assign({},CORE.cast);const BOSS={};const CHAP=[];const JOBS=[];const PITS=[];
 for(const pt of PARTS){try{Object.assign(CAST,pt.cast||{});Object.assign(BOSS,pt.bosses||{});(pt.chapters||[]).forEach(c=>CHAP.push(c));(pt.jobs||[]).forEach(j=>{j._part=pt.id;JOBS.push(j)});(pt.pits||[]).forEach(p=>{p._part=pt.id;PITS.push(p)})}catch(e){console.warn('part',e)}}
 const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
-CHAP.sort((a,b)=>chNum(a)-chNum(b));
+/* Dec 16 academy opening: new chapters (ids ka*, kb*) sit between the old ones; a chapter may set `ord` to say where.
+   Old rules and old saves count only the old chapters (ids c1..c200): LG(i) = how many old chapters come before index i.
+   Players see chapter numbers by position inside their part (chLbl): Part One 1-114, Part Two starts again at 1. */
+const ordOf=c=>c&&c.ord!=null?+c.ord:chNum(c);
+CHAP.sort((a,b)=>ordOf(a)-ordOf(b));
+const LGA=[];{let n=0;for(let i=0;i<=CHAP.length;i++){LGA.push(n);if(i<CHAP.length&&/^c\d+$/.test(CHAP[i].id))n++}}
+const LG=i=>LGA[Math.max(0,Math.min(LGA.length-1,i|0))];
+const P2I=(()=>{const i=CHAP.findIndex(c=>c.id==='c101');return i<0?CHAP.length:i})();
+const chLbl=c=>{const i=CHAP.indexOf(c);return i<0?chNum(c):i>=P2I?i-P2I+1:i+1};
+/* label of old chapter n (c<n>) as players now see it */
+const lgLbl=n=>{const c=CHAP.find(x=>x.id==='c'+n);return c?chLbl(c):n};
 for(const x of (ASC.extra||[])){try{const c=CHAP.find(c=>c.id===x.ch);if(!c||!Array.isArray(c.steps))continue;const st=c.steps;
   const body=[{push:1}].concat(x.steps,[{pop:1}]);let i;
   if(x.after==='end'){i=st.length;while(i>0&&Array.isArray(st[i-1])&&st[i-1][0]==='log')i--}
@@ -81512,14 +81540,20 @@ SET.smooth=false;SET.light=true;let LOWFX=0;const qTop=()=>QMAX,lowFx=()=>0;
 let P=null;
 /* world hooks: js/world.js (crew, chapter stars, rematches, journal, town, feats, Ren's lines, street events) */
 const HK=ASC.hk=ASC.hk||{};function hk(n,a,b,c){const f=HK[n];if(typeof f==='function')try{return f(a,b,c)}catch(e){console.warn('hk',n,e)}}
-function fresh(name){return{v:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null}}
+function fresh(name){return{v:2,chv:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null}}
 /* tidy a save: bad numbers, negative counts, broken or doubled items (a doubled item id is how dupes happen) */
-function cleanSave(p){const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
+/* saves from before the academy opening (no chv): P.ch counted old chapters only. Mid Act I (c1 done, c2-c6 not all
+   done) starts again at the first academy chapter; later saves land right after the last old chapter they finished. */
+function migCh(p){if(p.chv===2)return;const ix=id=>CHAP.findIndex(x=>x.id===id);if(ix('ka2')<0)return;p.chv=2;const k=p.ch|0;if(k<=0)return;
+  if(k<=5){p.ch=ix('c1')+1;p.cp=null;return}
+  const a=ix('c'+k);if(a<0)return;p.ch=a+1;
+  if(p.cp){if(p.cp.ch===k&&ix('c'+(k+1))===p.ch)p.cp.ch=p.ch;else p.cp=null}}
+function cleanSave(p){migCh(p);const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
   p.gold=Math.floor(n(p.gold,0,1e9));p.xp=n(p.xp,0,1e12);p.lv=Math.floor(n(p.lv,1,MAXLV));p.tier=Math.floor(n(p.tier,0,99));p.ch=Math.floor(n(p.ch,0,9999));p.dust=Math.floor(n(p.dust,0,1e9));p.sp=Math.floor(n(p.sp,0,999));p.pot=Math.floor(n(p.pot,0,POT_MAX));p.nas=Math.floor(n(p.nas,0,NAS_MAX));
   for(const o of ['box','cm','mat']){const m=p[o];if(!m||typeof m!=='object'||Array.isArray(m)){p[o]={};continue}for(const k in m)m[k]=Math.floor(n(m[k],0,1e6))}
   const seen=new Set();p.inv=(Array.isArray(p.inv)?p.inv:[]).filter(x=>{if(!x||typeof x!=='object'||typeof x.u!=='string'||seen.has(x.u)||!Array.isArray(x.af))return false;seen.add(x.u);x.r=Math.floor(n(x.r,0,5));x.lv=Math.floor(n(x.lv,1,999));x.t=Math.floor(n(x.t,0,10));return true});
   if(!p.eq||typeof p.eq!=='object')p.eq={};for(const k in p.eq)if(!seen.has(p.eq[k]))delete p.eq[k];return p}
-function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
+function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s,s.chv?{}:{chv:0}));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
 function save(){if(TR)return;if(P){P.at=Date.now();store.set(SKEY,P);pushCloud()}}
 /* cloud save: the phone's own storage can be wiped (app updates, iOS clean-ups), so each save is also kept
    in the player's private slot on the artifact's server. On start, whichever copy is newer wins. */
@@ -81547,7 +81581,7 @@ window.addEventListener('pagehide',()=>{if(P){cloudT=0;save()}});
 const need=lv=>{const b=40+lv*30+lv*lv*4;return lv<50?b:Math.round(b*(1+(lv-50)*.015))};
 const MAXLV=100;
 /* story chapters past 36 need a higher level, rising to 100 near chapter 98 */
-const chReq=c=>{const i=CHAP.indexOf(c),r=(c&&c.req)||1;return i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
+const chReq=c=>{const i=LG(CHAP.indexOf(c)),r=(c&&c.req)||1;return /^c\d+$/.test(c&&c.id)&&i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
 let GBc=null,GBp=null;const NOG={atk:0,hp:0,crit:0,cdr:0,gold:0,xp:0,regen:0,boss:0};
 const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):Object.assign({},NOG);rnApply(GBc);return GBc};
 function gearDirty(){GBc=null}
@@ -81560,7 +81594,7 @@ const skLv=id=>P.sk[id]||1;
    Nobody loses levels: a save that is already ahead just gains very little until the story catches up. */
 const XP_FIGHT=.13;let XPL=0;
 function xpGoal(){const i=(P.ch|0)+1;return i<CHAP.length?chReq(CHAP[i]):MAXLV}
-function rnGoal(){return Math.max(0,Math.floor(((P.ch|0)+2-100)*.8))+2}
+function rnGoal(){return Math.max(0,Math.floor((LG(P.ch)+2-100)*.8))+2}
 const xpGap=g=>g<=-4?1.7:g<=-2?1.35:g<0?1.1:g===0?.4:g===1?.2:.06;
 function gainXP(n){const ups=[];let raw=Math.max(0,+n||0),got=0,r=0;
   /* the brake is checked again after every level (or Renown) gained, so one huge payout can't jump past the story */
@@ -81632,13 +81666,13 @@ function refreshHub(){bagDot();
   {let m=$('mMyth');const want=!(P.flags&&P.flags.mythT)&&!!(ASC.loot&&ASC.loot.BOX.myth);if(want&&!m){m=document.createElement('button');m.id='mMyth';m.className='btn wide';m.style.cssText='border-color:#ff4f7b;color:#ff4f7b;font-weight:700';m.textContent=ADX.mythT+' · '+ADX.mythC;m.addEventListener('click',()=>{au.sfx('ui');mythOffer()});$('mStory').before(m)}if(m)m.classList.toggle('hide',!want)}
   const c=CHAP[P.ch];
   if(c){const cp=P.cp&&P.cp.ch===P.ch&&P.cp.pc>0;
-    $('msT').textContent=(cp?'Continue · ':'')+'Chapter '+chNum(c)+': '+c.title;
+    $('msT').textContent=(cp?'Continue · ':'')+'Chapter '+chLbl(c)+': '+c.title;
     $('msS').textContent=chOK(c)?(cp?'Picks up where you left off.':(c.blurb||'')):chLockTxt(c)+'. Take work from the job board.'}
   else{$('msT').textContent=CHAP.length?'The end, for now':'No story loaded';$('msS').textContent='Replay chapters, take jobs, or fight in the Pit.'}
   hk('hub');
 }
 const minChForPart={a1:0,a2:6,a3:14,a5:28};
-const jobOpen=j=>P.ch>=(minChForPart[j._part]||0);
+const jobOpen=j=>LG(P.ch)>=(minChForPart[j._part]||0);
 const pitMinCh=p=>p.minCh!=null?p.minCh:({p1:6,p2:8,p3:20}[p.id]!=null?{p1:6,p2:8,p3:20}[p.id]:6);
 $('mStory').addEventListener('click',()=>{au.sfx('ui');
   const c=CHAP[P.ch];
@@ -81649,19 +81683,19 @@ function openChapters(){
   let lastAct=0;
   const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&!chOK(c));
     const head=c.act&&c.act!==lastAct?`<div class="sec">${esc(ACTS[c.act]||('Act '+c.act))}</div>`:'';lastAct=c.act||lastAct;
-    return p2PartHead(i)+head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chNum(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
+    return p2PartHead(i)+head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chLbl(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
   sheet('Chapters',(hk('chHead')||'')+(rows||'<p>No story found.</p>'),b=>{b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startChapter(+x.dataset.c,true)}));hk('chBind',b)});
 }
 $('mJobs').addEventListener('click',()=>{au.sfx('ui');
   const list=JOBS.filter(jobOpen);
   sheet('Job board',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Odile pins work up by the door. Repeatable. The pay is what it is.</p>`+(adR()>=1.4?`<p style="color:var(--dim);margin:0 0 10px">${ADX.board}</p>`:'')+(list.map(j=>{const lock=jobLock(j),n=P.jd[j.id]||0;const giver=j.giver&&CAST[j.giver]?CAST[j.giver].name:'';
     return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?lock:esc(fillN(j.desc||j.blurb||''))}<br>${(j.reward&&j.reward.gold)||0} coin · ${(j.reward&&j.reward.xp)||0} XP</small></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}).join('')||'<p>Nothing on the board yet.</p>')+
-    (P.ch<14?'<p style="color:var(--dim);font-size:14px;font-style:italic">More work goes up as the story moves on.</p>':''),
+    (LG(P.ch)<14?'<p style="color:var(--dim);font-size:14px;font-style:italic">More work goes up as the story moves on.</p>':''),
   b=>b.querySelectorAll('[data-j]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startJob(JOBS.find(j=>j.id===x.dataset.j))})));
 });
 $('mPit').addEventListener('click',()=>{au.sfx('ui');
-  if(P.ch<6){sheet('The Pit','<p style="font-style:italic;color:var(--dim)">Wex keeps mentioning a place under the old tannery. You haven\'t gone. Yet.</p>');return}
-  sheet('The Pit',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Under the old tannery. Masks on, no papers, no witnesses that matter. You can fight properly here.</p>`+PITS.map((t,i)=>{const lock=P.ch<pitMinCh(t)||P.lv<(t.req||1),wins=P.pw[t.id]||0;return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${lock?(P.ch<pitMinCh(t)?'Not yet.':'Needs level '+t.req):esc(fillN(t.blurb||''))}<br>${(t.rounds||[]).length} bouts · Entry ${t.entry||0} · Purse ${(t.prize&&t.prize.gold)||0}</small></div>${lock?'':`<button class="btn g" data-t="${i}" ${P.gold<(t.entry||0)?'disabled':''}>Enter</button>`}</div>`}).join('')+(()=>{if(P.ch<8||P.lv<10)return '';const t=weeklyTally(),wins=P.pw[t.id]||0;return `<div class="card" style="border-color:#ffd27a"><div class="tx"><b style="color:#ffd27a">${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${esc(t.blurb)}<br>${t.rounds.map(r=>esc(fillN(BOSS[r.boss].name))).join(' · ')}</small></div><button class="btn p" id="wkGo">${esc(DT.tEnter)}</button></div>`})()||'<p>No cards tonight.</p>',
+  if(LG(P.ch)<6){sheet('The Pit','<p style="font-style:italic;color:var(--dim)">Wex keeps mentioning a place under the old tannery. You haven\'t gone. Yet.</p>');return}
+  sheet('The Pit',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Under the old tannery. Masks on, no papers, no witnesses that matter. You can fight properly here.</p>`+PITS.map((t,i)=>{const lock=LG(P.ch)<pitMinCh(t)||P.lv<(t.req||1),wins=P.pw[t.id]||0;return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${lock?(LG(P.ch)<pitMinCh(t)?'Not yet.':'Needs level '+t.req):esc(fillN(t.blurb||''))}<br>${(t.rounds||[]).length} bouts · Entry ${t.entry||0} · Purse ${(t.prize&&t.prize.gold)||0}</small></div>${lock?'':`<button class="btn g" data-t="${i}" ${P.gold<(t.entry||0)?'disabled':''}>Enter</button>`}</div>`}).join('')+(()=>{if(LG(P.ch)<8||P.lv<10)return '';const t=weeklyTally(),wins=P.pw[t.id]||0;return `<div class="card" style="border-color:#ffd27a"><div class="tx"><b style="color:#ffd27a">${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${esc(t.blurb)}<br>${t.rounds.map(r=>esc(fillN(BOSS[r.boss].name))).join(' · ')}</small></div><button class="btn p" id="wkGo">${esc(DT.tEnter)}</button></div>`})()||'<p>No cards tonight.</p>',
   b=>{b.querySelectorAll('[data-t]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startPit(+x.dataset.t)}));const wb=b.querySelector('#wkGo');if(wb)wb.addEventListener('click',()=>{closeSheet();const t=weeklyTally();playScript(t.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(t,0)})})});
 });
 function shopHtml(){
@@ -81688,7 +81722,7 @@ function openShop(){sheet('Market',shopHtml(),b=>b.querySelectorAll('[data-k]').
   au.sfx('coin');save();refreshHub();const sc=$('shB').scrollTop;openShop();$('shB').scrollTop=sc;
 })))}
 /* gear stall: new stock every day and every chapter. Up to rare, one featured slot that is sometimes epic. */
-const gearLv=()=>Math.max(1,P.tier+Math.floor(P.ch/4));
+const gearLv=()=>Math.max(1,P.tier+Math.floor(LG(P.ch)/4));
 function stall(){const d=Math.floor(Date.now()/864e5),key=d+'-'+P.ch,od=P.stall?parseInt(P.stall.key,10)||0:0;if(!P.stall||(P.stall.key!==key&&(d>od||P.stall.ch!==P.ch)))P.stall={key,ch:P.ch,items:ASC.loot.shopStock(gearLv())};return P.stall}
 const restockCost=()=>60+gearLv()*40;
 const boxPrice=k=>{const L=ASC.loot;return Math.max(Math.round(L.BOX[k].price*(1+P.tier*.35)),Math.ceil(L.boxValue(k,gearLv())*1.3/10)*10)};
@@ -82593,7 +82627,7 @@ function dynSay(ab,force){if(!B||B.ended||!DYN[ab])return false;B.bk=B.bk||{};co
 function bkSkill(big){if(!B)return;B.bk=B.bk||{};B.bk.sk=B.t;B.bk.sk0=B.kills;if(big)setTimeout(()=>bkSay('big'),600)}
 function bkKill(){if(!B||!B.bk||B.bk.sk==null)return;if(B.t-B.bk.sk<1.3&&B.kills-B.bk.sk0>=4){B.bk.sk=null;bkSay('big')}}
 function bkLoot(x){if(!B)return;if(x.r>=4){P.flags=P.flags||{};const best=P.flags.bkLoot;if(!best||x.r>best.r)P.flags.bkLoot={r:x.r,n:ASC.loot.name(x)};B.bk=B.bk||{};const who=bkWho();if(who&&BKX.f[who].loot&&!(B.bk.loot&&B.t-B.bk.loot<10)){B.bk.loot=B.t;B.bk.last=B.t;setTimeout(()=>bark(who,bkPick(BKX.f[who].loot)),900)}}}
-function bkHub(){if(mode!=='hub'||!P||!P.flags||!P.flags.bkLoot)return;const L=P.flags.bkLoot;delete P.flags.bkLoot;save();const k=L.r>=5?'myth':'leg',pool=['pia','odile','maren'];if(P.ch>=2)pool.push('wex','wex');const who=bkPick(pool.filter(w=>BKX.h[w]&&BKX.h[w][k]));if(who)bark(who,bkPick(BKX.h[who][k]))}
+function bkHub(){if(mode!=='hub'||!P||!P.flags||!P.flags.bkLoot)return;const L=P.flags.bkLoot;delete P.flags.bkLoot;save();const k=L.r>=5?'myth':'leg',pool=['pia','odile','maren'];if(LG(P.ch)>=2)pool.push('wex','wex');const who=bkPick(pool.filter(w=>BKX.h[w]&&BKX.h[w][k]));if(who)bark(who,bkPick(BKX.h[who][k]))}
 /*BKXEND*/
 /*RM*/const RKS=['E','D','C','B','A','S'],RKD=['Slight','Moderate','Considerable','Severe','Exceptional','Unclassified'];
 function rkScore(){return (P.lv||1)+Math.min(20,(P.rn||0)/2)}
@@ -82671,7 +82705,7 @@ function mkAsk(k,w,nm){sheet(nm+' asks',`<p style="margin:0 0 10px;color:var(--d
    b=>b.querySelectorAll('[data-mq]').forEach(x=>x.addEventListener('click',()=>{const a=MKQA[k][+x.dataset.mq][0];closeSheet();au.sfx('ui');
      P.flags.mkN=P.flags.mkN||{};(P.flags.mkN[k]=P.flags.mkN[k]||[]).push(w);P.flags['mkq_'+w]=a;
      if(!P.knows.includes(w))P.knows.push(w);save();setTimeout(()=>bark(w,MKQR[w][a]),250)})))}
-function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||P.ch>=2)&&(w!=='bran'||P.ch>=1))}
+function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||LG(P.ch)>=2)&&(w!=='bran'||LG(P.ch)>=1))}
 function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit,left=mkLeft(k);if(!left.length){save();return}
   const w=left[Math.floor(Math.random()*left.length)],nm=w==='maren'?'Mom':fillN(CAST[w].name);
   if(mkKnows(w)&&MKQ[k]&&MKQ[k][w]){mkAsk(k,w,nm);return}
@@ -82699,7 +82733,7 @@ function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.
   if(won&&(B.ad.pw||1)>=1.3&&hpf>.35)d=Math.min(.35,Math.max(d,0)+.08);
   P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,2.2);P.adp.n++;
   let who=null,kind=d>=.12?'fast':d<0?'slow':null;
-  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(P.ch>=2&&pool.wex)c.push('wex')}
+  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(LG(P.ch)>=2&&pool.wex)c.push('wex')}
     if(c.length)who=c[Math.floor(Math.random()*c.length)]}
   return{d,r:P.adp.r,kind,line:who?ADX[kind][who].replace('{t}',fmtT(B.t)):''}}
 function mythOffer(){if(mode!=='hub'||!P||(P.flags&&P.flags.mythT))return;if(!$('sheet').classList.contains('hide'))return;const L=ASC.loot;if(!L||!L.BOX.myth)return;
@@ -83137,12 +83171,12 @@ function startChapter(i,resume){
   const cur=i===P.ch;const cp=cur&&resume&&P.cp&&P.cp.ch===i?P.cp:null;hk('chStart',i,cur,!!cp);
   const prev=CHAP[i-1];
   if(!cp&&c.act&&(!prev||prev.act!==c.act)&&ASC.cx&&!ASC.cx.off&&!ASC.cx.busy()){const nm=String(ACTS[c.act]||'Act '+c.act).split(' · '),fb=(c.steps||[]).find(s=>s&&!Array.isArray(s)&&s.bg);
-    au.music('story');ASC.cx.act({n:c.act,num:nm[0].replace(/^Act\s*/,''),name:nm[1]||'',bg:fb?fb.bg:'room',sub:'Chapter '+chNum(c),replay:!cur},()=>startChapter2(i,c,cur,cp));return}
+    au.music('story');ASC.cx.act({n:c.act,num:nm[0].replace(/^Act\s*/,''),name:nm[1]||'',bg:fb?fb.bg:'room',sub:'Chapter '+chLbl(c),replay:!cur},()=>startChapter2(i,c,cur,cp));return}
   startChapter2(i,c,cur,cp);
 }
 function startChapter2(i,c,cur,cp){
   playScript(c.steps,{kind:'story',chap:i,start:cp?cp.pc:0,bg:cp?cp.bg:'room',L:cp?cp.L:null,R:cp?cp.R:null,music:cp&&cp.music||'story',done:()=>{
-    const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chNum(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
+    const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chLbl(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
   if(cur&&!cp){P.cp={ch:i,pc:0,bg:'room',L:null,R:null};save()}
 }
 function sceneBattle(cfg){
@@ -84429,7 +84463,7 @@ const D_AREAS=['sewer','mine','city','swamp','hall','tower','rift'];
 const D_POOL=[['slime','bat','spider','goblin'],['bat','spider','wolf','goblin','archer'],['wolf','goblin','archer','wraith','golem','spider'],['wraith','knight','mage','golem','spider','ogre'],['wraith','knight','mage','drake','ogre','golem','archer']];
 const dTier=f=>1.4+.42*f;
 function dState(){P.dp=P.dp||{best:0,runs:0};return P.dp}
-const dOpen=()=>P.ch>=4||P.lv>=8;
+const dOpen=()=>LG(P.ch)>=4||P.lv>=8;
 function dBosses(f){const ids=Object.keys(BOSS);const a=f<=10?'a1_':f<=25?'a2_':'a3_';const l=ids.filter(k=>k.startsWith(a)&&!/_b$/.test(k));return l.length?l:ids}
 function dMakeMods(keys){const m={keys,hp:1,dmg:1,spd:1,count:1,eliteP:0,r:0};for(const k of keys){const d=DMODS[k];for(const x in d){if(x==='r'||x==='good')continue;if(typeof d[x]==='number'&&['hp','dmg','spd','count','patk','taken','goldM'].includes(x))m[x]=(m[x]||1)*d[x];else m[x]=(m[x]||0)+d[x]}m.r+=d.r}return m}
 function dOptions(f){
@@ -84661,7 +84695,7 @@ $('mBty').addEventListener('click',()=>{au.sfx('ui');openBounties()});
    01 ACTS, 02 chapter/job lock text, 09 the gift step, 14 drawing style props in depth order, 17 Renown cap/cost, 18 debug. */
 
 /* ---------- 1. Renown gates ---------- */
-const P2_FIRST=100; // CHAP index of chapter 101
+const P2_FIRST=P2I; // CHAP index of chapter 101 (c101); old rules count 100 old chapters before it
 const p2ChN=c=>chNum(c)||(CHAP.indexOf(c)+1);
 /* Renown a Part Two chapter needs: c101 0, c102 1 ... c150 40, c200 80 */
 function chRn(c){const n=p2ChN(c);return n>100?Math.floor((n-100)*.8):0}
@@ -84672,7 +84706,7 @@ const P2PART=/^a(1[6-9]|2[0-7])$/;
 function jobP2(j){return !!(j&&(j.p2||P2PART.test(j._part||'')||/^j_a(1[6-9]|2[0-7])(_|$)/.test(j.id||'')))}
 function jobLock(j){if(jobP2(j)){const a=[];if(P.lv<MAXLV)a.push('Needs level '+MAXLV);if((P.rn||0)<(j.req||0))a.push('Needs Renown '+j.req);return a.join(' · ')}
   return P.lv<(j.req||1)?'Needs level '+j.req:''}
-for(let i=16;i<=27;i++)minChForPart['a'+i]=P2_FIRST;
+for(let i=16;i<=27;i++)minChForPart['a'+i]=100;
 JOBS.sort((a,b)=>(jobP2(a)-jobP2(b))||((a.req||0)-(b.req||0)));
 /* Renown points per track: 50 in Part One, 100 once chapter 101 is reached */
 function rnMaxT(){return P&&P.ch>=P2_FIRST?100:50}
@@ -84685,7 +84719,7 @@ startChapter=(function(o){return function(i,resume){const c=CHAP[i];p2CxPatch();
   const cur=P&&i===P.ch,cp=cur&&resume&&P.cp&&P.cp.ch===i;
   if(c&&P&&i===P2_FIRST&&i<=P.ch&&!cp&&!p2CardBusy&&ASC.cx&&!ASC.cx.off&&!ASC.cx.busy()){
     const fb=(c.steps||[]).find(s=>s&&!Array.isArray(s)&&s.bg);p2CardBusy=1;au.music('story');
-    ASC.cx.act({n:'p2',label:'PART',num:'II',name:'Balance Owing',bg:fb?fb.bg:'harbourdusk',sub:'Chapters 101 to 200',replay:!cur},()=>{
+    ASC.cx.act({n:'p2',label:'PART',num:'II',name:'Balance Owing',bg:fb?fb.bg:'harbourdusk',sub:'Chapters 1 to 100',replay:!cur},()=>{
       p2CardBusy=0;const X=ASC.cx,ob=X.busy;X.busy=()=>false;try{o(i,resume)}finally{X.busy=ob}});return}
   return o(i,resume)}})(startChapter);
 /* a row above the first chapter of each part in the chapter list */
@@ -85259,6 +85293,8 @@ atmosDraw=(function(o){return function(k,top){o(k,top);if(top!==1||!B||!B.q)retu
   g.restore()}})(atmosDraw);
 /* PART TWO: battle-area tables for the places in art-p2b.js (acts XXV-XXVIII). Same pattern as 17c-part2-areas.js:
    Object.assign(AREA_DECOR,{...}); Object.assign(DARK,{...}); Object.assign(ATM,{...}); etc. Owned by the acts XXV-XXVIII writer. */
+/* the academy opening (lead): battle-area tables for the places in art-academy.js. Same pattern as 17c-part2-areas.js. */
+/* the academy opening (second writer): battle-area tables for the places in art-academy-b.js. Same pattern as 17c. */
 /* ================= TRAILER =================
    A cinematic cut from real gameplay: a throwaway copy of the save, an autopilot, captions and letterbox.
    Nothing is saved while it runs; the real save is put back when it ends. */
@@ -85377,7 +85413,7 @@ let tgFr=0;function loop(now){tgFr++;
 padSize();
 toTitle();
 requestAnimationFrame(loop);
-ASC.eng={portImg,buzz,xpLast:()=>XPL,get SET(){return SET},bodyIcon,get P(){return P},get B(){return B},get SC(){return SC},get mode(){return mode},get T(){return T},CHAP,JOBS,CAST,BOSS,EN,ACTS,art,au,sheet,closeSheet,toast,esc,fillN,fmtT,chNum,startBattle,toHub,save,refreshHub,gainXP,bark,hitEnemy,ring,puff,fxT,addNum,banner,atk,maxHp,gearLv,lookOf,drawStill,hexA,POT_MAX,NAS_MAX,AW,AH,isOpen:()=>!$('sheet').classList.contains('hide')};hk('ready');
+ASC.eng={portImg,buzz,xpLast:()=>XPL,get SET(){return SET},bodyIcon,get P(){return P},get B(){return B},get SC(){return SC},get mode(){return mode},get T(){return T},CHAP,JOBS,CAST,BOSS,EN,ACTS,art,au,sheet,closeSheet,toast,esc,fillN,fmtT,chNum,chLbl,lgLbl,LG,get P2I(){return P2I},startBattle,toHub,save,refreshHub,gainXP,bark,hitEnemy,ring,puff,fxT,addNum,banner,atk,maxHp,gearLv,lookOf,drawStill,hexA,POT_MAX,NAS_MAX,AW,AH,isOpen:()=>!$('sheet').classList.contains('hide')};hk('ready');
 ASC.dbg={memTrim,fresh,startGrowth,openBag,get P(){return P},camK:()=>camK(),spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
   next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}else if(mode==='cine'&&CN)cineEnd()},trueRank,rmRun,rmSheet,rmOpen,cine:k=>{startCine(CINE[k]||k,()=>setMode('hub'))},cn:()=>CN&&{t:CN.t,ready:CN.ready}};
 Object.assign(ASC.dbg,p2Dbg());
@@ -86007,7 +86043,7 @@ function payStars(){const w=WD(),P=E.P,out=[];const due=Math.floor(starTotal()/S
 HK.chStart=(i,cur,resumed)=>{const w=WD();if(!w)return;if(!resumed||!w.run||w.run.i!==i)w.run={i,pot:0,g3:0}};
 HK.chDone=(i,cur)=>{const w=WD();if(!w)return '';const r=w.run&&w.run.i===i?w.run:null;w.run=null;
   const m=1|(r&&r.pot===0?2:0)|(r&&r.g3?4:0),id=CH[i].id,old=w.cs[id]||0;w.cs[id]=old|m;
-  if(cur){stat('chDone');if(E.P.ch>=2&&Math.random()<(townHas('notice')?1:.6))w.ev.pend=1}
+  if(cur){stat('chDone');if(E.LG(E.P.ch)>=2&&Math.random()<(townHas('notice')?1:.6))w.ev.pend=1}
   const gain=starN(w.cs[id])-starN(old),pz=payStars();
   if(pz.length)setTimeout(()=>E.toast('Star prize: '+pz.join(', ')+'. Open your satchel.',4200),5200);
   checkFeats();
@@ -86147,9 +86183,9 @@ const FEATS=[
   ['lv75','Past the paper','Reach level 75.','Past the Paper',()=>E.P.lv>=75],
   ['lv100','Measured in full','Reach level 100.','Measured in Full',()=>E.P.lv>=100],
   ['rn10','Known by name','Reach Renown 10.','Known by Name',()=>(E.P.rn||0)>=10],
-  ['ch6','Rent paid','Finish Act I.','Rent Payer',()=>E.P.ch>=6],
-  ['ch24','Measured','Finish Act IV.','Measured',()=>E.P.ch>=24],
-  ['ch36','Present','Finish chapter 36.','Present',()=>E.P.ch>=36],
+  ['ch6','Rent paid','Finish Act I.','Rent Payer',()=>E.LG(E.P.ch)>=6&&(E.CHAP[E.P.ch]||{}).act!==1],
+  ['ch24','Measured','Finish Act IV.','Measured',()=>E.LG(E.P.ch)>=24],
+  ['ch36','Present','Finish chapter '+E.lgLbl(36)+'.','Present',()=>E.LG(E.P.ch)>=36],
   ['s10','Show-off','Get 10 chapter stars.','Show-off',()=>starTotal()>=10],
   ['s50','Perfectionist','Get 50 chapter stars.','Perfectionist',()=>starTotal()>=50],
   ['r1','Grudge','Win a boss rematch.','Grudge Holder',w=>w.st.rmWin>=1],
@@ -86177,8 +86213,8 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
       return `<div class="wd-beast ${n?'':'lock'}"><canvas data-bc="${k}" width="120" height="96"></canvas><b>${n?esc(b[0]):'???'}</b><small>${n?esc(b[1]):'Not seen yet.'}</small><em>${n} down · ${'★'.repeat(m)}${'☆'.repeat(3-m)}</em></div>`}).join('')+'</div>'}
   else if(jTab==='bosses'){const ids=Object.keys(E.BOSS),seen=ids.filter(k=>w.bss[k]>0);
     h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+(b.lives?` · Beaten ×${n}`:` · Slain`+(n>1?` · Fought ×${n}`:''))+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
-  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.P.ch>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
-  else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.P.ch>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+(x[0]+1)+'.'}</small></div></div>`}).join('')}
+  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.LG(E.P.ch)>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
+  else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.LG(E.P.ch)>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+E.lgLbl(x[0]+1)+'.'}</small></div></div>`}).join('')}
   else{const n=FEATS.filter(f=>w.ach[f[0]]).length;
     h+=`<p class="wd-dim">${n}/${FEATS.length} feats. Each one gives a title. Wear one and it shows under your name.</p>`+(w.wt?`<button class="btn wide" data-wt="">Take off title "${esc(w.wt)}"</button>`:'')+FEATS.map(f=>{const ok=!!w.ach[f[0]];return `<div class="card ${ok?'':'lock'}"><div class="tx"><b>${esc(f[1])}</b><small>${esc(f[2])}<br>Title: "${esc(f[3])}"</small></div>${ok?`<button class="btn ${w.wt===f[3]?'g':''}" data-wt="${esc(f[3])}">${w.wt===f[3]?'Wearing':'Wear'}</button>`:''}</div>`}).join('')}
   return h}
@@ -86202,10 +86238,10 @@ const TOWN=[
   {k:'watch',ch:15,n:'Breakwater post',d:'The wall crew sends a plain cache every day.',g:'cache'},
   {k:'hall',ch:20,n:'Row meeting hall',d:'The Row looks out for you. +5% XP and coin from fights.'},
   {k:'bridge',ch:25,n:'Tenpenny market',d:'A Warden lockbox every third day.',g:'lock'}];
-const townBuilt=()=>TOWN.filter(s=>E.P.ch>=s.ch);
-const townHas=k=>{const s=TOWN.find(x=>x.k===k);return !!(s&&E.P&&E.P.ch>=s.ch)};
+const townBuilt=()=>TOWN.filter(s=>E.LG(E.P.ch)>=s.ch);
+const townHas=k=>{const s=TOWN.find(x=>x.k===k);return !!(s&&E.P&&E.LG(E.P.ch)>=s.ch)};
 function giftList(){const P=E.P,w=WD(),out=[];for(const s of townBuilt()){switch(s.g){
-  case 'coin':out.push(['coin',40+12*P.ch]);break;case 'xp':out.push(['xp',25+P.lv*6]);break;
+  case 'coin':out.push(['coin',40+12*E.LG(P.ch)]);break;case 'xp':out.push(['xp',25+P.lv*6]);break;
   case 'pot':if(P.pot<E.POT_MAX)out.push(['pot',1]);break;case 'nas':if((P.nas||0)<E.NAS_MAX)out.push(['nas',1]);break;
   case 'bond':if(crewNow())out.push(['bond',1]);break;case 'cache':out.push(['plain',1]);break;case 'lock':if(DAY()%3===0)out.push(['lock',1]);break}}return out}
 function giftText(g){return g.map(([k,n])=>({coin:n+' coin',xp:'+'+n+' XP',pot:'+1 tonic',nas:'+1 naswar',bond:'+1 bond with '+castName(crewNow()||'bran'),plain:'Plain cache',lock:'Warden lockbox'})[k]).join(' · ')}
@@ -86215,7 +86251,7 @@ function collect(){const P=E.P,w=WD();if(!giftReady(w))return;const gl=giftList(
 function openTown(){const w=WD(),built=townBuilt(),ready=giftReady(w);
   E.sheet('Lantern Row',`<p class="wd-dim">Your street. It grows as the story goes on. ${built.length}/${TOWN.length} spots open.</p>`+
     (ready?`<button class="btn p wide" id="wdCol" style="width:100%;margin-bottom:10px">Collect today's gifts<small>${esc(giftText(giftList()))}</small></button>`:`<p class="note">Gifts collected. Come back tomorrow.</p>`)+
-    TOWN.map(s=>{const on=E.P.ch>=s.ch;return `<div class="card ${on?'':'lock'}"><div class="tx"><b>${on?esc(s.n):'???'}</b><small>${on?esc(s.d):'Opens after chapter '+s.ch+'.'}</small></div>${on?'<span class="tagp">Open</span>':''}</div>`}).join(''),
+    TOWN.map(s=>{const on=E.LG(E.P.ch)>=s.ch;return `<div class="card ${on?'':'lock'}"><div class="tx"><b>${on?esc(s.n):'???'}</b><small>${on?esc(s.d):'Opens after chapter '+E.lgLbl(s.ch)+'.'}</small></div>${on?'<span class="tagp">Open</span>':''}</div>`}).join(''),
     el=>{const b=el.querySelector('#wdCol');if(b)b.addEventListener('click',()=>{collect();openTown()})})}
 function townPerk(){let xp=0,gold=0;if(townHas('lamps'))xp+=.05;if(townHas('stall'))gold+=.05;if(townHas('hall')){xp+=.05;gold+=.05}return {xp,gold}}
 
@@ -86282,7 +86318,7 @@ const FIGHTS={
   toll:{name:'Bridge toll',area:'city',w:[[['goblin',6]],[['knight',2],['archer',3]]],gold:1.8,tip:'They wanted ten coins. Make it expensive.'},
   crack:{name:'Cellar seam',area:'seam',w:[[['slime',6],['bat',5]],[['spider',5],['wraith',2]]],gold:2,box:'plain',tip:'Close it before it gets bigger.'},
   drain:{name:'Under Canal Street',area:'sewer',w:[[['slime',8]],[['spider',6],['bat',6]],[['golem',1],['slime',6]]],gold:2.6,tip:'Clear the drain. Then everyone can go home.'}};
-function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=P.ch&&(e.need!=='crew'||crewNow())&&w.ev.seen.indexOf(e.id)<0);
+function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=E.LG(P.ch)&&(e.need!=='crew'||crewNow())&&w.ev.seen.indexOf(e.id)<0);
   if(!pool.length){w.ev.seen=[];return evPick()}return rnd(pool)}
 function evGive(r,note){const P=E.P,w=WD(),t=curTier(),out=[];
   if(r.gold){const v=r.gold>0&&r.gold<5?Math.round(r.gold*60*t):r.gold;P.gold=Math.max(0,P.gold+v);out.push((v>0?'+':'')+v+' coin')}
@@ -86424,7 +86460,7 @@ function gone(id){const c=GONE[id];if(!c)return false;const i=E.CHAP.findIndex(x
 const HOME=[['pia','Your sister'],['maren','Your mom'],['odile','The landlady'],['wex','Runs the stall']];
 function name(id){if(id==='maren')return 'Mom';try{return Wd().castName(id)}catch(e){return E.fillN((E.CAST[id]||{}).name||id)}}
 function crewList(){const W=Wd();if(!W||!W.CREW)return [];return Object.keys(W.CREW).filter(id=>E.CAST[id]&&W.crewOpen(id)&&!gone(id))}
-function homeList(){const P=E.P;return HOME.filter(([id])=>E.CAST[id]&&!gone(id)&&(id!=='wex'||P.ch>=2))}
+function homeList(){const P=E.P;return HOME.filter(([id])=>E.CAST[id]&&!gone(id)&&(id!=='wex'||E.LG(P.ch)>=2))}
 function thanks(it){const Lo=L();const coin=Math.max(1,Math.round(Lo.sell(it)*.25)),dust=it.r>=3?Math.max(1,Math.round(Lo.salvage(it)*.25)):0;return {coin,dust}}
 function thanksTxt(t){return t.coin+' coin'+(t.dust?' + '+t.dust+' Seam dust':'')}
 
@@ -86963,7 +86999,8 @@ const KOFF='measured.recapOff';
 function botOff(){try{if(ASC.cx&&ASC.cx.off)return true;if(/[?&]cx=off\b/.test(location.search))return true;if(localStorage.getItem('measured.cxoff')==='1')return true}catch(e){}return false}
 function userOff(){try{return localStorage.getItem(KOFF)==='1'}catch(e){return false}}
 function setUserOff(v){try{if(v)localStorage.setItem(KOFF,'1');else localStorage.removeItem(KOFF)}catch(e){}}
-const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
+const chNum=c=>{const e=E();return e&&e.chLbl?e.chLbl(c):parseInt(String(c&&c.id).replace(/\D/g,''),10)||0};
+const p2i=()=>{const e=E();return e&&e.P2I!=null?e.P2I:100};
 function firstBg(c){let bg=null;(function walk(st){for(const s of st||[]){if(bg)return;if(s&&!Array.isArray(s)&&typeof s==='object'){if(s.bg){bg=s.bg;return}if(s.then)walk(s.then)}}})(c&&c.steps);return bg||'title'}
 function actParts(n){const a=(E().ACTS||[])[n]||'';const p=a.split(' · ');return{num:(p[0]||'').replace(/^Act\s*/,''),name:p[1]||''}}
 
@@ -87006,13 +87043,13 @@ function html(s){const{P,C,done,mid,next,act}=s;let out='';
     for(let i=first;i<done;i++){const c=C[i],t=CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
       out+=`<li class="rcCh${i===done-1?' rcNew':''}"><div class="rcCt"><b>Chapter ${chNum(c)}</b>${esc(fill(c.title))}</div><p>${esc(fill(t||c.blurb||''))}</p>${nb?`<div class="rcNb">${esc(fill(nb))}</div>`:''}</li>`}
     out+='</ol>'}
-  if(next&&!mid&&chNum(next)===101)out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 101, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;
+  if(next&&!mid&&C.indexOf(next)===p2i())out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 1, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;
   else if(next){out+=`<div class="rcSec">${mid?'You stopped in the middle of':'Up next'}</div><div class="rcNext"><div class="rcCt"><b>Chapter ${chNum(next)}</b>${esc(fill(next.title))}</div><p>${esc(fill(mid?'Pick it up from where you left off.':(next.blurb||'')))}</p></div>`}
-  else if(C.length>100)out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is done</div><p>Part Three is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
+  else if(C.length>p2i())out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is done</div><p>Part Three is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   else out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part One</b>is done</div><p>Part Two is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   return out}
-/* parts are 100 chapters each: Part One is 1-100, Part Two is 101-200 */
-function head(s){const ap=actParts(s.act),n=s.next?chNum(s.next):s.C.length,two=n>100,tot=two?s.C.length:Math.min(100,s.C.length),k=n;
+/* Part One is everything before c101 (114 chapters), Part Two counts again from 1 */
+function head(s){const ap=actParts(s.act),pi=p2i(),two=s.done>=pi&&s.C.length>pi,tot=two?s.C.length-pi:Math.min(pi,s.C.length),k=s.next?chNum(s.next):tot;
   return `<div class="rcStamp">The story so far</div><div class="rcA">Act</div><div class="rcN">${esc(ap.num)}</div><div class="rcRule"><i></i></div><div class="rcName">${esc(ap.name)}</div><div class="rcSub">${two?'Part Two':'Part One'} · ${s.next?'Chapter '+k+' of '+tot:'All '+tot+' chapters done'}</div>`}
 
 /* show(go, opts): go runs when the player taps Carry on. Returns false if there is nothing to show. */

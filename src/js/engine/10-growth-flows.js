@@ -157,12 +157,12 @@ function startChapter(i,resume){
   const cur=i===P.ch;const cp=cur&&resume&&P.cp&&P.cp.ch===i?P.cp:null;hk('chStart',i,cur,!!cp);
   const prev=CHAP[i-1];
   if(!cp&&c.act&&(!prev||prev.act!==c.act)&&ASC.cx&&!ASC.cx.off&&!ASC.cx.busy()){const nm=String(ACTS[c.act]||'Act '+c.act).split(' · '),fb=(c.steps||[]).find(s=>s&&!Array.isArray(s)&&s.bg);
-    au.music('story');ASC.cx.act({n:c.act,num:nm[0].replace(/^Act\s*/,''),name:nm[1]||'',bg:fb?fb.bg:'room',sub:'Chapter '+chNum(c),replay:!cur},()=>startChapter2(i,c,cur,cp));return}
+    au.music('story');ASC.cx.act({n:c.act,num:nm[0].replace(/^Act\s*/,''),name:nm[1]||'',bg:fb?fb.bg:'room',sub:'Chapter '+chLbl(c),replay:!cur},()=>startChapter2(i,c,cur,cp));return}
   startChapter2(i,c,cur,cp);
 }
 function startChapter2(i,c,cur,cp){
   playScript(c.steps,{kind:'story',chap:i,start:cp?cp.pc:0,bg:cp?cp.bg:'room',L:cp?cp.L:null,R:cp?cp.R:null,music:cp&&cp.music||'story',done:()=>{
-    const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chNum(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
+    const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chLbl(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
   if(cur&&!cp){P.cp={ch:i,pc:0,bg:'room',L:null,R:null};save()}
 }
 function sceneBattle(cfg){

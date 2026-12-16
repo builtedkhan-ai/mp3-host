@@ -11,7 +11,7 @@
    01 ACTS, 02 chapter/job lock text, 09 the gift step, 14 drawing style props in depth order, 17 Renown cap/cost, 18 debug. */
 
 /* ---------- 1. Renown gates ---------- */
-const P2_FIRST=100; // CHAP index of chapter 101
+const P2_FIRST=P2I; // CHAP index of chapter 101 (c101); old rules count 100 old chapters before it
 const p2ChN=c=>chNum(c)||(CHAP.indexOf(c)+1);
 /* Renown a Part Two chapter needs: c101 0, c102 1 ... c150 40, c200 80 */
 function chRn(c){const n=p2ChN(c);return n>100?Math.floor((n-100)*.8):0}
@@ -22,7 +22,7 @@ const P2PART=/^a(1[6-9]|2[0-7])$/;
 function jobP2(j){return !!(j&&(j.p2||P2PART.test(j._part||'')||/^j_a(1[6-9]|2[0-7])(_|$)/.test(j.id||'')))}
 function jobLock(j){if(jobP2(j)){const a=[];if(P.lv<MAXLV)a.push('Needs level '+MAXLV);if((P.rn||0)<(j.req||0))a.push('Needs Renown '+j.req);return a.join(' · ')}
   return P.lv<(j.req||1)?'Needs level '+j.req:''}
-for(let i=16;i<=27;i++)minChForPart['a'+i]=P2_FIRST;
+for(let i=16;i<=27;i++)minChForPart['a'+i]=100;
 JOBS.sort((a,b)=>(jobP2(a)-jobP2(b))||((a.req||0)-(b.req||0)));
 /* Renown points per track: 50 in Part One, 100 once chapter 101 is reached */
 function rnMaxT(){return P&&P.ch>=P2_FIRST?100:50}
@@ -35,7 +35,7 @@ startChapter=(function(o){return function(i,resume){const c=CHAP[i];p2CxPatch();
   const cur=P&&i===P.ch,cp=cur&&resume&&P.cp&&P.cp.ch===i;
   if(c&&P&&i===P2_FIRST&&i<=P.ch&&!cp&&!p2CardBusy&&ASC.cx&&!ASC.cx.off&&!ASC.cx.busy()){
     const fb=(c.steps||[]).find(s=>s&&!Array.isArray(s)&&s.bg);p2CardBusy=1;au.music('story');
-    ASC.cx.act({n:'p2',label:'PART',num:'II',name:'Balance Owing',bg:fb?fb.bg:'harbourdusk',sub:'Chapters 101 to 200',replay:!cur},()=>{
+    ASC.cx.act({n:'p2',label:'PART',num:'II',name:'Balance Owing',bg:fb?fb.bg:'harbourdusk',sub:'Chapters 1 to 100',replay:!cur},()=>{
       p2CardBusy=0;const X=ASC.cx,ob=X.busy;X.busy=()=>false;try{o(i,resume)}finally{X.busy=ob}});return}
   return o(i,resume)}})(startChapter);
 /* a row above the first chapter of each part in the chapter list */

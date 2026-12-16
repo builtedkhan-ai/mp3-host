@@ -74,7 +74,7 @@ function mkAsk(k,w,nm){sheet(nm+' asks',`<p style="margin:0 0 10px;color:var(--d
    b=>b.querySelectorAll('[data-mq]').forEach(x=>x.addEventListener('click',()=>{const a=MKQA[k][+x.dataset.mq][0];closeSheet();au.sfx('ui');
      P.flags.mkN=P.flags.mkN||{};(P.flags.mkN[k]=P.flags.mkN[k]||[]).push(w);P.flags['mkq_'+w]=a;
      if(!P.knows.includes(w))P.knows.push(w);save();setTimeout(()=>bark(w,MKQR[w][a]),250)})))}
-function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||P.ch>=2)&&(w!=='bran'||P.ch>=1))}
+function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||LG(P.ch)>=2)&&(w!=='bran'||LG(P.ch)>=1))}
 function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit,left=mkLeft(k);if(!left.length){save();return}
   const w=left[Math.floor(Math.random()*left.length)],nm=w==='maren'?'Mom':fillN(CAST[w].name);
   if(mkKnows(w)&&MKQ[k]&&MKQ[k][w]){mkAsk(k,w,nm);return}
@@ -102,7 +102,7 @@ function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.
   if(won&&(B.ad.pw||1)>=1.3&&hpf>.35)d=Math.min(.35,Math.max(d,0)+.08);
   P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,2.2);P.adp.n++;
   let who=null,kind=d>=.12?'fast':d<0?'slow':null;
-  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(P.ch>=2&&pool.wex)c.push('wex')}
+  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(LG(P.ch)>=2&&pool.wex)c.push('wex')}
     if(c.length)who=c[Math.floor(Math.random()*c.length)]}
   return{d,r:P.adp.r,kind,line:who?ADX[kind][who].replace('{t}',fmtT(B.t)):''}}
 function mythOffer(){if(mode!=='hub'||!P||(P.flags&&P.flags.mythT))return;if(!$('sheet').classList.contains('hide'))return;const L=ASC.loot;if(!L||!L.BOX.myth)return;

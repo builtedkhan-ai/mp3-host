@@ -196,7 +196,8 @@ const KOFF='measured.recapOff';
 function botOff(){try{if(ASC.cx&&ASC.cx.off)return true;if(/[?&]cx=off\b/.test(location.search))return true;if(localStorage.getItem('measured.cxoff')==='1')return true}catch(e){}return false}
 function userOff(){try{return localStorage.getItem(KOFF)==='1'}catch(e){return false}}
 function setUserOff(v){try{if(v)localStorage.setItem(KOFF,'1');else localStorage.removeItem(KOFF)}catch(e){}}
-const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
+const chNum=c=>{const e=E();return e&&e.chLbl?e.chLbl(c):parseInt(String(c&&c.id).replace(/\D/g,''),10)||0};
+const p2i=()=>{const e=E();return e&&e.P2I!=null?e.P2I:100};
 function firstBg(c){let bg=null;(function walk(st){for(const s of st||[]){if(bg)return;if(s&&!Array.isArray(s)&&typeof s==='object'){if(s.bg){bg=s.bg;return}if(s.then)walk(s.then)}}})(c&&c.steps);return bg||'title'}
 function actParts(n){const a=(E().ACTS||[])[n]||'';const p=a.split(' · ');return{num:(p[0]||'').replace(/^Act\s*/,''),name:p[1]||''}}
 
@@ -239,13 +240,13 @@ function html(s){const{P,C,done,mid,next,act}=s;let out='';
     for(let i=first;i<done;i++){const c=C[i],t=CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
       out+=`<li class="rcCh${i===done-1?' rcNew':''}"><div class="rcCt"><b>Chapter ${chNum(c)}</b>${esc(fill(c.title))}</div><p>${esc(fill(t||c.blurb||''))}</p>${nb?`<div class="rcNb">${esc(fill(nb))}</div>`:''}</li>`}
     out+='</ol>'}
-  if(next&&!mid&&chNum(next)===101)out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 101, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;
+  if(next&&!mid&&C.indexOf(next)===p2i())out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 1, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;
   else if(next){out+=`<div class="rcSec">${mid?'You stopped in the middle of':'Up next'}</div><div class="rcNext"><div class="rcCt"><b>Chapter ${chNum(next)}</b>${esc(fill(next.title))}</div><p>${esc(fill(mid?'Pick it up from where you left off.':(next.blurb||'')))}</p></div>`}
-  else if(C.length>100)out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is done</div><p>Part Three is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
+  else if(C.length>p2i())out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is done</div><p>Part Three is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   else out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part One</b>is done</div><p>Part Two is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   return out}
-/* parts are 100 chapters each: Part One is 1-100, Part Two is 101-200 */
-function head(s){const ap=actParts(s.act),n=s.next?chNum(s.next):s.C.length,two=n>100,tot=two?s.C.length:Math.min(100,s.C.length),k=n;
+/* Part One is everything before c101 (114 chapters), Part Two counts again from 1 */
+function head(s){const ap=actParts(s.act),pi=p2i(),two=s.done>=pi&&s.C.length>pi,tot=two?s.C.length-pi:Math.min(pi,s.C.length),k=s.next?chNum(s.next):tot;
   return `<div class="rcStamp">The story so far</div><div class="rcA">Act</div><div class="rcN">${esc(ap.num)}</div><div class="rcRule"><i></i></div><div class="rcName">${esc(ap.name)}</div><div class="rcSub">${two?'Part Two':'Part One'} · ${s.next?'Chapter '+k+' of '+tot:'All '+tot+' chapters done'}</div>`}
 
 /* show(go, opts): go runs when the player taps Carry on. Returns false if there is nothing to show. */

@@ -28,7 +28,17 @@ const PARTS=(ASC.parts||[]).slice().sort((a,b)=>String(a.id).localeCompare(Strin
 const CAST=Object.assign({},CORE.cast);const BOSS={};const CHAP=[];const JOBS=[];const PITS=[];
 for(const pt of PARTS){try{Object.assign(CAST,pt.cast||{});Object.assign(BOSS,pt.bosses||{});(pt.chapters||[]).forEach(c=>CHAP.push(c));(pt.jobs||[]).forEach(j=>{j._part=pt.id;JOBS.push(j)});(pt.pits||[]).forEach(p=>{p._part=pt.id;PITS.push(p)})}catch(e){console.warn('part',e)}}
 const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
-CHAP.sort((a,b)=>chNum(a)-chNum(b));
+/* Dec 16 academy opening: new chapters (ids ka*, kb*) sit between the old ones; a chapter may set `ord` to say where.
+   Old rules and old saves count only the old chapters (ids c1..c200): LG(i) = how many old chapters come before index i.
+   Players see chapter numbers by position inside their part (chLbl): Part One 1-114, Part Two starts again at 1. */
+const ordOf=c=>c&&c.ord!=null?+c.ord:chNum(c);
+CHAP.sort((a,b)=>ordOf(a)-ordOf(b));
+const LGA=[];{let n=0;for(let i=0;i<=CHAP.length;i++){LGA.push(n);if(i<CHAP.length&&/^c\d+$/.test(CHAP[i].id))n++}}
+const LG=i=>LGA[Math.max(0,Math.min(LGA.length-1,i|0))];
+const P2I=(()=>{const i=CHAP.findIndex(c=>c.id==='c101');return i<0?CHAP.length:i})();
+const chLbl=c=>{const i=CHAP.indexOf(c);return i<0?chNum(c):i>=P2I?i-P2I+1:i+1};
+/* label of old chapter n (c<n>) as players now see it */
+const lgLbl=n=>{const c=CHAP.find(x=>x.id==='c'+n);return c?chLbl(c):n};
 for(const x of (ASC.extra||[])){try{const c=CHAP.find(c=>c.id===x.ch);if(!c||!Array.isArray(c.steps))continue;const st=c.steps;
   const body=[{push:1}].concat(x.steps,[{pop:1}]);let i;
   if(x.after==='end'){i=st.length;while(i>0&&Array.isArray(st[i-1])&&st[i-1][0]==='log')i--}
@@ -88,14 +98,20 @@ SET.smooth=false;SET.light=true;let LOWFX=0;const qTop=()=>QMAX,lowFx=()=>0;
 let P=null;
 /* world hooks: js/world.js (crew, chapter stars, rematches, journal, town, feats, Ren's lines, street events) */
 const HK=ASC.hk=ASC.hk||{};function hk(n,a,b,c){const f=HK[n];if(typeof f==='function')try{return f(a,b,c)}catch(e){console.warn('hk',n,e)}}
-function fresh(name){return{v:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null}}
+function fresh(name){return{v:2,chv:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null}}
 /* tidy a save: bad numbers, negative counts, broken or doubled items (a doubled item id is how dupes happen) */
-function cleanSave(p){const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
+/* saves from before the academy opening (no chv): P.ch counted old chapters only. Mid Act I (c1 done, c2-c6 not all
+   done) starts again at the first academy chapter; later saves land right after the last old chapter they finished. */
+function migCh(p){if(p.chv===2)return;const ix=id=>CHAP.findIndex(x=>x.id===id);if(ix('ka2')<0)return;p.chv=2;const k=p.ch|0;if(k<=0)return;
+  if(k<=5){p.ch=ix('c1')+1;p.cp=null;return}
+  const a=ix('c'+k);if(a<0)return;p.ch=a+1;
+  if(p.cp){if(p.cp.ch===k&&ix('c'+(k+1))===p.ch)p.cp.ch=p.ch;else p.cp=null}}
+function cleanSave(p){migCh(p);const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
   p.gold=Math.floor(n(p.gold,0,1e9));p.xp=n(p.xp,0,1e12);p.lv=Math.floor(n(p.lv,1,MAXLV));p.tier=Math.floor(n(p.tier,0,99));p.ch=Math.floor(n(p.ch,0,9999));p.dust=Math.floor(n(p.dust,0,1e9));p.sp=Math.floor(n(p.sp,0,999));p.pot=Math.floor(n(p.pot,0,POT_MAX));p.nas=Math.floor(n(p.nas,0,NAS_MAX));
   for(const o of ['box','cm','mat']){const m=p[o];if(!m||typeof m!=='object'||Array.isArray(m)){p[o]={};continue}for(const k in m)m[k]=Math.floor(n(m[k],0,1e6))}
   const seen=new Set();p.inv=(Array.isArray(p.inv)?p.inv:[]).filter(x=>{if(!x||typeof x!=='object'||typeof x.u!=='string'||seen.has(x.u)||!Array.isArray(x.af))return false;seen.add(x.u);x.r=Math.floor(n(x.r,0,5));x.lv=Math.floor(n(x.lv,1,999));x.t=Math.floor(n(x.t,0,10));return true});
   if(!p.eq||typeof p.eq!=='object')p.eq={};for(const k in p.eq)if(!seen.has(p.eq[k]))delete p.eq[k];return p}
-function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
+function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s,s.chv?{}:{chv:0}));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
 function save(){if(TR)return;if(P){P.at=Date.now();store.set(SKEY,P);pushCloud()}}
 /* cloud save: the phone's own storage can be wiped (app updates, iOS clean-ups), so each save is also kept
    in the player's private slot on the artifact's server. On start, whichever copy is newer wins. */
@@ -123,7 +139,7 @@ window.addEventListener('pagehide',()=>{if(P){cloudT=0;save()}});
 const need=lv=>{const b=40+lv*30+lv*lv*4;return lv<50?b:Math.round(b*(1+(lv-50)*.015))};
 const MAXLV=100;
 /* story chapters past 36 need a higher level, rising to 100 near chapter 98 */
-const chReq=c=>{const i=CHAP.indexOf(c),r=(c&&c.req)||1;return i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
+const chReq=c=>{const i=LG(CHAP.indexOf(c)),r=(c&&c.req)||1;return /^c\d+$/.test(c&&c.id)&&i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
 let GBc=null,GBp=null;const NOG={atk:0,hp:0,crit:0,cdr:0,gold:0,xp:0,regen:0,boss:0};
 const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):Object.assign({},NOG);rnApply(GBc);return GBc};
 function gearDirty(){GBc=null}
@@ -136,7 +152,7 @@ const skLv=id=>P.sk[id]||1;
    Nobody loses levels: a save that is already ahead just gains very little until the story catches up. */
 const XP_FIGHT=.13;let XPL=0;
 function xpGoal(){const i=(P.ch|0)+1;return i<CHAP.length?chReq(CHAP[i]):MAXLV}
-function rnGoal(){return Math.max(0,Math.floor(((P.ch|0)+2-100)*.8))+2}
+function rnGoal(){return Math.max(0,Math.floor((LG(P.ch)+2-100)*.8))+2}
 const xpGap=g=>g<=-4?1.7:g<=-2?1.35:g<0?1.1:g===0?.4:g===1?.2:.06;
 function gainXP(n){const ups=[];let raw=Math.max(0,+n||0),got=0,r=0;
   /* the brake is checked again after every level (or Renown) gained, so one huge payout can't jump past the story */

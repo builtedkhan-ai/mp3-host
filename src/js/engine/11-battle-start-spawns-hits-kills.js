@@ -114,7 +114,7 @@ function spawn(type,tier,x,y,delay,forceElite){
   const e={type,d,x,y,vx:0,vy:0,hp:d.hp*m.hp*(elite?2.6:1),max:0,dmg:d.dmg*m.dmg*(elite?1.3:1),spd:d.spd,r:d.r*(elite?1.25:1),s:d.s*(elite?1.25:1),xp:d.xp*m.xp*(elite?3:1),gold:d.gold*m.gold*(elite?3:1),
     st:'move',t:rnd(.2,1),cd:rnd(1,2.5),ph:rnd(0,6),face:1,flash:0,spawnT:delay||0,elite,alpha:1,tier,stun:0};
   if(elite){eliteAff(e,eliteAffN(tier));e.hp*=1.25*(1+.35*(e.aff.length-1))} // champions with more powers are tougher (2026-12-15: they died in 1-3s)
-  if(B.prot&&Math.random()<(brutal()?.45:.3))e.tg=B.prot;
+  if(B.prot&&Math.random()<(brutal()?(P.ch>=P2I?BRK.p2t:.45):.3))e.tg=B.prot;
   if(DM()){e.hp*=dmv('hp',1);e.dmg*=dmv('dmg',1);e.spd*=dmv('spd',1)}
   e.born=B.t+(delay||0);if(adOn()){const r=adMul(),C=chal();e.hp*=r*C.hp;e.dmg*=(1+(r-1)*.6)*C.dmg*(C.c===2?1-(1-BRK.lm)*brL():1);e.xp*=C.rw;e.gold*=C.rw;e.fl=(Math.random()<.5?-1:1)*rnd(.5,1.1);if(B.ad.spread)e.brace=1}
   e.max=e.hp;B.en.push(e);try{cbFor(e)}catch(_){}return e;

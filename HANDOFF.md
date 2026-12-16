@@ -283,7 +283,7 @@ No plot here on purpose (Z: no spoilers). Writers' story bible: project file `me
 - Story Gifts lock once chosen (Z's rule). The engine ignores a second gift from the same pair; choice notes end "This choice is permanent."
 - Only Part Two enemy types in Part Two fights (pruner, keeper, ledgerling, rooteel, frostthing, unlit, rootspawn, whitemarine, petalguard).
 - Chapter indexes: Part Two starts at `E.P2I` (the academy opening moved it). Playtest/balance tools take 0-based indexes, so c101 is P2I (114 now), c200 is P2I+99.
-- Brutal: Part Two bosses tuned per boss (`hp`/`dmg` in each story file's `bosses`) to about 20% bot wins overall; biggest hit stays 45% (`BRK.cap`).
+- Brutal: Part Two bosses tuned per boss (`hp`/`dmg` in each story file's `bosses`): bot wins about 21% overall (28/136), biggest hit 45% (`BRK.cap`). Part Two escorts on Brutal use `BRK.p2` (escort damage x), `BRK.p2c` (per-hit cap x) and `BRK.p2t` (share of foes that go for the escort); bot wins about 42% (was 82%). More damage stops helping past this; getting escorts to 20% needs wave changes per fight.
 - Checks used: `tools/playtest/play.js` por + lan over every Part Two chapter; reuse check against Part One (8-word runs); words 1,350-1,700 per chapter.
 - Part Three: school life is meant to be a big strand (Z, Dec 16). Part Two ends with Ren's school place open.
 

@@ -67,3 +67,13 @@ Fight bodies for six of them (`p2_tamsin`, `p2_mercer`, `p2_crane`, `p2_ulla`, `
 
 ## Academy opening (Dec 16, 2026): five more faces
 `ka_kestrel`, `ka_coyle`, `ka_thorne`, `ka_haddow`, `ka_langley`, made the same way as the Part Two faces (MakeHuman CC0 mesh, Blender render, painted in code). Specs are at the end of `p2/specs.py`; looks follow the `cast` block of `src/js/story/academy-a.js`. Nothing outside is used beyond the sources listed above.
+
+## Academy faces repainted (Dec 16, 2026): public-domain oil paintings
+Z found the five MakeHuman academy faces looked like clay dolls. They were replaced with real oil portraits from the National Gallery of Art, Washington, open access (released CC0, so free for a published game; credited anyway). Chosen from the NGA open data (github.com/NationalGalleryOfArt/opendata, `objects.csv` + `published_images.csv`, open-access paintings searched by their written descriptions), images taken from the NGA IIIF server (`api.nga.gov/iiif/<uuid>/...`).
+- ka_kestrel <- Thomas Eakins, *Annie C. Lochrey Husson*, c. 1905 (object 43674)
+- ka_coyle <- Thomas Eakins, *Rear Admiral George W. Melville*, 1905 (object 72164)
+- ka_thorne <- Pieter Claesz Soutman, *A Young Man Holding a Staff*, 1640 (object 151105)
+- ka_haddow <- Anthony van Dyck, *Head of a Young Man*, c. 1617/1618 (object 42394)
+- ka_langley <- Giuseppe Ghislandi, *Portrait of a Young Man*, after 1720 (object 243)
+
+`nga/` holds the scripts: `cut.py` (background colour model), `mask2.py` with `poly.json` (hand-traced outline per painting; hair edges decided by colour against the background), `final.py` (drop stray flecks, calm worn paint low on the van Dyck coat, mild grade like `remake.py`, square crop with the head near the top like Part 1, 576px). Not mirrored. The old MakeHuman specs for these five stay in `p2/specs.py` but are no longer used.

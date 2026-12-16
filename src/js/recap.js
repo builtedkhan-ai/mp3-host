@@ -25,7 +25,8 @@ const ACT={
 13:"The siege. The Saltmere dead stood up out of the wall and held on. Penhallow held the falling gate until the street was empty, and let go. Pia flashed THE ROW IS FREE all night, and the iron crews turned on their own fleet. Truce. But Orrel was never on the ships.",
 14:"Orrel Weighed {N} and took almost everything: one slow mote, like the first day. So {N} started over, sewers and quarry and all. New rule: show everyone. When the Deep hit the wall, the whole city gave {N} a spark, and {N} beat the stolen light on Orrel's black ship.",
 15:"Back to Calder. Forty thousand people on Iron Row each gave {N} a spark. Down to the opened Deep, where Dad broke his leg and stayed as a lamp. {N} used Undertow, the very first trick, with forty thousand sparks, and pulled the stolen light out of Orrel. Then the dying Deep poured into {N}.",
-16:"Holding the whole Deep, like the sea in a cup. The Hollow came up every shaft. At midnight both shores gave one spark each, on purpose. At the bottom, the Empty Scale. {N} broke it, gave everything back, and kept one spark. Two years later, a white ship came asking for {N}."
+16:"Holding the whole Deep, like the sea in a cup. The Hollow came up every shaft. At midnight both shores gave one spark each, on purpose. At the bottom, the Empty Scale. {N} broke it, gave everything back, and kept one spark. Two years later, a white ship came asking for {N}.",
+17:"A white ship came. Tamsin Hale of the Assessors read {N} as a Door and handed the city a bill: one tenth of all its light every year, or be written off. The sea started rising, the Deep sent up a calf, Grell gave the Assessors the Giving Table book, and the city asked for an Audit. {N} lost Trial One to Mercer without even noticing he'd let go.",
 };
 const CH={
 c1:"{N} got measured at sixteen: E-minus, the lowest rank there is. One slow little shot that stings like a wasp. The only job going was the sewers, forty coins a night, and the rent was already late.",
@@ -127,7 +128,15 @@ c96:"The Hollow came up all forty shafts at once. Corin can't hold a sword, so h
 c97:"Orrel was born on Iron Row, weighed tin at six, then weighed again as gold and taken up the steps. She wanted no child to be weighed wrong ever again. It was the same mistake, only bigger.",
 c98:"Dad's idea: light goes faster than boats. Lamp to lamp across the whole sea: 'Midnight. One spark. If you want to.' At midnight both shores gave at once. {N} isn't the cup. {N} is the door.",
 c99:"{N} fell to the bottom of the Deep on a tide of sparks, and Seren jumped too. The Hollow became a scale with both pans empty. {N} broke it, gave everything back, and kept one spark. It laughed.",
-c100:"Two years later. Lamps on the wall, and Dad lights them twice. Pia got measured and won't say what it says. Then a white ship: the Assessors. 'We'll be back to check your work.' They're asking for {N}."
+c100:"Two years later. Lamps on the wall, and Dad lights them twice. Pia got measured and won't say what it says. Then a white ship: the Assessors. 'We'll be back to check your work.' They're asking for {N}.",
+c101:"Tamsin Hale, an Assessor envoy, read {N} with her white weight: 'Door.' Her bill said BREACH OF HARVEST. BALANCE OWING. Daws threw a stone, the Pruners' hooks answered, and the steps ran red. Then she asked where {N}'s sister was.",
+c102:"The bill: a tenth of all light every year, or the Saltgate is written off, a blank on their map. Teo found they had counted Saltmere's dead too. The harbour wall grew glowing roots, and Hanne's marks showed the sea up a hand's width since spring.",
+c103:"A calf of the Deep, big as a church, swam up the canal, and the Pruners pinned it with hooks until it was too scared to listen. {N} dropped the lock gate and cut it in half. Tamsin: 'That's the first. You made it grow.'",
+c104:"Orrel taught {N} their ways: they never lie, never hurry, and you walk into a hook, not away. Six grey hoods doing a 'survey' on Canal Street died in the gutter. Their card named the laundry's upstairs window. They came for Pia.",
+c105:"White chalk tallies appeared under every lamp on the wall, while a pale-eyed Keeper held each flame still. {N}, Isolde and Mosse caught the chalkers at night and kept the gate lamp clean. Teo found the marks matched the Giving Table book exactly.",
+c106:"Grell had given the Assessors two years of the Giving Table book, sincerely: same for everyone, no heroes who sail off. The city's own old ledgers stood up and counted, and {N} burned the Ledger to ash. Tamsin named Grell Warden of the North Ledger.",
+c107:"Varga found the small print: an Audit, three trials in thirty days, asked in person on the Assessors' deck. {N} walked the deck under the hooks and asked, and met Mercer. Dad said his spark had really been a sliver, and wouldn't say from where.",
+c108:"Trial One: hold a white weight and fight Mercer with the other hand. {N} fought hard, but the weight rolled away with his first spark, and Mercer held his the whole time. Trial One went to the Assessors. 'Next time, bring someone to hold the door.'",
 };
 
 /* ---------- helpers ---------- */

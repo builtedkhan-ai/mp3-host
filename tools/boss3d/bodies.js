@@ -4030,3 +4030,155 @@ DEF.e_kadrill = {
   }
 };
 } /* end of academy opening block */
+
+// ===== academy b (second writer): kb_gristle, kb_brassback, kb_drowneel. Only the academy b job edits between these lines. =====
+/* ---- academy b ---- */
+{ /* academy b helpers live in this block so they can't clash with other groups */
+const kbSwg = p => { const hit = p >= 0.99 ? 1 : 0, up = hit ? 0 : Math.min(1, 0.45 + p * 1.65); return { k: hit ? 1.3 : -0.6 * up, up, hit }; };
+/* one overlapping shell plate: a squashed, lumpy half-dome */
+const kbPlate = (par, mat, at, rx, ry, rz, rot, seed) => add(par, lump(G.sph(1, 18, 10), 0.06, 3, seed), mat, at, rot || [0, 0, 0], [rx, ry, rz]);
+
+/* ---------------- Old Gristle: a bone-louse grown huge under the Pens. Eight grey shell plates, oar-long white legs,
+   a mouth that opens sideways (two hooked mandibles), feelers. ---------------- */
+DEF.kb_gristle = {
+  h: 88, R: 2.55, cy: 0.55,
+  build(r) {
+    const shell = m('#8c867a', { kind: 'stone', rough: 0.6, seed: 901 }), shellD = m('#5e584e', { kind: 'stone', rough: 0.7, seed: 902 }), soft = m('#d8d0c0', { kind: 'flesh', rough: 0.55, seed: 903 }),
+      leg = m('#ece6d8', { kind: 'flesh', rough: 0.5, seed: 904 }), dk = m('#1c1812', { rough: 0.6 }), eye = glowM('#ffe8a0');
+    const body = grp(r, [0, 0.42, 0]), segs = [];
+    /* eight segments front (+z) to back; each a pale underbelly and an overlapping plate on top */
+    for (let i = 0; i < 8; i++) { const f = i / 7, w = 0.52 + Math.sin(f * PI) * 0.22 - f * 0.12, sg = grp(i ? segs[i - 1] : body, i ? [0, 0, -0.3] : [0, 0, 0.9]);
+      add(sg, G.sph(1, 14, 8), soft, [0, -0.1, 0], [0, 0, 0], [w * 0.92, 0.2, 0.22]);
+      kbPlate(sg, i % 2 ? shell : shellD, [0, 0.06, -0.02], w, 0.3 - f * 0.08, 0.24, [0.12, 0, 0], 905 + i);
+      add(sg, G.tor(w * 0.95, 0.018, 4, 20, PI), dk, [0, 0.02, 0.18], [0, 0, 0], [1, 0.55, 1]);
+      if (i % 2 === 0) [-1, 1].forEach(sd => add(sg, G.cone(0.05, 0.16, 6), shellD, [sd * w * 0.7, 0.24, 0], [0, 0, sd * -0.5]));
+      segs.push(sg); }
+    /* head: a blunt wedge with two hooked mandibles that open sideways */
+    const head = grp(segs[0], [0, 0, 0.32]);
+    kbPlate(head, shell, [0, 0.02, 0.02], 0.42, 0.22, 0.3, [0.2, 0, 0], 920); add(head, G.sph(0.3, 14, 10), soft, [0, -0.1, 0.1], [0, 0, 0], [1.1, 0.5, 0.9]);
+    [-1, 1].forEach(sd => { eyes(head, [[sd * 0.26, 0.1, 0.22]], 0.04, '#ffe8a0'); halo(head, [sd * 0.26, 0.1, 0.24], 0.25, '#ffd070', 0.4); });
+    const mand = [-1, 1].map(sd => { const md = grp(head, [sd * 0.18, -0.08, 0.3]); add(md, G.tube([[0, 0, 0], [sd * 0.16, 0, 0.16], [sd * 0.06, 0, 0.34], [-sd * 0.06, 0, 0.36]], 0.035, 16, 6, t => 1 - t * 0.8), leg); return md; });
+    const feel = [-1, 1].map(sd => { const fe = grp(head, [sd * 0.14, 0.12, 0.24]); add(fe, G.tube([[0, 0, 0], [sd * 0.25, 0.2, 0.3], [sd * 0.5, 0.15, 0.7], [sd * 0.62, 0.0, 0.9]], 0.014, 20, 5, t => 1 - t * 0.7), leg); return fe; });
+    /* six pairs of long oar legs on segments 1..6 */
+    const legs = [];
+    for (let i = 1; i <= 6; i++) [-1, 1].forEach(sd => { const w = 0.52 + Math.sin(i / 7 * PI) * 0.22 - i / 7 * 0.12, L = limb(segs[i], [sd * w * 0.85, -0.04, 0], 0.5, 0.62, 0.03, 0.022, leg, G.cone(0.025, 0.08, 5)); L.sd = sd; L.i = i; legs.push(L); });
+    /* tail: two thin feelers out the back */
+    const tail = grp(segs[7], [0, 0, -0.22]); [-1, 1].forEach(sd => add(tail, G.tube([[0, 0, 0], [sd * 0.15, 0.05, -0.3], [sd * 0.3, 0.02, -0.55]], 0.018, 12, 5, t => 1 - t * 0.7), leg));
+    halo(body, [0, -0.3, 0], 2.2, '#000000', 0.0);
+    return { body, segs, head, mand, feel, legs };
+  },
+  pose(s, an, p) {
+    let y = 0.42, pitch = 0, und = 0, mo = 0.2, rear = 0, gait = 0, gs = 1, z = 0;
+    if (an === 'stance') { y += wave(p) * 0.015; und = wave(p) * 0.05; mo = 0.2 + Math.max(0, wave(p)) * 0.25; gs = 0.15; gait = p; }
+    if (an === 'run') { und = wave(p) * 0.12; gait = p * 2; gs = 1; y += Math.abs(wave(p, 2)) * 0.03; }
+    if (an === 'swing') { const { k, up } = kbSwg(p); rear = 0.7 * up - Math.max(0, k) * 0.45; mo = 0.2 + up * 0.9; z = Math.max(0, k) * 0.35; gs = 0.3; gait = p; }
+    if (an === 'cast') { rear = 0.35 * p; mo = 0.2 + p * 1.1; und = wave(p, 2) * 0.06 * p; gs = 0.4; gait = p * 2; }
+    s.body.position.set(0, y, z); s.body.rotation.x = pitch;
+    s.segs.forEach((sg, i) => { sg.rotation.y = (i ? 1 : 0) * Math.sin(i * 0.9 - (an === 'run' ? p * TAU * 2 : p * TAU)) * und; sg.rotation.x = i === 1 ? -rear : i === 2 ? -rear * 0.4 : i > 4 ? rear * 0.12 : 0; });
+    s.head.rotation.x = -rear * 0.3;
+    s.mand.forEach((md, i) => { md.rotation.y = (i ? -1 : 1) * (-0.2 + mo * 0.6); });
+    s.feel.forEach((fe, i) => { fe.rotation.x = Math.sin(p * TAU + i) * 0.15 - rear * 0.5; fe.rotation.y = (i ? 1 : -1) * Math.sin(p * TAU * 2 + i) * 0.1; });
+    s.legs.forEach(L => { const ph = gait * TAU + L.i * 0.9 + (L.sd > 0 ? PI : 0), sw = Math.sin(ph) * 0.45 * gs, lift = Math.max(0, Math.cos(ph)) * 0.35 * gs;
+      L.root.rotation.set(sw, 0, L.sd * (1.25 - lift)); L.knee.rotation.set(0, 0, L.sd * -1.7 + L.sd * lift * 0.5); });
+  }
+};
+
+/* ---------------- Brassback: a long, low beast kept under the Pens and fed old measuring plates. Its back is hundreds
+   of brass plates gone green, some still stamped; a long jaw full of teeth; four thick legs; a broken chain collar;
+   steam from between the plates. Plates light gold when it drinks magic (cast). ---------------- */
+DEF.kb_brassback = {
+  h: 100, R: 2.95, cy: 0.62,
+  build(r) {
+    const hide = m('#4a4232', { kind: 'flesh', rough: 0.7, seed: 931 }), belly = m('#9a8c6a', { kind: 'flesh', rough: 0.6, seed: 932 }),
+      brass = m('#b08a40', { kind: 'metal', metal: 0.9, rough: 0.35, seed: 933 }), verd = m('#5a8a6a', { kind: 'rust', metal: 0.5, rough: 0.7, seed: 934 }),
+      tooth = m('#ece2c8', { rough: 0.4 }), dk = m('#14110c', { rough: 0.6 }), iron = m('#5a5a62', { kind: 'metal', metal: 0.7, rough: 0.5, seed: 935 }),
+      hot = m('#ffd070', { glow: '#ffb040', gi: 1.2 }), mouth = m('#5a1a14', { rough: 0.5 });
+    const body = grp(r, [0, 0.46, 0]);
+    add(body, lump(G.cap(0.42, 1.5, 20), 0.03, 2.4, 936), hide, [0, 0, 0], [PI / 2, 0, 0], [1.25, 1, 0.75]);
+    add(body, G.cap(0.38, 1.4, 16), belly, [0, -0.14, 0], [PI / 2, 0, 0], [1.15, 1, 0.5]);
+    /* the plates: rows of overlapping brass and verdigris scales along the back, a few glowing seams between */
+    const plates = grp(body), glows = [];
+    for (let row = 0; row < 9; row++) for (let col = -2; col <= 2; col++) { const zz = 0.85 - row * 0.21, xx = col * 0.17, yy = 0.36 - Math.abs(col) * 0.07 - Math.abs(zz) * 0.05;
+      const pl = add(plates, G.cyl(0.11, 0.12, 0.025, 10), (row + col) % 3 ? brass : verd, [xx, yy, zz], [0.35 - Math.abs(col) * 0.0, 0, -col * 0.35]);
+      if ((row * 5 + col) % 4 === 0) { add(pl, G.box(0.06, 0.03, 0.01), dk, [0, 0.014, 0.02]); } }
+    for (let i = 0; i < 6; i++) { const g2 = add(plates, G.box(0.5, 0.012, 0.02), hot, [0, 0.33 - i * 0.004, 0.7 - i * 0.28], [0.3, 0, 0]); glows.push(g2); }
+    /* head and the long jaw */
+    const head = grp(body, [0, 0.06, 1.05]);
+    add(head, lump(G.box(0.48, 0.22, 0.72, 2), 0.02, 3, 937), hide, [0, 0.04, 0.3]); add(head, G.box(0.44, 0.04, 0.6), brass, [0, 0.16, 0.3]);
+    [-1, 1].forEach(sd => { add(head, G.sph(0.07, 10, 8), dk, [sd * 0.2, 0.18, 0.12]); add(head, G.sph(0.045, 8, 6), glowM('#ffd060'), [sd * 0.21, 0.19, 0.15]); halo(head, [sd * 0.21, 0.19, 0.16], 0.3, '#ffc040', 0.45); });
+    for (let i = 0; i < 9; i++) [-1, 1].forEach(sd => add(head, G.cone(0.022, 0.08, 5), tooth, [sd * 0.21, -0.07, 0.05 + i * 0.075], [PI, 0, 0]));
+    const jaw = grp(head, [0, -0.08, 0]); add(jaw, lump(G.box(0.44, 0.12, 0.7, 2), 0.02, 3, 938), belly, [0, -0.04, 0.32]); add(jaw, G.box(0.36, 0.02, 0.62), mouth, [0, 0.02, 0.3]);
+    for (let i = 0; i < 9; i++) [-1, 1].forEach(sd => add(jaw, G.cone(0.02, 0.07, 5), tooth, [sd * 0.19, 0.04, 0.08 + i * 0.072]));
+    /* a soft pale strip under the chin, where the plates stop */
+    add(jaw, G.box(0.2, 0.02, 0.3), m('#e0d4b8', { kind: 'flesh', rough: 0.5, seed: 939 }), [0, -0.105, 0.1]);
+    /* iron collar and the broken chains */
+    const collar = grp(body, [0, 0.02, 0.86]); add(collar, G.tor(0.4, 0.05, 8, 24), iron, [0, 0, 0], [0, 0, 0], [1.15, 0.85, 1]);
+    const chains = [-1, 1].map(sd => chain(collar, [[sd * 0.46, -0.05, 0], [sd * 0.75, -0.25, -0.2], [sd * 0.9, -0.42, -0.5]], 0.07, iron));
+    /* legs */
+    const legs = [[0.7, 1], [0.7, -1], [-0.6, 1], [-0.6, -1]].map(([zz, sd]) => { const L = limb(body, [sd * 0.42, -0.1, zz], 0.26, 0.26, 0.09, 0.075, hide, G.box(0.18, 0.06, 0.22)); L.sd = sd; L.front = zz > 0; return L; });
+    /* tail: three segments with plate ridges */
+    const t1 = grp(body, [0, 0, -1.0]); add(t1, G.cone(0.32, 0.8, 14), hide, [0, 0, -0.35], [-PI / 2, 0, 0], [1.2, 1, 0.7]);
+    for (let i = 0; i < 4; i++) add(t1, G.cyl(0.07, 0.08, 0.02, 8), brass, [0, 0.17 - i * 0.03, -0.1 - i * 0.16], [0.4, 0, 0]);
+    const t2 = grp(t1, [0, 0, -0.72]); add(t2, G.cone(0.18, 0.8, 12), hide, [0, 0, -0.35], [-PI / 2, 0, 0], [1.2, 1, 0.7]);
+    /* steam from between the plates */
+    const steam = grp(body); const sm = m('#f0f0ea', { op: 0.28, rough: 0.2 });
+    for (let i = 0; i < 10; i++) add(steam, G.sph(0.045 + (i % 3) * 0.02, 8, 6), sm, [Math.sin(i * 2.3) * 0.25, 0.5 + (i % 4) * 0.12, 0.6 - i * 0.16]);
+    halo(body, [0, 0.4, 0], 2.2, '#ffc050', 0.12);
+    return { body, head, jaw, legs, t1, t2, plates, glows, steam, chains };
+  },
+  pose(s, an, p) {
+    let y = 0.46, pitch = 0, hp = 0, ja = 0.08, b1 = 0, b2 = 0, gait = 0, gs = 0, gl = 0.4, st = 0.4, z = 0, roll = 0;
+    if (an === 'stance') { y += wave(p) * 0.015; b1 = wave(p) * 0.15; b2 = wave(p, 1, -0.2) * 0.25; ja = 0.08 + Math.max(0, wave(p)) * 0.08; st = 0.4 + wave(p) * 0.15; gl = 0.5 + wave(p) * 0.2; }
+    if (an === 'run') { gait = p; gs = 1; b1 = wave(p) * 0.35; b2 = wave(p, 1, -0.25) * 0.5; roll = wave(p) * 0.06; y += Math.abs(wave(p, 2)) * 0.03; hp = -wave(p) * 0.08; }
+    if (an === 'swing') { const { k, up } = kbSwg(p); pitch = -0.25 * up + Math.max(0, k) * 0.2; hp = -0.15 * up; ja = 0.08 + up * 0.8 - Math.max(0, k) * 0.6; z = Math.max(0, k) * 0.4; b1 = 0.3 * up; st = 0.6; }
+    if (an === 'cast') { pitch = -0.18 * p; ja = 0.08 + p * 0.55; hp = -0.3 * p; gl = 0.5 + p * 1.6; st = 0.5 + p * 1.2; b1 = -0.2 * p; b2 = 0.3 * p; }
+    s.body.position.set(0, y, z); s.body.rotation.set(pitch, 0, roll); s.head.rotation.x = hp; s.jaw.rotation.x = ja;
+    s.t1.rotation.y = b1; s.t2.rotation.y = b2;
+    s.legs.forEach(L => { const ph = gait * TAU + (L.front ? 0 : PI) + (L.sd > 0 ? PI : 0), sw = Math.sin(ph) * 0.6 * gs, lift = Math.max(0, Math.cos(ph)) * 0.5 * gs;
+      L.root.rotation.set(sw, 0, L.sd * 0.5); L.knee.rotation.set(-lift - 0.1, 0, L.sd * -0.6); L.foot.rotation.set(0, 0, L.sd * 0.1); });
+    s.glows.forEach((g2, i) => { g2.scale.set(1, 1 + gl * 0.6, 1); g2.material.emissiveIntensity = 0.6 + gl * 1.5; });
+    s.steam.scale.setScalar(0.6 + st * 0.6); s.steam.position.y = st * 0.15;
+  }
+};
+
+/* ---------------- The Drain Eel: a drain eel grown to the length of the tunnel on what came down the pipe. Grey,
+   bloated, glossy, scraps of green brass stuck in its sides; a mouth that is more teeth than mouth. It rides up out
+   of the water in an S. ---------------- */
+DEF.kb_drowneel = {
+  h: 108, R: 2.7, cy: 1.25,
+  build(r) {
+    const skin = m('#71808c', { kind: 'flesh', rough: 0.3, metal: 0.15, seed: 961 }), belly = m('#c8ccc0', { kind: 'flesh', rough: 0.4, seed: 962 }),
+      fin = m('#3a4650', { kind: 'flesh', rough: 0.4, seed: 963, side: 1, op: 0.85 }), brass = m('#6a9a72', { kind: 'rust', metal: 0.6, rough: 0.6, seed: 964 }),
+      tooth = m('#f2ecd8', { rough: 0.35 }), mouth = m('#4a1418', { rough: 0.5 }), water = m('#8a90b8', { op: 0.55, rough: 0.1, glow: '#6a6aa0', gi: 0.25 });
+    /* the water it comes up out of: a flat ripple ring */
+    const pool = grp(r, [0, 0.02, 0]); add(pool, G.cyl(0.9, 0.9, 0.02, 28), water, [0, 0, -0.1], [0, 0, 0], [1.2, 1, 0.9]);
+    const rings = [0, 1, 2].map(i => add(pool, G.tor(0.6 + i * 0.25, 0.012, 4, 30), m('#e0e4ff', { op: 0.5, rough: 0.1 }), [0, 0.02, -0.1], [PI / 2, 0, 0]));
+    /* the body: a chain of segments rising from the water, each a slightly smaller ellipsoid with a pale belly stripe */
+    const segs = []; let par = r;
+    for (let i = 0; i < 11; i++) { const f = i / 10, rad = 0.3 - f * 0.08 + (i > 2 && i < 7 ? 0.04 : 0), sg = grp(par, i ? [0, 0.19, 0] : [0, 0.05, -0.1]);
+      add(sg, G.sph(rad, 18, 12), skin, [0, 0.11, 0], [0, 0, 0], [1, 1.35, 0.95]); add(sg, G.sph(rad * 0.82, 14, 10), belly, [0, 0.11, rad * 0.32], [0, 0, 0], [0.85, 1.3, 0.6]);
+      if (i % 2 === 1 && i < 9) [-1, 1].forEach(sd => add(sg, G.cyl(0.06, 0.07, 0.015, 8), brass, [sd * rad * 0.9, 0.12 + (i % 3) * 0.03, -0.02], [0.3, 0, sd * 1.3]));
+      if (i > 1 && i < 9) add(sg, G.box(0.02, 0.16, rad * 0.9), fin, [0, 0.11, -rad * 0.95]);
+      segs.push(sg); par = sg; }
+    /* head */
+    const head = grp(segs[10], [0, 0.26, 0.06], [0, 0, 0]); head.scale.setScalar(1.45);
+    add(head, lump(G.sph(0.24, 18, 12), 0.015, 3, 965), skin, [0, 0, 0.12], [0, 0, 0], [1, 0.85, 1.35]);
+    [-1, 1].forEach(sd => { add(head, G.sph(0.05, 10, 8), m('#0a0c10', { rough: 0.2 }), [sd * 0.17, 0.08, 0.2]); add(head, G.sph(0.022, 6, 6), glowM('#d8f8e0'), [sd * 0.18, 0.1, 0.23]); });
+    const jaw = grp(head, [0, -0.06, 0.05]); add(jaw, G.sph(0.2, 14, 10), belly, [0, -0.04, 0.14], [0, 0, 0], [0.95, 0.45, 1.3]); add(jaw, G.sph(0.18, 12, 8), mouth, [0, 0.01, 0.15], [0, 0, 0], [0.85, 0.3, 1.2]);
+    for (let i = 0; i < 11; i++) { const a = (i / 10 - 0.5) * 2.4; add(head, G.cone(0.018, 0.09, 5), tooth, [Math.sin(a) * 0.17, -0.05, 0.14 + Math.cos(a) * 0.17], [PI, 0, 0]); add(jaw, G.cone(0.016, 0.08, 5), tooth, [Math.sin(a) * 0.15, 0.03, 0.15 + Math.cos(a) * 0.15]); }
+    halo(head, [0, 0, 0.25], 0.9, '#a0e0c0', 0.15);
+    return { segs, head, jaw, rings, pool };
+  },
+  pose(s, an, p) {
+    let sway = 0.25, lean = 0, ja = 0.15, ph = p * TAU, rise = 1, rp = 0;
+    if (an === 'stance') { sway = 0.22; ja = 0.15 + Math.max(0, wave(p)) * 0.12; rp = p; }
+    if (an === 'run') { sway = 0.38; ph = p * TAU * 2; lean = 0.25; rp = p * 2; rise = 0.88; }
+    if (an === 'swing') { const { k, up } = kbSwg(p); lean = -0.35 * up + Math.max(0, k) * 0.9; ja = 0.15 + up * 0.85 - Math.max(0, k) * 0.7; sway = 0.12; rp = p; }
+    if (an === 'cast') { lean = -0.25 * p; ja = 0.15 + p * 0.9; sway = 0.3; rise = 1 + p * 0.12; rp = p; }
+    s.segs.forEach((sg, i) => { const f = i / 10; sg.rotation.z = Math.sin(ph - i * 0.55) * sway * (0.3 + f); sg.rotation.x = (i === 0 ? 0.25 : 0) + (i > 5 ? lean * 0.22 : -0.05) + (i === 9 || i === 10 ? 0.25 : 0); sg.scale.y = rise; });
+    s.head.rotation.x = 0.35 - lean * 0.2; s.jaw.rotation.x = ja;
+    s.rings.forEach((rg, i) => { const k = (rp + i / 3) % 1; rg.scale.setScalar(0.8 + k * 0.7); rg.material.opacity = 0.5 * (1 - k); });
+  }
+};
+} /* end of academy b block */
+// ===== end of academy b =====

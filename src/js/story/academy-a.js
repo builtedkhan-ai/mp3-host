@@ -16,9 +16,9 @@ cast:{
 },
 
 bosses:{
-  ka_scrape:  {name:'Mother Scrape', title:'Kept in the Pens', draw:'ogre', hp:780, dmg:13, spd:70, r:32, s:2.1, col:'#6a5a48', bul:'#e0c890', pat:['chase','slam','summon:spider','lunge','slam','ring']},
+  ka_scrape:  {name:'Mother Scrape', title:'Kept in the Pens', draw:'ogre', hp:740, dmg:13, spd:70, r:32, s:2.1, col:'#6a5a48', bul:'#e0c890', pat:['chase','slam','summon:spider','lunge','slam','ring']},
   ka_coalwife:{name:'The Coal Wife', title:'Under the kitchen chute', draw:'spider', hp:880, dmg:14, spd:85, r:30, s:2.0, col:'#2a2420', bul:'#ff9a50', pat:['chase','fan','summon:spider','lunge','rain','fan']},
-  ka_thorne_b:{lives:true, name:'Ansel Thorne', title:'Drill demonstration', draw:'person', cast:'ka_thorne', hp:1600, dmg:14, spd:150, r:20, s:1.2, col:'#6a7280', bul:'#bfe0ff', pat:['fan','teleport','beam','lunge','spiral','beam']}
+  ka_thorne_b:{lives:true, name:'Ansel Thorne', title:'Drill demonstration', draw:'person', cast:'ka_thorne', hp:1600, dmg:16, spd:150, r:20, s:1.2, col:'#6a7280', bul:'#bfe0ff', pat:['fan','teleport','beam','lunge','spiral','beam']}
 },
 
 chapters:[

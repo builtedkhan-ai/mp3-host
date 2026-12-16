@@ -12127,9 +12127,9 @@ cast:{
 },
 
 bosses:{
-  ka_scrape:  {name:'Mother Scrape', title:'Kept in the Pens', draw:'ogre', hp:780, dmg:13, spd:70, r:32, s:2.1, col:'#6a5a48', bul:'#e0c890', pat:['chase','slam','summon:spider','lunge','slam','ring']},
+  ka_scrape:  {name:'Mother Scrape', title:'Kept in the Pens', draw:'ogre', hp:740, dmg:13, spd:70, r:32, s:2.1, col:'#6a5a48', bul:'#e0c890', pat:['chase','slam','summon:spider','lunge','slam','ring']},
   ka_coalwife:{name:'The Coal Wife', title:'Under the kitchen chute', draw:'spider', hp:880, dmg:14, spd:85, r:30, s:2.0, col:'#2a2420', bul:'#ff9a50', pat:['chase','fan','summon:spider','lunge','rain','fan']},
-  ka_thorne_b:{lives:true, name:'Ansel Thorne', title:'Drill demonstration', draw:'person', cast:'ka_thorne', hp:1600, dmg:14, spd:150, r:20, s:1.2, col:'#6a7280', bul:'#bfe0ff', pat:['fan','teleport','beam','lunge','spiral','beam']}
+  ka_thorne_b:{lives:true, name:'Ansel Thorne', title:'Drill demonstration', draw:'person', cast:'ka_thorne', hp:1600, dmg:16, spd:150, r:20, s:1.2, col:'#6a7280', bul:'#bfe0ff', pat:['fan','teleport','beam','lunge','spiral','beam']}
 },
 
 chapters:[
@@ -12908,8 +12908,8 @@ A.parts.push({
    "name": "Old Gristle",
    "title": "Under the bottom stair",
    "draw": "spider",
-   "hp": 2500,
-   "dmg": 36,
+   "hp": 2850,
+   "dmg": 37,
    "spd": 98,
    "r": 34,
    "s": 2.4,
@@ -12928,8 +12928,8 @@ A.parts.push({
    "name": "Brassback",
    "title": "Fed on old measuring plates",
    "draw": "golem",
-   "hp": 3800,
-   "dmg": 43,
+   "hp": 2600,
+   "dmg": 36,
    "spd": 108,
    "r": 44,
    "s": 3,
@@ -12950,8 +12950,8 @@ A.parts.push({
    "name": "The Drain Eel",
    "title": "Fat on what came down the pipe",
    "draw": "drake",
-   "hp": 4000,
-   "dmg": 44,
+   "hp": 2800,
+   "dmg": 37,
    "spd": 142,
    "r": 30,
    "s": 2.6,
@@ -17424,6 +17424,7 @@ chapters:[
   ["nar","Three nights in a Registry jail cell. It's clean. Folded blankets. Breakfast is oatmeal plus a printed card explaining the oatmeal."],
   ["nar","On the second day a letter comes up from the hill. THE BURSARY SEAT IS WITHDRAWN. A printed signature. Under it, in pencil, very small: 'I'm sorry. E.K.'"],
   ["think","Somebody up there is painting over his name on the board right now. Davy is going to be furious with a ladder."],
+  ["think","It says withdrawn. Not sent down. So nobody comes for the 260. Somebody up there picked that word on purpose."],
   ["nar","On day four, a man shows up hugging his briefcase like a hot water bottle."],
   ["a2_clerk","Mr. Vey. I'm Penney. Your lawyer. I've read your whole file. Both pages."],
   ["me","It's only two pages?"],
@@ -85754,6 +85755,7 @@ pits:[
   function imText(it) { if (!it.im || !AFF[it.im[0]]) return ''; var d = AFF[it.im[0]]; return '+' + fmtV(d, imVal(it)) + d.u + ' ' + d.n; }
   // Boss signature drops (D4 style): each late boss has its own items. They drop more often from that boss.
   var BSIG = {
+    ka_scrape: ['k_coat'], ka_coalwife: ['k_match'], ka_thorne_b: ['k_tide'], kb_gristle: ['k_toll'], kb_brassback: ['k_gate'], kb_drowneel: ['k_brine', 'k_ferry'],
     a13_commodore: ['k_spy', 's_wall_1'], a6_senn_b: ['k_sound'], a8_corvo_b: ['k_hook'], a8_ossery_b: ['k_hook'], a10_seren_b: ['s_gold_3', 's_gold_2'], a10_seren_c: ['s_gold_3', 's_gold_0'], a12_weigher_b: ['k_weight', 's_gold_1'], a13_vask_b: ['k_spy', 's_wall_0'],
     a6_grell: ['k_gavel'], a6_senn: ['k_sound'], a6_hairline: ['k_crack'], a6_ledger: ['k_ledger'], a6_breach: ['k_breach'], a6_sounding: ['k_sound'], a6_zero: ['k_wick'],
     a7_daws: ['k_arm'], a7_arm: ['k_arm'], a7_kindled: ['k_ledger'], a7_lantern: ['k_lure'], a7_highwater: ['k_hiwat'], a7_unbound: ['k_wick', 'r_flare'], a7_twothousand: ['k_names'],
@@ -86438,7 +86440,7 @@ function fresh(name){return{v:2,chv:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,
    done) starts again at the first academy chapter; later saves land right after the last old chapter they finished. */
 function migCh(p){if(p.chv===2)return;const ix=id=>CHAP.findIndex(x=>x.id===id);if(ix('ka2')<0)return;p.chv=2;const k=p.ch|0;if(k<=0)return;
   if(k<=5){p.ch=ix('c1')+1;p.cp=null;return}
-  const a=ix('c'+k);if(a<0)return;p.ch=a+1;if(k>=6){p.flags=p.flags||{};p.flags.ka_new=1}
+  let a=ix('c'+(k+1));if(a<0){a=ix('c'+k);if(a<0)return;a++}p.ch=a;p.flags=p.flags||{};p.flags.ka_new=1;
   if(p.cp){if(p.cp.ch===k&&ix('c'+(k+1))===p.ch)p.cp.ch=p.ch;else p.cp=null}}
 function cleanSave(p){migCh(p);const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
   p.gold=Math.floor(n(p.gold,0,1e9));p.xp=n(p.xp,0,1e12);p.lv=Math.floor(n(p.lv,1,MAXLV));p.tier=Math.floor(n(p.tier,0,99));p.ch=Math.floor(n(p.ch,0,9999));p.dust=Math.floor(n(p.dust,0,1e9));p.sp=Math.floor(n(p.sp,0,999));p.pot=Math.floor(n(p.pot,0,POT_MAX));p.nas=Math.floor(n(p.nas,0,NAS_MAX));
@@ -91212,6 +91214,7 @@ const REN={
   loot3:['Ooh. That\'s nice.','That\'s going in the bag.','Wex would sell that for double.'],
   loot4:['Wait. Is that... yeah. It is.','Okay, that one\'s mine.','Nobody saw that, right?','Rent money. Or not. It\'s too nice.'],
   boss:['Okay. Big one.','Right. Here we go.','Don\'t look at its size. Look at its feet.','Deep breath.'],
+  bossNF:['Okay. Big one.','Right. Here we go.','Don\'t look at its size. Watch where it moves.','Deep breath.'],
   rm:['Round two.','I remember you.','Let\'s do this properly this time.','You got meaner. Me too.'],
   down:['Down. Breathe.','Stay down.','That\'s that.','Okay. Okay. We\'re good.'],
   low:['Ow. Okay. Careful now.','Bad idea. Keep moving.','Not today.','Tonic. Tonic would be good.']};
@@ -91295,7 +91298,7 @@ HK.battle=(q,opt)=>{const B=E.B,P=E.P,w=WD();if(!B||!w||!P.wd)return;opt=opt||{}
 HK.tick=dt=>{const B=E.B;if(!B||B.paused)return;crewTick(dt);
   const p=B.p;if(!B.ended&&p.hp>0&&p.hp<p.max*.25&&!(B.helper))renSay('low',0)};
 HK.pot=()=>{const w=WD(),B=E.B;if(w&&B&&B._ch!=null&&w.run)w.run.pot++};
-HK.boss=b=>{const B=E.B;if(!B)return;const L=B.q.rm;if(L){b.hp*=RM.hp[L];b.dmg*=RM.dmg[L];b.spd*=RM.spd[L]}B._bt0=B.t;renSay(L?'rm':'boss',2400)};
+HK.boss=b=>{const B=E.B;if(!B)return;const L=B.q.rm;if(L){b.hp*=RM.hp[L];b.dmg*=RM.dmg[L];b.spd*=RM.spd[L]}B._bt0=B.t;renSay(L?'rm':/^(drake|wraith|slime|bat|worm|eel|ghost|eye)$/.test(b.type||'')?'bossNF':'boss',2400)};
 HK.kill=e=>{const w=WD(),B=E.B;if(!w||!E.P.wd)return;stat('k');
   if(e.boss){stat('bk');w.bss[e.id]=(w.bss[e.id]||0)+1;renSay('down',1300)}
   else if(e.type){if(e.elite)stat('el');const n=w.bst[e.type]=(w.bst[e.type]||0)+1,mi=MARKS.indexOf(n);
@@ -91783,6 +91786,13 @@ c3:"{N} guarded Ama's medicine cart from thieves and one very big dog, and kept 
 c4:"Culvert Nine hid a seam, a crack where monsters come out. A giant wax thing broke Bran's knee, and {N} had to use everything. Bran saw it all. He kept quiet, and took 70% of the pay from then on.",
 c5:"Inspector Varga came about the dead monster. She counted 63 shots in it and read {N}'s papers with her bare hand. They were honest. That seemed to scare her more than a lie would have.",
 c6:"Rent went up and Mom couldn't work. Wex knew a place where nobody asks for papers: the Tannery Pit. They named {N} Mote. Two wins paid the rent, and the spell learned to aim by itself and fire a beam.",
+kb9:"Coyle put {N} on Pen duty. Under the Pens he found a round iron door with a brass hand on it and old tally marks, and it hummed like the test plates. His palm mark answered. He walked away. That night Bran stopped him at the X in Culvert Five: \"Don't.\"",
+kb10:"The First Sitting was set: the bottom ten get sent down, and a sent-down Bursary Seat owes the Collegium 260 coins. {N} is 52nd. Thorne told him to quit while it was cheap. Pia did the sums anyway.",
+kb11:"{N} trained with Davy and won small on purpose. Mote won a Friday at the Tannery for 42 coins. Kestrel offered to help him get ready, and he had to choose how much to let her see.",
+kb12:"The First Sitting began. Fourth up the tower stair, then seventy seconds holding the ring while a pen beast came at him. Davy hurt his arm. The board moved: {N} 46th, Davy 51st.",
+kb13:"The last trial went wrong. The pen beast ate Thorne's lightning, broke its chains and killed its keeper. Coyle's leg broke and Davy's glass covered Mom and Pia. Under the steam, {N} put the Lancet up through its throat. Thorne got the credit, and Thorne knows.",
+kb14:"The board was fixed for the year: {N} 38th, Davy 49th, both safe. Coyle, on crutches, warned him he is being watched. A woman with a notebook sat with Kestrel in the gallery. Thorne said thank you and kept the secret.",
+kb15:"End of term. A report card, a glass present from Davy, a Friday win over the Brick, and an eel the size of the tunnel at the X. {N} has 135 coins in a sock and needs a story for Mom with drains in it.",
 c7:"Friday fights. The champion, Isolde, called the Tally, counts every cast out loud. Her papers say C, but she is growing too, the first person {N} has met who is. Her orders: Sunday, the quarry. Bring dry socks.",
 c8:"Night training in a flooded quarry with Isolde and her stopwatch. Five shots at once now, and a ring of shots that guards {N}'s head. Her rules: no papers, stop at her number, it grows when it's hard, show no one.",
 c9:"Registry soldiers needed guides to close a seam under Saltgate. Lieutenant Vasse saw {N} aim, wrote it down, and left a gap in his report. Seams used to open four times a year. Now it's four a month.",

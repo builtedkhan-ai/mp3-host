@@ -297,6 +297,7 @@ const REN={
   loot3:['Ooh. That\'s nice.','That\'s going in the bag.','Wex would sell that for double.'],
   loot4:['Wait. Is that... yeah. It is.','Okay, that one\'s mine.','Nobody saw that, right?','Rent money. Or not. It\'s too nice.'],
   boss:['Okay. Big one.','Right. Here we go.','Don\'t look at its size. Look at its feet.','Deep breath.'],
+  bossNF:['Okay. Big one.','Right. Here we go.','Don\'t look at its size. Watch where it moves.','Deep breath.'],
   rm:['Round two.','I remember you.','Let\'s do this properly this time.','You got meaner. Me too.'],
   down:['Down. Breathe.','Stay down.','That\'s that.','Okay. Okay. We\'re good.'],
   low:['Ow. Okay. Careful now.','Bad idea. Keep moving.','Not today.','Tonic. Tonic would be good.']};
@@ -380,7 +381,7 @@ HK.battle=(q,opt)=>{const B=E.B,P=E.P,w=WD();if(!B||!w||!P.wd)return;opt=opt||{}
 HK.tick=dt=>{const B=E.B;if(!B||B.paused)return;crewTick(dt);
   const p=B.p;if(!B.ended&&p.hp>0&&p.hp<p.max*.25&&!(B.helper))renSay('low',0)};
 HK.pot=()=>{const w=WD(),B=E.B;if(w&&B&&B._ch!=null&&w.run)w.run.pot++};
-HK.boss=b=>{const B=E.B;if(!B)return;const L=B.q.rm;if(L){b.hp*=RM.hp[L];b.dmg*=RM.dmg[L];b.spd*=RM.spd[L]}B._bt0=B.t;renSay(L?'rm':'boss',2400)};
+HK.boss=b=>{const B=E.B;if(!B)return;const L=B.q.rm;if(L){b.hp*=RM.hp[L];b.dmg*=RM.dmg[L];b.spd*=RM.spd[L]}B._bt0=B.t;renSay(L?'rm':/^(drake|wraith|slime|bat|worm|eel|ghost|eye)$/.test(b.type||'')?'bossNF':'boss',2400)};
 HK.kill=e=>{const w=WD(),B=E.B;if(!w||!E.P.wd)return;stat('k');
   if(e.boss){stat('bk');w.bss[e.id]=(w.bss[e.id]||0)+1;renSay('down',1300)}
   else if(e.type){if(e.elite)stat('el');const n=w.bst[e.type]=(w.bst[e.type]||0)+1,mi=MARKS.indexOf(n);

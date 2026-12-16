@@ -1614,7 +1614,7 @@ DEF.a13_commodore = {
       add(cg, G.cyl(0.22, 0.22, 0.03, 12), s.brass, [0, 0.21, 0]); add(cg, G.cone(0.22, 0.15, 12), s.brass, [0, 0.3, 0]); add(cg, G.cyl(0.22, 0.22, 0.03, 12), s.brass, [0, -0.21, 0]); add(cg, G.ico(0.09, 1), s.lite); halo(cg, [0, 0, 0], 0.9, '#9ae8ff', 0.5); }); }
 };
 
-// ===== PART TWO bodies, group A (acts XVII-XXII and enemies pruner..unlit). Only the group A job edits between these lines. =====
+// ===== PART TWO bodies, group A (acts XVII-XIX, enemies pruner, keeper, ledgerling). Only the group A job edits between these lines. =====
 // ===== end of group A =====
 
 // (spacer: keep these lines so the two groups merge cleanly)
@@ -1622,5 +1622,13 @@ DEF.a13_commodore = {
 // (spacer)
 // (spacer)
 
-// ===== PART TWO bodies, group B (acts XXIII-XXVIII and enemies rootspawn, whitemarine, petalguard). Only the group B job edits between these lines. =====
+// ===== PART TWO bodies, group B (acts XX-XXIII, enemies rooteel, frostthing, unlit). Only the group B job edits between these lines. =====
 // ===== end of group B =====
+
+// (spacer: keep these lines so the groups merge cleanly)
+// (spacer)
+// (spacer)
+// (spacer)
+
+// ===== PART TWO bodies, group C (acts XXIV-XXVIII, enemies rootspawn, whitemarine, petalguard). Only the group C job edits between these lines. =====
+// ===== end of group C =====

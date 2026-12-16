@@ -29,12 +29,12 @@ const CAST=Object.assign({},CORE.cast);const BOSS={};const CHAP=[];const JOBS=[]
 for(const pt of PARTS){try{Object.assign(CAST,pt.cast||{});Object.assign(BOSS,pt.bosses||{});(pt.chapters||[]).forEach(c=>CHAP.push(c));(pt.jobs||[]).forEach(j=>{j._part=pt.id;JOBS.push(j)});(pt.pits||[]).forEach(p=>{p._part=pt.id;PITS.push(p)})}catch(e){console.warn('part',e)}}
 const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
 /* Dec 16 academy opening: new chapters (ids ka*, kb*) sit between the old ones; a chapter may set `ord` to say where.
-   Old rules and old saves count only the old chapters (ids c1..c200): LG(i) = how many old chapters come before index i.
+   Old rules and old saves count only the old chapters (ids c1..c200): LGC(i) = how many old chapters come before index i.
    Players see chapter numbers by position inside their part (chLbl): Part One 1-114, Part Two starts again at 1. */
 const ordOf=c=>c&&c.ord!=null?+c.ord:chNum(c);
 CHAP.sort((a,b)=>ordOf(a)-ordOf(b));
 const LGA=[];{let n=0;for(let i=0;i<=CHAP.length;i++){LGA.push(n);if(i<CHAP.length&&/^c\d+$/.test(CHAP[i].id))n++}}
-const LG=i=>LGA[Math.max(0,Math.min(LGA.length-1,i|0))];
+const LGC=i=>LGA[Math.max(0,Math.min(LGA.length-1,i|0))];
 const P2I=(()=>{const i=CHAP.findIndex(c=>c.id==='c101');return i<0?CHAP.length:i})();
 const chLbl=c=>{const i=CHAP.indexOf(c);return i<0?chNum(c):i>=P2I?i-P2I+1:i+1};
 /* label of old chapter n (c<n>) as players now see it */
@@ -139,7 +139,7 @@ window.addEventListener('pagehide',()=>{if(P){cloudT=0;save()}});
 const need=lv=>{const b=40+lv*30+lv*lv*4;return lv<50?b:Math.round(b*(1+(lv-50)*.015))};
 const MAXLV=100;
 /* story chapters past 36 need a higher level, rising to 100 near chapter 98 */
-const chReq=c=>{const i=LG(CHAP.indexOf(c)),r=(c&&c.req)||1;return /^c\d+$/.test(c&&c.id)&&i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
+const chReq=c=>{const i=LGC(CHAP.indexOf(c)),r=(c&&c.req)||1;return /^c\d+$/.test(c&&c.id)&&i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
 let GBc=null,GBp=null;const NOG={atk:0,hp:0,crit:0,cdr:0,gold:0,xp:0,regen:0,boss:0};
 const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):Object.assign({},NOG);rnApply(GBc);return GBc};
 function gearDirty(){GBc=null}
@@ -152,7 +152,7 @@ const skLv=id=>P.sk[id]||1;
    Nobody loses levels: a save that is already ahead just gains very little until the story catches up. */
 const XP_FIGHT=.13;let XPL=0;
 function xpGoal(){const i=(P.ch|0)+1;return i<CHAP.length?chReq(CHAP[i]):MAXLV}
-function rnGoal(){return Math.max(0,Math.floor((LG(P.ch)+2-100)*.8))+2}
+function rnGoal(){return Math.max(0,Math.floor((LGC(P.ch)+2-100)*.8))+2}
 const xpGap=g=>g<=-4?1.7:g<=-2?1.35:g<0?1.1:g===0?.4:g===1?.2:.06;
 function gainXP(n){const ups=[];let raw=Math.max(0,+n||0),got=0,r=0;
   /* the brake is checked again after every level (or Renown) gained, so one huge payout can't jump past the story */

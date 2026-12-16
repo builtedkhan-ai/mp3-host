@@ -94,5 +94,5 @@ function dynSay(ab,force){if(!B||B.ended||!DYN[ab])return false;B.bk=B.bk||{};co
 function bkSkill(big){if(!B)return;B.bk=B.bk||{};B.bk.sk=B.t;B.bk.sk0=B.kills;if(big)setTimeout(()=>bkSay('big'),600)}
 function bkKill(){if(!B||!B.bk||B.bk.sk==null)return;if(B.t-B.bk.sk<1.3&&B.kills-B.bk.sk0>=4){B.bk.sk=null;bkSay('big')}}
 function bkLoot(x){if(!B)return;if(x.r>=4){P.flags=P.flags||{};const best=P.flags.bkLoot;if(!best||x.r>best.r)P.flags.bkLoot={r:x.r,n:ASC.loot.name(x)};B.bk=B.bk||{};const who=bkWho();if(who&&BKX.f[who].loot&&!(B.bk.loot&&B.t-B.bk.loot<10)){B.bk.loot=B.t;B.bk.last=B.t;setTimeout(()=>bark(who,bkPick(BKX.f[who].loot)),900)}}}
-function bkHub(){if(mode!=='hub'||!P||!P.flags||!P.flags.bkLoot)return;const L=P.flags.bkLoot;delete P.flags.bkLoot;save();const k=L.r>=5?'myth':'leg',pool=['pia','odile','maren'];if(LG(P.ch)>=2)pool.push('wex','wex');const who=bkPick(pool.filter(w=>BKX.h[w]&&BKX.h[w][k]));if(who)bark(who,bkPick(BKX.h[who][k]))}
+function bkHub(){if(mode!=='hub'||!P||!P.flags||!P.flags.bkLoot)return;const L=P.flags.bkLoot;delete P.flags.bkLoot;save();const k=L.r>=5?'myth':'leg',pool=['pia','odile','maren'];if(LGC(P.ch)>=2)pool.push('wex','wex');const who=bkPick(pool.filter(w=>BKX.h[w]&&BKX.h[w][k]));if(who)bark(who,bkPick(BKX.h[who][k]))}
 /*BKXEND*/

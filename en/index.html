@@ -8443,8 +8443,399 @@ ART.p2Lit = LIT;
 <script>/* MEASURED - Part Two, more painted places (acts XXV-XXVIII: collegium, classroom, examhall, and any other new place those acts need).
    Same pattern as art-p2.js (ASC.art._ internals). Owned by the acts XXV-XXVIII writer. */
 </script>
-<script>/* MEASURED — the academy opening, painted places (lead writer): kagate, kaclass, kaboard, kayard, kapens.
-   Same pattern as art-p2.js (ASC.art._ internals). */
+<script>/* MEASURED - the academy opening (lead): the Collegium on the hill. Dialogue backgrounds, battle floors, arena edges
+   and props for six new places: kagate (the gate at the top of the steps), kaclass (a classroom), kaboard (the great hall
+   and the rank board), kayard (the drill yard), kapens (the pens under the yard), kacellar (the kitchen cellar).
+   Battle tables (props per area, darkness, fog, music) live in engine/17e-academy.js. All art drawn in code.
+   Looks aimed for (refs): old university quads in morning light (tall pale stone, long shadows, one bright sky);
+   Victorian school rooms (rows of desks, slates, high windows, a stove); fencing salles and riding schools (raked
+   sand, a gallery rail, brass and leather); stone undercrofts and stables (vaults, bars, straw, one shaft of light);
+   kitchen cellars (brick barrel vaults, coal glow, sacks and strings of onions). */
+(function () {
+'use strict';
+var ART = window.ASC && window.ASC.art; if (!ART || !ART._) return;
+var X = ART._, BG = X.BG, GT = X.GT, DEC = X.DEC, TILE = X.TILE;
+var TAU = Math.PI * 2, PI = Math.PI, sin = Math.sin, cos = Math.cos, min = Math.min, max = Math.max, floor = Math.floor, abs = Math.abs, pow = Math.pow;
+var lin = X.lin, rad = X.rad, glow = X.glow, glowE = X.glowE, poly = X.poly, ell = X.ell, circ = X.circ, shade = X.shade, rgba = X.rgba, RNG = X.RNG;
+var C = X.C, fillS = X.fillS, shadowE = X.shadowE, OUT = X.OUT;
+
+/* ------------------------------------------------------------ helpers */
+function U(W, H) { return min(W, H) / 400; }
+function room(W, H, vyF) { var S = max(W, H) * 0.5, vx = W / 2, vy = H * vyF; return { S: S, vx: vx, vy: vy, p: function (x, y, z) { return [vx + x * S / z, vy + y * S / z]; } }; }
+function quad(c, a, b, d, e) { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.lineTo(e[0], e[1]); c.closePath(); }
+function addGlow(g, fn) { var op = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter'; fn(); g.globalCompositeOperation = op; }
+function vig(c, W, H, a) { X.vignette(c, W, H, a); }
+function grainy(c, W, H, R, n, a) { for (var i = 0; i < n; i++) { c.fillStyle = R() < 0.5 ? 'rgba(255,255,255,' + a + ')' : 'rgba(0,0,0,' + a + ')'; c.fillRect(R() * W, R() * H, 1.2, 1.2); } }
+/* a wall of courses of stone between two screen points, in one plane (for flat front walls) */
+function stoneWall(c, x, y, w, h, rowH, base, R, jnt) {
+  c.fillStyle = base; c.fillRect(x, y, w, h);
+  for (var j = 0; j * rowH < h; j++) { var yy = y + j * rowH, off = (j % 2) * rowH * 0.9, bw = rowH * 1.8;
+    for (var xx = x - off; xx < x + w; xx += bw) { c.fillStyle = shade(base, (R() - 0.5) * 0.14); c.fillRect(xx + 1, yy + 1, bw - 2, rowH - 2); }
+    c.fillStyle = jnt; c.fillRect(x, yy, w, 1); }
+}
+/* soft light beam between two lines (additive) */
+function beam(c, a, b, d, e, col, a0, a1) { var op = c.globalCompositeOperation; c.globalCompositeOperation = 'lighter'; quad(c, a, b, d, e); c.fillStyle = lin(c, a[0], a[1], d[0], d[1], [[0, rgba(col, a0)], [1, rgba(col, a1)]]); c.fill(); c.globalCompositeOperation = op; }
+function motes(g, R, n, x0, y0, x1, y1, t, u, col) { g.fillStyle = col; for (var i = 0; i < n; i++) { var x = x0 + R() * (x1 - x0) + sin(t * 0.4 + i) * 8 * u, y = y0 + ((R() + t * 0.01 * (0.4 + R())) % 1) * (y1 - y0); g.globalAlpha = 0.15 + 0.4 * abs(sin(t * 0.7 + i * 1.7)); g.fillRect(x, y, 1.3 * u, 1.3 * u); } g.globalAlpha = 1; }
+/* figures seen from behind (a crowd), simple dark busts */
+function crowd(c, R, x0, x1, y, n, u, col) { for (var i = 0; i < n; i++) { var x = x0 + (x1 - x0) * (i + R() * 0.8) / n, s = (8 + R() * 4) * u, yy = y + R() * 6 * u; c.fillStyle = shade(col, (R() - 0.5) * 0.3);
+  c.beginPath(); c.ellipse(x, yy + s * 1.6, s * 1.25, s * 1.1, 0, PI, TAU); c.fill(); circ(c, x, yy, s * 0.62); c.fill(); } }
+
+/* ============================================================ KAGATE: the Collegium gate at the top of the steps, early morning */
+BG.kagate = {
+  st: function (c, W, H, R) {
+    var u = U(W, H), i, k, hz = H * 0.58;
+    /* morning sky, pale gold under thin blue */
+    c.fillStyle = lin(c, 0, 0, 0, hz, [[0, '#7c98c0'], [0.55, '#c4cfd8'], [1, '#f2dcb0']]); c.fillRect(0, 0, W, hz + 2);
+    var sx = W * 0.82, sy = hz * 0.62; c.fillStyle = rad(c, sx, sy, 0, W * 0.5, [[0, 'rgba(255,236,190,0.75)'], [0.2, 'rgba(255,220,170,0.25)'], [1, 'rgba(255,220,170,0)']]); c.fillRect(0, 0, W, hz);
+    for (i = 0; i < 7; i++) { var cx = R() * W, cy = hz * (0.12 + R() * 0.4), cw = (60 + R() * 140) * u; c.fillStyle = rgba('#fff4e0', 0.25 + R() * 0.2); ell(c, cx, cy, cw, cw * 0.09); c.fill(); }
+    /* the city far below on both sides: hazy roofs */
+    for (k = 0; k < 2; k++) { var side = k ? 1 : -1, base = hz + 6 * u;
+      for (i = 0; i < 26; i++) { var bx = side < 0 ? R() * W * 0.3 : W * 0.7 + R() * W * 0.3, bw = (10 + R() * 22) * u, bh = (8 + R() * 26) * u; c.fillStyle = rgba('#8a90a8', 0.55 + R() * 0.2); c.fillRect(bx, base - bh, bw, bh + 2); poly(c, [bx - 2 * u, base - bh, bx + bw / 2, base - bh - bw * 0.35, bx + bw + 2 * u, base - bh]); c.fill(); } }
+    c.fillStyle = lin(c, 0, hz - 20 * u, 0, hz + 30 * u, [[0, 'rgba(240,220,190,0)'], [1, 'rgba(240,220,190,0.7)']]); c.fillRect(0, hz - 20 * u, W, 50 * u);
+    /* the Collegium: a long pale front with two towers and the gatehouse in the middle */
+    var fx0 = W * 0.16, fx1 = W * 0.84, ftop = hz - 120 * u, fb = hz + 30 * u;
+    stoneWall(c, fx0, ftop, fx1 - fx0, fb - ftop, 9 * u, '#cbbfa8', R, 'rgba(90,76,60,0.28)');
+    c.fillStyle = 'rgba(90,70,50,0.18)'; c.fillRect(fx0, ftop, fx1 - fx0, 6 * u);
+    for (i = 0; i < 12; i++) { var wx = fx0 + (i + 0.5) * (fx1 - fx0) / 12 - 4 * u; if (abs(wx + 4 * u - W / 2) < 60 * u) continue; var wy = ftop + 22 * u;
+      for (k = 0; k < 2; k++) { var yy = wy + k * 42 * u; c.fillStyle = '#3a3a48'; c.fillRect(wx, yy + 8 * u, 8 * u, 20 * u); c.beginPath(); c.arc(wx + 4 * u, yy + 8 * u, 4 * u, PI, TAU); c.fill(); c.fillStyle = 'rgba(255,230,180,0.35)'; c.fillRect(wx + 1 * u, yy + 9 * u, 2 * u, 18 * u); } }
+    [[fx0 - 8 * u, 50], [fx1 - 34 * u, 50]].forEach(function (tw) { var tx = tw[0], tt = ftop - tw[1] * u * 1.4;
+      stoneWall(c, tx, tt, 42 * u, fb - tt, 9 * u, '#d4c8b0', R, 'rgba(90,76,60,0.3)');
+      c.fillStyle = '#5a5a6e'; poly(c, [tx - 4 * u, tt, tx + 21 * u, tt - 46 * u, tx + 46 * u, tt]); c.fill();
+      c.fillStyle = 'rgba(255,230,190,0.35)'; poly(c, [tx + 21 * u, tt - 46 * u, tx + 46 * u, tt, tx + 32 * u, tt]); c.fill();
+      c.fillStyle = '#2e2e3a'; c.fillRect(tx + 16 * u, tt + 18 * u, 10 * u, 16 * u);
+      c.strokeStyle = '#6a5a3a'; c.lineWidth = max(1, u); c.beginPath(); c.moveTo(tx + 21 * u, tt - 46 * u); c.lineTo(tx + 21 * u, tt - 70 * u); c.stroke(); });
+    /* the gatehouse arch and the iron gates */
+    var gx = W / 2, gw = 70 * u, gt = hz - 76 * u, gb = fb;
+    stoneWall(c, gx - gw, gt - 40 * u, gw * 2, gb - gt + 40 * u, 10 * u, '#bdb098', R, 'rgba(80,66,50,0.35)');
+    c.fillStyle = '#c8b890'; c.fillRect(gx - gw - 4 * u, gt - 44 * u, gw * 2 + 8 * u, 8 * u);
+    var aw = 40 * u; c.fillStyle = '#20202a'; c.beginPath(); c.moveTo(gx - aw, gb); c.lineTo(gx - aw, gt + aw); c.arc(gx, gt + aw, aw, PI, TAU); c.lineTo(gx + aw, gb); c.closePath(); c.fill();
+    /* the yard beyond the arch, lit */
+    c.save(); c.clip(); c.fillStyle = lin(c, 0, gt, 0, gb, [[0, '#8a8070'], [1, '#c8b890']]); c.fillRect(gx - aw, gt + aw * 0.9, aw * 2, gb - gt); c.restore();
+    c.strokeStyle = '#1a1a20'; c.lineWidth = max(1.4, 2 * u);
+    for (i = -5; i <= 5; i++) { var bx2 = gx + i * aw / 5.5; c.beginPath(); c.moveTo(bx2, gb); c.lineTo(bx2, gt + aw - sqrtArc(aw, bx2 - gx)); c.stroke(); c.fillStyle = '#c8a050'; c.beginPath(); c.moveTo(bx2 - 2 * u, gt + aw - sqrtArc(aw, bx2 - gx)); c.lineTo(bx2, gt + aw - sqrtArc(aw, bx2 - gx) - 6 * u); c.lineTo(bx2 + 2 * u, gt + aw - sqrtArc(aw, bx2 - gx)); c.fill(); }
+    c.beginPath(); c.moveTo(gx - aw, gt + aw + 30 * u); c.lineTo(gx + aw, gt + aw + 30 * u); c.moveTo(gx - aw, gb - 16 * u); c.lineTo(gx + aw, gb - 16 * u); c.stroke();
+    /* the crest over the arch: a set of scales inside a ring */
+    c.strokeStyle = '#c8a050'; c.lineWidth = max(1.2, 1.6 * u); circ(c, gx, gt - 14 * u, 13 * u); c.stroke();
+    c.beginPath(); c.moveTo(gx, gt - 24 * u); c.lineTo(gx, gt - 6 * u); c.moveTo(gx - 9 * u, gt - 18 * u); c.lineTo(gx + 9 * u, gt - 18 * u); c.stroke();
+    c.beginPath(); c.arc(gx - 8 * u, gt - 13 * u, 3 * u, 0, PI); c.arc(gx + 8 * u, gt - 13 * u, 3 * u, 0, PI); c.stroke();
+    /* the steps coming up from the bottom of the frame */
+    var st0 = gb, n = 14;
+    for (i = 0; i < n; i++) { var f = i / n, y0 = st0 + pow(f, 1.6) * (H - st0) * 1.05, y1 = st0 + pow((i + 1) / n, 1.6) * (H - st0) * 1.05, hw = aw * 1.2 + f * W * 0.5;
+      c.fillStyle = shade('#b8ab90', -0.05 + (i % 2) * 0.04 - f * 0.12); c.fillRect(gx - hw, y0, hw * 2, y1 - y0 + 1);
+      c.fillStyle = 'rgba(255,240,210,0.35)'; c.fillRect(gx - hw, y0, hw * 2, max(1, 1.2 * u));
+      c.fillStyle = 'rgba(40,30,20,0.35)'; c.fillRect(gx - hw, y1 - max(1, 1.5 * u), hw * 2, max(1, 1.5 * u));
+      if (i === 5 || i === 9) { c.strokeStyle = 'rgba(40,30,20,0.6)'; c.lineWidth = max(0.8, u); var cx0 = gx + (i === 5 ? -0.3 : 0.25) * hw; c.beginPath(); c.moveTo(cx0, y0 + 1); c.lineTo(cx0 + 4 * u, y0 + (y1 - y0) * 0.4); c.lineTo(cx0 - 2 * u, y0 + (y1 - y0) * 0.7); c.lineTo(cx0 + 3 * u, y1); c.stroke(); } }
+    /* low walls beside the steps */
+    c.fillStyle = '#a89a80'; poly(c, [gx - aw * 1.3, gb, gx - aw * 1.3, gb - 10 * u, 0, H - 30 * u, 0, H]); c.fill(); poly(c, [gx + aw * 1.3, gb, gx + aw * 1.3, gb - 10 * u, W, H - 30 * u, W, H]); c.fill();
+    c.fillStyle = 'rgba(255,240,200,0.3)'; poly(c, [gx - aw * 1.3, gb - 10 * u, 0, H - 30 * u, 0, H - 27 * u, gx - aw * 1.3, gb - 8 * u]); c.fill();
+    vig(c, W, H, 0.35); grainy(c, W, H, R, 500, 0.03);
+    var flags = []; [[fx0 + 13 * u, ftop - 70 * u - 20 * u], [fx1 - 13 * u, ftop - 70 * u - 20 * u]].forEach(function (p) { flags.push(p); });
+    return { u: u, flags: flags, sun: [sx, sy], gate: [gx, gt + aw, aw], fx: [fx0, fx1, ftop] };
+  },
+  dyn: function (g, W, H, t, opt, d) {
+    var u = d.u, i;
+    for (i = 0; i < d.flags.length; i++) { var p = d.flags[i]; g.fillStyle = '#7a1e2a'; g.beginPath(); g.moveTo(p[0], p[1]);
+      for (var k = 0; k <= 8; k++) { var f = k / 8; g.lineTo(p[0] + f * 26 * u, p[1] + sin(t * 4 + f * 5 + i) * 2.5 * u * f); }
+      for (k = 8; k >= 0; k--) { f = k / 8; g.lineTo(p[0] + f * 26 * u, p[1] + 12 * u + sin(t * 4 + f * 5 + i + 0.4) * 2.5 * u * f); } g.closePath(); g.fill();
+      g.fillStyle = '#c8a050'; g.fillRect(p[0] + 8 * u, p[1] + 5 * u + sin(t * 4 + 2 + i) * u, 6 * u, 2 * u); }
+    /* birds over the roofs */
+    g.strokeStyle = 'rgba(40,40,60,0.7)'; g.lineWidth = max(1, u);
+    for (i = 0; i < 5; i++) { var bx = ((t * 12 * (0.6 + i * 0.15) + i * 140) % (W + 80)) - 40, by = d.fx[2] - 60 * u - i * 12 * u + sin(t + i) * 6 * u, fl = sin(t * 8 + i * 2) * 3 * u;
+      g.beginPath(); g.moveTo(bx - 5 * u, by - fl); g.quadraticCurveTo(bx - 2 * u, by - 2 * u, bx, by); g.quadraticCurveTo(bx + 2 * u, by - 2 * u, bx + 5 * u, by - fl); g.stroke(); }
+    addGlow(g, function () { glow(g, d.sun[0], d.sun[1], 70 * u * (1 + 0.03 * sin(t)), '#fff0c8', 0.25); glowE(g, d.gate[0], d.gate[1] + d.gate[2], d.gate[2] * 1.1, d.gate[2] * 1.6, '#ffe8b0', 0.12); });
+  }
+};
+function sqrtArc(r, dx) { var q = r * r - dx * dx; return q > 0 ? Math.sqrt(q) : 0; }
+
+/* ============================================================ KACLASS: a classroom (slates, high windows, a stove, a teacher's desk) */
+BG.kaclass = {
+  st: function (c, W, H, R) {
+    var u = U(W, H), Rm = room(W, H, 0.42), P = Rm.p, zb = 4.2, Yf = 1.1, Yc = -1.5, i, k, z;
+    c.fillStyle = '#2a2420'; c.fillRect(0, 0, W, H);
+    quad(c, P(-1, Yc, 1), P(1, Yc, 1), P(1, Yc, zb), P(-1, Yc, zb)); c.fillStyle = '#3c342c'; c.fill();
+    quad(c, P(-1, Yf, zb), P(1, Yf, zb), P(1, Yf, 1), P(-1, Yf, 1)); c.fillStyle = lin(c, 0, P(0, Yf, zb)[1], 0, H, [[0, '#4a3828'], [1, '#6e5238']]); c.fill();
+    /* plaster walls: green below a dado rail, cream above */
+    function wall(side) { quad(c, P(side, Yc, 1), P(side, Yc, zb), P(side, Yf, zb), P(side, Yf, 1)); c.fillStyle = side < 0 ? '#c8bca0' : '#bcb094'; c.fill();
+      quad(c, P(side, 0.2, 1), P(side, 0.2, zb), P(side, Yf, zb), P(side, Yf, 1)); c.fillStyle = side < 0 ? '#4a5a44' : '#42523e'; c.fill();
+      quad(c, P(side, 0.17, 1), P(side, 0.17, zb), P(side, 0.23, zb), P(side, 0.23, 1)); c.fillStyle = '#6a5032'; c.fill(); }
+    wall(-1); wall(1);
+    var b0 = P(-1, Yc, zb), b1 = P(1, Yf, zb); c.fillStyle = '#d0c4a8'; c.fillRect(b0[0], b0[1], b1[0] - b0[0], b1[1] - b0[1]);
+    var dr = P(-1, 0.2, zb); c.fillStyle = '#4e5e48'; c.fillRect(b0[0], dr[1], b1[0] - b0[0], b1[1] - dr[1]);
+    /* the big slate board on the back wall with chalk: rings, arrows and a list of names */
+    var s0 = P(-0.62, -0.95, zb), s1 = P(0.62, 0.05, zb), sw = s1[0] - s0[0], sh = s1[1] - s0[1];
+    c.fillStyle = '#5a4028'; c.fillRect(s0[0] - 4 * u, s0[1] - 4 * u, sw + 8 * u, sh + 8 * u); c.fillStyle = '#26302c'; c.fillRect(s0[0], s0[1], sw, sh);
+    c.strokeStyle = 'rgba(230,236,230,0.65)'; c.lineWidth = max(0.8, u);
+    circ(c, s0[0] + sw * 0.2, s0[1] + sh * 0.45, sh * 0.25); c.stroke(); circ(c, s0[0] + sw * 0.2, s0[1] + sh * 0.45, sh * 0.13); c.stroke();
+    for (i = 0; i < 6; i++) { var a = i / 6 * TAU; c.beginPath(); c.moveTo(s0[0] + sw * 0.2 + cos(a) * sh * 0.27, s0[1] + sh * 0.45 + sin(a) * sh * 0.27); c.lineTo(s0[0] + sw * 0.2 + cos(a) * sh * 0.36, s0[1] + sh * 0.45 + sin(a) * sh * 0.36); c.stroke(); }
+    c.beginPath(); c.moveTo(s0[0] + sw * 0.36, s0[1] + sh * 0.45); c.lineTo(s0[0] + sw * 0.5, s0[1] + sh * 0.45); c.lineTo(s0[0] + sw * 0.47, s0[1] + sh * 0.4); c.moveTo(s0[0] + sw * 0.5, s0[1] + sh * 0.45); c.lineTo(s0[0] + sw * 0.47, s0[1] + sh * 0.5); c.stroke();
+    for (i = 0; i < 6; i++) { var ly = s0[1] + sh * (0.15 + i * 0.13), lw = sw * (0.18 + R() * 0.2); c.beginPath(); c.moveTo(s0[0] + sw * 0.58, ly); for (k = 0; k < 10; k++) c.lineTo(s0[0] + sw * 0.58 + lw * k / 9, ly + (R() - 0.5) * 2 * u); c.stroke(); }
+    c.fillStyle = 'rgba(230,236,230,0.15)'; c.fillRect(s0[0] + sw * 0.05, s0[1] + sh * 0.8, sw * 0.4, sh * 0.06);
+    c.fillStyle = '#6a4a2c'; c.fillRect(s0[0] - 4 * u, s1[1] + 4 * u, sw + 8 * u, 3 * u); c.fillStyle = '#f0f0e8'; c.fillRect(s0[0] + sw * 0.3, s1[1] + 2.5 * u, 6 * u, 1.6 * u);
+    /* three tall windows on the left wall, morning light falling across the room */
+    var wins = [];
+    for (i = 0; i < 3; i++) { var z0 = 1.35 + i * 0.9, z1 = z0 + 0.45, a0 = P(-1, -1.25, z0), a1 = P(-1, -1.25, z1), a2 = P(-1, 0.1, z1), a3 = P(-1, 0.1, z0);
+      quad(c, a0, a1, a2, a3); c.fillStyle = lin(c, 0, a0[1], 0, a3[1], [[0, '#b8d0e8'], [1, '#f0e8d0']]); c.fill();
+      c.strokeStyle = '#4a3a2a'; c.lineWidth = max(1, 1.5 * u); c.stroke(); var m0 = P(-1, -1.25, (z0 + z1) / 2), m1 = P(-1, 0.1, (z0 + z1) / 2); c.beginPath(); c.moveTo(m0[0], m0[1]); c.lineTo(m1[0], m1[1]);
+      for (k = 1; k < 4; k++) { var yy = -1.25 + k * 1.35 / 4, q0 = P(-1, yy, z0), q1 = P(-1, yy, z1); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); } c.stroke();
+      var f0 = P(-0.1, Yf, z0 + 0.4), f1 = P(0.25, Yf, z1 + 0.5); wins.push([a0, a1, f1, f0]); beam(c, a0, a1, f1, f0, '#fff0c8', 0.18, 0.03);
+      quad(c, P(-0.3, Yf, z0 + 0.2), P(0.1, Yf, z1 + 0.3), P(0.4, Yf, z1 + 0.6), P(0, Yf, z0 + 0.5)); c.fillStyle = 'rgba(255,236,190,0.12)'; c.fill(); }
+    /* rows of desks */
+    for (k = 0; k < 4; k++) for (i = 0; i < 3; i++) { var dz = 3.55 - k * 0.62, dx = -0.6 + i * 0.6, dt = P(dx - 0.2, 0.55, dz), dt2 = P(dx + 0.2, 0.55, dz), db = P(dx + 0.2, 0.55, dz - 0.18), da = P(dx - 0.2, 0.55, dz - 0.18);
+      quad(c, da, db, dt2, dt); c.fillStyle = shade('#7a5634', -0.1 * (3 - k) * 0.3); c.fill();
+      var fr = P(dx - 0.2, 0.62, dz - 0.18), fr2 = P(dx + 0.2, 0.62, dz - 0.18); c.fillStyle = '#4a321e'; c.fillRect(da[0], da[1], db[0] - da[0], fr[1] - da[1]);
+      var lg1 = P(dx - 0.18, Yf, dz - 0.16), lg2 = P(dx + 0.18, Yf, dz - 0.16); c.fillStyle = '#2a2018'; c.fillRect(fr[0] + 1, fr[1], max(1.5, 2 * u * 3 / dz), lg1[1] - fr[1]); c.fillRect(fr2[0] - 3 * u * 3 / dz, fr2[1], max(1.5, 2 * u * 3 / dz), lg2[1] - fr2[1]);
+      if (R() < 0.6) { var sl = P(dx - 0.05 + (R() - 0.5) * 0.15, 0.55, dz - 0.08), ss = Rm.S / dz * 0.07; c.fillStyle = '#3a4440'; c.fillRect(sl[0] - ss, sl[1] - ss * 0.35, ss * 2, ss * 0.6); c.strokeStyle = '#8a6a3a'; c.lineWidth = 1; c.strokeRect(sl[0] - ss, sl[1] - ss * 0.35, ss * 2, ss * 0.6); } }
+    /* the teacher's desk at the front with a lamp and the brass listening plate */
+    var tz = 3.9, tl = P(0.25, 0.42, tz), tr = P(0.85, 0.42, tz), tb = P(0.85, 0.42, tz - 0.25), ta = P(0.25, 0.42, tz - 0.25);
+    quad(c, ta, tb, tr, tl); c.fillStyle = '#5a3a22'; c.fill(); var tf = P(0.25, Yf, tz - 0.25); c.fillStyle = '#3a2414'; c.fillRect(ta[0], ta[1], tb[0] - ta[0], tf[1] - ta[1]);
+    var pl = P(0.55, 0.42, tz - 0.12), ps = Rm.S / tz * 0.06; c.fillStyle = lin(c, pl[0] - ps, 0, pl[0] + ps, 0, [[0, '#8a6020'], [0.5, '#f0cc70'], [1, '#7a5018']]); ell(c, pl[0], pl[1] - ps * 0.2, ps, ps * 0.35); c.fill();
+    c.strokeStyle = 'rgba(60,40,10,0.7)'; c.lineWidth = 0.8; ell(c, pl[0], pl[1] - ps * 0.2, ps * 0.6, ps * 0.2); c.stroke();
+    /* the iron stove in the right corner with its pipe */
+    var sv = P(0.88, Yf, 3.0), sz = Rm.S / 3.0 * 0.18; c.fillStyle = '#1e1c1c'; c.fillRect(sv[0] - sz * 0.5, sv[1] - sz * 1.1, sz, sz * 1.1); c.fillStyle = '#ff9a40'; c.fillRect(sv[0] - sz * 0.25, sv[1] - sz * 0.6, sz * 0.5, sz * 0.18);
+    c.fillStyle = '#2a2626'; c.fillRect(sv[0] - sz * 0.1, P(0, Yc, 3)[1], sz * 0.2, sv[1] - sz * 1.1 - P(0, Yc, 3)[1]);
+    vig(c, W, H, 0.45); grainy(c, W, H, R, 400, 0.03);
+    return { u: u, wins: wins, stove: [sv[0], sv[1] - sz * 0.5, sz], plate: [pl[0], pl[1], ps] };
+  },
+  dyn: function (g, W, H, t, opt, d) {
+    var u = d.u, R = RNG(31);
+    addGlow(g, function () { var f = 0.85 + 0.15 * sin(t * 7) * sin(t * 3.1); glow(g, d.stove[0], d.stove[1], d.stove[2] * 1.4 * f, '#ff9a50', 0.35); glow(g, d.plate[0], d.plate[1], d.plate[2] * 1.8, '#ffe0a0', 0.12 + 0.06 * sin(t * 1.5)); });
+    for (var i = 0; i < d.wins.length; i++) { var b = d.wins[i]; motes(g, R, 14, min(b[0][0], b[3][0]), b[0][1], max(b[1][0], b[2][0]), b[2][1], t, u, '#fff8e0'); }
+  }
+};
+
+/* ============================================================ KABOARD: the great hall and the rank board */
+BG.kaboard = {
+  st: function (c, W, H, R) {
+    var u = U(W, H), Rm = room(W, H, 0.36), P = Rm.p, zb = 5, Yf = 1.2, Yc = -2.1, i, k, z;
+    c.fillStyle = '#18140f'; c.fillRect(0, 0, W, H);
+    quad(c, P(-1.2, Yf, zb), P(1.2, Yf, zb), P(1.2, Yf, 1), P(-1.2, Yf, 1)); c.fillStyle = lin(c, 0, P(0, Yf, zb)[1], 0, H, [[0, '#3a3026'], [1, '#5a4a38']]); c.fill();
+    for (k = 0; k < 9; k++) for (i = -4; i <= 4; i++) { if ((i + k) % 2) continue; var zz = 1 + k * (zb - 1) / 9, zz2 = 1 + (k + 1) * (zb - 1) / 9; quad(c, P(i * 0.28, Yf, zz2), P((i + 1) * 0.28, Yf, zz2), P((i + 1) * 0.28, Yf, zz), P(i * 0.28, Yf, zz)); c.fillStyle = 'rgba(20,14,10,0.25)'; c.fill(); }
+    function side(sx) { quad(c, P(sx, Yc, 1), P(sx, Yc, zb), P(sx, Yf, zb), P(sx, Yf, 1)); c.fillStyle = '#5a4a3a'; c.fill();
+      for (z = 1.3; z < zb; z += 0.9) { var a0 = P(sx, -1.7, z), a1 = P(sx, -1.7, z + 0.35), a2 = P(sx, -0.6, z + 0.35), a3 = P(sx, -0.6, z); quad(c, a0, a1, a2, a3); c.fillStyle = '#9ab0c8'; c.fill(); c.strokeStyle = '#2a2018'; c.lineWidth = max(1, u); c.stroke();
+        quad(c, P(sx, Yc, z - 0.08), P(sx, Yc, z), P(sx, Yf, z), P(sx, Yf, z - 0.08)); c.fillStyle = '#3e3226'; c.fill(); }
+      quad(c, P(sx, 0.4, 1), P(sx, 0.4, zb), P(sx, Yf, zb), P(sx, Yf, 1)); c.fillStyle = '#3a2a1c'; c.fill(); }
+    side(-1.2); side(1.2);
+    var bw0 = P(-1.2, Yc, zb), bw1 = P(1.2, Yf, zb); c.fillStyle = '#4e4032'; c.fillRect(bw0[0], bw0[1], bw1[0] - bw0[0], bw1[1] - bw0[1]);
+    /* the board: tall dark wood, sixty gilded name strips in two columns */
+    var B0 = P(-0.75, -1.85, zb - 0.05), B1 = P(0.75, 0.85, zb - 0.05), bw = B1[0] - B0[0], bh = B1[1] - B0[1];
+    c.fillStyle = '#2a1a10'; c.fillRect(B0[0] - 5 * u, B0[1] - 12 * u, bw + 10 * u, bh + 16 * u);
+    c.fillStyle = '#c8a050'; c.fillRect(B0[0] - 5 * u, B0[1] - 12 * u, bw + 10 * u, 3 * u); c.fillRect(B0[0] + bw * 0.3, B0[1] - 10 * u, bw * 0.4, 6 * u);
+    c.fillStyle = '#3a2416'; c.fillRect(B0[0], B0[1], bw, bh);
+    var rows = 30, rh = bh / rows;
+    for (k = 0; k < 2; k++) for (i = 0; i < rows; i++) { var x = B0[0] + k * bw / 2 + bw * 0.03, y = B0[1] + i * rh + rh * 0.2, w = bw / 2 - bw * 0.06, gilt = (k === 0 && i < 3);
+      c.fillStyle = gilt ? '#f0cc70' : rgba('#d8b060', 0.5 + R() * 0.25); c.fillRect(x, y, w * 0.12, rh * 0.6);
+      c.fillStyle = gilt ? '#f8dc90' : rgba('#d8b060', 0.35 + R() * 0.3); c.fillRect(x + w * 0.18, y, w * (0.4 + R() * 0.4), rh * 0.6); }
+    var line = B0[1] + rows * rh * (50 / 60) * 2 - bh, ly = B0[1] + 20 * rh; c.fillStyle = '#a02a20'; c.fillRect(B0[0] + bw / 2, ly - 0.6 * u, bw / 2, max(1, 1.4 * u));
+    /* the painter's ladder leaning on the board */
+    var la = P(0.6, -0.6, zb - 0.2), lb = P(0.95, Yf, zb - 0.5); c.strokeStyle = '#7a5a34'; c.lineWidth = max(1.2, 1.8 * u);
+    c.beginPath(); c.moveTo(la[0], la[1]); c.lineTo(lb[0], lb[1]); c.moveTo(la[0] + 10 * u, la[1]); c.lineTo(lb[0] + 14 * u, lb[1]); c.stroke();
+    for (i = 1; i < 10; i++) { var f = i / 10; c.beginPath(); c.moveTo(la[0] + (lb[0] - la[0]) * f, la[1] + (lb[1] - la[1]) * f); c.lineTo(la[0] + 10 * u + (lb[0] + 4 * u - la[0]) * f, la[1] + (lb[1] - la[1]) * f); c.stroke(); }
+    /* hammerbeam roof and two iron candle wheels */
+    var wheels = [];
+    for (z = 1.4; z < zb; z += 0.7) { var r0 = P(-1.2, Yc, z), r1 = P(1.2, Yc, z), mid = P(0, Yc - 0.5, z); c.strokeStyle = '#1a120c'; c.lineWidth = max(2, 6 * u / z); c.beginPath(); c.moveTo(r0[0], r0[1]); c.lineTo(mid[0], mid[1]); c.lineTo(r1[0], r1[1]); c.stroke(); }
+    [2.0, 3.4].forEach(function (zw) { var wc = P(0, -1.0, zw), wr = Rm.S / zw * 0.28; c.strokeStyle = '#1a1410'; c.lineWidth = max(1, 2 * u); c.beginPath(); c.moveTo(wc[0], P(0, Yc, zw)[1]); c.lineTo(wc[0], wc[1]); c.stroke(); ell(c, wc[0], wc[1], wr, wr * 0.18); c.stroke();
+      var cs = []; for (var j = 0; j < 10; j++) { var a = j / 10 * TAU, cx = wc[0] + cos(a) * wr, cy = wc[1] + sin(a) * wr * 0.18; c.fillStyle = '#f0e8d0'; c.fillRect(cx - 1 * u, cy - 5 * u, 2 * u, 5 * u); cs.push([cx, cy - 6 * u]); } wheels.push({ c: cs, r: wr }); });
+    /* the crowd of students at the board, from behind */
+    crowd(c, R, W * 0.05, W * 0.95, H * 0.78, 16, u * 1.6, '#1e2230');
+    crowd(c, R, -W * 0.05, W * 1.05, H * 0.88, 11, u * 2.2, '#141820');
+    vig(c, W, H, 0.5); grainy(c, W, H, R, 400, 0.03);
+    return { u: u, wheels: wheels, board: [B0[0], B0[1], bw, bh] };
+  },
+  dyn: function (g, W, H, t, opt, d) {
+    var u = d.u;
+    addGlow(g, function () { for (var i = 0; i < d.wheels.length; i++) { var w = d.wheels[i]; for (var j = 0; j < w.c.length; j++) { var p = w.c[j], f = 0.8 + 0.2 * sin(t * 9 + j * 2.3 + i); glow(g, p[0], p[1], 6 * u * f, '#ffd890', 0.6); } glowE(g, w.c[0][0] - w.r, w.c[0][1] + 10 * u, w.r * 1.6, w.r * 0.8, '#ffc870', 0.18); }
+      glowE(g, d.board[0] + d.board[2] / 2, d.board[1] + d.board[3] * 0.1, d.board[2] * 0.5, d.board[3] * 0.15, '#ffd890', 0.08 + 0.03 * sin(t * 1.7)); });
+  }
+};
+
+/* ============================================================ KAYARD: the drill yard (raked sand, high walls, gallery, brass rings) */
+BG.kayard = {
+  st: function (c, W, H, R) {
+    var u = U(W, H), hz = H * 0.44, i, k;
+    c.fillStyle = lin(c, 0, 0, 0, hz, [[0, '#8aa4c8'], [1, '#dcd8c8']]); c.fillRect(0, 0, W, hz);
+    for (i = 0; i < 5; i++) { c.fillStyle = 'rgba(255,255,255,0.35)'; ell(c, R() * W, hz * (0.1 + R() * 0.3), (40 + R() * 90) * u, (5 + R() * 5) * u); c.fill(); }
+    /* the far wall with the gallery on top */
+    var wt = hz - 70 * u, wb = hz + 40 * u;
+    for (i = 0; i < 5; i++) { var tx = R() * W, th = (40 + R() * 60) * u; c.fillStyle = '#b8ae98'; c.fillRect(tx, wt - th, (16 + R() * 20) * u, th); c.fillStyle = '#5a5a6e'; poly(c, [tx - 3 * u, wt - th, tx + 12 * u, wt - th - 18 * u, tx + 30 * u, wt - th]); c.fill(); }
+    stoneWall(c, 0, wt, W, wb - wt, 8 * u, '#b0a48a', R, 'rgba(80,66,50,0.3)');
+    c.fillStyle = '#6a5030'; c.fillRect(0, wt + 18 * u, W, 4 * u);
+    for (i = 0; i * 14 * u < W; i++) { c.fillStyle = '#5a4028'; c.fillRect(i * 14 * u, wt + 6 * u, 2 * u, 12 * u); }
+    c.fillStyle = '#5a4028'; c.fillRect(0, wt + 4 * u, W, 3 * u);
+    crowd(c, R, W * 0.1, W * 0.35, wt + 4 * u, 6, u * 0.7, '#3a3a4e'); crowd(c, R, W * 0.6, W * 0.9, wt + 4 * u, 5, u * 0.7, '#3e3a48');
+    /* the construct gates: three iron doors in the wall */
+    [0.2, 0.5, 0.8].forEach(function (f) { var gx = W * f, gw = 24 * u, gt = wb - 46 * u; c.fillStyle = '#2a2622'; c.fillRect(gx - gw, gt + gw * 0.5, gw * 2, wb - gt - gw * 0.5); c.beginPath(); c.arc(gx, gt + gw * 0.5, gw, PI, TAU); c.fill();
+      c.strokeStyle = '#4a4440'; c.lineWidth = max(1, 1.5 * u); for (var j = -3; j <= 3; j++) { c.beginPath(); c.moveTo(gx + j * gw / 3.5, wb); c.lineTo(gx + j * gw / 3.5, gt + gw * 0.5 - sqrtArc(gw, j * gw / 3.5)); c.stroke(); }
+      c.fillStyle = '#c8a050'; c.fillRect(gx - 3 * u, gt + 2 * u, 6 * u, 4 * u); });
+    /* the sand, raked, with long shadows of the wall */
+    c.fillStyle = lin(c, 0, wb, 0, H, [[0, '#c8b48c'], [1, '#e4d2a8']]); c.fillRect(0, wb, W, H - wb);
+    c.fillStyle = 'rgba(80,60,40,0.22)'; poly(c, [0, wb, W, wb, W * 0.9, wb + 26 * u, 0, wb + 40 * u]); c.fill();
+    c.strokeStyle = 'rgba(120,96,64,0.35)'; c.lineWidth = max(0.7, 0.8 * u);
+    for (k = 0; k < 26; k++) { var y = wb + pow(k / 26, 1.5) * (H - wb), amp = (1 + k * 0.1) * u; c.beginPath(); for (var x = 0; x <= W; x += 10 * u) c.lineTo(x, y + sin(x * 0.03 + k) * amp); c.stroke(); }
+    /* two brass target rings in the sand, in perspective */
+    var rings = [];
+    [[0.3, 0.72, 46], [0.72, 0.66, 36]].forEach(function (r) { var rx = W * r[0], ry = H * r[1], rr = r[2] * u * (W / H > 1.2 ? 1 : 0.9);
+      c.fillStyle = 'rgba(60,40,20,0.25)'; ell(c, rx + 3 * u, ry + 4 * u, rr, rr * 0.3); c.fill();
+      c.strokeStyle = '#6a4818'; c.lineWidth = max(3, 6 * u); ell(c, rx, ry, rr, rr * 0.3); c.stroke(); c.strokeStyle = '#e8c060'; c.lineWidth = max(1.5, 3 * u); ell(c, rx, ry - 1.5 * u, rr, rr * 0.3); c.stroke();
+      for (var j = 0; j < 8; j++) { var a = j / 8 * TAU; c.fillStyle = '#f8dc90'; circ(c, rx + cos(a) * rr, ry - 1.5 * u + sin(a) * rr * 0.3, 1.6 * u); c.fill(); } rings.push([rx, ry, rr]); });
+    /* a rack of practice staves at the right */
+    var rx2 = W * 0.9, ry2 = H * 0.62; c.fillStyle = '#5a3a20'; c.fillRect(rx2 - 22 * u, ry2 - 4 * u, 44 * u, 4 * u); c.fillRect(rx2 - 22 * u, ry2 - 40 * u, 44 * u, 3 * u);
+    for (i = 0; i < 6; i++) { c.fillStyle = shade('#a07a48', (R() - 0.5) * 0.2); c.fillRect(rx2 - 18 * u + i * 7 * u, ry2 - 50 * u, 2.4 * u, 48 * u); }
+    vig(c, W, H, 0.3); grainy(c, W, H, R, 700, 0.035);
+    return { u: u, rings: rings, wb: wb };
+  },
+  dyn: function (g, W, H, t, opt, d) {
+    var u = d.u, R = RNG(9);
+    addGlow(g, function () { for (var i = 0; i < d.rings.length; i++) { var r = d.rings[i], k = (t * 0.5 + i * 0.3) % 1; g.strokeStyle = rgba('#fff0b0', 0.25 * (1 - k)); g.lineWidth = 2 * u; ell(g, r[0], r[1] - 1.5 * u, r[2] * (1 + k * 0.08), r[2] * 0.3 * (1 + k * 0.08)); g.stroke(); } });
+    g.fillStyle = 'rgba(230,210,170,0.5)'; for (var j = 0; j < 30; j++) { var x = ((R() * W + t * 18 * (0.5 + R())) % (W + 40)) - 20, y = d.wb + R() * (H - d.wb) - sin(t + j) * 4 * u; g.globalAlpha = 0.2 + 0.3 * R(); g.fillRect(x, y, 1.6 * u, 1 * u); } g.globalAlpha = 1;
+  }
+};
+
+/* ============================================================ KAPENS: the pens under the yard (vault, bars, straw, one grate of light) */
+BG.kapens = {
+  st: function (c, W, H, R) {
+    var u = U(W, H), Rm = room(W, H, 0.45), P = Rm.p, zb = 4.4, Yf = 1, Yc = -1.2, i, k, z;
+    c.fillStyle = '#0c0b0a'; c.fillRect(0, 0, W, H);
+    quad(c, P(-1, Yf, zb), P(1, Yf, zb), P(1, Yf, 1), P(-1, Yf, 1)); c.fillStyle = lin(c, 0, P(0, Yf, zb)[1], 0, H, [[0, '#24201a'], [1, '#3a3228']]); c.fill();
+    /* barrel vault ceiling made of ribs */
+    for (z = 1.1; z < zb; z += 0.45) { c.strokeStyle = shade('#4a4238', -0.1 - (z - 1) * 0.08); c.lineWidth = max(2, 9 * u / z); c.beginPath();
+      for (k = 0; k <= 16; k++) { var a = PI + k / 16 * PI, p = P(cos(a), Yc * 0.4 + sin(a) * 0.9, z); if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); } c.stroke(); }
+    function wall(sx) { quad(c, P(sx, Yc * 0.4, 1), P(sx, Yc * 0.4, zb), P(sx, Yf, zb), P(sx, Yf, 1)); c.fillStyle = '#2a2620'; c.fill();
+      for (z = 1.2; z < zb - 0.3; z += 0.8) { /* a cage cell, bars toward us */ var c0 = P(sx, -0.3, z), c1 = P(sx, -0.3, z + 0.6), c2 = P(sx, Yf, z + 0.6), c3 = P(sx, Yf, z);
+        quad(c, c0, c1, c2, c3); c.fillStyle = '#100e0c'; c.fill(); c.strokeStyle = '#4a4440'; c.lineWidth = max(1, 3 * u / z);
+        for (k = 0; k <= 6; k++) { var bz = z + k * 0.1, t0 = P(sx, -0.3, bz), t1 = P(sx, Yf, bz); c.beginPath(); c.moveTo(t0[0], t0[1]); c.lineTo(t1[0], t1[1]); c.stroke(); }
+        var h0 = P(sx, -0.1, z), h1 = P(sx, -0.1, z + 0.6); c.beginPath(); c.moveTo(h0[0], h0[1]); c.lineTo(h1[0], h1[1]); c.stroke();
+        var st = P(sx * 0.98, Yf, z + 0.3); c.fillStyle = '#6a5a30'; ell(c, st[0], st[1], 14 * u / z * 3, 4 * u / z * 3); c.fill(); } }
+    wall(-1); wall(1);
+    var bk0 = P(-1, Yc * 0.4 - 0.9, zb), bk1 = P(1, Yf, zb); c.fillStyle = '#1a1814'; c.fillRect(bk0[0], bk0[1], bk1[0] - bk0[0], bk1[1] - bk0[1]);
+    /* the big back pen: a wide black mouth with a broken gate hanging open */
+    var m0 = P(-0.5, -0.5, zb), m1 = P(0.5, Yf, zb); c.fillStyle = '#050404'; c.fillRect(m0[0], m0[1], m1[0] - m0[0], m1[1] - m0[1]);
+    c.strokeStyle = '#3a3430'; c.lineWidth = max(1.5, 2.2 * u); for (i = 0; i < 6; i++) { var gx = m0[0] + (m1[0] - m0[0]) * (0.55 + i * 0.07), sk = i * 2 * u; c.beginPath(); c.moveTo(gx, m0[1] + sk); c.lineTo(gx + 6 * u, m1[1]); c.stroke(); }
+    /* claw marks on the floor and a gutter of dark water */
+    c.strokeStyle = 'rgba(10,8,6,0.6)'; c.lineWidth = max(1, 1.5 * u);
+    for (i = 0; i < 4; i++) { var cz = 2 + R() * 1.6, cx = (R() - 0.5) * 0.8; for (k = 0; k < 4; k++) { var p0 = P(cx + k * 0.03, Yf, cz), p1 = P(cx + k * 0.03 + 0.08, Yf, cz - 0.4); c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); } }
+    quad(c, P(-0.06, Yf, zb), P(0.06, Yf, zb), P(0.06, Yf, 1), P(-0.06, Yf, 1)); c.fillStyle = 'rgba(30,40,50,0.6)'; c.fill();
+    /* the grate in the ceiling with daylight falling through it */
+    var g0 = P(-0.22, -1.05, 2.2), g1 = P(0.22, -1.05, 2.2), f0 = P(-0.32, Yf, 2.6), f1 = P(0.32, Yf, 2.6);
+    beam(c, g0, g1, f1, f0, '#dce8f0', 0.22, 0.05);
+    c.fillStyle = '#c8d8e0'; c.fillRect(g0[0], g0[1] - 3 * u, g1[0] - g0[0], 6 * u); c.strokeStyle = '#1a1816'; c.lineWidth = max(1, 1.6 * u); for (i = 0; i <= 6; i++) { var gx2 = g0[0] + (g1[0] - g0[0]) * i / 6; c.beginPath(); c.moveTo(gx2, g0[1] - 3 * u); c.lineTo(gx2, g0[1] + 3 * u); c.stroke(); }
+    quad(c, P(-0.3, Yf, 2.4), P(0.3, Yf, 2.4), f1, f0); c.fillStyle = 'rgba(200,220,230,0.14)'; c.fill();
+    var chains = []; for (i = 0; i < 4; i++) { var cz2 = 1.6 + i * 0.7, cxx = (i % 2 ? 0.55 : -0.55), top = P(cxx, Yc * 0.4 - 0.6, cz2), bot = P(cxx, -0.1 + R() * 0.3, cz2); chains.push([top, bot, Rm.S / cz2 * 0.012]); }
+    vig(c, W, H, 0.7); grainy(c, W, H, R, 500, 0.03);
+    return { u: u, beam: [g0, g1, f1, f0], chains: chains, drip: [P(0.4, -0.5, 2)[0], P(0.4, -0.5, 2)[1], P(0.4, Yf, 2)[1]] };
+  },
+  dyn: function (g, W, H, t, opt, d) {
+    var u = d.u, i, R = RNG(5);
+    for (i = 0; i < d.chains.length; i++) { var c = d.chains[i], sw = sin(t * 0.8 + i) * 3 * u; g.strokeStyle = '#4a4440'; g.lineWidth = max(1, c[2]);
+      g.beginPath(); for (var k = 0; k <= 10; k++) { var f = k / 10, x = c[0][0] + (c[1][0] - c[0][0]) * f + sw * f, y = c[0][1] + (c[1][1] - c[0][1]) * f; g.moveTo(x - c[2], y); g.lineTo(x + c[2], y + c[2] * 1.5); } g.stroke(); }
+    var b = d.beam; motes(g, R, 24, b[0][0], b[0][1], b[1][0], b[2][1], t, u, '#e8f0f8');
+    var ph = (t * 0.7) % 1; g.fillStyle = 'rgba(160,190,210,0.8)'; g.fillRect(d.drip[0], d.drip[1] + (d.drip[2] - d.drip[1]) * ph * ph, 1.4 * u, 3 * u);
+    if (ph > 0.92) { g.strokeStyle = 'rgba(160,190,210,0.5)'; g.lineWidth = 1; ell(g, d.drip[0], d.drip[2], (ph - 0.92) * 120 * u, (ph - 0.92) * 30 * u); g.stroke(); }
+  }
+};
+
+/* ============================================================ KACELLAR: the kitchen cellar (brick vaults, barrels, sacks, the coal chute) */
+BG.kacellar = {
+  st: function (c, W, H, R) {
+    var u = U(W, H), Rm = room(W, H, 0.45), P = Rm.p, zb = 4, Yf = 1, Yc = -1.1, i, k, z;
+    c.fillStyle = '#140c08'; c.fillRect(0, 0, W, H);
+    quad(c, P(-1, Yf, zb), P(1, Yf, zb), P(1, Yf, 1), P(-1, Yf, 1)); c.fillStyle = lin(c, 0, P(0, Yf, zb)[1], 0, H, [[0, '#2a1a12'], [1, '#4a3022']]); c.fill();
+    /* brick barrel vault: courses as curves */
+    for (z = 1; z < zb; z += 0.22) { c.strokeStyle = 'rgba(20,10,6,0.6)'; c.lineWidth = max(0.8, 1.6 * u / z); c.beginPath();
+      for (k = 0; k <= 18; k++) { var a = PI + k / 18 * PI, p = P(cos(a), sin(a) * 1.0 - 0.1, z); if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); } c.stroke(); }
+    var vb0 = P(-1, -1.1, zb), vb1 = P(1, Yf, zb); c.fillStyle = '#3a2216'; c.fillRect(vb0[0], vb0[1], vb1[0] - vb0[0], vb1[1] - vb0[1]);
+    for (k = 0; k < 14; k++) for (i = 0; i < 9; i++) { var bx = vb0[0] + (i + (k % 2) * 0.5) * (vb1[0] - vb0[0]) / 9, by = vb0[1] + k * (vb1[1] - vb0[1]) / 14; c.fillStyle = shade('#5a3222', (R() - 0.5) * 0.3); c.fillRect(bx + 1, by + 1, (vb1[0] - vb0[0]) / 9 - 2, (vb1[1] - vb0[1]) / 14 - 2); }
+    /* the coal chute in the back wall, a red mouth, a heap of coal glowing under it */
+    var ch0 = P(-0.25, -0.6, zb), ch1 = P(0.25, -0.05, zb); c.fillStyle = '#0a0604'; c.fillRect(ch0[0], ch0[1], ch1[0] - ch0[0], ch1[1] - ch0[1]);
+    c.fillStyle = '#1e1410'; poly(c, [ch0[0], ch1[1], ch1[0], ch1[1], P(0.45, Yf, zb - 0.3)[0], P(0.45, Yf, zb - 0.3)[1], P(-0.45, Yf, zb - 0.3)[0], P(-0.45, Yf, zb - 0.3)[1]]); c.fill();
+    var heap = P(0, Yf, zb - 0.5), hs = Rm.S / (zb - 0.5) * 0.5; for (i = 0; i < 60; i++) { var hx = heap[0] + (R() - 0.5) * hs * 1.6, hy = heap[1] - R() * hs * 0.35 * (1 - abs(hx - heap[0]) / hs); c.fillStyle = R() < 0.15 ? '#ff6a20' : shade('#1a1412', R() * 0.3); circ(c, hx, hy, (2 + R() * 3) * u); c.fill(); }
+    /* barrels stacked on the left, sacks on the right, onions hanging */
+    for (i = 0; i < 5; i++) { var bz = 1.5 + i * 0.5, bp = P(-0.78, Yf, bz), bs = Rm.S / bz * 0.16; c.fillStyle = '#5a3a22'; ell(c, bp[0], bp[1] - bs * 0.9, bs * 0.55, bs); c.fill(); c.strokeStyle = '#2a1a10'; c.lineWidth = max(1, bs * 0.08);
+      ell(c, bp[0], bp[1] - bs * 0.9, bs * 0.55, bs); c.stroke(); c.beginPath(); c.moveTo(bp[0] - bs * 0.55, bp[1] - bs * 1.3); c.lineTo(bp[0] + bs * 0.55, bp[1] - bs * 1.3); c.moveTo(bp[0] - bs * 0.55, bp[1] - bs * 0.5); c.lineTo(bp[0] + bs * 0.55, bp[1] - bs * 0.5); c.stroke();
+      if (i % 2 === 0) { c.fillStyle = '#6a4428'; ell(c, bp[0] + bs * 0.1, bp[1] - bs * 2.6, bs * 0.5, bs * 0.85); c.fill(); } }
+    for (i = 0; i < 6; i++) { var sz2 = 1.5 + i * 0.4, sp = P(0.75 - (i % 2) * 0.1, Yf, sz2), ss = Rm.S / sz2 * 0.13; c.fillStyle = shade('#a08a60', (R() - 0.5) * 0.2); c.beginPath(); c.moveTo(sp[0] - ss, sp[1]); c.quadraticCurveTo(sp[0] - ss * 1.1, sp[1] - ss * 1.6, sp[0] - ss * 0.3, sp[1] - ss * 1.8); c.lineTo(sp[0] + ss * 0.3, sp[1] - ss * 1.9); c.quadraticCurveTo(sp[0] + ss * 1.1, sp[1] - ss * 1.6, sp[0] + ss, sp[1]); c.closePath(); c.fill(); c.strokeStyle = 'rgba(60,40,20,0.6)'; c.lineWidth = 1; c.stroke(); }
+    var onions = []; for (i = 0; i < 5; i++) { var oz = 1.6 + i * 0.45, ox = (i % 2 ? 0.35 : -0.4), ot = P(ox, -0.95, oz), ob = P(ox, -0.4, oz); onions.push([ot, ob, Rm.S / oz * 0.025]); }
+    vig(c, W, H, 0.65); grainy(c, W, H, R, 500, 0.03);
+    return { u: u, heap: [heap[0], heap[1] - hs * 0.15, hs], onions: onions };
+  },
+  dyn: function (g, W, H, t, opt, d) {
+    var u = d.u, i;
+    addGlow(g, function () { var f = 0.75 + 0.25 * sin(t * 2.3) * sin(t * 5.1); glowE(g, d.heap[0], d.heap[1], d.heap[2] * 1.8 * f, d.heap[2] * 0.8 * f, '#ff7a30', 0.4); });
+    for (i = 0; i < d.onions.length; i++) { var o = d.onions[i], sw = sin(t * 0.6 + i * 1.3) * 2 * u; g.strokeStyle = '#6a5030'; g.lineWidth = 1; g.beginPath(); g.moveTo(o[0][0], o[0][1]); g.lineTo(o[1][0] + sw, o[1][1]); g.stroke();
+      for (var k = 0; k < 6; k++) { var f = 0.3 + k * 0.12, x = o[0][0] + (o[1][0] + sw - o[0][0]) * f + (k % 2 ? 1 : -1) * o[2] * 0.9, y = o[0][1] + (o[1][1] - o[0][1]) * f; g.fillStyle = k % 3 ? '#c89a58' : '#b07a40'; circ(g, x, y, o[2]); g.fill(); } }
+    var R = RNG(44); for (i = 0; i < 12; i++) { var q = (t * 0.15 + R()) % 1, ex = d.heap[0] + (R() - 0.5) * d.heap[2] + sin(t + i) * 6 * u, ey = d.heap[1] - q * d.heap[2] * 1.4; g.fillStyle = 'rgba(255,150,60,' + (0.8 * (1 - q)) + ')'; g.fillRect(ex, ey, 1.4 * u, 1.4 * u); }
+  }
+};
+
+/* ============================================================ battle floors: GT tiles */
+function tlf(c, col) { c.fillStyle = col; c.fillRect(0, 0, TILE, TILE); }
+GT.kayard = function (c, R) { tlf(c, '#cdb88e'); c.strokeStyle = 'rgba(120,96,62,0.28)'; c.lineWidth = 0.8; X.wrapDraw(c, function (c2) { for (var k = 0; k < 8; k++) { var y = k * 8 + 3; c2.beginPath(); c2.moveTo(0, y); for (var x = 0; x <= 64; x += 8) c2.lineTo(x, y + sin(x * 0.098 + k) * 1.2); c2.stroke(); } });
+  X.speck(c, R, 70, ['rgba(255,240,210,0.35)', 'rgba(110,86,54,0.25)', 'rgba(90,70,44,0.2)'], 1.1); for (var i = 0; i < 2; i++) X.wrapEll(c, R() * 64, R() * 64, 4 + R() * 4, 2 + R() * 2, R() * 3, 'rgba(100,78,50,0.18)'); };
+GT.kapens = function (c, R) { tlf(c, '#3a342c'); for (var j = 0; j < 2; j++) for (var i = 0; i < 2; i++) { c.fillStyle = ['#3e3830', '#36302a', '#423a32'][floor(R() * 3)]; c.fillRect(i * 32 + 1, j * 32 + 1, 30, 30); c.fillStyle = 'rgba(200,190,170,0.05)'; c.fillRect(i * 32 + 1, j * 32 + 1, 30, 1); }
+  c.fillStyle = 'rgba(10,8,6,0.6)'; c.fillRect(0, 0, 64, 1); c.fillRect(0, 32, 64, 1); c.fillRect(0, 0, 1, 64); c.fillRect(32, 0, 1, 64);
+  c.strokeStyle = 'rgba(170,140,70,0.55)'; c.lineWidth = 0.8; X.wrapDraw(c, function (c2) { for (var k = 0; k < 16; k++) { var x = (k * 29) % 64, y = (k * 41) % 64, a = k * 1.7; c2.beginPath(); c2.moveTo(x, y); c2.lineTo(x + cos(a) * 6, y + sin(a) * 6); c2.stroke(); } });
+  X.wrapEll(c, R() * 64, R() * 64, 9, 5, 0.4, 'rgba(20,24,30,0.35)'); };
+GT.kacellar = function (c, R) { tlf(c, '#4a2c1e'); for (var j = 0; j < 8; j++) for (var i = 0; i < 4; i++) { var hz = (i + j) % 2; c.fillStyle = shade('#5a3424', (R() - 0.5) * 0.25); if (hz) c.fillRect(i * 16 + 1, j * 8 + 1, 15, 7); else { c.fillRect(i * 16 + 1, j * 8 + 1, 7, 7); c.fillRect(i * 16 + 9, j * 8 + 1, 7, 7); } }
+  c.fillStyle = 'rgba(20,10,6,0.5)'; for (j = 0; j <= 8; j++) c.fillRect(0, j * 8 - 0.5, 64, 1); X.speck(c, R, 40, ['rgba(10,8,8,0.5)', 'rgba(255,140,60,0.06)'], 1.3); };
+
+/* arena edges painted once per size: a wall rim around each fight */
+function ringOut(c, W, H, M, col) { c.fillStyle = col; c.beginPath(); c.rect(-M, -M, W + 2 * M, H + 2 * M); c.rect(W, 0, -W, H); c.fill('evenodd'); }
+function fringe(c, W, H, M, side, d, fn) { var L = side === 't' || side === 'b' ? W : H, n = Math.ceil((L + 2 * M) / d); for (var i = 0; i <= n; i++) { var a = -M + i * d; if (side === 't') fn(a, 0, i); else if (side === 'b') fn(a, H, i); else if (side === 'l') fn(0, a, i); else fn(W, a, i); } }
+var KAF = {
+  kayard: { out: '#8a7a60', paint: function (c, R, W, H, M) {
+    /* the yard wall and a painted ring in the middle of the sand */
+    ['t', 'b', 'l', 'r'].forEach(function (sd) { fringe(c, W, H, M, sd, 24, function (x, y, i) { c.fillStyle = shade('#a89878', (R() - 0.5) * 0.15); if (sd === 't' || sd === 'b') c.fillRect(x, sd === 't' ? -M : H, 23, M); else c.fillRect(sd === 'l' ? -M : W, y, M, 23); }); });
+    c.strokeStyle = 'rgba(60,46,30,0.5)'; c.lineWidth = 2; c.strokeRect(-1, -1, W + 2, H + 2);
+    c.strokeStyle = 'rgba(120,90,50,0.25)'; c.lineWidth = 4; circ(c, W / 2, H / 2, min(W, H) * 0.3); c.stroke(); c.lineWidth = 2; circ(c, W / 2, H / 2, min(W, H) * 0.12); c.stroke();
+    for (var i = 0; i < 30; i++) { c.fillStyle = 'rgba(90,70,44,0.12)'; ell(c, R() * W, R() * H, 6 + R() * 10, 2 + R() * 3, R() * 3); c.fill(); } } },
+  kapens: { out: '#0e0c0a', paint: function (c, R, W, H, M) {
+    ['t', 'b', 'l', 'r'].forEach(function (sd) { fringe(c, W, H, M, sd, 14, function (x, y) { c.fillStyle = '#4a4440'; if (sd === 't' || sd === 'b') c.fillRect(x, sd === 't' ? -16 : H + 2, 4, 14); else c.fillRect(sd === 'l' ? -16 : W + 2, y, 14, 4); }); });
+    c.fillStyle = 'rgba(160,130,60,0.3)'; for (var i = 0; i < 26; i++) { ell(c, R() * W, R() * H, 12 + R() * 20, 4 + R() * 6, R() * 3); c.fill(); }
+    c.fillStyle = 'rgba(10,8,6,0.35)'; for (i = 0; i < 6; i++) { var x = R() * W, y = R() * H; for (var k = 0; k < 4; k++) { c.save(); c.translate(x + k * 5, y); c.rotate(0.5); c.fillRect(0, 0, 2, 20); c.restore(); } } } },
+  kacellar: { out: '#1a0e08', paint: function (c, R, W, H, M) {
+    ['t', 'b', 'l', 'r'].forEach(function (sd) { fringe(c, W, H, M, sd, 12, function (x, y, i) { c.fillStyle = shade('#5a3222', (R() - 0.5) * 0.3); if (sd === 't' || sd === 'b') c.fillRect(x, sd === 't' ? -M : H, 11, M); else c.fillRect(sd === 'l' ? -M : W, y, M, 11); }); });
+    c.fillStyle = 'rgba(10,8,8,0.5)'; ell(c, W * 0.5, 30, 90, 30); c.fill(); c.fillStyle = 'rgba(10,8,8,0.3)'; for (var i = 0; i < 14; i++) { circ(c, W * 0.5 + (R() - 0.5) * 200, 40 + R() * 60, 2 + R() * 4); c.fill(); } } }
+};
+var FL = { key: null, cv: null, M: 60 };
+var groundOld = ART.ground;
+ART.ground = function (g, area, x0, y0, w, h, t) {
+  var F = KAF.hasOwnProperty(area) ? KAF[area] : null;
+  groundOld(g, area, x0, y0, w, h, t);
+  if (!F || !g) return;
+  try {
+    var key = area + '|' + w + '|' + h, M = FL.M, SC = 0.7;
+    if (FL.key !== key) { if (FL.cv) FL.cv.width = FL.cv.height = 0; FL.cv = null;
+      var cv = X.mk((w + 2 * M) * SC, (h + 2 * M) * SC), c = cv.getContext('2d'); c.scale(SC, SC); c.translate(M, M); ringOut(c, w, h, M, F.out);
+      F.paint(c, RNG(X.hashStr(area) + 5), w, h, M); FL.key = key; FL.cv = cv; }
+    g.drawImage(FL.cv, x0 - M, y0 - M, w + 2 * M, h + 2 * M);
+  } catch (e) { if (window.ASC_ART_DEBUG) console.error(e); }
+};
+
+/* ============================================================ props (drawn standing, base at 0,0) */
+function ol(g) { g.strokeStyle = C(OUT); }
+function addL(g, x, y, r, col, a) { var op = g.globalCompositeOperation; g.globalCompositeOperation = 'lighter'; glow(g, x, y, r, col, a); g.globalCompositeOperation = op; }
+function box(g, x, y, w, h, d, top, side, front) { poly(g, [x, y, x, y - h, x + w, y - h, x + w, y]); fillS(g, front); poly(g, [x, y - h, x + d, y - h - d, x + w + d, y - h - d, x + w, y - h]); fillS(g, top); poly(g, [x + w, y, x + w, y - h, x + w + d, y - h - d, x + w + d, y - d]); fillS(g, side); }
+var LIT = {};
+/* the yard */
+DEC.karing = function (g, t, lw, x) { g.fillStyle = 'rgba(60,40,20,0.3)'; ell(g, 1, 1, 15, 5); g.fill(); g.lineWidth = 4; g.strokeStyle = C(OUT); ell(g, 0, 0, 14, 4.6); g.stroke(); g.lineWidth = 2.4; g.strokeStyle = C('#d8b050'); g.stroke(); g.fillStyle = C('#fff0b0'); for (var i = 0; i < 6; i++) { var a = i / 6 * TAU + 0.3; circ(g, cos(a) * 14, sin(a) * 4.6, 1.2); g.fill(); } g.lineWidth = 1.4; };
+DEC.karack = function (g) { shadowE(g, 0, 0, 14, 3); g.fillStyle = C('#5a3a20'); g.fillRect(-13, -3, 26, 3); g.fillRect(-13, -22, 26, 2.4); for (var i = 0; i < 5; i++) { poly(g, [-11 + i * 5, -1, -11 + i * 5, -30 + (i % 2) * 3, -9.6 + i * 5, -30 + (i % 2) * 3, -9.6 + i * 5, -1]); fillS(g, i % 2 ? '#a07a48' : '#b08a58'); } g.fillStyle = C('#c8a050'); g.fillRect(-13, -22.4, 26, 0.8); };
+DEC.kabench = function (g) { shadowE(g, 2, 0, 16, 3); box(g, -14, -4, 26, 2.6, 4, '#8a6640', '#4a321e', '#6a4a2c'); g.fillStyle = C('#3a2414'); g.fillRect(-12, -4, 2.4, 4); g.fillRect(9, -4, 2.4, 4); };
+DEC.kapost = function (g, t, lw, x) { shadowE(g, 0, 0, 6, 2); poly(g, [-3, 0, -2.4, -26, 2.4, -26, 3, 0]); fillS(g, '#8a6a44'); g.fillStyle = C('#3a2a1a'); g.fillRect(-3, -12, 6, 2); g.fillRect(-3, -20, 6, 2); poly(g, [-5, -26, 5, -26, 0, -30]); fillS(g, '#c8a050'); g.save(); g.translate(3, -24); g.rotate(sin(t * 3 + x) * 0.2); poly(g, [0, 0, 10, 2, 10, 8, 0, 6]); fillS(g, '#8a1e28'); g.restore(); };
+DEC.kabrazier = function (g, t, lw, x) { var f = 0.85 + 0.1 * sin(t * 8 + x) + 0.05 * sin(t * 21 + x); addL(g, 0, -22, 30 * f, '#ffa050', 0.55 * f); shadowE(g, 0, 0, 7, 2); g.strokeStyle = C('#2a2420'); g.lineWidth = 2; g.beginPath(); g.moveTo(-5, 0); g.lineTo(-3, -14); g.moveTo(5, 0); g.lineTo(3, -14); g.moveTo(0, 0); g.lineTo(0, -14); g.stroke(); poly(g, [-8, -14, 8, -14, 6, -20, -6, -20]); fillS(g, '#3a3430'); poly(g, [-5, -20, -3, -24 - 3 * f, 0, -21, 2, -26 - 4 * f, 5, -20]); g.fillStyle = C('#ffb040'); g.fill(); g.fillStyle = C('#fff0a0'); ell(g, 0, -22, 2, 2.6 * f); g.fill(); g.lineWidth = 1.4; }; LIT.kabrazier = [22, 0.85, 'torch'];
+/* the pens */
+DEC.kastraw = function (g, t, lw, x) { g.fillStyle = 'rgba(30,20,10,0.35)'; ell(g, 0, 0, 14, 4); g.fill(); ell(g, 0, -2, 13, 4.5); fillS(g, '#a08a40'); g.strokeStyle = C('#d8c070'); g.lineWidth = 0.9; for (var i = 0; i < 12; i++) { var a = i * 0.9 + x, r = 3 + (i % 4) * 2.4; g.beginPath(); g.moveTo(cos(a) * r, -2 + sin(a) * r * 0.35); g.lineTo(cos(a) * r + cos(a + 1) * 5, -3 + sin(a) * r * 0.35 - 1.5); g.stroke(); } g.lineWidth = 1.4; };
+DEC.katrough = function (g) { shadowE(g, 2, 0, 15, 3); box(g, -13, 0, 24, 7, 5, '#5a5048', '#2a2420', '#4a4038'); g.fillStyle = C('#2a3440'); poly(g, [-11, -7, 9, -7, 13, -10.6, -7, -10.6]); g.fill(); g.fillStyle = 'rgba(160,190,210,0.3)'; g.fillRect(-6, -9, 8, 0.8); };
+DEC.kachain = function (g, t, lw, x) { shadowE(g, 0, 0, 6, 2); poly(g, [-3, 0, -3, -9, 3, -9, 3, 0]); fillS(g, '#4a4440'); g.fillStyle = C('#6a6460'); circ(g, 0, -10, 2.4); g.fill(); g.strokeStyle = C('#5a5450'); g.lineWidth = 1.4; for (var i = 0; i < 6; i++) { var px = 2 + i * 2.6, py = -9 + sin(i * 0.8 + t * 0.5 + x) * 0.8 + i * 1.6; ell(g, px, py, 1.6, 1, i % 2 ? 0.6 : -0.4); g.stroke(); } };
+DEC.kabones = function (g, t, lw, x) { g.fillStyle = 'rgba(20,16,12,0.35)'; ell(g, 0, 0, 11, 3); g.fill(); g.strokeStyle = C('#d8cbb0'); g.lineWidth = 2.2; g.beginPath(); g.moveTo(-8, -1); g.lineTo(6, -3); g.moveTo(-4, -4); g.lineTo(5, 1); g.stroke(); g.fillStyle = C('#e8dcc4'); circ(g, -9, -1.4, 1.6); g.fill(); circ(g, 7, -3.2, 1.6); g.fill(); circ(g, -1, -4, 3.4); fillS(g, '#e0d4ba'); g.fillStyle = C('#2a2018'); circ(g, -2.2, -4.4, 0.8); g.fill(); circ(g, 0.2, -4.4, 0.8); g.fill(); g.lineWidth = 1.4; };
+DEC.kawall = function (g, t, lw, x) { var f = 0.85 + 0.12 * sin(t * 6 + x); addL(g, 0, -30, 26 * f, '#ffc870', 0.45 * f); shadowE(g, 0, 0, 4, 1.4); g.fillStyle = C('#3a3430'); g.fillRect(-1.4, -26, 2.8, 26); poly(g, [-4, -26, 4, -26, 3.4, -34, -3.4, -34]); fillS(g, '#e8c880'); g.fillStyle = C('#fff4d0'); ell(g, 0, -30, 1.4, 2.4 * f); g.fill(); poly(g, [-5, -34, 0, -37, 5, -34]); fillS(g, '#3a3430'); }; LIT.kawall = [30, 0.75, 'lamp'];
+/* the cellar */
+DEC.kabarrel = function (g) { shadowE(g, 1, 0, 9, 2.6); g.beginPath(); g.moveTo(-7, 0); g.quadraticCurveTo(-9.5, -8, -7, -16); g.lineTo(7, -16); g.quadraticCurveTo(9.5, -8, 7, 0); g.closePath(); fillS(g, '#6a4428'); g.fillStyle = C('#3a2a1c'); g.fillRect(-8.6, -12.6, 17.2, 1.6); g.fillRect(-8.6, -4.4, 17.2, 1.6); ell(g, 0, -16, 7, 2); fillS(g, '#8a5a34'); };
+DEC.kasack = function (g, t, lw, x) { shadowE(g, 1, 0, 9, 2.4); g.beginPath(); g.moveTo(-8, 0); g.quadraticCurveTo(-9, -10, -3, -14); g.lineTo(-1, -17); g.lineTo(2, -17); g.lineTo(3, -14); g.quadraticCurveTo(9, -10, 8, 0); g.closePath(); fillS(g, (x | 0) % 2 ? '#b09a6a' : '#a08a5c'); g.fillStyle = C('#6a5430'); g.fillRect(-2.4, -15, 5, 1.4); };
+DEC.kacoal = function (g, t, lw, x) { var f = 0.7 + 0.3 * sin(t * 2 + x) * sin(t * 4.3 + x); addL(g, 0, -4, 22 * f, '#ff7030', 0.45 * f); g.fillStyle = 'rgba(10,6,4,0.5)'; ell(g, 0, 0, 14, 4); g.fill(); for (var i = 0; i < 16; i++) { var a = i * 2.39 + x, r = (i % 5) * 2.4, px = cos(a) * r, py = -2 - (5 - r * 0.5) * 0.9 + sin(a) * r * 0.25; circ(g, px, py, 2.2); g.fillStyle = C(i % 6 === 0 ? '#ff7a30' : (i % 2 ? '#1e1a18' : '#2a2422')); g.fill(); } }; LIT.kacoal = [6, 0.7, 'torch'];
+DEC.kashelf = function (g) { shadowE(g, 2, 0, 15, 3); g.fillStyle = C('#4a2e1a'); g.fillRect(-13, -30, 2.6, 30); g.fillRect(10, -30, 2.6, 30); for (var k = 0; k < 3; k++) { g.fillRect(-13, -9 - k * 10, 25.6, 2); for (var i = 0; i < 4; i++) { var px = -10 + i * 6; poly(g, [px, -11 - k * 10, px, -16 - k * 10, px + 4, -16 - k * 10, px + 4, -11 - k * 10]); fillS(g, ['#8a3a2a', '#c8b080', '#5a6a3a', '#b09060'][(i + k) % 4]); } } };
+/* light for the lit props joins Part Two's list, which the engine already reads */
+ART.p2Lit = ART.p2Lit || {}; for (var k in LIT) ART.p2Lit[k] = LIT[k];
+ART.kaFloors = Object.keys(KAF);
+})();
 </script>
 <script>/* MEASURED — the academy opening, painted places for chapters kb9-kb15 (second writer). Ids start with kb.
    Same pattern as art-p2.js (ASC.art._ internals). */
@@ -10364,6 +10755,8 @@ chapters:[
 ["think","I could do it for real. Or I could keep it small, like I always do."],
 {"choice": [{"t": "Go all out. Show them what you can do.", "set": {"c1_show": 1, "heat": 1}, "note": "Everyone in the hall saw it. The brass plates didn't.", "steps": []}, {"t": "Keep it small. Hide your real power.", "set": {"c1_hide": 1}, "note": "Nobody saw anything special. That was the plan.", "steps": []}]},
 {"if": "c1_show", "then": [{"cine": "measure_show"}], "else": [{"cine": "measure"}]},
+["nar","For one second the brass under his hands goes cold. Frost-cold. The needle on the dial kicks twice, hard, and then drops flat like it got tired."],
+["nar","Up in the gallery, a woman in a grey coat stands up, writes something in a little book, and sits back down. Nobody looks at her. Everybody is looking at the board."],
 ["quill","E-minus. Projectile. Negligible."],
 {"if": "c1_show", "then": [["nar", "The whole hall has gone silent. But the plates only read the small number. On paper, nothing happened."]]},
 ["me","'Negligible'? What does that mean?"],
@@ -11366,9 +11759,791 @@ pits:[
 
 </script>
 <script>/* MEASURED — the academy opening, part A (lead writer): Act I chapters ka2-ka8 (between c1 and c2), the academy cast
-   ka_* and bosses ka_b_*. Chapter order comes from `ord` (c1 = 1, ka2 = 1.2 ... ka8 = 1.8, then old c2). */
+   ka_* and bosses ka_*. Chapter order comes from `ord` (c1 = 1, ka2 = 1.2 ... ka8 = 1.8, then old c2).
+   The Collegium on the hill takes one low-rank kid a year (the Bursary Seat). Ren goes to school by day and does the
+   sewer job at night. Students are never a beaten boss: student bouts are survive/hold/escape fights or `lives` bosses. */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];
-A.parts.push({id:'ka',cast:{},bosses:{},chapters:[],jobs:[],pits:[]});
+function L(o){var d={hair:'#2a2622',hairStyle:'short',skin:'#e9c3a0',top:'#4f5560',top2:'#7c8594',pants:'#2c2f36',eye:'#5a6b7a',beard:false,horns:false,crown:false,glowEyes:false,weapon:'none',weaponCol:'#bfe6ff'};for(var k in o)d[k]=o[k];return d;}
+A.parts.push({
+id:'ka',
+
+cast:{
+  ka_kestrel: {name:'Edda Kestrel',   title:'Tutor · Papers: C · Listening', look:L({hair:'#5a4a3e',hairStyle:'bun',skin:'#e8c4a4',top:'#3a4250',top2:'#c8b890',pants:'#2a2e38',eye:'#6a7a6a',female:true})},
+  ka_coyle:   {name:'Master Coyle',   title:'Drill Master · Papers: B · Pressure', look:L({hair:'#3a3430',hairStyle:'bald',skin:'#c89a78',top:'#2e3a4a',top2:'#b8a060',pants:'#22262e',eye:'#4a5a6a',beard:true})},
+  ka_thorne:  {name:'Ansel Thorne',   title:'First on the Board · Papers: A · Stormcall', look:L({hair:'#d8c89a',hairStyle:'short',skin:'#f2d6bc',top:'#6a7280',top2:'#3a6ab0',pants:'#2a2e36',eye:'#8ab8e8',weapon:'staff',weaponCol:'#bfe0ff'})},
+  ka_haddow:  {name:'Rook Haddow',    title:'Fifty-Seventh · Papers: D · Glass', look:L({hair:'#7a3a22',hairStyle:'spiky',skin:'#f0caa8',top:'#6a7280',top2:'#3a6ab0',pants:'#2a2e36',eye:'#6a8a5a'})},
+  ka_langley: {name:'Brice Langley',  title:'Papers: B · Firebrand', look:L({hair:'#2a1e18',hairStyle:'short',skin:'#e6b896',top:'#6a7280',top2:'#3a6ab0',pants:'#2a2e36',eye:'#7a5a3a'})}
+},
+
+bosses:{
+  ka_scrape:  {name:'Mother Scrape', title:'Kept in the Pens', draw:'ogre', hp:950, dmg:15, spd:70, r:32, s:2.1, col:'#6a5a48', bul:'#e0c890', pat:['chase','slam','summon:spider','lunge','slam','ring']},
+  ka_coalwife:{name:'The Coal Wife', title:'Under the kitchen chute', draw:'spider', hp:1100, dmg:16, spd:85, r:30, s:2.0, col:'#2a2420', bul:'#ff9a50', pat:['chase','fan','summon:spider','lunge','rain','fan']},
+  ka_thorne_b:{lives:true, name:'Ansel Thorne', title:'Drill demonstration', draw:'person', cast:'ka_thorne', hp:1600, dmg:14, spd:150, r:20, s:1.2, col:'#6a7280', bul:'#bfe0ff', pat:['fan','teleport','beam','lunge','spiral','beam']}
+},
+
+chapters:[
+/* ===================================================== ACADEMY 2 */
+{id:'ka2', ord:1.2, act:1, title:'The Bursary Seat', blurb:'A tutor from the hill knocks on your door with an offer nobody in Lantern Row has ever had.', req:1, steps:[
+{title:"Three days later"},
+{bg:"room"},{L:"me",R:null},{music:"story"},
+["nar","Three nights in the sewers. Three days of sleeping with a pillow over his head while Lantern Row yells, sells, and fixes carts outside the window."],
+["nar","It's four in the afternoon. {N} is dreaming about slimes. In the dream they pay rent."],
+["nar","Someone knocks. Not Odile's knock, which sounds like a debt. This one is three neat taps, like a person who has never been late in her life."],
+{R:"maren"},
+["maren","Who knocks like that?"],
+["me","Nobody we know."],
+["nar","Mom opens the door with the iron still in her hand. Just in case."],
+{R:"ka_kestrel"},
+["nar","A woman stands on the landing. Grey coat. Ink on two fingers. A leather case under her arm, so full the buckle is crying."],
+["ka_kestrel","Mrs. Vey? My name is Edda Kestrel. I teach at the Collegium."],
+{R:"maren"},
+["maren","The Collegium. On the hill."],
+{R:"ka_kestrel"},
+["ka_kestrel","That's the one. The hill with all the steps. May I come in? I'll be quick. I'm bad at sitting anyway."],
+["nar","She comes in. She looks at the one window, the one stove, the trunk Pia sleeps on. She doesn't make a face. Most people from the hill would make a face."],
+["think","She was at the Registry. Up in the gallery. She stood up when the plates went cold."],
+{R:"pia"},
+["nar","Pia drops her library book. Pia never drops a book."],
+["pia","You're from the COLLEGIUM? The real one? With the glass roof?"],
+{R:"ka_kestrel"},
+["ka_kestrel","The roof leaks, but yes."],
+["ka_kestrel","Every year the Collegium keeps one place free. It's called the Bursary Seat. It goes to one student who tested low. Very low."],
+["ka_kestrel","Uniform, books, and lunch are paid for. No money, I'm sorry. And the papers don't change. You'd still be E-minus. Everywhere. Forever."],
+{R:"maren"},
+["maren","Why?"],
+{R:"ka_kestrel"},
+["ka_kestrel","Why the seat, or why him?"],
+{R:"maren"},
+["maren","Both. Nobody on the hill gives anything away. Not even a nod."],
+{R:"ka_kestrel"},
+["ka_kestrel","The seat is so the Collegium can say it's fair. That's the honest answer. It looks good in the newspaper."],
+["ka_kestrel","As for him... his reading did something odd. The needle kicked twice before it fell. I've watched nine thousand tests. I like odd."],
+["think","Odd is the worst word she could have picked."],
+["me","It was probably a broken plate."],
+["ka_kestrel","Probably. Brass is very old. So am I."],
+{R:"maren"},
+["maren","He works nights. In the sewers. That's forty coins we need."],
+{R:"ka_kestrel"},
+["ka_kestrel","Classes are eight in the morning to three in the afternoon. Five days. What he does at night is his business."],
+{R:"maren"},
+["maren","Then when does he sleep?"],
+{L:"me"},
+["me","Four to nine. It's fine. Bats sleep in the day too and they're doing great."],
+{R:"maren"},
+["maren","Bats don't have a chest like mine to worry about."],
+["nar","Mom looks at him. At the papers in her coat pocket that say NEGLIGIBLE. At the stove that eats coal faster than they can buy it."],
+["maren","What happens if he's bad at it?"],
+{R:"ka_kestrel"},
+["ka_kestrel","Then he's sent down. At the end of each term there's a test called the First Sitting. The bottom ten on the board go home. Nobody minds. Nobody even notices."],
+["ka_kestrel","The last Bursary boy lasted nine days. The one before him lasted a term. I'd like this one to last longer. That's all I want. I want to win one."],
+["nar","There's something tired in how she says it. Like she's lost this bet a lot."],
+{R:"pia"},
+["pia","Say yes."],
+{L:"me"},
+["me","Pia."],
+{R:"pia"},
+["pia","Say YES. Do you know what they have up there? A library with ladders. LADDERS. For books."],
+["nar","Her voice cracks on 'ladders'. She turns around fast and looks very hard at the stove."],
+{R:"ka_kestrel"},
+["ka_kestrel","There's one more thing. Master Coyle runs the drill yard, and he has to sign. He'll want to see you hold a circle. Tomorrow, seven sharp, at the hill gate."],
+["ka_kestrel","He doesn't like the Bursary Seat. He'll try to make you quit. Please don't."],
+["nar","She leaves a card on the table. Then she leaves. Three neat steps down the stairs, and gone."],
+
+{bg:"hub"},{L:"me",R:"pia"},{music:"story"},
+["nar","Later. The roof of the building, where the laundry lines are. Pia sits with her knees up. She hasn't said a word for an hour, which is a record."],
+["me","You okay?"],
+["pia","I'm happy for you."],
+["me","You look like you're reading a sad book."],
+["pia","It's a happy book. I'm just reading it angry."],
+["nar","He sits down next to her. The sheets flap over their heads like big white flags."],
+["pia","It's MY school. I've wanted it since I was six. I know the names of the towers. I know which professor wrote which book. You didn't even know it had a library."],
+["me","I knew it had a fence."],
+["pia","Everybody knows it has a fence."],
+["pia","I'm getting tested next year. If I get a D, I can go. Real seat. Not charity."],
+["me","Then I'll go first and find out where the good toilets are."],
+["nar","Pia laughs, which she clearly didn't want to do. She punches his arm."],
+["pia","You have to tell me everything. Every class. Every word they say. And you can't fail."],
+["me","I'm E-minus. Failing is kind of my thing."],
+["pia","Not anymore. Now you're E-minus with a library."],
+
+{bg:"kagate"},{L:"me",R:null},{music:"tense"},
+["nar","Seven in the morning. {N} has had two hours of sleep and one bit of bread. The Collegium hill is all steps. Hundreds of them. Ivy on every wall. Windows so clean they look like holes."],
+["nar","At the top is a black iron gate, taller than three of him. Brass letters across it: KNOW YOUR MEASURE."],
+["think","Great. The gate is rude too."],
+{R:"ka_kestrel"},
+["ka_kestrel","You came. Good. He's in a mood. He's always in a mood. Don't take it personally."],
+{bg:"kayard"},{R:"ka_coyle"},
+["nar","The drill yard is a square of hard sand with a painted circle in the middle. Around it stand brass figures on legs, like suits of armor with no one inside. They tick."],
+["nar","A man stands with his hands behind his back. Bald head. Short grey beard. Shoulders like a door frame. He looks at {N} the way you'd look at a stain."],
+["ka_coyle","This is it? This is the Bursary?"],
+{R:"ka_kestrel"},
+["ka_kestrel","{N} Vey. E-minus. Projectile."],
+{R:"ka_coyle"},
+["ka_coyle","I read his papers, Edda. Negligible. They wrote NEGLIGIBLE on him. With a stamp."],
+["ka_coyle","Every year there's a kid on that hill whose family saved for ten years. A D who worked for it. And every year we give one seat away to a charity case so the newspaper says nice things."],
+["me","I didn't ask for it."],
+["ka_coyle","No. You just took it. Get in the circle."],
+["nar","He claps once. The air in the yard jumps. {N} feels it in his teeth. The brass figures wake up, all at once, and turn their empty heads toward him."],
+["ka_coyle","Drill constructs. They walk into the circle. You keep them out for one minute. If you can't, go home and stay home."],
+["think","They're slow. I could pop every one of these. But he's watching. And she's watching. And 'odd' is not what I want to be."],
+["think","Small shots. Just enough. Hold the circle like an E-minus who got lucky."],
+{battle:{id:"ka2b1",name:"The Circle",area:"kayard",tier:1,mission:"hold",time:60,witness:"ka_coyle",waves:[[["kadrill",3]],[["kadrill",4]],[["kadrill",5]]],tip:"Stay in the circle. Master Coyle is watching, so keep your shots small."}},
+{"if":"seen_ka_coyle","then":[
+  ["nar","When the minute ends, the yard is very quiet. One construct is still rolling in a circle on the sand. Its head is across the yard."],
+  {R:"ka_coyle"},
+  ["ka_coyle","That's a big hole for a Negligible."],
+  ["me","It was already broken. They're old."],
+  ["ka_coyle","Everything's old here, boy. That's why I count."],
+  ["nar","He doesn't say anything else about it. Somehow that's worse."]
+],"else":[
+  ["nar","The minute ends. {N} is standing in the circle, breathing hard, with sand in his boots. Three constructs are still ticking at the edge of the paint."],
+  {R:"ka_coyle"},
+  ["ka_coyle","You held. Barely. That's either luck or lying."],
+  ["me","Which one do you hate less?"],
+  ["ka_coyle","I hate them the same. I just hate lying louder."]
+]},
+{R:"ka_coyle"},
+["nar","Coyle takes a pen from his coat. He signs a paper on Kestrel's case without looking at it, like he's signing for a delivery of something he didn't order."],
+["ka_coyle","First day is Monday. There are sixty first years. The board goes up in the great hall. You'll be sixtieth."],
+["ka_coyle","End of term is the First Sitting. Bottom ten get sent down. You are already the bottom one."],
+["ka_coyle","Here's my advice, Vey. Don't unpack."],
+{R:"ka_kestrel"},
+["nar","When he's gone, Kestrel lets out a long breath."],
+["ka_kestrel","That went well."],
+["me","That went WELL?"],
+["ka_kestrel","He signed. Last year he made the boy cry. Go home and sleep. You look like a candle at the end."],
+
+{bg:"room"},{L:"me",R:"maren"},{music:"story"},
+["nar","Home. Mom is back from the laundry, rubbing her hands, which are red and cracked from the soap."],
+["maren","Well?"],
+["me","I start Monday."],
+["nar","She doesn't smile. She just holds his face for a second, the way she did when he was little and got a fever."],
+["maren","Then you sleep now. And you eat. And if they make you feel small, you remember they don't know you."],
+["me","They know me a little. I'm on paper."],
+["maren","Paper is for wrapping fish."],
+["log","Got the Bursary Seat. One free place on the hill. Papers still say E-minus."],
+["log","Master Coyle wants me gone. Tutor Kestrel wants to 'win one'. Pia wants to know where the ladders are."],
+["log","Rent owed: 240. Sleep owed: a lot."]
+]},
+/* ===================================================== ACADEMY 3 */
+{id:'ka3', ord:1.3, act:1, title:'Last on the Board', blurb:'First day on the hill. Sixty names on the board, and yours is at the bottom with a word next to it.', req:2, steps:[
+{bg:"room"},{L:"me",R:"maren"},{music:"story"},
+["nar","Monday. 6 AM. {N} got home from the sewers at three, slept for two hours, and now he is standing very still while Mom pins his sleeves."],
+["nar","The uniform came in a box. A grey coat with a blue collar. Grey trousers. A white stitch sewn on the left cuff, small and neat, like a tiny bandage."],
+["maren","What's the white stitch for?"],
+["me","Kestrel said it's for the Bursary Seat."],
+["maren","So everybody knows."],
+["me","So everybody knows."],
+["nar","Mom looks at the stitch for a long moment. Then she pins the sleeve so the cuff sits a little lower. The stitch is still there. But you have to look for it now."],
+{R:"pia"},
+["pia","Here. My good pencil. Don't lose it. Don't lend it. Don't let a rich kid chew it."],
+["me","Why would a rich kid chew it?"],
+["pia","I read that they're nervous. Nervous people chew things."],
+["pia","And you have to write down the name of every tower. And what the library smells like."],
+["me","Books?"],
+["pia","OLD books or NEW books? It matters."],
+
+{bg:"kaboard"},{L:"me",R:null},{music:"tense"},
+["nar","The great hall of the Collegium is the biggest room {N} has ever stood in. The ceiling is so high there's weather up there. A little cloud of dust turns slowly in the light."],
+["nar","At the far end is the board. A huge black slate with sixty names in gold paint. Kids crowd in front of it, pointing and shoving."],
+["nar","Number one: ANSEL THORNE. A. Stormcall."],
+["nar","Number sixty, at the very bottom, in paint that's still wet: {N} VEY. E-minus. And next to it, in smaller letters: BURSARY."],
+["think","They painted it. With a brush. Someone sat there and painted the word."],
+{R:"ka_haddow"},
+["nar","A skinny boy with red hair that goes in four directions squeezes up next to him."],
+["ka_haddow","Fifty-seven. That's me. Rook Haddow. Fifty-seventh. I'm so close to the bottom I can smell it. No offense. You're the bottom. Hi."],
+["me","Hi."],
+["ka_haddow","You're the Bursary! Everybody's talking about you. Not nice things. But talking! That counts. My mum says being talked about is like being warm. It's better than the other thing."],
+["me","What's the other thing?"],
+["ka_haddow","Being cold and nobody knowing. I think. She says lots of stuff. I'm Glass, by the way. I can make the air go hard. Like a window. For about four seconds. Then it's not a window anymore and I'm just a guy with his hand up."],
+["think","He talks like his mouth is late for something."],
+{R:"ka_langley"},
+["nar","Then the crowd moves apart, the way water moves around a ship."],
+["nar","Two boys walk through. The first is dark-haired, with a loud laugh and hands that smell a little like smoke."],
+["ka_langley","There it is. The charity seat. Can you smell that? It smells like a drain."],
+["me","That's my other job. It pays better than this one."],
+["nar","A few kids laugh. Not at {N}. At the boy who said it. His face goes red."],
+{R:"ka_thorne"},
+["nar","The second boy doesn't laugh. Pale gold hair. Perfect coat. He stands like someone hung him from a string."],
+["nar","He doesn't even look at {N}. He looks at the board, at his own name at the top, like he's checking it's still there."],
+["ka_thorne","Don't talk to it, Brice. It's not staying."],
+["nar","They walk away. The crowd closes behind them."],
+{R:"ka_haddow"},
+["ka_haddow","That was Ansel Thorne. First. He's been first since the Measuring. Stormcall. Actual lightning. His family owns half the hill and some of the other half."],
+["ka_haddow","And that was Brice Langley. Firebrand. B. He's mostly just loud."],
+["me","He seems nice."],
+["ka_haddow","Ha! No. You're funny. I'm going to sit next to you. Nobody else will, so you can't say no. That's just math."],
+
+{bg:"kaclass"},{L:"me",R:"ka_kestrel"},{music:"story"},
+["nar","First class: Measuring. A long room with tall windows and benches that go up in steps. Kestrel stands at the bottom with a brass plate on a stand."],
+["ka_kestrel","Good morning. In this room you'll learn what your rank means. Short version: it means what you ARE."],
+["ka_kestrel","The brass plates read the size of your magic once, at sixteen. That number never changes. A C stays a C. An E stays an E."],
+["ka_kestrel","What you DO with it can change. You can get faster. Smarter. Better at aiming. But the size? Never. That's the law of the city, and the law of the brass."],
+["think","That's what everybody says. Every teacher. Every poster. Every judge."],
+["think","So what's the extra shot I keep almost making?"],
+["ka_kestrel","A question. Why would a city want ranks that never change?"],
+["nar","Nobody answers. Thorne looks bored. Langley is drawing on his desk."],
+["ka_kestrel","Mr. Vey?"],
+["me","Because it's easier to run a city if everybody knows their place. Then the B's don't have to worry about the E's."],
+["nar","The room goes quiet. A few kids turn around to stare at the white stitch."],
+["ka_kestrel","That's... one answer. Not the one in the book."],
+["ka_kestrel","It's not a wrong one either."],
+["nar","She looks at him a beat too long. Then she writes something in a small black notebook and turns back to the board."],
+{R:"ka_haddow"},
+["ka_haddow","(whispering) She never writes in that book. NEVER. What did you DO?"],
+["me","(whispering) Answered a question?"],
+["ka_haddow","(whispering) Nobody does that here."],
+
+{bg:"kayard"},{L:"me",R:"ka_coyle"},{music:"tense"},
+["nar","After lunch (free lunch, real meat, {N} eats so fast he gets the hiccups), it's drill."],
+["nar","Sixty first years on the sand. Master Coyle walks along the line with his hands behind his back."],
+["ka_coyle","Rule one. Out there in the city, you need a license to cast. In here, the Collegium is your license. Every student can cast inside these walls."],
+["ka_coyle","Rule two. If you hurt someone on purpose, you're gone. If you hurt someone by accident, you're gone, and I'm angry."],
+["ka_coyle","Rule three. The board moves. Drills, bouts, exams. Do well, you climb. Do badly, you fall. Fall into the bottom ten at the Sitting, and you go home."],
+["nar","He stops in front of {N}."],
+["ka_coyle","Rule four is for you, Bursary. Nobody here owes you anything. Not a seat. Not a second chance. Not a kind word."],
+["me","I wasn't expecting the kind word."],
+["ka_coyle","Good. Then you won't miss it. Lanes. Constructs come down the yard in rows. Break them before they reach the line. Go."],
+["think","Everybody's watching. If I break too many, they'll talk. If I break too few, I'm out."],
+["think","Break enough. Just enough. Be the kid who tried hard and is still bad."],
+{battle:{id:"ka3b1",name:"Lane Drill",area:"kayard",tier:1,mission:"clear",witness:"crowd",waves:[[["kadrill",4]],[["kadrill",5]],[["kadrill",6]]],tip:"The whole class is watching. Small shots only. Keep the bar low."}},
+["nar","When it's over, the scores go up on a little chalk board. Thorne: perfect. Langley: high. Rook: 'tried'."],
+["nar","{N}: low, but not the lowest. Third from the bottom."],
+{R:"ka_coyle"},
+["ka_coyle","Third from last. Congratulations. You're a slightly better disappointment."],
+{R:"ka_haddow"},
+["ka_haddow","Ha! That means I'm worse than you! I've never been worse than anyone. This is a big day for both of us."],
+
+{bg:"sewer"},{L:"me",R:"a1_tobbin"},{music:"tense"},
+["nar","Ten at night. Culvert Two. {N} has had dinner, two hours of sleep, and a long walk down three hundred steps."],
+["a1_tobbin","You look like a slime ate you and spat you back out."],
+["me","I started school today."],
+["a1_tobbin","School? You?"],
+["me","The Collegium."],
+["nar","Tobbin laughs so hard he has to put his lamp down. Then he sees the uniform coat folded in {N}'s bag, and he stops laughing."],
+["a1_tobbin","Huh. Well. Slimes don't care where you go to school. Go on."],
+["think","Down here nobody's watching. Down here I don't have to be small."],
+{battle:{id:"ka3b2",name:"Culvert Two, Late",area:"sewer",tier:2,mission:"clear",waves:[[["slime",5]],[["bat",5],["slime",3]],[["slime",6]]],tip:"Nobody's watching down here. Let it out."}},
+["nar","He pops every slime in the tunnel and half the bats. It feels like taking off boots that are two sizes too small."],
+["nar","At 3 AM he falls asleep on the ladder, halfway up. Tobbin has to poke him with a broom."],
+{gain:{gold:40,xp:40}},
+{bg:"room"},{L:"me",R:null},{music:"story"},
+["log","First day. Sixtieth on the board. They painted BURSARY next to my name."],
+["log","Made a friend. Or he made me one. Rook Haddow, fifty-seventh. Never stops talking."],
+["log","Drill: third from last. On purpose. Sewer: cleared all of Culvert Two. Not on purpose."],
+["log","Pia asked what the library smells like. I forgot to go. Tomorrow."]
+]},
+/* ===================================================== ACADEMY 4 */
+{id:'ka4', ord:1.4, act:1, title:'The Pens', blurb:'Under the drill yard the Collegium keeps animals for training. Somebody wants to see how the charity seat does with one.', req:2, steps:[
+{title:"Week two"},
+{bg:"kaclass"},{L:"me",R:"ka_haddow"},{music:"story"},
+["nar","Week two. {N} has learned some things."],
+["nar","The library smells like old books AND new books, depending on the floor. Pia made him check both. Twice."],
+["nar","Lunch is the best part of the day. The second best part is when Rook finally runs out of breath."],
+["nar","And nobody, not one person, sits on the bench in front of the Bursary Seat. There's always an empty row, like he has a smell. Which, to be fair, he sometimes does."],
+["ka_haddow","So under the yard there are the Pens. Did you know about the Pens? Nobody tells first years about the Pens."],
+["me","What's in the Pens?"],
+["ka_haddow","Animals! Not nice ones. Things they catch in the drains and down by the docks. The B classes fight them for practice. There's a big one called Mother Scrape. I've never seen her. My cousin says she ate a broom."],
+["me","Like, the whole broom?"],
+["ka_haddow","He said she ate it slowly. While looking at him. He changed schools."],
+
+{bg:"kayard"},{L:"me",R:"ka_langley"},{music:"tense"},
+["nar","After drill, everyone is putting their coats back on. Langley comes over with a bucket. He's smiling, which is never a good sign."],
+["ka_langley","Vey. Master Coyle wants you to take the feed bucket down. Bursary chores. Down the stairs by the wall, first gate on the left."],
+["me","He told you to tell me?"],
+["ka_langley","He told me. I'm telling you. That's how telling works."],
+["think","Coyle hasn't spoken to Langley all day. But Coyle also hasn't spoken to me all day. Maybe that's how he does chores."],
+["nar","The bucket is heavy and smells like old fish. {N} takes it down the stone stairs by the wall."],
+{bg:"kapens"},{R:null},{music:"tense"},
+["nar","It's dark down here. And warm. The air smells like straw and wet fur and something sour underneath."],
+["nar","There's a row of iron gates. Behind most of them, nothing. Behind one of them, something very big breathing very slowly."],
+["nar","He sets the bucket down by the first gate on the left. It's open. He steps inside to look for a trough."],
+["nar","CLANG."],
+["nar","The gate slams behind him. A key turns. Someone laughs on the stairs."],
+{L:"me",R:"ka_langley"},
+["ka_langley","Feeding time, drain boy!"],
+["nar","Above him there's a grate in the ceiling. It opens onto the yard. Faces are already gathering up there, looking down. Ten. Twenty. Somebody shouts for more."],
+{R:"ka_thorne"},
+["nar","Ansel Thorne is up there too. He has his arms crossed. He doesn't laugh. He doesn't stop it either."],
+["ka_thorne","Brice. That's Mother Scrape's pen."],
+{R:"ka_langley"},
+["ka_langley","I know! That's the funny part!"],
+{R:null},
+["nar","At the back of the pen, the straw moves. Then it stands up."],
+["nar","She's as big as a cart. Low and wide, like a badger built by someone who'd only heard of badgers. Her back is covered in plates of hard grey skin, and between them grows stiff wire fur."],
+["nar","Her mouth is long. Her teeth are flat, like grinding stones. When she breathes out, the straw lifts off the floor."],
+["think","Okay. Okay okay okay."],
+["think","Twenty kids are watching through that grate. More every second. If I blow a hole in her with everybody looking..."],
+["think","Then it's not 'the Bursary got lucky'. Then it's 'the E-minus is lying about his rank'. And that's the Breakwater. That's the sea wall. That's never coming home."],
+["think","Small shots. In the soft parts. And don't die."],
+{R:"ka_haddow"},
+["nar","Rook's face appears at the grate, upside down."],
+["ka_haddow","I'm getting a teacher! Don't die! Run in circles! She's slow! I think! I'm GOING!"],
+{battle:{id:"ka4b1",name:"Mother Scrape",area:"kapens",tier:2,mission:"boss",boss:"ka_scrape",witness:"crowd",tip:"The whole yard is watching through the grate. Small shots, aim at the soft parts between her plates."}},
+["nar","She comes at him one last time, mouth open wide enough to fit a door."],
+["nar","He stands still. He waits. Then he puts a single small shot right into the soft pink spot under her jaw, where the plates don't reach."],
+["nar","It goes in. And keeps going."],
+["nar","Mother Scrape stops so fast her back legs slide out under her. Something inside her pops, low and wet, like a sack of grain splitting. Her plates crack apart down the middle of her back."],
+["nar","She falls into the straw, and black blood runs out of her mouth and her eyes and the long cracks in her back, and soaks into the floor. Her legs kick twice. Then nothing."],
+["nar","{N} is covered in it. It's in his hair. It's on the white stitch."],
+["nar","Up at the grate, nobody is laughing anymore."],
+{R:"ka_thorne"},
+["ka_thorne","...She was old. The B class has been wearing her down for years."],
+["nar","He says it to the crowd, calm and flat. Like he's explaining a sum. But he's looking right at {N}, and his eyes are narrow."],
+{R:"ka_langley"},
+["nar","Langley has gone the color of milk."],
+
+{bg:"kapens"},{L:"me",R:"ka_coyle"},{music:"story"},
+["nar","The gate opens. Master Coyle comes down the stairs, with Rook running behind him. Coyle looks at the beast. Then at {N}. Then at the beast again."],
+["ka_coyle","What are you doing in the Pens, Vey?"],
+["me","Bringing the feed bucket. Like you asked."],
+["ka_coyle","I didn't ask."],
+["me","Then I guess I wasn't bringing it."],
+["ka_coyle","First years are not allowed in the Pens. That's a rule. You broke it. That's a mark."],
+{R:"ka_haddow"},
+["ka_haddow","But sir, somebody LOCKED him IN!"],
+{R:"ka_coyle"},
+["ka_coyle","Then somebody else will get a mark when I find out who. Did you see who, Vey?"],
+["think","If I say it, Langley gets a mark. And then Langley spends the whole term getting even. Every day. Until the Sitting."],
+["think","Or I can just eat it."],
+{"choice":[
+  {"t":"Name Langley.","set":{"ka_told":1},"note":"Coyle believes you. Langley will remember it.","steps":[
+    ["me","Brice Langley. He gave me the bucket and locked the gate."],
+    ["ka_coyle","Hm. Langley. Two marks, then. One for him, one for you."]
+  ]},
+  {"t":"Say nothing.","set":{"ka_quiet":1},"note":"You take the mark alone.","steps":[
+    ["me","I didn't see."],
+    ["ka_coyle","You didn't see. In a pen. With one gate. Fine. One mark."]
+  ]}
+]},
+{R:"ka_thorne"},
+["nar","Then a calm voice comes from the stairs."],
+["ka_thorne","Langley locked the gate, sir. I watched him do it."],
+{R:"ka_coyle"},
+["nar","Coyle turns around slowly. Even he looks surprised."],
+["ka_coyle","And you didn't stop him, Thorne?"],
+{R:"ka_thorne"},
+["ka_thorne","No, sir. I don't need Brice to win things for me. But I'm not his nanny either."],
+{R:"ka_coyle"},
+["ka_coyle","Then that's a mark for you too. For watching. And Langley gets a long talk with me, with the door shut."],
+["nar","Thorne takes it without blinking. He nods, like it's a fair price, and walks back up the stairs."],
+["ka_coyle","Three marks in a term and a seat is gone, Vey. Remember that. And clean up this pen. All of it. Tonight."],
+["me","I have a job tonight."],
+["ka_coyle","Then you'll be late for it."],
+{R:"ka_kestrel"},
+["nar","When Coyle has gone, Kestrel is standing at the top of the stairs. {N} didn't hear her come. Her notebook is open."],
+["ka_kestrel","Mother Scrape was kept for the Rank B drills. They needed three students to bring her down. Every time."],
+["me","Like Thorne said. She was old."],
+["ka_kestrel","Mm. Old."],
+["nar","She writes something. Then she closes the book and goes, without another word."],
+
+{bg:"room"},{L:"me",R:"pia"},{music:"story"},
+["nar","He gets to the sewers two hours late. He gets home at five. He scrubs his hands in cold water until they're pink."],
+["pia","You smell like a farm that died."],
+["me","Long day."],
+["pia","Did you go to the library?"],
+["me","I went to a different floor."],
+["log","Somebody locked me in with Mother Scrape. She's dead now. Everybody watched."],
+["log","One shot. In the soft part under the jaw. It was supposed to be small. It was small. It just didn't stop."],
+["log","One mark. Three and the seat is gone. Thorne told the truth for me. I don't know why."],
+["log","Kestrel wrote in the book again."]
+]},
+/* ===================================================== ACADEMY 5 */
+{id:'ka5', ord:1.5, act:1, title:'Two Teachers', blurb:'One teacher wants you gone by the rules. The other wants to listen to you cast. You are not sure which is worse.', req:3, steps:[
+{title:"Week three"},
+{bg:"kayard"},{L:"me",R:"ka_coyle"},{music:"tense"},
+["nar","Week three. Students with a mark have to come in an hour early. Coyle calls it 'Mornings'. Everybody else calls it 'the punishment run'."],
+["nar","It's 7 AM. Fog on the sand. Three kids stand on the line: {N}, Brice Langley, and Ansel Thorne, who looks like he's waiting for a carriage."],
+["ka_coyle","The run. Start line here. Finish line at the far wall. Constructs in the middle. I'll be pushing."],
+["me","Pushing what?"],
+["nar","Coyle lifts one hand and shoves the air. Ten steps away, a bucket flies off a post and hits the wall so hard it folds in half."],
+["ka_coyle","You. Pressure. B rank. Twenty years on the sea wall. I've pushed waves back with this hand, boy. You'll do fine."],
+{R:"ka_thorne"},
+["nar","Thorne goes first. He doesn't run. He walks, and little white sparks jump from his fingers, and every construct that gets near him falls over smoking. He reaches the wall and doesn't even look back."],
+{R:"ka_langley"},
+["nar","Langley goes second. He sets two constructs on fire and also, by accident, his own sleeve. He makes it, swearing."],
+{R:"ka_coyle"},
+["ka_coyle","Vey."],
+["think","He's watching me. Only me. He'll see every shot."],
+{battle:{id:"ka5b1",name:"The Punishment Run",area:"kayard",tier:2,mission:"escape",witness:"ka_coyle",waves:[[["kadrill",4]],[["kadrill",5]],[["kadrill",4]]],tip:"Reach the far wall. Master Coyle is watching every shot."}},
+["nar","He makes it. Sand in his mouth. One knee bleeding. Coat torn at the shoulder where a construct grabbed it."],
+["nar","Thorne and Langley have already gone in. Only Coyle is left, walking slowly across the yard."],
+["ka_coyle","You ran like you were carrying something."],
+["me","I was carrying me. I'm heavy in the morning."],
+["ka_coyle","No. You ran like a man with a full bag who doesn't want you to see what's in it."],
+["nar","He stops right in front of {N}. Up close he smells like soap and old salt."],
+["ka_coyle","On the wall, I saw things, Vey. Men with E's on their papers. Men who could do things an E can't do. They thought nobody was counting."],
+["me","What happened to them?"],
+["ka_coyle","Somebody was counting."],
+["nar","Silence. Just the fog, and somewhere a bird."],
+["ka_coyle","I don't hate you. I want you to know that. I hate the seat. A seat that's handed out makes a kid think the rules bend for him. They don't. Not here. Not out there."],
+["ka_coyle","Go get your knee wrapped. You'll bleed on the floors and the cleaners will complain to me. Everybody complains to me."],
+
+{bg:"kaclass"},{L:"me",R:"ka_kestrel"},{music:"story"},
+["nar","After classes, a note on his bench. Small neat writing. 'Room 14. Bring nothing. -E.K.'"],
+["nar","Room 14 is Kestrel's office. It's tiny. Books in piles to the ceiling. A cold cup of tea that has grown a skin. And on the desk, a brass dish on three legs, polished so bright he can see his face."],
+["ka_kestrel","That's a listening plate. It's like the plates at the Registry, but smaller and nosier. It hums when someone casts near it."],
+["me","What does it do with the hum?"],
+["ka_kestrel","Nothing. I do. My knack is listening. Papers say C. I hear magic the way you hear somebody walking upstairs. Heavy feet. Light feet."],
+["ka_kestrel","Will you cast one shot? Into the corner. For my notes."],
+["think","She already heard something on test day. In the gallery. That's why she stood up."],
+["think","If I cast small, she hears small. Maybe. If I say no, she hears a no. Which is also a sound."],
+{"choice":[
+  {"t":"Cast one tiny shot. As small as you can.","set":{"ka_plate_cast":1},"note":"You make it tiny. The plate hums anyway.","steps":[
+    ["nar","{N} lifts one finger. A dot of light the size of a seed drifts across the room, slow as a sleepy bee, and taps the wall."],
+    ["nar","The brass dish starts to hum. Low. Then it keeps humming, long after the dot is gone, like a hive somebody kicked."],
+    ["ka_kestrel","Mm."]
+  ]},
+  {"t":"Say no. Politely.","set":{"ka_plate_no":1},"note":"She doesn't push. She doesn't need to.","steps":[
+    ["me","I'd rather not. I'm tired. It'll come out weird."],
+    ["ka_kestrel","Weird is what I'm here for. But fine. It's your hand."],
+    ["nar","She doesn't push. But the brass dish hums anyway, very softly, all by itself, just from him standing near it. She looks at it. Then at him."]
+  ]}
+]},
+["ka_kestrel","Can I tell you something, {N}? Not as a teacher. As someone who's been here too long."],
+["me","Okay."],
+["ka_kestrel","Under the library there are floors you won't see on any map. The research floors. The professors down there don't teach. They measure."],
+["ka_kestrel","They like odd readings. Very much. Every year they ask me who I heard."],
+["me","And what do you tell them?"],
+["nar","She picks up the cold tea. Looks at the skin on it. Puts it down."],
+["ka_kestrel","I tell them about the odd ones. That's my job. That's why they keep the seat."],
+["ka_kestrel","This year I haven't decided yet. So if I were you, I wouldn't be odd anywhere near the library."],
+["think","She just told me the seat is a net. And that she's the one holding it."],
+["me","Why tell me?"],
+["ka_kestrel","Because I liked the last odd one. He went downstairs for a week of tests. When he came back up, he didn't want to cast anymore. He went home in spring and never climbed the hill again."],
+["ka_kestrel","That's all. Go home. Sleep. You've got a knee to look after."],
+
+{bg:"kagate"},{L:"me",R:"pia"},{music:"story"},
+["nar","At the hill gate, there's a small figure with her face pressed between the iron bars. Wool hat. Worn shoes. A library book under her arm."],
+["me","Pia? You walked up all those steps?"],
+["pia","Four hundred and twelve. I counted. Two of them are broken. You should tell someone."],
+["nar","A group of first years walks past the gate and laughs at her shoes. Pia stands very straight and pretends she didn't hear. She's good at that. Too good."],
+{R:"ka_haddow"},
+["ka_haddow","Is this the sister? The famous sister? He talks about you all the time. Well, not all the time. He doesn't talk much. But when he does, it's you or slimes."],
+{R:"pia"},
+["pia","He talks about slimes?"],
+{R:"ka_haddow"},
+["ka_haddow","He talks about you MORE. Here."],
+["nar","Rook takes a little paper map of the Collegium out of his pocket. It's crumpled and a bit greasy. He hands it to her through the bars."],
+["ka_haddow","All the towers. With names. My dad got it for me when I got in. I know my way around now. You have it."],
+{R:"pia"},
+["nar","Pia holds the map like it's made of gold leaf. She doesn't say thank you. She can't, for a second."],
+["pia","...Thank you."],
+{L:"me"},
+["nar","They walk home together, the long way down. Pia reads the names of every tower out loud. Rook stops at the bottom of the hill and waves until they turn the corner."],
+["pia","I like him. He's like a radio that's stuck on."],
+["me","Yeah."],
+["pia","I'm going to get a D. Next year. And then you have to walk ME up the hill. And carry my books."],
+["me","Deal."],
+
+{bg:"sewer"},{L:"me",R:"a1_tobbin"},{music:"tense"},
+["nar","Night shift. It's raining, and in the sewers, rain is bad news. Culvert Two is filling up, fast."],
+["a1_tobbin","Water's coming. Everything that lives in the pipes is coming with it. Hold the junction till the gate drops. Then run."],
+{battle:{id:"ka5b2",name:"High Water",area:"sewer",tier:2,mission:"survive",time:45,waves:[[["slime",5]],[["bat",6]],[["slime",4],["bat",4]]],tip:"The water's rising. Hold out until the flood gate drops."}},
+["nar","The gate drops with a sound like a cannon. The water stops. Everything that came down with it is popped, flat, or floating."],
+{gain:{gold:40,xp:45}},
+{bg:"room"},{L:"me",R:null},{music:"story"},
+["log","Coyle: 'Somebody was counting.' I think about that a lot now."],
+["log","Kestrel has a plate that listens. It hummed. She says the seat is a net and she holds it. She hasn't decided yet."],
+["log","Pia has a map of the hill. Rook gave it to her. She sleeps with it."],
+["log","Rent owed: 200."]
+]},
+/* ===================================================== ACADEMY 6 */
+{id:'ka6', ord:1.6, act:1, title:'Rook', blurb:'A punishment chore in the old cellars, a friend who never stops talking, and something nesting in the coal.', req:3, steps:[
+{bg:"kaclass"},{L:"me",R:"ka_haddow"},{music:"story"},
+["nar","Rook gets his first mark on a Tuesday. For running in the great hall. He was running to tell {N} that the kitchen had sausages."],
+["ka_haddow","It was worth it. They were very good sausages. I'd do it again. Please don't tell Coyle I said that."],
+{R:"ka_coyle"},
+["nar","Coyle finds them both at lunch. He has a ring of old keys in his hand and an expression like a closed door."],
+["ka_coyle","Haddow. Vey. Two marked boys, one chore. The cellars under the kitchen."],
+["ka_coyle","Cook says something has been at the potatoes. Cook says she won't go down there. Cook has fought in two wars, so you can imagine."],
+["me","What kind of something?"],
+["ka_coyle","The kind that's down there. Clear it out. You can cast in the cellars, they're inside the walls. Try not to set fire to the potatoes."],
+{R:"ka_haddow"},
+["ka_haddow","Sir, what if it's big?"],
+{R:"ka_coyle"},
+["ka_coyle","Then it'll be easier to hit."],
+
+{bg:"kacellar"},{L:"me",R:"ka_haddow"},{music:"tense"},
+["nar","The cellars are older than the Collegium. Older than the hill, maybe. Low brick arches. Sacks of potatoes and onions. Old wine racks with no wine. A coal chute in the far wall, black as a throat."],
+["nar","It's cold. Their breath smokes in the lantern light."],
+["ka_haddow","So! Fun fact. I'm scared of the dark. And small spaces. And spiders. And Coyle. And sometimes soup, if it's too hot."],
+["me","Why soup?"],
+["ka_haddow","You can't see what's at the bottom!"],
+["nar","He laughs, but it comes out high. His hands are shaking. He holds them together so {N} won't see."],
+["me","Rook. Why do you talk so much?"],
+["ka_haddow","Because when I stop, I can hear everything. And then I'm scared of everything instead of only most things."],
+["nar","They walk on. Somewhere ahead, something clicks on brick. Lots of somethings. Lots of clicks."],
+["ka_haddow","My dad was a city guard. Did I tell you that? He used to walk the night streets. He said the scariest thing in the city wasn't monsters. It was quiet."],
+["me","Was?"],
+["ka_haddow","There was a warehouse fire on Coal Street. Two years ago. He went in for a family. The roof didn't wait."],
+["ka_haddow","The guard pays a pension for it. That's my school fees. If I fall into the bottom ten at the Sitting, the pension office says the money's 'not being used for its purpose'. And then Mum has to sell her sewing machine."],
+["me","Rook..."],
+["ka_haddow","It's fine! I'm fifty-seventh. That's three whole people. Three people is a LOT of people."],
+["nar","The clicking gets closer. The lantern light finds them: spiders, each as big as a dinner plate, black and shiny like wet coal."],
+["ka_haddow","Ohhhh no. Oh no. That's the thing. That's all the things."],
+["think","No crowd down here. No Coyle. No plate. Just Rook."],
+["think","Rook's watching, though. Rook watches everything. He just pretends he doesn't."],
+{battle:{id:"ka6b1",name:"The Old Cellars",area:"kacellar",tier:2,mission:"clear",ally:"ka_haddow",waves:[[["spider",5]],[["spider",6]],[["spider",4],["bat",3]]],tip:"Rook is with you. He's scared, but he's trying."}},
+["nar","When the last spider curls up, Rook is standing with both hands up, a thin shining pane of hard air in front of him. It holds for a second. Then it fades, like breath on a window."],
+["ka_haddow","I did a Glass! Did you see? It was a whole one! I blocked a spider! It bounced!"],
+["me","You did great."],
+["ka_haddow","I really did, didn't I."],
+["nar","Then, from the coal chute, comes a new sound. Not clicking. Something heavy. Something scraping down the inside of the chute, getting closer."],
+["nar","Coal pours out of the opening like black water. And behind the coal, she comes."],
+["nar","The Coal Wife. A spider as big as a market stall. Her body is lumpy with coal dust, and her eyes are a cluster of red, like a handful of hot embers. On her back, egg sacs pulse."],
+["nar","She drops to the floor without a sound. Every one of the dead spiders was hers."],
+{R:"ka_haddow"},
+["ka_haddow","I'm going to be really honest. I want to go home."],
+["me","Stay behind me. Do your window thing if she spits."],
+["ka_haddow","It's called a Glass!"],
+["me","Do your Glass thing."],
+{battle:{id:"ka6b2",name:"The Coal Wife",area:"kacellar",tier:2,mission:"boss",boss:"ka_coalwife",ally:"ka_haddow",witness:"ka_haddow",tip:"Rook is right behind you, and he sees more than he says. Watch out for her spit."}},
+["nar","She rears up on her back legs, fangs wide. {N} fires straight into the cluster of red eyes."],
+["nar","The eyes burst one after another, pop pop pop, like coals in a fire. She screams, a sound like a kettle, and her front legs fold."],
+["nar","She crashes onto her own egg sacs and they split under her. Black ooze and pale wet eggs spill across the bricks. Her legs curl in toward her body, slowly, one by one, until she's just a dark, dead knot on the cellar floor."],
+["nar","The smell is the worst thing either of them has ever smelled. Rook throws up into a potato sack."],
+{"if":"seen_ka_haddow","then":[
+  {R:"ka_haddow"},
+  ["ka_haddow","(wiping his mouth) So. That shot."],
+  ["me","Lucky."],
+  ["ka_haddow","Sure. Lucky. I didn't see it, anyway. I'm terrible at seeing things. Ask anyone. Ask my mum. I once walked into a horse."],
+  ["nar","He looks at {N} for a long moment, and for once he doesn't say anything else."],
+  ["nar","It might be the nicest thing anyone's ever done for him."]
+],"else":[
+  {R:"ka_haddow"},
+  ["ka_haddow","(wiping his mouth) That was the luckiest shot I've ever seen in my LIFE. Right in the eyes! Do you practice? You must practice."],
+  ["me","Every night. On slimes."],
+  ["ka_haddow","I'm going to start practicing on slimes."]
+]},
+
+{bg:"kacellar"},{L:"me",R:"ka_haddow"},{music:"story"},
+["nar","Cook comes down the steps with a rolling pin, sees the Coal Wife, and says a word that would get a student three marks."],
+["nar","Then she goes back upstairs and comes down again with a whole pie. Apple. Still warm. She gives it to them without a word and goes away."],
+["nar","They sit on the cellar steps, covered in coal dust and things worse than coal dust, and eat the entire pie with their hands."],
+["ka_haddow","This is the best day of my life."],
+["me","You threw up in a sack."],
+["ka_haddow","Best day AND worst day. It can be both. Days are big."],
+["nar","Rook licks apple off his thumb."],
+["ka_haddow","Hey. You don't have to tell me anything. About anything. But if you ever need someone to not see something, I'm really good at that."],
+["me","...Thanks, Rook."],
+["ka_haddow","And if you could maybe help me not be in the bottom ten, that'd be nice too."],
+["think","Three people between him and the bottom ten. And one of them is me."],
+["think","If I climb, I push someone down. If I stay down, I'm out."],
+["think","Pick the next five people above Rook. Climb past them. Leave him room."],
+["me","Deal. We climb together."],
+
+{bg:"room"},{L:"me",R:"maren"},{music:"story"},
+["nar","Home, very late. Mom is up, which she shouldn't be. She's at the table with her hands around a cup of hot water, because tea costs money."],
+["nar","She's coughing. Not the usual cough. A deeper one, that sounds like it comes from the bottom of something."],
+["me","Mom."],
+["maren","It's the soap. The new soap at the laundry is strong. Everyone's coughing."],
+["me","Everyone's coughing like that?"],
+["maren","Go to bed. You smell like a coal mine had an accident."],
+["log","Rook's dad died in the Coal Street fire. The guard pension pays his fees. If he's in the bottom ten, his mum sells her sewing machine."],
+["log","Killed a spider the size of a market stall. Rook says he didn't see it. Rook is a liar. Rook is my friend."],
+["log","Mom's cough is worse. She says it's the soap."]
+]},
+/* ===================================================== ACADEMY 7 */
+{id:'ka7', ord:1.7, act:1, title:'Ansel Thorne', blurb:'The boy at the top of the board has been watching the boy at the bottom. Now he wants a closer look.', req:4, steps:[
+{title:"Week four"},
+{bg:"kaclass"},{L:"me",R:null},{music:"story"},
+["nar","Week four. {N} finally goes to the library. Pia has been asking every day, and her face when he says 'not yet' is starting to hurt him physically."],
+["nar","It's on the top floor of the west tower. Shelves three floors high. Real ladders on little rails, so you can roll along the shelves like a cart. Dust floating in the window light like slow snow."],
+["nar","He writes it all down for her. The smell: old on the bottom, new on the top. The sound: pages, and somebody snoring behind a pile of atlases. The number of ladders: nine."],
+["think","She's going to cry. She's going to pretend she isn't."],
+{R:"ka_thorne"},
+["nar","At the end of the row, someone is sitting on the floor with his back against the shelves and a book on his knees. Pale gold hair. Perfect coat. Shoes off."],
+["nar","Ansel Thorne. Without his shoes on, he looks younger. Almost like a normal kid."],
+["ka_thorne","You're in my row."],
+["me","It's a library. They're everyone's rows."],
+["ka_thorne","Not this one. Nobody comes up here. That's why I come up here."],
+["nar","{N} turns to go. Thorne closes his book."],
+["ka_thorne","You miss on purpose."],
+["nar","{N} stops."],
+["me","I miss because I'm bad."],
+["ka_thorne","No. Bad people miss in all directions. Left, right, too high, too low. You miss the same distance every time. Just a little to the side. Like a person who knows exactly where the middle is."],
+["ka_thorne","Nobody misses that neatly by accident."],
+["think","He's been watching. For three weeks. Every single drill."],
+["me","Maybe I'm just neatly bad."],
+["ka_thorne","Maybe."],
+["nar","He puts his shoes back on, slowly, one at a time. He ties them in perfect knots."],
+["ka_thorne","My father was first on the board. And his father. There's a painting of each of them in the great hall. There's a blank wall next to them. That's for me."],
+["ka_thorne","I don't care why you're down there, Vey. Maybe you're scared. Maybe you're lying about your rank, and the Registry will drag you off to the sea wall. Honestly, I don't care either way."],
+["ka_thorne","But if you're lying, don't do it in my year. Stay at the bottom. Fail the Sitting. Go home."],
+["me","And if I don't?"],
+["ka_thorne","Then I'll have to find out what you are. And I'm very good at finding things out."],
+["nar","He picks up his book and leaves. He doesn't look back. He never does."],
+
+{bg:"kayard"},{L:"me",R:"ka_coyle"},{music:"tense"},
+["nar","Drill. Coyle walks the line, the way he always does. Except today he stops in the middle and turns around."],
+["ka_coyle","Pairs bouts start next week. You'll fight each other, one on one, for places on the board. Today you get a demonstration of how it's done."],
+["ka_coyle","Thorne. Out here. Pick someone."],
+{R:"ka_thorne"},
+["nar","Thorne steps out onto the sand. He doesn't have to look around. He already knows."],
+["ka_thorne","Vey."],
+["nar","A sound goes through the sixty kids. Half a laugh, half a gasp. First against last. It's like a cat being asked to fight a sock."],
+{R:"ka_haddow"},
+["ka_haddow","(whispering) Don't die. Again. You keep almost dying. It's very stressful for me."],
+{R:"ka_coyle"},
+["ka_coyle","Bout rules. Forty-five seconds. Stay standing. Nobody gets hurt on purpose, and if they do, I take the one who did it apart myself. Begin."],
+["think","If I hit him, everybody sees what I hit him with. If I don't hit him at all, maybe I survive. If I don't survive, I'm in the infirmary for a week and I lose the sewer money."],
+["think","Don't fight back. Just don't be there when the lightning is."],
+{R:"ka_thorne"},
+["ka_thorne","Show me."],
+{battle:{id:"ka7b1",name:"First Against Last",area:"kayard",tier:2,mission:"survive",time:45,boss:"ka_thorne_b",witness:"crowd",tip:"Survive. Everyone is watching. Hitting Thorne hard would be the worst thing you could do."}},
+["nar","The bell rings. Forty-five seconds."],
+["nar","{N} is on one knee in the sand, coat smoking at the shoulder, every hair on his arms standing straight up. But he's still there."],
+["nar","Thorne is standing exactly where he started. He hasn't moved his feet. There's not a mark on him. His coat isn't even creased."],
+["ka_thorne","You never once aimed at me."],
+["me","You'd have hit me back harder."],
+["ka_thorne","No."],
+["nar","He leans down, just a little, so only {N} can hear."],
+["ka_thorne","You didn't aim at me because you were scared you'd hit me."],
+["nar","Then he straightens up and walks back to the line like nothing happened."],
+{R:"ka_coyle"},
+["ka_coyle","That wasn't a bout, Vey. That was dancing. Sixty stays sixty."],
+["nar","But when he turns away, Coyle looks at Thorne. And then, for a long time, at {N}."],
+{R:"ka_haddow"},
+["ka_haddow","You lived! Forty-five whole seconds against THORNE! That's the longest anyone's lasted! Well, he usually ends it in ten. So that's... four and a half times better than everyone! That's great!"],
+["think","It's not great. The longest anyone's lasted is exactly the kind of thing people remember."],
+
+{bg:"sewer"},{L:"me",R:"a1_tobbin"},{music:"tense"},
+["nar","Night. Culvert Two. Tobbin is waiting at the bottom of the ladder with a piece of paper."],
+["a1_tobbin","The office is talking about pairing up the low ranks. Too many E's and D's coming up with bites. You might get a partner soon."],
+["me","A partner like who?"],
+["a1_tobbin","Like whoever they send. Nobody tells me anything, Vey. I just count who comes back up. Go."],
+["nar","He goes. Down past where Tobbin can see. Down past where anybody can see."],
+["think","No plate. No crowd. No Coyle. No Thorne."],
+["think","Just me. And everything I spent all day not doing."],
+{battle:{id:"ka7b2",name:"Nobody Watching",area:"sewer",tier:2,mission:"clear",waves:[[["slime",6]],[["bat",6],["slime",3]],[["slime",8]]],tip:"Nobody's watching. Let it all out."}},
+["nar","He lets it all out. Every shot he didn't take today. Every miss that went neatly to the side."],
+["nar","When he's done, Culvert Two is very quiet and very clean. He sits on the wet stones in the dark and breathes."],
+{gain:{gold:40,xp:50}},
+{bg:"room"},{L:"me",R:"pia"},{music:"story"},
+["nar","At home, Pia is awake, waiting. He gives her the page. The library, all of it. The smell. The nine ladders. The snoring behind the atlases."],
+["nar","She reads it twice. Then she folds it up very small and puts it inside her pillowcase, next to Rook's map."],
+["pia","Nine ladders."],
+["me","Nine."],
+["nar","She pretends she isn't crying. He pretends he can't tell."],
+["log","Thorne knows I miss on purpose. He says he'll find out what I am."],
+["log","Survived forty-five seconds against him. Didn't hit him once. He says I didn't aim because I was scared I'd hit him. He's right."],
+["log","Tobbin says I might get a sewer partner. Nobody tells him who."],
+["log","Rent owed: 180."]
+]},
+/* ===================================================== ACADEMY 8 */
+{id:'ka8', ord:1.8, act:1, title:'Practice Duels', blurb:'Bout week. The board finally moves, and you have to decide exactly how far to let it move you.', req:4, steps:[
+{title:"Week five"},
+{bg:"kaboard"},{L:"me",R:"ka_haddow"},{music:"story"},
+["nar","Week five. Bout week. The great hall is louder than a market. Sixty kids, one board, and a man on a ladder with a pot of gold paint, ready to move names around."],
+["ka_haddow","So here's how bouts work. You and the other kid each stand in a brass ring. Coyle lets the constructs out. They go for both rings. Whoever's ring breaks first, loses."],
+["me","So we don't fight each other?"],
+["ka_haddow","First years don't hit first years. Rule. We hit brass. Second years hit each other. Third years hit each other AND brass. Fourth years, I don't know, I think they just hit everything."],
+["nar","Coyle pins the list to the board. {N} reads it twice."],
+["nar","Bout one: VEY against CRANE, fifty-eighth. Bout two: VEY against HADDOW, fifty-seventh. Bout three: the drill line, everyone, all at once, to sort out ties."],
+["ka_haddow","Oh. Oh no. We're fighting. Each other. Sort of. Our rings are."],
+["me","Our rings are."],
+["ka_haddow","I don't want to fight your ring. I like your ring."],
+["think","Here's the plan. Win a few. Not too many. Climb to the middle fifties. Close enough to the safe line that I can make it at the Sitting. Far enough down that nobody looks twice."],
+["think","Fifty-two. Fifty-two would be perfect. Nobody has ever remembered who was fifty-second at anything."],
+
+{bg:"kayard"},{L:"me",R:"ka_coyle"},{music:"tense"},
+["nar","Bout one. Hollis Crane is a tall, quiet girl who can make things heavier by touching them. She nods to him across the sand, polite and nervous."],
+["ka_coyle","Rings. Begin."],
+{battle:{id:"ka8b1",name:"Bout One",area:"kayard",tier:2,mission:"hold",time:50,witness:"crowd",waves:[[["kadrill",4]],[["kadrill",5]],[["kadrill",6]]],tip:"Hold your ring longer than Crane holds hers. The whole year is watching."}},
+["nar","Crane's ring breaks with eight seconds left. Two constructs drag the brass edge out of the sand and she just stands there, holding her hands up, looking at them like they belong to someone else."],
+["nar","{N}'s ring holds. Just. The gold-paint man moves a name."],
+["ka_coyle","Vey wins. Fifty-eight."],
+{R:"ka_haddow"},
+["ka_haddow","FIFTY-EIGHT! You're ahead of somebody! You're ahead of two somebodies!"],
+
+{bg:"kayard"},{L:"me",R:"ka_haddow"},{music:"tense"},
+["nar","Bout two. Rook stands in the other ring, twenty steps away. He's so pale his freckles look like they've been drawn on."],
+["nar","If {N} wins, he goes to fifty-seven and Rook drops to fifty-eight. One place closer to the bottom ten. One place closer to the pension office and the sewing machine."],
+["think","If I lose, I'm stuck at fifty-eight. Two places from the line I need. And everyone saw how I held against Crane. Losing to Rook on purpose would have to look real."],
+["think","He'd know. He'd absolutely know."],
+{"choice":[
+  {"t":"Let Rook's ring win. Make it look real.","set":{"ka_let_rook":1},"note":"Rook keeps his place. You'll have to climb somewhere else.","steps":[
+    ["nar","{N} holds for forty seconds, then gets 'unlucky'. A construct he could have stopped gets to the brass. Then another one."],
+    ["nar","His ring breaks. Rook's doesn't. Rook stands there with his Glass still shining in front of him, staring."],
+    {R:"ka_coyle"},
+    ["ka_coyle","Haddow wins. Haddow stays fifty-seventh. Vey stays fifty-eighth."],
+    {R:"ka_haddow"},
+    ["ka_haddow","(quietly) That was the worst acting I've ever seen."],
+    ["me","(quietly) I don't know what you mean."],
+    ["ka_haddow","(quietly) I'm going to pay you back. I don't know how. I'll think of something. Probably with pie."]
+  ]},
+  {"t":"Win, but leave him close.","set":{"ka_beat_rook":1},"note":"You climb. Rook drops one place. He says he doesn't mind.","steps":[
+    ["nar","Both rings hold for a long time. Rook's Glass flashes on and off, on and off, saving his ring three times."],
+    ["nar","In the end, Rook's ring breaks with two seconds to go. {N}'s is hanging on by one bent piece of brass."],
+    {R:"ka_coyle"},
+    ["ka_coyle","Vey wins. Vey, fifty-seven. Haddow, fifty-eight."],
+    {R:"ka_haddow"},
+    ["ka_haddow","(coming over, grinning) Two seconds! I almost had you! I almost beat a guy who killed Mother Scrape!"],
+    ["me","You were great."],
+    ["ka_haddow","I WAS great. I'll get it back in the drill line. Watch me. I'm going to be so annoying to the constructs."]
+  ]}
+]},
+
+{bg:"kayard"},{L:"me",R:"ka_coyle"},{music:"tense"},
+["nar","Bout three. The drill line. All sixty first years in one long row of rings across the yard. Coyle opens every gate at once."],
+["ka_coyle","Last ring standing gets the most places. First ring down gets the fewest. No partners. No talking. No crying until after."],
+["nar","Coyle walks behind the line, slowly. {N} can feel him there, like a cold spot on the back of his neck."],
+["think","Not first down. Not last standing. Somewhere in the middle. Somewhere boring."],
+{battle:{id:"ka8b2",name:"The Drill Line",area:"kayard",tier:2,mission:"survive",time:60,witness:"ka_coyle",waves:[[["kadrill",5]],[["kadrill",6]],[["kadrill",7]]],tip:"Survive the line. Master Coyle is walking right behind you."}},
+["nar","Rings fall up and down the line. Crane goes early. Langley goes in the middle, shouting. Rook holds much longer than anyone expects, his Glass flashing like a lighthouse, and the whole yard starts cheering for him by name."],
+["nar","{N} lets his ring go when about a third of the line is still standing. Not early. Not late. Boring."],
+["nar","Thorne's ring is the last one standing, of course. He didn't even get sand on his shoes."],
+
+{bg:"kaboard"},{L:"me",R:null},{music:"story"},
+["nar","The man with the gold paint is on his ladder for an hour. When he climbs down, the whole board has shifted like a deck of cards."],
+["nar","Number one: ANSEL THORNE."],
+["nar","Number fifty-two: {N} VEY. E-minus. BURSARY."],
+["nar","Number fifty-seven: ROOK HADDOW. D. The crowd near the board claps when they see it. Rook bows to them, very low, and almost falls over."],
+{R:"ka_langley"},
+["ka_langley","Fifty-two. Wow. Drain boy climbed eight whole places. Should we throw you a party? We could have it in a sewer."],
+["me","I'll bring the cake. You bring your face. Everybody will love it."],
+["nar","Rook makes a noise like a kettle trying not to laugh."],
+{R:"ka_thorne"},
+["nar","Thorne stops in front of the board. He looks at his own name first, like always. Then his eyes go down. All the way down. To fifty-two."],
+["nar","He doesn't say anything. He doesn't have to. He just looks for a long time, the way you look at a sum that doesn't add up."],
+{R:"ka_coyle"},
+["ka_coyle","Fifty-two, Vey. Eight more names above the line and you'll be safe at the Sitting."],
+["ka_coyle","I've seen worse."],
+["nar","He walks away. Then he stops."],
+["ka_coyle","Not often."],
+{R:"ka_kestrel"},
+["nar","Kestrel is waiting by the door with her case. She doesn't look at the board. She looks at him."],
+["ka_kestrel","Fifty-two. A good, forgettable number. I'd stop climbing there for a while, if I were you."],
+["me","Why?"],
+["ka_kestrel","Because people are starting to look. Somebody asked me about you this morning. Somebody from downstairs."],
+["think","Downstairs. The research floors. The ones that measure."],
+["me","What did you tell them?"],
+["ka_kestrel","I said you were a nice boy who was bad at drill. Which is half true. Go home, {N}. You've earned a weekend."],
+
+{bg:"kagate"},{L:"me",R:"ka_haddow"},{music:"story"},
+["nar","Friday. Sunset. {N} and Rook walk down the four hundred and twelve steps together. Rook counts out loud. Two are still broken."],
+["ka_haddow","Fifty-two and fifty-seven. That's a good pair of numbers. That's a team. That's a band name."],
+["me","It's a terrible band name."],
+["ka_haddow","It's a terrible band. We'd be awful. We'd play in sewers."],
+["nar","At the bottom of the hill they split up. Rook goes left, toward the guard houses. {N} goes right, toward Lantern Row and the smell of fried onions and wet laundry."],
+{bg:"hub"},{L:"me",R:"odile"},
+["nar","Odile is waiting by the job board. She has a look on her face like she's about to tell him the rent went up, except it's somehow worse."],
+["odile","Tobbin sent word for you. Come by tomorrow, early. There's news from the office about the sewer job."],
+["me","Good news?"],
+["odile","Office news. It's never good. It's just news."],
+{gain:{xp:60}},
+{bg:"room"},{L:"me",R:null},{music:"story"},
+["log","Bout week. Climbed from sixty to fifty-two. Nobody remembers fifty-second. That's the point."],
+["log","Thorne looked at fifty-two for a long time. Kestrel says someone from downstairs asked about me."],
+["log","Five weeks on the hill. Five weeks in the drains. Rent owed: 160."],
+["log","Tomorrow: sewer news. Tobbin sent word. That's never good."]
+]}
+
+],
+jobs:[],
+pits:[]
+});
 })();
 </script>
 <script>/* MEASURED — the academy opening, part B (second writer): Act I chapters kb9-kb15 (ord 6.1-6.7, between c6 and c7),
@@ -81471,12 +82646,12 @@ const CAST=Object.assign({},CORE.cast);const BOSS={};const CHAP=[];const JOBS=[]
 for(const pt of PARTS){try{Object.assign(CAST,pt.cast||{});Object.assign(BOSS,pt.bosses||{});(pt.chapters||[]).forEach(c=>CHAP.push(c));(pt.jobs||[]).forEach(j=>{j._part=pt.id;JOBS.push(j)});(pt.pits||[]).forEach(p=>{p._part=pt.id;PITS.push(p)})}catch(e){console.warn('part',e)}}
 const chNum=c=>parseInt(String(c&&c.id).replace(/\D/g,''),10)||0;
 /* Dec 16 academy opening: new chapters (ids ka*, kb*) sit between the old ones; a chapter may set `ord` to say where.
-   Old rules and old saves count only the old chapters (ids c1..c200): LG(i) = how many old chapters come before index i.
+   Old rules and old saves count only the old chapters (ids c1..c200): LGC(i) = how many old chapters come before index i.
    Players see chapter numbers by position inside their part (chLbl): Part One 1-114, Part Two starts again at 1. */
 const ordOf=c=>c&&c.ord!=null?+c.ord:chNum(c);
 CHAP.sort((a,b)=>ordOf(a)-ordOf(b));
 const LGA=[];{let n=0;for(let i=0;i<=CHAP.length;i++){LGA.push(n);if(i<CHAP.length&&/^c\d+$/.test(CHAP[i].id))n++}}
-const LG=i=>LGA[Math.max(0,Math.min(LGA.length-1,i|0))];
+const LGC=i=>LGA[Math.max(0,Math.min(LGA.length-1,i|0))];
 const P2I=(()=>{const i=CHAP.findIndex(c=>c.id==='c101');return i<0?CHAP.length:i})();
 const chLbl=c=>{const i=CHAP.indexOf(c);return i<0?chNum(c):i>=P2I?i-P2I+1:i+1};
 /* label of old chapter n (c<n>) as players now see it */
@@ -81581,7 +82756,7 @@ window.addEventListener('pagehide',()=>{if(P){cloudT=0;save()}});
 const need=lv=>{const b=40+lv*30+lv*lv*4;return lv<50?b:Math.round(b*(1+(lv-50)*.015))};
 const MAXLV=100;
 /* story chapters past 36 need a higher level, rising to 100 near chapter 98 */
-const chReq=c=>{const i=LG(CHAP.indexOf(c)),r=(c&&c.req)||1;return /^c\d+$/.test(c&&c.id)&&i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
+const chReq=c=>{const i=LGC(CHAP.indexOf(c)),r=(c&&c.req)||1;return /^c\d+$/.test(c&&c.id)&&i>=36?Math.max(r,Math.min(MAXLV,50+Math.round((i-35)*.8))):r};
 let GBc=null,GBp=null;const NOG={atk:0,hp:0,crit:0,cdr:0,gold:0,xp:0,regen:0,boss:0};
 const GB=()=>{if(GBc&&GBp===P)return GBc;GBp=P;GBc=(ASC.loot&&P)?ASC.loot.bonus(P):Object.assign({},NOG);rnApply(GBc);return GBc};
 function gearDirty(){GBc=null}
@@ -81594,7 +82769,7 @@ const skLv=id=>P.sk[id]||1;
    Nobody loses levels: a save that is already ahead just gains very little until the story catches up. */
 const XP_FIGHT=.13;let XPL=0;
 function xpGoal(){const i=(P.ch|0)+1;return i<CHAP.length?chReq(CHAP[i]):MAXLV}
-function rnGoal(){return Math.max(0,Math.floor((LG(P.ch)+2-100)*.8))+2}
+function rnGoal(){return Math.max(0,Math.floor((LGC(P.ch)+2-100)*.8))+2}
 const xpGap=g=>g<=-4?1.7:g<=-2?1.35:g<0?1.1:g===0?.4:g===1?.2:.06;
 function gainXP(n){const ups=[];let raw=Math.max(0,+n||0),got=0,r=0;
   /* the brake is checked again after every level (or Renown) gained, so one huge payout can't jump past the story */
@@ -81672,7 +82847,7 @@ function refreshHub(){bagDot();
   hk('hub');
 }
 const minChForPart={a1:0,a2:6,a3:14,a5:28};
-const jobOpen=j=>LG(P.ch)>=(minChForPart[j._part]||0);
+const jobOpen=j=>LGC(P.ch)>=(minChForPart[j._part]||0);
 const pitMinCh=p=>p.minCh!=null?p.minCh:({p1:6,p2:8,p3:20}[p.id]!=null?{p1:6,p2:8,p3:20}[p.id]:6);
 $('mStory').addEventListener('click',()=>{au.sfx('ui');
   const c=CHAP[P.ch];
@@ -81690,12 +82865,12 @@ $('mJobs').addEventListener('click',()=>{au.sfx('ui');
   const list=JOBS.filter(jobOpen);
   sheet('Job board',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Odile pins work up by the door. Repeatable. The pay is what it is.</p>`+(adR()>=1.4?`<p style="color:var(--dim);margin:0 0 10px">${ADX.board}</p>`:'')+(list.map(j=>{const lock=jobLock(j),n=P.jd[j.id]||0;const giver=j.giver&&CAST[j.giver]?CAST[j.giver].name:'';
     return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?lock:esc(fillN(j.desc||j.blurb||''))}<br>${(j.reward&&j.reward.gold)||0} coin · ${(j.reward&&j.reward.xp)||0} XP</small></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}).join('')||'<p>Nothing on the board yet.</p>')+
-    (LG(P.ch)<14?'<p style="color:var(--dim);font-size:14px;font-style:italic">More work goes up as the story moves on.</p>':''),
+    (LGC(P.ch)<14?'<p style="color:var(--dim);font-size:14px;font-style:italic">More work goes up as the story moves on.</p>':''),
   b=>b.querySelectorAll('[data-j]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startJob(JOBS.find(j=>j.id===x.dataset.j))})));
 });
 $('mPit').addEventListener('click',()=>{au.sfx('ui');
-  if(LG(P.ch)<6){sheet('The Pit','<p style="font-style:italic;color:var(--dim)">Wex keeps mentioning a place under the old tannery. You haven\'t gone. Yet.</p>');return}
-  sheet('The Pit',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Under the old tannery. Masks on, no papers, no witnesses that matter. You can fight properly here.</p>`+PITS.map((t,i)=>{const lock=LG(P.ch)<pitMinCh(t)||P.lv<(t.req||1),wins=P.pw[t.id]||0;return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${lock?(LG(P.ch)<pitMinCh(t)?'Not yet.':'Needs level '+t.req):esc(fillN(t.blurb||''))}<br>${(t.rounds||[]).length} bouts · Entry ${t.entry||0} · Purse ${(t.prize&&t.prize.gold)||0}</small></div>${lock?'':`<button class="btn g" data-t="${i}" ${P.gold<(t.entry||0)?'disabled':''}>Enter</button>`}</div>`}).join('')+(()=>{if(LG(P.ch)<8||P.lv<10)return '';const t=weeklyTally(),wins=P.pw[t.id]||0;return `<div class="card" style="border-color:#ffd27a"><div class="tx"><b style="color:#ffd27a">${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${esc(t.blurb)}<br>${t.rounds.map(r=>esc(fillN(BOSS[r.boss].name))).join(' · ')}</small></div><button class="btn p" id="wkGo">${esc(DT.tEnter)}</button></div>`})()||'<p>No cards tonight.</p>',
+  if(LGC(P.ch)<6){sheet('The Pit','<p style="font-style:italic;color:var(--dim)">Wex keeps mentioning a place under the old tannery. You haven\'t gone. Yet.</p>');return}
+  sheet('The Pit',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Under the old tannery. Masks on, no papers, no witnesses that matter. You can fight properly here.</p>`+PITS.map((t,i)=>{const lock=LGC(P.ch)<pitMinCh(t)||P.lv<(t.req||1),wins=P.pw[t.id]||0;return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${lock?(LGC(P.ch)<pitMinCh(t)?'Not yet.':'Needs level '+t.req):esc(fillN(t.blurb||''))}<br>${(t.rounds||[]).length} bouts · Entry ${t.entry||0} · Purse ${(t.prize&&t.prize.gold)||0}</small></div>${lock?'':`<button class="btn g" data-t="${i}" ${P.gold<(t.entry||0)?'disabled':''}>Enter</button>`}</div>`}).join('')+(()=>{if(LGC(P.ch)<8||P.lv<10)return '';const t=weeklyTally(),wins=P.pw[t.id]||0;return `<div class="card" style="border-color:#ffd27a"><div class="tx"><b style="color:#ffd27a">${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${esc(t.blurb)}<br>${t.rounds.map(r=>esc(fillN(BOSS[r.boss].name))).join(' · ')}</small></div><button class="btn p" id="wkGo">${esc(DT.tEnter)}</button></div>`})()||'<p>No cards tonight.</p>',
   b=>{b.querySelectorAll('[data-t]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startPit(+x.dataset.t)}));const wb=b.querySelector('#wkGo');if(wb)wb.addEventListener('click',()=>{closeSheet();const t=weeklyTally();playScript(t.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(t,0)})})});
 });
 function shopHtml(){
@@ -81722,7 +82897,7 @@ function openShop(){sheet('Market',shopHtml(),b=>b.querySelectorAll('[data-k]').
   au.sfx('coin');save();refreshHub();const sc=$('shB').scrollTop;openShop();$('shB').scrollTop=sc;
 })))}
 /* gear stall: new stock every day and every chapter. Up to rare, one featured slot that is sometimes epic. */
-const gearLv=()=>Math.max(1,P.tier+Math.floor(LG(P.ch)/4));
+const gearLv=()=>Math.max(1,P.tier+Math.floor(LGC(P.ch)/4));
 function stall(){const d=Math.floor(Date.now()/864e5),key=d+'-'+P.ch,od=P.stall?parseInt(P.stall.key,10)||0:0;if(!P.stall||(P.stall.key!==key&&(d>od||P.stall.ch!==P.ch)))P.stall={key,ch:P.ch,items:ASC.loot.shopStock(gearLv())};return P.stall}
 const restockCost=()=>60+gearLv()*40;
 const boxPrice=k=>{const L=ASC.loot;return Math.max(Math.round(L.BOX[k].price*(1+P.tier*.35)),Math.ceil(L.boxValue(k,gearLv())*1.3/10)*10)};
@@ -82627,7 +83802,7 @@ function dynSay(ab,force){if(!B||B.ended||!DYN[ab])return false;B.bk=B.bk||{};co
 function bkSkill(big){if(!B)return;B.bk=B.bk||{};B.bk.sk=B.t;B.bk.sk0=B.kills;if(big)setTimeout(()=>bkSay('big'),600)}
 function bkKill(){if(!B||!B.bk||B.bk.sk==null)return;if(B.t-B.bk.sk<1.3&&B.kills-B.bk.sk0>=4){B.bk.sk=null;bkSay('big')}}
 function bkLoot(x){if(!B)return;if(x.r>=4){P.flags=P.flags||{};const best=P.flags.bkLoot;if(!best||x.r>best.r)P.flags.bkLoot={r:x.r,n:ASC.loot.name(x)};B.bk=B.bk||{};const who=bkWho();if(who&&BKX.f[who].loot&&!(B.bk.loot&&B.t-B.bk.loot<10)){B.bk.loot=B.t;B.bk.last=B.t;setTimeout(()=>bark(who,bkPick(BKX.f[who].loot)),900)}}}
-function bkHub(){if(mode!=='hub'||!P||!P.flags||!P.flags.bkLoot)return;const L=P.flags.bkLoot;delete P.flags.bkLoot;save();const k=L.r>=5?'myth':'leg',pool=['pia','odile','maren'];if(LG(P.ch)>=2)pool.push('wex','wex');const who=bkPick(pool.filter(w=>BKX.h[w]&&BKX.h[w][k]));if(who)bark(who,bkPick(BKX.h[who][k]))}
+function bkHub(){if(mode!=='hub'||!P||!P.flags||!P.flags.bkLoot)return;const L=P.flags.bkLoot;delete P.flags.bkLoot;save();const k=L.r>=5?'myth':'leg',pool=['pia','odile','maren'];if(LGC(P.ch)>=2)pool.push('wex','wex');const who=bkPick(pool.filter(w=>BKX.h[w]&&BKX.h[w][k]));if(who)bark(who,bkPick(BKX.h[who][k]))}
 /*BKXEND*/
 /*RM*/const RKS=['E','D','C','B','A','S'],RKD=['Slight','Moderate','Considerable','Severe','Exceptional','Unclassified'];
 function rkScore(){return (P.lv||1)+Math.min(20,(P.rn||0)/2)}
@@ -82705,7 +83880,7 @@ function mkAsk(k,w,nm){sheet(nm+' asks',`<p style="margin:0 0 10px;color:var(--d
    b=>b.querySelectorAll('[data-mq]').forEach(x=>x.addEventListener('click',()=>{const a=MKQA[k][+x.dataset.mq][0];closeSheet();au.sfx('ui');
      P.flags.mkN=P.flags.mkN||{};(P.flags.mkN[k]=P.flags.mkN[k]||[]).push(w);P.flags['mkq_'+w]=a;
      if(!P.knows.includes(w))P.knows.push(w);save();setTimeout(()=>bark(w,MKQR[w][a]),250)})))}
-function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||LG(P.ch)>=2)&&(w!=='bran'||LG(P.ch)>=1))}
+function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||LGC(P.ch)>=2)&&(w!=='bran'||LGC(P.ch)>=1))}
 function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit,left=mkLeft(k);if(!left.length){save();return}
   const w=left[Math.floor(Math.random()*left.length)],nm=w==='maren'?'Mom':fillN(CAST[w].name);
   if(mkKnows(w)&&MKQ[k]&&MKQ[k][w]){mkAsk(k,w,nm);return}
@@ -82733,7 +83908,7 @@ function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.
   if(won&&(B.ad.pw||1)>=1.3&&hpf>.35)d=Math.min(.35,Math.max(d,0)+.08);
   P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,2.2);P.adp.n++;
   let who=null,kind=d>=.12?'fast':d<0?'slow':null;
-  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(LG(P.ch)>=2&&pool.wex)c.push('wex')}
+  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(LGC(P.ch)>=2&&pool.wex)c.push('wex')}
     if(c.length)who=c[Math.floor(Math.random()*c.length)]}
   return{d,r:P.adp.r,kind,line:who?ADX[kind][who].replace('{t}',fmtT(B.t)):''}}
 function mythOffer(){if(mode!=='hub'||!P||(P.flags&&P.flags.mythT))return;if(!$('sheet').classList.contains('hide'))return;const L=ASC.loot;if(!L||!L.BOX.myth)return;
@@ -84463,7 +85638,7 @@ const D_AREAS=['sewer','mine','city','swamp','hall','tower','rift'];
 const D_POOL=[['slime','bat','spider','goblin'],['bat','spider','wolf','goblin','archer'],['wolf','goblin','archer','wraith','golem','spider'],['wraith','knight','mage','golem','spider','ogre'],['wraith','knight','mage','drake','ogre','golem','archer']];
 const dTier=f=>1.4+.42*f;
 function dState(){P.dp=P.dp||{best:0,runs:0};return P.dp}
-const dOpen=()=>LG(P.ch)>=4||P.lv>=8;
+const dOpen=()=>LGC(P.ch)>=4||P.lv>=8;
 function dBosses(f){const ids=Object.keys(BOSS);const a=f<=10?'a1_':f<=25?'a2_':'a3_';const l=ids.filter(k=>k.startsWith(a)&&!/_b$/.test(k));return l.length?l:ids}
 function dMakeMods(keys){const m={keys,hp:1,dmg:1,spd:1,count:1,eliteP:0,r:0};for(const k of keys){const d=DMODS[k];for(const x in d){if(x==='r'||x==='good')continue;if(typeof d[x]==='number'&&['hp','dmg','spd','count','patk','taken','goldM'].includes(x))m[x]=(m[x]||1)*d[x];else m[x]=(m[x]||0)+d[x]}m.r+=d.r}return m}
 function dOptions(f){
@@ -85293,7 +86468,23 @@ atmosDraw=(function(o){return function(k,top){o(k,top);if(top!==1||!B||!B.q)retu
   g.restore()}})(atmosDraw);
 /* PART TWO: battle-area tables for the places in art-p2b.js (acts XXV-XXVIII). Same pattern as 17c-part2-areas.js:
    Object.assign(AREA_DECOR,{...}); Object.assign(DARK,{...}); Object.assign(ATM,{...}); etc. Owned by the acts XXV-XXVIII writer. */
-/* the academy opening (lead): battle-area tables for the places in art-academy.js. Same pattern as 17c-part2-areas.js. */
+/* the academy opening (lead): the drill construct enemy and the battle-area tables for the places in art-academy.js.
+   Same pattern as 17c-part2-areas.js. Areas: kayard (drill yard, bright), kapens (pens under the yard), kacellar (kitchen cellar).
+   Lit props here (kabrazier, kawall, kacoal) add to ART.p2Lit, which the Part Two light pass already reads. */
+Object.assign(EN,{
+ /* a brass drill construct: wound up by the drill master, walks at you and swings a weighted arm. Early-game strength. */
+ kadrill:{hp:42,dmg:8,spd:88,r:15,xp:8,gold:1,ai:'melee',s:.95,draw:'golem'}
+});
+Object.assign(AREA_DECOR,{
+  kayard:['karing','karack','kabench','kapost','karing','kabrazier','kabench'],
+  kapens:['kastraw','katrough','kachain','kabones','kastraw','kawall','kachain'],
+  kacellar:['kabarrel','kasack','kacoal','kashelf','kabarrel','kasack','kawall']});
+Object.assign(DARK,{kayard:.3,kapens:.7,kacellar:.64});
+Object.assign(ATM,{
+  kayard:{fog:'#e0d0b0',fa:.1,m:'#fff0d0',mk:'dust',mn:22},
+  kapens:{fog:'#3a3a40',fa:.2,m:'#c8d4e0',mk:'dust',mn:20},
+  kacellar:{fog:'#5a3020',fa:.16,m:'#ffa060',mk:'ember',mn:18}});
+Object.assign(AREA_MUS,{kayard:'streets',kapens:'under',kacellar:'under'});
 /* the academy opening (second writer): battle-area tables for the places in art-academy-b.js. Same pattern as 17c. */
 /* ================= TRAILER =================
    A cinematic cut from real gameplay: a throwaway copy of the save, an autopilot, captions and letterbox.
@@ -85413,7 +86604,7 @@ let tgFr=0;function loop(now){tgFr++;
 padSize();
 toTitle();
 requestAnimationFrame(loop);
-ASC.eng={portImg,buzz,xpLast:()=>XPL,get SET(){return SET},bodyIcon,get P(){return P},get B(){return B},get SC(){return SC},get mode(){return mode},get T(){return T},CHAP,JOBS,CAST,BOSS,EN,ACTS,art,au,sheet,closeSheet,toast,esc,fillN,fmtT,chNum,chLbl,lgLbl,LG,get P2I(){return P2I},startBattle,toHub,save,refreshHub,gainXP,bark,hitEnemy,ring,puff,fxT,addNum,banner,atk,maxHp,gearLv,lookOf,drawStill,hexA,POT_MAX,NAS_MAX,AW,AH,isOpen:()=>!$('sheet').classList.contains('hide')};hk('ready');
+ASC.eng={portImg,buzz,xpLast:()=>XPL,get SET(){return SET},bodyIcon,get P(){return P},get B(){return B},get SC(){return SC},get mode(){return mode},get T(){return T},CHAP,JOBS,CAST,BOSS,EN,ACTS,art,au,sheet,closeSheet,toast,esc,fillN,fmtT,chNum,chLbl,lgLbl,LGC,get P2I(){return P2I},startBattle,toHub,save,refreshHub,gainXP,bark,hitEnemy,ring,puff,fxT,addNum,banner,atk,maxHp,gearLv,lookOf,drawStill,hexA,POT_MAX,NAS_MAX,AW,AH,isOpen:()=>!$('sheet').classList.contains('hide')};hk('ready');
 ASC.dbg={memTrim,fresh,startGrowth,openBag,get P(){return P},camK:()=>camK(),spawn,openCache,adR,mythOffer,gearDirty,useKit,kitPick,bark,hurt,asxMul,set P(v){P=v},get B(){return B},get SC(){return SC},get mode(){return mode},CHAP,JOBS,PITS,BOSS,CAST,dFloor,dMakeMods,bty,startChapter,startJob,startPit,toHub,gainXP,save,useSkill,win,compile,hitEnemy,kill,openUbers,ubFight,spawnPack,UBL,
   next:()=>{if(SC&&SC.wait==='line'){SC.typing=false;SC.shown=SC.full.length;tapScene()}else if(SC&&SC.wait==='card')$('card').click();else if(mode==='growth'&&GR){GR.ready=true;const d=GR.done;GR=null;d&&d()}else if(mode==='cine'&&CN)cineEnd()},trueRank,rmRun,rmSheet,rmOpen,cine:k=>{startCine(CINE[k]||k,()=>setMode('hub'))},cn:()=>CN&&{t:CN.t,ready:CN.ready}};
 Object.assign(ASC.dbg,p2Dbg());
@@ -86043,7 +87234,7 @@ function payStars(){const w=WD(),P=E.P,out=[];const due=Math.floor(starTotal()/S
 HK.chStart=(i,cur,resumed)=>{const w=WD();if(!w)return;if(!resumed||!w.run||w.run.i!==i)w.run={i,pot:0,g3:0}};
 HK.chDone=(i,cur)=>{const w=WD();if(!w)return '';const r=w.run&&w.run.i===i?w.run:null;w.run=null;
   const m=1|(r&&r.pot===0?2:0)|(r&&r.g3?4:0),id=CH[i].id,old=w.cs[id]||0;w.cs[id]=old|m;
-  if(cur){stat('chDone');if(E.LG(E.P.ch)>=2&&Math.random()<(townHas('notice')?1:.6))w.ev.pend=1}
+  if(cur){stat('chDone');if(E.LGC(E.P.ch)>=2&&Math.random()<(townHas('notice')?1:.6))w.ev.pend=1}
   const gain=starN(w.cs[id])-starN(old),pz=payStars();
   if(pz.length)setTimeout(()=>E.toast('Star prize: '+pz.join(', ')+'. Open your satchel.',4200),5200);
   checkFeats();
@@ -86183,9 +87374,9 @@ const FEATS=[
   ['lv75','Past the paper','Reach level 75.','Past the Paper',()=>E.P.lv>=75],
   ['lv100','Measured in full','Reach level 100.','Measured in Full',()=>E.P.lv>=100],
   ['rn10','Known by name','Reach Renown 10.','Known by Name',()=>(E.P.rn||0)>=10],
-  ['ch6','Rent paid','Finish Act I.','Rent Payer',()=>E.LG(E.P.ch)>=6&&(E.CHAP[E.P.ch]||{}).act!==1],
-  ['ch24','Measured','Finish Act IV.','Measured',()=>E.LG(E.P.ch)>=24],
-  ['ch36','Present','Finish chapter '+E.lgLbl(36)+'.','Present',()=>E.LG(E.P.ch)>=36],
+  ['ch6','Rent paid','Finish Act I.','Rent Payer',()=>E.LGC(E.P.ch)>=6&&(E.CHAP[E.P.ch]||{}).act!==1],
+  ['ch24','Measured','Finish Act IV.','Measured',()=>E.LGC(E.P.ch)>=24],
+  ['ch36','Present','Finish chapter '+E.lgLbl(36)+'.','Present',()=>E.LGC(E.P.ch)>=36],
   ['s10','Show-off','Get 10 chapter stars.','Show-off',()=>starTotal()>=10],
   ['s50','Perfectionist','Get 50 chapter stars.','Perfectionist',()=>starTotal()>=50],
   ['r1','Grudge','Win a boss rematch.','Grudge Holder',w=>w.st.rmWin>=1],
@@ -86213,8 +87404,8 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
       return `<div class="wd-beast ${n?'':'lock'}"><canvas data-bc="${k}" width="120" height="96"></canvas><b>${n?esc(b[0]):'???'}</b><small>${n?esc(b[1]):'Not seen yet.'}</small><em>${n} down · ${'★'.repeat(m)}${'☆'.repeat(3-m)}</em></div>`}).join('')+'</div>'}
   else if(jTab==='bosses'){const ids=Object.keys(E.BOSS),seen=ids.filter(k=>w.bss[k]>0);
     h+=`<p class="wd-dim">${seen.length}/${ids.length} bosses beaten.</p>`+ids.map(k=>{const b=E.BOSS[k],n=w.bss[k]||0,rm=w.rm[k]||0;return `<div class="card ${n?'':'lock'}"><div class="tx"><b>${n?esc(E.fillN(b.name||'?')):'???'}</b><small>${n?esc(E.fillN(b.title||''))+(b.lives?` · Beaten ×${n}`:` · Slain`+(n>1?` · Fought ×${n}`:''))+(rm?` · <span class="tagp">Rematch ${ROMAN[rm]}</span>`:''):'Not beaten yet.'}</small></div></div>`}).join('')}
-  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.LG(E.P.ch)>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
-  else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.LG(E.P.ch)>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+E.lgLbl(x[0]+1)+'.'}</small></div></div>`}).join('')}
+  else if(jTab==='people'){h+=PEOPLE.filter(x=>E.CAST[x[0]]).map(x=>{const open=E.LGC(E.P.ch)>x[1];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(castName(x[0])):'???'}</b><small>${open?esc(E.fillN(E.CAST[x[0]].title||''))+'<br>'+esc(x[2]):'Keep playing the story.'}</small></div></div>`}).join('')}
+  else if(jTab==='lore'){h+=LORE.map(x=>{const open=E.LGC(E.P.ch)>x[0];return `<div class="card ${open?'':'lock'}"><div class="tx"><b>${open?esc(x[1]):'???'}</b><small>${open?esc(x[2]):'Opens after chapter '+E.lgLbl(x[0]+1)+'.'}</small></div></div>`}).join('')}
   else{const n=FEATS.filter(f=>w.ach[f[0]]).length;
     h+=`<p class="wd-dim">${n}/${FEATS.length} feats. Each one gives a title. Wear one and it shows under your name.</p>`+(w.wt?`<button class="btn wide" data-wt="">Take off title "${esc(w.wt)}"</button>`:'')+FEATS.map(f=>{const ok=!!w.ach[f[0]];return `<div class="card ${ok?'':'lock'}"><div class="tx"><b>${esc(f[1])}</b><small>${esc(f[2])}<br>Title: "${esc(f[3])}"</small></div>${ok?`<button class="btn ${w.wt===f[3]?'g':''}" data-wt="${esc(f[3])}">${w.wt===f[3]?'Wearing':'Wear'}</button>`:''}</div>`}).join('')}
   return h}
@@ -86238,10 +87429,10 @@ const TOWN=[
   {k:'watch',ch:15,n:'Breakwater post',d:'The wall crew sends a plain cache every day.',g:'cache'},
   {k:'hall',ch:20,n:'Row meeting hall',d:'The Row looks out for you. +5% XP and coin from fights.'},
   {k:'bridge',ch:25,n:'Tenpenny market',d:'A Warden lockbox every third day.',g:'lock'}];
-const townBuilt=()=>TOWN.filter(s=>E.LG(E.P.ch)>=s.ch);
-const townHas=k=>{const s=TOWN.find(x=>x.k===k);return !!(s&&E.P&&E.LG(E.P.ch)>=s.ch)};
+const townBuilt=()=>TOWN.filter(s=>E.LGC(E.P.ch)>=s.ch);
+const townHas=k=>{const s=TOWN.find(x=>x.k===k);return !!(s&&E.P&&E.LGC(E.P.ch)>=s.ch)};
 function giftList(){const P=E.P,w=WD(),out=[];for(const s of townBuilt()){switch(s.g){
-  case 'coin':out.push(['coin',40+12*E.LG(P.ch)]);break;case 'xp':out.push(['xp',25+P.lv*6]);break;
+  case 'coin':out.push(['coin',40+12*E.LGC(P.ch)]);break;case 'xp':out.push(['xp',25+P.lv*6]);break;
   case 'pot':if(P.pot<E.POT_MAX)out.push(['pot',1]);break;case 'nas':if((P.nas||0)<E.NAS_MAX)out.push(['nas',1]);break;
   case 'bond':if(crewNow())out.push(['bond',1]);break;case 'cache':out.push(['plain',1]);break;case 'lock':if(DAY()%3===0)out.push(['lock',1]);break}}return out}
 function giftText(g){return g.map(([k,n])=>({coin:n+' coin',xp:'+'+n+' XP',pot:'+1 tonic',nas:'+1 naswar',bond:'+1 bond with '+castName(crewNow()||'bran'),plain:'Plain cache',lock:'Warden lockbox'})[k]).join(' · ')}
@@ -86251,7 +87442,7 @@ function collect(){const P=E.P,w=WD();if(!giftReady(w))return;const gl=giftList(
 function openTown(){const w=WD(),built=townBuilt(),ready=giftReady(w);
   E.sheet('Lantern Row',`<p class="wd-dim">Your street. It grows as the story goes on. ${built.length}/${TOWN.length} spots open.</p>`+
     (ready?`<button class="btn p wide" id="wdCol" style="width:100%;margin-bottom:10px">Collect today's gifts<small>${esc(giftText(giftList()))}</small></button>`:`<p class="note">Gifts collected. Come back tomorrow.</p>`)+
-    TOWN.map(s=>{const on=E.LG(E.P.ch)>=s.ch;return `<div class="card ${on?'':'lock'}"><div class="tx"><b>${on?esc(s.n):'???'}</b><small>${on?esc(s.d):'Opens after chapter '+E.lgLbl(s.ch)+'.'}</small></div>${on?'<span class="tagp">Open</span>':''}</div>`}).join(''),
+    TOWN.map(s=>{const on=E.LGC(E.P.ch)>=s.ch;return `<div class="card ${on?'':'lock'}"><div class="tx"><b>${on?esc(s.n):'???'}</b><small>${on?esc(s.d):'Opens after chapter '+E.lgLbl(s.ch)+'.'}</small></div>${on?'<span class="tagp">Open</span>':''}</div>`}).join(''),
     el=>{const b=el.querySelector('#wdCol');if(b)b.addEventListener('click',()=>{collect();openTown()})})}
 function townPerk(){let xp=0,gold=0;if(townHas('lamps'))xp+=.05;if(townHas('stall'))gold+=.05;if(townHas('hall')){xp+=.05;gold+=.05}return {xp,gold}}
 
@@ -86318,7 +87509,7 @@ const FIGHTS={
   toll:{name:'Bridge toll',area:'city',w:[[['goblin',6]],[['knight',2],['archer',3]]],gold:1.8,tip:'They wanted ten coins. Make it expensive.'},
   crack:{name:'Cellar seam',area:'seam',w:[[['slime',6],['bat',5]],[['spider',5],['wraith',2]]],gold:2,box:'plain',tip:'Close it before it gets bigger.'},
   drain:{name:'Under Canal Street',area:'sewer',w:[[['slime',8]],[['spider',6],['bat',6]],[['golem',1],['slime',6]]],gold:2.6,tip:'Clear the drain. Then everyone can go home.'}};
-function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=E.LG(P.ch)&&(e.need!=='crew'||crewNow())&&w.ev.seen.indexOf(e.id)<0);
+function evPick(){const w=WD(),P=E.P,pool=EV.filter(e=>(e.ch||0)<=E.LGC(P.ch)&&(e.need!=='crew'||crewNow())&&w.ev.seen.indexOf(e.id)<0);
   if(!pool.length){w.ev.seen=[];return evPick()}return rnd(pool)}
 function evGive(r,note){const P=E.P,w=WD(),t=curTier(),out=[];
   if(r.gold){const v=r.gold>0&&r.gold<5?Math.round(r.gold*60*t):r.gold;P.gold=Math.max(0,P.gold+v);out.push((v>0?'+':'')+v+' coin')}
@@ -86460,7 +87651,7 @@ function gone(id){const c=GONE[id];if(!c)return false;const i=E.CHAP.findIndex(x
 const HOME=[['pia','Your sister'],['maren','Your mom'],['odile','The landlady'],['wex','Runs the stall']];
 function name(id){if(id==='maren')return 'Mom';try{return Wd().castName(id)}catch(e){return E.fillN((E.CAST[id]||{}).name||id)}}
 function crewList(){const W=Wd();if(!W||!W.CREW)return [];return Object.keys(W.CREW).filter(id=>E.CAST[id]&&W.crewOpen(id)&&!gone(id))}
-function homeList(){const P=E.P;return HOME.filter(([id])=>E.CAST[id]&&!gone(id)&&(id!=='wex'||E.LG(P.ch)>=2))}
+function homeList(){const P=E.P;return HOME.filter(([id])=>E.CAST[id]&&!gone(id)&&(id!=='wex'||E.LGC(P.ch)>=2))}
 function thanks(it){const Lo=L();const coin=Math.max(1,Math.round(Lo.sell(it)*.25)),dust=it.r>=3?Math.max(1,Math.round(Lo.salvage(it)*.25)):0;return {coin,dust}}
 function thanksTxt(t){return t.coin+' coin'+(t.dust?' + '+t.dust+' Seam dust':'')}
 

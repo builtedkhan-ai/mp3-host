@@ -84,6 +84,8 @@ chapters:[
 ["think","I could do it for real. Or I could keep it small, like I always do."],
 {"choice": [{"t": "Go all out. Show them what you can do.", "set": {"c1_show": 1, "heat": 1}, "note": "Everyone in the hall saw it. The brass plates didn't.", "steps": []}, {"t": "Keep it small. Hide your real power.", "set": {"c1_hide": 1}, "note": "Nobody saw anything special. That was the plan.", "steps": []}]},
 {"if": "c1_show", "then": [{"cine": "measure_show"}], "else": [{"cine": "measure"}]},
+["nar","For one second the brass under his hands goes cold. Frost-cold. The needle on the dial kicks twice, hard, and then drops flat like it got tired."],
+["nar","Up in the gallery, a woman in a grey coat stands up, writes something in a little book, and sits back down. Nobody looks at her. Everybody is looking at the board."],
 ["quill","E-minus. Projectile. Negligible."],
 {"if": "c1_show", "then": [["nar", "The whole hall has gone silent. But the plates only read the small number. On paper, nothing happened."]]},
 ["me","'Negligible'? What does that mean?"],

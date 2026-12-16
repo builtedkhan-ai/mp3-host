@@ -61,7 +61,7 @@ function gone(id){const c=GONE[id];if(!c)return false;const i=E.CHAP.findIndex(x
 const HOME=[['pia','Your sister'],['maren','Your mom'],['odile','The landlady'],['wex','Runs the stall']];
 function name(id){if(id==='maren')return 'Mom';try{return Wd().castName(id)}catch(e){return E.fillN((E.CAST[id]||{}).name||id)}}
 function crewList(){const W=Wd();if(!W||!W.CREW)return [];return Object.keys(W.CREW).filter(id=>E.CAST[id]&&W.crewOpen(id)&&!gone(id))}
-function homeList(){const P=E.P;return HOME.filter(([id])=>E.CAST[id]&&!gone(id)&&(id!=='wex'||E.LG(P.ch)>=2))}
+function homeList(){const P=E.P;return HOME.filter(([id])=>E.CAST[id]&&!gone(id)&&(id!=='wex'||E.LGC(P.ch)>=2))}
 function thanks(it){const Lo=L();const coin=Math.max(1,Math.round(Lo.sell(it)*.25)),dust=it.r>=3?Math.max(1,Math.round(Lo.salvage(it)*.25)):0;return {coin,dust}}
 function thanksTxt(t){return t.coin+' coin'+(t.dust?' + '+t.dust+' Seam dust':'')}
 

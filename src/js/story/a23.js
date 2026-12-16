@@ -784,7 +784,7 @@
     ],
     [
      "crowd",
-     "Never heard of it. I'm Ostry. Dorrie Rook. I come every year, same day. Nine years now."
+     "Never heard of it. I'm Ostry. Dorrie Sallis. I come every year, same day. Nine years now."
     ],
     [
      "me",
@@ -792,11 +792,11 @@
     ],
     [
      "crowd",
-     "My boy. Davy. They took him at seven. Keeper paper. Every year I come, and every year a clerk is very polite, and says unfortunately."
+     "My boy. Wyn. They took him at seven. Keeper paper. Every year I come, and every year a clerk is very polite, and says unfortunately."
     ],
     [
      "crowd",
-     "Don't look at me like that. You think I hate them. I do. But the year the big storms came, our harbour went flat, the same as this one. Not a boat lost. Not one. Their children held it. Maybe my Davy did. They keep us alive and they took my son. Both are true. I've stopped trying to make one of them go away."
+     "Don't look at me like that. You think I hate them. I do. But the year the big storms came, our harbour went flat, the same as this one. Not a boat lost. Not one. Their children held it. Maybe my Wyn did. They keep us alive and they took my son. Both are true. I've stopped trying to make one of them go away."
     ],
     [
      "nar",
@@ -808,13 +808,13 @@
     ],
     [
      "crowd",
-     "You're going somewhere they don't let petitioners go. I can see it. If you do. If you get in. Look for him. Davy Rook. Ostry. Keeper."
+     "You're going somewhere they don't let petitioners go. I can see it. If you do. If you get in. Look for him. Wyn Sallis. Ostry. Keeper."
     ],
     {
      "choice": [
       {
        "t": "\"I'll find him. I promise.\"",
-       "note": "You promised Dorrie Rook of Ostry you'd find her son Davy, a Keeper taken at seven. She held your hand to say thank you. You don't know yet what you'll find.",
+       "note": "You promised Dorrie Sallis of Ostry you'd find her son Wyn, a Keeper taken at seven. She held your hand to say thank you. You don't know yet what you'll find.",
        "set": {
         "p2_rook_promise": 1
        },
@@ -829,13 +829,13 @@
         ],
         [
          "nar",
-         "Teo writes something in his book. {N} sees it upside down. Davy Rook. Ostry. And under it, very small: promised."
+         "Teo writes something in his book. {N} sees it upside down. Wyn Sallis. Ostry. And under it, very small: promised."
         ]
        ]
       },
       {
        "t": "\"I'll look. I can't promise what I'll find.\"",
-       "note": "You told Dorrie Rook of Ostry you'd look for her son Davy, a Keeper taken at seven, and that you couldn't promise what you'd find. She said that was the first honest thing anyone had told her on Tithe.",
+       "note": "You told Dorrie Sallis of Ostry you'd look for her son Wyn, a Keeper taken at seven, and that you couldn't promise what you'd find. She said that was the first honest thing anyone had told her on Tithe.",
        "set": {
         "p2_rook_look": 1
        },
@@ -854,7 +854,7 @@
         ],
         [
          "nar",
-         "She turns back round. Teo writes something in his book. Davy Rook. Ostry. Look."
+         "She turns back round. Teo writes something in his book. Wyn Sallis. Ostry. Look."
         ]
        ]
       }
@@ -1098,7 +1098,7 @@
     ],
     [
      "log",
-     "Tamsin's seal stopped working, so we went in as petitioners from Hush. Teo says it's not a lie. Dorrie Rook of Ostry asked me to find her son."
+     "Tamsin's seal stopped working, so we went in as petitioners from Hush. Teo says it's not a lie. Dorrie Sallis of Ostry asked me to find her son."
     ],
     [
      "log",
@@ -1386,11 +1386,11 @@
     ],
     [
      "p2_tamsin",
-     "The stair-keeper. Pell. He's held the lights since before I was born."
+     "The stair-keeper. Mabry. He's held the lights since before I was born."
     ],
     [
      "nar",
-     "Pell turns his pale eyes toward them. He doesn't say anything. He just moves his head a tiny bit. Up. Toward the dark above the landing."
+     "Mabry turns his pale eyes toward them. He doesn't say anything. He just moves his head a tiny bit. Up. Toward the dark above the landing."
     ],
     [
      "nar",
@@ -1503,7 +1503,7 @@
     },
     [
      "nar",
-     "Pell is still on his stool. His grey hands are still on the pipe. He's looking at {N} with his pale eyes. For a long time."
+     "Mabry is still on his stool. His grey hands are still on the pipe. He's looking at {N} with his pale eyes. For a long time."
     ],
     [
      "p2_keeper",
@@ -1525,7 +1525,7 @@
      "choice": [
       {
        "t": "\"Yes. Put it down.\"",
-       "note": "You told Pell the stair-keeper he could put it down after sixty-one years. The Archive stair went dark below him, and you went down by your own light.",
+       "note": "You told Mabry the stair-keeper he could put it down after sixty-one years. The Archive stair went dark below him, and you went down by your own light.",
        "set": {
         "p2_pell_rest": 1
        },
@@ -1536,7 +1536,7 @@
         ],
         [
          "nar",
-         "Pell takes his hands off the pipe. Slowly. Like they're stuck. The skin of his palms comes away from the white metal with a soft sound."
+         "Mabry takes his hands off the pipe. Slowly. Like they're stuck. The skin of his palms comes away from the white metal with a soft sound."
         ],
         [
          "nar",
@@ -1544,7 +1544,7 @@
         ],
         [
          "nar",
-         "Pell holds his grey hands up in front of his face and looks at them. He turns them over."
+         "Mabry holds his grey hands up in front of his face and looks at them. He turns them over."
         ],
         [
          "p2_keeper",
@@ -1558,7 +1558,7 @@
       },
       {
        "t": "\"Can you hold an hour more? Then I'll come back.\"",
-       "note": "You asked Pell the stair-keeper to hold for one more hour, so the lamps wouldn't go out and give you away. He said yes. He said an hour was nothing.",
+       "note": "You asked Mabry the stair-keeper to hold for one more hour, so the lamps wouldn't go out and give you away. He said yes. He said an hour was nothing.",
        "set": {
         "p2_pell_hold": 1
        },
@@ -1569,7 +1569,7 @@
         ],
         [
          "nar",
-         "Pell's face doesn't change. He nods."
+         "Mabry's face doesn't change. He nods."
         ],
         [
          "p2_keeper",
@@ -1589,7 +1589,7 @@
     ],
     [
      "log",
-     "A Warden with a bell for a head heard me coming. I broke its bell in half. An old man called Pell has been holding the stair lights for sixty-one years."
+     "A Warden with a bell for a head heard me coming. I broke its bell in half. An old man called Mabry has been holding the stair lights for sixty-one years."
     ],
     {
      "gain": {
@@ -1691,7 +1691,7 @@
      "then": [
       [
        "nar",
-       "{N} looks back up the shaft. Far above, the lamps are still burning. Pell's lamps. Every one of them lit by an old man's grey hands."
+       "{N} looks back up the shaft. Far above, the lamps are still burning. Mabry's lamps. Every one of them lit by an old man's grey hands."
       ],
       [
        "me",
@@ -3100,7 +3100,7 @@
       ],
       [
        "nar",
-       "Pell is on his stool. His hands are on the pipe. He's grey all over now. His face, his neck, his white hair gone the colour of the stair. His eyes are shut."
+       "Mabry is on his stool. His hands are on the pipe. He's grey all over now. His face, his neck, his white hair gone the colour of the stair. His eyes are shut."
       ],
       [
        "nar",
@@ -3120,7 +3120,7 @@
       ],
       [
        "nar",
-       "Pell. Stair-keeper. Sixty-one years. And two hours. And a bit."
+       "Mabry. Stair-keeper. Sixty-one years. And two hours. And a bit."
       ]
      ],
      "else": [
@@ -3134,11 +3134,11 @@
       ],
       [
        "nar",
-       "Pell's white Keeper robe is folded on it. Neatly. Square. On top of the robe, there's a flat stone from somewhere, holding it down, the way you'd leave a note for someone."
+       "Mabry's white Keeper robe is folded on it. Neatly. Square. On top of the robe, there's a flat stone from somewhere, holding it down, the way you'd leave a note for someone."
       ],
       [
        "nar",
-       "Pell has walked off up the stair in his vest. {N} almost laughs. He finds he's crying instead. He doesn't stop climbing."
+       "Mabry has walked off up the stair in his vest. {N} almost laughs. He finds he's crying instead. He doesn't stop climbing."
       ]
      ]
     },
@@ -3300,7 +3300,7 @@
     ],
     [
      "nar",
-     "{N} stops by the last shelf. The spines say OSTRY, in faded blue, year after year. Somewhere in one of them there's a boy called Davy Rook. A line. A date. A word."
+     "{N} stops by the last shelf. The spines say OSTRY, in faded blue, year after year. Somewhere in one of them there's a boy called Wyn Sallis. A line. A date. A word."
     ],
     {
      "if": "p2_rook_promise",
@@ -3886,7 +3886,7 @@
     ],
     [
      "me",
-     "Davy Rook. From Ostry. A Keeper."
+     "Wyn Sallis. From Ostry. A Keeper."
     ],
     [
      "nar",
@@ -3894,7 +3894,7 @@
     ],
     [
      "p2_sallow",
-     "Davy Rook. Ostry. Collected at seven. Held Ostry's harbour flat in the storm year, with eleven others. Spent at fifteen. Two winters ago. I wrote him myself."
+     "Wyn Sallis. Ostry. Collected at seven. Held Ostry's harbour flat in the storm year, with eleven others. Spent at fifteen. Two winters ago. I wrote him myself."
     ],
     [
      "nar",
@@ -3906,7 +3906,7 @@
     ],
     [
      "log",
-     "The Comptroller is the old clerk with the note. She has written eighty-one thousand, four hundred and seven names herself. Davy Rook is one of them. So is Pia."
+     "The Comptroller is the old clerk with the note. She has written eighty-one thousand, four hundred and seven names herself. Wyn Sallis is one of them. So is Pia."
     ],
     {
      "gain": {
@@ -4165,20 +4165,20 @@
     ],
     [
      "nar",
-     "Dorrie Rook is at the front of the petitioners on the quay, in her oilskin, with her basket on her arm. They've all come out to watch. She's looking at the children on the wall. Then at him. She knows. She can see it on his face before he gets down the steps."
+     "Dorrie Sallis is at the front of the petitioners on the quay, in her oilskin, with her basket on her arm. They've all come out to watch. She's looking at the children on the wall. Then at him. She knows. She can see it on his face before he gets down the steps."
     ],
     {
      "if": "p2_rook_promise",
      "then": [
       [
        "me",
-       "I promised I'd find him. I found him. Davy held Ostry's harbour flat in the storm year. With eleven others. Two winters ago, he was spent. The Comptroller wrote him down herself. I'm sorry."
+       "I promised I'd find him. I found him. Wyn held Ostry's harbour flat in the storm year. With eleven others. Two winters ago, he was spent. The Comptroller wrote him down herself. I'm sorry."
       ]
      ],
      "else": [
       [
        "me",
-       "I said I'd look. I looked. Davy held Ostry's harbour flat in the storm year. With eleven others. Two winters ago, he was spent. The Comptroller wrote him down herself. I'm sorry."
+       "I said I'd look. I looked. Wyn held Ostry's harbour flat in the storm year. With eleven others. Two winters ago, he was spent. The Comptroller wrote him down herself. I'm sorry."
       ]
      ]
     },
@@ -4188,7 +4188,7 @@
     ],
     [
      "crowd",
-     "Our harbour. In the storm year. That was him, then. That was my Davy."
+     "Our harbour. In the storm year. That was him, then. That was my Wyn."
     ],
     [
      "nar",
@@ -4360,7 +4360,7 @@
     ],
     [
      "log",
-     "The Root came up in Tithe's harbour. The children on the wall couldn't move their hands, so I stood in front of them. Dorrie Rook gave them Davy's fish."
+     "The Root came up in Tithe's harbour. The children on the wall couldn't move their hands, so I stood in front of them. Dorrie Sallis gave them Wyn's fish."
     ],
     [
      "log",

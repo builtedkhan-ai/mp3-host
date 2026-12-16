@@ -76,7 +76,11 @@
     ],
     [
      "nar",
-     "Pim has the wheel. She's had it since the dock. She says the ship pulls left when she's nervous, and she says it like the ship is a person who should know better."
+     "Pim has the wheel. He's had it since the dock. He says the ship pulls left when he's nervous, and he says it like the ship is a person who should know better."
+    ],
+    [
+     "nar",
+     "Hask is down in the galley, banging pans, because Hask cooks when he's scared. Under the wheel, still wrapped in its strip of sailcloth, is Mercer's sword. Nobody has unwrapped it. Tithe said no weapons, and Tithe is still close enough to see."
     ],
     [
      "a3_pim",
@@ -140,7 +144,7 @@
     ],
     [
      "nar",
-     "Ulla is up the mast before anyone tells her. Biscuit barks at the sails like they owe him money."
+     "Ulla is up the mast before anyone tells her. Biscuit barks at the sails like they owe her money."
     ],
     [
      "p2_ulla",
@@ -905,7 +909,7 @@
     ],
     [
      "nar",
-     "Because the city isn't all dark. Above the roofs, on the hill where the fancy school used to be, every window is lit. Every single one. Bright white, cold and even, like the inside of a fridge."
+     "Because the city isn't all dark. Above the roofs, up the four hundred and twelve steps, at his old school, every window is lit. Every single one. Bright white, cold and even, like the inside of a fridge."
     ],
     [
      "nar",
@@ -939,7 +943,7 @@
     ],
     [
      "nar",
-     "The Saltgate smells the same. Salt and tar and wet stone and somebody's onions. That's the worst part. It smells exactly like home, and it doesn't look like it at all."
+     "The Saltgate smells the same. Salt and tar and wet stone and somebody's onions. It smells exactly like home, and it doesn't look like it at all."
     ],
     [
      "nar",
@@ -979,7 +983,11 @@
     ],
     [
      "p2_tamsin",
-     "The Comptroller's bet has rules. I wrote them. I know every word. For thirty days, no Assessor may lay a hand on you. And you may not use force on Charter ground. Not one broken door. Not one burned notice. If you break the Charter by force, the bet is void, and every Keeper in the world is sent out the same night."
+     "The bet has rules. I was in the room. Thirty days. Every shore that wants to gives light, on purpose. Nobody made to. Teo counts it out loud, and Sallow's clerks count it too, and the two counts have to match. If it isn't enough, the Keepers take every shore. And you."
+    ],
+    [
+     "p2_tamsin",
+     "And while you're here, the Charter adds its own. No Assessor may lay a hand on you. And you may not use force on Charter ground. Not one broken door. Not one burned notice. Break it by force, and the bet is void, and every Keeper in the world is sent out the same night."
     ],
     [
      "me",
@@ -1018,7 +1026,7 @@
     ],
     [
      "nar",
-     "She doesn't hug him. Not straight away. She holds the cellar candle up to his face and just studies it, like she's checking he's all there. She looks at his face, then his hands, then his face again, the way she used to check him for cuts after a shift in the sewers. Then she looks past him at Dad, and at the gap next to Dad where nobody is standing."
+     "She doesn't hug him. Not straight away. She holds the cellar candle up to his face and just studies it. She looks at his face, then his hands, then the white paper tag still tied round his wrist, then his face again, the way she used to check him for cuts after a shift in the sewers. Then she looks past him at Dad, and at the gap next to Dad where nobody is standing."
     ],
     [
      "nar",
@@ -1027,14 +1035,6 @@
     [
      "maren",
      "You're thin. You're both thin. What have you been eating, rope?"
-    ],
-    [
-     "a8_aran",
-     "Seal, mostly."
-    ],
-    [
-     "maren",
-     "Don't tell me. I don't want to know what a seal tastes like. I can see it on your face."
     ],
     [
      "nar",
@@ -1082,7 +1082,7 @@
     },
     [
      "nar",
-     "Then the Collegium. Quill doesn't want to say it, so Bran does. The Assessors opened the old school up again. They call it the Charter Academy now. Every young person in the Saltgate gets measured on a brass plate, and the ones who can hold get a place. Free. Room, food, books, money home for the family. Kids queue round the hill for it."
+     "Then the Collegium. Quill doesn't want to say it, so Bran does. The Assessors opened your old school up again. They call it the Charter Academy now. Every young person in the Saltgate gets measured on a brass plate, and the ones who can hold get a place. Free. Room, food, books, money home for the family. Kids queue round the hill for it."
     ],
     [
      "bran",
@@ -1102,7 +1102,7 @@
     ],
     [
      "a1_clerk",
-     "They kept Professor Ashe on. To teach. Everyone else went. Not her. She asked to stay, I heard. Nobody knows why. She never came down here to say."
+     "They kept Professor Ashe on. To teach. Your old tutor too, Kestrel, for the books. And Coyle, the drill man, on his bad leg. Everyone else went."
     ],
     {
      "music": "tense"
@@ -1193,10 +1193,6 @@
      "The last two run. One gets as far as the canal. Bran picks up a fish box and throws it, and the Pruner goes into the black water with the box on top of him and doesn't come up. The other tries to blow a whistle. {N} burns the whistle, and the hand with it, and the man goes down screaming on the chalked cobbles, and stops screaming, and stays down."
     ],
     [
-     "nar",
-     "Then the street is quiet. White chalk. Dark windows. Faces at some of them, watching, pulling back."
-    ],
-    [
      "maren",
      "Well. That'll be the whole Row knowing you're home by breakfast."
     ],
@@ -1243,6 +1239,14 @@
     [
      "maren",
      "She'd have gone. You know she would. She'd have walked up that hill with her chin out, and hated every minute, and been top of the class."
+    ],
+    [
+     "nar",
+     "In the drawer, under where it was, there's one more envelope. His. Two winters old. THE BURSARY SEAT IS WITHDRAWN, and under the printed name, in pencil, very small: I'm sorry. E.K."
+    ],
+    [
+     "maren",
+     "I kept yours too."
     ],
     {
      "choice": [
@@ -1292,7 +1296,7 @@
     ],
     [
      "log",
-     "The Collegium is the Charter Academy now. Kids get measured, and the ones who can hold get taken. Ashe is still there. She signed Pia's place letter."
+     "My old school is the Charter Academy now. Kids get measured, and the ones who can hold get taken. Ashe, Kestrel and Coyle are still up there. Ashe signed Pia's place letter."
     ],
     {
      "gain": {
@@ -1329,6 +1333,10 @@
     ],
     [
      "nar",
+     "{N} looks up the four hundred and twelve steps. He climbed them every morning for a term. Then a letter came, and he stopped."
+    ],
+    [
+     "nar",
      "She looks at him sideways."
     ],
     [
@@ -1340,26 +1348,26 @@
   {
    "id": "c172",
    "act": 25,
-   "title": "The Entrance Exam",
+   "title": "Sitting Again",
    "req": 100,
    "blurb": "Two hours, nine questions, one brass plate, and a held place.",
    "steps": [
     {
-     "title": "The Entrance Exam"
+     "title": "Sitting Again"
     },
     {
-     "bg": "collegium"
+     "bg": "kagate"
     },
     {
      "music": "story"
     },
     {
      "L": "me",
-     "R": "a4_tuck"
+     "R": "ka_kestrel"
     },
     [
      "nar",
-     "The Collegium hill is all steps, and every step is scrubbed white. Ivy on the walls, cut very square. Long banners hanging down the front of the old school, white silk with a black circle and a line. The windows are so clean they look like holes."
+     "Four hundred and twelve steps. {N} counted them every morning for a whole term, two winters ago, half asleep, with Pia's good pencil in his pocket. They're scrubbed white now. White silk banners hang down the front of the old school, each with a black circle and a line. Over the iron gate, someone has painted out KNOW YOUR MEASURE."
     ],
     [
      "nar",
@@ -1367,38 +1375,38 @@
     ],
     [
      "nar",
-     "At the gate, behind a table, is a small round man in a porter's coat with a big book open in front of him. He looks up. His pen stops."
+     "At the gate, behind a table with a big book open on it, sits a woman in a grey coat with ink on two fingers. She looks up. Her pen stops."
     ],
     [
-     "a4_tuck",
-     "Oh no. Oh, no, no. Not you. I've only just got the trays sorted."
-    ],
-    [
-     "me",
-     "Hi, Tuck."
-    ],
-    [
-     "a4_tuck",
-     "Don't \"hi Tuck\" me. Last time you came up this hill, every lamp in the city broke and I had to carry twelve breakfasts back up four flights of stairs. They were all cold. I got told off."
+     "ka_kestrel",
+     "Mr. Vey. You've grown."
     ],
     [
      "me",
-     "I'm here for the exam."
+     "Hi, Tutor Kestrel."
     ],
     [
-     "a4_tuck",
-     "You're eighteen and you've been to the bottom of the sea."
+     "ka_kestrel",
+     "Registrar, now. They kept the ones who could count. I signed your letter, you know. The one that took the seat. They gave me a printed one."
     ],
     [
      "me",
-     "Nineteen's the limit. I checked."
+     "You wrote sorry on it. In pencil."
+    ],
+    [
+     "ka_kestrel",
+     "I meant it. Then I put your file in my drawer and never sent it down to be burned. Withdrawn isn't struck off. A withdrawn boy may sit again. If he's under nineteen."
+    ],
+    [
+     "me",
+     "I checked."
     ],
     [
      "nar",
-     "Tuck stares at him, then drops his eyes to his book. He writes something. Very slowly, so {N} can see it. Name: Vey. Then he spins the book round."
+     "She writes very slowly, so he can see. Name: Vey. Then, in the next column: RETURNING. She spins the book round."
     ],
     [
-     "a4_tuck",
+     "ka_kestrel",
      "Under your own name, then. Everyone'll know."
     ],
     [
@@ -1414,7 +1422,7 @@
     },
     [
      "nar",
-     "The exam hall is long and cold and very white. A hundred desks in rows, each with a pencil and a paper face down. At the far end, up on a little stage, a brass plate on a stand. Not Quill's old felt-and-brass. This one's new. It's very shiny and it hums."
+     "The exam hall is new. The Charter knocked three old rooms into one to make it, and it's long and cold and very white. A hundred desks in rows, each with a pencil and a paper face down. At the far end, up on a little stage, a brass plate on a stand. Not Quill's old felt-and-brass. This one's new. It's very shiny and it hums."
     ],
     [
      "nar",
@@ -1580,7 +1588,7 @@
     ],
     [
      "nar",
-     "Professor Linnet Ashe is standing in the side door. Older. Thinner. Her hair is grey now, all of it, cut short as a boy's. She has the same sharp eyes and the same ink on her fingers and a cup of tea in her hand that she's clearly forgotten about."
+     "Professor Linnet Ashe is standing in the side door. Older. Thinner. Her hair is grey now, all of it. She has the same sharp eyes and the same ink on her fingers and a cup of tea in her hand that she's clearly forgotten about."
     ],
     [
      "a4_ashe",
@@ -1732,7 +1740,7 @@
     },
     [
      "log",
-     "Sat the Collegium entrance exam under my own name. The written paper went badly. The plate said Door. The constructs went to pieces in four minutes."
+     "Sat for the Collegium again, under my own name. Kestrel kept my file in a drawer. The written paper went badly. The plate said Door. The constructs went to pieces in four minutes."
     ],
     [
      "log",
@@ -1776,15 +1784,15 @@
   {
    "id": "c173",
    "act": 25,
-   "title": "First Term",
+   "title": "Second Term",
    "req": 100,
-   "blurb": "Real bread, a room full of steps, and a desk with a number on it.",
+   "blurb": "Real bread, the same room full of steps, and a desk with a new number on it.",
    "steps": [
     {
-     "title": "First Term"
+     "title": "Second Term"
     },
     {
-     "bg": "classroom"
+     "bg": "kaclass"
     },
     {
      "music": "story"
@@ -1795,11 +1803,11 @@
     },
     [
      "nar",
-     "The classroom is a room full of steps. Desks on every step, rising up toward the back like seats at a fight. Tall windows down one side, so clean you can see every boat in the harbour. A chalkboard at the bottom, black and wide as a wall, with the word LEDGER on it in white, and a line under it."
+     "It's the same room. Benches rising up in steps toward the back, like seats at a fight. Tall windows down one side, so clean you can see every boat in the harbour. Two winters ago Kestrel stood at the bottom of it and taught Measuring. Now the chalkboard says LEDGER, in white, with a line under it."
     ],
     [
      "nar",
-     "{N}'s desk is at the very back, top row, next to the window. Someone has scratched the number 117 into the corner of it with a pin. He doesn't know who. He runs his thumb over it, once."
+     "{N}'s desk is at the very back, top row, next to the window. Thorne's row, once. Someone has scratched the number 117 into the corner of it with a pin. He doesn't know who. He runs his thumb over it, once."
     ],
     [
      "nar",
@@ -1923,7 +1931,7 @@
      ]
     },
     {
-     "bg": "collegium"
+     "bg": "kaboard"
     },
     {
      "music": "story"
@@ -1934,8 +1942,34 @@
     },
     [
      "nar",
-     "Lunch is in the long hall. Benches. Soup. Real bread, still warm, and butter in a dish you can take as much as you want of, which nobody on the Row has seen for two years. Half the class eats like they're about to be caught."
+     "Lunch is in the great hall, under the rank board. Benches. Soup. Real bread, still warm, and butter in a dish you can take as much as you want of, which nobody on the Row has seen for two years. Half the class eats like they're about to be caught."
     ],
+    {
+     "R": "ka_haddow"
+    },
+    [
+     "nar",
+     "Halfway through the soup, a skinny boy with red hair going in four directions comes down the hall at a run and skids to a stop at the end of the bench. Davy Haddow. Taller. Same hair. Same mouth, already open."
+    ],
+    [
+     "ka_haddow",
+     "You're BACK. They said you went to sea. They said the BOTTOM of the sea. Is that true? Don't answer. Yes. You smell like it."
+    ],
+    [
+     "me",
+     "Hi, Davy."
+    ],
+    [
+     "ka_haddow",
+     "They read my Glass as a Hold. Nobody's called me down yet. I'm being extremely boring on purpose. You should try it. You won't. You never do."
+    ],
+    [
+     "nar",
+     "He sits down without asking, the same as the first day, because nobody else will and that's just math. {N} looks at his fingers. Pink. Not grey. He's ashamed of checking. He checks anyway."
+    ],
+    {
+     "R": "wex"
+    },
     [
      "nar",
      "Wex tells a story about the time he sold Mrs Tull's window back to Mrs Tull. He does all the voices. He does Mrs Tull. He does the window. Somehow, he does the window. And {N} laughs. Properly, with his head back, so loud the whole long hall turns round."
@@ -1948,9 +1982,31 @@
      "wex",
      "Still got it. Two for a penny."
     ],
+    {
+     "bg": "kayard"
+    },
     [
      "nar",
-     "In the afternoon there's the Ladder. Every candidate fights the drill constructs in turn, in the yard, one round each, and your name goes up a big board by how long you last. Voss runs it with a stopwatch and a face like a frozen pond."
+     "In the afternoon there's the Ladder, out on the drill yard. Every candidate fights the drill constructs in turn, one round each, and your name goes up the chalk board by the yard gate by how long you last. Voss runs it with a stopwatch and a face like a frozen pond."
+    ],
+    {
+     "R": "ka_coyle"
+    },
+    [
+     "nar",
+     "Master Coyle stands at the yard gate, leaning on a cane. The leg never set right."
+    ],
+    [
+     "ka_coyle",
+     "Vey. I said I'd watch very carefully next time. When I could."
+    ],
+    [
+     "me",
+     "Can you?"
+    ],
+    [
+     "ka_coyle",
+     "I can."
     ],
     [
      "nar",
@@ -1967,7 +2023,7 @@
      "battle": {
       "id": "c173b1",
       "name": "The Ladder",
-      "area": "collegium",
+      "area": "kayard",
       "tier": 87,
       "mission": "survive",
       "time": 60,
@@ -2009,12 +2065,31 @@
      "nar",
      "The last drill construct runs at him on its pen-feet and he puts it through the yard wall. It goes to pieces against the old stone, brass face first, and the pieces don't get up. When the dust settles, the board has his name at the top, so far above the second name that Wex has to stand on a bench to see it."
     ],
+    {
+     "R": "ka_thorne"
+    },
+    [
+     "nar",
+     "Ansel Thorne is at the yard rail with a white monitor's band on his arm. Still first on his year's board. He looks at the chalk for a long time."
+    ],
+    [
+     "ka_thorne",
+     "You stopped missing, Vey."
+    ],
+    [
+     "me",
+     "You noticed."
+    ],
+    [
+     "ka_thorne",
+     "I always notice. I told you I would."
+    ],
     [
      "nar",
      "Voss writes a time on her paper. She doesn't put it on the board. She folds the paper and puts it in her robe."
     ],
     {
-     "bg": "classroom"
+     "bg": "kaclass"
     },
     {
      "L": "me",
@@ -2094,7 +2169,7 @@
     ],
     [
      "log",
-     "First day at the Collegium. Master Corby teaches that Saltmere chose to drown. Lunch was real bread. I laughed in the hall, out loud. Wex can do a window."
+     "First day back on the hill. Davy's a Hold now. Coyle's on a cane, watching. Master Corby teaches that Saltmere chose to drown. Lunch was real bread. I laughed in the hall, out loud. Wex can do a window."
     ],
     [
      "log",
@@ -2150,7 +2225,7 @@
      "title": "Grell"
     },
     {
-     "bg": "collegium"
+     "bg": "kaboard"
     },
     {
      "music": "tense"
@@ -2417,7 +2492,7 @@
      "battle": {
       "id": "c174b1",
       "name": "The Bursar's Stair",
-      "area": "collegium",
+      "area": "kagate",
       "tier": 87,
       "mission": "protect",
       "protect": "a6_grell",
@@ -2554,7 +2629,7 @@
      "title": "The Dead Speak"
     },
     {
-     "bg": "collegium"
+     "bg": "kaboard"
     },
     {
      "music": "tense"
@@ -2915,7 +2990,7 @@
      "title": "Charter Burned"
     },
     {
-     "bg": "collegium"
+     "bg": "kagate"
     },
     {
      "music": "story"
@@ -2970,7 +3045,7 @@
      "battle": {
       "id": "c176b1",
       "name": "Parents' Day",
-      "area": "collegium",
+      "area": "kagate",
       "tier": 88,
       "mission": "hold",
       "time": 60,
@@ -3107,11 +3182,11 @@
         ],
         [
          "nar",
-         "And two with nothing. Two names with no tray. Hal Rook, from Tannery Lane. Bessie Marsh, from the fish market. He reads those twice."
+         "And two with nothing. Two names with no tray. Hal Crabb, from Tannery Lane. Bessie Marsh, from the fish market. He reads those twice."
         ],
         [
          "nar",
-         "Councillor Abernathy opens her eyes at Hal Rook. She knew him. Of course she did. She knows everyone on Tannery Lane."
+         "Councillor Abernathy opens her eyes at Hal Crabb. She knew him. Of course she did. She knows everyone on Tannery Lane."
         ]
        ]
       },
@@ -3136,7 +3211,7 @@
         ],
         [
          "me",
-         "Two kids didn't come back at all. One of them was Hal Rook, from Tannery Lane."
+         "Two kids didn't come back at all. One of them was Hal Crabb, from Tannery Lane."
         ],
         [
          "nar",
@@ -3213,7 +3288,7 @@
      "You didn't break it. You were called down. Your teacher let them in. A boy with a \"Fire\" card burned it, after a vote. The bet stands. She'll hate that. She'll also respect it."
     ],
     {
-     "bg": "classroom"
+     "bg": "kaclass"
     },
     {
      "L": "me",
@@ -3237,11 +3312,11 @@
     ],
     [
      "nar",
-     "Then, on the line under it, she writes VEY, {N}, and she marks that one too."
+     "On the line under it is VEY, {N}. BURSARY. Across it, in a clerk's red stamp: WITHDRAWN. Ashe draws one neat line through the stamp, and marks that one Present too."
     ],
     [
      "a4_ashe",
-     "Your card says Door. I'm signing it anyway. You're a student here now, whether they like it or not. Lessons at nine. Don't be late. Bring the notebook."
+     "Your card says Door. I'm signing it anyway. You're a student here again, whether they like it or not. Lessons at nine. Don't be late. Bring the notebook."
     ],
     {
      "L": "me",
@@ -3265,7 +3340,7 @@
     ],
     [
      "log",
-     "My name is in the register now. Under Pia's. Both Present."
+     "My name is back in the register. Under Pia's. Both Present."
     ],
     [
      "log",
@@ -3278,7 +3353,7 @@
      }
     },
     {
-     "bg": "collegium"
+     "bg": "kagate"
     },
     {
      "music": "tense"

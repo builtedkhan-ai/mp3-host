@@ -2861,7 +2861,7 @@
        },
        "steps": [
         {
-         "bg": "classroom"
+         "bg": "kaclass"
         },
         [
          "nar",
@@ -2882,7 +2882,7 @@
        },
        "steps": [
         {
-         "bg": "classroom"
+         "bg": "kaclass"
         },
         [
          "nar",
@@ -2896,6 +2896,21 @@
       }
      ]
     },
+    {
+     "bg": "kaboard"
+    },
+    {
+     "L": "me",
+     "R": "ka_haddow"
+    },
+    [
+     "nar",
+     "At lunch, Davy Haddow has saved him a seat under the rank board. He's been saving it all summer, just in case. Up on the board, at the very bottom, in wet gold paint, a clerk has painted VEY. Ansel Thorne walks past it and doesn't say a word, which from Thorne is a speech."
+    ],
+    [
+     "ka_haddow",
+     "You're back. AGAIN. You keep coming back. It's your best subject."
+    ],
     {
      "L": "me",
      "R": "a4_ashe"

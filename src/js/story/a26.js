@@ -2788,15 +2788,15 @@
     ],
     [
      "a8_aran",
-     "You know what I took, when I was young. You know where from. The post in the wall. A sliver of it, no bigger than my little finger. I had my reasons. They were good reasons, and they were wrong."
+     "You know what I took, the winter you were born. You know where from. The post in the wall, behind the loose stone. A sliver of it, no bigger than my little finger. I had my reasons. They were good reasons, and they were wrong."
     ],
     [
      "a8_aran",
-     "Then you came. And I knew what you were before the midwife did. And I got scared, the way Crane was scared. So one night I took Pim's second-best boat and I rowed out. Here. To this water. The one spot in the whole sea that never moves."
+     "Then you grabbed it off the shelf over your cot, and it went into your hand. And I got scared, the way Crane was scared. So one night I took Pim's second-best boat and I rowed out. I thought I was rowing for the far wall. The water brought me here. The one spot in the whole sea that never moves."
     ],
     [
      "a8_aran",
-     "I didn't row out to look. I rowed out to give it back."
+     "I didn't row out to look. I rowed out to give it back. Me, for the bit I took. My light, my years. Whatever it wanted."
     ],
     [
      "me",
@@ -2804,7 +2804,7 @@
     ],
     [
      "a8_aran",
-     "I sat in that boat all night with it in my hands. Over the side. All I had to do was open my fingers."
+     "I sat in that boat all night with my hands over the side. All I had to do was say it. Take me instead."
     ],
     [
      "nar",
@@ -2812,7 +2812,7 @@
     ],
     [
      "a8_aran",
-     "I couldn't. Not because I wanted it. Because it wasn't in my hand any more. Not really. It was in you. You can't give back a thing that's already somebody's son. So I rowed home. And I've had a bit of it stuck in these fingers for eighteen years, like a splinter, waiting."
+     "I couldn't. Not because I was scared to go. Because the trade wasn't mine to make. What it wanted wasn't in my hand any more. It was in you. You can't give back a thing that's already somebody's son. So I rowed home, and never got where I meant to. And I've had a bit of it stuck in these fingers for eighteen years, like a splinter, waiting."
     ],
     [
      "a8_aran",
@@ -3193,9 +3193,9 @@
    "id": "j_a26_garden",
    "name": "The Lawn Garden",
    "giver": "maren",
-   "tip": "Mom planted onions and greens on the Collegium lawn for the soup, and pale things keep digging them up at night. Clear them before morning.",
+   "tip": "Mom planted onions and greens on the lawn inside the Collegium gate for the soup, and pale things keep digging them up at night. Clear them before morning.",
    "req": 69,
-   "area": "collegium",
+   "area": "kagate",
    "tier": 93,
    "mission": "clear",
    "waves": [
@@ -3227,7 +3227,7 @@
     "gold": 5440,
     "xp": 11300
    },
-   "bg": "collegium",
+   "bg": "kagate",
    "intro": [
     {
      "L": "me",

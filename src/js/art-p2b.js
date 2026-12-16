@@ -1,4 +1,4 @@
-/* MEASURED - Part Two, more painted places (acts XXV-XXVIII: collegium, classroom, examhall, and any other new place those acts need).
+/* MEASURED - Part Two, more painted places (acts XXV-XXVIII: examhall, the new exam hall, plus a battle floor for the academy's kagate).
    Same pattern as art-p2.js (ASC.art._ internals). Owned by the acts XXV-XXVIII writer.
    Looks aimed for (refs): old university quads in low gold light (worn limestone, ivy, tall clean sash windows);
    Hammershoi and Vermeer interiors (one window wall, light falling across wood, dust in the beam);
@@ -39,164 +39,8 @@ function sash(c, x, y, w, h, u, glass, frame, lit) {
 }
 function archTop(c, x, y, w, h) { c.beginPath(); c.moveTo(x, y + h); c.lineTo(x, y + w / 2); c.arc(x + w / 2, y + w / 2, w / 2, PI, TAU); c.lineTo(x + w, y + h); c.closePath(); }
 
-/* =============================================================== COLLEGIUM: the hill, the steps, ivy, clean windows, white banners, low gold light */
-BG.collegium = {
-  st: function (c, W, H, R) {
-    var u = U(W, H), wd = wide(W, H), i, k, cx = W / 2;
-    var hz = H * (wd ? 0.6 : 0.52);
-    /* sky: warm late light low down, cool high up */
-    vgrad(c, W, H, 0, hz, [[0, '#4a5a7e'], [0.45, '#8a8aa0'], [0.8, '#e8b88a'], [1, '#f4d4a4']]);
-    for (i = 0; i < 9; i++) blob(c, R() * W, hz * (0.12 + R() * 0.5), (60 + R() * 120) * u, (8 + R() * 10) * u, i % 3 ? '#f8e0c0' : '#7a7a96', 0.35);
-    /* the town falling away on both sides below the hill: roofs and chimneys in haze */
-    for (k = 0; k < 2; k++) for (i = 0; i < 26; i++) { var rx = (i / 26) * W + (R() - 0.5) * 20 * u, rw = (18 + R() * 30) * u, rh = (10 + R() * 18) * u, ry = hz - k * 8 * u;
-      if (abs(rx - cx) < W * 0.3) continue; c.fillStyle = mix(k ? '#9a8a90' : '#7a6a76', '#e8c8a0', 0.25 + R() * 0.15);
-      poly(c, [rx, ry, rx, ry - rh, rx + rw / 2, ry - rh - rw * 0.3, rx + rw, ry - rh, rx + rw, ry]); c.fill();
-      if (R() < 0.4) { c.fillRect(rx + rw * 0.7, ry - rh - rw * 0.4, 3 * u, rw * 0.3); } }
-    /* the hill: lawns falling away below the hall on both sides, a path, a low wall */
-    vgrad(c, W, H, hz - 2 * u, H, [[0, '#6a7a4a'], [0.3, '#4e5e36'], [1, '#2a3420']]);
-    for (i = 0; i < 40; i++) blob(c, R() * W, hz + R() * (H - hz), (30 + R() * 60) * u, (6 + R() * 10) * u, R() < 0.5 ? '#8a9a5a' : '#2a3a22', 0.25);
-    /* clipped yew hedges along the lawn edges, dark, catching the light on top */
-    [-1, 1].forEach(function (sd) { for (var j = 0; j < 7; j++) { var hx = cx + sd * (W * 0.3 + j * W * 0.06), hy = hz + (4 + j * 6) * u, hw = 26 * u, hh = 9 * u; c.fillStyle = '#1e2e1a'; c.beginPath(); c.ellipse(hx, hy, hw, hh, 0, PI, TAU); c.lineTo(hx + hw, hy + hh * 0.6); c.lineTo(hx - hw, hy + hh * 0.6); c.closePath(); c.fill(); c.fillStyle = 'rgba(200,210,120,0.22)'; c.beginPath(); c.ellipse(hx, hy - hh * 0.2, hw * 0.8, hh * 0.6, 0, PI, TAU); c.fill(); } });
-    /* the hall: long stone front, pale gold limestone */
-    var bw = W * (wd ? 0.62 : 0.94), bx = cx - bw / 2, by = hz - H * (wd ? 0.36 : 0.28), bb = hz + H * 0.08, bh = bb - by;
-    c.fillStyle = lin(c, bx, 0, bx + bw, 0, [[0, '#a88a66'], [0.35, '#e0c49a'], [0.7, '#d4b48a'], [1, '#8a6e52']]); c.fillRect(bx, by, bw, bh);
-    /* coursed stone lines */
-    c.strokeStyle = 'rgba(90,64,40,0.22)'; c.lineWidth = max(0.6, 0.7 * u);
-    for (var y = by + 9 * u; y < bb; y += 9 * u) { c.beginPath(); c.moveTo(bx, y); c.lineTo(bx + bw, y); c.stroke(); }
-    /* cornice and a low pediment over the door */
-    c.fillStyle = '#f0dcb8'; c.fillRect(bx - 6 * u, by - 7 * u, bw + 12 * u, 7 * u); c.fillStyle = '#8a6e52'; c.fillRect(bx - 6 * u, by - 1 * u, bw + 12 * u, 2 * u);
-    var pw = bw * 0.26; c.fillStyle = '#e8d0a8'; poly(c, [cx - pw / 2, by - 7 * u, cx, by - 7 * u - pw * 0.22, cx + pw / 2, by - 7 * u]); c.fill(); c.strokeStyle = '#8a6e52'; c.lineWidth = max(1, 1.2 * u); c.stroke();
-    c.fillStyle = 'rgba(120,90,60,0.5)'; circ(c, cx, by - 7 * u - pw * 0.09, pw * 0.05); c.fill();
-    /* the old tower on the left, taller and darker */
-    var tw = bw * 0.14, tx = bx + bw * 0.04, ty = by - H * 0.2;
-    c.fillStyle = lin(c, tx, 0, tx + tw, 0, [[0, '#8a6e52'], [0.5, '#c8a87e'], [1, '#6e5640']]); c.fillRect(tx, ty, tw, bb - ty);
-    c.fillStyle = '#5a4434'; poly(c, [tx - 3 * u, ty, tx + tw / 2, ty - tw * 0.9, tx + tw + 3 * u, ty]); c.fill();
-    c.fillStyle = '#2a2030'; archTop(c, tx + tw * 0.3, ty + 14 * u, tw * 0.4, tw * 0.7); c.fill();
-    /* tall clean windows in a row, arched, the sun caught in some of them */
-    var nw = wd ? 9 : 7, ww = bw / nw * 0.42, wins = [];
-    for (i = 0; i < nw; i++) { var wx = bx + bw * (i + 0.5) / nw - ww / 2, wy = by + bh * 0.12, wh = bh * 0.5; if (abs(wx + ww / 2 - cx) < bw * 0.07) continue; if (wx < tx + tw + 4 * u) continue;
-      var lit = R() < 0.45 ? 0.8 + R() * 0.2 : 0.1 + R() * 0.2;
-      c.save(); archTop(c, wx, wy, ww, wh); c.clip(); sash(c, wx, wy, ww, wh, u, '#5a6a88', '#efe2c8', lit); c.restore();
-      c.strokeStyle = '#efe2c8'; c.lineWidth = max(1, 2 * u); archTop(c, wx, wy, ww, wh); c.stroke();
-      c.fillStyle = '#f2e4c8'; c.fillRect(wx - 4 * u, wy + wh, ww + 8 * u, 3 * u);
-      wins.push([wx + ww / 2, wy + wh * 0.45, ww, wh, lit]); }
-    /* the great door, open a crack, warm light inside */
-    var dw = bw * 0.08, dh = bh * 0.58, dx = cx - dw / 2, dy = bb - dh;
-    c.fillStyle = '#3a2618'; archTop(c, dx - 4 * u, dy - 4 * u, dw + 8 * u, dh + 4 * u); c.fill();
-    c.fillStyle = '#5a3a22'; archTop(c, dx, dy, dw, dh); c.fill();
-    c.fillStyle = lin(c, cx - 3 * u, dy, cx + 3 * u, dy, [[0, '#ffcf8a'], [1, '#ffe8c0']]); c.fillRect(cx - 2 * u, dy + dw * 0.4, 4 * u, dh - dw * 0.4);
-    /* ivy: dark green masses climbing the tower and the corners of the hall */
-    /* ivy: climbing stems first, then many small leaves, thick at the foot and thinning upward, sun on the right edges */
-    function ivy(x0, y0, x1, y1, n) { var j; c.strokeStyle = 'rgba(40,40,24,0.6)'; c.lineWidth = max(0.6, 0.8 * u);
-      for (j = 0; j < 7; j++) { var sx = x0 + (x1 - x0) * R(); c.beginPath(); c.moveTo(sx, y1); for (var yy2 = y1; yy2 > y0 + (y1 - y0) * R() * 0.5; yy2 -= 6 * u) c.lineTo(sx += (R() - 0.5) * 5 * u, yy2); c.stroke(); }
-      for (j = 0; j < n; j++) { var q = pow(R(), 1.5), x = x0 + (x1 - x0) * R(), yy = y1 - q * (y1 - y0), r = (1.4 + R() * 2.2) * u * (1.2 - q * 0.5); if (R() < q * 0.6) continue;
-        c.fillStyle = mix('#16301c', '#3e6230', R() * 0.7); c.save(); c.translate(x, yy); c.rotate(R() * TAU); c.beginPath(); c.moveTo(0, -r * 1.3); c.lineTo(r, 0); c.lineTo(0, r * 0.8); c.lineTo(-r, 0); c.closePath(); c.fill(); c.restore();
-        if (R() < 0.25) { c.fillStyle = 'rgba(190,220,120,0.35)'; circ(c, x + r * 0.4, yy - r * 0.4, r * 0.4); c.fill(); } } }
-    ivy(tx - 4 * u, ty + 30 * u, tx + tw + 4 * u, bb, wd ? 1400 : 1000); ivy(bx + bw - bw * 0.1, by + bh * 0.15, bx + bw + 2 * u, bb, 700); ivy(bx + bw * 0.3, by + bh * 0.62, bx + bw * 0.4, bb, 260);
-    /* a darker plinth along the foot of the building */
-    c.fillStyle = '#8a7052'; c.fillRect(bx, bb - 8 * u, bw, 8 * u); c.fillStyle = 'rgba(255,240,210,0.3)'; c.fillRect(bx, bb - 8 * u, bw, max(1, u));
-    /* the wide steps sweeping down toward us */
-    var sTop = bb, sBot = H, n = wd ? 9 : 11;
-    for (k = 0; k < n; k++) { var f0 = k / n, f1 = (k + 1) / n, y0 = sTop + (sBot - sTop) * pow(f0, 1.25), y1 = sTop + (sBot - sTop) * pow(f1, 1.25), sw0 = bw * (0.5 + f0 * 0.9) + W * 0.4 * f0, sw1 = bw * (0.5 + f1 * 0.9) + W * 0.4 * f1;
-      c.fillStyle = mix('#c8ae88', '#f0dcb8', 0.4 + 0.3 * (1 - f0)); poly(c, [cx - sw0 / 2, y0, cx + sw0 / 2, y0, cx + sw1 / 2, y1, cx - sw1 / 2, y1]); c.fill();
-      c.fillStyle = 'rgba(80,56,36,0.35)'; c.fillRect(cx - sw1 / 2, y1 - (y1 - y0) * 0.32, sw1, (y1 - y0) * 0.32);
-      c.fillStyle = 'rgba(255,240,210,0.35)'; c.fillRect(cx - sw0 / 2, y0, sw0, max(1, 1.2 * u)); }
-    /* worn hollows down the middle of the steps, three hundred years of feet */
-    for (k = 0; k < 6; k++) blob(c, cx + (R() - 0.5) * bw * 0.2, sTop + (sBot - sTop) * (0.2 + k * 0.13), bw * 0.08, 6 * u, '#7a5a3a', 0.12);
-    /* low stone balustrade both sides of the steps */
-    [-1, 1].forEach(function (s) { var x0 = cx + s * bw * 0.27, x1 = cx + s * bw * 0.72; c.fillStyle = '#d8c09a'; poly(c, [x0, sTop - 8 * u, x1, sBot - 40 * u, x1, sBot - 26 * u, x0, sTop + 2 * u]); c.fill();
-      c.strokeStyle = 'rgba(90,64,40,0.4)'; c.lineWidth = max(0.8, u); for (var j = 1; j < 12; j++) { var q2 = j / 12, px = x0 + (x1 - x0) * q2, py = sTop - 2 * u + (sBot - 32 * u - sTop) * q2; c.beginPath(); c.moveTo(px, py - 5 * u - q2 * 8 * u); c.lineTo(px, py + 6 * u + q2 * 6 * u); c.stroke(); } });
-    grain(c, W, H, 0.1); vig(c, W, H, 0.42);
-    /* banner poles: banners themselves are drawn moving in dyn */
-    var banners = [], nb = wd ? 4 : 2;
-    for (i = 0; i < nb; i++) { var bxp = bx + bw * (wd ? [0.25, 0.38, 0.62, 0.75][i] : [0.3, 0.7][i]); c.fillStyle = '#5a4630'; c.fillRect(bxp - 1 * u, by - 22 * u, 2 * u, 26 * u); c.fillStyle = '#c8a050'; circ(c, bxp, by - 23 * u, 2 * u); c.fill(); banners.push([bxp, by - 18 * u]); }
-    return { u: u, wins: wins, banners: banners, bh: bh, door: [cx, dy + dh * 0.6, dw, dh], hz: hz };
-  },
-  dyn: function (g, W, H, t, opt, d) {
-    var u = d.u, i;
-    addGlow(g, function () {
-      for (i = 0; i < d.wins.length; i++) { var w = d.wins[i]; if (w[4] > 0.6) glowE(g, w[0], w[1], w[2] * 0.9, w[3] * 0.5, '#fff0c8', 0.12 + 0.05 * sin(t * 0.7 + i)); }
-      glowE(g, d.door[0], d.door[1], d.door[2] * 1.6, d.door[3] * 0.4, '#ffd8a0', 0.22);
-    });
-    /* white banners, long, moving slowly in the wind off the harbour */
-    for (i = 0; i < d.banners.length; i++) { var b = d.banners[i], L = d.bh * 0.5, bw = 12 * u, x = b[0], y = b[1];
-      g.beginPath(); g.moveTo(x - bw / 2, y); g.lineTo(x + bw / 2, y);
-      for (var k = 0; k <= 8; k++) { var q = k / 8, sw = sin(t * 1.4 + q * 3 + i) * 4 * u * q; g.lineTo(x + bw / 2 + sw, y + L * q); }
-      g.lineTo(x + sw + 0, y + L * 0.92); for (k = 8; k >= 0; k--) { var q2 = k / 8; g.lineTo(x - bw / 2 + sin(t * 1.4 + q2 * 3 + i) * 4 * u * q2, y + L * q2); }
-      g.closePath(); g.fillStyle = '#f6f4ee'; g.fill(); g.strokeStyle = 'rgba(120,110,100,0.5)'; g.lineWidth = max(0.6, 0.8 * u); g.stroke();
-      g.fillStyle = 'rgba(180,170,150,0.25)'; g.fillRect(x - bw / 2 + sin(t * 1.4 + 1.5 + i) * 2 * u, y + L * 0.3, bw, 2 * u); }
-    /* gulls over the hill */
-    g.strokeStyle = 'rgba(60,50,60,0.6)'; g.lineWidth = max(0.8, u); var R2 = RNG(17);
-    for (i = 0; i < 5; i++) { var sp = 10 + R2() * 8, bxx = ((R2() * W + t * sp * u) % (W * 1.2)) - W * 0.1, byy = d.hz * (0.15 + R2() * 0.3) + sin(t * 0.5 + i) * 5 * u, f = sin(t * 5 + i) * 3 * u;
-      g.beginPath(); g.moveTo(bxx - 6 * u, byy + f); g.quadraticCurveTo(bxx - 3 * u, byy - 2 * u, bxx, byy); g.quadraticCurveTo(bxx + 3 * u, byy - 2 * u, bxx + 6 * u, byy + f); g.stroke(); }
-  }
-};
-
-/* =============================================================== CLASSROOM: tiered desks seen from the back row, chalkboard below, a wall of tall windows */
-BG.classroom = {
-  st: function (c, W, H, R) {
-    var u = U(W, H), wd = wide(W, H), i, k, cx = W * (wd ? 0.52 : 0.5);
-    /* back wall behind the board, far below us */
-    vgrad(c, W, H, 0, H, [[0, '#2a2420'], [0.4, '#4a3a2e'], [1, '#1a1410']]);
-    var bY = H * (wd ? 0.2 : 0.22), bH = H * 0.2, bW = W * (wd ? 0.5 : 0.78);
-    /* plaster wall and wainscot */
-    c.fillStyle = lin(c, 0, 0, W, 0, [[0, '#8a7a64'], [0.6, '#b8a486'], [1, '#6a5a48']]); c.fillRect(0, 0, W, bY + bH + 30 * u);
-    c.fillStyle = '#5a3e28'; c.fillRect(0, bY + bH + 14 * u, W, 20 * u);
-    /* the chalkboard */
-    c.fillStyle = '#5a3e28'; c.fillRect(cx - bW / 2 - 5 * u, bY - 5 * u, bW + 10 * u, bH + 12 * u);
-    c.fillStyle = lin(c, 0, bY, 0, bY + bH, [[0, '#24302a'], [1, '#1a2420']]); c.fillRect(cx - bW / 2, bY, bW, bH);
-    for (i = 0; i < 6; i++) blob(c, cx - bW / 2 + R() * bW, bY + R() * bH, (20 + R() * 50) * u, (6 + R() * 10) * u, '#c8d0c8', 0.08);
-    /* chalk: a ring of shores round a dot, lines in to the middle (a lesson diagram) */
-    var dcx = cx - bW * 0.15, dcy = bY + bH * 0.5, dr = bH * 0.36; c.strokeStyle = 'rgba(240,240,232,0.75)'; c.lineWidth = max(0.8, 1.1 * u);
-    for (i = 0; i < 9; i++) { var a = i / 9 * TAU; c.beginPath(); c.arc(dcx + cos(a) * dr, dcy + sin(a) * dr * 0.8, 3 * u, 0, TAU); c.stroke(); c.beginPath(); c.moveTo(dcx + cos(a) * dr * 0.85, dcy + sin(a) * dr * 0.68); c.lineTo(dcx + cos(a) * 5 * u, dcy + sin(a) * 4 * u); c.stroke(); }
-    c.fillStyle = 'rgba(240,240,232,0.85)'; circ(c, dcx, dcy, 3.5 * u); c.fill();
-    c.fillStyle = 'rgba(240,240,232,0.25)'; circ(c, dcx + cos(1.2) * dr, dcy + sin(1.2) * dr * 0.8, 6 * u); c.fill();
-    for (i = 0; i < 6; i++) { c.fillStyle = 'rgba(240,240,232,0.6)'; c.fillRect(cx + bW * 0.1, bY + bH * (0.18 + i * 0.13), bW * (0.15 + R() * 0.2), max(1, 1.2 * u)); }
-    c.fillStyle = '#7a5a3a'; c.fillRect(cx - bW / 2, bY + bH, bW, 4 * u); c.fillStyle = '#f0f0e8'; c.fillRect(cx - bW * 0.3, bY + bH - 1 * u, 6 * u, 2 * u);
-    /* the teacher's desk at the very bottom */
-    c.fillStyle = '#4a3020'; c.fillRect(cx - bW * 0.18, bY + bH + 20 * u, bW * 0.36, 16 * u); c.fillStyle = '#6a4a30'; c.fillRect(cx - bW * 0.19, bY + bH + 18 * u, bW * 0.38, 4 * u);
-    /* the window wall on the left: tall windows, slanting toward us */
-    var wl = wd ? 0.26 : 0.18, beams = [];
-    c.fillStyle = '#7a6a56'; poly(c, [0, 0, W * wl, bY - 20 * u, W * wl, bY + bH + 40 * u, 0, H]); c.fill();
-    for (i = 0; i < 4; i++) { var q0 = i / 4, q1 = (i + 0.62) / 4, x0 = W * wl * (1 - q0), x1 = W * wl * (1 - q1), t0 = (bY - 10 * u) * (1 - q0) * 0.9 + 8 * u, t1 = (bY - 10 * u) * (1 - q1) * 0.9 + 8 * u, b0 = (bY + bH + 30 * u) + (H - bY - bH) * q0 * 0.7, b1 = (bY + bH + 30 * u) + (H - bY - bH) * q1 * 0.7;
-      c.fillStyle = '#efe4cc'; poly(c, [x0, t0 - 3 * u, x1, t1 - 3 * u, x1, b1 * 0.62 + 3 * u, x0, b0 * 0.62 + 3 * u]); c.fill();
-      c.fillStyle = lin(c, x1, t1, x0, b0 * 0.62, [[0, '#cfe0f0'], [1, '#fff4d8']]); poly(c, [x0 - 2 * u, t0, x1 + 2 * u, t1, x1 + 2 * u, b1 * 0.62, x0 - 2 * u, b0 * 0.62]); c.fill();
-      c.strokeStyle = '#efe4cc'; c.lineWidth = max(1, 1.6 * u); for (k = 1; k < 4; k++) { c.beginPath(); c.moveTo(x0, t0 + (b0 * 0.62 - t0) * k / 4); c.lineTo(x1, t1 + (b1 * 0.62 - t1) * k / 4); c.stroke(); }
-      c.beginPath(); c.moveTo((x0 + x1) / 2, (t0 + t1) / 2); c.lineTo((x0 + x1) / 2, (b0 + b1) * 0.31); c.stroke();
-      beams.push({ x0: (x0 + x1) / 2, y0: (t0 + b0 * 0.62) / 2, x1: (x0 + x1) / 2 + W * 0.42, y1: min(H, (b0 * 0.62) + H * 0.35), w: (x0 - x1) * 2.2 }); }
-    /* the tiers: rows of desks stepping up toward us, each wider and lower */
-    var rows = wd ? 7 : 8, top = bY + bH + 36 * u;
-    for (k = 0; k < rows; k++) { var f0 = k / rows, f1 = (k + 1) / rows, y0 = top + (H - top) * pow(f0, 1.5), y1 = top + (H - top) * pow(f1, 1.5), hh = y1 - y0, xL = W * wl * (1 - f1) - 4 * u, xR = W * (1.02 + f1 * 0.05);
-      /* the step riser and the floor of the tier */
-      c.fillStyle = mix('#3a2818', '#6a4a30', 0.5 + f0 * 0.3); c.fillRect(xL, y0, xR - xL, hh);
-      c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(xL, y0, xR - xL, hh * 0.18);
-      /* the long desk: top surface, front panel */
-      var dt = y0 + hh * 0.22, dh = hh * 0.34;
-      c.fillStyle = mix('#7a5636', '#a07650', 0.3 + f0 * 0.5); c.fillRect(xL, dt, xR - xL, dh * 0.4);
-      c.fillStyle = mix('#3a2414', '#5a3a22', 0.4 + f0 * 0.4); c.fillRect(xL, dt + dh * 0.4, xR - xL, dh * 0.9);
-      c.fillStyle = 'rgba(255,230,190,0.25)'; c.fillRect(xL, dt, xR - xL, max(1, 0.8 * u));
-      /* desk lids and inkwells along the row, some open books */
-      var nd = floor(5 + f0 * 4), sp = (xR - xL) / nd;
-      for (i = 0; i < nd; i++) { var dx = xL + sp * (i + 0.5); c.fillStyle = 'rgba(30,18,10,0.5)'; c.fillRect(dx - sp * 0.45, dt + dh * 0.4, 1 * u, dh * 0.9);
-        c.fillStyle = '#1a1410'; circ(c, dx + sp * 0.3, dt + dh * 0.18, max(1, 1.6 * u * (0.5 + f0))); c.fill();
-        if (R() < 0.35) { var bw2 = sp * 0.3; c.fillStyle = '#efe6d2'; poly(c, [dx - bw2, dt + dh * 0.3, dx, dt + dh * 0.22, dx + bw2, dt + dh * 0.3, dx, dt + dh * 0.38]); c.fill(); }
-        if (R() < 0.18) { c.fillStyle = '#2a2a3a'; c.fillRect(dx - sp * 0.15, dt - hh * 0.25, sp * 0.3, hh * 0.25); } } }
-    /* near: the edge of our own desk, scratched */
-    var ny = H * 0.9; c.fillStyle = '#5a3a22'; c.fillRect(0, ny, W, H - ny); c.fillStyle = '#8a6040'; c.fillRect(0, ny, W, 4 * u);
-    c.strokeStyle = 'rgba(30,18,10,0.6)'; c.lineWidth = max(0.7, 0.8 * u); for (i = 0; i < 9; i++) { var sx = R() * W, sy = ny + 6 * u + R() * (H - ny - 10 * u); c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + (6 + R() * 20) * u, sy + (R() - 0.5) * 4 * u); c.stroke(); }
-    /* the sun falling across the room, in the paint (the moving dust is in dyn) */
-    var op = c.globalCompositeOperation; c.globalCompositeOperation = 'lighter';
-    for (i = 0; i < beams.length; i++) { var b = beams[i]; c.fillStyle = 'rgba(255,230,180,0.06)'; poly(c, [b.x0, b.y0 - b.w * 0.4, b.x0, b.y0 + b.w * 0.4, b.x1, b.y1 + b.w, b.x1, b.y1 - b.w * 0.3]); c.fill(); }
-    c.globalCompositeOperation = op;
-    grain(c, W, H, 0.12); vig(c, W, H, 0.5);
-    return { u: u, beams: beams };
-  },
-  dyn: function (g, W, H, t, opt, d) {
-    var u = d.u;
-    addGlow(g, function () { for (var i = 0; i < d.beams.length; i++) { var b = d.beams[i]; glowE(g, (b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, W * 0.18, H * 0.06, '#ffe0a8', 0.05 + 0.02 * sin(t * 0.4 + i)); } });
-    beamDust(g, t, d.beams, 60, '#fff2d0', u, 23);
-  }
-};
+/* The hill, the gate, the great hall and the classroom are the academy opening's own pictures (art-academy.js: kagate, kaboard,
+   kaclass, kayard). Acts XXV-XXVIII go back to those same rooms, so they have no second picture here. */
 
 /* =============================================================== EXAMHALL: a long hall of single desks, high windows, a brass measuring plate on a dais at the end */
 BG.examhall = {
@@ -265,12 +109,12 @@ function fringe(c, W, H, M, side, d, fn) { var L = side === 't' || side === 'b' 
   for (var i = 0; i <= n; i++) { var a = -M + i * d; if (side === 't') fn(a, 0, i); else if (side === 'b') fn(a, H, i); else if (side === 'l') fn(0, a, i); else fn(W, a, i); } }
 function wash(c, R, W, H, n, col, a, r0, r1) { for (var i = 0; i < n; i++) blob(c, R() * W, R() * H, r0 + R() * (r1 - r0), (r0 + R() * (r1 - r0)) * (0.5 + R() * 0.5), col, a); }
 
-/* ---------- collegium: the quad, worn pale limestone flags, a carved seal in the middle, ivy beds, the hall front along the top ---------- */
-GT.collegium = function (c, R) { tlf(c, '#b8a486');
+/* ---------- kagate: the flags inside the Collegium gate (the academy paints the gate itself; this is its battle floor): worn pale limestone, a carved seal in the middle, ivy beds, the hall front along the top ---------- */
+GT.kagate = function (c, R) { tlf(c, '#b8a486');
   for (var j = 0; j < 2; j++) for (var i = 0; i < 2; i++) { var w = 32, x = i * w + (j % 2) * 16, y = j * 32; c.fillStyle = ['#bca88a', '#b4a084', '#c2ae90', '#b0a080'][floor(R() * 4)]; c.fillRect(x + 1, y + 1, w - 2, 30); c.fillRect(x + 1 - 64, y + 1, w - 2, 30); c.fillStyle = 'rgba(255,245,220,0.1)'; c.fillRect(x + 1, y + 1, w - 2, 1.2); }
   c.fillStyle = 'rgba(80,60,40,0.3)'; for (j = 0; j <= 2; j++) c.fillRect(0, j * 32 - 0.5, 64, 1); c.fillRect(-0.5, 0, 1, 32); c.fillRect(31.5, 0, 1, 32); c.fillRect(15.5, 32, 1, 32); c.fillRect(47.5, 32, 1, 32);
   X.speck(c, R, 26, ['rgba(90,70,50,0.14)', 'rgba(255,250,230,0.12)'], 1.1); };
-PBF.collegium = { out: '#3a3028', paint: function (c, R, W, H, M) {
+PBF.kagate = { out: '#3a3028', paint: function (c, R, W, H, M) {
   var cx = W / 2, cy = H / 2, i;
   wash(c, R, W, H, 16, '#fff0d0', 0.1, 140, 300); wash(c, R, W, H, 10, '#6a5a48', 0.1, 120, 240);
   /* the seal: a ring of carved scales round an open book, worn shallow */
@@ -289,19 +133,6 @@ PBF.collegium = { out: '#3a3028', paint: function (c, R, W, H, M) {
   /* sides: ivy beds against low walls */
   [0, 1].forEach(function (s) { var x0 = s ? W - 30 : -M, w0 = M + 30; c.fillStyle = '#8a7050'; c.fillRect(x0, -M, w0, H + 2 * M); c.fillStyle = '#c8ae88'; c.fillRect(s ? W - 30 : 22, -M, 8, H + 2 * M);
     for (var y = -M; y < H + M; y += 14) for (var j = 0; j < 3; j++) { c.fillStyle = mix('#1e3a22', '#4a6e34', R()); circ(c, (s ? W - 10 : 6) + (R() - 0.5) * 26, y + R() * 14, 6 + R() * 6); c.fill(); } });
-} };
-
-/* ---------- classroom: wide oak boards, ink stains, the front row of desks along the top, the board behind them ---------- */
-GT.classroom = function (c, R) { tlf(c, '#6a4a30'); for (var j = 0; j < 4; j++) { c.fillStyle = ['#6e4e32', '#664628', '#72523a', '#6a4a2e'][floor(R() * 4)]; c.fillRect(0, j * 16 + 1, 64, 14); c.fillStyle = 'rgba(255,220,170,0.08)'; c.fillRect(0, j * 16 + 1, 64, 1.2); c.fillStyle = 'rgba(30,18,10,0.45)'; c.fillRect(0, j * 16, 64, 1); var jx = floor(R() * 64); c.fillRect(jx, j * 16, 1, 16); }
-  if (R() < 0.5) { c.fillStyle = 'rgba(20,20,40,0.25)'; circ(c, R() * 64, R() * 64, 2 + R() * 3); c.fill(); } };
-PBF.classroom = { out: '#1a120c', paint: function (c, R, W, H, M) {
-  wash(c, R, W, H, 10, '#ffe8c0', 0.08, 140, 260);
-  for (var i = 0; i < 5; i++) { c.fillStyle = 'rgba(255,230,180,0.08)'; poly(c, [i * W / 5, -M, i * W / 5 + 120, -M, i * W / 5 + 420, H + M, i * W / 5 + 300, H + M]); c.fill(); }
-  ringOut(c, W, H, M, '#1a120c');
-  c.fillStyle = '#1e2a24'; c.fillRect(-M, -M, W + 2 * M, M - 6); c.fillStyle = '#5a3e28'; c.fillRect(-M, -10, W + 2 * M, 6);
-  fringe(c, W, H, M, 't', 90, function (x) { c.fillStyle = '#4a3020'; c.fillRect(x + 6, 2, 78, 26); c.fillStyle = '#7a5636'; c.fillRect(x + 4, 0, 82, 6); c.fillStyle = '#1a1410'; circ(c, x + 74, 3, 2); c.fill(); });
-  fringe(c, W, H, M, 'b', 90, function (x) { c.fillStyle = '#4a3020'; c.fillRect(x + 6, H - 24, 78, M + 24); c.fillStyle = '#7a5636'; c.fillRect(x + 4, H - 26, 82, 6); });
-  [0, 1].forEach(function (s) { c.fillStyle = '#7a6a56'; c.fillRect(s ? W - 18 : -M, -M, M + 18, H + 2 * M); for (var y = 20; y < H; y += 150) { c.fillStyle = 'rgba(255,240,200,0.35)'; c.fillRect(s ? W - 16 : 2, y, 14, 90); } });
 } };
 
 /* ---------- examhall: polished boards in a herringbone, faint chalk numbers where the desks stood, the dais at the top ---------- */

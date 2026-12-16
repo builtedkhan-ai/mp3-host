@@ -298,7 +298,7 @@
     ],
     [
      "teo",
-     "Because when they're lit, everyone on the Row knows to come running. That's what they were for, before the lamps. Light one, get a friend."
+     "Because when they're lit, everyone on the Row knows to come running. That's what they were for, before the lamps. Light the first one, get a friend."
     ],
     [
      "nar",
@@ -348,7 +348,7 @@
         ]
        ]
       ],
-      "tip": "Things are fleeing out of the still sea onto the quay. Stand in the old beacons to light them. Each one calls a friend."
+      "tip": "Things are fleeing out of the still sea onto the quay. Stand in the old beacons to light them. The first one calls a friend. The rest patch you up."
      }
     },
     {
@@ -613,7 +613,7 @@
         ]
        ]
       ],
-      "tip": "Crane's marines are coming up the steps to clear the quay. Hold them back. Light the beacons to bring friends in."
+      "tip": "Crane's marines are coming up the steps to clear the quay. Hold them back. The first beacon brings a friend in. The rest heal you."
      }
     },
     {
@@ -1073,7 +1073,7 @@
         ]
        ]
       ],
-      "tip": "Crane's people want the new plate smashed. Keep Quill safe. Light the street lamps to call friends."
+      "tip": "Crane's people want the new plate smashed. Keep Quill safe. The first street lamp you light calls a friend. The rest heal you."
      }
     },
     {
@@ -1344,6 +1344,14 @@
      "a10_seren",
      "It caught fire. Long story. Is there food in this city or is it just lamps?"
     ],
+    [
+     "me",
+     "Last I saw you, you were on the High Field. With Hush."
+    ],
+    [
+     "a10_seren",
+     "I stayed till the Keeper kids could light their own fires. Then I went south, round every shore the white ships ever pruned, and asked. Oke came. Fen came. Half of Hush packed up their doors and came too."
+    ],
     {
      "music": "tense"
     },
@@ -1416,7 +1424,7 @@
         ]
        ]
       ],
-      "tip": "Things from under the still water are dragging people off the rafts. Light the posts along the wall. Each one brings a friend."
+      "tip": "Things from under the still water are dragging people off the rafts. Light the posts along the wall. The first brings a friend. The rest heal you."
      }
     },
     {
@@ -1955,7 +1963,7 @@
         ]
        ]
       ],
-      "tip": "Crane's marines are crossing the moored ships toward the quay. Light the mast lanterns to wake the crews."
+      "tip": "Crane's marines are crossing the moored ships toward the quay. Light the mast lanterns. The first wakes a friend to fight beside you. The rest heal you."
      }
     },
     {
@@ -2010,7 +2018,7 @@
         ]
        ]
       ],
-      "tip": "Crane's champion. Watch the shield. Light the lanterns when you can."
+      "tip": "Crane's champion. Watch the shield. Light a lantern when you can. One friend comes. The rest heal you."
      }
     },
     {
@@ -2397,7 +2405,7 @@
         ]
        ]
       ],
-      "tip": "The ironclad is landing marines at the foot of the tower. Hold the steps. Light the harbour posts to call help."
+      "tip": "The ironclad is landing marines at the foot of the tower. Hold the steps. The first harbour post you light calls help. The rest heal you."
      }
     },
     {
@@ -2425,7 +2433,7 @@
         ]
        ]
       ],
-      "tip": "Crane's boarding beast. Keep moving and light the posts."
+      "tip": "Crane's boarding beast. Keep moving and light the posts. One friend comes. The rest heal you."
      }
     },
     {
@@ -2718,7 +2726,7 @@
         ]
        ]
       ],
-      "tip": "The sea is in Canal Street, and things are crawling out of it into the cellars. Light the street lamps to call friends."
+      "tip": "The sea is in Canal Street, and things are crawling out of it into the cellars. The first street lamp you light calls a friend. The rest heal you."
      }
     },
     {
@@ -3104,7 +3112,7 @@
         ]
        ]
       ],
-      "tip": "Calloway won't stop reading. Hold the Hall steps until the roll is done. Light the lamps to call friends."
+      "tip": "Calloway won't stop reading. Hold the Hall steps until the roll is done. The first lamp you light calls a friend. The rest heal you."
      }
     },
     {
@@ -3451,7 +3459,7 @@
    "id": "j_a25_cellars",
    "name": "Wet Cellars",
    "giver": "odile",
-   "tip": "Something has been coming up through the drains into the cellars on Lamp Street. Clear them out. Light the lamps to bring friends down.",
+   "tip": "Something has been coming up through the drains into the cellars on Lamp Street. Clear them out. The first lamp you light brings a friend down. The rest heal you.",
    "req": 61,
    "area": "charter",
    "tier": 89,

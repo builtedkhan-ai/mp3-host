@@ -680,7 +680,7 @@ chapters:[
 ["me","So we don't fight each other?"],
 ["ka_haddow","First years don't hit first years. Rule. We hit brass. Second years hit each other. Third years hit each other AND brass. Fourth years, I don't know, I think they just hit everything."],
 ["nar","Coyle pins the list to the board. {N} reads it twice."],
-["nar","Bout one: VEY against CRANE, fifty-eighth. Bout two: VEY against HADDOW, fifty-seventh. Bout three: the drill line, everyone, all at once, to sort out ties."],
+["nar","Bout one: VEY against FARROW, fifty-eighth. Bout two: VEY against HADDOW, fifty-seventh. Bout three: the drill line, everyone, all at once, to sort out ties."],
 ["ka_haddow","Oh. Oh no. We're fighting. Each other. Sort of. Our rings are."],
 ["me","Our rings are."],
 ["ka_haddow","I don't want to fight your ring. I like your ring."],
@@ -688,10 +688,10 @@ chapters:[
 ["think","Fifty-two. Fifty-two would be perfect. Nobody has ever remembered who was fifty-second at anything."],
 
 {bg:"kayard"},{L:"me",R:"ka_coyle"},{music:"tense"},
-["nar","Bout one. Hollis Crane is a tall, quiet girl who can make things heavier by touching them. She nods to him across the sand, polite and nervous."],
+["nar","Bout one. Tessa Farrow is a tall, quiet girl who can make things heavier by touching them. She nods to him across the sand, polite and nervous."],
 ["ka_coyle","Rings. Begin."],
-{battle:{id:"ka8b1",name:"Bout One",area:"kayard",tier:2,mission:"hold",time:50,witness:"crowd",waves:[[["kadrill",4]],[["kadrill",5]],[["kadrill",6]]],tip:"Hold your ring longer than Crane holds hers. The whole year is watching."}},
-["nar","Crane's ring breaks with eight seconds left. Two constructs drag the brass edge out of the sand and she just stands there, holding her hands up, looking at them like they belong to someone else."],
+{battle:{id:"ka8b1",name:"Bout One",area:"kayard",tier:2,mission:"hold",time:50,witness:"crowd",waves:[[["kadrill",4]],[["kadrill",5]],[["kadrill",6]]],tip:"Hold your ring longer than Farrow holds hers. The whole year is watching."}},
+["nar","Farrow's ring breaks with eight seconds left. Two constructs drag the brass edge out of the sand and she just stands there, holding her hands up, looking at them like they belong to someone else."],
 ["nar","{N}'s ring holds. Just. The gold-paint man moves a name."],
 ["ka_coyle","Vey wins. Fifty-eight."],
 {R:"ka_haddow"},
@@ -700,7 +700,7 @@ chapters:[
 {bg:"kayard"},{L:"me",R:"ka_haddow"},{music:"tense"},
 ["nar","Bout two. Davy stands in the other ring, twenty steps away. He's so pale his freckles look like they've been drawn on."],
 ["nar","If {N} wins, he goes to fifty-seven and Davy drops to fifty-eight. One place closer to the bottom ten. One place closer to the pension office and the sewing machine."],
-["think","If I lose, I'm stuck at fifty-eight. Two places from the line I need. And everyone saw how I held against Crane. Losing to Davy on purpose would have to look real."],
+["think","If I lose, I'm stuck at fifty-eight. Two places from the line I need. And everyone saw how I held against Farrow. Losing to Davy on purpose would have to look real."],
 ["think","He'd know. He'd absolutely know."],
 {"choice":[
   {"t":"Let Davy's ring win. Make it look real.","set":{"ka_let_rook":1},"note":"Davy keeps his place. You'll have to climb somewhere else.","steps":[
@@ -731,7 +731,7 @@ chapters:[
 ["nar","Coyle walks behind the line, slowly. {N} can feel him there, like a cold spot on the back of his neck."],
 ["think","Not first down. Not last standing. Somewhere in the middle. Somewhere boring."],
 {battle:{id:"ka8b2",name:"The Drill Line",area:"kayard",tier:2,mission:"survive",time:60,witness:"ka_coyle",waves:[[["kadrill",5]],[["kadrill",6]],[["kadrill",7]]],tip:"Survive the line. Master Coyle is walking right behind you."}},
-["nar","Rings fall up and down the line. Crane goes early. Langley goes in the middle, shouting. Davy holds much longer than anyone expects, his Glass flashing like a lighthouse, and the whole yard starts cheering for him by name."],
+["nar","Rings fall up and down the line. Farrow goes early. Langley goes in the middle, shouting. Davy holds much longer than anyone expects, his Glass flashing like a lighthouse, and the whole yard starts cheering for him by name."],
 ["nar","{N} lets his ring go when about a third of the line is still standing. Not early. Not late. Boring."],
 ["nar","Thorne's ring is the last one standing, of course. He didn't even get sand on his shoes."],
 

@@ -77,3 +77,12 @@ Z found the five MakeHuman academy faces looked like clay dolls. They were repla
 - ka_langley <- Giuseppe Ghislandi, *Portrait of a Young Man*, after 1720 (object 243)
 
 `nga/` holds the scripts: `cut.py` (background colour model), `mask2.py` with `poly.json` (hand-traced outline per painting; hair edges decided by colour against the background), `final.py` (drop stray flecks, calm worn paint low on the van Dyck coat, mild grade like `remake.py`, square crop with the head near the top like Part 1, 576px). Not mirrored. The old MakeHuman specs for these five stay in `p2/specs.py` but are no longer used.
+
+## Langley and Coyle from Justin Nichol's free art (Dec 16, 2026)
+Z wanted the academy faces closer to Part 1's painted look. All 35 Flare paintings are already in use, so Justin Nichol's other free work on OpenGameArt was checked, and Z picked two (both **CC-BY-SA 3.0**, same licence as the Flare packs):
+- `ka_langley` <- *Prince/Warrior Graphic* (Haldric), opengameart.org/content/princewarrior-graphic. Kept as painted, not recoloured.
+- `ka_coyle` <- *Joni, the drunkard*, opengameart.org/content/joni-the-drunkard (Drunkard-1.png, 500x625). Coyle is bald with a grey beard, so `nichol/bald.py` removes the top hair, paints a shaded scalp (colours sampled from the forehead, light from the upper left, brush noise), keeps short side hair, greys the beard salt-and-pepper, then crops 420px square at (38, 64) and scales to 576.
+
+The other three academy faces stay NGA paintings (below).
+- Source: haldric.png (1500x1500, plain light-grey background).
+- `nichol/cut.py <source.png> <out.png> x0 y0 size`: flood-fills the grey from the edges, un-blends it from edge pixels (no light halo), mild grade like the other faces, 576px. Langley used crop `411 71 540` on a 0.8-scale copy of the source (1193px wide, the painting's left edge at x=161), so the head sits near the top like Part 1.

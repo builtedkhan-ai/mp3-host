@@ -332,7 +332,7 @@
 },
 [
 "nar",
-"A woman sits in the empty seats where parents wait. Grey bun. A college robe with ink on the cuffs. A notebook on her knee. She's been writing the whole time."
+"A woman sits in the empty seats where parents wait. Grey bun. A college robe with ink on the cuffs. A thick notebook with a ribbon in it, on her knee. {N} has seen that notebook before, up in a gallery. She's been writing the whole time."
 ],
 [
 "a4_ashe",
@@ -677,11 +677,11 @@
 },
 [
 "nar",
-"The Collegium hill is all steps, ivy, and very clean windows. Professor Ashe meets them at the gate herself. Either that's polite, or she wants to be the first thing anyone sees."
+"Four hundred and twelve steps, ivy, and very clean windows. {N} still knows which two steps are broken. Last time he climbed them, he had a white stitch on his cuff. Professor Ashe meets them at the gate herself. Either that's polite, or she wants to be the first thing anyone sees."
 ],
 [
 "a4_ashe",
-"The library is on the third floor. The Measuring room is on the first. The researchers are downstairs. They don't like visitors before noon."
+"The library is at the top of the west tower. The Measuring room is on the first floor. The researchers are downstairs. They don't like visitors before noon."
 ],
 [
 "me",
@@ -798,7 +798,7 @@
 ],
 [
 "log",
-"Tuck the porter, rank E. Sewer Five comes up under the kitchens. The form was never signed. I remember that form."
+"Tuck the porter, rank E. Sewer Five comes up under the kitchens. The form was never signed. I remember that form. And the white X."
 ]
 ]
 },
@@ -824,7 +824,7 @@
 },
 [
 "nar",
-"Sewer Five. Two years ago it had a spider nest nobody would clear, because it was under the Collegium and the Collegium never signed the form."
+"Culvert Five. The white X is still on the wall, faded now. Two years ago, past it, something started a spider nest nobody would clear, because it was under the Collegium and the Collegium never signed the form."
 ],
 [
 "nar",
@@ -1021,7 +1021,7 @@
 },
 [
 "nar",
-"The room behind the door is round and very warm. In the middle, on a stand, is a lamp."
+"The room behind the door is round and very warm. On the far side there's a second door, round and iron, with a brass hand on it and counting marks all around. He has stood on the other side of that door, with a bucket. In the middle, on a stand, is a lamp."
 ],
 [
 "nar",

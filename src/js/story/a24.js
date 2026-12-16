@@ -1242,7 +1242,7 @@
     ],
     [
      "nar",
-     "In the drawer, under where it was, there's one more envelope. His. Two winters old. THE BURSARY SEAT IS WITHDRAWN, and under the printed name, in pencil, very small: I'm sorry. E.K."
+     "In the drawer, under where it was, there's one more envelope. His. Four winters old. THE BURSARY SEAT IS WITHDRAWN, and under the printed name, in pencil, very small: I'm sorry. E.K."
     ],
     [
      "maren",
@@ -1367,7 +1367,7 @@
     },
     [
      "nar",
-     "Four hundred and twelve steps. {N} counted them every morning for a whole term, two winters ago, half asleep, with Pia's good pencil in his pocket. They're scrubbed white now. White silk banners hang down the front of the old school, each with a black circle and a line. Over the iron gate, someone has painted out KNOW YOUR MEASURE."
+     "Four hundred and twelve steps. {N} counted them every morning for a whole term, four winters ago, half asleep, with Pia's good pencil in his pocket. They're scrubbed white now. White silk banners hang down the front of the old school, each with a black circle and a line. Over the iron gate, someone has painted out KNOW YOUR MEASURE."
     ],
     [
      "nar",
@@ -1803,7 +1803,7 @@
     },
     [
      "nar",
-     "It's the same room. Benches rising up in steps toward the back, like seats at a fight. Tall windows down one side, so clean you can see every boat in the harbour. Two winters ago Kestrel stood at the bottom of it and taught Measuring. Now the chalkboard says LEDGER, in white, with a line under it."
+     "It's the same room. Benches rising up in steps toward the back, like seats at a fight. Tall windows down one side, so clean you can see every boat in the harbour. Four winters ago Kestrel stood at the bottom of it and taught Measuring. Now the chalkboard says LEDGER, in white, with a line under it."
     ],
     [
      "nar",

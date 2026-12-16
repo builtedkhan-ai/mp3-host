@@ -118,7 +118,7 @@
   ["nar","Varga goes to an old book chained to a stand by the wall. She takes off her glove and puts her hand on it. She stands there a full minute, reading years through her palm."],
   ["varga","'Yearly re-testing. Lantern Row. Regular people.'"],
   ["varga","Every spring. Hundreds of names. Bakers, laundry workers, lamp lighters. Re-tested here every year. And their ranks CHANGED, {N}. Mostly up."],
-  ["varga","Then one year it just stops. In the middle of a page. The last name is a laundry worker called Edda Thray. Rank C. Then eighty years of nothing."],
+  ["varga","Then one year it just stops. In the middle of a page. The last name is a laundry worker called Hilde Thray. Rank C. Then eighty years of nothing."],
   ["think","Thray."],
   ["me","Isolde Thray's grandma had papers with a box for every year. The boxes stop."],
   ["varga","What year?"],
@@ -161,7 +161,7 @@
   ["nar","Sunday at the quarry. Isolde has her tea. Varga has her own teapot. They sit on two rocks two meters apart and stare at each other."],
   ["isolde","You brought me an inspector."],
   ["me","She brought herself."],
-  ["varga","You're Isolde Thray. Your grandmother was Edda Thray. Laundry worker. Rank C. Her scores went up every year."],
+  ["varga","You're Isolde Thray. Your grandmother was Hilde Thray. Laundry worker. Rank C. Her scores went up every year."],
   ["nar","Yellow light flickers across Isolde's knuckles. For her, that's like dropping a cup."],
   ["isolde","How do you know her scores?"],
   ["varga","I touched the record book."],
@@ -173,7 +173,7 @@
   ["varga","Map and schedule tomorrow. The reason, you'll have to find yourself. I'm bad at those."],
   ["isolde","Yes. You are."],
   ["log","Varga asked if I was tested honestly. I said yes. She believes me. That scared her."],
-  ["log","Secret testing room under the Registry. They used to re-test EVERYONE every year. Ranks went up. It stopped the year the fraud law passed. Last name: Edda Thray."],
+  ["log","Secret testing room under the Registry. They used to re-test EVERYONE every year. Ranks went up. It stopped the year the fraud law passed. Last name: Hilde Thray."],
   ["log","Smashed Test Machine No. 4 to scrap. Varga won't say my number. Thursday: break into the sealed files. Isolde, Varga, me."]
   ]},
 /* ===================================================== C12 */

@@ -714,7 +714,7 @@ A.parts.push({
     ],
     [
      "nar",
-     "The rank board itself is a long black slab with sixty brass name-strips. Thorne at the top. {N} near the bottom, where the paint is a bit scuffed from people pointing."
+     "The rank board itself is a huge black slate with sixty names in gold paint. Thorne at the top. {N} near the bottom, where the paint is a bit scuffed from people pointing."
     ],
     [
      "ka_haddow",
@@ -738,7 +738,7 @@ A.parts.push({
     ],
     [
      "nar",
-     "Sent down. It sounds polite. It means you hand in your coat, you walk out of the gate, and your name gets scraped off the brass with a little knife."
+     "Sent down. It sounds polite. It means you hand in your coat, you walk out of the gate, and your name gets painted over in black, so neatly you can't tell it was ever there."
     ],
     [
      "nar",
@@ -1029,7 +1029,7 @@ A.parts.push({
     ],
     [
      "bran",
-     "Pit pays what, forty on a good Friday? Fifty if you bleed for the crowd. Six good Fridays, and no bad ones. And nothing else goes wrong, ever, in your life."
+     "Pit pays a hundred for a big win, and you can't do big wins, not with the hill watching. A small win pays forty. Fifty if you bleed for the crowd. Six good Fridays, and no bad ones. And nothing else goes wrong, ever, in your life."
     ],
     [
      "me",
@@ -1811,7 +1811,7 @@ A.parts.push({
     ],
     [
      "ka_coyle",
-     "Heat nine. Haddow, Langley, Vey, Pell, Okafor, Brisk. When the flag drops, climb. If you fall, you fall. If you push another student, I'll know, and I'll push you."
+     "Heat nine. Haddow, Langley, Vey, Pryor, Okafor, Brisk. When the flag drops, climb. If you fall, you fall. If you push another student, I'll know, and I'll push you."
     ],
     {
      "R": "ka_haddow"
@@ -2074,11 +2074,11 @@ A.parts.push({
     },
     [
      "nar",
-     "At the end of day one, they change the brass strips on the big board. A clerk on a ladder does it by hand, very slowly, enjoying the power."
+     "At the end of day one, they repaint the big board. A clerk on a ladder does it by hand, with a pot of gold paint, very slowly, enjoying the power."
     ],
     [
      "nar",
-     "Thorne stays first. Langley climbs to ninth. {N}'s strip goes up, and up, and stops."
+     "Thorne stays first. Langley climbs to ninth. {N}'s name goes up, and up, and stops."
     ],
     [
      "nar",
@@ -2612,7 +2612,7 @@ A.parts.push({
     ],
     [
      "nar",
-     "The whole first year is in the great hall. The clerk is on his ladder again, with a bag of brass strips and the face of a man who has waited all year for this."
+     "The whole first year is in the great hall. The clerk is on his ladder again, with a pot of gold paint and the face of a man who has waited all year for this."
     ],
     [
      "ka_haddow",
@@ -2632,7 +2632,7 @@ A.parts.push({
     ],
     [
      "nar",
-     "Then {N}'s strip. Thorne's pair mark carries it up, and up, past the forties, past the scuffed paint, past people who looked at him like a smell for three months."
+     "Then {N}'s name. Thorne's pair mark carries it up, and up, past the forties, past the scuffed paint, past people who looked at him like a smell for three months."
     ],
     [
      "nar",
@@ -2644,7 +2644,7 @@ A.parts.push({
     ],
     [
      "nar",
-     "Then Davy. The courage marks. His strip goes up from fifty-first, and keeps going."
+     "Then Davy. The courage marks. His name goes up from fifty-first, and keeps going."
     ],
     [
      "nar",
@@ -3056,7 +3056,7 @@ A.parts.push({
     ],
     [
      "think",
-     "I'm not going to think about it for three days. That's my holiday."
+     "I'm not going to think about it until after midwinter. That's my holiday."
     ],
     {
      "bg": "kagate"
@@ -3078,7 +3078,7 @@ A.parts.push({
     ],
     [
      "ka_haddow",
-     "Three days. Three whole days. What will you do with three days?"
+     "A month. A whole month off. What will you do with a whole month?"
     ],
     [
      "me",
@@ -3086,7 +3086,7 @@ A.parts.push({
     ],
     [
      "ka_haddow",
-     "For three days?"
+     "For a month?"
     ],
     [
      "me",

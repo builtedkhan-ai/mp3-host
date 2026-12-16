@@ -8440,6 +8440,9 @@ ART.p2Lit = LIT;
 
 })();
 </script>
+<script>/* MEASURED - Part Two, more painted places (acts XXV-XXVIII: collegium, classroom, examhall, and any other new place those acts need).
+   Same pattern as art-p2.js (ASC.art._ internals). Owned by the acts XXV-XXVIII writer. */
+</script>
 <script>
 /* MEASURED — people renderer.
    Replaces the old big-head figures with properly proportioned, flat-shaded people (about six heads tall),
@@ -77002,6 +77005,8 @@ atmosDraw=(function(o){return function(k,top){o(k,top);if(top!==1||!B||!B.q)retu
   else{g.strokeStyle='#b8c8e8';g.lineWidth=1;for(const p of A.p2w){p.x+=40*dt/vw;p.y+=(420*p.z)*dt/vh;p.x-=Math.floor(p.x);p.y-=Math.floor(p.y);const x=x0+p.x*vw,y=y0+p.y*vh;
       g.globalAlpha=.18+.2*p.z;g.beginPath();g.moveTo(x,y);g.lineTo(x+2*p.z,y+14*p.z);g.stroke()}}
   g.restore()}})(atmosDraw);
+/* PART TWO: battle-area tables for the places in art-p2b.js (acts XXV-XXVIII). Same pattern as 17c-part2-areas.js:
+   Object.assign(AREA_DECOR,{...}); Object.assign(DARK,{...}); Object.assign(ATM,{...}); etc. Owned by the acts XXV-XXVIII writer. */
 /* ================= TRAILER =================
    A cinematic cut from real gameplay: a throwaway copy of the save, an autopilot, captions and letterbox.
    Nothing is saved while it runs; the real save is put back when it ends. */

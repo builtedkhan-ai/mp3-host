@@ -10,6 +10,7 @@ function compile(steps){
     if(!s||typeof s!=='object')continue;
     if(s.bg||'L' in s||'R' in s||'music' in s)out.push({op:'stage',bg:s.bg,L:s.L,R:s.R,hasL:'L' in s,hasR:'R' in s,music:s.music,hasM:'music' in s});
     if(s.title)out.push({op:'card',t:s.title});
+    if(s.gift)out.push({op:'gift',k:s.gift});
     if(s.push)out.push({op:'push'});
     if(s.set)out.push({op:'set',v:s.set});
     if(s.add)out.push({op:'add',v:s.add});
@@ -63,6 +64,7 @@ function run(){
       case 'jmp':SC.pc=s.to-1;continue;
       case 'if':if(!flag(s.cond))SC.pc=s.to-1;continue;
       case 'card':SC.skipping=false;skipRecap();SC.wait='card';$('cardT').textContent=fillN(s.t);show('card',true);au.sfx('ui');return;
+      case 'gift':if(GIFT[s.k]){SC.skipping=false;skipRecap();p2Gift(s.k);return}continue;
       case 'choice':SC.skipping=false;skipRecap();SC.wait='choice';showChoice(s);return;
       case 'battle':SC.skipping=false;skipRecap();sceneBattle(s.cfg);return;
     }

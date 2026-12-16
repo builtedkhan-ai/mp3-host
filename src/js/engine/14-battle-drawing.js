@@ -175,8 +175,9 @@ function drawBattle(){
   // blood on the ground, then the dead, under everyone still standing
   tryDraw(drawSplats);tryDraw(()=>drawDead(inView));
   // entities sorted by y
-  const ents=B.en.filter(e=>e.hp>0&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);ents.sort((a,b)=>a.y-b.y);
+  const ents=B.en.filter(e=>e.hp>0&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);if(B.p2)p2Ents(ents,inView);ents.sort((a,b)=>a.y-b.y);
   for(const e of ents){
+    if(e.p2d){tryDraw(()=>e.p2d(e));continue}
     if(e===B.p){drawPlayer();continue}
     if(e===B.helper){const h=e;g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(h.x,h.y,15,6,0,0,6.283);g.fill();if(!drawCastAlly(h.id,h,0))drawAllyBody(h.id,h,0);continue}
     if(e===B.prot){const t=e;g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(t.x,t.y,15,6,0,0,6.283);g.fill();if(!drawCastAlly(t.id,t,t.inv>0))drawAllyBody(t.id,t,t.inv>0);
@@ -216,6 +217,7 @@ function drawBattle(){
   if(!SET.smooth)tryDraw(()=>atmosDraw(k,0));
   if(SET.light!==false&&!lowFx())tryDraw(()=>lightPass(k,sx,sy));
   if(!SET.smooth)tryDraw(()=>atmosDraw(k,1));
+  if(B.p2)tryDraw(()=>p2DrawLit(k));
   // numbers
   g.textAlign='center';
   for(const f of B.lootFx){const k=f.l/f.m,a=Math.min(1,f.l*1.5),h=60+f.r*40;

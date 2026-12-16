@@ -270,8 +270,9 @@ function drawAct(o,dt){const d=o.d,t=o.t,L=o.L,r=R(),p=t/L;
   emberTick(o.mo,dt,40,0,W,H*.9,['#ffe6b8','#fff4dc','#d8c4a0'],null);emberDraw(o.mo,out*.55*wk);
   const bh=bars(out,Math.min(H*.1,70));
   // ACT  /  numeral  /  name
-  const cy=H*(W>H*1.1?.5:.47),fsN=Math.round(clamp(r*.24,64,160));{const k=ez(seg(t,.3,1));if(k>0){g.save();g.globalAlpha=out*k*.75;const pg=g.createRadialGradient(W/2,cy,0,W/2,cy,Math.max(W*.55,fsN*2.2));pg.addColorStop(0,'rgba(4,4,8,.8)');pg.addColorStop(.6,'rgba(4,4,8,.35)');pg.addColorStop(1,'rgba(4,4,8,0)');g.fillStyle=pg;g.fillRect(0,0,W,H);g.restore()}}g.save();g.textAlign='center';g.textBaseline='alphabetic';
-  {const k=ez(seg(t,.35,.9));g.globalAlpha=out*k;g.font=`600 ${Math.round(clamp(r*.04,13,18))}px ${COND}`;spacing(Math.round(6+k*6));g.fillStyle='#d9bd85';g.fillText('ACT',W/2,cy-fsN*.92);spacing(0)}
+  const cy=H*(W>H*1.1?.5:.47),fsN=fitFont(String(d.num),600,Math.round(clamp(r*.24,64,160)),SERIF,W*.78);{const k=ez(seg(t,.3,1));if(k>0){g.save();g.globalAlpha=out*k*.75;const pg=g.createRadialGradient(W/2,cy,0,W/2,cy,Math.max(W*.55,fsN*2.2));pg.addColorStop(0,'rgba(4,4,8,.8)');pg.addColorStop(.6,'rgba(4,4,8,.35)');pg.addColorStop(1,'rgba(4,4,8,0)');g.fillStyle=pg;g.fillRect(0,0,W,H);g.restore()}}g.save();g.textAlign='center';g.textBaseline='alphabetic';
+  {const k=ez(seg(t,.35,.9));g.globalAlpha=out*k;g.font=`600 ${Math.round(clamp(r*.04,13,18))}px ${COND}`;spacing(Math.round(6+k*6));g.fillStyle='#d9bd85';g.fillText(d.label||'ACT',W/2,cy-fsN*.92);spacing(0);
+    if(d.top){g.globalAlpha=out*k*.85;g.font=`italic 400 ${Math.round(clamp(r*.036,13,17))}px ${SERIF}`;g.fillStyle='#bfae8a';g.fillText(d.top,W/2,cy-fsN*.92-Math.round(clamp(r*.05,20,30)))}}
   {const k=ez(seg(t,.45,1.15));if(k>0){g.globalAlpha=out*k;g.font=`600 ${fsN}px ${SERIF}`;spacing(Math.round(fsN*.04));const y=cy+(1-k)*fsN*.18;
     g.save();g.shadowColor='rgba(255,190,90,.45)';g.shadowBlur=30*k;goldText(d.num,W/2,y,fsN,{lw:fsN*.06});g.restore();spacing(0);
     const lw=Math.min(W*.4,280)*ez(seg(t,.8,1.5));rule(W/2,y+18,lw,'#e8b866',out);diamond(W/2,y+18.5,5,'#ffe2a8')}}

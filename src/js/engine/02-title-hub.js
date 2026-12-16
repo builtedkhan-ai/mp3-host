@@ -25,7 +25,7 @@ function refreshHub(){bagDot();
   const c=CHAP[P.ch];
   if(c){const cp=P.cp&&P.cp.ch===P.ch&&P.cp.pc>0;
     $('msT').textContent=(cp?'Continue · ':'')+'Chapter '+chNum(c)+': '+c.title;
-    $('msS').textContent=P.lv>=chReq(c)?(cp?'Picks up where you left off.':(c.blurb||'')):'Needs level '+chReq(c)+'. Take work from the job board.'}
+    $('msS').textContent=chOK(c)?(cp?'Picks up where you left off.':(c.blurb||'')):chLockTxt(c)+'. Take work from the job board.'}
   else{$('msT').textContent=CHAP.length?'The end, for now':'No story loaded';$('msS').textContent='Replay chapters, take jobs, or fight in the Pit.'}
   hk('hub');
 }
@@ -34,20 +34,20 @@ const jobOpen=j=>P.ch>=(minChForPart[j._part]||0);
 const pitMinCh=p=>p.minCh!=null?p.minCh:({p1:6,p2:8,p3:20}[p.id]!=null?{p1:6,p2:8,p3:20}[p.id]:6);
 $('mStory').addEventListener('click',()=>{au.sfx('ui');
   const c=CHAP[P.ch];
-  if(c&&P.lv>=chReq(c)){startChapter(P.ch,true);return}
+  if(c&&chOK(c)){startChapter(P.ch,true);return}
   openChapters();
 });
 function openChapters(){
   let lastAct=0;
-  const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&P.lv<chReq(c));
+  const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&!chOK(c));
     const head=c.act&&c.act!==lastAct?`<div class="sec">${esc(ACTS[c.act]||('Act '+c.act))}</div>`:'';lastAct=c.act||lastAct;
-    return head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chNum(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&P.lv<chReq(c)?' · Needs level '+chReq(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
+    return p2PartHead(i)+head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chNum(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
   sheet('Chapters',(hk('chHead')||'')+(rows||'<p>No story found.</p>'),b=>{b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startChapter(+x.dataset.c,true)}));hk('chBind',b)});
 }
 $('mJobs').addEventListener('click',()=>{au.sfx('ui');
   const list=JOBS.filter(jobOpen);
-  sheet('Job board',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Odile pins work up by the door. Repeatable. The pay is what it is.</p>`+(adR()>=1.4?`<p style="color:var(--dim);margin:0 0 10px">${ADX.board}</p>`:'')+(list.map(j=>{const lock=P.lv<(j.req||1),n=P.jd[j.id]||0;const giver=j.giver&&CAST[j.giver]?CAST[j.giver].name:'';
-    return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?'Needs level '+j.req:esc(fillN(j.desc||j.blurb||''))}<br>${(j.reward&&j.reward.gold)||0} coin · ${(j.reward&&j.reward.xp)||0} XP</small></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}).join('')||'<p>Nothing on the board yet.</p>')+
+  sheet('Job board',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Odile pins work up by the door. Repeatable. The pay is what it is.</p>`+(adR()>=1.4?`<p style="color:var(--dim);margin:0 0 10px">${ADX.board}</p>`:'')+(list.map(j=>{const lock=jobLock(j),n=P.jd[j.id]||0;const giver=j.giver&&CAST[j.giver]?CAST[j.giver].name:'';
+    return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?lock:esc(fillN(j.desc||j.blurb||''))}<br>${(j.reward&&j.reward.gold)||0} coin · ${(j.reward&&j.reward.xp)||0} XP</small></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}).join('')||'<p>Nothing on the board yet.</p>')+
     (P.ch<14?'<p style="color:var(--dim);font-size:14px;font-style:italic">More work goes up as the story moves on.</p>':''),
   b=>b.querySelectorAll('[data-j]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startJob(JOBS.find(j=>j.id===x.dataset.j))})));
 });

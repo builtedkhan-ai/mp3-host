@@ -46,7 +46,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const retried=new Set();
  for(let ch=s0;ch<=s1;ch++){try{
   await p.evaluate(ch=>{const D=ASC.dbg,P=D.P,c=D.CHAP[ch];const req=c.req||1;const r2=ch>=36?Math.max(req,Math.min(100,50+Math.round((ch-35)*.8))):req;
-     if(P.lv<r2)P.lv=r2;P.pot=3;if(P.ch<ch)P.ch=ch;if(D.mode!=='hub')D.toHub();D.startChapter(ch,false)},ch);
+     if(P.lv<r2)P.lv=r2;if(ch>=100){const rn=Math.floor((ch+1-100)*.8);if((P.rn||0)<rn)P.rn=rn}P.pot=3;if(P.ch<ch)P.ch=ch;if(D.mode!=='hub')D.toHub();D.startChapter(ch,false)},ch);
   await sleep(200);
   const TM={};const t0=Date.now();let lastSig='',lastMove=Date.now(),round=0,started=false,shots={},choiceSeen=new Map(),lines=new Map();
   while(true){

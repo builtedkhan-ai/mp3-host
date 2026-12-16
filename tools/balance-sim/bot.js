@@ -19,6 +19,8 @@ function mkP(ch,gear,crew,bond,kit){
   const P={v:2,name:'Ren',lv,xp:0,tier,ch,cp:null,gold:0,sp:0,sk:{},w:shopAt(ch),a:shopAt(ch),pot:3,nas:1,nasGift:1,flags:{seenTut:1,_seenWit:1},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:1,inv:[],eq:{},mat:{},box:{},stall:null,kit:kit||'blade',adp:{r:1,n:0}};
   const sk=ASC.spells.list.filter(s=>s.tier<=tier);let sp=lv-1;let i=0;while(sp>0&&sk.length){const id=sk[i%sk.length].id;P.sk[id]=(P.sk[id]||1)+1;sp--;i++}
   for(const a of D.EAF)P.flags['af_'+a]=1;
+  /* Part Two (index 100+): Renown at the chapter's gate plus a little, spread over the four tracks */
+  if(ch>=100){P.rn=Math.floor((ch+1-100)*.8)+4;const q=Math.floor(P.rn/4);P.rb={might:q+P.rn%4,grit:q,edge:q,luck:q}}
   P.wd={crew:crew||null,bond:{}};if(crew)P.wd.bond[crew]=bond||0;
   D.P=P;let g='';
   if(gear==='avg')g=mkGear(P,Math.max(1,c.req? (battles(ch)[0]||{tier:1}).tier:1),25,3);
@@ -40,9 +42,13 @@ function botStep(B,sk){const p=B.p;let vx=0,vy=0;const live=B.live;
   if(B.zone){const d=Math.hypot(p.x-B.zone.x,p.y-B.zone.y);if(d>B.zone.r*.55){const a=Math.atan2(B.zone.y-p.y,B.zone.x-p.x);vx+=Math.cos(a)*2.5;vy+=Math.sin(a)*2.5}}
   if(B.exit&&B.open){const a=Math.atan2(B.exit.y-p.y,B.exit.x-p.x);vx+=Math.cos(a)*3;vy+=Math.sin(a)*3}
   if(B.prot){const d=Math.hypot(p.x-B.prot.x,p.y-B.prot.y);if(d>170){const a=Math.atan2(B.prot.y-p.y,B.prot.x-p.x);vx+=Math.cos(a)*1.5;vy+=Math.sin(a)*1.5}}
+  /* Part Two fight styles: go to switches, beacons, harpoon mounts, fires, dry ground; keep off shelves, rings and beams */
+  const G=D.p2Bot&&D.p2Bot();if(G){if(G.x!=null){const d=Math.hypot(G.x-p.x,G.y-p.y);if(d>22){const a=Math.atan2(G.y-p.y,G.x-p.x),w=Math.min(4.5,2+G.w);vx+=Math.cos(a)*w;vy+=Math.sin(a)*w}}
+    for(const o of G.avoid){const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<o.r+30){const a=Math.atan2(p.y-o.y,p.x-o.x);vx+=Math.cos(a)*2.5;vy+=Math.sin(a)*2.5}}
+    for(const t of G.lines){const x2=t.x+Math.cos(t.a)*t.len,y2=t.y+Math.sin(t.a)*t.len;if(segDist(p.x,p.y-10,t.x,t.y,x2,y2)<t.w/2+40){const a=t.a+1.57;const s=((p.x-t.x)*Math.cos(a)+(p.y-t.y)*Math.sin(a))>=0?1:-1;vx+=Math.cos(a)*3*s;vy+=Math.sin(a)*3*s}}}
   const k=D.keys;const th=.35,mm=Math.hypot(vx,vy)||1;k.a=vx/mm<-th;k.d=vx/mm>th;k.w=vy/mm<-th;k.s=vy/mm>th;
   D.setAtk(true);
-  if((sk.t-=1)<=0){sk.t=12;for(const s of ASC.spells.list)if(!(window.__no||[]).includes(s.id))D.useSkill(s.id);if(!(window.__no||[]).includes("kit"))D.useKit()}
+  if((sk.t-=1)<=0&&!(G&&G.quiet)){sk.t=12;for(const s of ASC.spells.list)if(!(window.__no||[]).includes(s.id))D.useSkill(s.id);if(!(window.__no||[]).includes("kit"))D.useKit()}
   if(p.hp<p.max*.42&&!(B.potCd>0)&&D.P.pot>0){const h=p.hp;D.usePotion();if(p.hp!==h||B.tonT>0)B._pots=(B._pots||0)+1}
   if(p.hp<p.max*.25&&D.P.nas>0)D.useNaswar();
   if(Math.random()<.01)B.sd=-B.sd;

@@ -148,20 +148,21 @@ function weeklyTally(){
 }
 
 /* ---- Renown: experience past the level cap ---- */
-const rnNeed=()=>need(MAXLV-1);
+/* past Renown 50 each point costs 40% more per point over 49 (Part Two pays far more XP per fight) */
+const rnNeed=()=>need(MAXLV-1)*(1+.4*Math.max(0,((P&&P.rn)||0)-49));
 const rnMul=()=>1+.005*((P&&P.rn)||0);
 /* Renown points: like a Paragon board, but just four simple tracks. One point per Renown. No tree. */
 const RNT=[{k:'might',n:'Might',d:'+1% damage',st:'dmg',v:1},{k:'grit',n:'Grit',d:'+1% max health',st:'mhp',v:1},
   {k:'edge',n:'Edge',d:'+0.2% crit chance',st:'crit',v:.2},{k:'luck',n:'Fortune',d:'+1% coin and +1% better loot',st:'gold',v:1,st2:'luck'}];
-const RNMAX=50;
+/* points per track: rnMaxT() (50 in Part One, 100 in Part Two, see 17b) */
 function rnSpent(){const b=(P&&P.rb)||{};let n=0;for(const t of RNT)n+=b[t.k]||0;return n}
 function rnFree(){return Math.max(0,((P&&P.rn)||0)-rnSpent())}
 function rnApply(o){const b=P&&P.rb;if(!b)return;for(const t of RNT){const v=(b[t.k]||0)*t.v;if(!v)continue;o[t.st]=(o[t.st]||0)+v;if(t.st2)o[t.st2]=(o[t.st2]||0)+v}}
 function rnHtml(){if(!P||(P.lv<MAXLV&&!P.rn))return '';const b=P.rb||{},f=rnFree(),pc=Math.min(100,P.lv>=MAXLV?P.xp/rnNeed()*100:0);
   return `<div class="sec">Renown ${P.rn||0} · ${f} point${f===1?'':'s'} to spend</div><p style="color:var(--dim);font-size:14px;margin:-4px 0 6px">${esc(DT.rnNote)}</p>`+
   `<div style="height:6px;border-radius:3px;background:#0006;margin:0 0 8px;overflow:hidden"><div style="height:100%;width:${pc}%;background:linear-gradient(90deg,#c9a25a,#ffe7a0)"></div></div>`+
-  RNT.map(t=>{const n=b[t.k]||0;return `<div class="card"><div class="tx"><b>${t.n} <span class="tagp">${n}/${RNMAX}</span></b><small>${t.d} per point${n?' · now '+(+(n*t.v).toFixed(1))+(t.st==='crit'?'%':'%'):''}</small></div>${n<RNMAX?`<button class="btn p" data-rn="${t.k}" ${f<1?'disabled':''}>+1</button>`:''}</div>`}).join('')}
-function rnBind(b,re){b.querySelectorAll('[data-rn]').forEach(x=>x.addEventListener('click',()=>{if(rnFree()<1)return;P.rb=P.rb||{};const k=x.dataset.rn;if((P.rb[k]||0)>=RNMAX)return;P.rb[k]=(P.rb[k]||0)+1;gearDirty();au.sfx('select');save();refreshHub();re()}))}
+  RNT.map(t=>{const n=b[t.k]||0;return `<div class="card"><div class="tx"><b>${t.n} <span class="tagp">${n}/${rnMaxT()}</span></b><small>${t.d} per point${n?' · now '+(+(n*t.v).toFixed(1))+(t.st==='crit'?'%':'%'):''}</small></div>${n<rnMaxT()?`<button class="btn p" data-rn="${t.k}" ${f<1?'disabled':''}>+1</button>`:''}</div>`}).join('')}
+function rnBind(b,re){b.querySelectorAll('[data-rn]').forEach(x=>x.addEventListener('click',()=>{if(rnFree()<1)return;P.rb=P.rb||{};const k=x.dataset.rn;if((P.rb[k]||0)>=rnMaxT())return;P.rb[k]=(P.rb[k]||0)+1;gearDirty();au.sfx('select');save();refreshHub();re()}))}
 $('mDepth').addEventListener('click',()=>{au.sfx('ui');openDepths()});
 $('mBty').addEventListener('click',()=>{au.sfx('ui');openBounties()});
 

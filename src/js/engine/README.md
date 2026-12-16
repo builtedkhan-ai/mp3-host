@@ -29,6 +29,18 @@ runs between 09 and 10). Keep the old order: code near the top runs first.
 | `15-sprites-bodies-portraits.js` | character sprites, ally/cast/boss bodies, portraits and phone memory, Ren's body, `drawPlayer` |
 | `16-hub-title-draw-depths.js` | `drawHub`, `drawTitle`, text tables `STX`/`FG`/`DT`, the Depths |
 | `17-elites-bounties-tally-renown.js` | champion powers (`EAF`, `affTag`), hazards, Uber bosses, Bounties, Open Tally, Renown |
+| `17b-part2.js` | Part Two (chapters 101-200): Renown gates (`chRn`, `chOK`, `chLockTxt`, `jobP2`, `jobLock`, `rnMaxT`), the Part Two card, Story Gifts (`GIFT`, `giftOn`, `p2Gift`), nine new enemy types and their AI, fight styles (battle key `style`, `p2Start`, `p2Tick`, `P2_STYLE_KEYS`), bot goals `p2Bot`, debug `p2Dbg` |
 | `18-trailer-loop.js` | trailer, the main loop, and the `ASC.dbg` / exports at the very end (closes the wrapper) |
 
 Quick find: `grep -n "function hitEnemy" src/js/engine/*.js`.
+
+### Part Two (`17b-part2.js`) works by wrapping
+
+To keep other parts untouched, `17b` re-assigns some functions with a wrapper that calls the old one:
+`startChapter`, `startBattle`, `updateBattle`, `spawn`, `spawnAtEdge`, `spawnGroup`, `hitEnemy`, `hurt`, `hurtT`,
+`kill`, `win`, `showResult`, `helperAI`, `useSkill`, `useKit`, `rnHtml`, `rnBind`, `hazDraw`, `guDraw`, `drawStreak`.
+This only works for `function` names (not `const`), and only for calls made by name at run time.
+If you change one of those functions, keep its name and arguments. The small hook lines in other parts:
+`01` (`ACTS`), `02` (chapter/job lock text, part headers), `09` (`{"gift":...}` step), `14` (`p2Ents`, `e.p2d`, `p2DrawLit`),
+`17` (`rnNeed` past 50, `rnMaxT()`), `18` (`Object.assign(ASC.dbg,p2Dbg())`).
+Test a style from the console: `ASC.dbg.p2fight({style:'cold',tier:60})`.

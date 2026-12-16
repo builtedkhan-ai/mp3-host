@@ -182,11 +182,14 @@ function html(s){const{P,C,done,mid,next,act}=s;let out='';
     for(let i=first;i<done;i++){const c=C[i],t=CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
       out+=`<li class="rcCh${i===done-1?' rcNew':''}"><div class="rcCt"><b>Chapter ${chNum(c)}</b>${esc(fill(c.title))}</div><p>${esc(fill(t||c.blurb||''))}</p>${nb?`<div class="rcNb">${esc(fill(nb))}</div>`:''}</li>`}
     out+='</ol>'}
-  if(next){out+=`<div class="rcSec">${mid?'You stopped in the middle of':'Up next'}</div><div class="rcNext"><div class="rcCt"><b>Chapter ${chNum(next)}</b>${esc(fill(next.title))}</div><p>${esc(fill(mid?'Pick it up from where you left off.':(next.blurb||'')))}</p></div>`}
+  if(next&&!mid&&chNum(next)===101)out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 101, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;
+  else if(next){out+=`<div class="rcSec">${mid?'You stopped in the middle of':'Up next'}</div><div class="rcNext"><div class="rcCt"><b>Chapter ${chNum(next)}</b>${esc(fill(next.title))}</div><p>${esc(fill(mid?'Pick it up from where you left off.':(next.blurb||'')))}</p></div>`}
+  else if(C.length>100)out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is done</div><p>Part Three is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   else out+='<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part One</b>is done</div><p>Part Two is on its way. Replay chapters, take jobs, or fight in the Pit.</p></div>';
   return out}
-function head(s){const ap=actParts(s.act),n=s.next?chNum(s.next):s.C.length;
-  return `<div class="rcStamp">The story so far</div><div class="rcA">Act</div><div class="rcN">${esc(ap.num)}</div><div class="rcRule"><i></i></div><div class="rcName">${esc(ap.name)}</div><div class="rcSub">Part One · ${s.next?'Chapter '+n+' of '+s.C.length:'All '+s.C.length+' chapters done'}</div>`}
+/* parts are 100 chapters each: Part One is 1-100, Part Two is 101-200 */
+function head(s){const ap=actParts(s.act),n=s.next?chNum(s.next):s.C.length,two=n>100,tot=two?s.C.length:Math.min(100,s.C.length),k=n;
+  return `<div class="rcStamp">The story so far</div><div class="rcA">Act</div><div class="rcN">${esc(ap.num)}</div><div class="rcRule"><i></i></div><div class="rcName">${esc(ap.name)}</div><div class="rcSub">${two?'Part Two':'Part One'} · ${s.next?'Chapter '+k+' of '+tot:'All '+tot+' chapters done'}</div>`}
 
 /* show(go, opts): go runs when the player taps Carry on. Returns false if there is nothing to show. */
 function show(go,opts){opts=opts||{};const s=state();if(!s||(!s.done&&!s.mid&&!opts.any))return false;

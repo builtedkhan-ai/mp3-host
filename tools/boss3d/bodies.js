@@ -2401,6 +2401,626 @@ DEF.a19_outpost = {
 // (spacer)
 
 // ===== PART TWO bodies, group B (acts XX-XXIII, enemies rooteel, frostthing, unlit). Only the group B job edits between these lines. =====
+/* ---- group B shared bits (names start gb so they never clash with groups A and C) ---- */
+const gbM = {
+  snow: (s = 401) => m('#eef3f8', { kind: 'stone', rough: 0.95, seed: s }),
+  ice: () => m('#9fd6ee', { rough: 0.06, metal: 0.15, op: 0.74, glow: '#3a9ccc', gi: 0.45 }),
+  bark: (c = '#4a3828', s = 402) => m(c, { kind: 'wood', rough: 0.85, seed: s }),
+  root: () => m('#d8f89a', { glow: '#9ee05a', gi: 1.7, rough: 0.4 }),
+};
+/* turn an object so its +y (aim 'y') or +z (aim 'z') points along dir */
+function gbAim(o, dir, ax = 'y') { o.quaternion.setFromUnitVectors(ax === 'y' ? V3(0, 1, 0) : V3(0, 0, 1), V3(...dir).normalize()); return o; }
+/* a straight tapered bone from a to b (r0 at a, r1 at b) */
+function gbBone(g, a, b, r0, r1, mat, seg = 7) {
+  const A = a.isVector3 ? a.clone() : V3(...a), Bv = b.isVector3 ? b.clone() : V3(...b), d = Bv.clone().sub(A), L = Math.max(0.001, d.length());
+  const o = add(g, G.cyl(r1, r0, L, seg), mat); o.position.copy(A).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()); return o;
+}
+/* a point given in the local space of o, written in the space of r (o is somewhere below r) */
+function gbIn(r, o, p) { r.updateMatrixWorld(true); return r.worldToLocal(o.localToWorld(V3(...p))); }
+const gbA = v => [v.x, v.y, v.z];
+/* a braided root: n strands twisted round a curve, a glowing core between them */
+function gbBraid(g, pts, rad, taper, bark, core, n = 3, turns = 7, sw = 0.8, cw = 0.75) {
+  const cu = curve(pts), N = 40, fr = cu.computeFrenetFrames(N, false);
+  for (let s = 0; s < n; s++) { const q = []; for (let i = 0; i <= N; i++) { const t = i / N, c = cu.getPointAt(t), ph = t * turns * TAU + s * TAU / n, k = rad * taper(t);
+    q.push([c.x + (fr.normals[i].x * Math.cos(ph) + fr.binormals[i].x * Math.sin(ph)) * k, c.y + (fr.normals[i].y * Math.cos(ph) + fr.binormals[i].y * Math.sin(ph)) * k, c.z + (fr.normals[i].z * Math.cos(ph) + fr.binormals[i].z * Math.sin(ph)) * k]); }
+    add(g, G.tube(q, 1, 60, 6, t => rad * sw * taper(t)), bark); }
+  if (core) add(g, G.tube(pts, 1, 40, 8, t => rad * cw * taper(t)), core);
+  return cu;
+}
+
+/* ================= Act XX · Kell ================= */
+/* The Ice Wyrm: a blue-grey wyrm swimming through snow, humps breaking the drift, a shovel-snouted eyeless head lined with cold pits */
+DEF.a20_icewyrm = {
+  h: 118, R: 2.4, cy: 1.05,
+  build(r) {
+    const hide = m('#4e6c88', { kind: 'scale', rough: 0.45, metal: 0.15, seed: 410 }), belly = m('#dfe9ee', { kind: 'flesh', rough: 0.6, seed: 411 }),
+      ice = gbM.ice(), snow = gbM.snow(), pit = glowM('#a8f6ff'), tooth = m('#eefcff', { rough: 0.15, glow: '#bfefff', gi: 0.5 });
+    const g = grp(r, [0, 0, 0.3]);
+    [[-1.75, 0.6], [-1.0, 0.8], [-0.22, 0.95]].forEach(([z, s], i) => {
+      add(g, lump(G.sph(0.5, 20, 10), 0.08, 3, 412 + i), snow, [0, -0.06, z], [0, i, 0], [s * 1.15, s * 0.42, s * 0.95]);
+      for (let j = 0; j < 6; j++) add(g, lump(G.dod(0.07 + (j % 3) * 0.04), 0.02, 6, 420 + i * 6 + j), snow, [Math.cos(j * 1.1 + i) * 0.55 * s, 0.01, z + Math.sin(j * 1.1 + i) * 0.42 * s], [j, i, 0]);
+    });
+    const body = grp(g), head = grp(g), skull = grp(head);
+    add(skull, lump(G.sph(0.25, 20, 14), 0.025, 4, 430), hide, [0, 0.06, -0.02], [0, 0, 0], [1.05, 0.66, 1.2]);
+    add(skull, lump(G.cone(0.21, 0.72, 12, 1), 0.02, 5, 431), hide, [0, 0.03, 0.38], [PI / 2, 0, 0], [1.15, 1, 0.5]);
+    add(skull, G.cone(0.05, 0.3, 5), ice, [0, 0.1, 0.62], [1.1, 0, 0]);
+    [-1, 1].forEach(sd => { for (let i = 0; i < 4; i++) add(skull, G.sph(0.028, 6, 5), pit, [sd * (0.19 - i * 0.035), 0.07, 0.1 + i * 0.12]);
+      add(skull, G.tube([[sd * 0.12, 0.12, -0.08], [sd * 0.3, 0.24, -0.38], [sd * 0.36, 0.42, -0.72]], 0.045, 12, 6, f => 1 - f * 0.85), ice); });
+    for (let i = 0; i < 7; i++) { const a = (i - 3) / 3; add(skull, G.cone(0.04, 0.42 - Math.abs(a) * 0.14, 5), ice, [a * 0.17, 0.2, -0.18], [-1.0 + Math.abs(a) * 0.25, 0, -a * 0.5]); }
+    for (let i = 0; i < 6; i++) [-1, 1].forEach(sd => add(skull, G.cone(0.02, 0.12, 4), tooth, [sd * (0.17 - i * 0.026), -0.06, 0.12 + i * 0.085], [PI, 0, 0]));
+    const jaw = grp(head, [0, -0.06, -0.02]);
+    add(jaw, lump(G.cone(0.17, 0.66, 10, 1), 0.015, 5, 432), hide, [0, -0.03, 0.34], [PI / 2, 0, 0], [1.1, 1, 0.38]);
+    add(jaw, G.cone(0.12, 0.5, 10, 1), belly, [0, -0.07, 0.3], [PI / 2, 0, 0], [1.1, 1, 0.25]);
+    for (let i = 0; i < 6; i++) [-1, 1].forEach(sd => add(jaw, G.cone(0.018, 0.1, 4), tooth, [sd * (0.15 - i * 0.024), 0.03, 0.1 + i * 0.08]));
+    const breath = halo(head, [0, -0.05, 0.85], 1.2, '#9ff0ff', 0);
+    return { g, body, head, jaw, breath, hide, belly, ice, snow };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, sp = an === 'run' ? 2 : 1, w = o => Math.sin((p * sp + o) * TAU), run = an === 'run';
+    let hx = w(0) * 0.12, hy = 1.42 + w(0.25) * 0.05, hz = 0.38, jaw = 0.12 + Math.max(0, w(0.1)) * 0.08, dir = [0, -0.2, 1];
+    if (run) { hx = w(0) * 0.08; hy = 1.2 + w(0.25) * 0.06; hz = 0.6; dir = [0, -0.1, 1]; }
+    if (an === 'swing') { if (k < 0) { hy = 1.45 - k * 0.7; hz = 0.35 + k * 0.6; jaw = -k * 1.1; dir = [0, 0.4, 1]; } else { hy = 1.87 - k * 1.05; hz = -0.01 + k * 0.95; jaw = Math.max(0.05, 0.66 - k * 0.6); dir = [0, -0.9, 1]; } hx = 0; }
+    if (an === 'cast') { hy = 1.55 + p * 0.45; hz = 0.3 - p * 0.1; jaw = p * 0.85; dir = [0, 0.15 + p * 0.5, 1]; hx = 0; }
+    rebuild(s.body, b => {
+      const arc = (z0, z1, h, r0, r1, ph, n) => { const pts = []; for (let j = 0; j <= 10; j++) { const f = j / 10; pts.push([Math.sin(f * PI * 2 + ph) * 0.07, -0.18 + Math.sin(f * PI) * (h + 0.18), z0 + (z1 - z0) * f]); }
+        add(b, G.tube(pts, 1, 32, 10, f => lerp(r0, r1, f)), s.hide); add(b, G.tube(pts.map(q => [q[0], q[1] - 0.08, q[2]]), 1, 32, 8, f => lerp(r0, r1, f) * 0.8), s.belly);
+        const cu = curve(pts); for (let i = 1; i < n; i++) { const t = i / n, q = cu.getPointAt(t), rr = lerp(r0, r1, t); add(b, G.cone(0.05, 0.26 * Math.sin(t * PI) + 0.06, 5), s.ice, [q.x, q.y + rr + 0.07, q.z], [-0.45, 0, 0]); } };
+      arc(-1.72, -1.06, 0.4 + (run ? w(0) * 0.2 : w(0) * 0.04), 0.12, 0.16, p * TAU, 5);
+      arc(-0.96, -0.3, 0.56 + (run ? w(0.3) * 0.22 : w(0.2) * 0.05), 0.17, 0.21, p * TAU + 1, 6);
+      const tw = run ? w(0.5) * 0.25 : w(0.5) * 0.12, tail = [[0, -0.15, -1.8], [0, 0.15, -1.98], [tw, 0.45, -2.12]];
+      add(b, G.tube(tail, 1, 16, 8, f => 0.11 - f * 0.07), s.hide);
+      for (let i = 0; i < 5; i++) { const a = (i - 2) * 0.35; add(b, G.cone(0.05, 0.4 - Math.abs(i - 2) * 0.08, 4), s.ice, [tw + Math.sin(a) * 0.15, 0.62 + Math.cos(a) * 0.12, -2.14], [-0.5, 0, -a]); }
+      const nk = [[0, -0.2, -0.24], [0, 0.35, -0.16], [hx * 0.5, lerp(0.35, hy, 0.65), lerp(-0.16, hz, 0.4)], [hx, hy, hz - 0.15]];
+      add(b, G.tube(nk, 1, 32, 12, f => 0.24 - f * 0.08), s.hide); add(b, G.tube(nk.map(q => [q[0], q[1], q[2] + 0.07]), 1, 32, 8, f => 0.2 - f * 0.07), s.belly);
+      const cu = curve(nk); for (let i = 1; i < 7; i++) { const t = i / 7, q = cu.getPointAt(t), tg = cu.getTangentAt(t); const o = add(b, G.cone(0.05, 0.28 - t * 0.12, 5), s.ice, [q.x, q.y, q.z]); gbAim(o, [0, tg.z * 0.8, -tg.y - 0.4]); o.translateY(0.25 - t * 0.06); }
+      if (run || an === 'swing' && k > 0.6) for (let i = 0; i < 10; i++) { const q = (i / 10 + p * 2) % 1, z = [-1.72, -0.96, -0.3][i % 3]; add(b, G.sph(0.045 + (i % 3) * 0.02, 6, 5), s.snow, [Math.sin(i * 2.3) * (0.3 + q * 0.4), 0.1 + Math.sin(q * PI) * 0.45, z - q * 0.4]); }
+    });
+    s.head.position.set(hx, hy, hz); gbAim(s.head, dir, 'z'); s.jaw.rotation.x = jaw;
+    s.breath.material.opacity = an === 'cast' ? 0.25 + p * 0.55 : 0; s.breath.scale.setScalar(an === 'cast' ? 0.6 + p * 1.4 : 1);
+  }
+};
+
+/* The Tithe-Post Guardian: a fluted white pillar with a rook-helm, cold tally marks cut in it, stone arms held on by blue light, hopping on its snowy plinth */
+DEF.a20_postguard = {
+  h: 126, R: 2.3, cy: 1.35,
+  build(r) {
+    const st = m('#c9c4bb', { kind: 'stone', rough: 0.85, seed: 440 }), st2 = m('#8c8884', { kind: 'stone', rough: 0.9, seed: 441 }), snow = gbM.snow(442), ice = gbM.ice(), iron = M.dark(),
+      rune = m('#c8f4ff', { glow: '#6fd4ff', gi: 2.4 }), joint = glowM('#9fe8ff');
+    const body = grp(r);
+    add(body, lump(G.box(1.0, 0.36, 0.9, 3), 0.02, 3, 443), st2, [0, 0.18, 0]);
+    add(body, lump(G.box(1.08, 0.1, 0.98, 4), 0.03, 4, 444), snow, [0, 0.38, 0]);
+    [-1, 1].forEach(sd => { add(body, G.box(1.03, 0.06, 0.05), iron, [0, 0.12, sd * 0.46]); add(body, G.box(0.05, 0.06, 0.93), iron, [sd * 0.51, 0.12, 0]); });
+    for (let i = 0; i < 9; i++) add(body, G.cone(0.025, 0.1 + (i % 3) * 0.06, 5), ice, [-0.44 + i * 0.11, 0.3 - (0.05 + (i % 3) * 0.03), 0.47], [PI, 0, 0]);
+    const torso = grp(body, [0, 0.43, 0]);
+    add(torso, G.cyl(0.3, 0.34, 1.12, 24), st, [0, 0.56, 0]);
+    add(torso, G.tor(0.35, 0.05, 6, 24), st2, [0, 0.04, 0], [PI / 2, 0, 0]); add(torso, G.tor(0.31, 0.04, 6, 24), st2, [0, 1.08, 0], [PI / 2, 0, 0]);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; if (Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < 0.55) continue; add(torso, G.box(0.04, 0.98, 0.03), st2, [Math.sin(a) * 0.32, 0.56, Math.cos(a) * 0.32], [0, a, 0]); }
+    for (let row = 0; row < 3; row++) for (let gI = 0; gI < 2; gI++) { const y = 0.3 + row * 0.25, x0 = -0.15 + gI * 0.17;
+      for (let i = 0; i < 4; i++) { const x = x0 + i * 0.03; add(torso, G.box(0.012, 0.14, 0.02), rune, [x, y, Math.sqrt(0.105 - x * x)]); }
+      add(torso, G.box(0.15, 0.014, 0.02), rune, [x0 + 0.045, y, Math.sqrt(0.105 - (x0 + 0.045) ** 2) + 0.01], [0, 0, 0.6]); }
+    const sp = []; for (let i = 0; i <= 14; i++) { const a = i * 0.75 + 1.8; sp.push([Math.sin(a) * 0.36, 0.15 + i * 0.06, Math.cos(a) * 0.36]); } chain(torso, sp, 0.07, iron);
+    add(torso, lump(G.box(1.02, 0.17, 0.62, 2), 0.015, 4, 445), st, [0, 1.18, 0]);
+    [-1, 1].forEach(sd => { add(torso, G.tor(0.1, 0.045, 8, 16), st, [sd * 0.5, 1.12, 0.2], [0, 0, 0]); add(torso, G.tor(0.1, 0.045, 8, 16), st, [sd * 0.5, 1.12, -0.2], [0, 0, 0]); });
+    add(torso, lump(G.box(1.12, 0.08, 0.7, 2), 0.01, 4, 446), st2, [0, 1.3, 0]); add(torso, lump(G.box(1.1, 0.06, 0.66, 3), 0.025, 4, 447), snow, [0, 1.36, 0]);
+    [-1, 1].forEach(sd => { for (let i = 0; i < 3; i++) add(torso, lump(G.box(0.42 - i * 0.06, 0.08, 0.5 - i * 0.04, 2), 0.012, 4, 448 + sd * 3 + i), i % 2 ? st2 : st, [sd * (0.56 + i * 0.07), 1.42 - i * 0.1, 0], [0, 0, -sd * (0.25 + i * 0.2)]); });
+    add(torso, lump(G.box(0.86, 1.05, 0.08, 4), 0.03, 3, 449), st2, [0, 0.82, -0.36], [-0.1, 0, 0]); for (let i = 0; i < 5; i++) add(torso, lump(G.box(0.16, 0.22 + (i % 2) * 0.12, 0.07, 2), 0.02, 4, 480 + i), st2, [-0.34 + i * 0.17, 0.2 - (i % 2) * 0.06, -0.42], [-0.12, 0, 0]);
+    const head = grp(torso, [0, 1.4, 0.02]);
+    add(head, lump(G.tor(0.24, 0.07, 8, 16), 0.015, 4, 459), st2, [0, 0.03, 0], [PI / 2, 0, 0]);
+    add(head, G.cyl(0.23, 0.26, 0.46, 16), st, [0, 0.25, 0]); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + 0.26; add(head, G.box(0.14, 0.13, 0.09), st, [Math.sin(a) * 0.21, 0.54, Math.cos(a) * 0.21], [0, a, 0]); }
+    add(head, G.box(0.04, 0.3, 0.42), st2, [0, 0.66, -0.04]);
+    add(head, G.box(0.34, 0.045, 0.06), rune, [0, 0.3, 0.235]); add(head, G.box(0.045, 0.16, 0.06), rune, [0, 0.21, 0.245]);
+    const eyeH = halo(head, [0, 0.3, 0.33], 0.8, '#8fe0ff', 0.55);
+    const arms = [-1, 1].map(sd => {
+      const sh = grp(torso, [sd * 0.66, 1.18, 0]), el = grp(sh, [0, -0.62, 0]), hand = grp(el, [0, -0.56, 0]);
+      add(sh, lump(G.box(0.2, 0.42, 0.22, 2), 0.02, 4, 450 + sd), st, [0, -0.29, 0]); add(sh, G.sph(0.06, 8, 6), joint, [0, -0.56, 0]);
+      add(el, lump(G.box(0.19, 0.38, 0.21, 2), 0.02, 4, 452 + sd), st, [0, -0.24, 0]); add(el, G.sph(0.055, 8, 6), joint, [0, -0.49, 0]);
+      add(hand, lump(G.box(0.17, 0.17, 0.19, 2), 0.02, 5, 454 + sd), st2, [0, -0.04, 0]);
+      if (sd > 0) { const sw = grp(hand, [0, -0.05, 0.05]); add(sw, G.cyl(0.035, 0.035, 0.26, 8), iron, [0, 0.05, 0]); add(sw, G.sph(0.06, 8, 6), st2, [0, 0.2, 0]); add(sw, G.box(0.08, 0.07, 0.5), st2, [0, -0.1, 0]);
+        add(sw, lump(G.box(0.06, 1.35, 0.19, 6), 0.012, 6, 456), st, [0, -0.8, 0]); add(sw, G.cone(0.095, 0.2, 4), st, [0, -1.57, 0], [PI, PI / 4, 0], [0.4, 1, 1]); add(sw, G.box(0.07, 1.1, 0.018), rune, [0, -0.75, 0]); }
+      else { const sl = grp(hand, [-0.12, -0.12, 0.08]); add(sl, lump(G.box(0.09, 0.92, 0.62, 3), 0.015, 5, 457), st2, [0, 0, 0]); add(sl, lump(G.box(0.1, 0.05, 0.6, 3), 0.02, 5, 458), snow, [0, 0.47, 0]);
+        for (let i = 0; i < 5; i++) add(sl, G.box(0.02, 0.2, 0.025), rune, [-0.05, 0.1, -0.12 + i * 0.06]); add(sl, G.box(0.02, 0.025, 0.3), rune, [-0.055, 0.1, 0], [0.6, 0, 0]); add(sl, G.tor(0.12, 0.02, 6, 16), rune, [-0.05, -0.22, 0], [0, PI / 2, 0]); }
+      return { sh, el, hand, sd };
+    });
+    const shards = []; for (let i = 0; i < 9; i++) shards.push(add(r, lump(G.dod(0.06 + (i % 3) * 0.03), 0.01, 6, 460 + i), i % 3 ? st : ice));
+    const glow = halo(torso, [0, 0.5, 0.4], 1.4, '#7fd8ff', 0.2);
+    return { body, torso, head, arms, shards, glow, eyeH, puffs: [0, 1, 2, 3, 4, 5].map(i => add(r, lump(G.sph(0.09, 8, 6), 0.02, 4, 470 + i), snow)) };
+  },
+  pose(s, an, p) {
+    const [L, Rr] = s.arms; let y = 0, tilt = 0, tw = 0, puff = 0;
+    s.arms.forEach(a => { a.sh.rotation.set(0, 0, a.sd * 0.12); a.el.rotation.set(0, 0, 0); a.hand.rotation.set(0, 0, 0); });
+    Rr.sh.rotation.x = -0.25; Rr.el.rotation.x = -1.15; L.sh.rotation.x = -0.35; L.el.rotation.x = -0.95; L.hand.rotation.y = 0.2;
+    if (an === 'stance') { y = wave(p) * 0.015; Rr.sh.rotation.x += wave(p) * 0.04; L.sh.rotation.x -= wave(p) * 0.04; }
+    if (an === 'run') { const h = Math.abs(wave(p, 2)); y = h * 0.26; tilt = 0.1 + (1 - h) * 0.06; Rr.sh.rotation.x = -0.1 - h * 0.25; L.sh.rotation.x = -0.45 - h * 0.15; puff = 1 - h; }
+    if (an === 'swing') { const k = strike(p), up = k < 0 ? -k / 0.6 : Math.max(0, 1 - k * 0.9);
+      Rr.sh.rotation.x = -2.7 * up + (k > 0 ? 0.25 : 0); Rr.el.rotation.x = -0.35 - (k > 0 ? 0 : 0.3); Rr.sh.rotation.z = 0.12 - up * 0.2;
+      tw = k * 0.3; tilt = Math.max(0, k) * 0.2 - up * 0.08; y = Math.max(0, -k) * 0.06; puff = k > 0.9 ? 1 : 0; L.sh.rotation.x = -0.2; }
+    if (an === 'cast') { L.sh.rotation.x = -0.35 - p * 1.4; L.el.rotation.x = -0.5 - p * 0.6; L.sh.rotation.z = -0.12 - p * 0.2; Rr.sh.rotation.x = -0.1; Rr.el.rotation.x = -0.6; tilt = -p * 0.1; y = p * 0.12; }
+    s.body.position.y = y; s.body.rotation.x = tilt; s.torso.rotation.y = tw;
+    s.glow.material.opacity = an === 'cast' ? 0.15 + p * 0.6 : 0.07 + (an === 'stance' ? wave(p) * 0.03 : 0); s.glow.scale.setScalar(an === 'cast' ? 1.4 + p * 1.2 : 1.4);
+    s.shards.forEach((o, i) => { const on = an === 'cast', a = i / 9 * TAU + p * 2.5, rr = 0.75 + (i % 3) * 0.15; o.visible = on; o.position.set(Math.cos(a) * rr, 0.3 + (i % 4) * 0.35 + p * 0.5, Math.sin(a) * rr); o.rotation.set(i + p * 4, i * 2, 0); });
+    s.puffs.forEach((o, i) => { const a = i / 6 * TAU; o.visible = puff > 0.55; o.position.set(Math.cos(a) * (0.55 + puff * 0.3), 0.04, Math.sin(a) * (0.5 + puff * 0.3)); o.scale.set(0.8 + puff, 0.45, 0.8 + puff); });
+  }
+};
+
+/* ================= Act XXI · Hush ================= */
+/* The Unlit matriarch: a long, starved, eyeless thing on spider-high elbows; huge ear-fans for hunting by sound, a mouth that opens sideways */
+DEF.a21_stalker = {
+  h: 124, R: 2.4, cy: 1.15,
+  build(r) {
+    const skin = m('#2c2734', { kind: 'flesh', rough: 0.4, metal: 0.25, seed: 460 }), bone = m('#cfc6d6', { rough: 0.45 }), memb = m('#5a3a78', { op: 0.85, side: 1, rough: 0.5, glow: '#4a2070', gi: 0.7 }),
+      vio = glowM('#d8c0ff'), mouthG = glowM('#a070ff'), s_rib = m('#7a6e88', { rough: 0.5 });
+    const body = grp(r, [0, 1.25, 0]);
+    add(body, lump(G.cap(0.21, 0.85, 12), 0.03, 4, 461), skin, [0, -0.15, -0.45], [PI / 2 - 0.33, 0, 0], [1.05, 1, 0.82]);
+    for (let i = 0; i < 6; i++) { const f = i / 5; add(body, G.tor(0.215 - f * 0.03, 0.014, 6, 18), s_rib, [0, lerp(0.0, -0.28, f), lerp(-0.05, -0.8, f)], [-0.33, 0, 0], [1.05, 1, 1]); }
+    [-1, 1].forEach(sd => add(body, lump(G.sph(0.2, 14, 10), 0.03, 4, 466 + sd), skin, [sd * 0.17, 0.08, 0.02], [0, 0, 0], [0.9, 0.8, 1.3]));
+    add(body, lump(G.sph(0.24, 14, 10), 0.03, 4, 468), skin, [0, -0.06, 0.12], [0, 0, 0], [1, 1, 0.9]);
+    add(body, lump(G.sph(0.26, 14, 10), 0.03, 4, 462), skin, [0, -0.33, -0.95], [0, 0, 0], [1, 0.9, 1.1]);
+    for (let i = 0; i < 11; i++) { const f = i / 10; add(body, G.cone(0.035, 0.26 + Math.sin(f * PI) * 0.34, 5), bone, [0, lerp(0.26, -0.06, f), lerp(0.05, -1.05, f)], [-0.8, 0, 0]); }
+    const neckG = grp(body, [0, 0.04, 0.15]);
+    add(neckG, G.tube([[0, 0, 0], [0, 0.0, 0.3], [0, -0.12, 0.55]], 0.09, 12, 8, f => 1 - f * 0.3), skin);
+    const head = grp(neckG, [0, -0.14, 0.6]);
+    head.scale.setScalar(1.3); add(head, lump(G.sph(0.19, 18, 12), 0.015, 5, 463), skin, [0, 0.03, 0.12], [0.15, 0, 0], [0.72, 0.8, 1.7]);
+    add(head, G.sph(0.035, 8, 6), mouthG, [0, -0.04, 0.32]); const mh = halo(head, [0, -0.04, 0.36], 0.7, '#9a60ff', 0.25);
+    const flaps = [-1, 1].map(sd => { const f = grp(head, [sd * 0.04, -0.06, 0.12]); add(f, lump(G.sph(0.12, 12, 8), 0.01, 6, 464 + sd), skin, [sd * 0.03, 0, 0.13], [0, 0, 0], [0.4, 0.65, 1.4]);
+      for (let i = 0; i < 6; i++) add(f, G.cone(0.008, 0.07, 4), bone, [-sd * 0.0, -0.02 + (i % 2) * 0.03, 0.04 + i * 0.045], [0, 0, sd * PI / 2]); return f; });
+    const ears = [-1, 1].map(sd => { const e = grp(head, [sd * 0.11, 0.08, 0.0]), fan = grp(e, [0, 0, 0], [0, -PI / 2, 0]), pts = [[0, 0]];
+      for (let i = 0; i <= 10; i++) { const a = -0.3 + i * 0.25, rr = i % 2 ? 0.42 : 0.52; pts.push([-Math.sin(a) * rr, Math.cos(a) * rr]); }
+      add(fan, G.ext(pts, 0.008, 0), memb); for (let i = 0; i <= 10; i += 2) { const a = -0.3 + i * 0.25; add(fan, G.tube([[0, 0, 0], [-Math.sin(a) * 0.3, Math.cos(a) * 0.3, 0.01], [-Math.sin(a) * 0.53, Math.cos(a) * 0.53, 0]], 0.012, 8, 4, f => 1 - f * 0.7), bone); }
+      add(fan, G.tube([[0, 0, 0.012], [-0.15, 0.25, 0.012], [-0.42, 0.3, 0.012]], 0.006, 10, 4), vio); e.rotation.z = -sd * 0.35; e.rotation.y = sd * 0.25; return e; });
+    const legs = grp(r), rings = [0, 1, 2].map(i => add(r, G.tor(0.3, 0.018, 6, 32), glowM('#b890ff', 0.5)));
+    return { body, neckG, head, flaps, ears, legs, rings, mh, skin, bone, vio };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, up = k < 0 ? -k / 0.6 : Math.max(0, 1 - k * 0.8);
+    let y = 1.25, pitch = 0, neck = 0.1, turn = 0, mouth = 0.05, ear = 0; const feet = [];
+    const fr = (sd, z, lift) => [sd * 0.62, lift, 0.78 + z], hi = (sd, z, lift) => [sd * 0.52, lift, -1.05 + z];
+    if (an === 'stance') { y += wave(p) * 0.03; turn = wave(p) * 0.35; neck = 0.1 + wave(p, 1, 0.25) * 0.08; ear = Math.max(0, wave(p, 2)) * 0.25;
+      feet.push(fr(-1, 0, 0), fr(1, 0, 0), hi(-1, 0, 0), hi(1, 0, 0)); }
+    if (an === 'run') { const a = wave(p), b = wave(p, 1, 0.5), la = Math.max(0, wave(p, 1, 0.25)), lb = Math.max(0, wave(p, 1, 0.75));
+      y += la * 0.12 - 0.05; pitch = 0.1 + a * 0.08; neck = 0.25; ear = -0.3;
+      feet.push(fr(-1, a * 0.45, la * 0.35), fr(1, a * 0.45 + 0.08, la * 0.35), hi(-1, b * 0.4, lb * 0.3), hi(1, b * 0.4 - 0.08, lb * 0.3)); }
+    if (an === 'swing') { pitch = -0.55 * up + Math.max(0, k) * 0.25; y += up * 0.35; neck = -0.2 * up + 0.2; mouth = up * 0.6;
+      const t = Math.max(0, k) / 1.3, fy = lerp(1.6, 0.05, t), fz = lerp(0.55, 1.45, t) - up * 0.1;
+      feet.push([-0.5, k < 0 ? 0.3 + up * 1.2 : fy, k < 0 ? 0.6 : fz], [0.5, k < 0 ? 0.3 + up * 1.35 : fy + 0.08, k < 0 ? 0.55 : fz - 0.05], hi(-1, 0.25 * up, 0), hi(1, 0.25 * up, 0)); }
+    if (an === 'cast') { neck = 0.1 - p * 0.9; mouth = 0.1 + p * 0.9; ear = p * 0.9; pitch = -p * 0.18; y += p * 0.12; feet.push(fr(-1, 0.1, 0), fr(1, 0.1, 0), hi(-1, 0, 0), hi(1, 0, 0)); }
+    s.body.position.y = y; s.body.rotation.x = pitch; s.neckG.rotation.set(neck, turn, 0);
+    s.flaps.forEach((f, i) => f.rotation.y = (i ? 1 : -1) * mouth * 0.7); s.ears.forEach((e, i) => { const sd = i ? 1 : -1; e.rotation.z = -sd * (0.35 + ear * 0.5); e.rotation.x = -ear * 0.3; });
+    s.mh.material.opacity = 0.2 + mouth * 0.6; s.mh.scale.setScalar(0.5 + mouth * 1.2);
+    s.rings.forEach((o, i) => { const q = (p + i / 3) % 1, on = an === 'cast' && p > 0.2; o.visible = on; const c = gbIn(s.body.parent, s.head, [0, -0.04, 0.4 + q * 1.4]); o.position.copy(c); o.scale.setScalar(0.4 + q * 1.5); o.material.opacity = 0.6 * (1 - q); gbAim(o, [0, 0.6 * p, 1], 'z'); });
+    const hips = [[-0.2, -0.05, 0.1], [0.2, -0.05, 0.1], [-0.17, -0.36, -0.95], [0.17, -0.36, -0.95]];
+    rebuild(s.legs, g => {
+      hips.forEach((h, i) => { const sd = h[0] < 0 ? -1 : 1, H = gbIn(s.body.parent, s.body, h), F = V3(...feet[i]), front = i < 2;
+        const K = H.clone().lerp(F, front ? 0.35 : 0.5).add(V3(sd * (front ? 0.38 : 0.28), front ? 0.72 : 0.5, front ? 0 : -0.3));
+        gbBone(g, H, K, 0.1, 0.06, s.skin); add(g, G.sph(0.065, 8, 6), s.skin, gbA(K)); add(g, G.cone(0.04, 0.16, 5), s.bone, [K.x, K.y + 0.1, K.z]); gbBone(g, K, F, 0.06, 0.025, s.skin);
+        const d = F.clone().sub(K).normalize(); for (let c = -1; c <= 1; c++) { if (!front && c === 0) continue; const tip = F.clone().add(V3(d.x * 0.1 + c * 0.07, -0.02, d.z * 0.1 + 0.16)); gbBone(g, F, tip, 0.022, 0.004, s.bone, 5); } });
+      const T0 = gbIn(s.body.parent, s.body, [0, -0.35, -1.15]), tw = wave(p, an === 'run' ? 2 : 1) * 0.25;
+      add(g, G.tube([gbA(T0), [T0.x + tw * 0.3, T0.y - 0.25, T0.z - 0.35], [tw, 0.35, T0.z - 0.85], [tw * 1.6, 0.18, T0.z - 1.25]], 1, 24, 6, f => 0.07 - f * 0.06), s.skin);
+    });
+  }
+};
+
+/* The Cartwarden: a shaggy cart-ox in white Pruner plate, a prison cage on its back, hook-horns, spiked wheels at its flanks, hooks swinging on chains */
+DEF.a21_cartwarden = {
+  h: 124, R: 2.4, cy: 1.05,
+  build(r) {
+    const hide = m('#4a4038', { kind: 'flesh', rough: 0.8, seed: 490 }), fur = m('#3a322c', { kind: 'cloth', rough: 1, seed: 491 }), wi = m('#dcd8d0', { kind: 'metal', metal: 0.55, rough: 0.35, seed: 492 }),
+      grey = m('#7a7a80', { kind: 'metal', metal: 0.6, rough: 0.45, seed: 493 }), cord = M.cloth('#8a1e22'), iron = M.dark(), lamp = glowM('#ffcf7a'), horn = m('#e8e4da', { metal: 0.7, rough: 0.25 });
+    const body = grp(r, [0, 1.2, 0]);
+    add(body, lump(G.sph(0.6, 22, 16), 0.05, 3, 494), hide, [0, 0, 0], [0, 0, 0], [1.0, 0.85, 1.45]);
+    add(body, lump(G.sph(0.5, 16, 12), 0.08, 4, 495), fur, [0, 0.05, 0.6], [0, 0, 0], [1.15, 1.0, 0.8]);
+    add(body, new T.SphereGeometry(0.64, 24, 10, 0, TAU, 0, 1.15), wi, [0, 0.02, 0], [0, 0, 0], [1.02, 0.88, 1.48]);
+    for (let i = 0; i < 3; i++) add(body, G.tor(0.58, 0.022, 6, 28, PI * 0.9), grey, [0, 0.02, -0.45 + i * 0.45], [0, PI / 2, PI * 0.05], [1, 0.9, 1]);
+    add(body, G.tor(0.61, 0.03, 6, 32), cord, [0, -0.22, 0], [PI / 2, 0, 0], [1.02, 1.45, 1]);
+    const cage = grp(body, [0, 0.5, -0.3]); cage.scale.setScalar(0.82);
+    add(cage, G.box(0.95, 0.07, 1.05), grey, [0, 0, 0]);
+    add(cage, new T.CylinderGeometry(0.62, 0.62, 1.12, 20, 1, false, PI / 2, PI), m('#dcd8d0', { kind: 'metal', metal: 0.55, rough: 0.35, seed: 492, side: 1 }), [0, 0.74, 0], [PI / 2, 0, 0], [0.8, 1, 0.5]);
+    for (let i = 0; i < 4; i++) add(cage, G.box(0.08, 0.76, 0.08), wi, [i % 2 ? 0.46 : -0.46, 0.38, i > 1 ? 0.5 : -0.5]);
+    for (let i = 0; i < 4; i++) [-1, 1].forEach(sd => { add(cage, G.cyl(0.022, 0.022, 0.72, 6), iron, [sd * 0.46, 0.38, -0.3 + i * 0.2]); add(cage, G.cyl(0.022, 0.022, 0.72, 6), iron, [-0.3 + i * 0.2, 0.38, sd * 0.5]); });
+    add(cage, G.box(0.9, 0.04, 1.0), iron, [0, 0.74, 0]); halo(cage, [0, 0.35, 0], 1.1, '#ffb050', 0.35);
+    [[-0.18, 0.1], [0.15, -0.15], [0.02, 0.22]].forEach(([x, z], i) => { add(cage, G.cap(0.07, 0.16, 6), M.cloth('#d8d4cc'), [x, 0.2, z]); add(cage, G.sph(0.065, 8, 6), M.cloth('#d8d4cc'), [x, 0.38, z]); });
+    const lan = grp(cage, [0, 0.98, 0.62]); add(lan, G.cyl(0.015, 0.015, 0.4, 5), iron, [0, -0.05, 0]); const lb = grp(lan, [0, -0.3, 0]);
+    add(lb, G.cyl(0.08, 0.1, 0.18, 6, 1, true), iron); add(lb, G.sph(0.06, 8, 6), lamp); add(lb, G.cone(0.1, 0.08, 6), iron, [0, 0.12, 0]); halo(lb, [0, 0, 0], 0.8, '#ffc060', 0.55);
+    const head = grp(body, [0, -0.08, 0.98]); head.scale.setScalar(1.3);
+    add(head, lump(G.sph(0.33, 16, 12), 0.03, 4, 496), hide, [0, 0, 0.05], [0, 0, 0], [0.85, 0.75, 1.1]); add(head, lump(G.box(0.34, 0.3, 0.3, 2), 0.02, 4, 497), hide, [0, -0.1, 0.32]);
+    add(head, lump(G.box(0.46, 0.34, 0.36, 2), 0.01, 4, 498), wi, [0, 0.06, 0.2]); add(head, G.box(0.06, 0.3, 0.38), cord, [0, 0.14, 0.2]);
+    [-1, 1].forEach(sd => { add(head, G.box(0.1, 0.035, 0.03), lamp, [sd * 0.12, 0.08, 0.39]);
+      add(head, G.tube([[sd * 0.2, 0.12, 0.1], [sd * 0.55, 0.3, 0.2], [sd * 0.62, 0.58, 0.48], [sd * 0.45, 0.58, 0.72], [sd * 0.36, 0.42, 0.72]], 0.06, 24, 8, f => 1 - f * 0.85), horn);
+      add(head, G.tor(0.07, 0.025, 6, 12), grey, [sd * 0.3, 0.17, 0.12], [0, PI / 2, 0]); });
+    const legs = [[0.38, 0.5], [-0.38, 0.5], [0.38, -0.55], [-0.38, -0.55]].map(([x, z]) => {
+      const L = limb(body, [x, -0.32, z], 0.45, 0.45, 0.14, 0.11, hide, G.cyl(0.12, 0.15, 0.12, 10)); add(L.knee, G.cyl(0.13, 0.14, 0.3, 10), wi, [0, -0.22, 0]); add(L.root, lump(G.sph(0.17, 10, 8), 0.04, 4, 499), fur, [0, -0.1, 0]); return L; });
+    const wheels = [-1, 1].map(sd => { const w = grp(body, [sd * 0.78, -0.65, -0.45]), sp = grp(w); add(sp, G.tor(0.47, 0.05, 8, 28), wi, [0, 0, 0], [0, PI / 2, 0]); add(sp, G.tor(0.43, 0.025, 6, 28), iron, [0, 0, 0], [0, PI / 2, 0]);
+      for (let i = 0; i < 8; i++) add(sp, G.box(0.04, 0.86, 0.05), grey, [0, 0, 0], [i / 8 * PI, 0, 0]); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; add(sp, G.cone(0.035, 0.12, 4), grey, [0, Math.sin(a) * 0.53, Math.cos(a) * 0.53], [a, 0, 0]); }
+      add(w, G.cyl(0.1, 0.1, 0.12, 10), wi, [sd * 0.02, 0, 0], [0, 0, PI / 2]); add(w, G.cone(0.08, 0.3, 6), horn, [sd * 0.2, 0, 0], [0, 0, -sd * PI / 2]); add(body, G.cyl(0.05, 0.05, 1.5, 8), iron, [0, -0.65, -0.45], [0, 0, PI / 2]); return sp; });
+    const hooks = grp(body);
+    return { body, head, legs, wheels, hooks, lb, grey, horn, iron };
+  },
+  pose(s, an, p) {
+    let y = 1.2, pitch = 0, z = 0, hp = 0, spin = 0, fling = 0, sw = wave(p) * 0.15;
+    if (an === 'stance') { y += wave(p) * 0.02; hp = wave(p, 1, 0.3) * 0.06; }
+    quadPose(s.legs, an, p);
+    if (an === 'run') { y += Math.abs(wave(p, 2)) * 0.07; pitch = 0.08; hp = 0.15; spin = -p * TAU; sw = -0.7 + wave(p, 2) * 0.2; }
+    if (an === 'swing') { const k = strike(p); pitch = k < 0 ? -k * 0.25 : 0.15 - k * 0.12; hp = k < 0 ? -k * 0.6 : -k * 0.55; z = Math.max(0, k) * 0.45; sw = -k * 0.6; s.legs[2].root.rotation.x = s.legs[3].root.rotation.x = -0.25 - Math.max(0, k) * 0.2; }
+    if (an === 'cast') { pitch = -p * 0.5; y += p * 0.35; z = -p * 0.25; hp = -p * 0.4; fling = p; s.legs[0].root.rotation.x = s.legs[1].root.rotation.x = -p * 0.9; s.legs[0].knee.rotation.x = s.legs[1].knee.rotation.x = p * 1.4; s.legs[2].root.rotation.x = s.legs[3].root.rotation.x = p * 0.5; s.legs[2].knee.rotation.x = s.legs[3].knee.rotation.x = -p * 0.2; }
+    s.body.position.set(0, y, z); s.body.rotation.x = pitch; s.head.rotation.x = hp; s.wheels.forEach(w => w.rotation.x = spin); s.lb.rotation.x = -pitch + sw * 0.5;
+    rebuild(s.hooks, g => { [[0.5, 0.55, 0.45], [-0.5, 0.55, 0.45], [0.5, 0.55, -0.6], [-0.5, 0.55, -0.6]].forEach((a, i) => { const sd = a[0] > 0 ? 1 : -1, L = 0.75 + (i > 1 ? 0.1 : 0);
+      const ang = sw + (i % 2 ? 0.2 : -0.2) * (an === 'stance' ? wave(p, 1, i * 0.2) : 0), out = 0.15 + fling * 1.1;
+      const end = [a[0] + sd * Math.sin(out) * L, a[1] - Math.cos(out) * L * Math.cos(ang), a[2] + Math.sin(ang) * L * Math.cos(out)];
+      chain(g, [a, [lerp(a[0], end[0], 0.5) + sd * 0.05, lerp(a[1], end[1], 0.5), lerp(a[2], end[2], 0.5)], end], 0.055, s.grey);
+      const h = grp(g, end); add(h, G.tor(0.11, 0.028, 6, 14, PI * 1.3), s.horn, [0, -0.12, 0], [0, PI / 2, PI * 0.35]); add(h, G.cone(0.035, 0.12, 5), s.horn, [0, -0.08, 0.11], [0.5, 0, 0]); h.rotation.z = sd * out * 0.6; }); });
+  }
+};
+
+/* Unlit: a thin hunched hunter of Hush in layered black rags, eyes bound with a strip of cloth, a pale bone hook-knife */
+DEF.e_unlit = {
+  h: 68, R: 1.5, cy: 0.82,
+  build(r) {
+    const rag = m('#24212a', { kind: 'cloth', rough: 1, seed: 510, side: 1 }), rag2 = m('#3a3442', { kind: 'cloth', rough: 1, seed: 511, side: 1 }), skin = M.flesh('#bdb4c6'), bone = m('#eee6f8', { rough: 0.35, glow: '#b8a0ff', gi: 0.45 }), band = m('#e4dcf4', { kind: 'cloth', rough: 0.9, seed: 512, glow: '#7a60b0', gi: 0.55 }), wrap = m('#5a5260', { kind: 'cloth', rough: 1, seed: 513 });
+    const s = biped(r, { hip: 0.74, shW: 0.22, shY: 0.66, ua: 0.34, fa: 0.33, th: 0.36, sh: 0.36, lean: 0.38, armOut: 0.22, legW: 0.11,
+      pelvis: h => { add(h, G.cyl(0.13, 0.17, 0.18, 10), rag); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; add(h, G.box(0.08, 0.3 + (i % 3) * 0.08, 0.012), i % 2 ? rag : rag2, [Math.sin(a) * 0.16, -0.18 - (i % 3) * 0.04, Math.cos(a) * 0.16], [Math.cos(a) * 0.15, a, -Math.sin(a) * 0.15]); } },
+      torso: t => { add(t, lump(G.cap(0.13, 0.36, 10), 0.015, 5, 514), rag, [0, 0.36, -0.02], [0, 0, 0], [1.15, 1, 0.8]); add(t, G.tube([[0.14, 0.62, 0.05], [0.02, 0.4, 0.13], [-0.14, 0.12, 0.08]], 0.03, 12, 6), wrap);
+        add(t, G.lathe([[0.0, 0.7], [0.17, 0.62], [0.26, 0.3], [0.3, -0.05], [0.34, -0.3]], 14), rag2, [0, 0, -0.06], [0.1, PI, 0], [1, 1, 0.55]); for (let i = 0; i < 5; i++) add(t, G.box(0.06, 0.34 + i * 0.05, 0.01), rag2, [-0.12 + i * 0.06, 0.38 - i * 0.03, -0.14], [0.2, 0, 0]); },
+      neck: [0, 0.68, 0.06],
+      head: h => { add(h, lump(G.sph(0.1, 12, 10), 0.01, 6, 515), skin, [0, 0.08, 0.02], [0, 0, 0], [0.88, 1.05, 1]); add(h, G.cyl(0.105, 0.105, 0.05, 14), band, [0, 0.1, 0.02]);
+        add(h, G.tube([[-0.08, 0.1, -0.08], [-0.1, 0.06, -0.2], [-0.05, -0.02, -0.3]], 0.016, 8, 4), band); add(h, G.tube([[0.0, 0.1, -0.1], [0.05, 0.03, -0.22], [0.1, -0.06, -0.28]], 0.016, 8, 4), band);
+        add(h, new T.SphereGeometry(0.13, 14, 8, 0, TAU, 0, 1.5), rag, [0, 0.08, -0.025], [-0.25, 0, 0], [1, 1.1, 1.05]); add(h, G.cone(0.1, 0.18, 8), rag, [0, -0.02, -0.12], [-2.4, 0, 0]); },
+      arm: (a, sd) => { add(a.sh, G.cap(0.052, 0.24, 8), rag, [0, -0.16, 0]); add(a.sh, G.sph(0.07, 8, 6), rag2, [0, -0.02, 0]); add(a.el, G.cap(0.04, 0.26, 8), skin, [0, -0.15, 0]); for (let i = 0; i < 3; i++) add(a.el, G.tor(0.045, 0.012, 4, 10), wrap, [0, -0.06 - i * 0.07, 0], [PI / 2, 0, 0]);
+        add(a.hand, G.sph(0.04, 8, 6), skin, [0, -0.01, 0]); for (let i = 0; i < 4; i++) add(a.hand, G.cap(0.013, 0.12, 4), skin, [(i - 1.5) * 0.02, -0.06, 0.01], [0.2, 0, (i - 1.5) * 0.25]);
+        if (sd > 0) { const k = grp(a.hand, [0, -0.04, 0.02]); add(k, G.cyl(0.018, 0.018, 0.1, 6), wrap, [0, 0, 0]); add(k, G.tube([[0, -0.05, 0], [0, -0.2, 0.05], [0, -0.33, 0.14], [0, -0.33, 0.24], [0, -0.27, 0.27]], 0.022, 20, 6, f => 1 - f * 0.85), bone); } },
+      leg: (L) => { add(L.root, G.cap(0.065, 0.24, 8), rag, [0, -0.17, 0]); add(L.knee, G.cap(0.048, 0.27, 8), wrap, [0, -0.16, 0]); add(L.knee, G.sph(0.055, 8, 6), rag2); add(L.foot, G.box(0.07, 0.04, 0.16), skin, [0, -0.01, 0.04]); } });
+    s.wpn = 'right'; s.tails = [0, 1, 2].map(i => add(s.torso, G.box(0.05, 0.4, 0.008), i % 2 ? rag2 : rag, [-0.06 + i * 0.06, 0.55, -0.15])); return s;
+  },
+  pose(s, an, p) { bipedPose(s, an, p);
+    if (an === 'run') { s.hip.position.y -= 0.06; s.torso.rotation.x += 0.15; s.arms.forEach(a => { a.sh.rotation.x = 0.6 + wave(p, 1, a.sd > 0 ? 0 : 0.5) * 0.3; a.sh.rotation.z = a.sd * 0.35; }); }
+    if (an === 'swing') { const k = strike(p); s.arms[0].sh.rotation.set(-0.6, 0, -0.6); s.hip.position.z = Math.max(0, k) * 0.25; }
+    if (an === 'cast') { s.head.rotation.z = p * 0.35; s.head.rotation.x = 0.1; s.torso.rotation.x -= 0.15; } else s.hip.position.z = an === 'swing' ? s.hip.position.z : 0;
+    s.tails.forEach((t, i) => { t.rotation.x = -0.6 - (an === 'run' ? 0.6 : 0) + wave(p, an === 'run' ? 2 : 1, i * 0.3) * 0.15; t.position.y = 0.55 - 0.2; });
+  }
+};
+
+/* a part placed on a curve: y along the curve, z toward the sky side, x to the side (no twist, unlike onCurve) */
+function gbOn(g, cu, t, geo, mat, s = 1) {
+  const p = cu.getPointAt(t), tg = cu.getTangentAt(t); let sd = V3().crossVectors(tg, V3(0, 1, 0)); if (sd.lengthSq() < 1e-4) sd.set(1, 0, 0); sd.normalize();
+  const n = V3().crossVectors(sd, tg).normalize(), o = add(g, geo, mat); o.position.copy(p); o.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(sd, tg, n));
+  if (Array.isArray(s)) o.scale.set(...s); else o.scale.setScalar(s); return o;
+}
+/* a flat card (double-sided) for pages, leaves and fins */
+const gbCard = (w, h) => new T.PlaneGeometry(w, h);
+
+/* ================= Act XXII · The Press ================= */
+/* The Ledger Wyrm: a serpent built of bound page-blocks between brass plates, a head made of two heavy book-covers that bite, ribbons trailing, loose pages flying */
+DEF.a22_ledgerwyrm = {
+  h: 126, R: 2.35, cy: 1.05,
+  build(r) {
+    const paper = m('#efe4c6', { kind: 'wood', rough: 0.92, seed: 520 }), leather = m('#5a2a22', { kind: 'flesh', rough: 0.55, metal: 0.1, seed: 521 }), brass = M.brass(),
+      ink = m('#1a1620', { rough: 0.3, metal: 0.4 }), eyeM = glowM('#ffb84a'), ribbon = m('#b0202c', { kind: 'cloth', rough: 0.8, seed: 522, side: 1 }),
+      leaf = m('#f4ead0', { rough: 0.9, side: 1, glow: '#6a5a30', gi: 0.25 }), tooth = m('#fbf4e0', { rough: 0.6, side: 1 });
+    const body = grp(r), head = grp(r), skull = grp(head);
+    /* upper cover: a thick bound book, spine at the back, brass corners and a brass face plate */
+    add(skull, G.box(0.52, 0.1, 0.62), leather, [0, 0.1, 0.27]); add(skull, G.box(0.46, 0.1, 0.58), paper, [0, 0.02, 0.27]);
+    add(skull, G.cyl(0.1, 0.1, 0.52, 12, 1, false), leather, [0, 0.06, -0.04], [0, 0, PI / 2]);
+    [-1, 1].forEach(sd => { add(skull, G.box(0.1, 0.12, 0.1), brass, [sd * 0.24, 0.1, 0.55]); add(skull, G.cyl(0.03, 0.03, 0.08, 8), brass, [sd * 0.18, 0.17, -0.02], [0, 0, 0]); });
+    const plate = add(skull, G.ext([[-0.2, 0], [-0.22, 0.3], [-0.1, 0.46], [0.1, 0.46], [0.22, 0.3], [0.2, 0]], 0.04, 0.01), brass, [0, 0.17, 0.04], [-PI / 2, 0, 0]);
+    for (let i = 0; i < 4; i++) add(skull, G.box(0.3 - i * 0.05, 0.012, 0.012), ink, [0, 0.2, 0.16 + i * 0.07]);
+    [-1, 1].forEach(sd => { add(skull, G.sph(0.06, 12, 8), eyeM, [sd * 0.17, 0.19, 0.05]); add(skull, G.box(0.13, 0.03, 0.09), brass, [sd * 0.17, 0.24, 0.07], [0.3, 0, -sd * 0.3]);
+      add(skull, G.cone(0.05, 0.36, 4), brass, [sd * 0.2, 0.28, -0.16], [-1.0, 0, sd * 0.35]); });
+    for (let i = 0; i < 7; i++) add(skull, G.cone(0.03, 0.1, 3), tooth, [-0.2 + i * 0.066, -0.06, 0.52], [PI, 0, 0], [1, 1, 0.3]);
+    const halos = [-1, 1].map(sd => halo(skull, [sd * 0.17, 0.2, 0.09], 0.45, '#ffa030', 0.45));
+    const jaw = grp(head, [0, -0.02, -0.04]);
+    add(jaw, G.box(0.5, 0.08, 0.58), leather, [0, -0.07, 0.29]); add(jaw, G.box(0.44, 0.08, 0.54), paper, [0, -0.0, 0.29]);
+    [-1, 1].forEach(sd => add(jaw, G.box(0.09, 0.1, 0.09), brass, [sd * 0.23, -0.07, 0.56]));
+    for (let i = 0; i < 6; i++) add(jaw, G.cone(0.03, 0.09, 3), tooth, [-0.17 + i * 0.068, 0.07, 0.5], [0, 0, 0], [1, 1, 0.3]);
+    const mouthG = halo(head, [0, 0.0, 0.4], 0.8, '#ffc060', 0);
+    const flies = []; for (let i = 0; i < 9; i++) flies.push(add(r, gbCard(0.16, 0.21), leaf));
+    return { body, head, jaw, halos, mouthG, flies, paper, leather, brass, ribbon, ink };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, sp = an === 'run' ? 2 : 1, w = o => Math.sin((p * sp + o) * TAU);
+    let hx = w(0) * 0.12, hy = 1.6 + w(0.25) * 0.06, hz = 0.45, jaw = 0.15 + Math.max(0, w(0.1)) * 0.1, dir = [0, -0.3, 1], rise = 1, ph = p * TAU * (an === 'run' ? 1 : 0.25);
+    if (an === 'run') { hy = 1.38 + w(0.25) * 0.06; hz = 0.8; dir = [w(0.2) * 0.3, -0.15, 1]; rise = 0.75; }
+    if (an === 'swing') { hx = 0; if (k < 0) { const u = -k / 0.6; hy = 1.6 + u * 0.35; hz = 0.45 - u * 0.45; jaw = 0.15 + u * 0.75; dir = [0, 0.35 * u, 1]; } else { const u = k / 1.3; hy = 1.95 - u * 1.35; hz = 0.0 + u * 1.35; jaw = Math.max(0.03, 0.9 - u * 0.9); dir = [0, -0.4 - u * 0.5, 1]; } }
+    if (an === 'cast') { hx = 0; hy = 1.75 + p * 0.3; hz = 0.3; jaw = 0.2 + p * 0.7; dir = [0, 0.2 + p * 0.35, 1]; }
+    const pts = []; for (let j = 0; j < 6; j++) { const a = j * 0.95 + ph * 0.5 + 2.2; pts.push([Math.cos(a) * (0.62 - j * 0.03), 0.13, Math.sin(a) * 0.5 - 0.35]); }
+    pts.reverse(); pts.push([hx * 0.2 + 0.1, 0.45 * rise, -0.05], [hx * 0.5, lerp(0.45, hy, 0.6), lerp(-0.05, hz, 0.35) - 0.15], [hx, hy - 0.05, hz - 0.32]);
+    const cu = curve(pts), n = 30;
+    rebuild(s.body, g => {
+      add(g, G.tube(pts, 1, 60, 10, f => 0.04 + 0.13 * Math.min(1, f * 1.6)), s.leather);
+      for (let i = 1; i < n; i++) { const t = i / n, rr = 0.06 + 0.17 * Math.min(1, t * 1.6) * (1 - t * 0.15);
+        const blk = gbOn(g, cu, t, G.box(2, 1, 2), s.paper, [rr * 1.15, 0.05, rr * 1.0]); blk.rotateY((i % 3 - 1) * 0.12);
+        if (i % 2 === 0) { gbOn(g, cu, t, G.box(2, 1, 2), s.brass, [rr * 1.28, 0.025, rr * 1.12]); const pl = gbOn(g, cu, t, G.box(1, 1, 1), s.brass, [rr * 1.0, 0.09, 0.05]); pl.translateZ(rr * 1.05); }
+        if (i % 4 === 1) { const c = gbOn(g, cu, t, G.cone(0.04, 0.16, 4), s.brass); c.translateZ(rr * 1.1); c.rotateX(PI / 2 + 0.6); }
+      }
+      const e = gbIn(s.body.parent, s.head, [0, 0.1, -0.12]);
+      [-1, 1].forEach((sd, i) => { const sw = w(0.3 + i * 0.2) * 0.12 - (an === 'run' ? 0.25 : 0); add(g, G.tube([gbA(e), [e.x + sd * 0.12, e.y - 0.2, e.z - 0.25], [e.x + sd * (0.2 + sw), e.y - 0.55, e.z - 0.35 + sw]], 1, 16, 4, f => 0.035 * (1 - f * 0.4)), s.ribbon, [0, 0, 0], [0, 0, 0], [1, 1, 1]).scale.set(1, 1, 1); });
+    });
+    s.head.position.set(hx, hy, hz); gbAim(s.head, dir, 'z'); s.jaw.rotation.x = jaw;
+    s.mouthG.material.opacity = an === 'cast' ? 0.2 + p * 0.6 : 0; s.halos.forEach(h => h.material.opacity = an === 'cast' ? 0.45 + p * 0.5 : 0.4);
+    s.flies.forEach((o, i) => { const on = an === 'cast' || an === 'stance' && i < 2 || an === 'swing' && k > 0.5 && i < 5; o.visible = on;
+      const a = i / 9 * TAU + p * (an === 'cast' ? 3 : 1), rr = an === 'cast' ? 0.5 + p * 0.6 + (i % 3) * 0.12 : 0.75 + (i % 3) * 0.12;
+      o.position.set(Math.cos(a) * rr, (an === 'cast' ? 0.5 + p * 0.9 : 1.2) + (i % 4) * 0.25 + Math.sin(p * TAU + i) * 0.08, Math.sin(a) * rr * 0.8); o.rotation.set(i * 0.7 + p * 3, a, i * 1.3 + p * 2); });
+  }
+};
+
+/* The Press Arm: a white enamel machine arm on a stomping four-piston base, hydraulic rams, glass light-pipes running full of trapped gold, a brass stamp for a fist */
+DEF.a22_pressarm = {
+  h: 130, R: 2.6, cy: 1.45,
+  build(r) {
+    const enamel = m('#e6e2da', { kind: 'metal', metal: 0.3, rough: 0.3, seed: 530 }), seam = m('#3a3840', { metal: 0.5, rough: 0.5 }), brass = M.brass(), chrome = m('#d8dde6', { metal: 1, rough: 0.12 }),
+      ram = m('#2a2c34', { kind: 'metal', metal: 0.7, rough: 0.4, seed: 531 }), glass = m('#d8ecff', { op: 0.34, rough: 0.04, metal: 0.1 }), lite = m('#fff6d0', { glow: '#ffcc40', gi: 2.6 }), seal = m('#fff0b0', { glow: '#ffc840', gi: 2.6 });
+    const base = grp(r), hull = grp(base, [0, 0.42, 0]);
+    add(hull, G.lathe([[0.001, -0.22], [0.5, -0.22], [0.62, -0.12], [0.64, 0.1], [0.55, 0.26], [0.36, 0.32], [0.001, 0.32]], 28), enamel);
+    add(hull, G.tor(0.635, 0.03, 6, 32), brass, [0, 0.0, 0], [PI / 2, 0, 0]); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; add(hull, G.sph(0.025, 6, 4), brass, [Math.sin(a) * 0.645, 0.08, Math.cos(a) * 0.645]); }
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + 0.5; add(hull, G.box(0.02, 0.3, 0.02), seam, [Math.sin(a) * 0.63, 0.0, Math.cos(a) * 0.63]); }
+    [0.17, -0.1].forEach((y, i) => { const rr = i ? 0.66 : 0.6; add(hull, G.tor(rr, 0.04, 8, 40), glass, [0, y, 0], [PI / 2, 0, 0]); add(hull, G.tor(rr, 0.02, 6, 40), lite, [0, y, 0], [PI / 2, 0, 0]); });
+    [[0.4, 0.42], [-0.4, 0.42]].forEach(([x, z]) => { add(hull, G.cyl(0.07, 0.09, 0.12, 10), seam, [x * 0.9, 0.3, -z * 0.9]); halo(hull, [x * 0.9, 0.42, -z * 0.9], 0.2, '#ffffff', 0.0); });
+    const feet = [[0.5, 0.5], [-0.5, 0.5], [0.5, -0.5], [-0.5, -0.5]].map(([x, z], i) => { const f = grp(base, [x, 0, z]); add(f, G.cyl(0.2, 0.24, 0.08, 12), ram, [0, 0.04, 0]); add(f, G.cyl(0.07, 0.07, 0.3, 10), chrome, [0, 0.22, 0]); add(f, G.cyl(0.1, 0.1, 0.16, 10), ram, [0, 0.36, 0]); return f; });
+    const turret = grp(hull, [0, 0.32, 0]);
+    add(turret, G.cyl(0.36, 0.4, 0.22, 20), enamel, [0, 0.11, 0]); add(turret, G.tor(0.38, 0.025, 6, 24), brass, [0, 0.0, 0], [PI / 2, 0, 0]);
+    [-1, 1].forEach(sd => add(turret, G.box(0.1, 0.42, 0.34), enamel, [sd * 0.26, 0.36, -0.02]));
+    add(turret, G.box(0.34, 0.24, 0.3), seam, [0, 0.27, -0.3]); for (let i = 0; i < 4; i++) add(turret, G.box(0.3, 0.02, 0.02), brass, [0, 0.18 + i * 0.05, -0.455]);
+    const sh = grp(turret, [0, 0.52, 0]);
+    add(sh, G.cyl(0.19, 0.19, 0.42, 20), enamel, [0, 0, 0], [0, 0, PI / 2]); [-1, 1].forEach(sd => add(sh, G.cyl(0.13, 0.13, 0.05, 16), brass, [sd * 0.23, 0, 0], [0, 0, PI / 2]));
+    const boom = grp(sh), L1 = 1.0;
+    add(boom, G.box(0.28, L1, 0.24), enamel, [0, L1 / 2, 0]); add(boom, G.box(0.3, 0.04, 0.26), seam, [0, L1 * 0.3, 0]); add(boom, G.box(0.3, 0.04, 0.26), seam, [0, L1 * 0.72, 0]);
+    [-1, 1].forEach(sd => { add(boom, G.tube([[sd * 0.17, 0.08, 0.1], [sd * 0.21, 0.5, 0.13], [sd * 0.17, 0.92, 0.1]], 0.06, 16, 8), glass); add(boom, G.tube([[sd * 0.17, 0.08, 0.1], [sd * 0.21, 0.5, 0.13], [sd * 0.17, 0.92, 0.1]], 0.032, 16, 6), lite); });
+    const el = grp(boom, [0, L1, 0]);
+    add(el, G.cyl(0.16, 0.16, 0.36, 18), enamel, [0, 0, 0], [0, 0, PI / 2]); [-1, 1].forEach(sd => add(el, G.cyl(0.1, 0.1, 0.05, 14), brass, [sd * 0.2, 0, 0], [0, 0, PI / 2]));
+    const fore = grp(el), L2 = 0.85;
+    add(fore, G.box(0.22, L2, 0.2), enamel, [0, L2 / 2, 0]); add(fore, G.box(0.24, 0.04, 0.22), seam, [0, L2 * 0.5, 0]);
+    [-1, 1].forEach(sd => { add(fore, G.tube([[sd * 0.08, 0.1, -0.12], [sd * 0.1, 0.42, -0.16], [sd * 0.08, 0.78, -0.12]], 0.05, 12, 8), glass); add(fore, G.tube([[sd * 0.08, 0.1, -0.12], [sd * 0.1, 0.42, -0.16], [sd * 0.08, 0.78, -0.12]], 0.027, 12, 6), lite); });
+    const pressH = grp(fore, [0, L2, 0]);
+    add(pressH, G.cyl(0.12, 0.16, 0.16, 12), ram, [0, 0.06, 0]); add(pressH, G.box(0.5, 0.18, 0.5), brass, [0, 0.22, 0]); add(pressH, G.box(0.54, 0.05, 0.54), seam, [0, 0.33, 0]);
+    add(pressH, G.cyl(0.19, 0.19, 0.03, 24), seal, [0, 0.36, 0]); add(pressH, G.tor(0.14, 0.012, 4, 20), seam, [0, 0.38, 0], [PI / 2, 0, 0]); add(pressH, G.box(0.22, 0.02, 0.02), seam, [0, 0.38, 0]); add(pressH, G.box(0.02, 0.02, 0.22), seam, [0, 0.38, 0]);
+    const claws = [-1, 1].map(sd => { const c = grp(pressH, [sd * 0.28, 0.22, 0]); add(c, G.box(0.06, 0.32, 0.18), enamel, [sd * 0.02, 0.18, 0]); add(c, G.cone(0.05, 0.14, 4), chrome, [sd * 0.0, 0.4, 0], [0, 0, sd * 0.6]); return c; });
+    const shine = halo(pressH, [0, 0.42, 0], 1.0, '#ffd060', 0.3), rams = grp(r), steam = [0, 1, 2, 3, 4, 5].map(i => add(r, lump(G.sph(0.12, 8, 6), 0.03, 4, 540 + i), m('#f2f2f4', { op: 0.55, rough: 1 })));
+    const pipes = grp(r);
+    return { base, hull, feet, turret, sh, boom, el, fore, pressH, claws, shine, rams, steam, pipes, ram, chrome, glass, lite, seal, L1, L2 };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0; let shx = 0.35 + wave(p) * 0.05, elx = 1.6 + wave(p, 1, 0.2) * 0.06, yaw = wave(p) * 0.15, by = 0, tilt = 0, open = 0.15, glow = 2.2, puff = 0;
+    s.feet.forEach(f => { f.position.y = 0; });
+    if (an === 'run') { const a = Math.max(0, wave(p, 2)), b = Math.max(0, -wave(p, 2)); s.feet[0].position.y = s.feet[3].position.y = a * 0.18; s.feet[1].position.y = s.feet[2].position.y = b * 0.18; by = Math.abs(wave(p, 2)) * 0.06; tilt = 0.08; shx = 0.15; elx = 2.3; yaw = 0; }
+    if (an === 'swing') { yaw = 0; if (k < 0) { const u = -k / 0.6; shx = 0.35 - u * 0.5; elx = 1.6 - u * 1.0; open = 0.15 + u * 0.5; } else { const u = Math.min(1, k / 1.3); shx = -0.15 + u * 1.5; elx = 0.6 + u * 0.55; open = 0.65 - u * 0.6; tilt = u * 0.08; puff = u > 0.85 ? 1 : 0; } }
+    if (an === 'cast') { yaw = 0; shx = 0.35 - p * 0.4; elx = 1.6 - p * 1.0; open = 0.15 + p * 0.9; glow = 2.2 + p * 3; puff = p > 0.3 ? p : 0; by = -p * 0.04; }
+    s.hull.position.y = 0.42 + by; s.hull.rotation.x = tilt; s.turret.rotation.y = yaw; s.sh.rotation.x = shx; s.el.rotation.x = elx; s.claws.forEach((c, i) => c.rotation.z = (i ? -1 : 1) * open);
+    s.lite.emissiveIntensity = glow; s.seal.emissiveIntensity = 2.6 + (an === 'cast' ? p * 3 : 0);
+    s.shine.material.opacity = an === 'cast' ? 0.3 + p * 0.6 : an === 'swing' && k > 1 ? 0.7 : 0.25; s.shine.scale.setScalar(an === 'cast' ? 1 + p * 0.9 : 1);
+    rebuild(s.rams, g => { [-1, 1].forEach(sd => { const A = gbIn(g.parent, s.turret, [sd * 0.26, 0.2, 0.12]), Bp = gbIn(g.parent, s.boom, [sd * 0.17, 0.55, -0.05]), M = A.clone().lerp(Bp, 0.55);
+      gbBone(g, A, M, 0.075, 0.075, s.ram, 10); gbBone(g, M.clone().lerp(A, 0.1), Bp, 0.04, 0.04, s.chrome, 8); add(g, G.sph(0.05, 8, 6), s.ram, gbA(Bp)); });
+      const C = gbIn(g.parent, s.boom, [0, 0.62, 0.14]), D = gbIn(g.parent, s.fore, [0, 0.3, 0.12]), Mm = C.clone().lerp(D, 0.5); gbBone(g, C, Mm, 0.055, 0.055, s.ram, 10); gbBone(g, Mm, D, 0.03, 0.03, s.chrome, 8); });
+    rebuild(s.pipes, g => { const a = gbIn(g.parent, s.turret, [0.18, 0.15, -0.3]), b = gbIn(g.parent, s.boom, [0.16, 0.08, 0.1]), c = gbIn(g.parent, s.boom, [0.0, 0.95, -0.1]), d = gbIn(g.parent, s.fore, [0, 0.1, -0.12]);
+      [[a, b, [0.35, -0.1, -0.1]], [c, d, [0, 0.1, -0.25]]].forEach(([u, v, o]) => { const mid = u.clone().lerp(v, 0.5).add(V3(...o)); const q = [gbA(u), gbA(mid), gbA(v)]; add(g, G.tube(q, 0.06, 16, 8), s.glass); add(g, G.tube(q, 0.032, 16, 6), s.lite); }); });
+    s.steam.forEach((o, i) => { const a = i / 6 * TAU, q = (p + i / 6) % 1; o.visible = puff > 0; const c = an === 'swing' ? gbIn(o.parent, s.pressH, [0, 0.4, 0]) : V3(0, 0.75, 0);
+      if (an === 'swing') o.position.set(c.x + Math.cos(a) * (0.35 + puff * 0.2), 0.12, c.z + Math.sin(a) * (0.3 + puff * 0.2)); else o.position.set(Math.cos(a) * 0.3 * (i % 2 ? 1 : -1) * 0.9 - (i % 2 ? 0 : 0), c.y + q * 0.6, -0.27 - q * 0.2); o.scale.setScalar(0.7 + puff * 0.8 + q * 0.4); });
+  }
+};
+
+/* The Surge: a cresting wave that stands up like a beast, seawater you can see through, a skeleton of glowing roots inside, foam for a mane */
+DEF.a22_surge = {
+  h: 126, R: 2.4, cy: 1.15,
+  build(r) {
+    const water = m('#14607e', { op: 0.5, rough: 0.04, metal: 0.25, glow: '#06384e', gi: 0.6 }), deep = m('#0f4a64', { op: 0.82, rough: 0.08, metal: 0.2, glow: '#042a3c', gi: 0.5 }),
+      foam = m('#e4f4f8', { kind: 'stone', rough: 0.85, seed: 550, glow: '#5aa8c8', gi: 0.15 }), root = gbM.root(), bark = gbM.bark('#3e3a2a', 551), eyeM = glowM('#f4ffc8'); root.emissive.set('#b8ff50');
+    const body = grp(r), bones = grp(r), foamG = grp(r), drops = []; for (let i = 0; i < 8; i++) drops.push(add(r, G.sph(0.05 + (i % 3) * 0.02, 8, 6), water));
+    return { body, bones, foamG, drops, water, deep, foam, root, bark, eyeM };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, run = an === 'run', w = (o, f = 1) => Math.sin((p * f + o) * TAU);
+    let rise = 1, lean = 0.0, curl = 0, arm = 0, spread = 0, glow = 1.7;
+    if (an === 'stance') { rise = 1 + w(0) * 0.03; curl = w(0.25) * 0.05; arm = w(0.1) * 0.08; }
+    if (run) { rise = 0.9 + w(0, 2) * 0.03; lean = 0.25; curl = 0.1; arm = 0.35 + w(0, 2) * 0.1; }
+    if (an === 'swing') { if (k < 0) { const u = -k / 0.6; rise = 1 + u * 0.15; lean = -u * 0.35; curl = -u * 0.25; arm = -u * 0.6; } else { const u = Math.min(1, k / 1.3); rise = 1.15 - u * 0.45; lean = -0.35 + u * 1.15; curl = u * 0.7; arm = -0.6 + u * 1.6; } }
+    if (an === 'cast') { rise = 1 + p * 0.25; curl = -p * 0.2; spread = p; glow = 1.7 + p * 2.5; arm = -p * 0.5; }
+    s.root.emissiveIntensity = glow;
+    /* the wave spine: from the trailing swell up to the crest that curls over the face */
+    const L = (y, z) => [0, y * rise, z + lean * y * 0.45];
+    const sp = [L(0.1, -1.0), L(0.55, -0.6), L(1.15, -0.25), L(1.65, 0.15), L(1.85 - curl * 0.3, 0.6 + curl * 0.3), L(1.55 - curl * 0.9, 0.95 + curl * 0.15)];
+    const cu = curve(sp), rad = f => 0.62 - f * 0.48;
+    rebuild(s.body, g => {
+      add(g, lump(G.sph(0.95, 26, 14), 0.1, 2.5, 552 + (p * 4 | 0)), s.deep, [0, 0.1, -0.4 + lean * 0.2], [0, p * 0.5, 0], [1.0, 0.3, 1.1]);
+      add(g, G.tube(sp, 1, 48, 16, rad), s.water);
+      [-1, 1].forEach(sd => { const sh = cu.getPointAt(0.45), a = arm, ap = [[sd * 0.3, sh.y, sh.z], [sd * 0.75, sh.y - 0.15 + a * 0.2, sh.z + 0.25 + a * 0.2], [sd * 0.85, sh.y - 0.5 + a * 0.55, sh.z + 0.6 + a * 0.35], [sd * (0.7 - a * 0.1), Math.max(0.15, sh.y - 1.0 + a * 1.0), sh.z + 0.95 + a * 0.3]];
+        add(g, G.tube(ap, 1, 24, 10, f => 0.26 - f * 0.15), s.water);
+        s._arms = s._arms || {}; s._arms[sd] = ap; });
+    });
+    rebuild(s.bones, g => {
+      const bp = sp.map((q, i) => [q[0], q[1] - (i > 3 ? 0.08 : 0), q[2] - 0.05]); gbBraid(g, bp, 0.09, f => 1 - f * 0.5, s.bark, s.root, 3, 5, 0.45, 0.7);
+      for (let i = 1; i < 6; i++) { const t = 0.18 + i * 0.09, c = cu.getPointAt(t), rr = rad(t) * 0.82; [-1, 1].forEach(sd => add(g, G.tube([[c.x, c.y, c.z], [sd * rr * 0.8, c.y - 0.05, c.z + rr * 0.45], [sd * rr * 0.6, c.y - 0.22, c.z + rr * 0.85]], 1, 10, 5, f => 0.035 * (1 - f * 0.6)), s.root)); }
+      [-1, 1].forEach(sd => { const ap = s._arms[sd]; add(g, G.tube(ap.map(q => [q[0] * 0.95, q[1], q[2]]), 1, 20, 5, f => 0.05 * (1 - f * 0.5)), s.root); const q = V3(...ap[3]);
+        for (let i = 0; i < 4; i++) { const c = (i - 1.5) * 0.1; gbBone(g, q, [q.x + sd * 0.04 + c, q.y - 0.14, q.z + 0.3], 0.03, 0.006, s.root, 5); } });
+      const f = cu.getPointAt(0.84), tg = cu.getTangentAt(0.84);
+      [-1, 1].forEach(sd => { add(g, G.sph(0.09, 10, 8), s.eyeM, [sd * 0.18, f.y - 0.22, f.z + 0.2]); add(g, G.tor(0.11, 0.025, 5, 12), s.root, [sd * 0.18, f.y - 0.22, f.z + 0.18]); halo(g, [sd * 0.18, f.y - 0.22, f.z + 0.3], 0.5, '#d8ff80', 0.5); });
+      for (let i = 0; i < 7; i++) { const t = 0.88 + i * 0.016, q = cu.getPointAt(t), c = (i - 3) * 0.075; add(g, G.cone(0.03, 0.22 + (3 - Math.abs(i - 3)) * 0.03, 4), s.root, [c, q.y - rad(t) * 0.8, q.z + 0.02], [0.35, 0, 0]); }
+      void tg;
+    });
+    rebuild(s.foamG, g => {
+      for (let i = 0; i < 16; i++) { const t = 0.5 + i / 16 * 0.5, q = cu.getPointAt(t), rr = rad(t); add(g, lump(G.sph(0.1 + (i % 3) * 0.04, 10, 6), 0.06, 4, 560 + i), s.foam, [Math.sin(i * 2.1) * rr * 0.55, q.y + rr * 0.8, q.z - rr * 0.25], [0.4, i, 0], [1.5, 0.55, 1.1]); }
+      for (let i = 0; i < 14; i++) { const a = i / 14 * TAU + Math.sin(i * 3.7) * 0.2 + p * (run ? 4 : 1) * TAU / 14, rr = 0.88 + Math.sin(i * 2.3) * 0.12; add(g, lump(G.sph(0.1 + (i * 7 % 4) * 0.035, 10, 6), 0.05, 4, 580 + i), s.foam, [Math.cos(a) * rr, 0.06, Math.sin(a) * rr * 1.1 - 0.4], [0, -a, 0], [1.25, 0.5, 1.0]); }
+    });
+    s.drops.forEach((o, i) => { const on = run || an === 'cast' || an === 'swing' && k > 0.8; o.visible = on; const q = (i / 8 + p * 1.5) % 1, a = i * 2.4;
+      if (an === 'cast') o.position.set(Math.cos(a) * (0.5 + q * 0.6), 0.8 + q * 1.3 + spread * 0.2, Math.sin(a) * (0.5 + q * 0.5));
+      else o.position.set(Math.cos(a) * (0.7 + q * 0.3), 0.1 + Math.sin(q * PI) * 0.6, Math.sin(a) * 0.4 + 0.4 + q * 0.3); });
+  }
+};
+
+/* ================= Act XXIII · Flood Year ================= */
+/* The Root Mother: a swollen bulb carried on eight gnarled root legs, green light pulsing through its veins, a crown of shoots and a bud on top, young bulbs hanging beneath */
+DEF.a23_rootmother = {
+  h: 128, R: 2.4, cy: 1.1,
+  build(r) {
+    const skin = m('#6a4a5a', { kind: 'flesh', rough: 0.45, metal: 0.05, seed: 600 }), skin2 = m('#8a6a6a', { kind: 'flesh', rough: 0.5, seed: 601 }), vein = gbM.root(), bark = gbM.bark('#4a3a2a', 602),
+      leafM = m('#3f6a32', { kind: 'flesh', rough: 0.6, seed: 603, side: 1 }), bud = m('#f4ffd0', { glow: '#c8ff70', gi: 2.2 }), sac = m('#b8d890', { op: 0.75, rough: 0.2, glow: '#6aa030', gi: 0.9 }), maw = glowM('#d8ff90');
+    const body = grp(r, [0, 1.15, 0]), bulb = grp(body);
+    const prof = []; for (let i = 0; i <= 16; i++) { const t = i / 16, y = -0.62 + t * 1.5, rr = Math.sin(Math.pow(t, 0.75) * PI) * 0.78 * (1 - t * 0.25) + (t > 0.9 ? 0.06 : 0); prof.push([Math.max(0.001, rr), y]); }
+    add(bulb, lump(G.lathe(prof, 30), 0.03, 3, 604), skin, [0, 0, 0], [0, 0, 0], [1, 1, 0.92]);
+    for (let i = 0; i < 10; i++) { const a = i / 10 * TAU, q = []; for (let j = 0; j <= 8; j++) { const t = 0.05 + j / 8 * 0.85, y = -0.62 + t * 1.5, rr = Math.sin(Math.pow(t, 0.75) * PI) * 0.78 * (1 - t * 0.25) + 0.01; q.push([Math.sin(a + Math.sin(j) * 0.08) * rr, y, Math.cos(a + Math.sin(j) * 0.08) * rr * 0.92]); }
+      add(bulb, G.tube(q, 1, 30, 5, f => 0.022 * Math.sin(f * PI) + 0.004), vein); }
+    add(bulb, G.cyl(0.12, 0.2, 0.3, 12), skin2, [0, 0.95, 0]);
+    const crown = grp(bulb, [0, 1.05, 0]);
+    for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, l = grp(crown, [0, 0, 0], [0, a, 0]); add(l, G.ext([[0, 0], [0.09, 0.25], [0.05, 0.6], [0, 0.72], [-0.05, 0.6], [-0.09, 0.25]], 0.01, 0.005), leafM, [0, 0, 0.02], [0.5 + (i % 2) * 0.25, 0, 0]); }
+    const budG = grp(crown, [0, 0.12, 0]); add(budG, G.sph(0.11, 12, 10), bud, [0, 0.06, 0], [0, 0, 0], [1, 1.4, 1]);
+    const petals = [0, 1, 2, 3].map(i => { const pg = grp(budG, [0, 0, 0], [0, i * PI / 2, 0]); add(pg, G.sph(0.08, 10, 8), leafM, [0, 0.12, 0.05], [0.2, 0, 0], [0.8, 1.9, 0.35]); return pg; });
+    const budH = halo(budG, [0, 0.12, 0], 0.7, '#d0ff80', 0.4);
+    const mouth = grp(bulb, [0, -0.15, 0.68]); add(mouth, G.sph(0.16, 14, 10), maw, [0, 0, -0.04], [0, 0, 0], [1.2, 0.8, 0.5]);
+    for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; add(mouth, G.cone(0.03, 0.15, 4), bark, [Math.cos(a) * 0.2, Math.sin(a) * 0.14, 0.02], [0, 0, a - PI / 2]).rotateX(-0.4); }
+    const mH = halo(mouth, [0, 0, 0.1], 0.8, '#c8ff70', 0.3);
+    [-1, 1].forEach(sd => { for (let i = 0; i < 3; i++) add(bulb, G.sph(0.03, 6, 5), maw, [sd * (0.18 + i * 0.07), 0.15 + i * 0.05, 0.6 - i * 0.06]); });
+    const sacs = [[-0.25, 0.1], [0.22, 0.2], [0.02, -0.25]].map(([x, z], i) => { const sg = grp(body, [x, -0.62, z]); add(sg, G.cyl(0.015, 0.015, 0.25, 5), bark, [0, -0.1, 0]); add(sg, G.sph(0.13, 12, 10), sac, [0, -0.3, 0], [0, 0, 0], [1, 1.2, 1]); add(sg, G.sph(0.05, 8, 6), maw, [0, -0.3, 0]); return sg; });
+    const legs = grp(r), spores = []; for (let i = 0; i < 10; i++) spores.push(add(r, G.sph(0.035, 6, 5), maw));
+    return { body, bulb, crown, budG, petals, budH, mouth, mH, sacs, legs, spores, bark, vein };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, up = k < 0 ? -k / 0.6 : Math.max(0, 1 - k * 0.8); let y = 1.15, pitch = 0, puls = 1, bloom = 0, stab = 0, lift = [0, 0];
+    if (an === 'stance') { y += wave(p) * 0.04; puls = 1 + wave(p) * 0.025; bloom = 0.1; }
+    if (an === 'run') { y += Math.abs(wave(p, 2)) * 0.08 - 0.05; pitch = 0.12; lift = [Math.max(0, wave(p)), Math.max(0, -wave(p))]; }
+    if (an === 'swing') { pitch = k < 0 ? -0.35 * up : -0.35 + Math.min(1, k / 1.3) * 0.65; y += up * 0.2; stab = k; }
+    if (an === 'cast') { puls = 1 + p * 0.12; bloom = p; y += p * 0.1; }
+    s.body.position.y = y; s.body.rotation.x = pitch; s.bulb.scale.set(puls, 1 / Math.sqrt(puls), puls);
+    s.petals.forEach(pg => pg.children[0].rotation.x = 0.2 + bloom * 1.1); s.budH.material.opacity = 0.35 + bloom * 0.6; s.budH.scale.setScalar(0.7 + bloom * 1.3);
+    s.mH.material.opacity = an === 'cast' ? 0.3 + p * 0.5 : an === 'swing' ? 0.3 + up * 0.4 : 0.25; s.mouth.scale.setScalar(an === 'swing' ? 1 + up * 0.3 : 1);
+    s.sacs.forEach((sg, i) => { sg.rotation.x = (an === 'run' ? -0.4 : 0) + wave(p, 1, i * 0.3) * 0.12; sg.rotation.z = wave(p, 1, i * 0.3 + 0.25) * 0.1; });
+    rebuild(s.legs, g => {
+      for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * TAU, sx = Math.sin(a), sz = Math.cos(a), grpI = i % 2, front = sz > 0.5;
+        const H = gbIn(g.parent, s.body, [sx * 0.55, -0.1, sz * 0.5]);
+        let F = V3(sx * 1.45, 0, sz * 1.3 + 0.05), Kz = 0;
+        if (an === 'run') { const ph = wave(p, 1, grpI * 0.5); F.z += ph * 0.35; F.y = lift[grpI] * 0.3; }
+        if (an === 'stance') F.y = 0;
+        if (an === 'swing' && front) { if (stab < 0) { F = V3(sx * 1.0, 1.2 + up * 0.9, sz * 0.8 + 0.2); } else { const u = Math.min(1, stab / 1.3); F = V3(sx * 0.9, lerp(2.0, 0.0, u), lerp(1.0, 1.75, u)); } }
+        if (an === 'cast') F.y = 0;
+        const Kn = H.clone().lerp(F, 0.45).add(V3(sx * 0.25, 0.75 + Kz, sz * 0.2)); if (an === 'swing' && front) Kn.y = Math.max(Kn.y, F.y + 0.3);
+        const q = [gbA(H), [lerp(H.x, Kn.x, 0.6), lerp(H.y, Kn.y, 0.8), lerp(H.z, Kn.z, 0.6)], gbA(Kn), [lerp(Kn.x, F.x, 0.55) + sx * 0.06, lerp(Kn.y, F.y, 0.5), lerp(Kn.z, F.z, 0.55) + sz * 0.06], gbA(F)];
+        add(g, G.tube(q, 1, 24, 7, f => 0.1 * (1 - f * 0.82) + 0.008), s.bark);
+        add(g, G.tube(q.map(v => [v[0] * 1.0, v[1] + 0.03, v[2]]), 1, 20, 4, f => 0.035 * (1 - f * 0.8)), s.vein);
+        for (let j = 0; j < 2; j++) { const c = curve(q).getPointAt(0.3 + j * 0.3); add(g, G.cone(0.03, 0.12, 4), s.bark, [c.x, c.y + 0.07, c.z], [0, 0, (j ? 1 : -1) * 0.6]); }
+        [-1, 1].forEach(c => gbBone(g, F, [F.x + c * 0.08 + sx * 0.06, Math.max(0, F.y - 0.04), F.z + sz * 0.06 + 0.05], 0.025, 0.004, s.bark, 4)); }
+    });
+    s.spores.forEach((o, i) => { const q = (p + i / 10) % 1, a = i * 2.39; o.visible = an === 'cast' || an === 'stance' && i < 3; o.position.set(Math.cos(a) * (0.2 + q * 0.7), 2.3 + q * 0.9 + (an === 'cast' ? p * 0.2 : 0), Math.sin(a) * (0.2 + q * 0.6)); o.scale.setScalar(1 - q * 0.6); });
+  }
+};
+
+/* The Sluice Beast: a great crab of wet mud and knotted roots, a broken sluice gate still wedged on its back, one crusher claw like a mill-stone, eyes on stalks */
+DEF.a23_sluicebeast = {
+  h: 120, R: 2.4, cy: 0.95,
+  build(r) {
+    const mud = m('#8a6a46', { kind: 'stone', rough: 0.42, metal: 0.0, seed: 620 }), mud2 = m('#a4845c', { kind: 'stone', rough: 0.55, metal: 0.0, seed: 621 }), wet = m('#4a3826', { rough: 0.25, metal: 0.05 }),
+      bark = gbM.bark('#3e3020', 622), vein = gbM.root(), plank = m('#7a5a38', { kind: 'wood', rough: 0.85, seed: 623 }), iron = M.rust(), moss = m('#4a6a2a', { kind: 'flesh', rough: 0.9, seed: 624 }),
+      eyeM = glowM('#ffd27a'), water = m('#6ab4d0', { op: 0.55, rough: 0.05, metal: 0.1 });
+    const body = grp(r, [0, 0.72, 0]);
+    add(body, lump(G.sph(0.8, 28, 18), 0.09, 2.2, 625), mud, [0, 0, -0.05], [0, 0, 0], [1.25, 0.5, 1.0]);
+    add(body, lump(G.sph(0.7, 20, 12), 0.05, 3, 626), mud2, [0, -0.15, 0], [0, 0, 0], [1.15, 0.32, 0.9]);
+    for (let i = 0; i < 7; i++) { const a = i / 7 * PI + 0.2, q = []; for (let j = 0; j <= 6; j++) { const b = -1.3 + j / 6 * 2.6; q.push([Math.cos(b) * Math.cos(a) * 1.0, 0.36 * Math.sin(a) * Math.cos(b * 0.6) + 0.02, Math.sin(b) * 0.82 - 0.05]); }
+      add(body, G.tube(q, 1, 24, 6, f => 0.05 * (0.6 + 0.4 * Math.sin(f * PI))), bark); if (i % 2) add(body, G.tube(q.map(v => [v[0], v[1] + 0.035, v[2]]), 1, 20, 4, f => 0.016), vein); }
+    for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; add(body, G.cone(0.04 + (i % 3) * 0.01, 0.16 + (i % 2) * 0.1, 5), wet, [Math.cos(a) * 0.95, -0.2, Math.sin(a) * 0.78 - 0.05], [PI, 0, 0]); }
+    for (let i = 0; i < 6; i++) add(body, lump(G.sph(0.12, 8, 6), 0.04, 5, 630 + i), moss, [Math.cos(i * 1.7) * 0.6, 0.3, Math.sin(i * 1.7) * 0.45 - 0.1], [0, 0, 0], [1.3, 0.4, 1.1]);
+    const gate = grp(body, [0.05, 0.38, -0.15], [0.1, 0.35, -0.42]);
+    for (let i = 0; i < 4; i++) { const len = [1.05, 0.8, 1.15, 0.6][i]; add(gate, G.box(0.2, 0.07, len), plank, [-0.33 + i * 0.22, 0, (i % 2 ? -0.08 : 0.05)], [0, 0, (i - 1.5) * 0.05]);
+      add(gate, G.cone(0.1, 0.2, 4), plank, [-0.33 + i * 0.22, 0, (i % 2 ? -0.08 : 0.05) + len / 2 + 0.08], [PI / 2, PI / 4, 0], [1, 1, 0.35]); }
+    [-0.22, 0.22].forEach(z => { add(gate, G.box(0.92, 0.04, 0.09), iron, [0, 0.05, z]); for (let i = 0; i < 4; i++) add(gate, G.cyl(0.025, 0.025, 0.03, 6), iron, [-0.33 + i * 0.22, 0.08, z]); });
+    add(gate, G.cyl(0.03, 0.03, 0.7, 6), iron, [0.5, 0.18, 0.1], [0.4, 0, 0.9]);
+    const face = grp(body, [0, 0.02, 0.78]);
+    for (let i = 0; i < 4; i++) add(face, G.box(0.08, 0.16, 0.05), wet, [(i - 1.5) * 0.09, -0.1, 0.02], [0.3, 0, 0]);
+    const eyesG = [-1, 1].map(sd => { const st = grp(face, [sd * 0.2, 0.12, -0.05]); add(st, G.cyl(0.035, 0.045, 0.36, 8), bark, [0, 0.18, 0]); add(st, G.sph(0.075, 12, 10), mud2, [0, 0.38, 0]); add(st, G.sph(0.05, 10, 8), eyeM, [0, 0.4, 0.04]); halo(st, [0, 0.4, 0.06], 0.35, '#ffc060', 0.4); return st; });
+    const claws = [[1, 1.25], [-1, 0.75]].map(([sd, sz]) => { const sh = grp(body, [sd * 0.75, -0.05, 0.55]), arm = grp(sh), el = grp(arm, [0, 0, 0.6 * sz]);
+      add(arm, lump(G.cap(0.12 * sz + 0.03, 0.5 * sz, 10), 0.02, 4, 640 + sd), mud2, [0, 0, 0.3 * sz], [PI / 2, 0, 0]);
+      add(arm, G.tube([[0, 0.1, 0.0], [sd * 0.04, 0.16, 0.3 * sz], [0, 0.1, 0.6 * sz]], 1, 12, 5, f => 0.03), bark);
+      const palm = grp(el); add(palm, lump(G.sph(0.32 * sz, 16, 12), 0.04, 3, 642 + sd), mud, [0, 0, 0.28 * sz], [0, 0, 0], [0.85, 0.75, 1.25]);
+      add(palm, G.tor(0.26 * sz, 0.03, 6, 20), bark, [0, 0, 0.2 * sz], [0, 0, 0], [1, 0.8, 1]);
+      add(palm, lump(G.cone(0.2 * sz, 0.6 * sz, 10), 0.03, 4, 644 + sd), mud2, [0, 0.07, 0.75 * sz], [PI / 2, 0, 0], [1, 1, 0.6]); add(palm, G.cone(0.07 * sz, 0.2 * sz, 6), wet, [0, 0.07, 1.1 * sz], [PI / 2, 0, 0]);
+      const fin = grp(palm, [0, -0.1 * sz, 0.4 * sz]); add(fin, lump(G.cone(0.16 * sz, 0.55 * sz, 10), 0.02, 4, 646 + sd), mud2, [0, -0.03, 0.27 * sz], [PI / 2, 0, 0], [1, 1, 0.6]); add(fin, G.cone(0.05 * sz, 0.16 * sz, 6), wet, [0, -0.03, 0.6 * sz], [PI / 2, 0, 0]);
+      for (let i = 0; i < 3; i++) add(fin, G.cone(0.03, 0.08, 4), mud2, [0, 0.05, 0.1 + i * 0.12 * sz], [0, 0, 0]);
+      return { sh, arm, el, fin, sd, sz }; });
+    const legs = grp(r), drips = []; for (let i = 0; i < 12; i++) drips.push(add(r, G.sph(0.04 + (i % 3) * 0.015, 8, 6), water));
+    return { body, gate, face, eyesG, claws, legs, drips, mud2, bark, wet };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, up = k < 0 ? -k / 0.6 : Math.max(0, 1 - k * 0.8); let y = 0.72, pitch = 0, roll = 0, rear = 0;
+    const [C, c2] = s.claws; C.sh.rotation.set(-0.25, -0.35, 0); C.el.rotation.set(0, 0.7, 0); C.fin.rotation.x = -0.15; c2.sh.rotation.set(-0.2, 0.45, 0); c2.el.rotation.set(0, -0.8, 0); c2.fin.rotation.x = -0.2;
+    if (an === 'stance') { y += wave(p) * 0.025; C.fin.rotation.x = -0.15 - Math.max(0, wave(p)) * 0.25; c2.sh.rotation.x = -0.2 + wave(p, 1, 0.3) * 0.08; s.eyesG.forEach((e, i) => e.rotation.z = wave(p, 1, i * 0.4) * 0.15); }
+    if (an === 'run') { y += Math.abs(wave(p, 2)) * 0.05; roll = wave(p) * 0.06; pitch = 0.06; C.sh.rotation.x = -0.45; c2.sh.rotation.x = -0.4; s.eyesG.forEach(e => e.rotation.x = -0.4); }
+    if (an === 'swing') { const u = Math.min(1, Math.max(0, k) / 1.3); C.sh.rotation.x = k < 0 ? -0.25 - up * 1.2 : -1.45 + u * 1.75; C.sh.rotation.y = -0.35 + (k < 0 ? 0 : u * 0.3); C.el.rotation.y = 0.7 - (k < 0 ? up * 0.3 : u * 0.1);
+      C.fin.rotation.x = k < 0 ? -0.15 - up * 0.6 : -0.75 + u * 0.75; pitch = k < 0 ? -up * 0.2 : u * 0.12; rear = k < 0 ? up * 0.12 : 0; }
+    if (an === 'cast') { rear = p * 0.25; pitch = -p * 0.35; C.sh.rotation.x = -0.25 - p * 1.3; c2.sh.rotation.x = -0.2 - p * 1.3; C.fin.rotation.x = -0.15 - p * 0.6; c2.fin.rotation.x = -0.2 - p * 0.6; s.eyesG.forEach((e, i) => e.rotation.z = (i ? -1 : 1) * p * 0.4); }
+    if (an !== 'stance') s.eyesG.forEach((e, i) => { if (an !== 'cast') e.rotation.z = 0; if (an !== 'run') e.rotation.x = 0; });
+    s.body.position.y = y + rear; s.body.rotation.set(pitch, 0, roll);
+    rebuild(s.legs, g => {
+      for (let i = 0; i < 6; i++) { const sd = i < 3 ? -1 : 1, j = i % 3, z = 0.35 - j * 0.38, grpI = (i + j) % 2;
+        const H = gbIn(g.parent, s.body, [sd * 0.85, -0.12, z]); let F = V3(sd * 1.6, 0, z * 1.45 - 0.05);
+        if (an === 'run') { F.z += wave(p, 1, grpI * 0.5) * 0.28; F.y = Math.max(0, wave(p, 1, grpI * 0.5 + 0.25)) * 0.22; }
+        if (an === 'cast' && j === 0) F.z += 0.1;
+        const K = H.clone().lerp(F, 0.45).add(V3(sd * 0.2, 0.55, 0));
+        const K2 = K.clone().lerp(F, 0.5).add(V3(sd * 0.05, 0.08, 0)); gbBone(g, H, K, 0.1, 0.08, s.mud2); add(g, G.sph(0.09, 8, 6), s.bark, gbA(K)); gbBone(g, K, K2, 0.08, 0.06, s.mud2); add(g, G.sph(0.065, 8, 6), s.bark, gbA(K2)); gbBone(g, K2, F, 0.06, 0.012, s.wet); add(g, G.cone(0.03, 0.14, 4), s.mud2, [K.x, K.y + 0.08, K.z], [0, 0, -sd * 0.4]); }
+    });
+    s.drips.forEach((o, i) => { const q = (p * (an === 'run' ? 2 : 1) + i / 12) % 1, a = i / 12 * TAU; o.visible = (an !== 'swing' || k > 0.8) && (an !== 'run' || i % 2 === 0);
+      if (an === 'swing') o.position.set(0.85 + Math.cos(a) * (0.3 + q * 0.5), 0.1 + Math.sin(q * PI) * 0.5, 1.5 + Math.sin(a) * (0.3 + q * 0.4));
+      else o.position.set(Math.cos(a) * 1.0, s.body.position.y - 0.25 - q * (s.body.position.y - 0.2), Math.sin(a) * 0.8 - 0.05); o.scale.set(1, 1 + q, 1); });
+  }
+};
+
+/* ---------------- group B enemies ---------------- */
+/* Root Eel: a braided eel of root strands with green light between them, a blunt bark head with a ring mouth, fins of glowing filaments; swims through the air */
+DEF.e_rooteel = {
+  h: 62, R: 1.5, cy: 0.62,
+  build(r) {
+    const bark = gbM.bark('#7a5a3a', 660), core = m('#86d848', { glow: '#58c020', gi: 1.3, rough: 0.4 }), fil = m('#e8ffb0', { glow: '#a8f060', gi: 1.6, op: 0.8, side: 1 }), ring = glowM('#eaffb8');
+    const body = grp(r), head = grp(r);
+    head.scale.setScalar(1.3); add(head, lump(G.sph(0.13, 14, 10), 0.015, 5, 661), bark, [0, 0, 0], [0, 0, 0], [1, 0.85, 1.35]);
+    add(head, G.tor(0.07, 0.022, 6, 16), bark, [0, -0.01, 0.17]); add(head, G.cyl(0.055, 0.055, 0.02, 14), ring, [0, -0.01, 0.17], [PI / 2, 0, 0]);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; add(head, G.cone(0.012, 0.05, 3), m('#f4f0d8', { rough: 0.5 }), [Math.cos(a) * 0.055, Math.sin(a) * 0.055 - 0.01, 0.17], [-PI / 2, 0, 0]); }
+    [-1, 1].forEach(sd => { add(head, G.box(0.05, 0.012, 0.012), ring, [sd * 0.08, 0.05, 0.09], [0, sd * 0.5, 0]);
+      for (let i = 0; i < 4; i++) add(head, G.tube([[sd * 0.08, 0.02, -0.02], [sd * (0.18 + i * 0.02), 0.06 + i * 0.03, -0.1], [sd * (0.24 + i * 0.03), 0.04 + i * 0.05, -0.22]], 0.006, 8, 3), fil); });
+    const mh = halo(head, [0, 0, 0.2], 0.4, '#c8ff70', 0.35);
+    return { body, head, mh, bark, core, fil };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, sp = an === 'run' ? 2 : 1; let amp = 0.16, hy = 0.72, hz = 0.55, dir = [0, -0.1, 1], y0 = 0.5;
+    if (an === 'stance') { hy += wave(p) * 0.06; }
+    if (an === 'run') { amp = 0.24; hy = 0.6 + wave(p, 2) * 0.05; hz = 0.75; y0 = 0.45; }
+    if (an === 'swing') { if (k < 0) { const u = -k / 0.6; hy = 0.75 + u * 0.25; hz = 0.4 - u * 0.35; amp = 0.16 + u * 0.12; dir = [0, 0.3, 1]; } else { const u = Math.min(1, k / 1.3); hy = 1.0 - u * 0.65; hz = 0.05 + u * 0.95; amp = 0.1; dir = [0, -0.45, 1]; } }
+    if (an === 'cast') { hy = 0.8 + p * 0.35; hz = 0.35; amp = 0.1 + p * 0.1; dir = [0, 0.5 * p, 1]; s.core.emissiveIntensity = 1.3 + p * 1.6; } else s.core.emissiveIntensity = 1.3;
+    const pts = []; for (let i = 0; i <= 6; i++) { const f = i / 6; pts.push([Math.sin((f * 1.3 - p * sp) * TAU) * amp * (1 - f * 0.6), lerp(y0 + 0.1, hy, f * f), lerp(-0.85, hz - 0.12, f)]); }
+    rebuild(s.body, g => { gbBraid(g, pts, 0.085, f => 0.35 + 0.65 * Math.sin(Math.min(1, f * 1.4 + 0.1) * PI * 0.5), s.bark, s.core, 3, 4, 0.42, 0.72);
+      const cu = curve(pts); for (let i = 1; i < 6; i++) { const t = i / 6, q = cu.getPointAt(t), fl = (an === 'cast' ? 0.12 + p * 0.1 : 0.1) * (1 - t * 0.4);
+        [-1, 1].forEach(sd => add(g, G.tube([[q.x, q.y + 0.03, q.z], [q.x + sd * fl * 0.6, q.y + fl * 0.9, q.z - 0.05], [q.x + sd * fl, q.y + fl * 1.2 + wave(p, sp, t) * 0.03, q.z - 0.15]], 0.006, 8, 3), s.fil)); }
+      const t0 = pts[0]; add(g, G.tube([t0, [t0[0], t0[1] - 0.05, t0[2] - 0.15], [t0[0] + wave(p, sp) * 0.08, t0[1] + 0.05, t0[2] - 0.28]], 0.012, 10, 4, f => 1 - f * 0.8), s.core); });
+    s.head.position.set(pts[6][0], hy, hz); gbAim(s.head, dir, 'z');
+    s.mh.material.opacity = an === 'cast' ? 0.35 + p * 0.5 : an === 'swing' && k > 0 ? 0.6 : 0.3;
+  }
+};
+
+/* Frost-thing: a low ice crawler, dark chitin rimed white, a back of clear ice crystals, short spiked legs, four pale eyes and hooked mandibles */
+DEF.e_frostthing = {
+  h: 54, R: 1.3, cy: 0.45,
+  build(r) {
+    const shell = m('#4f7698', { kind: 'scale', rough: 0.45, metal: 0.05, seed: 680 }), rime = m('#e8f4fb', { kind: 'stone', rough: 0.8, seed: 681 }), ice = gbM.ice(),
+      crys = m('#9ad8f8', { op: 0.62, rough: 0.03, metal: 0.1, glow: '#2a98e0', gi: 1.1 }), eyeM = glowM('#e4fbff'), claw = m('#dff4ff', { rough: 0.2, metal: 0.3 });
+    const body = grp(r, [0, 0.32, 0]);
+    add(body, lump(G.sph(0.27, 18, 12), 0.02, 4, 682), shell, [0, 0.02, -0.25], [0, 0, 0], [1.05, 0.62, 1.25]);
+    add(body, lump(G.sph(0.21, 16, 12), 0.015, 4, 683), shell, [0, 0.04, 0.08], [0, 0, 0], [1.1, 0.65, 0.9]);
+    add(body, lump(G.sph(0.27, 14, 10), 0.05, 5, 684), rime, [0, 0.05, -0.22], [0, 0, 0], [0.75, 0.36, 1.0]);
+    for (let i = 0; i < 4; i++) add(body, G.tor(0.25 - Math.abs(i - 1.5) * 0.03, 0.012, 5, 18, PI), rime, [0, 0.02, -0.1 - i * 0.12], [0, PI / 2, 0], [1, 0.6, 1.05]);
+    const crystals = grp(body);
+    [[0, 0.17, -0.12, 0.22, 0], [0.1, 0.15, -0.28, 0.17, 0.35], [-0.11, 0.15, -0.25, 0.19, -0.4], [0.03, 0.13, -0.42, 0.14, 0.15], [-0.05, 0.16, 0.02, 0.12, -0.2], [0.14, 0.11, -0.05, 0.1, 0.6], [-0.15, 0.1, -0.08, 0.11, -0.65]].forEach(([x, y, z, h, tz], i) => {
+      const c = grp(crystals, [x, y, z], [-0.3, 0, tz]); c.scale.setScalar(1.35); add(c, G.cyl(h * 0.22, h * 0.26, h, 6), crys, [0, h / 2, 0]); add(c, G.cone(h * 0.22, h * 0.45, 6), crys, [0, h + h * 0.22, 0]); });
+    const head = grp(body, [0, 0.02, 0.27]);
+    add(head, lump(G.sph(0.13, 14, 10), 0.012, 5, 685), shell, [0, 0, 0], [0, 0, 0], [1.15, 0.7, 1]); add(head, G.sph(0.1, 10, 8), rime, [0, 0.05, -0.02], [0, 0, 0], [1.1, 0.4, 1]);
+    [[-0.06, 0.06], [0.06, 0.06], [-0.1, 0.03], [0.1, 0.03]].forEach(([x, y], i) => add(head, G.sph(i < 2 ? 0.022 : 0.016, 8, 6), eyeM, [x, y, 0.1]));
+    const eh = halo(head, [0, 0.05, 0.14], 0.35, '#bfefff', 0.25);
+    const mand = [-1, 1].map(sd => { const mg = grp(head, [sd * 0.06, -0.03, 0.1]); add(mg, G.tube([[0, 0, 0], [sd * 0.05, -0.01, 0.07], [sd * 0.01, -0.02, 0.14], [-sd * 0.03, -0.02, 0.15]], 0.016, 12, 5, f => 1 - f * 0.8), claw); return mg; });
+    const legs = [0, 1, 2].flatMap(j => [-1, 1].map(sd => { const L = limb(body, [sd * 0.22, -0.04, 0.1 - j * 0.2], 0.22, 0.26, 0.045, 0.034, shell, G.cone(0.035, 0.1, 4)); L.foot.children[0].rotation.x = PI; L.foot.children[0].material = claw;
+      add(L.knee, G.cone(0.02, 0.07, 4), ice, [0, 0.02, 0], [0, 0, -sd * 0.9]); L.sd = sd; L.j = j; return L; }));
+    const breath = halo(head, [0, -0.02, 0.3], 0.45, '#bff4ff', 0);
+    return { body, head, crystals, mand, legs, eh, breath, crys };
+  },
+  pose(s, an, p) {
+    const k = an === 'swing' ? strike(p) : 0, up = k < 0 ? -k / 0.6 : Math.max(0, 1 - k * 0.8); let y = 0.32, pitch = 0, z = 0, bite = 0.1, hp = 0;
+    s.legs.forEach(L => { L.root.rotation.set(0, (1 - L.j) * 0.45 * L.sd, -L.sd * 1.05); L.knee.rotation.set(0, 0, L.sd * 1.75); });
+    if (an === 'stance') { y += wave(p) * 0.012; bite = 0.1 + Math.max(0, wave(p, 2)) * 0.2; }
+    if (an === 'run') { y += Math.abs(wave(p, 2)) * 0.025; s.legs.forEach(L => { const ph = ((L.j + (L.sd > 0 ? 1 : 0)) % 2) * 0.5; L.root.rotation.y += wave(p, 2, ph) * 0.45 * L.sd; L.root.rotation.z -= L.sd * Math.max(0, wave(p, 2, ph + 0.25)) * 0.35; }); pitch = 0.05; }
+    if (an === 'swing') { pitch = k < 0 ? -0.3 * up : -0.3 + Math.min(1, k / 1.3) * 0.5; z = Math.max(0, k) * 0.18; y += up * 0.05; bite = k < 0 ? 0.1 + up * 0.6 : Math.max(0, 0.7 - k * 0.6); hp = k < 0 ? -up * 0.2 : 0.15; }
+    if (an === 'cast') { pitch = -p * 0.25; y += p * 0.05; bite = p * 0.6; hp = -p * 0.25; }
+    s.body.position.set(0, y, z); s.body.rotation.x = pitch; s.head.rotation.x = hp; s.mand.forEach((mg, i) => mg.rotation.y = (i ? -1 : 1) * bite);
+    s.crys.emissiveIntensity = an === 'cast' ? 0.9 + p * 2 : 0.9; s.breath.material.opacity = an === 'cast' ? p * 0.6 : 0; s.breath.scale.setScalar(an === 'cast' ? 0.35 + p * 0.6 : 1);
+  }
+};
 // ===== end of group B =====
 
 // (spacer: keep these lines so the groups merge cleanly)

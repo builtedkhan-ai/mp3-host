@@ -59592,7 +59592,7 @@ function rmBtn(){let m=$('mMeas');const want=rmOpen();if(want&&!m){m=document.cr
  see:{blade:{pia:'Why is there a sword hilt on your hand? A blue one. Show me. SHOW me.',maren:'What\'s that on your palm? It looks like the handle of a sword. Don\'t say ink.',odile:'That burn on your hand is shaped like a sword hilt. Burns don\'t come in shapes.',wex:'A hilt. On your palm. People would pay to see that. I\'m only saying.',bran:'That\'s a hilt mark. I\'ve held enough swords to know one. Where\'s the sword?'},
   aegis:{bran:'Your shirt\'s glowing. Shield shape. I used to wear one of those. Mine didn\'t glow.',pia:'Something\'s glowing under your shirt. Are you a lamp now?',maren:'Your shirt\'s glowing, love. Through the cloth.',odile:'You\'ve got light coming out of your collar. I\'m not asking. I\'m noticing.',wex:'Your chest is glowing. That\'s either very good or very bad for business.'},
   comet:{bran:'Your boots are smoking. Did you land on something? From how high?',pia:'Your leg\'s all orange stripes. Like a tiger. A hot tiger.',maren:'There\'s light on your ankle. Sit down. Sit DOWN.',odile:'There\'s scorch on your trousers. From the inside.',wex:'Why are your boots smoking?'}},
- ally:{blade:'That mark on your hand. Since when?',aegis:'Your chest is lit up. You know that, right?',comet:'Your legs are smoking. Normal, is it?'}};
+ ally:{blade:'That sword of yours. Can you call it whenever you want, or does it just show up?',aegis:'Those shields. Do they go where you want, or where they want?',comet:'You come down out of the sky like that every time? How do you know where you\'ll land?'}};
 /* The mark: after a fight with the knack, ONE new person may notice it and ask. He answers (truth / lie / dodge) and that person never asks again.
    No hiding menu every time. When everyone at home has asked, it stops. */
 const MKW=['pia','maren','odile','wex','bran'],
@@ -59604,9 +59604,31 @@ const MKW=['pia','maren','odile','wex','bran'],
   odile:{truth:"Keep it off my board. The board doesn't need to know.",lie:"Sure. Next time, burn it in a less interesting shape.",dodge:"I'm not asking. I'm writing it down, though."},
   wex:{truth:"Free advice. Never show that to anyone who sells things. Like me.",lie:"Ha. I sell lies. I wouldn't buy that one.",dodge:"Nothing's free. Not even nothing. I'll remember."},
   bran:{truth:"Hm. Wrap it before Odile sees. I'll say you burned it on my stove.",lie:"My stove. Right. I'll back you up.",dodge:"Good. Say less. Always say less."}};
+/* People who already know about his powers don't ask about the mark. Their next talk is about the power itself, once per knack.
+   They know if: they're on the "who knows" list, their watcher bar filled, his rank is on file, a story choice told them, or the story showed them (chapter they saw it in). */
+const MKK={bran:'c4',wex:'c10',maren:'c19',pia:'c20',odile:'c20'},
+ MKQ={blade:{pia:'Can I hold the sword? Just once. I won\'t swing it. Much.',maren:'That sword that comes out of your hand. Does it hurt you, love? Tell me the truth.',odile:'So the sparks make swords now too. Does it go away when you tell it to?',wex:'A sword out of thin air. Can you make two? I could sell the second one.',bran:'So it\'s swords now. You hold it like a shovel. Who\'s teaching you?'},
+  aegis:{pia:'Can you put one of your shields on me? I want to stand in the rain and stay dry.',maren:'Those shields of yours. Do they stop everything? Even the big ones?',odile:'Your shields. How many can you make before you run out?',wex:'A shield that weighs nothing. Do you know what a guard would pay for that?',bran:'You stand behind those shields like you\'ve never been hit. How much can they take?'},
+  comet:{pia:'You jump so high. How high can you go? Can you take me next time?',maren:'You come down out of the sky now. How do you know where you\'ll land?',odile:'You drop on them from the sky. Do you aim, or just hope?',wex:'You jump like a cat off a bell tower. Do you land soft, or does the street pay?',bran:'Jumping off things and landing on people. Does your knee hold up? Mine wouldn\'t.'}},
+ MKQA={blade:[['open',"It comes when I close my hand. It goes when I let go."],['short',"I'm still working it out."],['joke',"Ask the sword. It doesn't talk much."]],
+  aegis:[['open',"They go where I look. Something big can still break them."],['short',"I'm still working it out."],['joke',"They stop everything except questions."]],
+  comet:[['open',"I pick a spot and go. The landing is the hard part."],['short',"I'm still working it out."],['joke',"Mostly I land on whoever started it."]]},
+ MKQR={pia:{open:"That's the best thing I've ever seen. Better than fireworks.",short:"Work it out faster. I have questions. A list.",joke:"Not funny. Okay. A little funny."},
+  maren:{open:"Then I'll stop worrying. No, I won't. But thank you for telling me.",short:"Work it out slowly, then. Slow is safe.",joke:"Don't you joke with me. Eat your soup."},
+  odile:{open:"Good. Things that make sense can go on the board. You almost do.",short:"Then don't work it out near my board.",joke:"Funny. Keep it off my board."},
+  wex:{open:"See, that's useful. Useful is worth money. I'll think of a price.",short:"Everyone's working it out. The smart ones charge while they do.",joke:"Ha. Keep that one. People like a hero who jokes."},
+  bran:{open:"Good. Know your tool, so it doesn't run you.",short:"Work it out somewhere I can see you.",joke:"Hm. Stay funny. Funny lives longer."}};
+function mkKnows(w){if(!P)return false;const f=P.flags||{};if(P.knows.includes(w)||f['seen_'+w]||rmKnown())return true;
+  if((w==='pia'&&(f.toldPia||f.t_pia))||(w==='maren'&&f.marenKnew)||(w==='bran'&&f.t_bran))return true;
+  const i=MKK[w]?CHAP.findIndex(c=>c.id===MKK[w]):-1;return i>=0&&P.ch>i}
+function mkAsk(k,w,nm){sheet(nm+' asks',`<p style="margin:0 0 10px;color:var(--dim);font-style:italic">${esc(nm)} already knows what you can do.</p><p style="margin:0 0 12px"><b>${esc(nm)}:</b> "${esc(fillN(MKQ[k][w]))}"</p>${MKQA[k].map((o,i)=>`<button class="btn wide" data-mq="${i}" style="margin-top:6px;text-align:left;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.3;height:auto;padding:10px 12px">"${esc(o[1])}"</button>`).join('')}`,
+   b=>b.querySelectorAll('[data-mq]').forEach(x=>x.addEventListener('click',()=>{const a=MKQA[k][+x.dataset.mq][0];closeSheet();au.sfx('ui');
+     P.flags.mkN=P.flags.mkN||{};(P.flags.mkN[k]=P.flags.mkN[k]||[]).push(w);P.flags['mkq_'+w]=a;
+     if(!P.knows.includes(w))P.knows.push(w);save();setTimeout(()=>bark(w,MKQR[w][a]),250)})))}
 function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||P.ch>=2)&&(w!=='bran'||P.ch>=1))}
 function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit,left=mkLeft(k);if(!left.length){save();return}
   const w=left[Math.floor(Math.random()*left.length)],nm=w==='maren'?'Mom':fillN(CAST[w].name);
+  if(mkKnows(w)&&MKQ[k]&&MKQ[k][w]){mkAsk(k,w,nm);return}
   sheet(nm+' noticed',`<p style="margin:0 0 10px;color:var(--dim);font-style:italic">${esc(MK.where[k])}</p><p style="margin:0 0 12px"><b>${esc(nm)}:</b> "${esc(fillN(MK.see[k][w]))}"</p>${MKA[k].map((o,i)=>`<button class="btn wide" data-mk="${i}" style="margin-top:6px;text-align:left;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.3;height:auto;padding:10px 12px">"${esc(o[1])}"</button>`).join('')}`,
    b=>b.querySelectorAll('[data-mk]').forEach(x=>x.addEventListener('click',()=>{const a=MKA[k][+x.dataset.mk][0];closeSheet();au.sfx('ui');
      P.flags.mkN=P.flags.mkN||{};(P.flags.mkN[k]=P.flags.mkN[k]||[]).push(w);P.flags['mk_'+w]=a;P.flags.mkSeen=(P.flags.mkSeen||0)+1;

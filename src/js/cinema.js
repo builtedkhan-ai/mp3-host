@@ -556,8 +556,79 @@ function bubble(txt,b,age,side){const k=back(seg(age,.45,.8));if(k<=0)return;con
   draw();g.fillStyle='#fbf7ee';g.fill();g.lineWidth=2.4;g.strokeStyle='#0d0907';g.stroke();g.beginPath();g.ellipse(cx,cy,w/2+4.6,h/2+2.6,0,0,TAU);g.fillStyle='#fbf7ee';g.fill();
   g.fillStyle='#120c08';g.textAlign='center';g.textBaseline='middle';lines.forEach((l,j)=>g.fillText(l,cx,cy+(j-(lines.length-1)/2)*lh));g.restore()}
 
+/* =========================================================================================
+   6. TIDE CHEST: the chest drops in on a splash, shakes while light leaks out, bursts open with water and light,
+      and the item flies out of it. Only downloaded sprites (ASC.TIDE, ASC.FXP); this code moves and tints them.
+   ========================================================================================= */
+const TIMG={};function timg(k){const src=(ASC.TIDE&&ASC.TIDE[k])||(ASC.FXP&&ASC.FXP[k]);if(!src)return null;let im=TIMG[k];if(!im){im=TIMG[k]=new Image();im.src=src}return im.complete&&im.naturalWidth?im:null}
+const TINT={};function tinted(k,col){const im=timg(k);if(!im)return null;const key=k+col;if(TINT[key])return TINT[key];
+  const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);
+  x.globalCompositeOperation='multiply';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0);return TINT[key]=c}
+function sprite(im,x,y,s,a,rot,add){if(!im||a<=0)return;const w=im.width||im.naturalWidth,h=im.height||im.naturalHeight,k=s/Math.max(w,h);g.save();g.globalAlpha=clamp(a,0,1);if(add)g.globalCompositeOperation='lighter';g.translate(x,y);if(rot)g.rotate(rot);g.drawImage(im,-w*k/2,-h*k/2,w*k,h*k);g.restore()}
+function chest(d){if(ASC.cx.off){d.done&&d.done();return}
+  ['shut','open','ray','splash','drop','foam','sparkle','star','light_01','flare_01'].forEach(timg);
+  const n=seen('tchest'),f=fast(),L=f?2.6:n<2?4.4:n<6?3.6:3;const IMP=L<3?.85:L<4?1.15:1.45;
+  start({kind:'chest',d,L,IMP,beats:[IMP,IMP+.95],out:.4,wet:[],spk:[],init(o){sfx('tele')},draw:drawChest,done:d.done});}
+function wetBurst(o,x,y,n,sp,up,r){for(let i=0;i<n;i++){const an=-Math.PI/2+(Math.random()-.5)*(up?1.7:3.1),s=sp*(.35+Math.random()*.8);
+  o.wet.push({k:Math.random()<.5?'drop':'splash',x:x+(Math.random()-.5)*r*.25,y,vx:Math.cos(an)*s,vy:Math.sin(an)*s*(up?1:.55),l:.7+Math.random()*.8,m:1.5,s:(Math.random()<.5?r*.05:r*.09)*(.6+Math.random()*.8),rot:Math.random()*TAU})}}
+function drawChest(o,dt){const d=o.d,t=o.t,L=o.L,IMP=o.IMP,r=R(),it=t-IMP,col=d.col||'#a46bff';
+  const out=clamp((L-t)/.4,0,1),a=Math.min(ez(t/.3),out),land=W>H*1.15;
+  const cx=land?W*.3:W/2,cy=land?H*.55:H*.66,Cs=clamp(r*(land?.6:.62),150,320);
+  const tx=land?W*.68:W/2,ty=land?H*.3:H*.22,S=clamp(r*.34,96,200);
+  // backdrop: the satchel goes dark, a cold canal-green glow comes up from the bottom
+  g.fillStyle=`rgba(3,8,12,${.92*a})`;g.fillRect(0,0,W,H);
+  {const gr=g.createLinearGradient(0,H,0,H*.35);gr.addColorStop(0,rgba('#1d6f78',.55*a));gr.addColorStop(1,rgba('#1d6f78',0));g.fillStyle=gr;g.fillRect(0,0,W,H)}
+  // the tide rising: 0 A.D. shore foam strips rolling in along the bottom
+  const foam=tinted('foam','#9fe9f0');if(foam){const rise=ez(seg(t,0,IMP))*.6+(it>0?.4*ez(seg(it,0,.5)):0),fh=clamp(r*(land?.2:.28),70,160),fw=fh*2;
+    for(let row=0;row<3;row++){const y=H-fh*(.15+row*.32)*rise-fh*.2,sh=((TT*(18+row*9))%fw)*(row%2?-1:1);g.save();g.globalAlpha=a*(.55-row*.15);g.globalCompositeOperation='lighter';
+      for(let x=-fw+sh;x<W+fw;x+=fw)g.drawImage(foam,x,y,fw,fh);g.restore()}}
+  // landing: the chest falls in and hits the water
+  const fall=seg(t,0,.42),land0=t>=.42;let y=cy,sx=1,sy=1,rot=0,jx=0;
+  if(!land0){y=-Cs+(cy+Cs)*ein(fall)}
+  else{if(!o.landed){o.landed=1;sfx('chest');vib([40,30,40]);wetBurst(o,cx,cy+Cs*.4,40,r*1.2,0,Cs)}
+    const b=t-.42;if(b<.35){const k=Math.sin(b/.35*Math.PI);sy=1-.12*k;sx=1+.1*k}
+    if(it<0){const sh=Math.pow(seg(t,.8,IMP),1.6);rot=Math.sin(TT*38)*.07*sh;jx=Math.sin(TT*51)*Cs*.025*sh;if(sh>.05&&!o.rk){o.rk=1;sfx('ui')}}}
+  // light leaking out from behind the lid before it opens, bursting after
+  const leak=it<0?Math.pow(seg(t,.7,IMP),2)*.85:Math.max(0,1-it/1.6)*1+.35;
+  {const ray=tinted('ray',col),ray2=timg('ray');for(let i=0;i<6;i++){const ang=-Math.PI/2+(i-2.5)*.33+Math.sin(TT*.8+i)*.05,len=Cs*(it<0?1.3:1.8+.6*ez(seg(it,0,.4)));
+      g.save();g.translate(cx,cy-Cs*.12);g.rotate(ang+Math.PI/2);g.globalCompositeOperation='lighter';g.globalAlpha=a*leak*(i%2?.55:.9);
+      const im=i%2?ray2:ray;if(im)g.drawImage(im,-len*.35,-len,len*.7,len);g.restore()}}
+  {const lg=tinted('light_01',col);sprite(lg,cx,cy-Cs*.1,Cs*(1.2+leak*.8+.05*Math.sin(TT*6)),a*leak*.8,0,1)}
+  // the chest (Flare's boss chest: shut, then open)
+  const ch=timg(it<0?'shut':'open');if(ch){const h=Cs*.94,w=h*ch.naturalWidth/ch.naturalHeight;g.save();g.globalAlpha=a;g.translate(cx+jx,y+Cs*.45);g.rotate(rot);g.scale(sx,sy);g.drawImage(ch,-w/2,-h,w,h);g.restore()}
+  // twinkles around it (Flare sparkle frames)
+  {const sp=timg('sparkle');if(sp){const N=ASC.TIDE.SPK||20,fw=sp.naturalWidth/N,fh=sp.naturalHeight,fr=Math.floor(TT*20)%N,ss=Cs*1.1;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a*clamp(.3+leak,0,1);
+      g.drawImage(sp,fr*fw,0,fw,fh,cx-ss/2,cy-ss*.7,ss,ss*fh/fw);if(it>0)g.drawImage(sp,((fr+7)%N)*fw,0,fw,fh,tx-ss*.55,ty-ss*.55,ss*1.1,ss*1.1*fh/fw);g.restore()}}
+  // the burst
+  if(it>=0&&!o.hit){o.hit=1;sfx('open');setTimeout(()=>sfx(d.r>=6?'dropU':d.r>=5?'dropM':d.r>=4?'dropL':'dropE'),120);vib(d.r>=5?[60,40,140]:[50,30,80]);wetBurst(o,cx,cy-Cs*.15,90,r*1.7,1,Cs);wetBurst(o,cx,cy+Cs*.3,30,r*.9,0,Cs);
+    for(let i=0;i<26;i++){const an=Math.random()*TAU,s=r*(.4+Math.random()*1.1);o.spk.push({x:cx,y:cy-Cs*.15,vx:Math.cos(an)*s,vy:Math.sin(an)*s-r*.3,l:.6+Math.random()*.9,s:8+Math.random()*16,rot:Math.random()*TAU})}}
+  // water and stars flying
+  for(let i=o.wet.length-1;i>=0;i--){const p=o.wet[i];p.l-=dt;if(p.l<=0){o.wet.splice(i,1);continue}p.vy+=r*1.9*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    const im=p.k==='drop'?tinted('drop','#d8fbff'):tinted('splash','#c9f6ff');if(!im)continue;const k=clamp(p.l/.5,0,1);if(p.k==='drop')sprite(im,p.x,p.y,p.s*2.4,a*k,Math.atan2(p.vy,p.vx)-Math.PI/2,1);else sprite(im,p.x,p.y,p.s*1.8,a*k,p.rot+p.l,1)}
+  {const st=tinted('star','#ffffff');for(let i=o.spk.length-1;i>=0;i--){const p=o.spk[i];p.l-=dt;if(p.l<=0){o.spk.splice(i,1);continue}p.vx*=1-dt*1.5;p.vy=p.vy*(1-dt*1.5)+r*.5*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=dt*4;sprite(st||timg('star'),p.x,p.y,p.s,a*clamp(p.l/.4,0,1),p.rot,1)}}
+  // the item flies up out of the chest
+  if(it>0){const k=ez(seg(it,0,.55)),pop=back(seg(it,.35,.8)),ix=cx+(tx-cx)*k,iy=(cy-Cs*.2)+(ty-(cy-Cs*.2))*k-Math.sin(k*Math.PI)*r*.18,sc=(.25+.75*k)*(1+.12*(pop-1)),spin=(1-k)*TAU;
+    {const fl=tinted('flare_01',col);sprite(fl,ix,iy,S*2.6*(.7+.1*Math.sin(TT*3)),a*(.75*k),TT*.4,1);const lg=tinted('light_01',col);sprite(lg,ix,iy,S*2,a*k*.9,0,1)}
+    g.save();g.globalAlpha=a;g.translate(ix,iy+Math.sin(TT*2.2)*r*.008*k);g.rotate(spin);g.scale(sc,sc);
+    const ip=d.icon;if(ip){g.save();g.translate(-S/2,-S/2);g.scale(S/512,S/512);g.lineJoin='round';g.lineWidth=40;g.strokeStyle='rgba(6,8,10,.92)';g.stroke(ip);
+      const fill=g.createLinearGradient(0,0,0,512);fill.addColorStop(0,'#ffffff');fill.addColorStop(.45,col);fill.addColorStop(1,rgba(col,.7));g.fillStyle=fill;g.fill(ip);
+      g.save();g.clip(ip);const sw=((TT*.6)%1.6)*900-200,sg=g.createLinearGradient(sw-120,0,sw+120,512);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.5,'rgba(255,255,255,.7)');sg.addColorStop(1,'rgba(255,255,255,0)');g.globalCompositeOperation='lighter';g.fillStyle=sg;g.fillRect(0,0,512,512);g.restore();
+      g.lineWidth=7;g.strokeStyle='rgba(255,255,255,.5)';g.stroke(ip);g.restore()}
+    g.restore();
+    // words: rarity, name, slot and level
+    const wy=ty+S*.7+clamp(r*.07,26,44);
+    {const k2=ez(seg(it,.45,.85));if(k2>0){g.save();g.globalAlpha=a*k2;g.textAlign='center';g.textBaseline='alphabetic';const fs=Math.round(clamp(r*.042,13,18));g.font=`600 ${fs}px ${COND}`;spacing(clamp(3+k2*5,3,8));g.fillStyle=col;g.fillText((d.rname||'').toUpperCase(),tx,wy);spacing(0);rule(tx,wy+8,Math.min(land?W*.2:W*.34,200)*k2,col,1);g.restore()}}
+    {const k3=ez(seg(it,.6,1.05));if(k3>0){g.save();g.globalAlpha=a*k3;g.textAlign='center';const nm=d.name||'';const fs=fitFont(nm,600,Math.round(clamp(r*.075,22,44)),SERIF,land?W*.56:W*.9);g.font=`600 ${fs}px ${SERIF}`;const y2=wy+fs*1.05+(1-k3)*12;
+      goldText(nm,tx,y2,fs,{cols:['#ffffff',rgba(col,1),rgba(col,.75)]});
+      if(d.line){g.font=`italic 400 ${Math.round(clamp(r*.038,13,17))}px ${SERIF}`;g.fillStyle='#e6dccb';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.7)';g.strokeText(d.line,tx,y2+30);g.fillText(d.line,tx,y2+30)}g.restore()}}
+  }
+  if(it>=0&&it<.28){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=(1-it/.28)*.9;g.fillStyle='#effcff';g.fillRect(0,0,W,H);g.restore()}
+  const bh=bars(a*.8);
+  if(it<0)hint('TAP TO OPEN',a*seg(t,.6,.9),bh);else hint('TAP TO CONTINUE',a*seg(it,1,1.3),bh);
+  grain(.05*a)}
+
 /* test bots: ?cx=off in the address, or localStorage 'measured.cxoff'='1', turns the cutscenes off.
    While one plays, <html data-cx="kind"> is set and #cx is a button named "Cutscene playing...". */
 let OFF=false;try{OFF=/^(off|0|no)$/i.test(new URLSearchParams(location.search).get('cx')||'')||localStorage.getItem('measured.cxoff')==='1'}catch(e){}
-ASC.cx={off:OFF,drop,finisher,act,panels,low,busy:()=>!!(cur&&cur.hold),get kind(){return cur&&cur.kind}};
+ASC.cx={off:OFF,drop,finisher,act,panels,low,chest,busy:()=>!!(cur&&cur.hold),get kind(){return cur&&cur.kind}};
 })();

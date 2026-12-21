@@ -308,3 +308,45 @@ body.choosing #dlg .nx{display:none}
 @keyframes gvGlow{0%,100%{transform:scale(.92);opacity:.6}50%{transform:scale(1.06);opacity:1}}
 @media (prefers-reduced-motion:reduce){.gvfx .gvbig,.gvsp{animation:none}}
 @media (max-height:500px){.gvfx,.gvfx .gvbig{width:84px;height:84px}.gvq{font-size:21px}}
+/* Tide chest (Dec 21): a chest you tap. Art is downloaded (Flare chest, Flare sparkles, 0 A.D. ray and foam), see js/sprites/tide-chest.js */
+.tchest{display:flex;gap:12px;align-items:center;padding:10px 12px 10px 6px;border:1px solid rgba(127,232,220,.28);border-radius:8px;margin-bottom:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(100deg,rgba(18,64,70,.55),rgba(20,26,30,.8) 60%);position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+.tchest.in{border-color:rgba(127,232,220,.6);box-shadow:0 0 18px rgba(79,210,194,.18),inset 0 0 22px rgba(79,210,194,.12)}
+.tchest.ready{border-color:#9ff3e6;box-shadow:0 0 22px rgba(159,243,230,.35),inset 0 0 26px rgba(159,243,230,.18)}
+.tchest:active .tcbox{transform:scale(.95)}
+.tchest .tx{flex:1;min-width:0}
+.tchest .tx>b{display:block;font:600 19px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.05em;color:#bfe9ff}
+.tchest small{display:block;color:var(--dim);font-size:14px}
+.tcst{flex:none;width:118px;height:118px;position:relative}
+.tcst i{position:absolute;inset:0;background-repeat:no-repeat;background-position:center;background-size:contain;pointer-events:none}
+.tcbox{background-image:var(--tdShut);background-position:50% 100%!important;transform-origin:50% 80%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));transition:transform .12s}
+.tcray{background-image:var(--tdRay);opacity:0;transform:translateY(-14px) scale(1.25);mix-blend-mode:screen;filter:sepia(1) hue-rotate(130deg) saturate(3)}
+.tcspk{background-image:var(--tdSpk);background-size:2360px 118px!important;background-position:0 0!important;opacity:0;mix-blend-mode:screen;animation:tcSpk 1s steps(20) infinite}
+.tcfoam{background-image:var(--tdFoam);background-size:118px 59px!important;background-repeat:repeat-x!important;background-position:0 100%!important;top:auto!important;height:30px;opacity:0;mix-blend-mode:screen;filter:sepia(.6) hue-rotate(130deg)}
+.tchest.in .tcbox{animation:tcRock 2.6s ease-in-out infinite}
+.tchest.in .tcfoam{opacity:.6;animation:tcFoam 3.5s linear infinite}
+.tchest.in .tcray{opacity:.35;animation:tcGlow 2.2s ease-in-out infinite}
+.tchest.in .tcspk{opacity:.55}
+.tchest.ready .tcbox{animation:tcRattle 1.4s ease-in-out infinite}
+.tchest.ready .tcray{opacity:.8;animation:tcGlow 1.2s ease-in-out infinite}
+.tchest.ready .tcspk{opacity:1}
+.tchest.nope .tcbox{animation:tcNope .42s ease-out}
+.tcbar{position:relative;height:20px;margin-top:7px;border-radius:10px;background:rgba(0,0,0,.45);border:1px solid rgba(127,232,220,.35);overflow:hidden}
+.tcbar span{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#1f8f88,#7fe8dc 70%,#e8fffb);box-shadow:0 0 12px rgba(127,232,220,.6);transition:width .4s}
+.tchest.ready .tcbar span{animation:tcBar 1.2s ease-in-out infinite}
+.tcbar em{position:relative;display:block;text-align:center;font:600 13px/19px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:#fff;font-style:normal;text-shadow:0 1px 2px #000,0 0 4px #000}
+.tcpick{margin:-2px 0 10px;padding:10px;border:1px solid rgba(159,243,230,.4);border-radius:8px;background:rgba(14,40,44,.6)}
+.tcpick .note{margin:0 0 8px}
+.tcgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+.tcs{font:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:var(--ink,#e8e4dc);padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-height:76px}
+.tcs:active{transform:scale(.94);border-color:#9ff3e6}
+.tcs small{font-size:12px;color:#cfe;line-height:1.1}
+@media (max-width:520px){.tcgrid{grid-template-columns:repeat(4,1fr)}.tcst{width:96px;height:96px}.tcspk{background-size:1920px 96px!important}}
+@keyframes tcRock{0%,100%{transform:rotate(0)}25%{transform:rotate(-2deg) translateY(-1px)}75%{transform:rotate(2deg) translateY(1px)}}
+@keyframes tcRattle{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-5deg) translateY(-3px)}66%{transform:rotate(5deg)}72%{transform:rotate(-4deg) translateY(-2px)}78%{transform:rotate(3deg)}84%{transform:rotate(0)}}
+@keyframes tcNope{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-3deg)}40%{transform:translateX(6px) rotate(3deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes tcGlow{0%,100%{opacity:.35}50%{opacity:.85}}
+@keyframes tcFoam{from{background-position:0 100%}to{background-position:118px 100%}}
+@keyframes tcSpk{from{background-position:0 0}to{background-position:-2360px 0}}
+@media (max-width:520px){@keyframes tcSpk{from{background-position:0 0}to{background-position:-1920px 0}}}
+@media (prefers-reduced-motion:reduce){.tchest .tcbox,.tchest .tcspk,.tchest .tcfoam,.tchest .tcray{animation:none!important}}
+.tchest .tcmsg b{font-weight:600;color:#bfe9ff}

@@ -12,6 +12,7 @@ A.gi={
   N:N,
   tile:function(it,sz){var L=A.loot,col=L&&L.col?L.col(it):'#ccc';return tileId(idOf(it),col,it.r,sz)},
   mat:function(k,col,r,sz){return tileId(MAT[k]!=null?MAT[k]:MAT.slime,col,r,sz)},
+  slot:function(s,col,r,sz){var g=GEAR[slotOf(s)]||GEAR.ring;return tileId(g[0],col,r,sz)},
   box:function(k,col,r,sz){return tileId(BOX[k]!=null?BOX[k]:BOX.plain,col,r,sz)},
   p2d:function(it){var id=it&&it.box!=null?(BOX[it.box]!=null?BOX[it.box]:BOX.plain):idOf(it);if(!cache[id]){try{cache[id]=new Path2D(P[id])}catch(e){cache[id]=null}}return cache[id]}
 };

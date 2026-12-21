@@ -1,7 +1,7 @@
 /* ===== Satchel: loot from monsters ===== */
 const SLOTN={focus:'Focus',gloves:'Gloves',coat:'Coat',hood:'Hood',boots:'Boots',ring:'Ring',ring1:'Ring',ring2:'Ring',amulet:'Amulet',charm:'Amulet'};
 const SLOTI={focus:'✦',gloves:'✋',coat:'⛨',hood:'◓',boots:'▙',ring1:'◯',ring2:'◯',amulet:'❖'};
-let bagF='all',bagSel=null,bagRg=false;
+let bagF='all',bagSel=null,bagRg=false,tcPick=false;
 /* junk = not worn, not locked, Rare or lower, and not an upgrade */
 function isJunk(x,worn){if(worn.has(x.u)||x.lk||x.r>2||x.tr)return false;const c=ASC.loot.compare(x,P);return !(c&&c.d>0)}
 const wornIn=sl=>P.inv.find(i=>i.u===P.eq[sl]);
@@ -26,7 +26,10 @@ function bagHtml(){const L=ASC.loot;if(!L)return '<p>No loot yet.</p>';P.inv=P.i
   const lfRow=`<div class="chips"><span class="lfl">Auto-break:</span>${[0,1,2].map(i=>`<button class="chip ${P.lf[i]?'on':''}" data-lf="${i}">${L.RAR[i].name}${i===2?' (if not better)':''}</button>`).join('')}<button class="chip ${bagRg?'on':''}" data-rg="1">Show ranges</button></div>`;
   const cms=Object.keys(L.CM).filter(k=>P.cm[k]>0).map(k=>`<div class="card"><div class="tx"><b style="color:${L.CM[k].col}">${esc(L.CM[k].n)} ×${P.cm[k]}</b><small>${esc(L.CM[k].d)}</small></div></div>`).join('');
   const tOn=tideOn(),pearls=P.cm.pearl||0;
-  const tide=`<div class="card tidec"><div class="tx"><b style="color:#bfe9ff">🌊 Tide chest</b><small>${tOn?`<b style="color:#7fe8dc">The Canal Tide is in!</b> Enemies drop Tide pearls for ${tideLeft()} more min.`:`The Canal Tide comes in at the top of every hour (next in ${tideLeft()} min). Enemies drop Tide pearls then.`}<br>Spend ${L.TIDE_COST} pearls: pick a slot, get Epic or better. You have ${pearls}.</small></div></div>${pearls>=L.TIDE_COST?`<div class="chips">${['focus','gloves','coat','hood','boots','ring','amulet'].map(f=>`<button class="chip on" data-td="${f}">${SLOTN[f]}</button>`).join('')}</div>`:''}`;
+  const tReady=pearls>=L.TIDE_COST,tPct=Math.min(100,Math.round(pearls/L.TIDE_COST*100));if(!tReady)tcPick=false;
+  const tMsg=tReady?`<b style="color:#9ff3e6">Full! Tap the chest to open it.</b> Pick a slot, get Epic or better.`:tOn?`<b style="color:#7fe8dc">The Canal Tide is in!</b> Enemies drop Tide pearls for ${tideLeft()} more min.`:`The Canal Tide comes in at the top of every hour (next in ${tideLeft()} min). Enemies drop Tide pearls then.`;
+  const tPick=tcPick?`<div class="tcpick"><div class="note">Pick a slot. You get Epic or better for it.</div><div class="tcgrid">${['focus','gloves','coat','hood','boots','ring','amulet'].map(f=>`<button class="tcs" data-td="${f}">${ASC.gi&&ASC.gi.slot?ASC.gi.slot(f,L.RAR[3].col,3,46):''}<small>${SLOTN[f]}</small></button>`).join('')}</div><button class="btn wide" data-tcx="1">Not now</button></div>`:'';
+  const tide=`<div class="tchest${tOn?' in':''}${tReady?' ready':''}" data-tc="1" role="button" tabindex="0" aria-label="Tide chest: ${pearls} of ${L.TIDE_COST} pearls"><div class="tcst"><i class="tcray"></i><i class="tcbox"></i><i class="tcspk"></i><i class="tcfoam"></i></div><div class="tx"><b>Tide chest</b><small class="tcmsg">${tMsg}</small><div class="tcbar"><span style="width:${tPct}%"></span><em>${pearls} / ${L.TIDE_COST} pearls</em></div></div></div>${tPick}`;
   return `<p class="gold" style="margin:0 0 4px;font-weight:600">Coin: ${P.gold} · Satchel ${P.inv.length}/${INV_MAX}</p><p style="color:var(--dim);margin:0 0 10px;font-size:14px">${tot||'Wear gear to get stronger. Rarer gear rolls more bonuses.'}</p>
   ${grid}${det}
   <button class="btn wide cdxb" data-cdx="1">◆ ${FG.codex} (${cdxN}/${L.ASK.length}) · Uniques ${Object.keys(P.found||{}).length}/${L.chaseList().length} · ${FG.dust}: ${P.dust||0}</button>
@@ -52,7 +55,17 @@ function openBag(){if(P&&P.newN){P.newN=0;bagDot()}const sc=$('shB').scrollTop,a
     b.querySelectorAll('[data-lk]').forEach(x=>x.addEventListener('click',()=>{const i=find(x.dataset.lk);if(i<0)return;P.inv[i].lk=P.inv[i].lk?0:1;done('lockC')}));
     b.querySelectorAll('[data-lf]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.lf;P.lf[k]=P.lf[k]?0:1;done('ui')}));
     b.querySelectorAll('[data-rg]').forEach(x=>x.addEventListener('click',()=>{bagRg=!bagRg;done('ui')}));
-    b.querySelectorAll('[data-td]').forEach(x=>x.addEventListener('click',()=>{if((P.cm.pearl||0)<L.TIDE_COST)return;if(P.inv.length>=INV_MAX){toast('Your satchel is full.');return}P.cm.pearl-=L.TIDE_COST;const it=L.tideItem(x.dataset.td,gearLv());P.inv.push(it);L.seen(P,it);toast(L.rname(it)+': '+L.name(it));gearDirty();save();refreshHub();openBag();au.sfx(it.r>=6?'dropU':it.r>=5?'dropM':it.r>=4?'dropL':'dropE')}));
+    b.querySelectorAll('[data-tc]').forEach(x=>{const go=()=>{const n=P.cm.pearl||0,nope=m=>{x.classList.remove('nope');void x.offsetWidth;x.classList.add('nope');const e=x.querySelector('.tcmsg');if(e)e.innerHTML=m;au.sfx('ui');buzz&&buzz(30)};
+        if(n<L.TIDE_COST){nope(`<b style="color:#ffd27a">You need ${L.TIDE_COST-n} more pearl${L.TIDE_COST-n===1?'':'s'}.</b> ${tideOn()?`The tide is in for ${tideLeft()} more min. Go fight!`:`The tide comes in ${tideLeft()} min from now.`}`);return}
+        if(P.inv.length>=INV_MAX){nope('<b style="color:#ffd27a">Your satchel is full.</b> Make room first.');return}
+        tcPick=!tcPick;done('ui')};
+      x.addEventListener('click',go);x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+    b.querySelectorAll('[data-tcx]').forEach(x=>x.addEventListener('click',()=>{tcPick=false;done('ui')}));
+    b.querySelectorAll('[data-td]').forEach(x=>x.addEventListener('click',()=>{if((P.cm.pearl||0)<L.TIDE_COST)return;if(P.inv.length>=INV_MAX){toast('Your satchel is full.');return}
+      P.cm.pearl-=L.TIDE_COST;tcPick=false;const it=L.tideItem(x.dataset.td,gearLv());P.inv.push(it);L.seen(P,it);gearDirty();save();refreshHub();
+      const fin=()=>{bagSel=null;bagF=L.slotOf(it.s);openBag()},snd=it.r>=6?'dropU':it.r>=5?'dropM':it.r>=4?'dropL':'dropE';
+      if(cxOn()&&ASC.cx.chest&&!ASC.cx.off){try{ASC.cx.chest({r:it.r,name:L.name(it),rname:L.rname(it),col:L.col(it),icon:ASC.gi&&ASC.gi.p2d?ASC.gi.p2d(it):null,line:SLOTN[it.s]+' · level '+it.lv,done:fin});return}catch(err){console.warn('cx',err)}}
+      toast(L.rname(it)+': '+L.name(it));fin();au.sfx(snd)}));
     b.querySelectorAll('[data-sellc]').forEach(x=>x.addEventListener('click',()=>{const worn=new Set(Object.values(P.eq));let c=0;P.inv=P.inv.filter(it=>{if(it.r===0&&!worn.has(it.u)&&!it.lk){c+=L.sell(it);return false}return true});P.gold+=c;done()}));
     b.querySelectorAll('[data-ms]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.ms;if(P.mat[k]>0){P.mat[k]--;P.gold+=L.matInfo[k].price}done()}));
     b.querySelectorAll('[data-msa]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.msa,n=P.mat[k]|0;if(n>0){P.gold+=n*L.matInfo[k].price;P.mat[k]=0}done()}));

@@ -17,7 +17,7 @@ const fs=require('fs');const OUTF=process.argv[2]||'/tmp/static.txt';
    const enBody=t=>{const d=EN[t]||{};if(ENB[t]){want(ENB[t].u,'enemy '+t);return 'enb'}const k='en_'+(d.draw||t);if(CASTB[k]){want(CASTB[k].u,'enemy '+t);return 'castb'}if(SPR['e_'+(d.draw||t)])return 'spr';return null};
    const bossBody=id=>{const d=BOSS[id];if(!d)return null;if(d.draw==='person'){const c=d.cast;if(CASTB[c]){want(CASTB[c].u,'boss '+id);return 'castb'}if(c==='me'&&ASC.REN)return 'ren';return SPR[c]?'spr':null}  // cast 'me' uses Ren's own body (engine/15 cbGet)
      const k=d.bid||id;if(BOSSB[k]){want(BOSSB[k].u,'boss '+id);return 'bossb'}return null};
-   const bad=s=>/undefined|NaN|\{(?!N\}|RK\})\w*\}|\bnull\b|  \S/.test(s||'');  // {N} and {RK} are filled by fillNconst seen=new Map();const noBody=new Set();
+   const bad=s=>/undefined|NaN|\{(?!N\}|RK\})\w*\}|\bnull\b|  \S/.test(s||'');const seen=new Map();const noBody=new Set();
    const walk=(kind,o)=>{const ops=D.compile(o.steps||[]);const id=kind+':'+(o.id||'?');
      if(seen.has(id))out.push(['DUPID',id]);seen.set(id,1);
      if(bad(o.title)||bad(o.blurb))out.push(['BADTEXT',id,'title/blurb',(o.title||'')+' / '+(o.blurb||'')]);

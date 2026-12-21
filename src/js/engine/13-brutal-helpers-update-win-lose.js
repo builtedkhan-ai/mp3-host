@@ -199,9 +199,12 @@ function showResult(){
   const gb=GB(),rm=1+(q.depth?dmv('r',0)/100:0),xp=Math.round((B.xp)*(won?1:.5)*(1+gb.xp/100)*rm*(P.lv<MAXLV?XP_FIGHT:1)),gold=Math.round(B.gold*(won?1:.5)*(1+gb.gold/100)*rm);
   const got=keepLoot(B.loot);
   const before=P.lv;P.gold+=gold+got.sold;const ups=gainXP(xp);const adx=adUpdate(won,lostOk);save();
-  $('rH').textContent=won?'Done':(B.reason?'Caught':'Down');$('rH').style.color=won?'#eee6d6':'var(--red)';
+  $('rH').textContent=won?'Done':(B.reason?'Caught':'Down');$('rH').style.color='';
   $('rSub').textContent=won?fillN(q.name||''):(lostOk?'That one was always going to hurt.':(B.reason||'Half the pay kept.'));
-  $('rRows').innerHTML=[['Taken down',B.kills],['Longest chain',B.maxCombo+' hits'],['Time',fmtT(B.t)],['XP','+'+XPL],['Coin','+'+gold]].concat(adx?[[ADX.thr,'×'+(adx.r*Math.max(1,P.adp.pw||1)).toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':'')]]:[]).map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  /* round summary (Gilt Ledger): three big stat tiles, then a row of reward chips */
+  const rT=(ic,v,l,i)=>`<div class="rt" style="--d:${.12+i*.07}s"><i style="--ic:var(--gi-${ic})"></i><b>${v}</b><small>${l}</small></div>`,rC=(ic,v,l,cl)=>`<span class="rc ${cl||''}"><i style="--ic:var(--gi-${ic})"></i><b>${v}</b> ${l}</span>`;
+  $('rRows').innerHTML=`<div class="rst">${rT('kill',B.kills,'Taken down',0)}${rT('chain',B.maxCombo,'Longest chain',1)}${rT('time',fmtT(B.t),'Time',2)}</div><div class="rrw">${rC('xp','+'+XPL,'XP')}${rC('coin','+'+gold,'Coin','cg')}${adx?rC('threat','×'+(adx.r*Math.max(1,P.adp.pw||1)).toFixed(2)+(adx.d>0?' ▲':adx.d<0?' ▼':''),esc(ADX.thr),'ct'):''}</div>`;
+  $('res').classList.toggle('lost',!won);
   $('rLv').innerHTML=(adx&&adx.kind?`<div class="note" style="text-align:left"><b>${adx.kind==='fast'?ADX.up:ADX.down}.</b> ${adx.kind==='fast'?ADX.upD:ADX.downD}${adx.line?`<br><i>${esc(adx.line)}</i>`:''}</div>`:'')+(ups.length?`<div class="lvup">Level ${before} → ${P.lv} · +${ups.length} point${ups.length>1?'s':''} for the notebook</div>`:'')+xh+lootHtml(got);
   if(ups.length)setTimeout(()=>au.sfx('levelup'),400);
   const retry=!won&&!lostOk&&B.opt&&B.opt.retry;

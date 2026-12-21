@@ -1,14 +1,16 @@
 /* ===== Satchel: loot from monsters ===== */
 const SLOTN={focus:'Focus',gloves:'Gloves',coat:'Coat',hood:'Hood',boots:'Boots',ring:'Ring',ring1:'Ring',ring2:'Ring',amulet:'Amulet',charm:'Amulet'};
 const SLOTI={focus:'✦',gloves:'✋',coat:'⛨',hood:'◓',boots:'▙',ring1:'◯',ring2:'◯',amulet:'❖'};
-let bagF='all',bagSel=null,bagRg=false,tcPick=false;
+let bagF='all',bagSel=null,bagRg=false,tcPick=false,bagIt=null,bagGo=null;
 /* junk = not worn, not locked, Rare or lower, and not an upgrade */
 function isJunk(x,worn){if(worn.has(x.u)||x.lk||x.r>2||x.tr)return false;const c=ASC.loot.compare(x,P);return !(c&&c.d>0)}
 const wornIn=sl=>P.inv.find(i=>i.u===P.eq[sl]);
 function bagHtml(){const L=ASC.loot;if(!L)return '<p>No loot yet.</p>';P.inv=P.inv||[];P.eq=P.eq||{};P.mat=P.mat||{};P.box=P.box||{};L.migrate(P);
   const g=GB(),worn=new Set(Object.values(P.eq));
-  const tot=[g.atk?'+'+g.atk+' attack':'',g.hp?'+'+g.hp+' health':''].concat(Object.keys(L.AFF).map(k=>g[k]?'+'+(+g[k].toFixed(1))+L.AFF[k].u+' '+L.AFF[k].n:'')).filter(Boolean).join(' · ');
-  const grid=`<div class="doll">${L.EQS.map(sl=>{const x=wornIn(sl),r=x&&{col:L.col(x)};return `<button class="slot ${bagSel===sl?'on':''}" data-sl="${sl}" style="${x?`border-color:${r.col};box-shadow:inset 0 0 14px ${r.col}55`:''}">${x&&ASC.gi?ASC.gi.tile(x,30):`<span class="si">${SLOTI[sl]}</span>`}<small>${x?esc(L.name(x)):SLOTN[sl]}</small></button>`}).join('')}</div>`;
+  const totA=[g.atk?['+'+g.atk,'attack']:null,g.hp?['+'+g.hp,'health']:null].concat(Object.keys(L.AFF).map(k=>g[k]?['+'+(+g[k].toFixed(1))+L.AFF[k].u,L.AFF[k].n]:null)).filter(Boolean),tot=totA.map(a=>a.join(' ')).join(' · ');
+  const UI=ASC.ui||{gem:()=>''},gp=L.EQS.reduce((a,sl)=>{const x=wornIn(sl);return a+(x?L.power(x):0)},0),pic=UI.port?UI.port():'';
+  const slotB=sl=>{const x=wornIn(sl),c=x&&L.col(x);return `<button class="slot ${bagSel===sl?'on':''}${x?' has':''}" data-sl="${sl}" style="${x?`--c:${c}`:''}">${x&&ASC.gi?ASC.gi.tile(x,34):`<span class="si">${SLOTI[sl]}</span>`}${x?`<em class="sp">${x.t?'+'+x.t:''}</em>`:''}<small>${x?esc(L.name(x)):SLOTN[sl]}</small></button>`};
+  const grid=`<div class="dollw"><div class="dcol">${L.EQS.slice(0,4).map(slotB).join('')}</div><div class="dport">${pic?`<img src="${pic}" alt="">`:''}<div class="gpw"><small>Gear power</small><b>${gp}</b></div></div><div class="dcol">${L.EQS.slice(4).map(slotB).join('')}</div></div>`;
   let det='';if(bagSel){const x=wornIn(bagSel);det=x?card(x,1):`<div class="note">${SLOTN[bagSel]}: empty. Pick one below.</div>`}
   function card(x,eq){const r={name:L.rname(x),col:L.col(x)},tc=L.temperCost(x),have=P.mat[tc.mat]||0,cmp=eq?null:L.compare(x,P);
     const cl=cmp&&!cmp.worn?(cmp.empty?`<span class="up">▲ Empty slot. Wear it!</span>`:cmp.d>0?`<span class="up">▲ Better! +${cmp.d}% power</span>`:cmp.d<0?`<span class="dn">▼ ${cmp.d}% power</span>`:`<span class="dim">= Same power</span>`):'';
@@ -17,6 +19,10 @@ function bagHtml(){const L=ASC.loot;if(!L)return '<p>No loot yet.</p>';P.inv=P.i
     ${eq?`<div class="bcol">${x.t<10?`<button class="btn g" data-tp="${x.u}" ${P.gold<tc.gold||have<tc.n?'disabled':''}>Temper</button>`:''}<button class="btn" data-off="${x.u}">Take off</button><button class="btn fgb" data-fg="${x.u}">${FG.forge}</button><button class="btn fgb" data-lk="${x.u}">${x.lk?'Unlock':'Lock'}</button></div>`:`<div class="bcol"><button class="btn p" data-eq="${x.u}">Wear</button><button class="btn" data-sell="${x.u}" ${x.lk?'disabled':''}>${L.sell(x)}</button><button class="btn fgb" data-fg="${x.u}">${FG.forge}</button>${x.r<6?`<button class="btn fgb gvb" data-gv="${x.u}" ${x.lk?'disabled':''}>Give</button>`:''}<button class="btn fgb" data-lk="${x.u}">${x.lk?'Unlock':'Lock'}</button></div>`}</div>`}
   const want=bagSel?L.slotOf(bagSel):bagF;
   const rest=P.inv.filter(x=>!worn.has(x.u)&&(want==='all'||x.s===want)).sort((a,b)=>b.r-a.r||b.lv-a.lv);
+  if(bagIt&&!rest.some(x=>x.u===bagIt))bagIt=null;
+  const tileB=x=>{const c=L.col(x),cm=L.compare(x,P),up=cm&&!cm.worn&&(cm.empty||cm.d>0);return `<button class="itl${bagIt===x.u?' on':''}${x.lk?' lk':''}" data-it="${x.u}" style="--c:${c}" aria-label="${esc(L.name(x))}">${ASC.gi?ASC.gi.tile(x,40):''}<em>${L.power(x)}</em>${up?'<i class="iup">▲</i>':''}${x.lk?'<i class="ilk">🔒</i>':''}</button>`};
+  const pick=bagIt&&rest.find(x=>x.u===bagIt);
+  const pickHtml=pick?(()=>{const cm=L.compare(pick,P),w=cm&&cm.cur;return `<div class="ipick" id="bagPick">${card(pick,0)}${w?`<div class="iwas"><div class="iwh">Worn now</div>${card(w,1).replace(/<div class="bcol">[\s\S]*<\/div><\/div>$/,'</div>')}</div>`:''}</div>`})():'';
   const cheap=P.inv.filter(x=>x.r===0&&!worn.has(x.u)&&!x.lk).length,low=P.inv.filter(x=>isJunk(x,worn)).length,cdxN=Object.keys(P.codex||{}).filter(k=>L.ASP[k]).length;
   const chips=['all','focus','gloves','coat','hood','boots','ring','amulet'].map(f=>`<button class="chip ${want===f?'on':''}" data-f="${f}">${f==='all'?'All':SLOTN[f]}</button>`).join('');
   const boxes=Object.keys(L.BOX).filter(k=>P.box[k]>0).map(k=>{const b=L.BOX[k];return `<div class="card" style="border-left:3px solid ${b.col}">${ASC.gi?ASC.gi.box(k,b.col,k==='plain'?1:k==='lock'?2:4):''}<div class="tx"><b style="color:${b.col}">${esc(b.name)} ×${P.box[k]}</b><small>${b.min>=6?'One random Unmeasured item':b.odds?b.n+' pieces: Epic, Legendary or Mythical':b.n+(b.n===1?' piece':' pieces')+' of gear'+(b.min?', at least '+L.RAR[b.min].name:'')}.</small></div><button class="btn p" data-ob="${k}">Open</button></div>`}).join('');
@@ -30,15 +36,18 @@ function bagHtml(){const L=ASC.loot;if(!L)return '<p>No loot yet.</p>';P.inv=P.i
   const tMsg=tReady?`<b style="color:#9ff3e6">Full! Tap the chest to open it.</b> Pick a slot, get Epic or better.`:tOn?`<b style="color:#7fe8dc">The Canal Tide is in!</b> Enemies drop Tide pearls for ${tideLeft()} more min.`:`The Canal Tide comes in at the top of every hour (next in ${tideLeft()} min). Enemies drop Tide pearls then.`;
   const tPick=tcPick?`<div class="tcpick"><div class="note">Pick a slot. You get Epic or better for it.</div><div class="tcgrid">${['focus','gloves','coat','hood','boots','ring','amulet'].map(f=>`<button class="tcs" data-td="${f}">${ASC.gi&&ASC.gi.slot?ASC.gi.slot(f,L.RAR[3].col,3,46):''}<small>${SLOTN[f]}</small></button>`).join('')}</div><button class="btn wide" data-tcx="1">Not now</button></div>`:'';
   const tide=`<div class="tchest${tOn?' in':''}${tReady?' ready':''}" data-tc="1" role="button" tabindex="0" aria-label="Tide chest: ${pearls} of ${L.TIDE_COST} pearls"><div class="tcst"><i class="tcray"></i><i class="tcbox"></i><i class="tcspk"></i><i class="tcfoam"></i></div><div class="tx"><b>Tide chest</b><small class="tcmsg">${tMsg}</small><div class="tcbar"><span style="width:${tPct}%"></span><em>${pearls} / ${L.TIDE_COST} pearls</em></div></div></div>${tPick}`;
-  return `<p class="gold" style="margin:0 0 4px;font-weight:600">Coin: ${P.gold} · Satchel ${P.inv.length}/${INV_MAX}</p><p style="color:var(--dim);margin:0 0 10px;font-size:14px">${tot||'Wear gear to get stronger. Rarer gear rolls more bonuses.'}</p>
+  const top=totA.slice(0,6).map(a=>`<span><b>${a[0]}</b>${esc(a[1])}</span>`).join('');
+  return `<div class="bagL"><div class="bagA"><div class="bhd"><span class="bc"><i style="--ic:var(--gi-coin)"></i>${P.gold}</span><span class="bc"><i style="--ic:var(--ic-bag)"></i>${P.inv.length}/${INV_MAX}</span><span class="bc"><i style="--ic:var(--gi-gem)"></i>${P.dust||0} ${FG.dust}</span><span class="bc tq"><i style="--ic:var(--gi-quiet)"></i>${pearls} pearls</span></div>
   ${grid}${det}
-  <button class="btn wide cdxb" data-cdx="1">◆ ${FG.codex} (${cdxN}/${L.ASK.length}) · Uniques ${Object.keys(P.found||{}).length}/${L.chaseList().length} · ${FG.dust}: ${P.dust||0}</button>
-  ${boxes?`<div class="sec">Caches</div>${boxes}`:''}
-  <div class="sec">Satchel</div><div class="chips">${chips}</div>${lfRow}${cheap?`<button class="btn wide" data-sellc="1" style="margin-bottom:8px">Sell all Common (${cheap})</button>`:''}${low?`<button class="btn wide" data-svl="1" style="margin-bottom:8px">Break all junk (${low}) for dust</button>`:''}${rest.map(x=>card(x,0)).join('')||'<div class="note">Nothing here yet. Every monster has its own loot.</div>'}
-  <div class="sec">Canal Tide</div>${tide}
-  <div class="sec">Crafting stuff</div>${cms||'<div class="note">Break Epic+ gear for Shine. Bosses drop stones.</div>'}
-  <div class="sec">Materials</div>${matN>1?`<button class="btn wide" data-msall="1" style="margin-bottom:8px">Sell all materials (${matN}) for ${matC} coin</button>`:''}${mats||'<div class="note">None yet.</div>'}
-  <div class="sec">Rarities</div><div class="note">${(R=>R.slice(0,5).concat([`<span style="color:${L.UCOL}">Unique</span>`,`<span style="color:${L.SETCOL}">Set</span>`],R.slice(5)))(L.RAR.map(r=>`<span style="color:${r.col}">${r.name}</span>`)).join(' · ')}<br><small>Uniques are special Legendaries with their own power. Set pieces get stronger when you wear more of the same set.</small></div>`}
+  ${top?`<div class="tstat">${top}</div><details class="allst"><summary>All stats</summary><p>${tot}</p></details>`:'<p class="bnone">Wear gear to get stronger. Rarer gear rolls more bonuses.</p>'}
+  <button class="btn wide cdxb" data-cdx="1">◆ ${FG.codex} (${cdxN}/${L.ASK.length}) · Uniques ${Object.keys(P.found||{}).length}/${L.chaseList().length}</button></div><div class="bagB">
+  <div class="jump"><button data-jp="gear">Gear</button>${boxes?'<button data-jp="cache">Caches</button>':''}<button data-jp="tide">Tide chest</button><button data-jp="mat">Materials</button></div>
+  <div class="sec" id="bs_gear">${UI.gem('#c9a45e')}Satchel</div><div class="chips">${chips}</div>${lfRow}${cheap||low?`<div class="bsell">${cheap?`<button class="btn" data-sellc="1">Sell all Common (${cheap})</button>`:''}${low?`<button class="btn" data-svl="1">Break all junk (${low}) for dust</button>`:''}</div>`:''}${pickHtml}${rest.length?`<div class="igrid">${rest.map(tileB).join('')}</div><p class="ihint">Tap an item to see it. ▲ means it beats what you wear.</p>`:'<div class="note">Nothing here yet. Every monster has its own loot.</div>'}
+  ${boxes?`<div class="sec" id="bs_cache">${UI.gem('#c9a45e')}Caches</div>${boxes}`:''}
+  <div class="sec" id="bs_tide">${UI.gem('#c9a45e')}Canal Tide</div>${tide}
+  <div class="sec" id="bs_craft">${UI.gem('#c9a45e')}Crafting stuff</div>${cms||'<div class="note">Break Epic+ gear for Shine. Bosses drop stones.</div>'}
+  <div class="sec" id="bs_mat">${UI.gem('#c9a45e')}Materials</div>${matN>1?`<button class="btn wide" data-msall="1" style="margin-bottom:8px">Sell all materials (${matN}) for ${matC} coin</button>`:''}${mats||'<div class="note">None yet.</div>'}
+  <div class="sec" id="bs_rar">${UI.gem('#c9a45e')}Rarities</div><div class="note">${(R=>R.slice(0,5).concat([`<span style="color:${L.UCOL}">Unique</span>`,`<span style="color:${L.SETCOL}">Set</span>`],R.slice(5)))(L.RAR.map(r=>`<span style="color:${r.col}">${r.name}</span>`)).join(' · ')}<br><small>Uniques are special Legendaries with their own power. Set pieces get stronger when you wear more of the same set.</small></div></div></div>`}
 /* wearing gear makes the sound of what it is: mail, plate, cloth, a ring, beads, a humming focus (RPG Sound Pack, CC0) */
 function eqSfx(it){const s=ASC.loot.slotOf(it.s),b=ASC.loot.BASE[s]&&ASC.loot.BASE[s][it.b|0]||'';if(s==='focus')return 'eqFocus';if(s==='ring')return 'eqRing';if(s==='amulet')return /chain|torc|medallion/.test(b)?'eqRing':'eqBead';if(/mail|breastplate|gauntlets|greaves|helm|visor|crown|knuckles|handguards/.test(b))return 'eqMail';if(s==='coat'&&/robe|cloak|duster|oilskin/.test(b))return 'eqCloth';return 'eqArmor'}
 function openBag(){if(P&&P.newN){P.newN=0;bagDot()}const sc=$('shB').scrollTop,again=$('sheet')&&!$('sheet').classList.contains('hide')&&$('shT').textContent==='Satchel';
@@ -46,6 +55,8 @@ function openBag(){if(P&&P.newN){P.newN=0;bagDot()}const sc=$('shB').scrollTop,a
     const L=ASC.loot,find=u=>P.inv.findIndex(x=>x.u===u),done=s=>{gearDirty();au.sfx(s||'coin');save();refreshHub();openBag()};
     b.querySelectorAll('[data-sl]').forEach(x=>x.addEventListener('click',()=>{bagSel=bagSel===x.dataset.sl?null:x.dataset.sl;done('ui')}));
     b.querySelectorAll('[data-f]').forEach(x=>x.addEventListener('click',()=>{bagF=x.dataset.f;bagSel=null;done('ui')}));
+    b.querySelectorAll('[data-it]').forEach(x=>x.addEventListener('click',()=>{bagIt=bagIt===x.dataset.it?null:x.dataset.it;bagGo=bagIt?'pick':null;done('ui')}));
+    b.querySelectorAll('[data-jp]').forEach(x=>x.addEventListener('click',()=>{au.sfx('ui');const t=b.querySelector('#bs_'+x.dataset.jp);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));
     b.querySelectorAll('[data-eq]').forEach(x=>x.addEventListener('click',()=>{const i=find(x.dataset.eq);if(i<0)return;const it=P.inv[i];let sl=it.s;
       if(sl==='ring'){sl=bagSel==='ring1'||bagSel==='ring2'?bagSel:(!P.eq.ring1?'ring1':!P.eq.ring2?'ring2':(L.RAR[(wornIn('ring1')||{r:0}).r]&&(wornIn('ring1')||{r:0}).r<=(wornIn('ring2')||{r:0}).r?'ring1':'ring2'))}
       if(it.r>=6)for(const k in P.eq){if(k===sl)continue;const w=wornIn(k);if(w&&w.r>=6){delete P.eq[k];toast('Only one Unmeasured item at a time. '+L.name(w)+' came off.')}}
@@ -77,7 +88,7 @@ function openBag(){if(P&&P.newN){P.newN=0;bagDot()}const sc=$('shB').scrollTop,a
     b.querySelectorAll('[data-cdx]').forEach(x=>x.addEventListener('click',()=>openCodex()));
     b.querySelectorAll('[data-gv]').forEach(x=>x.addEventListener('click',()=>{au.sfx('ui');if(ASC.gifts)ASC.gifts.open(x.dataset.gv)}));
     b.querySelectorAll('[data-svl]').forEach(x=>x.addEventListener('click',()=>{const worn=new Set(Object.values(P.eq));let d=0;const junk=P.inv.filter(it=>isJunk(it,worn));P.inv=P.inv.filter(it=>{if(junk.includes(it)){d+=L.salvage(it);return false}return true});P.dust=(P.dust||0)+d;toast(FG.got(d));done('salvage')}));
-    if(again)b.scrollTop=sc});
+    if(again)b.scrollTop=sc;if(bagGo==='pick'){bagGo=null;const t=b.querySelector('#bagPick');if(t){const r=t.getBoundingClientRect(),br=b.getBoundingClientRect();if(r.top<br.top+40||r.top>br.bottom-120)b.scrollTop+=r.top-br.top-60}}});
 }
 /* ---- forge: re-roll a bonus, imprint an aspect, salvage ---- */
 function itemLines(x){const L=ASC.loot,st=L.stats(x),p=[];if(st.atk)p.push('+'+st.atk+' '+FG.atk);if(st.hp)p.push('+'+st.hp+' '+FG.hp);{const im=L.imText&&L.imText(x);if(im)p.push('<span class="dim">◇ base:</span> '+esc(im))}

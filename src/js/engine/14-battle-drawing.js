@@ -166,7 +166,8 @@ function drawBattle(){
     g.fillStyle=B.open?'#c8f8c8':'#aaa';g.font='600 22px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(B.open?'EXIT':'LOCKED',z.x,z.y+8)}
   tryDraw(()=>hazDraw(g));
   // telegraphs
-  for(const t of B.tele){const f=Math.min(1,t.t/t.max);g.save();
+  for(const t of B.tele){const f=Math.max(0,Math.min(1,t.t/t.max)); // a delayed warning starts below 0: a negative arc radius threw and skipped the whole frame
+    g.save();
     if(t.k==='circle'){g.fillStyle=hexA(t.col||'#ff5a3a',.12+.22*f);g.beginPath();g.arc(t.x,t.y,t.r,0,6.283);g.fill();g.strokeStyle=hexA(t.col||'#ff5a3a',.8);g.lineWidth=2;g.stroke();g.fillStyle=hexA(t.col||'#ff5a3a',.35);g.beginPath();g.arc(t.x,t.y,t.r*f,0,6.283);g.fill()}
     else{g.translate(t.x,t.y);g.rotate(t.a);g.fillStyle=hexA(t.col||'#ff5a3a',t.beam?.1+.25*f:.18);g.fillRect(0,-t.w/2,t.len,t.w);if(t.beam){g.fillStyle=hexA(t.col,.4);g.fillRect(0,-t.w/2*f,t.len,t.w*f)}}
     g.restore()}

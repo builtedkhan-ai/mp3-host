@@ -78,7 +78,7 @@ Object.assign(EN,{
  goldguard:{hp:120,dmg:17,spd:92,r:18,xp:24,gold:4,ai:'flail',s:1.1,draw:'knight'},
  chainbound:{hp:170,dmg:20,spd:70,r:22,xp:28,gold:4,ai:'hook',s:1.2,draw:'ogre'},
  weigher:{hp:80,dmg:15,spd:70,r:16,xp:22,gold:4,ai:'weigh',s:1,draw:'mage'},
- lampless:{hp:90,dmg:15,spd:115,r:17,xp:22,gold:3,ai:'drain',s:1,draw:'wraith'},
+ lampless:{hp:90,dmg:15,spd:115,r:17,xp:22,gold:3,ai:'drain',s:1,draw:'wraith',rim:'#b8c2ff'},
  deepeel:{hp:60,dmg:12,spd:150,r:15,xp:16,gold:3,ai:'eel',s:1,draw:'wolf'},
  hollowling:{hp:70,dmg:13,spd:105,r:16,xp:18,gold:3,ai:'hollow',s:1,draw:'wraith'},
  siegemarine:{hp:110,dmg:16,spd:100,r:17,xp:22,gold:4,ai:'board',s:1.05,draw:'knight'},

@@ -143,7 +143,7 @@ function drawCastBoss(e){const mon=!e.boss||e.d.draw!=='person',o=cbFor(e);if(!o
   else if(mv>25){an='run';e._wk=(e._wk||0)+Math.min(.1,T-(e._lt||T))*(9+mv*.02);i=Math.floor(e._wk)%8;a=Math.atan2(e.vy,e.vx)}
   else a=toP;
   e._lt=T;const fl=e.flash>0;
-  cbDraw(o,e,an,i,a,(mon?e.s/(e.d.s||e.s):CB_K*(1+(e.s-1)*.7))*(1+(e.hk>0?e.hk*1.4:0)),{alpha:(e.alpha==null?1:e.alpha)*(o.D.g?.8:1),aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':null,tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):(o.D.tint||null),tintA:fl?(e.flash>.07?.8:.4):(o.D.tintA||0)});
+  cbDraw(o,e,an,i,a,(mon?e.s/(e.d.s||e.s):CB_K*(1+(e.s-1)*.7))*(1+(e.hk>0?e.hk*1.4:0)),{alpha:(e.alpha==null?1:e.alpha)*(o.D.g?.8:1),aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':(e.d.rim||null),tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):(o.D.tint||null),tintA:fl?(e.flash>.07?.8:.4):(o.D.tintA||0)});
   return true}
 function drawPersonSpr(id,h,dirHint,hurt){const s=sprGet(id);if(!s)return false;
   const mv=Math.hypot(h.vx||0,h.vy||0);const dir=mv>25?dir4(h.vx,h.vy):dirHint;

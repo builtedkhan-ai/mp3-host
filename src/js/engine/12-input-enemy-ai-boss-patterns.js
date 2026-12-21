@@ -69,7 +69,7 @@ const LATEAI={
   else{e.vx*=.9;e.vy*=.9;if(e.t<=0)e.st='move'}},
  /* lampless: fast and flickering; it bites, eats some of your light (slows you) and heals itself */
  drain(e,dt,p,dx,dy,d,ux,uy,toward){
-  e.alpha=.7+.25*Math.sin(e.ph*1.5);
+  e.alpha=.84+.14*Math.sin(e.ph*1.5); // flickers, but never fades enough to vanish on dark ground (was .45-.95)
   if(e.st==='move'){toward(e.spd*(d<200?1.35:1));if(d<58&&e.cd<=0){e.st='wind';e.t=.35}}
   else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;if(e.t<=0){e.st='attack';e.t=.25;if(d<72){hurtT(p,e.dmg);e.hp=Math.min(e.max,e.hp+e.dmg*.8);if(p===B.p)B.slowT=Math.max(B.slowT,.9);puff(p.x,p.y-24,'#3a3a44',8)}B.fx.push({k:'arc',x:e.x,y:e.y-18,a:Math.atan2(dy,dx),r:38,l:.18,m:.18,col:'#9a9aa8'})}}
   else if(e.st==='attack'){if(e.t<=0){e.st='rec';e.t=.45}}

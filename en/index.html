@@ -109617,7 +109617,7 @@ Object.assign(EN,{
  goldguard:{hp:120,dmg:17,spd:92,r:18,xp:24,gold:4,ai:'flail',s:1.1,draw:'knight'},
  chainbound:{hp:170,dmg:20,spd:70,r:22,xp:28,gold:4,ai:'hook',s:1.2,draw:'ogre'},
  weigher:{hp:80,dmg:15,spd:70,r:16,xp:22,gold:4,ai:'weigh',s:1,draw:'mage'},
- lampless:{hp:90,dmg:15,spd:115,r:17,xp:22,gold:3,ai:'drain',s:1,draw:'wraith'},
+ lampless:{hp:90,dmg:15,spd:115,r:17,xp:22,gold:3,ai:'drain',s:1,draw:'wraith',rim:'#b8c2ff'},
  deepeel:{hp:60,dmg:12,spd:150,r:15,xp:16,gold:3,ai:'eel',s:1,draw:'wolf'},
  hollowling:{hp:70,dmg:13,spd:105,r:16,xp:18,gold:3,ai:'hollow',s:1,draw:'wraith'},
  siegemarine:{hp:110,dmg:16,spd:100,r:17,xp:22,gold:4,ai:'board',s:1.05,draw:'knight'},
@@ -111704,7 +111704,7 @@ const LATEAI={
   else{e.vx*=.9;e.vy*=.9;if(e.t<=0)e.st='move'}},
  /* lampless: fast and flickering; it bites, eats some of your light (slows you) and heals itself */
  drain(e,dt,p,dx,dy,d,ux,uy,toward){
-  e.alpha=.7+.25*Math.sin(e.ph*1.5);
+  e.alpha=.84+.14*Math.sin(e.ph*1.5); // flickers, but never fades enough to vanish on dark ground (was .45-.95)
   if(e.st==='move'){toward(e.spd*(d<200?1.35:1));if(d<58&&e.cd<=0){e.st='wind';e.t=.35}}
   else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;if(e.t<=0){e.st='attack';e.t=.25;if(d<72){hurtT(p,e.dmg);e.hp=Math.min(e.max,e.hp+e.dmg*.8);if(p===B.p)B.slowT=Math.max(B.slowT,.9);puff(p.x,p.y-24,'#3a3a44',8)}B.fx.push({k:'arc',x:e.x,y:e.y-18,a:Math.atan2(dy,dx),r:38,l:.18,m:.18,col:'#9a9aa8'})}}
   else if(e.st==='attack'){if(e.t<=0){e.st='rec';e.t=.45}}
@@ -112210,7 +112210,8 @@ function drawBattle(){
     g.fillStyle=B.open?'#c8f8c8':'#aaa';g.font='600 22px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText(B.open?'EXIT':'LOCKED',z.x,z.y+8)}
   tryDraw(()=>hazDraw(g));
   // telegraphs
-  for(const t of B.tele){const f=Math.min(1,t.t/t.max);g.save();
+  for(const t of B.tele){const f=Math.max(0,Math.min(1,t.t/t.max)); // a delayed warning starts below 0: a negative arc radius threw and skipped the whole frame
+    g.save();
     if(t.k==='circle'){g.fillStyle=hexA(t.col||'#ff5a3a',.12+.22*f);g.beginPath();g.arc(t.x,t.y,t.r,0,6.283);g.fill();g.strokeStyle=hexA(t.col||'#ff5a3a',.8);g.lineWidth=2;g.stroke();g.fillStyle=hexA(t.col||'#ff5a3a',.35);g.beginPath();g.arc(t.x,t.y,t.r*f,0,6.283);g.fill()}
     else{g.translate(t.x,t.y);g.rotate(t.a);g.fillStyle=hexA(t.col||'#ff5a3a',t.beam?.1+.25*f:.18);g.fillRect(0,-t.w/2,t.len,t.w);if(t.beam){g.fillStyle=hexA(t.col,.4);g.fillRect(0,-t.w/2*f,t.len,t.w*f)}}
     g.restore()}
@@ -112441,7 +112442,7 @@ function drawCastBoss(e){const mon=!e.boss||e.d.draw!=='person',o=cbFor(e);if(!o
   else if(mv>25){an='run';e._wk=(e._wk||0)+Math.min(.1,T-(e._lt||T))*(9+mv*.02);i=Math.floor(e._wk)%8;a=Math.atan2(e.vy,e.vx)}
   else a=toP;
   e._lt=T;const fl=e.flash>0;
-  cbDraw(o,e,an,i,a,(mon?e.s/(e.d.s||e.s):CB_K*(1+(e.s-1)*.7))*(1+(e.hk>0?e.hk*1.4:0)),{alpha:(e.alpha==null?1:e.alpha)*(o.D.g?.8:1),aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':null,tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):(o.D.tint||null),tintA:fl?(e.flash>.07?.8:.4):(o.D.tintA||0)});
+  cbDraw(o,e,an,i,a,(mon?e.s/(e.d.s||e.s):CB_K*(1+(e.s-1)*.7))*(1+(e.hk>0?e.hk*1.4:0)),{alpha:(e.alpha==null?1:e.alpha)*(o.D.g?.8:1),aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':(e.d.rim||null),tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):(o.D.tint||null),tintA:fl?(e.flash>.07?.8:.4):(o.D.tintA||0)});
   return true}
 function drawPersonSpr(id,h,dirHint,hurt){const s=sprGet(id);if(!s)return false;
   const mv=Math.hypot(h.vx||0,h.vy||0);const dir=mv>25?dir4(h.vx,h.vy):dirHint;

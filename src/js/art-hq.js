@@ -175,5 +175,47 @@ function roomDyn(g,W,H,t,opt,d){if(!d||!d.fire)return;g.save();g.globalComposite
   var cf=.8+.2*sin(t*11+1)*sin(t*4.3);glow(g,d.candle[0],d.candle[1],28*d.candle[2]*cf+8*d.candle[2],'#ffd080',.35*cf);g.restore();
   for(var k=0;k<5;k++){var q=((t*.25+k*.2)%1),x=d.kettle[0]+sin(t*1.5+k)*6*d.kettle[2]+q*10*d.kettle[2],y=d.kettle[1]-q*50*d.kettle[2];g.fillStyle='rgba(230,220,210,'+.14*(1-q)+')';g.beginPath();g.arc(x,y,(3+q*9)*d.kettle[2],0,PI*2);g.fill()}}
 BG.room={st:roomSt,dyn:roomDyn};
-A.artHQ={list:['hub','room']};
+
+/* ================= SEWER (sewer): a brick barrel vault over a green channel, walkways both sides ================= */
+function sewerSt(c,W,H,R,dpr){
+  var port=H>W,u=min(W,H)/400,V={x:W*.5,y:H*(port?.46:.47)},S=max(W,H*.9),RX=port?H*.62:S*.6,GY=H*.5,WY=H*.56,KX=S*.26,DM=14,data={drips:[]};
+  function p(X,Y,D){return P(V,X,Y,D)}
+  c.fillStyle='#0c1610';c.fillRect(0,0,W,H);
+  // far glow at the end of the tunnel
+  var fg=c.createRadialGradient(V.x,V.y,0,V.x,V.y,S*.35);fg.addColorStop(0,'rgba(120,255,170,.55)');fg.addColorStop(.25,'rgba(40,140,80,.25)');fg.addColorStop(1,'rgba(0,20,10,0)');c.fillStyle=fg;c.fillRect(0,0,W,H);
+  // vault rings, far to near; each ring is a brick arch band, the spaces between are the curved brick barrel
+  for(var d=DM;d>=(port?.4:.6);d-=.5){var r=RX/d,cy=V.y+(GY-RX*.15)/d,fog=max(0,min(1,(d-1)/(DM-1))),wall=mixc('#3a4a34','#0a160e',fog*.85),
+    ring=(d%2===0);
+    c.fillStyle=wall;c.beginPath();c.moveTo(V.x-r,V.y+GY/d);c.lineTo(V.x-r,cy);c.arc(V.x,cy,r,PI,0);c.lineTo(V.x+r,V.y+GY/d);c.lineTo(V.x+RX/(d+.5),V.y+GY/(d+.5));c.lineTo(V.x+RX/(d+.5),cy-(cy-(V.y+(GY-RX*.15)/(d+.5))));
+    c.arc(V.x,V.y+(GY-RX*.15)/(d+.5),RX/(d+.5),0,PI,true);c.lineTo(V.x-RX/(d+.5),V.y+GY/(d+.5));c.closePath();c.fill();
+    // brick courses on this band
+    var nb=floor(26);c.strokeStyle='rgba(0,0,0,'+(.35-.2*fog)+')';c.lineWidth=max(.4,1.1*u/d);
+    for(var k=0;k<=nb;k++){var a=PI+k*PI/nb,x1=V.x+cos(a)*r,y1=cy+sin(a)*r,x2=V.x+cos(a)*RX/(d+.5),y2=V.y+(GY-RX*.15)/(d+.5)+sin(a)*RX/(d+.5);if((k+(d*2%2))%2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}}
+    c.beginPath();c.arc(V.x,(cy+V.y+(GY-RX*.15)/(d+.5))/2,(r+RX/(d+.5))/2,PI,0);c.stroke();
+    // moss and damp streaks low on the walls
+    for(k=0;k<3;k++){var side=R()<.5?-1:1,mx=V.x+side*r*(.9+R()*.08),my=V.y+GY/d-R()*r*.5;c.fillStyle='rgba(60,140,70,'+(.18*(1-fog))+')';c.beginPath();c.ellipse(mx,my,r*.05,r*.18,0,0,PI*2);c.fill()}
+    if(ring){c.strokeStyle=mixc('#6a7a5a','#0a160e',fog*.85);c.lineWidth=max(1,7*u/d);c.beginPath();c.arc(V.x,cy,r,PI,0);c.lineTo(V.x+r,V.y+GY/d);c.moveTo(V.x-r,cy);c.lineTo(V.x-r,V.y+GY/d);c.stroke();
+      c.strokeStyle='rgba(180,255,200,'+(.12*(1-fog))+')';c.lineWidth=max(.5,1.5*u/d);c.beginPath();c.arc(V.x,cy,r-4*u/d,PI*1.05,PI*1.95);c.stroke()}}
+  // walkways on both sides with a stone kerb
+  [-1,1].forEach(function(sd){var o=sd*RX,i2=sd*KX;quad(c,p(o,GY,1),p(i2,GY,1),p(i2,GY,DM),p(o,GY,DM),vg(c,0,V.y,0,H,[[0,'#16221a'],[1,'#2a3a2c']]));
+    for(var d2=1;d2<DM;d2+=.35){var a=p(o,GY,d2),b=p(i2,GY,d2);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=max(.4,1*u/d2);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+    quad(c,p(i2,GY,1),p(i2,WY,1),p(i2,WY,DM),p(i2,GY,DM),'#0e1812');var e1=p(i2,GY,1),e2=p(i2,GY,DM);c.strokeStyle='rgba(170,230,180,.25)';c.lineWidth=1.5*u;c.beginPath();c.moveTo(e1[0],e1[1]);c.lineTo(e2[0],e2[1]);c.stroke()});
+  // the channel: dark green water with long reflections
+  var w0=p(-KX,WY,1),w1=p(KX,WY,1);c.fillStyle=vg(c,0,V.y,0,H,[[0,'#2a7a4a'],[.15,'#0e3a22'],[1,'#03140a']]);poly(c,[w0[0],w0[1],w1[0],w1[1],V.x+KX/DM,V.y+WY/DM,V.x-KX/DM,V.y+WY/DM]);c.fill();
+  c.save();c.globalCompositeOperation='screen';for(var k2=0;k2<60;k2++){var dd=1+R()*(DM-1),X=(R()-.5)*KX*1.8,q=p(X,WY,dd),ln=(6+R()*20)*u/dd;c.fillStyle='rgba(120,255,170,'+(.06+R()*.12)/max(1,dd*.4)+')';c.fillRect(q[0]-ln,q[1],ln*2,max(.6,1.2*u/dd))}
+  var rf=c.createLinearGradient(0,V.y,0,H);rf.addColorStop(0,'rgba(140,255,180,.35)');rf.addColorStop(1,'rgba(140,255,180,0)');c.fillStyle=rf;poly(c,[V.x-4*u,V.y+WY/DM,V.x+4*u,V.y+WY/DM,V.x+W*.06,H,V.x-W*.06,H]);c.globalAlpha=.6;c.fill();c.restore();
+  // a grate in the vault letting in a shaft of daylight, and pipes along the walls
+  var gd=3.2,gp=p(0,-RX*.95+GY*0,gd),gy2=V.y+(GY-RX*.15)/gd-RX/gd*.98;c.fillStyle='#d8f0d0';c.fillRect(V.x-18*u/gd*2,gy2-2*u,36*u/gd*2,6*u);c.fillStyle='#0a120c';for(var b=0;b<6;b++)c.fillRect(V.x-18*u/gd*2+b*12*u/gd*1.2,gy2-2*u,2*u,6*u);
+  c.save();c.globalCompositeOperation='screen';var sh=c.createLinearGradient(0,gy2,0,V.y+WY/gd);sh.addColorStop(0,'rgba(220,255,220,.28)');sh.addColorStop(1,'rgba(220,255,220,0)');c.fillStyle=sh;poly(c,[V.x-16*u/gd*2,gy2,V.x+16*u/gd*2,gy2,V.x+40*u/gd*2,V.y+WY/gd,V.x-40*u/gd*2,V.y+WY/gd]);c.fill();c.restore();
+  data.shaft=[V.x,gy2,V.y+WY/gd,u/gd*2];
+  [-1,1].forEach(function(sd){var a=p(sd*RX*.95,GY-RX*.55,1),b=p(sd*RX*.95,GY-RX*.55,DM);c.strokeStyle='#1e2a22';c.lineWidth=12*u;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();c.strokeStyle='rgba(160,220,170,.18)';c.lineWidth=2*u;c.beginPath();c.moveTo(a[0],a[1]-4*u);c.lineTo(b[0],b[1]);c.stroke();
+    for(var d3=1.6;d3<DM;d3+=2.3){var q=p(sd*RX*.95,GY-RX*.55,d3);data.drips.push([q[0],q[1]+6*u/d3,V.y+WY/d3,u/d3])}});
+  c.fillStyle=vg(c,0,H*.8,0,H,[[0,'rgba(0,6,3,0)'],[1,'rgba(0,6,3,.6)']]);c.fillRect(0,H*.8,W,H*.2);
+  return data}
+function sewerDyn(g,W,H,t,opt,d){if(!d||!d.drips)return;
+  d.drips.forEach(function(q,i){var ph=((t*.7+i*.37)%1),y=lerp(q[1],q[2],ph*ph);g.fillStyle='rgba(170,255,200,'+(.7*(1-ph*.5))+')';g.beginPath();g.ellipse(q[0],y,1.4*q[3]*4,3*q[3]*4,0,0,PI*2);g.fill();
+    if(ph>.92){g.strokeStyle='rgba(170,255,200,.35)';g.lineWidth=1;g.beginPath();g.ellipse(q[0],q[2],(ph-.92)*120*q[3]*4,(ph-.92)*30*q[3]*4,0,0,PI*2);g.stroke()}});
+  var s=d.shaft;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.08+.04*sin(t*.7);g.fillStyle='rgba(220,255,220,1)';poly(g,[s[0]-12*s[3],s[1],s[0]+12*s[3],s[1],s[0]+36*s[3],s[2],s[0]-36*s[3],s[2]]);g.fill();g.restore()}
+BG.sewer={st:sewerSt,dyn:sewerDyn};
+A.artHQ={list:['hub','room','sewer']};
 })();

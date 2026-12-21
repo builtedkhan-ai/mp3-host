@@ -9691,7 +9691,60 @@ function sewerDyn(g,W,H,t,opt,d){if(!d||!d.drips)return;
     if(ph>.92){g.strokeStyle='rgba(170,255,200,.35)';g.lineWidth=1;g.beginPath();g.ellipse(q[0],q[2],(ph-.92)*120*q[3]*4,(ph-.92)*30*q[3]*4,0,0,PI*2);g.stroke()}});
   var s=d.shaft;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.08+.04*sin(t*.7);g.fillStyle='rgba(220,255,220,1)';poly(g,[s[0]-12*s[3],s[1],s[0]+12*s[3],s[1],s[0]+36*s[3],s[2],s[0]-36*s[3],s[2]]);g.fill();g.restore()}
 BG.sewer={st:sewerSt,dyn:sewerDyn};
-A.artHQ={list:['hub','room','sewer']};
+
+/* ================= REGISTRY OFFICE (office): a tall records hall, drawer wall, long counter, daylight ================= */
+function officeSt(c,W,H,R,dpr){
+  var port=H>W,u=min(W,H)/400,V={x:W*.5,y:H*(port?.5:.52)},S=max(W,H*.9),X0=-S*.6,X1=S*.6,GY=H*.5,CY=-H*.95,DB=3,data={lamps:[]};
+  function p(X,Y,D){return P(V,X,Y,D)}
+  c.fillStyle='#1a1c24';c.fillRect(0,0,W,H);
+  // back wall
+  var b0=p(X0,GY,DB),b1=p(X1,GY,DB),b3=p(X0,CY,DB);quad(c,b0,b1,p(X1,CY,DB),b3,vg(c,0,b3[1],0,b0[1],[[0,'#2a2e3a'],[1,'#4a4c58']]));
+  // side walls with tall windows
+  [-1,1].forEach(function(sd){var X=sd<0?X0:X1;quad(c,p(X,GY,.6),p(X,GY,DB),p(X,CY,DB),p(X,CY,.6),vg(c,sd<0?0:W,0,sd<0?b0[0]:b1[0],0,[[0,'#16181e'],[1,'#34363e']]));
+    for(var d=.9;d<DB-.2;d+=.7){var w0=p(X,GY-H*.25,d),w1=p(X,GY-H*.25,d+.32),w2=p(X,CY*.75,d+.32),w3=p(X,CY*.75,d);
+      quad(c,w0,w1,w2,w3,vg(c,0,w3[1],0,w0[1],[[0,'#e8f0ff'],[1,'#a8b8d0']]));c.strokeStyle='#22242c';c.lineWidth=max(1,4*u/d);c.beginPath();c.moveTo(w0[0],w0[1]);c.lineTo(w1[0],w1[1]);c.lineTo(w2[0],w2[1]);c.lineTo(w3[0],w3[1]);c.closePath();c.stroke();
+      for(var k=1;k<5;k++){var a=onFace(V,X,d,d+.32,GY-H*.25,CY*.75,0,k/5),b=onFace(V,X,d,d+.32,GY-H*.25,CY*.75,1,k/5);c.lineWidth=max(.5,1.5*u/d);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+      var m0=onFace(V,X,d,d+.32,GY-H*.25,CY*.75,.5,0),m1=onFace(V,X,d,d+.32,GY-H*.25,CY*.75,.5,1);c.beginPath();c.moveTo(m0[0],m0[1]);c.lineTo(m1[0],m1[1]);c.stroke();
+      // daylight shaft from this window across the floor
+      c.save();c.globalCompositeOperation='screen';c.globalAlpha=.16;var f0=p(X*.2,GY,d+.1),f1=p(X*.2,GY,d+.42);c.fillStyle='#e8f0ff';poly(c,[w3[0],w3[1],w2[0],w2[1],f1[0],f1[1],f0[0],f0[1]]);c.fill();c.restore()}});
+  // ceiling
+  quad(c,p(X0,CY,.6),p(X1,CY,.6),p(X1,CY,DB),p(X0,CY,DB),'#121318');
+  // drawer wall: hundreds of little drawers with brass pulls
+  var dw0=X0*.55,dw1=X1*.55,dt=CY*.55,db=GY-H*.18,dA=p(dw0,db,DB),dB2=p(dw1,dt,DB);c.fillStyle='#3a2a1e';c.fillRect(dA[0],dB2[1],dB2[0]-dA[0],dA[1]-dB2[1]);
+  var nx=port?14:22,ny=port?16:12,cw=(dB2[0]-dA[0])/nx,ch=(dA[1]-dB2[1])/ny;
+  for(var i=0;i<nx;i++)for(var j=0;j<ny;j++){var x=dA[0]+i*cw,y=dB2[1]+j*ch,t=R();c.fillStyle='rgb('+(70+t*30|0)+','+(48+t*20|0)+','+(32+t*12|0)+')';c.fillRect(x+cw*.06,y+ch*.08,cw*.88,ch*.84);
+    c.fillStyle='rgba(255,220,160,.12)';c.fillRect(x+cw*.06,y+ch*.08,cw*.88,ch*.12);c.fillStyle='#d8b060';c.fillRect(x+cw*.4,y+ch*.48,cw*.2,max(1,ch*.08));
+    if(R()<.06){c.fillStyle='#e8dcc0';c.fillRect(x+cw*.2,y+ch*.08-ch*.25,cw*.6,ch*.3)}}
+  // the emblem above: an eye in a ring of scales
+  var ex=V.x,ey=dB2[1]-H*.07,er=min(W,H)*.075;c.fillStyle='#1a1c24';c.beginPath();c.arc(ex,ey,er*1.25,0,PI*2);c.fill();
+  c.strokeStyle='#d8b060';c.lineWidth=3*u;c.beginPath();c.arc(ex,ey,er,0,PI*2);c.stroke();c.lineWidth=1.2*u;c.beginPath();c.arc(ex,ey,er*.82,0,PI*2);c.stroke();
+  c.beginPath();c.moveTo(ex-er*.55,ey);c.quadraticCurveTo(ex,ey-er*.4,ex+er*.55,ey);c.quadraticCurveTo(ex,ey+er*.4,ex-er*.55,ey);c.stroke();c.fillStyle='#d8b060';c.beginPath();c.arc(ex,ey,er*.13,0,PI*2);c.fill();
+  c.lineWidth=1.4*u;c.beginPath();c.moveTo(ex,ey+er*.25);c.lineTo(ex,ey+er*.62);c.moveTo(ex-er*.35,ey+er*.4);c.lineTo(ex+er*.35,ey+er*.4);c.stroke();
+  // columns in front of the side walls
+  [-1,1].forEach(function(sd){for(var d=1;d<DB;d+=.9){var X=(sd<0?X0:X1)*.86,a=p(X,GY,d),t=p(X,CY,d),cw2=26*u/d;c.fillStyle=vg(c,a[0]-cw2,0,a[0]+cw2,0,[[0,'#3a3c46'],[.4,'#8a8c98'],[1,'#2a2c34']]);c.fillRect(a[0]-cw2/2,t[1],cw2,a[1]-t[1]);
+    c.fillStyle='#5a5c66';c.fillRect(a[0]-cw2*.7,a[1]-8*u/d,cw2*1.4,8*u/d);c.fillRect(a[0]-cw2*.7,t[1]+H*.02,cw2*1.4,6*u/d)}});
+  // floor: polished stone tiles in perspective with reflections
+  quad(c,p(X0,GY,.6),p(X1,GY,.6),b1,b0,'#2a2c34');
+  for(var r=0;r<26;r++){var d0=DB*Math.pow(.6/DB,r/26),d1=DB*Math.pow(.6/DB,(r+1)/26);for(var k2=0;k2<12;k2++){if((r+k2)%2)continue;var xa=lerp(X0,X1,k2/12),xb=lerp(X0,X1,(k2+1)/12);
+    var q0=p(xa,GY,d0),q1=p(xb,GY,d0),q2=p(xb,GY,d1),q3=p(xa,GY,d1);c.fillStyle='#3e404a';poly(c,[q0[0],q0[1],q1[0],q1[1],q2[0],q2[1],q3[0],q3[1]]);c.fill()}}
+  c.save();c.globalCompositeOperation='screen';c.globalAlpha=.25;c.scale(1,-1);c.drawImage(c.canvas,0,0,c.canvas.width,c.canvas.height,0,-(2*b0[1])+0,W,H);c.restore();
+  c.fillStyle=vg(c,0,b0[1],0,H,[[0,'rgba(30,32,40,.4)'],[1,'rgba(20,20,26,.65)']]);c.fillRect(0,b0[1],W,H-b0[1]);
+  // the long counter with a brass grille, papers and ledgers
+  var cd=1.9,ct=GY-H*.17,c0=p(X0*.7,ct,cd),c1=p(X1*.7,ct,cd),c2=p(X1*.7,GY,cd),c3=p(X0*.7,GY,cd);
+  c.fillStyle=vg(c,0,c0[1],0,c3[1],[[0,'#6a4a30'],[1,'#2a1a10']]);c.fillRect(c0[0],c0[1],c1[0]-c0[0],c3[1]-c0[1]);
+  for(i=0;i<8;i++){var px=lerp(c0[0],c1[0],(i+.5)/8);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1.2*u;c.strokeRect(px-(c1[0]-c0[0])/18,c0[1]+(c3[1]-c0[1])*.25,(c1[0]-c0[0])/9,(c3[1]-c0[1])*.6)}
+  c.fillStyle='#8a6440';c.fillRect(c0[0]-6*u,c0[1]-5*u,c1[0]-c0[0]+12*u,6*u);
+  var gh=H*.13/cd*1.4;c.strokeStyle='#c8a050';c.lineWidth=1.4*u;c.beginPath();c.moveTo(c0[0],c0[1]-gh);c.lineTo(c1[0],c0[1]-gh);c.stroke();for(i=0;i<=24;i++){var gx=lerp(c0[0],c1[0],i/24);c.beginPath();c.moveTo(gx,c0[1]-5*u);c.lineTo(gx,c0[1]-gh);c.stroke()}
+  for(i=0;i<7;i++){var lx=lerp(c0[0],c1[0],.08+R()*.84);c.fillStyle=R()<.5?'#e8dcc0':'#5a3a2a';c.fillRect(lx,c0[1]-8*u-R()*6*u,14*u,4*u+R()*6*u)}
+  // hanging lamps
+  for(var d4=1.1;d4<DB;d4+=.8){[-.3,.3].forEach(function(f){var X=S*f,top=p(X,CY,d4),lp=p(X,CY*.35,d4),s=1/d4;c.strokeStyle='#0e0e12';c.lineWidth=max(.6,1.5*u*s);c.beginPath();c.moveTo(top[0],top[1]);c.lineTo(lp[0],lp[1]);c.stroke();
+    c.fillStyle='#2a2a30';poly(c,[lp[0]-14*u*s,lp[1]+6*u*s,lp[0]+14*u*s,lp[1]+6*u*s,lp[0]+5*u*s,lp[1]-4*u*s,lp[0]-5*u*s,lp[1]-4*u*s]);c.fill();c.fillStyle='#fff0c8';c.beginPath();c.ellipse(lp[0],lp[1]+7*u*s,9*u*s,3*u*s,0,0,PI*2);c.fill();
+    c.save();c.globalCompositeOperation='screen';glow(c,lp[0],lp[1]+10*u*s,90*u*s,'#ffd890',.35);c.restore();data.lamps.push([lp[0],lp[1]+8*u*s,u*s])})}
+  c.fillStyle=vg(c,0,H*.82,0,H,[[0,'rgba(6,6,10,0)'],[1,'rgba(6,6,10,.55)']]);c.fillRect(0,H*.82,W,H*.18);
+  return data}
+function officeDyn(g,W,H,t,opt,d){if(!d||!d.lamps)return;g.save();g.globalCompositeOperation='lighter';d.lamps.forEach(function(l,i){var f=.85+.15*sin(t*1.7+i);glow(g,l[0],l[1],40*l[2]*f,'#ffe0a0',.12*f)});g.restore()}
+BG.office={st:officeSt,dyn:officeDyn};
+A.artHQ={list:['hub','room','sewer','office']};
 })();
 </script>
 <script>/* Story backdrops, high-quality pass (Z, Dec 21 2026: "just make them yourself but make it high quality").
@@ -9711,9 +9764,9 @@ var A=window.ASC=window.ASC||{},sin=Math.sin,cos=Math.cos,PI=Math.PI;
 var D={g:['#0b1020','#ffb870',.35],b:.45,f:''};
 var L={
  room:{g:['#120c18','#ffb35c',.4],b:.3,f:'motes'},
- hub:{g:['#140c26','#ffb060',.4],b:.65,p:[[.5,.55,.7,'#ff9a50',.18]],h:[.48,.18,'#ffc8a0',.12],f:'embers_soft'},
- sewer:{g:['#06120c','#7dffb0',.4],b:.55,p:[[.5,.45,.45,'#3aff8a',.14]],h:[.6,.25,'#5affa0',.10],f:'fog drips'},
- office:{g:['#0d1220','#ffe2b0',.35],b:.45,r:[[.22,.0,.45,.16,1.0,'#fff0d0',.10],[.78,.0,.6,.16,1.0,'#fff0d0',.10]],f:'motes'},
+ hub:{g:['#140c26','#ffb060',.35],b:.5,h:[.48,.18,'#ffc8a0',.10],f:'embers_soft'},
+ sewer:{g:['#06120c','#7dffb0',.35],b:.45,f:'fog'},
+ office:{g:['#0d1220','#ffe2b0',.35],b:.45,f:'motes'},
  hall:{g:['#120a24','#bfe6ff',.4],b:.7,p:[[.5,.5,.5,'#8fd6ff',.2]],r:[[.5,.0,.5,.3,1.0,'#cfeeff',.12]],f:'motes'},
  wall:{g:['#060a18','#9fc4ff',.4],b:.6,h:[.55,.2,'#8fb0e0',.10],f:'rain'},
  kaclass:{g:['#121018','#ffe6b0',.35],b:.45,r:[[.2,.0,.45,.2,1.1,'#fff2cc',.12]],f:'motes'},

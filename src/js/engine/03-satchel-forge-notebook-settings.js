@@ -46,7 +46,7 @@ function bagHtml(){const L=ASC.loot;if(!L)return '<p>No loot yet.</p>';P.inv=P.i
   ${boxes?`<div class="sec" id="bs_cache">${UI.gem('#c9a45e')}Caches</div>${boxes}`:''}
   <div class="sec" id="bs_tide">${UI.gem('#c9a45e')}Canal Tide</div>${tide}
   <div class="sec" id="bs_craft">${UI.gem('#c9a45e')}Crafting stuff</div>${cms||'<div class="note">Break Epic+ gear for Shine. Bosses drop stones.</div>'}
-  <div class="sec" id="bs_mat">${UI.gem('#c9a45e')}Materials</div>${matN>1?`<button class="btn wide" data-msall="1" style="margin-bottom:8px">Sell all materials (${matN}) for ${matC} coin</button>`:''}${mats||'<div class="note">None yet.</div>'}
+  <div class="sec" id="bs_mat">${UI.gem('#c9a45e')}Materials</div>${ASC.mats?ASC.mats.bagHtml():''}${mats&&ASC.mats?'<div class="mtsub">Monster parts for Temper</div>':''}${matN>1?`<button class="btn wide" data-msall="1" style="margin-bottom:8px">Sell all monster parts (${matN}) for ${matC} coin</button>`:''}${mats||'<div class="note">None yet.</div>'}
   <div class="sec" id="bs_rar">${UI.gem('#c9a45e')}Rarities</div><div class="note">${(R=>R.slice(0,5).concat([`<span style="color:${L.UCOL}">Unique</span>`,`<span style="color:${L.SETCOL}">Set</span>`],R.slice(5)))(L.RAR.map(r=>`<span style="color:${r.col}">${r.name}</span>`)).join(' · ')}<br><small>Uniques are special Legendaries with their own power. Set pieces get stronger when you wear more of the same set.</small></div></div></div>`}
 /* wearing gear makes the sound of what it is: mail, plate, cloth, a ring, beads, a humming focus (RPG Sound Pack, CC0) */
 function eqSfx(it){const s=ASC.loot.slotOf(it.s),b=ASC.loot.BASE[s]&&ASC.loot.BASE[s][it.b|0]||'';if(s==='focus')return 'eqFocus';if(s==='ring')return 'eqRing';if(s==='amulet')return /chain|torc|medallion/.test(b)?'eqRing':'eqBead';if(/mail|breastplate|gauntlets|greaves|helm|visor|crown|knuckles|handguards/.test(b))return 'eqMail';if(s==='coat'&&/robe|cloak|duster|oilskin/.test(b))return 'eqCloth';return 'eqArmor'}
@@ -56,7 +56,7 @@ function openBag(){if(P&&P.newN){P.newN=0;bagDot()}const sc=$('shB').scrollTop,a
     b.querySelectorAll('[data-sl]').forEach(x=>x.addEventListener('click',()=>{bagSel=bagSel===x.dataset.sl?null:x.dataset.sl;done('ui')}));
     b.querySelectorAll('[data-f]').forEach(x=>x.addEventListener('click',()=>{bagF=x.dataset.f;bagSel=null;done('ui')}));
     b.querySelectorAll('[data-it]').forEach(x=>x.addEventListener('click',()=>{bagIt=bagIt===x.dataset.it?null:x.dataset.it;bagGo=bagIt?'pick':null;done('ui')}));
-    b.querySelectorAll('[data-jp]').forEach(x=>x.addEventListener('click',()=>{au.sfx('ui');const t=b.querySelector('#bs_'+x.dataset.jp);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));
+    b.querySelectorAll('[data-jp]').forEach(x=>x.addEventListener('click',()=>{au.sfx('ui');const t=b.querySelector('#bs_'+x.dataset.jp);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}));if(ASC.mats)ASC.mats.bagBind(b,done);
     b.querySelectorAll('[data-eq]').forEach(x=>x.addEventListener('click',()=>{const i=find(x.dataset.eq);if(i<0)return;const it=P.inv[i];let sl=it.s;
       if(sl==='ring'){sl=bagSel==='ring1'||bagSel==='ring2'?bagSel:(!P.eq.ring1?'ring1':!P.eq.ring2?'ring2':(L.RAR[(wornIn('ring1')||{r:0}).r]&&(wornIn('ring1')||{r:0}).r<=(wornIn('ring2')||{r:0}).r?'ring1':'ring2'))}
       if(it.r>=6)for(const k in P.eq){if(k===sl)continue;const w=wornIn(k);if(w&&w.r>=6){delete P.eq[k];toast('Only one Unmeasured item at a time. '+L.name(w)+' came off.')}}

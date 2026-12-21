@@ -79,3 +79,10 @@ window.SIM.one=async function(ch,gear,id,reps){const D=ASC.dbg;const out=[];for(
 window.SIM.prot=async function(from,to,gear,reps){const D=ASC.dbg;const out=[];for(let c=+from;c<=+to;c++){for(const s of D.CHAP[c].steps){if(!s.battle||!s.battle.protect)continue;const q=s.battle;let T=0,M=0,W=0,P=0,why='';const n=+reps||3;
  for(let r=0;r<n;r++){window.SIM._mk(c,gear);const f=await window.SIM._fight(q,{max:240});T+=f.t;M+=f.min;W+=f.won;if(!f.won)why=f.why||why}
  out.push(`${q.id} ch${c+1} t${q.tier} ${q.mission}${q.boss?' boss':''} win ${W}/${n} T ${Math.round(T/n)} minHp ${(M/n).toFixed(2)} lost:${why||'-'}`)}}return out.join('\n')};
+/* materials check (revamp job 2): plays each fight of the given chapters once and lists the materials it dropped.
+   node tools/balance-sim/sim.js mats 0,20,45,120 avg */
+window.SIM.mats=async function(chs,gear){const D=ASC.dbg,M=ASC.mats,out=[];chs=String(chs).split(',').map(Number);const tot={};
+ for(const c of chs){for(const q of window.SIM._battles(c)){window.SIM._mk(c,gear);const f=await window.SIM._fight(q,{max:240});const g=(D.B&&D.B._ms&&D.B._ms.got)||{};
+  for(const k in g)tot[k]=(tot[k]||0)+g[k];
+  out.push(`ch${c+1} ${q.id} area:${q.area||'-'} place:${M.placeOf(q.area)||'city('+'fallback)'} won ${f.won} kills ${f.kills} mats: ${Object.keys(g).map(k=>M.name(k)+' x'+g[k]).join(', ')||'none'}`)}}
+ out.push('TOTAL '+Object.keys(tot).map(k=>M.name(k)+' x'+tot[k]).join(', '));return out.join('\n')};

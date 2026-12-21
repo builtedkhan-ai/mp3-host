@@ -98,7 +98,7 @@ SET.smooth=false;SET.light=true;let LOWFX=0;const qTop=()=>QMAX,lowFx=()=>0;
 let P=null;
 /* world hooks: js/world.js (crew, chapter stars, rematches, journal, town, feats, Ren's lines, street events) */
 const HK=ASC.hk=ASC.hk||{};function hk(n,a,b,c){const f=HK[n];if(typeof f==='function')try{return f(a,b,c)}catch(e){console.warn('hk',n,e)}}
-function fresh(name){return{v:2,chv:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null}}
+function fresh(name){return{v:2,chv:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null,ms:{},msf:{},ws:{},out:{},home:{},kp:{}}}
 /* tidy a save: bad numbers, negative counts, broken or doubled items (a doubled item id is how dupes happen) */
 /* saves from before the academy opening (no chv): P.ch counted old chapters only. Mid Act I (c1 done, c2-c6 not all
    done) starts again at the first academy chapter; later saves land right after the last old chapter they finished. */
@@ -108,14 +108,19 @@ function migCh(p){if(p.chv===2)return;const ix=id=>CHAP.findIndex(x=>x.id===id);
   if(p.cp){if(p.cp.ch===k&&ix('c'+(k+1))===p.ch)p.cp.ch=p.ch;else p.cp=null}}
 function cleanSave(p){migCh(p);const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
   p.gold=Math.floor(n(p.gold,0,1e9));p.xp=n(p.xp,0,1e12);p.lv=Math.floor(n(p.lv,1,MAXLV));p.tier=Math.floor(n(p.tier,0,99));p.ch=Math.floor(n(p.ch,0,9999));p.dust=Math.floor(n(p.dust,0,1e9));p.sp=Math.floor(n(p.sp,0,999));p.pot=Math.floor(n(p.pot,0,POT_MAX));p.nas=Math.floor(n(p.nas,0,NAS_MAX));
-  for(const o of ['box','cm','mat']){const m=p[o];if(!m||typeof m!=='object'||Array.isArray(m)){p[o]={};continue}for(const k in m)m[k]=Math.floor(n(m[k],0,1e6))}
+  /* revamp (Dec 2026): P.ms materials held and P.msf first finds (materials.js), P.ws workshop (crafting.js, kiln.js), P.out outings
+     (outings.js), P.home home extras (home.js), P.kp keep-once boosts. Old saves start them empty. Their owners can add more
+     checks with ASC.saveClean.push(function(p){...}); these run at the end of cleanSave. */
+  for(const o of ['ws','out','home','kp']){const m=p[o];if(!m||typeof m!=='object'||Array.isArray(m))p[o]={}}
+  for(const o of ['box','cm','mat','ms','msf']){const m=p[o];if(!m||typeof m!=='object'||Array.isArray(m)){p[o]={};continue}for(const k in m)m[k]=Math.floor(n(m[k],0,1e6))}
   // rarity runs 0-6 (6 = Unmeasured). Until Dec 21, 2026 this capped it at 5, so every reopen turned Unmeasured gear into
   // Mythical (the satchel then gave it a Mythical power, and the one-Unmeasured-worn rule no longer saw it). An item that
   // carries an Unmeasured power is always rarity 6, and loses the Mythical power that bug gave it.
   const seen=new Set(),byU={};p.inv=(Array.isArray(p.inv)?p.inv:[]).filter(x=>{if(!x||typeof x!=='object'||typeof x.u!=='string'||seen.has(x.u)||!Array.isArray(x.af))return false;seen.add(x.u);byU[x.u]=x;x.r=Math.floor(n(x.r,0,6));if(typeof x.um==='string'&&x.um){x.r=6;delete x.rl}x.lv=Math.floor(n(x.lv,1,999));x.t=Math.floor(n(x.t,0,10));return true});
   if(!p.eq||typeof p.eq!=='object')p.eq={};for(const k in p.eq)if(!seen.has(p.eq[k]))delete p.eq[k];
   // only one Unmeasured item worn: keep the first, the rest go back to the satchel
-  let um=0;for(const k of Object.keys(p.eq)){const it=byU[p.eq[k]];if(it&&it.r>=6){if(um)delete p.eq[k];um=1}}return p}
+  let um=0;for(const k of Object.keys(p.eq)){const it=byU[p.eq[k]];if(it&&it.r>=6){if(um)delete p.eq[k];um=1}}
+  for(const f of (ASC.saveClean||[]))try{f(p)}catch(e){console.warn('saveClean',e)}return p}
 function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s,s.chv?{}:{chv:0}));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
 function save(){if(TR)return;if(P){P.at=Date.now();store.set(SKEY,P);pushCloud()}}
 /* cloud save: the phone's own storage can be wiped (app updates, iOS clean-ups), so each save is also kept

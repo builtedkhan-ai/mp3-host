@@ -247,8 +247,11 @@ function checkFeats(){const w=WD();if(!w)return [];const got=[];for(const f of F
 function flushFeats(){if(!featQ.length)return;const f=featQ[0],n=featQ.length;featQ=[];E.toast('Feat: '+f[1]+' · New title "'+f[3]+'"'+(n>1?' (+'+(n-1)+' more)':''),3800);E.au.sfx('rankup')}
 
 let jTab='beasts';
-function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','Bosses'],['people','People'],['lore','Lore'],['feats','Feats']];
+/* extra Journal pages from other files (materials.js Field guide, later the Fish and Recipe books): ASC.jx = [{id, n, html(), bind(el, reopen)}] */
+const JX=()=>(ASC.jx||[]).filter(x=>x&&x.id&&typeof x.html==='function');
+function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','Bosses'],['people','People'],['lore','Lore'],['feats','Feats']].concat(JX().map(x=>[x.id,x.n]));
   let h=`<div class="wd-tabs">${tabs.map(t=>`<button class="btn ${jTab===t[0]?'p':''}" data-jt="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  const jx=JX().find(x=>x.id===jTab);if(jx){try{h+=jx.html()}catch(e){console.warn('jx',e)}return h}
   if(jTab==='beasts'){const seen=Object.keys(BEAST).filter(k=>w.bst[k]>0).length;
     h+=`<p class="wd-dim">${seen}/${Object.keys(BEAST).length} kinds seen. Hit ${MARKS.join(', ')} kills of one kind for a coin bonus.</p><div class="wd-grid">`+Object.keys(BEAST).map(k=>{const n=w.bst[k]||0,m=MARKS.filter(x=>n>=x).length,b=BEAST[k];
       return `<div class="wd-beast ${n?'':'lock'}"><canvas data-bc="${k}" width="120" height="96"></canvas><b>${n?esc(b[0]):'???'}</b><small>${n?esc(b[1]):'Not seen yet.'}</small><em>${n} down · ${'★'.repeat(m)}${'☆'.repeat(3-m)}</em></div>`}).join('')+'</div>'}
@@ -259,7 +262,8 @@ function journalHtml(){const w=WD();const tabs=[['beasts','Beasts'],['bosses','B
   else{const n=FEATS.filter(f=>w.ach[f[0]]).length;
     h+=`<p class="wd-dim">${n}/${FEATS.length} feats. Each one gives a title. Wear one and it shows under your name.</p>`+(w.wt?`<button class="btn wide" data-wt="">Take off title "${esc(w.wt)}"</button>`:'')+FEATS.map(f=>{const ok=!!w.ach[f[0]];return `<div class="card ${ok?'':'lock'}"><div class="tx"><b>${esc(f[1])}</b><small>${esc(f[2])}<br>Title: "${esc(f[3])}"</small></div>${ok?`<button class="btn ${w.wt===f[3]?'g':''}" data-wt="${esc(f[3])}">${w.wt===f[3]?'Wearing':'Wear'}</button>`:''}</div>`}).join('')}
   return h}
-function openJournal(){const w=WD();E.sheet('Journal',journalHtml(),el=>{
+function openJournal(tab){if(typeof tab==='string')jTab=tab;const w=WD();E.sheet('Journal',journalHtml(),el=>{
+  {const jx=JX().find(x=>x.id===jTab);if(jx&&jx.bind)try{jx.bind(el,()=>openJournal())}catch(e){console.warn('jx',e)}}
   el.querySelectorAll('[data-jt]').forEach(x=>x.addEventListener('click',()=>{jTab=x.dataset.jt;E.au.sfx('ui');openJournal()}));
   el.querySelectorAll('[data-wt]').forEach(x=>x.addEventListener('click',()=>{w.wt=x.dataset.wt||null;E.au.sfx('select');E.save();E.refreshHub();openJournal()}));
   el.querySelectorAll('[data-bc]').forEach(cv=>{const k=cv.dataset.bc;if(!(w.bst[k]>0))return;try{E.bodyIcon(cv.getContext('2d'),k,60,90,80)}catch(e){}})})}

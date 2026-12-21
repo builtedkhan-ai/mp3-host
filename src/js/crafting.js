@@ -1,0 +1,1 @@
+/* crafting.js: the Workshop screen (Bench, Forge, Kitchen, Jeweller, Kiln tabs), smelting, crafted bases, Binding, Study, recipes. Revamp job 4. Placeholder added by job 2 so src/index.html never needs another change. */

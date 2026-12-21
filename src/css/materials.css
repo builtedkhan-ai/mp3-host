@@ -1,0 +1,38 @@
+/* materials.css: Satchel Materials section, round summary line and the Journal's Field guide (revamp job 2).
+   Built on the Gilt Ledger style (ui-gilt.css: .itl tiles, .igrid, .sec). Icons are masks tinted by grade colour. */
+.mtic{display:block;width:62%;aspect-ratio:1;background:var(--c,#c9a45e);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.mtl .mtic{background:color-mix(in srgb,var(--c) 70%,#fff)}
+.mtl.lk2{opacity:.55}
+.mtl.lk2 em{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:50%;margin-top:-6px;font-size:13px;color:#8a8f99}
+.mtl.lk2 .mtic{background:#4a505c}
+.mtsub{display:flex;align-items:center;gap:7px;margin:12px 0 4px;font:600 12px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e9dfc8}
+.mtsub i{width:16px;height:16px;flex:none;background:#c9a45e;-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+.mtsub span{margin-left:auto;color:#9aa0aa;letter-spacing:.05em}
+.mtsub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,94,.5),transparent);order:2}
+.mtsub span{order:3}
+.mtg{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.mtcard{margin:4px 0 10px;padding:10px 12px;border:5px solid transparent;border-image:var(--ui-frame) 30/5px stretch;background:linear-gradient(180deg,#161b25,#0d1118) padding-box;font-size:13px;line-height:1.4}
+.mtcard p{margin:5px 0 0;color:#d8d0bd}
+.mtcard p b{color:#c9a45e;font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.mthd{display:flex;gap:10px;align-items:center}
+.mthd .mtic{width:38px;flex:none;background:var(--c)}
+.mthd b{display:block;font:700 16px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em}
+.mthd small{color:#9aa0aa}
+.mttr{color:#f3dca2!important}
+.mtbtn{display:flex;gap:6px;margin-top:8px}
+.mtln{margin:0 0 4px;text-align:left}
+.mtt{margin-top:4px}
+.mtore{display:flex;flex-direction:column;gap:4px}
+.mtrow{display:flex;align-items:center;gap:9px;width:100%;padding:6px 8px;border:1px solid rgba(201,164,94,.25);border-left:3px solid var(--c);border-radius:4px;background:rgba(13,17,24,.85);color:#e9dfc8;text-align:left;font:inherit;min-height:44px}
+.mtrow.on{border-color:#f3dca2}
+.mtrow .mtic{width:24px;flex:none;background:var(--c)}
+.mtrow b{font:600 15px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.03em}
+.mtrow small{margin-left:auto;color:#9aa0aa;font-size:11px;text-align:right}
+.mtn{width:20px;flex:none;color:#c9a45e;font:700 13px/1 "Barlow Condensed",sans-serif;text-align:right}
+.mtres{margin:8px 0 2px;text-align:left;font-size:13px;line-height:1.5}
+.mtres>b{color:#c9a45e;font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-right:4px}
+.mtres small{display:block;color:#f3dca2}
+/* sideways: two columns, not a longer scroll */
+@media (orientation:landscape){.mtpls,.mtore{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}.mtore{gap:4px 12px}.mtore .mtcard{grid-column:1/-1}}
+.mtpls{display:block}
+@media (orientation:landscape){.mtpls{display:grid}}

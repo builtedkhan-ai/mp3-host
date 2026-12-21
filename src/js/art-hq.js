@@ -1805,5 +1805,48 @@ function epilogueSt(c,W,H,R,dpr){
 function epilogueDyn(g,W,H,t,o,d){if(!d||!d.lamps)return;var u=min(W,H)/400;g.save();g.globalCompositeOperation='lighter';d.lamps.forEach(function(l,i){var f=.85+.15*sin(t*4+i);glow(g,l[0],l[1],40*u*l[2]*f,'#ffd080',.45*f)});d.ships.forEach(function(s,i){glow(g,s[0],s[1],10*s[2]*u,'#ffd080',.4+.1*sin(t*2+i))});g.restore()}
 BG.epilogue={st:epilogueSt,dyn:epilogueDyn};
 
-A.artHQ={list:['hub','room','sewer','office','docks','wall','seam','market','hall','archive','clinic','city','pit','mine','swamp','basin','forest','court','arena','rooftop','void','kaclass','kayard','kagate','kbculvert','kaboard','kapens','kbproving','kacellar','kbunder','kbstair','title','rift','tower','ironship','calder','ironrow','weighhouse','scaletower','shaft','deep','siegewall','hollow','epilogue']};
+/* ---------- BLACKSHIP: night on a dark ship with black sails, gold rings painted on them ---------- */
+function blackshipSt(c,W,H,R,dpr){
+  var port=H>W,u=min(W,H)/400,hz=H*(port?.46:.5),S=max(W,H*.9),V={x:W*.5,y:hz},mx=W*(port?.75:.78),my=H*(port?.15:.17),data={smoke:null,lamp:[]};
+  function p(X,Y,D){return P(V,X,Y,D)}
+  c.fillStyle='#060a14';c.fillRect(0,0,W,H);sky(c,W,H,hz+2,R,'#03050c','#0e1830','#24345a',u);
+  for(var i=0;i<W*H/4000;i++){c.fillStyle='rgba(220,230,255,'+(.2+R()*.6)+')';c.fillRect(R()*W,R()*hz*.8,u*.8,u*.8)}
+  c.save();c.globalCompositeOperation='screen';glow(c,mx,my,S*.35,'#a8b8e0',.35);c.restore();c.fillStyle='rgba(230,232,245,.35)';c.beginPath();c.arc(mx,my,22*u,0,PI*2);c.fill();
+  clouds(c,W,H,my-H*.06,hz*.75,R,'#141c34','#c8d4f0',u,9);
+  // far headland and its two shore lights
+  c.fillStyle='#0a0e1a';c.beginPath();c.moveTo(-10,hz+1);c.quadraticCurveTo(W*.15,hz-18*u,W*.32,hz-6*u);c.lineTo(W*.4,hz+1);c.fill();[[W*.1,hz-10*u],[W*.26,hz-7*u]].forEach(function(q){c.save();c.globalCompositeOperation='lighter';glow(c,q[0],q[1],14*u,'#ffd080',.7);c.restore();data.lamp.push(q)});
+  // sea with the moon's path
+  c.fillStyle=vg(c,0,hz,0,H,[[0,'#1a2848'],[.3,'#0c1630'],[1,'#040814']]);c.fillRect(0,hz,W,H-hz);
+  c.save();c.globalCompositeOperation='screen';for(i=0;i<80;i++){var y=hz+Math.pow(R(),1.4)*(H-hz)*.55,w=(4+(y-hz)/H*120)*u*(.3+R()*.8);c.fillStyle='rgba(220,230,255,'+(.15+R()*.45)+')';c.fillRect(mx-w/2+(R()-.5)*(y-hz)*.3,y,w,max(1,.8*u))}
+  for(i=0;i<50;i++){var y=hz+R()*(H-hz)*.6;c.fillStyle='rgba(120,150,220,.08)';c.fillRect(R()*W,y,(20+R()*60)*u,.8*u)}c.restore();
+  // the deck: iron plates running toward the bow, rivets
+  var DK=H*(port?.62:.58),XL=-S*.45,XR=S*.45,D1=4,D0=(DK-hz)/(H*1.08-hz);
+  quad(c,p(XL,DK-hz+hz*0,D0),p(XR,DK-hz,D0),p(XR*.3,DK-hz,D1),p(XL*.3,DK-hz,D1),vg(c,0,hz,0,H,[[0,'#2a2018'],[1,'#141008']]));
+  var Y=DK-hz;for(var r=0;r<14;r++){var d=D0*Math.pow(D1/D0,r/14),k=lerp(1,.3,(d-D0)/(D1-D0)),a=p(XL*k,Y,d),b=p(XR*k,Y,d);c.strokeStyle='rgba(10,12,16,.6)';c.lineWidth=max(.6,1.5*u/d);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+    for(var q=0;q<10;q++){var rv=p(lerp(XL*k,XR*k,q/10),Y,d);}}
+  for(q=-4;q<=4;q++){var a=p(XR*q/4,Y,D0),b=p(XR*.3*q/4,Y,D1);c.strokeStyle='rgba(10,12,16,.45)';c.lineWidth=max(.6,1.2*u);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+  var gw2=S*.0016,gi0=p(-gw2,Y,D0),gi1=p(gw2,Y,D0),gi2=p(gw2,Y,D1),gi3=p(-gw2,Y,D1);quad(c,gi0,gi1,gi2,gi3,'#c8a040');
+  // bulwarks converging to the bow
+  [-1,1].forEach(function(s){var X0=s===-1?XL:XR,X1=X0*.3,a=p(X0,Y,D0),b=p(X1,Y,D1),a2=p(X0,Y-H*.12,D0),b2=p(X1,Y-H*.12,D1);quad(c,a,b,b2,a2,s<0?'#1e1812':'#16120c');c.strokeStyle='#c8a040';c.lineWidth=max(1.5,4*u);c.beginPath();c.moveTo(a2[0],a2[1]);c.lineTo(b2[0],b2[1]);c.stroke();
+    for(var d=D0+.3;d<D1;d*=1.35){var k=lerp(X0,X1,(1/D0-1/d)/(1/D0-1/D1)),s0=p(k,Y,d),s1=p(k,Y-H*.12,d);c.strokeStyle='#14161c';c.lineWidth=max(1,4*u/d);c.beginPath();c.moveTo(s0[0],s0[1]);c.lineTo(s1[0],s1[1]);c.stroke()}});
+  data.smoke=null;
+  // mast with shrouds and sails
+  var mb=p(0,Y,2),mt=[mb[0],H*.02],mw=7*u;c.fillStyle='#5a4a3a';c.fillRect(mb[0]-mw/2,mt[1],mw,mb[1]-mt[1]);
+  [-1,1].forEach(function(s){for(var k=0;k<4;k++){var a=p(s*S*.4*(1-k*.08),Y-H*.12,1.6+k*.15);c.strokeStyle='rgba(30,30,36,.8)';c.lineWidth=u;c.beginPath();c.moveTo(mb[0],mt[1]+H*.08);c.lineTo(a[0],a[1]);c.stroke()}});
+  var ys=[H*.1,H*.3];ys.forEach(function(y,j){var w=(j?140:100)*u,h=(j?H*.2:H*.13);c.fillStyle='#5a4a3a';c.fillRect(mb[0]-w*.55,y-3*u,w*1.1,4*u);
+    var gr=c.createLinearGradient(mb[0]-w/2,0,mb[0]+w/2,0);gr.addColorStop(0,'#0a0a0e');gr.addColorStop(.5,'#26262e');gr.addColorStop(1,'#08080c');c.fillStyle=gr;c.beginPath();c.moveTo(mb[0]-w/2,y);c.lineTo(mb[0]+w/2,y);c.quadraticCurveTo(mb[0]+w*.62,y+h*.5,mb[0]+w*.48,y+h);c.quadraticCurveTo(mb[0],y+h*1.12,mb[0]-w*.48,y+h);c.quadraticCurveTo(mb[0]-w*.62,y+h*.5,mb[0]-w/2,y);c.fill();
+    c.strokeStyle='#c8a040';c.lineWidth=1.5*u;c.stroke();c.strokeStyle='#d8b050';c.lineWidth=2*u;c.beginPath();c.ellipse(mb[0],y+h*.55,w*.18,h*.3,0,0,PI*2);c.stroke();c.strokeStyle='rgba(200,160,64,.15)';c.lineWidth=u;for(var k=1;k<4;k++){c.beginPath();c.moveTo(mb[0]-w/2+w*k/4,y);c.quadraticCurveTo(mb[0]-w/2+w*k/4+(k-2)*4*u,y+h*.6,mb[0]-w*.48+w*.96*k/4,y+h*1.05);c.stroke()}});
+  // deck gear: a ventilator cowl, coiled chain, the capstan
+  var vc=p(XR*.55,Y,1.2),vs=1/1.2;c.fillStyle='#2a2e38';c.fillRect(vc[0]-6*u*vs,vc[1]-50*u*vs,12*u*vs,50*u*vs);c.fillStyle='#c8a040';c.beginPath();c.ellipse(vc[0]-4*u*vs,vc[1]-54*u*vs,14*u*vs,12*u*vs,-.4,0,PI*2);c.fill();c.fillStyle='#14161c';c.beginPath();c.ellipse(vc[0]-8*u*vs,vc[1]-54*u*vs,8*u*vs,8*u*vs,-.4,0,PI*2);c.fill();
+  var cp=p(XL*.4,Y,1.5),cs=1/1.5;c.fillStyle='#3a3e48';c.beginPath();c.ellipse(cp[0],cp[1]-24*u*cs,22*u*cs,7*u*cs,0,0,PI*2);c.fill();c.fillRect(cp[0]-16*u*cs,cp[1]-24*u*cs,32*u*cs,24*u*cs);c.fillStyle='#5a5e68';c.beginPath();c.ellipse(cp[0],cp[1]-24*u*cs,16*u*cs,5*u*cs,0,0,PI*2);c.fill();
+  var ch=p(XR*.2,Y,1.1);c.strokeStyle='#5a5a62';c.lineWidth=3*u;for(var k=0;k<4;k++){c.beginPath();c.ellipse(ch[0],ch[1]-k*3*u,(26-k*4)*u,(7-k)*u,0,0,PI*2);c.stroke()}
+  [[XL*.6,1.3],[XR*.6,1.7]].forEach(function(q){var b=p(q[0],Y-H*.3,q[1]),z=1/q[1];c.strokeStyle='#c8a040';c.lineWidth=max(1,2*u*z);c.beginPath();c.moveTo(b[0],0);c.lineTo(b[0],b[1]-30*u*z);c.stroke();for(var k=0;k<6;k++){c.beginPath();c.moveTo(b[0]-14*u*z+k*5.6*u*z,b[1]-30*u*z);c.lineTo(b[0]-14*u*z+k*5.6*u*z,b[1]+10*u*z);c.stroke()}c.beginPath();c.ellipse(b[0],b[1]-30*u*z,14*u*z,4*u*z,0,0,PI*2);c.stroke();c.beginPath();c.ellipse(b[0],b[1]+10*u*z,14*u*z,4*u*z,0,0,PI*2);c.stroke()});
+  // a lamp on the bulwark
+  var lp=p(XL*.95,Y-H*.12,1.1);c.fillStyle='#ffd890';c.fillRect(lp[0]-5*u,lp[1]-16*u,10*u,14*u);c.save();c.globalCompositeOperation='lighter';glow(c,lp[0],lp[1]-9*u,S*.2,'#ffc070',.45);c.restore();data.lamp.push([lp[0],lp[1]-9*u,1]);
+  c.fillStyle=vg(c,0,H*.85,0,H,[[0,'rgba(2,3,6,0)'],[1,'rgba(2,3,6,.55)']]);c.fillRect(0,H*.85,W,H*.15);
+  return data}
+function blackshipDyn(g,W,H,t,o,d){if(!d||!d.lamp)return;var u=min(W,H)/400;g.save();g.globalCompositeOperation='lighter';var l=d.lamp[d.lamp.length-1],f=.85+.15*sin(t*6)*sin(t*1.7);glow(g,l[0],l[1],40*u*f,'#ffc070',.25*f);g.restore()}
+BG.blackship={st:blackshipSt,dyn:blackshipDyn};
+
+A.artHQ={list:['hub','room','sewer','office','docks','wall','seam','market','hall','archive','clinic','city','pit','mine','swamp','basin','forest','court','arena','rooftop','void','kaclass','kayard','kagate','kbculvert','kaboard','kapens','kbproving','kacellar','kbunder','kbstair','title','rift','tower','ironship','calder','ironrow','weighhouse','scaletower','shaft','deep','siegewall','hollow','epilogue','blackship']};
 })();

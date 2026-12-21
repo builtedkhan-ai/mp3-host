@@ -1,5 +1,5 @@
 /* Story backdrops (Z's rule, Dec 21 2026: no art drawn in code, only pictures from the web).
-   Each scene is one public-domain painting or print from The Met Open Access (CC0), prepared by
+   Each scene is one public-domain oil painting from The Met Open Access (CC0), prepared by
    tools/backdrops/build_backdrops.py (credits: tools/backdrops/README.md and Settings > Credits). The picture fills the
    screen around its focus point and drifts very slowly; the moving air on top (dust, embers, fog, rain, snow ...) is made
    only from the downloaded particle textures (ASC.wfx). Pictures are separate files (bg/<scene>.webp), fetched the first

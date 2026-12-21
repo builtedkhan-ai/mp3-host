@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Story backdrops: public-domain paintings and prints from The Metropolitan Museum of Art's Open Access collection.
+"""Story backdrops: public-domain oil paintings from The Metropolitan Museum of Art's Open Access collection.
    Nothing is drawn: each scene is one downloaded picture, trimmed of its frame or paper margin, scaled and colour-graded.
    python3 -I build_backdrops.py [--src /tmp/bgsrc]   (fetch.sh downloads the originals first)
    scenes.json: per scene the Met object id, crop [l,t,r,b] as fractions, fx/fy (focus kept on narrow screens),
@@ -32,10 +32,10 @@ for n,e in S.items():
     lib[n]=[im.size[0],im.size[1],e['fx'],e['fy'],' '.join(e['fxs'])]
     cred.append((n,m.get('title',''),m.get('artistDisplayName','') or 'Unknown artist',m.get('objectDate',''),m.get('objectURL','')))
     print(n,im.size,os.path.getsize(os.path.join(OUT,n+'.webp'))//1024,'KB')
-js=('/* Story backdrops: public-domain paintings and prints from The Met Open Access (CC0), trimmed, scaled and graded by\n'
+js=('/* Story backdrops: public-domain oil paintings from The Met Open Access (CC0), trimmed, scaled and graded by\n'
     '   tools/backdrops/build_backdrops.py (sources and credits: tools/backdrops/README.md). Per scene: [w, h, focus x, focus y, atmosphere]. */\n'
     '(function(){var A=window.ASC=window.ASC||{};A.bgLib='+json.dumps(lib,separators=(',',':'))+';})();\n')
 open(os.path.join(ROOT,'src/js/sprites/backdrop-lib.js'),'w').write(js)
-md=['# Story backdrops','','Every story scene backdrop is a public-domain painting or print from The Metropolitan Museum of Art Open Access collection (CC0). `fetch.sh` downloads the originals, `build_backdrops.py` trims frames and paper margins, scales and colour-grades them into `src/assets/bg/`. Nothing is drawn.','','| Scene | Work | Artist | Date | Source |','|---|---|---|---|---|']
+md=['# Story backdrops','','Every story scene backdrop is a public-domain oil painting from The Metropolitan Museum of Art Open Access collection (CC0). `fetch.sh` downloads the originals, `build_backdrops.py` trims frames and paper margins, scales and colour-grades them into `src/assets/bg/`. Nothing is drawn.','','| Scene | Work | Artist | Date | Source |','|---|---|---|---|---|']
 for c in cred:md.append('| %s | %s | %s | %s | %s |'%tuple(x.replace('|','/') for x in c))
 open(os.path.join(HERE,'README.md'),'w').write('\n'.join(md)+'\n')

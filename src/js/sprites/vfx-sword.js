@@ -73,7 +73,7 @@ function glint(g,x,y,s,rot,al,P){if(al<=.01||s<1)return;P=pal(P);var w=s*2.6;tx(
 function spikes(g,x,y,r0,r1,n,rot,w,al,P,seed,sy){if(al<=.01||r1<=r0)return;P=pal(P);sy=sy||1;var rr=seeded(seed||3);
   tx(g,'star_08',P.mid,x,y,r1*1.6,r1*1.6*sy,rot,al*.45,'lighter');
   for(var i=0;i<n;i++){var a=rot+i/n*TAU+(rr()-.5)*.5,l=r0+(r1-r0)*(.45+.55*rr()),c=Math.cos(a),s=Math.sin(a);
-    beam(g,'trace_01',i%2?P.edge:P.hot,x+c*r0*.6,y+s*r0*.6*sy,x+c*l,y+s*l*sy,Math.max(4,w*5),al,'lighter')}}
+    beam(g,'trace_01',i%2?P.mid:P.hot,x+c*r0*.6,y+s*r0*.6*sy,x+c*l,y+s*l*sy,Math.max(4,w*5),al,'lighter')}}
 /* a straight cut across a target: Kenney trace_07 streak, coloured under white */
 function cut(g,x,y,len,ang,w,al,P){if(al<=.01||len<2)return;P=pal(P);var c=Math.cos(ang)*len/2,s=Math.sin(ang)*len/2;
   beam(g,'trace_07',P.body,x-c,y-s,x+c,y+s,w*9,al*.85,'lighter');beam(g,'trace_07',P.edge,x-c,y-s,x+c,y+s,w*4,al,'lighter')}
@@ -84,7 +84,7 @@ function shock(g,x,y,r,w,al,P,sy,ticks,rot){if(al<=.01||r<1)return;P=pal(P);sy=s
 /* lightning between two points: Kenney spark_05/spark_06 bolt textures stretched along the line */
 function bolt(g,x0,y0,x1,y1,al,P,w,seed,amp){if(al<=.01)return;P=pal(P);w=w||2;var rr=seeded(seed||Math.random()*1e9),n=rr()<.5?'spark_05_hd':'spark_06_hd',fl=rr()<.5;
   var L=Math.hypot(x1-x0,y1-y0),ww=Math.max(14,Math.min(60,L*.28))*(w/1.6);
-  beam(g,n,P.body,x0,y0,x1,y1,ww*1.25,al*.7,'lighter',fl);beam(g,n,P.edge,x0,y0,x1,y1,ww,al,'lighter',fl);return null}
+  beam(g,n,P.body,x0,y0,x1,y1,ww*1.25,al*.7,'lighter',fl);beam(g,n,P.hot,x0,y0,x1,y1,ww,al*.75,'lighter',fl);return null}
 /* ground cracks: Cethiel "Earth Impact" crack flipbook for blue, Kenney scorch marks in the skill colour otherwise */
 function cracks(g,x,y,R,n,al,P,sy,seed,grow){if(al<=.01)return;sy=sy||.45;grow=grow==null?1:grow;var Pp=pal(P);
   if(P==='blue'||!P){sheet(g,'crack',Math.min(4,grow*2.5),x,y,{sc:R*1.1/140,sy:sy*1.3,al:al*.6,rot:(seed||0)%6});return}
@@ -92,29 +92,46 @@ function cracks(g,x,y,R,n,al,P,sy,seed,grow){if(al<=.01)return;sy=sy||.45;grow=g
   tx(g,'scorch_03',Pp.body,x,y,R*2*grow,R*2*grow*sy,(seed||0)%5,al,'lighter');tx(g,'scorch_01',Pp.hot,x,y,R*1.1*grow,R*1.1*grow*sy,(seed||0)%4,al*.8,'lighter')}
 /* a lunge streak from (x0,y0) to (x1,y1): Kenney trace textures in layers, plus side speed streaks */
 function streak(g,x0,y0,x1,y1,w,al,P,seed){if(al<=.01)return;P=pal(P);var dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(L<4)return;var nx=-dy/L,ny=dx/L,rr=seeded(seed||5);
-  beam(g,'trace_07',P.body,x0,y0,x1,y1,w*7,al*.75,'lighter');beam(g,'trace_06',P.mid,x0,y0,x1,y1,w*4,al,'lighter');beam(g,'trace_07',P.edge,x0,y0,x1,y1,w*1.8,al,'lighter');
+  beam(g,'trace_07',P.body,x0,y0,x1,y1,w*7,al*.75,'lighter');beam(g,'trace_06',P.mid,x0,y0,x1,y1,w*4,al,'lighter');beam(g,'trace_07',P.edge,x0,y0,x1,y1,w*1.4,al*.6,'lighter');
   for(var i=0;i<5;i++){var off=(rr()*2-1)*w*1.6,f0=.1+rr()*.4,f1=Math.min(1,f0+.3+rr()*.3);beam(g,'trace_01',i%2?P.hot:P.mid,x0+dx*f0+nx*off,y0+dy*f0+ny*off,x0+dx*f1+nx*off,y0+dy*f1+ny*off,6,al*.85,'lighter')}}
+/* Cethiel's "Weapon Slash Effect" (blue, CC0; ASC.VFX.sl, 6 frames x 5 rows of 126x150). Measured from the frames:
+   row 0 = a crescent turning round (circle centre 60.6,68.2, r 31), row 2 = a swing arc whose head runs clockwise from the top
+   (-90deg) to lower left (+120deg) round (70.3,78.7), r 29, row 3 = a thrust, row 4 = a cut line along 2.37 rad (centre 66,82).
+   slf() draws one frame with a chosen anchor; dark=1 lays a normal-blend copy under the glow so it reads on bright floors. */
+function slf(g,row,fr,x,y,o){var v=A.VFX&&A.VFX.sl,im=sImg('sl');if(!v||!im)return;o=o||{};var al=o.al==null?1:o.al;if(al<=.01)return;fr=Math.max(0,Math.min(5,fr|0));var sc=o.sc||1;
+  g.save();g.translate(x,y);if(o.sy&&o.sy!==1)g.scale(1,o.sy);if(o.rot)g.rotate(o.rot);g.scale(sc,o.flipY?-sc:sc);
+  if(o.dark){g.globalCompositeOperation='source-over';g.globalAlpha=Math.min(1,al*o.dark);g.drawImage(im,fr*126,row*150,126,150,-o.ax,-o.ay,126,150)}
+  g.globalCompositeOperation=o.blend||'lighter';g.globalAlpha=Math.min(1,al);g.drawImage(im,fr*126,row*150,126,150,-o.ax,-o.ay,126,150);g.restore()}
+/* the hero swing arc for one cut: a0 = where the blade starts, a1 = where it ends (a1>a0 = clockwise), q = 0..1 of the cut */
+function arc(g,cx,cy,R,a0,a1,q,al,sy){if(al<=.01||q<0)return;var cw=a1>a0,sc=R/29,fr=Math.min(5,q*7);
+  slf(g,2,fr,cx,cy,{sy:sy,rot:cw?a0+Math.PI/2:a0-Math.PI/2,flipY:!cw,sc:sc,ax:70.3,ay:78.7,al:al,dark:.55});
+  if(fr>=1)slf(g,2,fr-1,cx,cy,{sy:sy,rot:cw?a0+Math.PI/2:a0-Math.PI/2,flipY:!cw,sc:sc*.97,ax:70.3,ay:78.7,al:al*.45})}
+/* the finisher whirlwind: two of Cethiel's turning crescents riding round Ren, half a turn apart */
+function whirl(g,cx,cy,R,ang,q,al,sy,dir){if(al<=.01)return;var sc=R/31,fr=(q*14)%6;
+  for(var i=0;i<2;i++)slf(g,0,fr,cx,cy,{sy:sy,rot:ang+i*Math.PI,flipY:dir<0,sc:sc,ax:60.6,ay:68.2,al:al*(i?.75:1),dark:.4})}
+/* a flying sword wave: the full crescent frame (convex side measured at -3.07 rad), convex side forward */
+function wave(g,x,y,a,w,al){if(al<=.01)return;var sc=w*1.35/96;
+  slf(g,0,4,x,y,{rot:a+3.07,sc:sc,ax:47,ay:67.2,al:al,dark:.5});slf(g,1,3,x,y,{rot:a+3.07,sc:sc*.8,ax:47,ay:67.2,al:al*.5})}
 /* ---- queued battle effects (drawn by the engine fx loop) ---- */
 var eo=function(x){return 1-Math.pow(1-x,3)};
 var K={
   /* sword hit: Cethiel cross-cut flipbook, a streak cut along the swing, Flare spark burst and a star glint */
-  hit:function(g,f,q){var k=f.big?1.35:1,P=f.p||'blue',grow=eo(Math.min(1,q/.3)),fade=q<.35?1:1-(q-.35)/.65;
-    sheet(g,'xcut',q*5,f.x,f.y,{sc:.5*k*(1+.25*q),rot:f.rot,al:fade*.65});
-    cut(g,f.x,f.y,(70+40*grow)*k,f.rot,(3.2*(1-q*.7))*k,fade,P);
-    if(q<.55)spikes(g,f.x,f.y,6*k,(16+30*eo(q/.55))*k,f.n||6,f.rot+.3,2.6*k*(1-q),1-q/.55,P,f.seed);
-    if(q<.4)glint(g,f.x,f.y,(16+10*k)*(1-q*.8),f.rot+Math.PI/2,.8*(1-q/.4),P);
-    sheet(g,'flSpark',q*4,f.x,f.y+20*k,{sc:.7*k,al:.8*(1-q)})},
+  hit:function(g,f,q){var k=f.big?1.35:1,P=f.p||'blue',fade=q<.35?1:1-(q-.35)/.65;
+    slf(g,4,q*6,f.x,f.y,{rot:f.rot-2.37,sc:(f.big?1.25:.95)*(1+.15*q),ax:66,ay:82,al:fade,dark:.6});
+    if(f.big)cut(g,f.x,f.y,(60+30*eo(Math.min(1,q/.3)))*k,f.rot,2.4*(1-q*.7)*k,fade*.7,P);
+    if(q<.45)spikes(g,f.x,f.y,5*k,(12+22*eo(q/.45))*k,f.big?6:4,f.rot+.3,2*k*(1-q),.8*(1-q/.45),P,f.seed);
+    if(f.big&&q<.3)glint(g,f.x,f.y,22*(1-q),f.rot+Math.PI/2,.7*(1-q/.3),P)},
   /* small spark for bolts, chains and mote hits: star burst, streaks, glint */
   spark:function(g,f,q){var k=f.s||1,P=f.p||'blue';spikes(g,f.x,f.y,3*k,(8+16*eo(q))*k,f.n||5,f.rot||0,1.8*k*(1-q),1-q,P,f.seed);if(q<.5)glint(g,f.x,f.y,13*k*(1-q),f.rot||0,1-q*2,P)},
   /* sword finisher burst: Cethiel shock-ring flipbook on the ground, crack flipbook, Kenney ring, Flare dust ring */
   nova:function(g,f,q){var P=f.p||'blue',R=f.r||150,e=eo(q),sy=.55;
     cracks(g,f.x,f.y+6,R*.9,9,(q<.15?q/.15:1)*(1-q),P,.42,f.seed,Math.min(1,q*4));
-    sheet(g,'shock',2+q*8,f.x,f.y,{sc:R*1.9/170,sy:sy,al:1-q});
-    shock(g,f.x,f.y,R*.25+R*.85*e,7*(1-q)+1,(1-q)*.8,P,sy,q<.5?1:0,f.seed);
+    sheet(g,'shock',2+q*8,f.x,f.y,{sc:R*1.9/170,sy:sy,al:.7*(1-q)});
+    shock(g,f.x,f.y,R*.25+R*.85*e,7*(1-q)+1,(1-q)*.55,P,sy,0,f.seed);
     sheet(g,'flQuake',1+q*3,f.x,f.y+8,{sc:R*2/186,al:(1-q)*.55,blend:'source-over'});
-    if(q<.3)spikes(g,f.x,f.y-24,16,40+40*eo(q/.3),8,f.seed||0,3.5*(1-q/.3),1-q/.3,P,f.seed,.8)}
+    }
 };
 function draw(g,f){var d=K[f.c];if(!d)return;var q=1-Math.max(0,f.l)/f.m;if(q<0||q>1)return;try{d(g,f,q)}catch(e){}}
 function add(kind,x,y,o){var B=A.eng&&A.eng.B;if(!B||!B.fx||B.fx.length>=320)return null;var f={k:'sw',c:kind,x:x,y:y,l:0,m:.3,seed:(Math.random()*1e9)|0};for(var k in o)f[k]=o[k];f.l=f.m;B.fx.push(f);return f}
-A.swfx={PAL:PAL,smear:smear,glint:glint,spikes:spikes,cut:cut,shock:shock,bolt:bolt,cracks:cracks,streak:streak,draw:draw,add:add,K:K,rgba:rgba,tx:tx,beam:beam,sheet:sheet,pal:pal};
+A.swfx={slf:slf,arc:arc,whirl:whirl,wave:wave,PAL:PAL,smear:smear,glint:glint,spikes:spikes,cut:cut,shock:shock,bolt:bolt,cracks:cracks,streak:streak,draw:draw,add:add,K:K,rgba:rgba,tx:tx,beam:beam,sheet:sheet,pal:pal};
 })();

@@ -203,7 +203,15 @@ The Depths are in `engine/16-hub-title-draw-depths.js`; daily Bounties, the week
    Dec 16: `ironship`, `calder`, `ironrow` and `blackship` were repainted (proper sails, stone switchback stairs, planked crates, soft smoke). Shared helpers sit near the top of `art-late.js` under "ships, sails and stairs": `sail`, `yardFurled`, `shrouds`, `mast`, `stairs` (returns lamp spots), `rockFace`. Reuse them for new ship or cliff scenes.
 6. **Portraits**: `sprites/portraits.js` plus `src/assets/img/portraits` (63 files).
 7. **Battle effects are downloaded art only (Dec 21, 2026, Z: "do not build your own sprites and only use ones from the web").**
-   The sword knack: `sprites/vfx-sword.js` (`ASC.swfx`, fx kind `'sw'`). Everything else (gear powers in `engine/04` and `engine/06`:
+   The sword knack: `sprites/vfx-sword.js` (`ASC.swfx`, fx kind `'sw'`).
+   **Stormblade pass (Dec 21, 2026, plan in project files `measured-sword-skill/plan.md`).** The hero shapes are Cethiel's
+   "Weapon Slash Effect" blue frames (`ASC.VFX.sl`, CC0): `swfx.arc` (row 2, the swing arc of each cut), `swfx.whirl` (row 0,
+   two turning crescents on the finisher), `swfx.wave` (row 0 frame 4, the flying wave) and the per-enemy cut line in `K.hit`
+   (row 4). `swfx.slf` draws one frame with measured anchors (see the comment above it) and a normal-blend copy under the glow
+   so nothing washes out to white. Rhythm: draw, lunge, cut, backhand, a 0.12 s gather (`S.ph==='gath'`, glint at the tip),
+   then the whirlwind; hit-stop 0.035 s on cuts that land, 0.09 s on the finisher; the finisher flash is a soft blue wash.
+   Recorded sounds `swDraw swGath swW1 swW2 swW3 swHit swFin` (artisticdude swishes, StarNinjas sword sounds, CC0) in
+   `sfx-recorded.js`. Damage, ranges and cooldown are unchanged. Everything else (gear powers in `engine/04` and `engine/06`:
    relics, aspects, knack uniques, Unmeasured powers, late uniques; the aegis and comet knacks in `kitDraw`; Ren's mote and six
    skills in `spells.js`; hits, blood, loot beams, telegraphs, hazards, enemy shots, mission rings and the shared fx kinds in
    `engine/14` and `engine/17`) goes through `sprites/wfx.js` (`ASC.wfx`; engine short names `wT wB wS wR wArc wBolt wChain wAt`

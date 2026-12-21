@@ -32,9 +32,9 @@ function kitAim(){const p=B.p;let dx=B.mvX||0,dy=B.mvY||0;const n=nearest(p,520)
 function kitChain(e,n,dmg){const K=B.kc;let from=e;const hit=new Set([e]);for(let i=0;i<n;i++){let best=null,bd=230;for(const o of B.live){if(o.hp<=0||hit.has(o))continue;const d=Math.hypot(o.x-from.x,o.y-from.y);if(d<bd){bd=d;best=o}}if(!best)break;hit.add(best);K.arcs.push({x0:from.x,y0:from.y-from.r,x:best.x,y:best.y-best.r,t:.18});hitEnemy(best,dmg,Math.atan2(best.y-from.y,best.x-from.x),30,false);from=best}}
 function useKit(){if(!B||B.ended||B.paused||!P.kit||KITK.indexOf(P.kit)<0)return;if(!B.kc||B.kc.falls)B.kc=kitNew();const K=B.kc;if(K.cd>0||K.leap||K.sw){au.sfx('deny');return}
   const p=B.p,k=P.kit,tr=P.tier||0;K.cd=KITCD[k]*(1-Math.min(.3,tr*.025))*(1-GB().cdr/100)*(1-dmv('cdr',0))*(1-(GB().kcd||0)/100)*(1-.04*(GB().kl||0))*(guOn().tide?.7:1)*(umOn().clear?.7:1);K.max=K.cd;guKit();
-  if(k==='blade'){const a=kitAim();const n=nearest(p,240);const lu=n?Math.max(0,Math.min(200,Math.hypot(n.x-p.x,n.y-p.y)-55)):50;const x0=p.x,y0=p.y,x1=clamp(p.x+Math.cos(a)*lu,40,AW-40),y1=clamp(p.y+Math.sin(a)*lu,60,AH-30);p.inv=Math.max(p.inv||0,.45);kitFx(x0,y0-26,'#9fe0ff',10,200,'star_07');
+  if(k==='blade'){const a=kitAim();const n=nearest(p,240);const lu=n?Math.max(0,Math.min(200,Math.hypot(n.x-p.x,n.y-p.y)-55)):50;const x0=p.x,y0=p.y,x1=clamp(p.x+Math.cos(a)*lu,40,AW-40),y1=clamp(p.y+Math.sin(a)*lu,60,AH-30);p.inv=Math.max(p.inv||0,.45);kitFx(x0,y0-26,'#9fe0ff',6,200,'star_07');
     for(const e of B.live.slice()){if(e.hp<=0)continue;if(segDist(e.x,e.y,x0,y0,x1,y1)<40+e.r)hitEnemy(e,kitPow()*1.2,a,60)}K.glide={x0,y0,x1,y1,t:0,l:.16};K.dash={x0,y0,x1,y1,t:.3,sd:(Math.random()*1e9)|0};
-    K.sw={a,ang:a-2.2,from:a-2.2,to:a-1.5,ph:'sum',t:0,l:.2,len:0,dir:1,n:0,max:3+(tr>=5?1:0),hist:[],hit:false,big:false,al:1};const hx=Math.cos(a)*22,hy=-30+Math.sin(a)*22;{fxS('cring',hx,hy,{l:.42,sc:.6,f1:3,vr:2.4,on:p,a:.5})}kitCirc({follow:1,dx:hx,dy:hy,r0:70,r1:14,l:.38,spd:9,col:'#9fe0ff',a:.55});kitCirc({follow:1,dx:hx,dy:hy,r0:10,r1:58,l:.42,spd:-7,col:'#9fe0ff',a:.4});kitCirc({follow:1,dx:0,dy:0,r0:40,r1:95,l:.42,spd:3,fl:.38,col:'#5fc8ff',a:.45});au.sfx('blink');au.sfx('sigil')}
+    K.sw={a,ang:a-2.2,from:a-2.2,to:a-1.5,ph:'sum',t:0,l:.2,len:0,dir:1,n:0,max:3+(tr>=5?1:0),hist:[],hit:false,big:false,al:1};const hx=Math.cos(a)*22,hy=-30+Math.sin(a)*22;{fxS('cring',hx,hy,{l:.42,sc:.6,f1:3,vr:2.4,on:p,a:.5})}kitCirc({follow:1,dx:hx,dy:hy,r0:70,r1:14,l:.38,spd:9,col:'#9fe0ff',a:.55});kitCirc({follow:1,dx:hx,dy:hy,r0:10,r1:58,l:.42,spd:-7,col:'#9fe0ff',a:.4});kitCirc({follow:1,dx:0,dy:0,r0:40,r1:95,l:.42,spd:3,fl:.38,col:'#5fc8ff',a:.45});au.sfx('blink');au.sfx('swDraw')}
   else if(k==='aegis'){K.aeT=6+tr*.3;K.aeM=K.aeT;K.zt=0;K.blk=0;kitCirc({follow:1,r0:20,r1:120,l:.5,spd:4,fl:.38,col:'#ffe9a8'});kitCirc({follow:1,dy:-30,r0:90,r1:30,l:.45,spd:-6,col:'#fff4c0'});au.sfx('halo');au.sfx('sigil');puff(p.x,p.y-30,'#ffe9a8',16)}
   else if(k==='comet'){let t=kitDense(150),x,y;if(t&&Math.hypot(t.x-p.x,t.y-p.y)<480){x=t.x;y=t.y}else{const a=kitAim();x=p.x+Math.cos(a)*260;y=p.y+Math.sin(a)*260}
     K.leap={x0:p.x,y0:p.y,x1:clamp(x,40,AW-40),y1:clamp(y,70,AH-30),t:0,l:.55};kitCirc({x:p.x,y:p.y,r0:30,r1:110,l:.5,spd:6,fl:.38,col:'#ffb35a'});kitCirc({x:p.x,y:p.y,r0:100,r1:20,l:.4,spd:-8,fl:.38,col:'#fff1c0'});kitCirc({x:K.leap.x1,y:K.leap.y1,r0:150,r1:150,l:.58,spd:2.5,fl:.4,col:'#ff8a3a',a:.8});au.sfx('dash');au.sfx('sigil')}
@@ -53,10 +53,10 @@ function crescent(cx,cy,R,aT,aH,th,al,sy,sym,d){if(al<=.01||Math.abs(aH-aT)<.02)
   g.restore()}
 function vfxAdd(o){const K=B.kc;(K.vfx=K.vfx||[]).push(Object.assign({t:0,l:.22,sc:1,row:0,k:'sl',rot:0,al:1,fr0:0},o))}
 function kitSlash(K,a,big,spin){const p=B.p,D=kitPow();let nH=0;
-  for(const e of B.live.slice()){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<(big?215:180)+e.r&&(spin||Math.abs(da)<1.4)){hitEnemy(e,D*(big?2.6:1.7),Math.atan2(dy,dx),big?240:90);fxR('slashHit',e.x,e.y-e.r,{big,rot:(spin?Math.atan2(dy,dx):a)+1.5708+rnd(-.35,.35),n:nH++});kitFx(e.x,e.y-e.r,big?'#ffffff':'#bfeaff',big?8:4,260,'star_07');e.stun=Math.max(e.stun||0,big?.6:.25);if(big)kitChain(e,3,D*.8)}}
+  for(const e of B.live.slice()){if(e.hp<=0)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);let da=Math.atan2(dy,dx)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<(big?215:180)+e.r&&(spin||Math.abs(da)<1.4)){hitEnemy(e,D*(big?2.6:1.7),Math.atan2(dy,dx),big?240:90);fxR('slashHit',e.x,e.y-e.r,{big,rot:(spin?Math.atan2(dy,dx):a)+1.5708+rnd(-.35,.35),n:nH++});kitFx(e.x,e.y-e.r,big?'#d8f4ff':'#9fe0ff',big?4:3,260,'star_07');e.stun=Math.max(e.stun||0,big?.6:.25);if(big)kitChain(e,3,D*.8)}}
   if(spin){for(let i=0;i<6;i++){const b=a+i*1.047;K.waves.push({x:p.x+Math.cos(b)*40,y:p.y-24+Math.sin(b)*40,a:b,v:800,d:0,max:380,w:105,hit:new Set(),big:true})}}
   else K.waves.push({x:p.x+Math.cos(a)*40,y:p.y-24+Math.sin(a)*40,a,v:950,d:0,max:540,w:big?120:85,hit:new Set(),big});
-  B.shake=Math.max(B.shake,big?.45:.16);B.hitstop=Math.max(B.hitstop,big?.06:.02);if(big){K.flash=.12;K.ifr=.08}if(big)fxR('bladeNova',p.x,p.y-18);au.sfx(big?'tslam':'slash');au.sfx('bolt')}
+  B.shake=Math.max(B.shake,big?.45:.16);B.hitstop=Math.max(B.hitstop,big?.09:nH?.035:.02);if(big){K.flash=.12;K.ifr=.08}if(big)fxR('bladeNova',p.x,p.y-18);au.sfx(big?'tslam':'slash');if(big)au.sfx('swFin');else if(nH)au.sfx('swHit');au.sfx('bolt')}
 const REN_K=.95;
 function renHd(an,fi,d){const H=ASC.REN&&ASC.REN.hd&&ASC.REN.hd[an];if(!H)return null;const n=H.length,i0=Math.max(0,Math.min(n-1,Math.floor(fi))),i1=Math.min(n-1,i0+1),t=Math.max(0,Math.min(1,fi-i0)),a=H[i0][d],b=H[i1][d]||a;if(!a)return null;return a.map((v,j)=>v+(b[j]-v)*t)}
 /* the sword hand while a normal swing plays: follows the body frames exactly; backhands play the cut in reverse */
@@ -81,13 +81,15 @@ function kitSwTick(K,dt){const S=K.sw,p=B.p;S.t+=dt;const f=Math.min(1,S.t/S.l);
   S.hist.push({a:S.ang,t:0});for(const h of S.hist)h.t+=dt;S.hist=S.hist.filter(h=>h.t<.11);
   if(f>=1){if(S.ph==='out'){K.sw=null;return}
     if(S.ph==='swing'){S.n++;if(S.n>=S.max){S.ph='out';S.t=0;S.l=.22;S.from=S.to=S.ang;return}S.ph='hold';S.t=0;S.l=.05;S.from=S.to=S.ang;return}
-    // start the next swing (summon or hold finished)
+    // a short gather before the finisher
+    if(S.ph==='hold'&&S.n===S.max-1&&!S.gd){S.gd=1;S.ph='gath';S.t=0;S.l=.12;S.from=S.to=S.ang;au.sfx('swGath');return}
+    // start the next swing (summon, hold or gather finished)
     const big=S.n===S.max-1;S.big=big;S.hit=false;S.ph='swing';S.t=0;S.dir=S.n%2?-1:1;
     const n=nearest(p,320);if(n)S.a=Math.atan2(n.y-p.y,n.x-p.x);S.from=S.ang;
     if(big){S.to=S.from+S.dir*6.283*1.08;S.l=.34}else{S.to=S.a+1.45*S.dir;S.l=.17}
-    p.castT=.18;p.aimA=S.a;p.dir=Math.cos(S.a)>=0?1:-1;
-    K.slc=K.slc||[];if(big){K.slc.push({t:0,l:.44,R:124,th:26,a0:S.from,a1:S.from+S.dir*6.283*1.12,sy:.7},{t:0,dl:.05,l:.4,R:98,th:12,a0:S.from+S.dir*.6,a1:S.from+S.dir*6.283*1.05,sy:.7,al:.6})}
-    else{const W=renSweep(S.a,S.dir),b0=W?W[0]:S.a-1.45*S.dir,b1=W?W[1]:S.a+1.4*S.dir,bm=(b1-b0)*.08;K.slc.push({t:0,dl:.03,l:.26,R:98,th:25,a0:b0,a1:b1,sy:.82},{t:0,dl:.06,l:.21,R:70,th:8,a0:b0+bm,a1:b1-bm,sy:.82,al:.5})}
+    p.castT=.18;p.aimA=S.a;p.dir=Math.cos(S.a)>=0?1:-1;au.sfx(big?'swW3':S.dir>0?'swW1':'swW2');
+    K.slc=K.slc||[];if(big){K.slc.push({t:0,l:.44,R:124,th:26,a0:S.from,a1:S.from+S.dir*6.283*1.12,sy:.7,spin:S.dir},{t:0,dl:.05,l:.4,R:98,th:12,a0:S.from+S.dir*.6,a1:S.from+S.dir*6.283*1.05,sy:.7,al:.6})}
+    else{const W=renSweep(S.a,S.dir),b0=W?W[0]:S.a-1.45*S.dir,b1=W?W[1]:S.a+1.4*S.dir,bm=(b1-b0)*.08;K.slc.push({t:0,dl:.03,l:.26,R:98,th:25,a0:b0,a1:b1,sy:.82,cut:1},{t:0,dl:.06,l:.21,R:70,th:8,a0:b0+bm,a1:b1-bm,sy:.82,al:.5})}
     const st=big?36:22,x1=clamp(p.x+Math.cos(S.a)*st,40,AW-40),y1=clamp(p.y+Math.sin(S.a)*st,60,AH-30);K.glide={x0:p.x,y0:p.y,x1,y1,t:0,l:.12}}}
 function kitTick(dt){const K=B&&B.kc;if(!K||K.falls)return;const cr=B.rl&&B.rl.ovT>0?3:1;if(K.cd>0)K.cd-=dt*cr;const p=B.p,D=kitPow();
   for(let i=K.arcs.length-1;i>=0;i--){K.arcs[i].t-=dt;if(K.arcs[i].t<=0)K.arcs.splice(i,1)}

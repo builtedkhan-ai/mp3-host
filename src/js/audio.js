@@ -1050,7 +1050,7 @@
       bgTimer = setTimeout(bgBuild, W ? 50 : 300);
     } catch (e) { }
   }
-  var VARY = { hit: .16, hit2: .16, hit3: .16, crit: .1, kthud: .12, enemyDie: .14, coin: .1, slash: .1 };
+  var VARY = { hit: .16, hit2: .16, hit3: .16, crit: .1, kthud: .12, enemyDie: .14, coin: .1, slash: .1, swW1: .12, swW2: .12, swW3: .12, swHit: .14 };
   function sfx(name) {
     try {
       if (!sfxOn || !pools[name]) return;

@@ -220,16 +220,17 @@ function kitDraw(){const K=B&&B.kc;if(!K||K.falls)return;const p=B.p;g.save();
   if(K.dash){const d=K.dash,a=Math.min(1,d.t/.25);if(ASC.swfx){const C=ASC.swfx,L=Math.hypot(d.x1-d.x0,d.y1-d.y0),ux=L?(d.x1-d.x0)/L:Math.cos(p.face||0),uy=L?(d.y1-d.y0)/L:0,ex=d.x1+ux*30,ey=d.y1+uy*30-30;C.streak(g,d.x0-ux*20,d.y0-30,ex,ey,9*a+3,a,'blue',d.sd);if(a>.5)C.bolt(g,d.x0,d.y0-30,ex,ey,(a-.5)*2,'blue',1.4,d.sd+(T*30|0),9)}
     }
   // Stormblade: swing smear + blade
-  if(K.sw&&K.sw.ph==='sum'){const S=K.sw,hx=p.x+Math.cos(S.a)*16,hy=p.y-30+Math.sin(S.a)*16;ASC.swfx&&ASC.swfx.tx(g,'light_01_hd','#9fe0ff',hx,hy,70,70,T*3,.5*(1-S.t/S.l),'lighter')}
+  if(K.sw&&K.sw.ph==='sum'){const S=K.sw,hx=p.x+Math.cos(S.a)*16,hy=p.y-30+Math.sin(S.a)*16;ASC.swfx&&ASC.swfx.tx(g,'light_01_hd','#9fe0ff',hx,hy,70,70,T*3,.3*(1-S.t/S.l),'lighter')}
   if(K.vfx)for(const v of K.vfx){const f=v.t/v.l,n=(ASC.VFX&&ASC.VFX[v.k]||{n:6}).n,fr=v.still?v.fr0:Math.floor(f*n),x=v.follow?p.x+v.dx:v.x,y=v.follow?p.y+v.dy:v.y,sc=v.still?v.sc*(.7+.5*f):v.sc,al=v.still?1-f:(f>.8?(1-f)/.2:1);vfxDraw(v.k,v.row,fr,x,y,v.rot,sc,al,v.flip);
     if(v.k==='sl'&&!v.still)vfxDraw(v.k,v.row,fr,x,y,v.rot,sc*(v.hit?1:.86),al*.75,v.flip)}
-  if(K.slc)for(const c of K.slc){const t=c.t-(c.dl||0);if(t<0)continue;const q=t/c.l,eo=x=>1-Math.pow(1-x,3),h=eo(Math.min(1,q/.5)),tl=eo(Math.max(0,(q-.2)/.8)),al=(c.al||1)*(q>.6?1-(q-.6)/.4:1);crescent(p.x,p.y-36,c.R*(1+.06*q),c.a0+(c.a1-c.a0)*tl,c.a0+(c.a1-c.a0)*h,c.th*(1-.2*q),al,c.sy,0,q>.4?(q-.4)/.6:0)}
-  if(K.sw&&K.sw.ph!=='sum'||K.sw&&K.sw.t>K.sw.l*.4){const S=K.sw,Q=renSword(p,S),hx=Q?Q.x:p.x+Math.cos(S.ang)*9,hy=Q?Q.y:p.y-36+Math.sin(S.ang)*5,L=Math.min(35,S.len*.32),al=S.al==null?1:S.al;
-    for(let i=0;i<S.hist.length;i++){const h=S.hist[i],k=1-h.t/.11;kitBlade(hx,hy,h.a,L,al*.2*k,.58)}
-    kitBlade(hx,hy,S.ang,L,al,.58);const tx=hx+Math.cos(S.ang)*L*.58,ty=hy+Math.sin(S.ang)*L*.58;if(ASC.swfx){ASC.swfx.tx(g,'star_07','#ffffff',tx,ty,26,26,T*9,.6*al,'lighter');if(Math.random()<.5)ASC.swfx.bolt(g,hx,hy,tx,ty,.8*al,'blue',.8)}}
+  if(K.slc)for(const c of K.slc){const t=c.t-(c.dl||0);if(t<0)continue;const q=t/c.l,eo=x=>1-Math.pow(1-x,3),h=eo(Math.min(1,q/.5)),tl=eo(Math.max(0,(q-.2)/.8)),al=(c.al||1)*(q>.6?1-(q-.6)/.4:1);const X=ASC.swfx;if(X&&c.cut)X.arc(g,p.x,p.y-36,c.R*1.02,c.a0,c.a1,q*1.15,al,c.sy);if(X&&c.spin)X.whirl(g,p.x,p.y-36,c.R,c.a0+(c.a1-c.a0)*h,q,al*.9,c.sy,c.spin);crescent(p.x,p.y-36,c.R*(1+.06*q),c.a0+(c.a1-c.a0)*tl,c.a0+(c.a1-c.a0)*h,c.th*(1-.2*q),al*(c.cut||c.spin?.5:1),c.sy,0,q>.4?(q-.4)/.6:0)}
+  if(K.sw&&K.sw.ph!=='sum'||K.sw&&K.sw.t>K.sw.l*.4){const S=K.sw,Q=renSword(p,S),hx=Q?Q.x:p.x+Math.cos(S.ang)*9,hy=Q?Q.y:p.y-36+Math.sin(S.ang)*5,L=Math.min(50,S.len*.46),al=S.al==null?1:S.al;
+    for(let i=0;i<S.hist.length;i++){const h=S.hist[i],k=1-h.t/.11;kitBlade(hx,hy,h.a,L,al*.2*k,.62)}
+    kitBlade(hx,hy,S.ang,L,al,.62);const tx=hx+Math.cos(S.ang)*L*.62,ty=hy+Math.sin(S.ang)*L*.62;
+    if(S.ph==='gath'&&ASC.swfx){const f=Math.min(1,S.t/S.l),C=ASC.swfx;C.tx(g,'light_01_hd','#5fc8ff',tx,ty,40+90*f,40+90*f,0,.5*f,'lighter');C.glint(g,tx,ty,10+26*f,T*4,.4+.6*f,'blue');kitRune(p.x,p.y,44+30*f,-T*3,'#9fe0ff',.5*f,.38)}if(ASC.swfx){ASC.swfx.tx(g,'star_07','#ffffff',tx,ty,26,26,T*9,.6*al,'lighter');if(Math.random()<.5)ASC.swfx.bolt(g,hx,hy,tx,ty,.8*al,'blue',.8)}}
   // Stormblade: crescent waves
-  for(const w of K.waves){const al=Math.max(0,1-w.d/w.max),Rw=w.w*.72,sp=w.big?.95:.85,th=w.big?15:11;for(let j=2;j>=0;j--){const o=j*22,cx=w.x-Math.cos(w.a)*(Rw+o),cy=w.y-Math.sin(w.a)*(Rw+o);crescent(cx,cy,Rw,w.a-sp*(1-j*.12),w.a+sp*(1-j*.12),th*(1-j*.3),(j?.35/j:1)*(.9*al+.1),1,1,j?.5+.2*j:Math.max(0,1-al*1.6))}
-    if(ASC.swfx)ASC.swfx.sheet(g,'flCleave',1+Math.min(3.9,(1-al)*4.5),w.x,w.y,{rot:w.a,sc:w.w*1.5/113,mid:1,al:.85*al+.15})}
+  for(const w of K.waves){const al=Math.max(0,1-w.d/w.max),Rw=w.w*.72,sp=w.big?.95:.85,th=w.big?15:11;if(ASC.swfx)ASC.swfx.wave(g,w.x,w.y,w.a,w.w,Math.min(1,al*1.3));for(let j=2;j>=1;j--){const o=j*22,cx=w.x-Math.cos(w.a)*(Rw+o),cy=w.y-Math.sin(w.a)*(Rw+o);crescent(cx,cy,Rw,w.a-sp*(1-j*.12),w.a+sp*(1-j*.12),th*(1-j*.3),(j?.35/j:1)*(.9*al+.1),1,1,j?.5+.2*j:Math.max(0,1-al*1.6))}
+    if(ASC.swfx)ASC.swfx.sheet(g,'flCleave',1+Math.min(3.9,(1-al)*4.5),w.x,w.y,{rot:w.a,sc:w.w*1.5/113,mid:1,al:.45*al})}
   // Aegis: Cethiel's "Angel Shield" frames for the four shields, Flare's shield ring, Kenney glow (no shapes drawn)
   if(K.aeT>0&&K.sp){const a=Math.min(1,K.aeT/.4,(K.aeM-K.aeT)/.25+.2);
     wT('light_01','#ffe9a8',p.x,p.y-26,240,170,0,.16*a);wS('wFlShield',wAt('wFlShield',T,1),p.x,p.y-26,150,{h:112,tint:'#ffe9a8',al:.95*a});
@@ -246,7 +247,7 @@ function kitDraw(){const K=B&&B.kc;if(!K||K.falls)return;const p=B.p;g.save();
     for(let i=1;i<K.tr.length;i++){const a1=K.tr[i],q=i/K.tr.length;wS('wIcFire3',wAt('wIcFire3',T+i*.13,1),a1.x,a1.y,46*q+10,{al:.75*q})}
     wT('light_01','#ffcf6a',cx,cy,110,110,0,.7);wS('wFlFireball',wAt('wFlFireball',T,1),cx,cy,130,{rot:ang+Math.PI,al:1});wT('star_08','#ffffff',cx,cy,50,50,T*3,.8);
     if(Math.random()<.8)kitFx(cx,cy,Math.random()<.5?'#ffcf6a':'#ff6a1a',2,120)}else if(K.tr)K.tr=null;
-  if(K.flash>0){g.fillStyle=hexA('#fff6e0',.45*K.flash/.25);g.fillRect(0,0,AW,AH)}
+  if(K.flash>0){g.fillStyle=hexA('#9fd4ff',.22*K.flash/.25);g.fillRect(0,0,AW,AH)}
   if(ASC.swfx)for(const z of K.arcs)ASC.swfx.bolt(g,z.x0,z.y0,z.x,z.y,Math.min(1,z.t/.16),'blue',1.6,null,11);
   g.globalCompositeOperation='source-over';g.restore()}
 function kitHud(){const el=$('k_kit');if(!el||!B)return;const K=B.kc,v=K&&K.cd>0&&K.max?Math.ceil(K.cd/K.max*40)/40:0;if(_dc.k_kit!==v){_dc.k_kit=v;el.style.setProperty('--p',v)}}

@@ -1,5 +1,12 @@
 /* ================= TITLE ================= */
-function toTitle(){setMode('title');$('tCont').classList.toggle('hide',!load());au.music('title')}
+/* gilt look pass (job 3): framed icon box and reward chip from js/ui-gilt.js (ASC.ui); plain text if that file is missing */
+const uiIco=(n,c)=>ASC.ui&&ASC.ui.gi?ASC.ui.gi(n,c):'',uiChip=(n,t,c)=>ASC.ui&&ASC.ui.chip?ASC.ui.chip(n,t,c):' '+t;
+function toTitle(){setMode('title');const sv=load();$('tCont').classList.toggle('hide',!sv);tPapers(sv);au.music('title')}
+/* title screen: a small papers card for the saved game, like the one on the home screen (job 3) */
+function tPapers(sv){try{let e=$('tPap');const row=$('tCont')&&$('tCont').parentElement;if(!row)return;
+  if(!e){e=document.createElement('div');e.id='tPap';e.className='tpap';row.parentElement.insertBefore(e,row)}
+  if(!sv||!sv.name){e.classList.add('hide');return}e.classList.remove('hide');
+  const c=CHAP[sv.ch];e.innerHTML=`<span class="st">Papers</span><b>${esc(sv.name)} Vey</b><small>Lv ${sv.lv|0} · ${c?'Chapter '+chLbl(c):'Story done for now'}</small>`}catch(err){}}
 $('tNew').addEventListener('click',()=>{au.init();au.on();au.sfx('select');
   const has=!!load();
   sheet('His name',`<p style="color:var(--dim);margin:0;font-style:italic">He's sixteen. Tomorrow the Registry measures him.</p><input class="nm" id="nmI" maxlength="14" value="Ren" autocomplete="off" aria-label="Name">${has?'<p style="color:var(--red);font-size:14px;margin:0 0 10px">Starting over erases your current save.</p>':''}<button class="btn p" id="nmGo" style="width:100%">Begin</button>`,b=>{
@@ -41,13 +48,13 @@ function openChapters(){
   let lastAct=0;
   const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&!chOK(c));
     const head=c.act&&c.act!==lastAct?`<div class="sec">${esc(ACTS[c.act]||('Act '+c.act))}</div>`:'';lastAct=c.act||lastAct;
-    return p2PartHead(i)+head+`<div class="card ${lock&&!done?'lock':''}"><div class="tx"><b>${chLbl(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${done&&P.flags&&P.flags.ka_new&&/^k[ab]\d/.test(c.id)?'<span class="tagp">New</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
+    return p2PartHead(i)+head+`<div class="card gc ${lock&&!done?'lock':''} ${cur?'cur':''}">${uiIco(done?'book':lock?'lock':'scroll',done?'':cur?'cur':'')}<div class="tx"><b>${chLbl(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${done&&P.flags&&P.flags.ka_new&&/^k[ab]\d/.test(c.id)?'<span class="tagp">New</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
   sheet('Chapters',(hk('chHead')||'')+(rows||'<p>No story found.</p>'),b=>{b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startChapter(+x.dataset.c,true)}));hk('chBind',b)});
 }
 $('mJobs').addEventListener('click',()=>{au.sfx('ui');
   const list=JOBS.filter(jobOpen);
   sheet('Job board',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Odile pins work up by the door. Repeatable. The pay is what it is.</p>`+(adR()>=1.4?`<p style="color:var(--dim);margin:0 0 10px">${ADX.board}</p>`:'')+(list.map(j=>{const lock=jobLock(j),n=P.jd[j.id]||0;const giver=j.giver&&CAST[j.giver]?CAST[j.giver].name:'';
-    return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?lock:esc(fillN(j.desc||j.blurb||''))}<br>${(j.reward&&j.reward.gold)||0} coin · ${(j.reward&&j.reward.xp)||0} XP</small></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}).join('')||'<p>Nothing on the board yet.</p>')+
+    return `<div class="card gc ${lock?'lock':''}">${uiIco(lock?'lock':'scroll')}<div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?lock:esc(fillN(j.desc||j.blurb||''))}</small><span class="rch">${uiChip('coins',((j.reward&&j.reward.gold)||0)+' coin')}${uiChip('xp',((j.reward&&j.reward.xp)||0)+' XP')}</span></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}).join('')||'<p>Nothing on the board yet.</p>')+
     (LGC(P.ch)<14?'<p style="color:var(--dim);font-size:14px;font-style:italic">More work goes up as the story moves on.</p>':''),
   b=>b.querySelectorAll('[data-j]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startJob(JOBS.find(j=>j.id===x.dataset.j))})));
 });
@@ -57,10 +64,13 @@ $('mPit').addEventListener('click',()=>{au.sfx('ui');
   b=>{b.querySelectorAll('[data-t]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startPit(+x.dataset.t)}));const wb=b.querySelector('#wkGo');if(wb)wb.addEventListener('click',()=>{closeSheet();const t=weeklyTally();playScript(t.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(t,0)})})});
 });
 function shopHtml(){
-  const row=(list,k,cur,lab)=>list.map((it,i)=>i===0?'':`<div class="card"><div class="tx"><b>${esc(it.n)}</b><small>${lab(it)}${i<=cur?' · <span class="tagp">Owned</span>':''}</small></div>${i<=cur?'':`<button class="btn g" data-k="${k}" data-i="${i}" ${P.gold<it.c||i!==cur+1?'disabled':''}>${it.c}</button>`}</div>`).join('');
-  return `<p class="gold" style="margin:0 0 10px;font-weight:600">Coin: ${P.gold}</p>
-  <div class="card"><div class="tx"><b>Clinic tonic</b><small>Sister Ama's. Restores 35% health over a moment in a fight. Carrying ${P.pot}/${POT_MAX}.</small></div><button class="btn g" data-k="pot" ${P.gold<POT_COST||P.pot>=POT_MAX?'disabled':''}>${POT_COST}</button></div>
-  <div class="card"><div class="tx"><b>${STX.nsT}</b><small>${STX.nsD} ${STX.nsCarry(P.nas||0,NAS_MAX)}</small></div><button class="btn g" data-k="nas" ${P.gold<NAS_COST||(P.nas||0)>=NAS_MAX?'disabled':''}>${NAS_COST}</button></div>
+  /* Market as tiles (job 3): each thing is a framed tile with its price on a gold plate; the data-k buttons are the same as before */
+  const gs=(sl,i)=>ASC.gi?ASC.gi.slot(sl,'#c9a45e',Math.min(5,i>>1),44):'';
+  const row=(list,k,cur,lab)=>'<div class="mkg">'+list.map((it,i)=>i===0?'':`<div class="mk ${i<=cur?'own':i===cur+1?'next':'far'}"><div class="mki">${gs(k==='w'?'focus':'coat',i)}</div><b>${esc(it.n)}</b><small>${lab(it)}</small>${i<=cur?'<span class="mkown">Owned</span>':`<button class="btn mkp" data-k="${k}" data-i="${i}" ${P.gold<it.c||i!==cur+1?'disabled':''}>${it.c}</button>`}</div>`).join('')+'</div>';
+  return `<p class="gold mkhd">${uiChip('coins',P.gold+' coin','mkcoin')}</p>
+  <div class="sec">Supplies</div><div class="mkg2">
+  <div class="mk wide">${uiIco('potion')}<div class="mkt"><b>Clinic tonic</b><small>Sister Ama's. Restores 35% health over a moment in a fight. Carrying ${P.pot}/${POT_MAX}.</small></div><button class="btn mkp" data-k="pot" ${P.gold<POT_COST||P.pot>=POT_MAX?'disabled':''}>${POT_COST}</button></div>
+  <div class="mk wide">${uiIco('bag')}<div class="mkt"><b>${STX.nsT}</b><small>${STX.nsD} ${STX.nsCarry(P.nas||0,NAS_MAX)}</small></div><button class="btn mkp" data-k="nas" ${P.gold<NAS_COST||(P.nas||0)>=NAS_MAX?'disabled':''}>${NAS_COST}</button></div></div>
   ${stallHtml()}
   <div class="sec">Base gear (attack)</div>${row(WEAP,'w',P.w,it=>'+'+it.a+' attack')}
   <div class="sec">Base gear (health)</div>${row(ARM,'a',P.a,it=>'+'+it.h+' health')}`;
@@ -86,8 +96,8 @@ const restockCost=()=>60+gearLv()*40;
 const boxPrice=k=>{const L=ASC.loot;return Math.max(Math.round(L.BOX[k].price*(1+P.tier*.35)),Math.ceil(L.boxValue(k,gearLv())*1.3/10)*10)};
 function stallHtml(){const L=ASC.loot;if(!L)return '';const st=stall();
   return `<div class="sec">Gear stall · new stock daily</div><p style="color:var(--dim);font-size:14px;margin:-4px 0 8px">Mostly up to Rare. The front slot is sometimes Epic, and very rarely Legendary. Mythical gear only comes from monsters and coffers.</p>`+
-  (st.items.map((it,i)=>{const r=L.RAR[it.r],c=L.price(it);return `<div class="card">${(ASC.gi?ASC.gi.tile(it):'')}<div class="tx"><b style="color:${r.col}">${esc(L.name(it))}</b><small><span style="color:${r.col}">${r.name}</span> · ${SLOTN[it.s]} · Lv ${it.lv}<br>${esc(L.statText(it))}</small></div><button class="btn g" data-k="buy" data-i="${i}" ${P.gold<c?'disabled':''}>${c}</button></div>`}).join('')||'<div class="note">Sold out. Come back tomorrow, or after the next chapter.</div>')+
+  (st.items.length?'<div class="mkg">'+st.items.map((it,i)=>{const r=L.RAR[it.r],c=L.price(it);return `<div class="mk" style="--c:${r.col}"><div class="mki">${(ASC.gi?ASC.gi.tile(it,44):'')}</div><b style="color:${r.col}">${esc(L.name(it))}</b><small><span style="color:${r.col}">${r.name}</span> · ${SLOTN[it.s]} · Lv ${it.lv}<br>${esc(L.statText(it))}</small><button class="btn mkp" data-k="buy" data-i="${i}" ${P.gold<c?'disabled':''}>${c}</button></div>`}).join('')+'</div>':'<div class="note">Sold out. Come back tomorrow, or after the next chapter.</div>')+
   `<button class="btn wide" data-k="restock" style="margin:2px 0 8px" ${P.gold<restockCost()?'disabled':''}>Restock now · ${restockCost()}</button>
-  <div class="sec">Caches</div>`+['plain','lock','gild'].map(k=>{const b=L.BOX[k];return `<div class="card"><div class="tx"><b style="color:${b.col}">${esc(b.name)}</b><small>${b.odds?`${b.n} pieces: only Epic, Legendary or Mythical. Odds 80% / 17% / 3%`:`${b.n} random pieces of gear${b.min?', at least '+L.RAR[b.min].name:''}`}. You have ${P.box[k]||0}.</small></div><button class="btn g" data-k="box" data-b="${k}" ${P.gold<boxPrice(k)?'disabled':''}>${boxPrice(k)}</button></div>`}).join('')+
-  `<div class="note">The ${esc(L.BOX.reliq.name)} is never sold. Only bosses carry it.</div>`}
+  <div class="sec">Caches</div><div class="mkg2">`+['plain','lock','gild'].map(k=>{const b=L.BOX[k];return `<div class="mk wide" style="--c:${b.col}"><div class="mki">${ASC.gi?ASC.gi.box(k,b.col,0,44):''}</div><div class="mkt"><b style="color:${b.col}">${esc(b.name)}</b><small>${b.odds?`${b.n} pieces: only Epic, Legendary or Mythical. Odds 80% / 17% / 3%`:`${b.n} random pieces of gear${b.min?', at least '+L.RAR[b.min].name:''}`}. You have ${P.box[k]||0}.</small></div><button class="btn mkp" data-k="box" data-b="${k}" ${P.gold<boxPrice(k)?'disabled':''}>${boxPrice(k)}</button></div>`}).join('')+
+  `</div><div class="note">The ${esc(L.BOX.reliq.name)} is never sold. Only bosses carry it.</div>`}
 $('mShop').addEventListener('click',()=>{au.sfx('ui');openShop()});

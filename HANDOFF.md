@@ -347,3 +347,17 @@ The first build job of the revamp (plan: project file `measured-revamp/plan.md`,
 - **Empty files for later jobs** are already in `src/index.html` (so no job needs to touch it again): `js/crafting.js`, `js/outings.js`, `js/outings-places.js`, `js/outings-places-2.js`, `js/kiln.js`, `js/home.js` (after materials.js, after world.js and gifts.js), and `css/materials.css`, `css/crafting.css`, `css/outings.css` (before ui-gilt.css, which stays last).
 - **Bot check:** `node tools/balance-sim/sim.js mats 0,20,45 avg` plays each fight of those chapters and lists the materials dropped (new `SIM.mats` in bot.js). No fight numbers changed, so Brutal is untouched.
 - **Context Mode** (the plan asked job 2 to try it): it is a Claude Code plugin (hooks plus an MCP server) that has to be installed before a session starts, and it needs Node 24.15+ (the cloud computer has Node 22), so a helper can't switch it on mid-run. Later jobs: skip it; keep long build and bot logs in files and read only their last lines or a grep. RTK was not tried (the install check was refused in this session).
+
+## 21. Look pass, revamp job 3 (Dec 21)
+
+The rest of the screens now use the Gilt Ledger style (`measured-revamp/ui-style.md`). Markup changes only; every `data-*` button and handler is the same as before.
+- Shared pieces in `src/js/ui-gilt.js`: `ASC.ui.gi(name,cls)` (framed 44 px icon box), `ASC.ui.chip(name,text)` (reward chip), `ASC.ui.ico(name)`. Names come from `ASC.PZI` (pz-icons.js) or five extra game-icons (CC BY 3.0, from github.com/game-icons/icons): `work` anvil, `out` treasure map, `bag` powder bag, `book` open book, `house`. Each is also a CSS variable `--gi-<name>`.
+- Framed cards (`.card.gc`): icon, text, reward chips (`.rch`), one action. Used by Job board and chapter list (engine/02), Quiet work (puzzles.js, icons per kind in `QI`), Crew and Lantern Row (world.js). Lantern Row spots show a progress bar (`.gbar`); the next spot fills as chapters go by.
+- Market (`shopHtml`/`stallHtml` in engine/02): tiles (`.mkg` grid of `.mk`) with the price on a gold plate (`.mkp`); supplies and caches are wide tiles (`.mkg2`). Base gear owned shows an "Owned" stamp.
+- Cache opening: rarity tiles in a grid, CSS only (`.cache`, `.cflip`).
+- Title screen: small papers card for the saved game (`tPapers` in engine/02, `#tPap`); bottom-left corner when sideways.
+- Sideways, sheets made of `.card.gc` lists show two columns (`#shB:has(>.card.gc)`).
+- Tap targets: sheet close button and the home gear are 44 px.
+- Home: tiles 13 and 14 are ready. Give the Workshop button `id="mWork"` and the Out of the city button `id="mOut"`, `class="btn"`, inside `#hub .menu`; ui-gilt.css already sets their icon and order. Upright 4 wide (a 4th row), sideways 7 wide (two full rows).
+- Checks: `tools/playtest/menus.js` por/lan (no OFF lines, no errors), `tools/playtest/puzzles.js` (40 puzzles, Quiet work paid once).
+

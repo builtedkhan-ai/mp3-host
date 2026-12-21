@@ -11,7 +11,7 @@ $('tNew').addEventListener('click',()=>{au.init();au.on();au.sfx('select');
 $('tCont').addEventListener('click',()=>{au.init();au.on();au.sfx('select');P=load();if(!P){toTitle();return}if(!hk('cont',toHub))toHub()});
 
 /* ================= HUB ================= */
-function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();try{if(P&&CHAP[P.ch])setTimeout(()=>cbWarm(cbFights(CHAP[P.ch].steps)),2500)}catch(_){}if(msg)toast(msg);if(P&&!(P.flags&&P.flags.umT2))setTimeout(umOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);setTimeout(()=>{try{memTrim()}catch(e){}},1200);hk('toHub',msg)}
+function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();setTimeout(()=>{try{const c=P&&CHAP[P.ch];if(c)cbWarm(cbFights(c.steps))}catch(_){}},2500);if(msg)toast(msg);if(P&&!(P.flags&&P.flags.umT2))setTimeout(umOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);setTimeout(()=>{try{memTrim()}catch(e){}},1200);hk('toHub',msg)}
 function bagDot(){const b=$('mBag');if(b)b.classList.toggle('dot',!!(P&&P.newN))}
 function refreshHub(){bagDot();
   $('hRk').textContent=rmOff();rmBtn();

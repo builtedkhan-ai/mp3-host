@@ -108990,7 +108990,8 @@ pits:[
   // Tide chest: pick a slot, get Epic or better for it
   var TIDE_COST = 20;
   // test coffer (Z, Dec 21): one item with everything at its top. Every bonus line filled, best tier (T4), top roll,
-  // greater; Temper +10; Polish 12/12 with its three big boosts; late base at its best. Item level stays as given.
+  // greater; Temper +10; Polish 12/12 with its three big boosts; late base at its best. The coffer opens it at the highest item level
+  // (top tier 8 + last chapter / 4, the most gearLv can reach).
   function maxItem(it) {
     while (room(it) && addAff(it, true)) {}
     for (var i = 0; i < it.af.length; i++) { var a = it.af[i], d = AFF[a[0]]; if (!d || d.int) continue; var c = affCount(a, it.lv); it.af[i] = [a[0], +(d.v * c * 1.2 * lvS(a[0], it.lv) * TM[4] * 1.5).toFixed(1), c, 4, 1]; }
@@ -109823,7 +109824,7 @@ function openCodex(){const L=ASC.loot,cx=P.codex||{},fd=P.found||{},bs=Object.ke
 }
 /* opening a cache: items flip in one by one, rarest last */
 function openCache(k,pick){const L=ASC.loot;if(!L.BOX[k]||!(P.box[k]>0))return;if(P.inv.length+L.BOX[k].n>INV_MAX){toast('Make room in your satchel first.');return}
-  P.box[k]--;bty('cache');const tk=Object.keys(L.TAB),items=(pick?[L.makeItem(tk[Math.floor(Math.random()*tk.length)],null,6,gearLv(),null,'u_'+pick)]:(k==='umt'?L.openBox(k,gearLv()).map(L.maxItem):L.openBox(k,gearLv()))).sort((a,b)=>a.r-b.r);items.forEach(x=>{P.inv.push(x);L.seen(P,x)});gearDirty();save();refreshHub();
+  P.box[k]--;bty('cache');const tk=Object.keys(L.TAB),items=(pick?[L.makeItem(tk[Math.floor(Math.random()*tk.length)],null,6,gearLv(),null,'u_'+pick)]:(k==='umt'?L.openBox(k,8+Math.floor(LGA[LGA.length-1]/4)).map(L.maxItem):L.openBox(k,gearLv()))).sort((a,b)=>a.r-b.r);items.forEach(x=>{P.inv.push(x);L.seen(P,x)});gearDirty();save();refreshHub();
   const best=items[items.length-1].r;
   sheet(L.BOX[k].name,`<div class="cache">${items.map((x,i)=>{const r=L.RAR[x.r];return `<div class="cflip" style="--c:${r.col};animation-delay:${.35+i*.55}s"><div class="cfh">${(ASC.gi?ASC.gi.tile(x,44):'')}<div><b style="color:${r.col}">${r.name}</b><span>${esc(L.name(x))}</span></div></div><small>${SLOTN[x.s]} · ${esc(L.statText(x))}${L.asText(x)?`<br><b style="color:#ffa63a">${esc(L.asText(x))}</b>`:''}${L.abText(x)?`<br><b style="color:#ff4f7b">${esc(L.abText(x))}</b>`:''}${x.um?`<br><b style="color:${L.UMC}">${esc(L.umText(x))}</b>`:''}${L.lore(x)?`<br><i>${esc(L.lore(x))}</i>`:''}</small></div>`}).join('')}</div>
   <div class="bcol" style="flex-direction:row;margin-top:12px">${P.box[k]>0?`<button class="btn p" id="cAgain">Open another (${P.box[k]})</button>`:''}<button class="btn" id="cBack">Satchel</button></div>`,
@@ -110685,7 +110686,7 @@ function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit
      if(a==='truth'){if(!P.knows.includes(w)){P.knows.push(w);setTimeout(()=>toast(nm+' knows.'),1800)}}else P.flags.heat=Math.min(6,(+P.flags.heat||0)+(a==='lie'?.25:.15));
      save();setTimeout(()=>bark(w,MKR[w][a]),250)})))}
 /*MARKEND*//*ADX*/const ADX={up:'Harder from here',down:'Easing off',upD:'The next fights will send more of them, and tougher ones.',downD:'The next fights ease off a little.',surge:'They are adjusting',surgeD:'That wave went down too fast. The next one comes harder.',spread:'They learned the pull',spreadD:'They stay apart now and come at you from the sides.',thr:'Threat',chT:'Challenge',chD:'How hard monsters are from the start. Harder pays more XP and coin. The game still adjusts to you on top of this. Brutal is for strong builds: bosses get champion powers and new moves, monsters attack faster, and tonics heal less.',chL:['Normal','Hard','Brutal'],pw:'They noticed',pwD:'Things die too fast here. Stronger ones come now, and more of them are elites.',
-umT:'Unmeasured coffer',umD:'For testing. One random Unmeasured item inside, fully upgraded: every bonus at the top tier and best roll, Temper +10, Polish 12/12. Only one per save.',umC:'Claim',umOk:'Coffer added. Open it from your satchel.',
+umT:'Unmeasured coffer',umD:'For testing. One random Unmeasured item inside, at the highest item level and fully upgraded: every bonus at the top tier and best roll, Temper +10, Polish 12/12. Only one per save.',umC:'Claim',umOk:'Coffer added. Open it from your satchel.',
 board:'Odile has started giving you the harder jobs.',
 fast:{odile:"Odile, at the board: 'A culvert crew takes an afternoon for that. You took {t}. I'm raising the pay. And the danger.'",pia:"Pia: 'People on Canal Street say it went quiet down there. Nobody thinks it was you. Keep it that way.'",maren:"Maren: 'You came home with dry boots. Nobody comes home from the culverts with dry boots.'",bran:"Bran: 'Slow down. Not for them. For whoever is counting.'",wex:"Wex: 'Someone asked me what you've been using. I said nothing. Then I raised my prices.'"},
 slow:{odile:"Odile: 'Take the smaller jobs for a while. The board isn't going anywhere.'",pia:"Pia: 'You look terrible. Sit down before you fall down.'",bran:"Bran: 'You fought like you were on your own. You weren't.'"}};/*ADXEND*/

@@ -587,7 +587,8 @@
   // Tide chest: pick a slot, get Epic or better for it
   var TIDE_COST = 20;
   // test coffer (Z, Dec 21): one item with everything at its top. Every bonus line filled, best tier (T4), top roll,
-  // greater; Temper +10; Polish 12/12 with its three big boosts; late base at its best. Item level stays as given.
+  // greater; Temper +10; Polish 12/12 with its three big boosts; late base at its best. The coffer opens it at the highest item level
+  // (top tier 8 + last chapter / 4, the most gearLv can reach).
   function maxItem(it) {
     while (room(it) && addAff(it, true)) {}
     for (var i = 0; i < it.af.length; i++) { var a = it.af[i], d = AFF[a[0]]; if (!d || d.int) continue; var c = affCount(a, it.lv); it.af[i] = [a[0], +(d.v * c * 1.2 * lvS(a[0], it.lv) * TM[4] * 1.5).toFixed(1), c, 4, 1]; }

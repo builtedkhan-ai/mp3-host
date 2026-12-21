@@ -91,7 +91,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    if(st.pz){const k='pz-'+st.pz;if(st.pzWin){if(!shots[k+'w']){shots[k+'w']=1;await sleep(700);await shot(`c${ch+1}-${k}-done`)}await p.evaluate(()=>ASC.pz.carry());await sleep(150);continue}
      if(!shots[k]){shots[k]=1;await sleep(900);await shot(`c${ch+1}-${k}`);L(`PUZZLE c${ch+1} ${st.pz}`)}
      await p.evaluate(()=>{const s=ASC.pz.state();if(s&&!s.auto&&!s.over)ASC.pz.solve(true)});await sleep(300);continue}
-   if(st.cx){if(!shots['cx-'+st.cx]){shots['cx-'+st.cx]=1;await sleep(900);await shot(`c${ch+1}-cx-${st.cx}`)}await sleep(400);continue}  // let cinematics play; watchdog taps if they hang
+   if(st.cx){if(!shots['cx-'+st.cx]){shots['cx-'+st.cx]=1;await sleep(900);await shot(`c${ch+1}-cx-${st.cx}`)}if(st.cx==='panel'||st.wait==='panel')await p.keyboard.press('Space');await sleep(400);continue}  // comic pages turn on a tap  // let cinematics play; watchdog taps if they hang
    if(st.sheet!=null){L(`SHEET c${ch+1} "${st.sheet}"`);await shot(`sheet-c${ch+1}-${st.pc}`);await p.evaluate(()=>{const x=document.querySelector('#shX');x&&x.click()});await sleep(150);continue}
    if(st.mode==='scene'&&st.wait==='line'){
      if(!shots.line&&st.pc>3){shots.line=1;await p.evaluate(()=>ASC.dbg.next());await sleep(400);await shot(`c${ch+1}-line`)}

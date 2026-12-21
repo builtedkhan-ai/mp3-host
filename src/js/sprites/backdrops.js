@@ -29,7 +29,7 @@ var L={
  docks:{g:['#060c1a','#ffc070',.35],b:.45,f:'fog'},
  archive:{g:['#140c08','#ffc070',.3],b:.4,f:'motes'},
  clinic:{g:['#0c1410','#fff0c0',.25],b:.35,f:'motes'},
- city:{g:['#100616','#ff5a8a',.4],b:.75,h:[.62,.2,'#ff7aa0',.10],f:'fog'},
+ city:{g:['#100616','#ff5a8a',.25],b:.4,f:'fog'},
  kbproving:{g:['#1a1008','#ffe0a0',.3],b:.4,f:'dust'},
  kaboard:{g:['#120c08','#ffd890',.4],b:.5,r:[[.5,.0,.5,.25,1.0,'#ffe8b0',.10]],f:'motes'},
  kapens:{g:['#06070c','#c8d8ff',.45],b:.6,r:[[.5,.0,.5,.18,1.0,'#dce8ff',.14]],f:'fog'},

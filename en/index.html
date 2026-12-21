@@ -112273,7 +112273,8 @@ function drawAllyBody(id,h,hurt){const b=flbBuild(id);if(!b)return false;const m
   else if(mv){an='run';a=Math.atan2(h.vy,h.vx);i=Math.floor((h.walk||T*12)*1.1)%8}
   else{an='stance';const q=Math.floor((T+(h.x%7)*.13)*5)%6;i=q<4?q:6-q}
   if(a!=null)h.bdir=renDir(a);if(h.bdir==null)h.bdir=h.face<0?7:5;
-  const m=FLB_M[h.bdir],f=b.fr[an][i][m[0]],k=1.04;let dx=f[4]*k;const dy=h.y+f[5]*k,w=f[2]*k,hh=f[3]*k;
+  // the frame number can come out negative (a body left of x=0, a negative walk counter): wrap it, never skip the frame
+  const FR=b.fr[an]||b.fr.stance,nF=FR.length;i=(((i|0)%nF)+nF)%nF;const m=FLB_M[h.bdir],f=FR[i]&&FR[i][m[0]],k=1.04;if(!f)return false;let dx=f[4]*k;const dy=h.y+f[5]*k,w=f[2]*k,hh=f[3]*k;
   g.save();if(m[1]){g.translate(h.x,0);g.scale(-1,1);g.translate(-h.x,0)}
   g.drawImage(b.c,f[0],f[1],f[2],f[3],h.x+dx,dy,w,hh);
   if(hurt){g.globalAlpha=.4;g.drawImage(b.red,f[0],f[1],f[2],f[3],h.x+dx,dy,w,hh)}

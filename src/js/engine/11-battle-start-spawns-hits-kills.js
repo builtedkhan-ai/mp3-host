@@ -252,10 +252,10 @@ function fxT(x,y,n,col,s0,s1,l,a,rot,vr,sy){if(B.fx.length>=300)return null;cons
 function fxS(k,x,y,o){const v=ASC.VFX&&ASC.VFX[k];if(!v||!B||B.fx.length>=300)return null;o=o||{};const l=o.l||.4,dl=o.dl||0;const f={k:'sa',s:k,x,y,l:l+dl,m:l,dl,sc:o.sc||1,sy:o.sy||1,rot:o.rot||0,vr:o.vr||0,a:o.a==null?1:o.a,flip:!!o.flip,gs:o.gs||0,f0:o.f0||0,f1:o.f1==null?v.n-1:o.f1,fi:o.fi||0,fo:o.fo==null?.3:o.fo,vx:o.vx||0,vy:o.vy||0,on:o.on};B.fx.push(f);return f}
 /* Recipes: named stacks of sheet animations, Kenney textures, sparks, shake and hit-stop, each with its own delay, size and spin. */
 const RCP={
- slashHit(x,y,o){const r=o.rot==null?rnd(0,6.28):o.rot,lite=o.n>2;if(ASC.crisp){ASC.crisp.add(lite?'spark':'hit',x,y,lite?{m:.22,rot:r,s:1.1,n:5}:{m:.3,rot:r,big:!!o.big});return}const k=o.big?1.15:.8;fxS('xcut',x,y,{l:.24,sc:.55*k,rot:r,gs:.2,fo:.5,a:lite?.3:.5})},
+ slashHit(x,y,o){const r=o.rot==null?rnd(0,6.28):o.rot,lite=o.n>2;const X=ASC.swfx||ASC.crisp;if(X){X.add(lite?'spark':'hit',x,y,lite?{m:.22,rot:r,s:1.1,n:5}:{m:.3,rot:r,big:!!o.big});return}const k=o.big?1.15:.8;fxS('xcut',x,y,{l:.24,sc:.55*k,rot:r,gs:.2,fo:.5,a:lite?.3:.5})},
  boltHit(x,y,o){const k=o.k||1;fxS('zap',x,y,{l:.26,sc:.34*k,rot:rnd(0,6.28),f0:3,a:.6});fxT(x,y,'star_06','#cfefff',14*k,44*k,.12,.6)},
- bladeNova(x,y,o){if(ASC.crisp)ASC.crisp.add('nova',x,y+14,{m:.6,r:190});else{fxS('shock',x,y+6,{l:.55,sc:1.7,sy:.6,f0:4,a:.6});fxS('crack',x,y+12,{l:.65,sc:1.4,sy:.6,dl:.03,fo:.6,a:.85})}B.shake=Math.max(B.shake,.5);B.hitstop=Math.max(B.hitstop,.07)},
- waveHit(x,y,o){if(ASC.crisp){ASC.crisp.add('spark',x,y,{m:.24,rot:rnd(0,6.28),s:1.2,n:6});return}fxS('zap',x,y,{l:.24,sc:.4,rot:rnd(0,6.28),f0:3,a:.5})},
+ bladeNova(x,y,o){const X=ASC.swfx||ASC.crisp;if(X)X.add('nova',x,y+14,{m:.6,r:190});else{fxS('shock',x,y+6,{l:.55,sc:1.7,sy:.6,f0:4,a:.6});fxS('crack',x,y+12,{l:.65,sc:1.4,sy:.6,dl:.03,fo:.6,a:.85})}B.shake=Math.max(B.shake,.5);B.hitstop=Math.max(B.hitstop,.07)},
+ waveHit(x,y,o){const X=ASC.swfx||ASC.crisp;if(X){X.add('spark',x,y,{m:.24,rot:rnd(0,6.28),s:1.2,n:6});return}fxS('zap',x,y,{l:.24,sc:.4,rot:rnd(0,6.28),f0:3,a:.5})},
  bladeCall(x,y,o){fxS('chg',x,y,{l:.36,sc:.9,a:.9});fxS('cring',x,y,{l:.36,sc:.7,f0:0,f1:3,vr:2})},
 };
 function fxR(n,x,y,o){const f=RCP[n];if(f&&B)try{f(x,y,o||{})}catch(e){}}

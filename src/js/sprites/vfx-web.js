@@ -1,0 +1,4 @@
+/* Downloaded spell effects (built by tools/vfx-web/build.py, nothing drawn by hand): Flare game spell art by Clint Bellanger
+   and the Flare team (github.com/flareteam/flare-game), CC-BY-SA 3.0. Strips of n frames, fw x fh each; ax,ay = the
+   anchor point inside a frame (impact point or caster feet); ms = Flare's own play time; loop = loops in Flare. */
+(function(){var A=window.ASC=window.ASC||{};A.VFX=A.VFX||{};var S={"flCleave": {"d": "@asset:img/vfx/fl_cleave.webp", "fw": 158, "fh": 113, "n": 6, "ax": 79.0, "ay": 56.5, "ms": 400, "loop": false}, "flQuake": {"d": "@asset:img/vfx/fl_quake.webp", "fw": 186, "fh": 103, "n": 4, "ax": 96.1, "ay": 59.8, "ms": 400, "loop": false}, "flSpark": {"d": "@asset:img/vfx/fl_spark.webp", "fw": 146, "fh": 131, "n": 4, "ax": 72.0, "ay": 139.5, "ms": 400, "loop": false}, "flSword": {"d": "@asset:img/vfx/fl_sword.webp", "fw": 103, "fh": 23, "n": 1, "ax": 0, "ay": 11.5, "ms": 0, "loop": false}};for(var k in S)A.VFX[k]=S[k];})();

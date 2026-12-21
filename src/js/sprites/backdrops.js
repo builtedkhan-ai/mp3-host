@@ -54,7 +54,7 @@ var L={
  siegewall:{b:.4,g:['#140806','#ff8a40',.25],f:'embers'},calder:{b:.55,g:['#1a1008','#ffe0a0',.3],f:'motes_gold'},
  harbourdusk:{b:.6,g:['#180c20','#ffb870',.35],f:'motes_gold'},epilogue:{b:.35,g:['#180c20','#ffc880',.25],f:'lanterns'},
  flowerstem:{b:.75,g:['#100820','#ff9ad0',.4],f:'petals'},flowerheart:{b:.8,g:['#200818','#ffb0e0',.4],f:'petals'},
- hush:{b:.6,g:['#04060c','#ffe0a0',.4],f:'fog'},unlitcamp:{b:.65,g:['#08080c','#ffd090',.4],f:'embers_soft'},
+ hush:{b:.3,g:['#04060c','#ffe0a0',.25],f:'fog'},unlitcamp:{b:.3,g:['#08080c','#ffd090',.2],f:''},
  floodcamp:{b:.6,g:['#0c0c14','#ffb860',.35],f:'embers_soft fog'},ironship:{b:.35,g:['#080c14','#ffd090',.25],f:'fog'},
  blackship:{b:.35,g:['#060810','#ffd090',.25],f:'fog'},hollow:{b:.2,g:['#0c0c10','#e0e0e8',.2],f:'fog'},
  ironrow:{b:.6,g:['#0c0a08','#ffc070',.4],f:'motes'},scaletower:{b:.35,g:['#0c0818','#ffd890',.25],f:'motes_gold'},

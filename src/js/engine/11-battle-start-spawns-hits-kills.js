@@ -22,9 +22,8 @@ function startBattle(q,onEnd,opt){
   if(mission==='escape')B.exit={x:AW/2,y:110,r:95};
   if(q.ally&&CAST[q.ally])B.helper={id:q.ally,x:B.p.x-60,y:B.p.y+30,vx:0,vy:0,face:1,cd:0,sw:-1,swT:0,walk:0};
   if(q.protect&&CAST[q.protect]){const hp=(400+(q.tier||1)*210)*(q.boss?2.5:1);B.prot={id:q.protect,x:AW/2+70,y:B.p.y+40,hp,max:hp,face:-1,walk:0,inv:0,wx:AW/2,wy:AH/2}}
-  try{const bq=q.boss&&BOSS[q.boss];cbPreload([q.ally,q.protect,bq&&bq.draw==='person'?bq.cast:null]);if(bq&&bq.draw!=='person')cbGet(bq.bid||q.boss,1);
-    // load every new body this fight will need now, so nobody shows up as a loading shape
-    const qs=JSON.stringify(q);for(const t in EN)if(qs.indexOf('"'+t+'"')>=0)cbFor({type:t,d:EN[t]})}catch(_){}
+  // load every new body this fight will need now, so nobody shows up as a loading shape
+  cbPreQ(q);
   B.cam.x=B.p.x;B.cam.y=B.p.y;
   const rr=seeded((q.area||'x').length*977+(q.tier||1)*131);const types=AREA_DECOR[q.area]||['rock'];
   for(let i=0;i<34;i++){const x=60+rr()*(AW-120),y=60+rr()*(AH-120);if(Math.hypot(x-AW/2,y-AH/2)<200||(B.exit&&Math.hypot(x-B.exit.x,y-B.exit.y)<140))continue;B.decor.push({x,y,t:types[Math.floor(rr()*types.length)],s:.8+rr()*.6})}

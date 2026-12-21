@@ -109,8 +109,13 @@ function migCh(p){if(p.chv===2)return;const ix=id=>CHAP.findIndex(x=>x.id===id);
 function cleanSave(p){migCh(p);const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;return Math.min(hi,Math.max(lo,v))};
   p.gold=Math.floor(n(p.gold,0,1e9));p.xp=n(p.xp,0,1e12);p.lv=Math.floor(n(p.lv,1,MAXLV));p.tier=Math.floor(n(p.tier,0,99));p.ch=Math.floor(n(p.ch,0,9999));p.dust=Math.floor(n(p.dust,0,1e9));p.sp=Math.floor(n(p.sp,0,999));p.pot=Math.floor(n(p.pot,0,POT_MAX));p.nas=Math.floor(n(p.nas,0,NAS_MAX));
   for(const o of ['box','cm','mat']){const m=p[o];if(!m||typeof m!=='object'||Array.isArray(m)){p[o]={};continue}for(const k in m)m[k]=Math.floor(n(m[k],0,1e6))}
-  const seen=new Set();p.inv=(Array.isArray(p.inv)?p.inv:[]).filter(x=>{if(!x||typeof x!=='object'||typeof x.u!=='string'||seen.has(x.u)||!Array.isArray(x.af))return false;seen.add(x.u);x.r=Math.floor(n(x.r,0,5));x.lv=Math.floor(n(x.lv,1,999));x.t=Math.floor(n(x.t,0,10));return true});
-  if(!p.eq||typeof p.eq!=='object')p.eq={};for(const k in p.eq)if(!seen.has(p.eq[k]))delete p.eq[k];return p}
+  // rarity runs 0-6 (6 = Unmeasured). Until Dec 21, 2026 this capped it at 5, so every reopen turned Unmeasured gear into
+  // Mythical (the satchel then gave it a Mythical power, and the one-Unmeasured-worn rule no longer saw it). An item that
+  // carries an Unmeasured power is always rarity 6, and loses the Mythical power that bug gave it.
+  const seen=new Set(),byU={};p.inv=(Array.isArray(p.inv)?p.inv:[]).filter(x=>{if(!x||typeof x!=='object'||typeof x.u!=='string'||seen.has(x.u)||!Array.isArray(x.af))return false;seen.add(x.u);byU[x.u]=x;x.r=Math.floor(n(x.r,0,6));if(typeof x.um==='string'&&x.um){x.r=6;delete x.rl}x.lv=Math.floor(n(x.lv,1,999));x.t=Math.floor(n(x.t,0,10));return true});
+  if(!p.eq||typeof p.eq!=='object')p.eq={};for(const k in p.eq)if(!seen.has(p.eq[k]))delete p.eq[k];
+  // only one Unmeasured item worn: keep the first, the rest go back to the satchel
+  let um=0;for(const k of Object.keys(p.eq)){const it=byU[p.eq[k]];if(it&&it.r>=6){if(um)delete p.eq[k];um=1}}return p}
 function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s,s.chv?{}:{chv:0}));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
 function save(){if(TR)return;if(P){P.at=Date.now();store.set(SKEY,P);pushCloud()}}
 /* cloud save: the phone's own storage can be wiped (app updates, iOS clean-ups), so each save is also kept

@@ -161,6 +161,7 @@ function startChapter(i,resume){
   startChapter2(i,c,cur,cp);
 }
 function startChapter2(i,c,cur,cp){
+  cbWarm(cbFights(c.steps));
   playScript(c.steps,{kind:'story',chap:i,start:cp?cp.pc:0,bg:cp?cp.bg:'room',L:cp?cp.L:null,R:cp?cp.R:null,music:cp&&cp.music||'story',done:()=>{
     const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chLbl(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
   if(cur&&!cp){P.cp={ch:i,pc:0,bg:'room',L:null,R:null};save()}
@@ -179,6 +180,7 @@ function sceneBattle(cfg){
 }
 function startJob(j){
   if(!j)return;
+  cbWarm([j]);
   const fight=()=>startBattle(Object.assign({},j,{name:j.name}),(won)=>{
     if(!won){toHub('The job went badly. Half pay for the trouble.');return}
     const rw=j.reward||{};const first=!P.jd[j.id];bty('job');P.jd[j.id]=(P.jd[j.id]||0)+1;const gm=(first?1:.6)*(P.rk?1+.05*rkIdx(P.rk):1);

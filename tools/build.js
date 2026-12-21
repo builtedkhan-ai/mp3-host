@@ -75,7 +75,11 @@ const swFile = path.join(OUT, 'sw.js');
 const ver = 'measured-en-' + (h => { h.update(buf); for (const x of lazyFiles) h.update(x[1]).update(x[2]); return h; })(crypto.createHash('sha256')).digest('hex').slice(0, 10);
 let sw = fs.readFileSync(swFile, 'utf8');
 if (/^(<<<<<<<|=======|>>>>>>>)( |$)/m.test(sw)) throw new Error('en/sw.js has git merge-conflict markers: fix them first (a broken sw.js stops offline saving)');
-const sw2 = sw.replace(/const V='measured-en-[^']*'/, "const V='" + ver + "'").replace(/const TOTAL=\d+;/, 'const TOTAL=' + buf.length + ';');
-if (!sw2.includes(ver) || !sw2.includes('TOTAL=' + buf.length + ';')) throw new Error('Could not update V / TOTAL in en/sw.js');
+// LZ: content hash of every fight body and music file, so the offline helper keeps the ones that did not change
+// when a new version comes out (same hash as hashOf() in sw.js: sha256 hex, first 10)
+const lz = {}; for (const [name, f, b] of lazyFiles) if (name !== 'app') lz[name + '/' + f] = crypto.createHash('sha256').update(b).digest('hex').slice(0, 10);
+const lzLine = 'const LZ=' + JSON.stringify(lz) + ';';
+const sw2 = sw.replace(/const V='measured-en-[^']*'/, "const V='" + ver + "'").replace(/const TOTAL=\d+;/, 'const TOTAL=' + buf.length + ';').replace(/^const LZ=\{.*\};$/m, () => lzLine);
+if (!sw2.includes(ver) || !sw2.includes('TOTAL=' + buf.length + ';') || !sw2.includes(lzLine)) throw new Error('Could not update V / TOTAL / LZ in en/sw.js');
 fs.writeFileSync(swFile, sw2);
 console.log('Built en/index.html (' + (buf.length / 1048576).toFixed(2) + ' MB), sw.js cache ' + ver + (sw2 === sw ? ' (unchanged)' : ''));

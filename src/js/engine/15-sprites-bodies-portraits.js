@@ -76,10 +76,35 @@ function drawAllyBody(id,h,hurt){const b=flbBuild(id);if(!b)return false;const m
 /* CAST BODIES: Flare bodies dressed and baked per character (sprites/cast-bodies.js, tools/cast-bodies/), 8 directions like Ren.
    Sheets are separate files (cast/<id>.webp), fetched the first time someone is needed; until then the old body is drawn. */
 const CBS={};
-function cbGet(id,mon){const T0=mon===2?ASC.ENB:mon?ASC.BOSSB:ASC.CASTB,D=T0&&T0[id];if(!D)return null;const ck=(mon===2?'e:':mon?'b:':'')+id;let o=CBS[ck];
-  if(!o){const im=new Image();im.decoding='async';o=CBS[ck]={im,D,ok:0,t:{}};im.onload=()=>{o.ok=1};im.onerror=()=>{o.ok=-1};im.src=D.u}
+/* A sheet that fails to load (slow or no connection) is tried again every few seconds, up to 8 times; before this
+   one failed download left the body (often a boss) as a dark shape for the whole fight. */
+let REN_CB=null;
+function cbDef(id,mon){const T0=mon===2?ASC.ENB:mon?ASC.BOSSB:ASC.CASTB;let D=T0&&T0[id];
+  // "me": a fight against Ren's own reflection uses Ren's body, paper-pale (drawCastBoss reads tint)
+  if(!D&&id==='me'&&!mon&&ASC.REN){const R=ASC.REN.fr;D=REN_CB||(REN_CB={u:ASC.REN.d,k:1,w:'sword',g:1,tint:'#f3ead2',tintA:.5,fr:{stance:R.stance,run:R.run,swing:R.swing,cast:R.shoot||R.swing}})}
+  return D||null}
+function cbLoad(o){const im=new Image();im.decoding='async';o.im=im;o.ok=0;im.onload=()=>{if(o.im===im)o.ok=1};im.onerror=()=>{if(o.im===im){o.ok=-1;o.ft=performance.now();o.n=(o.n||0)+1}};im.src=o.D.u}
+function cbGet(id,mon){const D=cbDef(id,mon);if(!D)return null;const ck=(mon===2?'e:':mon?'b:':'')+id;let o=CBS[ck];
+  if(!o){o=CBS[ck]={D,ok:0,t:{}};cbLoad(o)}
+  else if(o.ok===-1&&o.n<8&&performance.now()-o.ft>2500)cbLoad(o);
   o.lu=performance.now();return o.ok===1?o:null}
+function cbBusy(id,mon){const o=CBS[(mon===2?'e:':mon?'b:':'')+id];return !!o&&(o.ok===0||o.ok===-1&&o.n<8)}
+function cbBusyE(e){const r=cbIdFor(e);return !!r&&cbBusy(r[0],r[1])}
 function cbPreload(ids){for(const id of ids)if(id)cbGet(id)}
+/* every body one fight needs (boss, its friends, enemy kinds), loaded now */
+function cbPreQ(q){if(!q)return;try{const bq=q.boss&&BOSS[q.boss];cbPreload([q.ally,q.protect,bq&&bq.draw==='person'?bq.cast:null]);if(bq&&bq.draw!=='person')cbGet(bq.bid||q.boss,1);
+  const qs=JSON.stringify(q);for(const t in EN)if(qs.indexOf('"'+t+'"')>=0)cbFor({type:t,d:EN[t]})}catch(_){}}
+/* the fights inside a script (chapter, job), with then/else and choice branches */
+function cbFights(st,out){out=out||[];for(const s of st||[]){if(!s||Array.isArray(s))continue;if(s.battle)out.push(s.battle);
+  for(const k of ['then','else','steps'])if(Array.isArray(s[k]))cbFights(s[k],out);if(Array.isArray(s.choice))for(const c of s.choice)cbFights(c&&c.steps,out)}return out}
+/* sheet addresses for those fights, without loading them into memory */
+function cbUrls(qs){const u=new Set(),add=(id,mon)=>{const D=cbDef(id,mon);if(D&&D.u&&!/^data:/.test(D.u))u.add(D.u)};
+  for(const q of qs){try{const bq=q.boss&&BOSS[q.boss];add(q.ally,0);add(q.protect,0);if(bq)bq.draw==='person'?add(bq.cast,0):add(bq.bid||q.boss,1);
+    const s=JSON.stringify(q);for(const t in EN)if(s.indexOf('"'+t+'"')>=0){if(ASC.ENB&&ASC.ENB[t])add(t,2);else add('en_'+(EN[t].draw||t),0)}}catch(_){}}
+  return [...u]}
+/* ask the offline helper to download (and keep) the bodies of the next chapter's fights while the player is in town */
+function cbWarm(qs){try{const u=cbUrls(qs);const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!u.length)return;
+  if(sw)sw.postMessage({t:'warm',u});else for(const x of u.slice(0,12))fetch(x).catch(()=>{})}catch(_){}}
 function cbTintC(o,col){let c=o.t[col];if(!c){const im=o.im;c=o.t[col]=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.drawImage(im,0,0);x.globalCompositeOperation='source-atop';x.fillStyle=col;x.fillRect(0,0,c.width,c.height)}return c}
 /* draw one frame: an = stance|run|swing|cast, i = frame, a = facing angle (null keeps the last), k = size */
 function cbDraw(o,h,an,i,a,k,fx){const F=o.D.fr[an]||o.D.fr.stance;i=Math.max(0,Math.min(F.length-1,i|0));if(a!=null)h.cbd=renDir(a);if(h.cbd==null)h.cbd=h.face<0?0:4;
@@ -118,7 +143,7 @@ function drawCastBoss(e){const mon=!e.boss||e.d.draw!=='person',o=cbFor(e);if(!o
   else if(mv>25){an='run';e._wk=(e._wk||0)+Math.min(.1,T-(e._lt||T))*(9+mv*.02);i=Math.floor(e._wk)%8;a=Math.atan2(e.vy,e.vx)}
   else a=toP;
   e._lt=T;const fl=e.flash>0;
-  cbDraw(o,e,an,i,a,(mon?e.s/(e.d.s||e.s):CB_K*(1+(e.s-1)*.7))*(1+(e.hk>0?e.hk*1.4:0)),{alpha:(e.alpha==null?1:e.alpha)*(o.D.g?.8:1),aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':null,tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):null,tintA:fl?(e.flash>.07?.8:.4):0});
+  cbDraw(o,e,an,i,a,(mon?e.s/(e.d.s||e.s):CB_K*(1+(e.s-1)*.7))*(1+(e.hk>0?e.hk*1.4:0)),{alpha:(e.alpha==null?1:e.alpha)*(o.D.g?.8:1),aura:e.enr?(e.d.bul||'#ff3a5a'):e.elite?'#ffcf4a':null,tint:fl?(e.flash>.07?'#ffffff':'#e8fbff'):(o.D.tint||null),tintA:fl?(e.flash>.07?.8:.4):(o.D.tintA||0)});
   return true}
 function drawPersonSpr(id,h,dirHint,hurt){const s=sprGet(id);if(!s)return false;
   const mv=Math.hypot(h.vx||0,h.vy||0);const dir=mv>25?dir4(h.vx,h.vy):dirHint;

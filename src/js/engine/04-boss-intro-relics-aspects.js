@@ -10,7 +10,7 @@ function biStart(b,name,title,drops,seen){
 function biEnd(){const I=B&&B.intro;if(!I)return;B.intro=null;B.zm=1;document.body.classList.remove('bintro');
   if(B.p){B.p.inv=Math.max(B.p.inv||0,.6)}if(I.b&&I.b.hp>0)I.b.t=Math.min(I.b.t,.9);B.shake=Math.max(B.shake,.35)}
 function biTick(rdt){const I=B.intro,b=I.b;
-  if(!cbFor(b)&&(I.w=(I.w||0)+rdt)<3){hudUpdate();return} // the reveal waits until the boss's real body has loaded
+  if(!cbFor(b)&&(I.w=(I.w||0)+rdt)<(cbBusyE(b)?10:3)){hudUpdate();return} // the reveal waits until the boss's real body has loaded (up to 10 s while it is still downloading)
   I.t+=rdt;const t=I.t,L=I.L;
   // camera: swing to the boss, hold, swing back to Ren for the last part
   const back=Math.max(0,(t-(L-.45))/.45),go=Math.min(1,t/.45),e=x=>x*x*(3-2*x);

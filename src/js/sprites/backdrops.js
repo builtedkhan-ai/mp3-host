@@ -15,9 +15,9 @@ var A=window.ASC=window.ASC||{},sin=Math.sin,cos=Math.cos,PI=Math.PI;
 var D={g:['#0b1020','#ffb870',.35],b:.45,f:''};
 var L={
  room:{g:['#120c18','#ffb35c',.4],b:.3,f:'motes'},
- hub:{g:['#140c26','#ffb060',.4],b:.65,p:[[.5,.55,.7,'#ff9a50',.18]],h:[.48,.18,'#ffc8a0',.12],f:'embers_soft'},
- sewer:{g:['#06120c','#7dffb0',.4],b:.55,p:[[.5,.45,.45,'#3aff8a',.14]],h:[.6,.25,'#5affa0',.10],f:'fog drips'},
- office:{g:['#0d1220','#ffe2b0',.35],b:.45,r:[[.22,.0,.45,.16,1.0,'#fff0d0',.10],[.78,.0,.6,.16,1.0,'#fff0d0',.10]],f:'motes'},
+ hub:{g:['#140c26','#ffb060',.35],b:.5,h:[.48,.18,'#ffc8a0',.10],f:'embers_soft'},
+ sewer:{g:['#06120c','#7dffb0',.35],b:.45,f:'fog'},
+ office:{g:['#0d1220','#ffe2b0',.35],b:.45,f:'motes'},
  hall:{g:['#120a24','#bfe6ff',.4],b:.7,p:[[.5,.5,.5,'#8fd6ff',.2]],r:[[.5,.0,.5,.3,1.0,'#cfeeff',.12]],f:'motes'},
  wall:{g:['#060a18','#9fc4ff',.4],b:.6,h:[.55,.2,'#8fb0e0',.10],f:'rain'},
  kaclass:{g:['#121018','#ffe6b0',.35],b:.45,r:[[.2,.0,.45,.2,1.1,'#fff2cc',.12]],f:'motes'},

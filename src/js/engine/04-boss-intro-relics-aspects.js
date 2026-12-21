@@ -135,7 +135,8 @@ function rlOnKill(e){const R=B&&B.rl;if(!R)return;const on=rlOn();
 function rlOnCast(){const R=B&&B.rl;if(!R)return;const on=rlOn(),p=B.p;
   if(on.furn&&!(R.ovT>0))R.heat+=20;
   if(on.crown){R.casts++;if(R.casts%3===0){const c=B.live.filter(e=>e.hp>0&&dist(p,e)<540).sort((a,b)=>dist(p,a)-dist(p,b)).slice(0,5);c.forEach((e,i)=>R.strikes.push({e,x:e.x,y:e.y,d:i*.09,t:0,done:0}));if(c.length)au.sfx('bolt')}}}
-function rlZig(x1,y1,x2,y2,amp,n){const nx=-(y2-y1),ny=x2-x1,l=Math.hypot(nx,ny)||1;g.beginPath();g.moveTo(x1,y1);for(let i=1;i<n;i++){const f=i/n,o=(Math.random()*2-1)*amp*Math.sin(f*Math.PI);g.lineTo(x1+(x2-x1)*f+nx/l*o,y1+(y2-y1)*f+ny/l*o)}g.lineTo(x2,y2);g.stroke()}
+/* a jag of lightning between two points: Kenney's lightning textures (ASC.wfx.bolt), in the colour last set as the stroke */
+function rlZig(x1,y1,x2,y2,amp,n){const c=typeof g.strokeStyle==='string'?g.strokeStyle:'#cfefff';try{ASC.wfx.bolt(g,x1,y1,x2,y2,c,1,Math.max(.35,(amp||6)/10))}catch(e){}}
 function rlTx(n,col,x,y,w,h,rot,al,add){const t=ASC.fxTex&&ASC.fxTex(n,col);if(!t||al<=0)return;g.save();if(add!==false)g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,al);g.translate(x,y);if(rot)g.rotate(rot);g.drawImage(t,-w/2,-h/2,w,h);g.restore()}
 /* a stretched texture from (x1,y1) to (x2,y2), h thick */
 function rlTxLine(n,col,x1,y1,x2,y2,h,al){const t=ASC.fxTex&&ASC.fxTex(n,col);if(!t||al<=0)return;const d=Math.hypot(x2-x1,y2-y1);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,al);g.translate(x1,y1);g.rotate(Math.atan2(y2-y1,x2-x1));g.drawImage(t,0,-h/2,d,h);g.restore()}

@@ -412,9 +412,14 @@ function plTint(n,col,shade,cx0,cx1){const im=plImg(),s=plRect(n);if(!im||!s)ret
   if(PL.n>160){PL.c={};PL.n=0}const sx=s[0]+Math.round(s[2]*cx0),sw=Math.max(1,Math.round(s[2]*(cx1-cx0)));c=document.createElement('canvas');c.width=sw;c.height=s[3];const x=c.getContext('2d');x.drawImage(im,sx,s[1],sw,s[3],0,0,sw,s[3]);
   if(col){x.globalCompositeOperation='source-atop';x.globalAlpha=shade==null?1:shade;x.fillStyle=col;x.fillRect(0,0,sw,s[3])}PL.c[key]=c;PL.n++;return c}
 /* draw a piece h tall; ax/ay = anchor inside it (0..1, default bottom centre); o: col, shade, rot, al, blend, flip, sx (stretch x), cx0/cx1 (crop columns) */
-function pSpr(n,x,y,h,o){o=o||{};const al=o.al==null?1:o.al;if(!(al>.01)||!(h>1))return;const c=o.col?plTint(n,o.col,o.shade,o.cx0,o.cx1):plTint(n,null,0,o.cx0,o.cx1);if(!c)return;
+function pDraw(g,n,x,y,h,o){o=o||{};const al=o.al==null?1:o.al;if(!(al>.01)||!(h>1))return;const c=o.col?plTint(n,o.col,o.shade,o.cx0,o.cx1):plTint(n,null,0,o.cx0,o.cx1);if(!c)return;
   const w=h*c.width/c.height*(o.sx||1);g.save();if(o.blend)g.globalCompositeOperation=o.blend;g.globalAlpha*=al;if(o.glow){g.shadowColor=o.glow;g.shadowBlur=o.gb||18}g.translate(x,y);if(o.rot)g.rotate(o.rot);if(o.flip)g.scale(-1,1);
   g.drawImage(c,-w*(o.ax==null?.5:o.ax),-h*(o.ay==null?1:o.ay),w,h);g.restore()}
+const pSpr=(n,x,y,h,o)=>pDraw(g,n,x,y,h,o);
+/* a tiling texture of the panel library (felt, wood), once loaded */
+const PT={};function plTex(k){const L=ASC.panelLib;if(!L||!L.tex||!L.tex[k])return null;let im=PT[k];if(!im){im=PT[k]=new Image();im.src=L.tex[k]}return im.complete&&im.naturalWidth?im:null}
+ASC.pnl={draw:pDraw,rect:plRect,tex:plTex,ready:()=>!!plImg()};
+setTimeout(()=>{try{plImg();plTex('felt');plTex('wood')}catch(e){}},1200);
 /* an ink figure: a copy in the light's colour nudged toward the light, then the dark figure on top, so a thin rim of light shows */
 function pInk(n,x,y,h,rim,o){o=o||{};const d=Math.max(1.5,h*.005),lx=o.lx==null?1:o.lx,ly=o.ly==null?-.6:o.ly,al=o.al==null?1:o.al;
   if(rim){pSpr(n,x+lx*d*2,y+ly*d*2,h,Object.assign({},o,{col:rim,shade:null,blend:'lighter',al:al*.35,glow:rim,gb:h*.04}));pSpr(n,x+lx*d,y+ly*d,h,Object.assign({},o,{col:rim,shade:null,al:al*.8}))}

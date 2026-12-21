@@ -17,8 +17,8 @@ os.makedirs(TMP, exist_ok=True)
 ICONS = {'wave': 'lorc_big-wave', 'village': 'delapouite_village', 'castle': 'delapouite_castle', 'doors': 'delapouite_closed-doors',
          'scales': 'lorc_scales', 'stones': 'delapouite_stone-pile', 'bricks': 'delapouite_brick-pile', 'wall': 'delapouite_broken-wall',
          'beam': 'delapouite_i-beam', 'gears': 'lorc_gears', 'person': 'delapouite_person', 'walk': 'delapouite_walk',
-         'sword': 'lorc_broadsword', 'heart': 'lorc_glass-heart'}
-SIZE = {'person': 300, 'walk': 300, 'heart': 96, 'sword': 300}
+         'sword': 'lorc_broadsword', 'heart': 'lorc_glass-heart', 'stamper': 'delapouite_stamper'}
+SIZE = {'person': 300, 'walk': 300, 'heart': 96, 'sword': 300, 'stamper': 160}
 
 def golem_svg():
     """GuieA_7's golem painting with its backdrop layers switched off."""
@@ -71,6 +71,13 @@ def pieces():
         for L in layers: c.alpha_composite(Image.open(os.path.join(ROOT, 'src/assets/img/bodies/%s-%s.webp' % (gen, L))).convert('RGBA').crop((x, y, x + w, y + h)))
         A = c.getchannel('A').point(lambda a: 255 if a > 200 else 0).resize((w * 5, h * 5), Image.LANCZOS).filter(ImageFilter.GaussianBlur(3)).point(lambda a: 255 if a > 120 else 0)
         sil = Image.new('RGBA', A.size, (255, 255, 255, 0)); sil.putalpha(A); P[k] = fit(trim(sil.filter(ImageFilter.SMOOTH_MORE)), 320)
+    # the measuring scene (engine/09): F0x0ne's desk (2D Furniture Pack, CC BY 4.0), cron's old parchment (CC0),
+    # Nia Mi's wax seal and ornament (CC0)
+    MS = '/tmp/pan/ms'
+    P['desk'] = fit(trim(Image.open(os.path.join(MS, 'furn/Furniture Pack/Side View Assets/Desk2_SideAngle.PNG')).convert('RGBA')), 560)
+    P['parch'] = fit(trim(Image.open(os.path.join(MS, 'parch.png')).convert('RGBA')), 420)
+    P['seal'] = fit(trim(Image.open(os.path.join(MS, 'wax/WaxStamps-Ornaments/WaxStamp2.png')).convert('RGBA')), 150)
+    P['orn'] = fit(trim(Image.open(os.path.join(MS, 'wax/WaxStamps-Ornaments/Ornament1.png')).convert('RGBA')), 200)
     # KokoroReflections' pirate ship (CC BY 4.0)
     P['ship'] = fit(trim(Image.open(os.path.join(DL, 'ship.png')).convert('RGBA')), 420)
     # Pavel Kutejnikov's hand-painted chain (CC0): one front link and one side link
@@ -102,7 +109,15 @@ if __name__ == '__main__':
     at, S = pack(pieces())
     od = os.path.join(ROOT, 'src/assets/img/panels'); os.makedirs(od, exist_ok=True)
     at.save(os.path.join(od, 'atlas.webp'), 'WEBP', quality=88, method=6)
+    # tiling textures for the measuring scene's felt board and its frame (ambientCG Fabric 030 dyed baize green, Wood 020; CC0)
+    T = '/tmp/pan/tex'
+    from PIL import ImageOps
+    felt = ImageOps.autocontrast(Image.open(os.path.join(T, 'Fabric_030.jpg')).convert('L').resize((256, 256), Image.LANCZOS), cutoff=1)
+    from PIL import ImageFilter as _F
+    felt = ImageOps.colorize(felt.filter(_F.GaussianBlur(1.2)), black='#1c4a2a', white='#3e7a4c')
+    felt.save(os.path.join(od, 'felt.webp'), 'WEBP', quality=86)
+    Image.open(os.path.join(T, 'Wood_020.jpg')).convert('RGB').resize((256, 256), Image.LANCZOS).save(os.path.join(od, 'wood.webp'), 'WEBP', quality=86)
     js = ('/* Comic panel pictures (downloaded art, packed by tools/cinema-art/build_panels.py; credits in its README). */\n'
-          '(function(){var A=window.ASC=window.ASC||{};A.panelLib={at:"@asset:img/panels/atlas.webp",S:' + json.dumps(S, separators=(',', ':')) + '}})();\n')
+          '(function(){var A=window.ASC=window.ASC||{};A.panelLib={at:"@asset:img/panels/atlas.webp",tex:{felt:"@asset:img/panels/felt.webp",wood:"@asset:img/panels/wood.webp"},S:' + json.dumps(S, separators=(',', ':')) + '}})();\n')
     open(os.path.join(ROOT, 'src/js/sprites/panel-lib.js'), 'w').write(js)
     print('atlas', at.size, os.path.getsize(os.path.join(od, 'atlas.webp')), 'bytes,', len(S), 'pieces')

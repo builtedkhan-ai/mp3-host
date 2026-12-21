@@ -13,7 +13,11 @@ low-health look and comic panels is a downloaded picture; the code places, tints
 | Falling fish | "Fish Pack" by ryan.dansie (clker.com public-domain clip art) | CC0 | `build_panels.py` |
 | Confetti | "Confetti Particle" by davididev | CC-BY 3.0 | `build_panels.py` |
 | Ghost, crowd | Flare avatar bodies by Clint Bellanger and the Flare team (the game's own `img/bodies`), layered into silhouettes | CC-BY-SA 3.0 | `build_panels.py` |
-| Wave, town, castle, doors, scale, rubble, girder, gears, small figures, sword, hearts | game-icons.net by Lorc and Delapouite | CC-BY 3.0 | `build_panels.py` (`render_svg.js` renders the SVGs) |
+| Measuring hall: desk | "2D Furniture Pack" by F0x0ne (Desk2, side angle) | CC-BY 4.0 | `build_panels.py` |
+| Measuring hall: rank card, wax seal, ornament | "Old Parchment Paper" by cron; "Medieval wax stamp, letters" by Nia Mi | CC0 | `build_panels.py` |
+| Measuring hall: felt board | ambientCG Fabric 030 (dyed baize green) inside ambientCG Wood 020 | CC0 | `build_panels.py` |
+| Measuring hall: brass weights | Varkalandar's weight pieces (battle props atlas) | CC-BY 3.0 | tools/battle-art |
+| Wave, town, castle, doors, scale, rubble, girder, gears, small figures, sword, hearts, the proctor's stamp | game-icons.net by Lorc and Delapouite | CC-BY 3.0 | `build_panels.py` (`render_svg.js` renders the SVGs) |
 
 Rebuild: `bash tools/cinema-art/fetch_panels.sh`, then `python3 -I tools/cinema-art/build_brushes.py` and
 `python3 -I tools/cinema-art/build_panels.py` (needs headless Chromium at /tmp/chromium and Playwright), then `node tools/build.js`.

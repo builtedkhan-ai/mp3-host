@@ -1,0 +1,21 @@
+// usage: node run.js <script.js> [args...]  ; runs window.ZS[mode](...args) with Z save loaded
+const {chromium}=require(process.env.PW||'playwright');const fs=require('fs'),path=require('path'),os=require('os');
+const ROOT=process.env.ROOT||require('path').resolve(__dirname,'../../..');const SRC=path.join(ROOT,'en/index.html');
+const TMP=fs.mkdtempSync(path.join(os.tmpdir(),'zs-'));
+let h=fs.readFileSync(SRC,'utf8');
+const rep=(a,b)=>{if(!h.includes(a))throw 'missing '+a;h=h.replace(a,b)};
+rep('ASC.dbg={','ASC.dbg={ub:updateBattle,keys,SET,BRK,setAtk:v=>{atkHeld=v},usePotion,useNaswar,EAF,tierMul,startBattle,maxHp,atk,GB,kitPow,spawnAtEdge,cleanSave:typeof cleanSave!=="undefined"?cleanSave:null,EN,adUpdate:(w,l)=>adUpdate(w,l),');
+rep('const e0=Math.max(0,e.hp);e.hp-=dmg;','const e0=Math.max(0,e.hp);e.hp-=dmg;if(window.__hitHook)window.__hitHook(e,e0,e.hp);');
+rep('function loop(now){','function loop(now){if(window.__noLoop){last=now;requestAnimationFrame(loop);return}');
+h=h.replace('<head>','<head><script>(function(){var st=window.setTimeout;window.setTimeout=function(f,d){var a=[].slice.call(arguments,2);return st(function(){f.apply(null,a)},window.__fast?(d||0)*0.02:d)}})();</script>');
+fs.writeFileSync(path.join(TMP,'game.html'),h);
+const BOT=fs.readFileSync(path.join(ROOT,'tools/balance-sim/bot.js'),'utf8').replace('window.SIM={_mk','window.__bs=botStep;window.SIM={_mk');
+const Z=fs.readFileSync(path.join(__dirname,'z.js'),'utf8');
+const SAVE=fs.readFileSync(process.env.SAVE||'/mnt/project-files/measured-balance/z-save.json','utf8');
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--disable-gpu','--no-sandbox','--single-process','--no-zygote']});const pg=await b.newPage({viewport:{width:420,height:860}});
+  pg.on('pageerror',e=>console.log('ERR',e.message));
+  await pg.goto('file://'+path.join(TMP,'game.html'));await pg.waitForFunction(()=>window.ASC&&ASC.dbg&&ASC.loot,null,{timeout:180000});
+  await pg.evaluate(BOT);await pg.evaluate(Z);await pg.evaluate(s=>{window.__ZSAVE=s},SAVE);
+  await pg.evaluate(c=>{ASC.dbg.SET.ch=c},+(process.env.CH||0));
+  const res=await pg.evaluate(([m,a])=>window.ZS[m](...a),[process.argv[2],process.argv.slice(3)]);
+  console.log(typeof res==='string'?res:JSON.stringify(res,null,1));await b.close();fs.rmSync(TMP,{recursive:true,force:true})})();

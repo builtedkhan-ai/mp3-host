@@ -1,0 +1,6 @@
+{
+"_note": "Ordinary enemy types baked from Flare monster art that no boss uses (bake_enemies.py). Same keys as bosses.json. No recolour (st 0): the art is used as the Flare team made it.",
+"imp":    {"src":"fantasycore/goblin","h":64,"st":0},
+"volley": {"src":"empyrean_campaign/hobgoblin_archer","h":90,"st":0},
+"cart":   {"src":"empyrean_campaign/goblin_minecart","h":78,"st":0}
+}

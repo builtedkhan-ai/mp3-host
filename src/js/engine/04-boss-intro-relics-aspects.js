@@ -70,7 +70,8 @@ function padSize(){try{document.documentElement.style.setProperty('--padS',PADS[
 function rlOn(){return GB().rl||{}}
 function rlInit(){if(!B)return;B.rl={n:{},hist:[],ht:0,wake:[],wx:-999,wy:-999,tick:0,tg:null,tg2:null,tr:0,th:0,bw:3,lant:[],la:0,anc:3,pools:[],casts:0,strikes:[],fogT:0,fogCd:0,clouds:[],clkCd:0,ghost:null,ch:[],chCd:0,snap:null,heat:0,ovT:0,ovK:0,bellCd:0,bells:[],keyCd:2,tears:[],waves:[]}}
 function rlDps(){return atk()*dmv('patk',1)*(1.6+.5*Math.min(8,P.tier||0))}
-function rlHitAll(x,y,r,dmg,kb,stun){for(const e of B.live.slice()){if(e.hp<=0)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<r+e.r){hitEnemy(e,dmg,Math.atan2(e.y-y,e.x-x),e.boss?Math.min(kb,40):kb);if(stun)e.stun=Math.max(e.stun||0,e.boss?Math.min(.35,stun):stun)}}}
+function rlHitAll(x,y,r,dmg,kb,stun){const g0=B._gu;B._gu=1;try{rlHitAll0(x,y,r,dmg,kb,stun)}finally{B._gu=g0}}
+function rlHitAll0(x,y,r,dmg,kb,stun){for(const e of B.live.slice()){if(e.hp<=0)continue;const d=Math.hypot(e.x-x,e.y-y);if(d<r+e.r){hitEnemy(e,dmg,Math.atan2(e.y-y,e.x-x),e.boss?Math.min(kb,40):kb);if(stun)e.stun=Math.max(e.stun||0,e.boss?Math.min(.35,stun):stun)}}}
 function rlC(k){B.rl.n[k]=(B.rl.n[k]||0)+1}
 function rlMul(e){return e.frz>B.t?2:1}
 function rlTick(dt){const R=B&&B.rl;if(!R)return;const on=rlOn(),p=B.p;
@@ -103,7 +104,7 @@ function rlTick(dt){const R=B&&B.rl;if(!R)return;const on=rlOn(),p=B.p;
     if(w.tk<=0){w.tk=.5;for(const e of B.live.slice())if(e.hp>0&&dist(e,w)<w.r)hitEnemy(e,D*.2,0,.01,false)}
     if(w.t>=w.l){rlHitAll(w.x,w.y,140,D*2.6,140,.9);R.waves.push({x:w.x,y:w.y,t:0,l:.7,r:170,col:'#6ad8ff',k:'splash'});fxS('shock',w.x,w.y,{l:.6,sc:1.4,sy:.6,f0:3,a:.5});puff(w.x,w.y,'#9fe6ff',26);B.shake=Math.max(B.shake,.4);au.sfx('explode');R.pools.splice(i,1)}}
   // Stormglass Crown strikes
-  for(let i=R.strikes.length-1;i>=0;i--){const s=R.strikes[i];if(s.d>0){s.d-=dt;continue}if(!s.done){s.done=1;rlC(s.ax?'thunder':'crown');fxS('zap',s.e.hp>0?s.e.x:s.x,(s.e.hp>0?s.e.y:s.y)-30,{l:.32,sc:.7,f0:2,a:.6});if(s.e.hp>0){s.x=s.e.x;s.y=s.e.y;hitEnemy(s.e,D*1.8,0,.01);s.e.stun=Math.max(s.e.stun||0,s.e.boss?.4:1.2)}if(s.ax)rlHitAll(s.x,s.y,90,D*.7,60,0);puff(s.x,s.y,'#e8f6ff',10);B.shake=Math.max(B.shake,.3)}s.t+=dt;if(s.t>.4)R.strikes.splice(i,1)}
+  for(let i=R.strikes.length-1;i>=0;i--){const s=R.strikes[i];if(s.d>0){s.d-=dt;continue}if(!s.done){s.done=1;rlC(s.ax?'thunder':'crown');fxS('zap',s.e.hp>0?s.e.x:s.x,(s.e.hp>0?s.e.y:s.y)-30,{l:.32,sc:.7,f0:2,a:.6});B._gu=1;try{if(s.e.hp>0){s.x=s.e.x;s.y=s.e.y;hitEnemy(s.e,D*1.8,0,.01);s.e.stun=Math.max(s.e.stun||0,s.e.boss?.4:1.2)}if(s.ax)rlHitAll(s.x,s.y,90,D*.7,60,0)}finally{B._gu=0}/* strikes are procs: they don't feed other procs (Dec 21: thunder + linked looped into screen wipes) */puff(s.x,s.y,'#e8f6ff',10);B.shake=Math.max(B.shake,.3)}s.t+=dt;if(s.t>.4)R.strikes.splice(i,1)}
   // Fogwalker's Veil clouds
   for(let i=R.clouds.length-1;i>=0;i--){const c=R.clouds[i];c.t+=dt;if(c.t>=c.l){R.clouds.splice(i,1);continue}if(pulse)for(const e of B.live.slice())if(e.hp>0&&dist(e,c)<c.r+e.r){e.slw=.7;hitEnemy(e,D*.15,0,.01,false)}}
   // Warden's Chain: drop dead links
@@ -208,7 +209,7 @@ function asxOnHit(e){if(B._dot)return;const as=asOn(),X=axS();if(!X)return;
   if(as.ember){if(!(e.brn>0))rlC('ember');e.brn=3}
   if(as.venom){rlC('venom');e.psn=Math.min(10,(e.psn||0)+1);e.psT=4}
   if(as.frost&&e.hp>0){e.slw=Math.max(e.slw||0,1.2);e.chl=(e.chl||0)+1;if(e.chl>=5){rlC('frost');e.chl=0;const s=e.boss?.4:1.5;e.stun=Math.max(e.stun||0,s);e.frz=B.t+s;puff(e.x,e.y-e.r,'#cfefff',8);fxS('cring',e.x,e.y-e.r,{l:.35,sc:.45,f0:1,a:.5})}}
-  if(as.thunder){X.hc++;if(X.hc>=10){X.hc=0;B.rl.strikes.push({e,x:e.x,y:e.y,d:0,t:0,done:0,ax:1})}}
+  if(as.thunder&&!B._gu&&!B._arc){X.hc++;if(X.hc>=10){X.hc=0;B.rl.strikes.push({e,x:e.x,y:e.y,d:0,t:0,done:0,ax:1})}}
   if(as.storm&&X.sc>=1){rlC('storm');X.sc=0;const p=B.p;B._dot=1;try{rlHitAll(p.x,p.y,160,rlDps()*1.5,120,.4)}finally{B._dot=0}B.rl.waves.push({x:p.x,y:p.y,t:0,l:.5,r:170,col:'#9fe0ff',k:'storm'});fxS('zap',p.x,p.y-24,{l:.36,sc:1,f0:2,a:.5});fxS('cring',p.x,p.y,{l:.4,sc:1.2,sy:.6,a:.4});X.zap={t:.3,pts:B.live.filter(o=>o.hp>0&&dist(o,p)<180).slice(0,8).map(o=>({x:o.x,y:o.y-o.r}))};au.sfx('bolt');B.shake=Math.max(B.shake,.25)}
   if(as.cull&&!e.boss&&e.hp>0&&e.hp<e.max*.15){rlC('cull');e.hp=0;fxS('xcut',e.x,e.y-e.r,{l:.3,sc:.6,a:.7});addNum(e.x,e.y-e.r*2-20,'✕','#ff8a8a',1);const p=B.p;if(p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*.01)}}
 function asxOnKill(e){const as=asOn(),X=axS();if(!X)return;

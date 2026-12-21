@@ -155,7 +155,15 @@ const BEAST={
   spider:['Culvert spider','Fast. Way too many legs. Way too many spiders.'],
   wraith:['Wraith','Floats through stuff. Cold to the touch. Hits hard.'],
   ogre:['Ogre','Huge. Angry. Takes forever to go down.'],
-  drake:['Drake','A small dragon. Still a dragon. Watch the fire.']};
+  drake:['Drake','A small dragon. Still a dragon. Watch the fire.'],
+  imp:['Gutter imp','Comes in a pack. Circles you, then darts in from the side.'],
+  sapper:['Sapper','Runs at you with a lit fuse. Kill it near its friends.'],
+  volley:['Hob archer','Shoots up, not at you. Move off the glowing rings.'],
+  warden:['Warden','Shield up, always facing you. Get round it, or hit it until the guard breaks.'],
+  cutpurse:['Cutpurse','Almost invisible. Gets behind you and stabs. Hit it first and it shows.'],
+  chanter:['Chanter','Heals and shields the others. Kill it first.'],
+  cart:['Rail cart','Lines up and rams the whole room. Step out of the line. Hit it while it is dazed.'],
+  brute:['Brute','Three big swings in a row. Nothing pushes it back.']};
 const MARKS=[10,50,200],MARK_GOLD=[40,150,500];
 const PEOPLE=[['maren',0,'Ren\'s mom. Runs a laundry on Canal Street. Says the cough is nothing.'],['pia',0,'Twelve. Has an opinion on everything, and is usually right.'],['odile',0,'The landlady. Pins jobs by the door. Raises the rent when she has to.'],
   ['bran',1,'Ren\'s sewer partner. Papers say C. Skin like stone. Eats raw onions.'],['wex',2,'Fourteen. Sells rumors and other stuff. Knows where nobody asks for papers.'],['ama',2,'A healer with a medicine cart. Papers say B. Needs a bodyguard.'],

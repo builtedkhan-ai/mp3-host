@@ -81,11 +81,11 @@ function xuHitMul(e){const X=xuS();if(!X)return 1;const u=guOn(),as=asOn(),p=B.p
   if(X.lightT>0)m*=2;
   if(e.flr>B.t)m*=1.3;
   for(const q of X.pools)if(Math.hypot(e.x-q.x,(e.y-q.y)*1.4)<q.r+e.r){m*=1.3;break}
-  if(as.mote&&!e._mt){m*=1.8;if(real)e._mt=1}
-  if(as.heavy&&(e.stun>0||e.frz>B.t))m*=1.25;
-  if(as.crowd)m*=1+.04*Math.min(8,xuNear(250));
-  if(as.giver&&p.hp>=p.max*.99)m*=1.08;
-  if(X.brim>0){m*=1.6;if(real)X.brim--}
+  if(as.mote&&!e._mt){m*=2.5;if(real)e._mt=1}
+  if(as.heavy&&(e.stun>0||e.frz>B.t))m*=1.6;
+  if(as.crowd)m*=1+.06*Math.min(8,xuNear(250));
+  if(as.giver&&p.hp>=p.max*.99)m*=1.25;
+  if(X.brim>0){m*=2;if(real)X.brim--}
   if(u.stair&&X.st3>0){m*=2.5;if(real){X.st3--;fxT(e.x,e.y-e.r,'star_08','#e8d2a0',40,80,.3,.9)}}
   if(u.council&&X.cn4>=4&&real){m*=4;X.cn4=0;X.sk=[];fxS('xcut',e.x,e.y-e.r,{l:.35,sc:.9,a:.85});ring(e.x,e.y-e.r,'#ffd86a',120);addNum(e.x,e.y-e.r*2-30,'x4','#ffd86a',1);au.sfx('rankup')}
   if(u.hunt&&X.hunt>=3&&real){X.hunt=0;const ox=p.x,oy=p.y,a=angTo(e,p);p.x=clamp(e.x+Math.cos(a)*(e.r+26),40,AW-40);p.y=clamp(e.y+Math.sin(a)*(e.r+16),60,AH-30);p.inv=Math.max(p.inv||0,.3);m*=2;puff(ox,oy-20,'#c9a25a',10);fxT(e.x,e.y-e.r,'scratch_01','#ffd0a0',90,110,.3,1);au.sfx('blink')}
@@ -97,7 +97,7 @@ function xuTaken(){const X=xuS();if(!X)return 1;const u=guOn(),as=asOn();let m=1
   if(u.names)m*=1-.03*Math.min(10,Math.floor(X.nm/10));
   if(u.weight)m*=1+.01*X.wt;
   if(u.wyrm)m*=1-.05*X.wy;
-  if(as.iron)m*=1-.03*Math.min(5,xuNear(220));
+  if(as.iron)m*=1-.05*Math.min(5,xuNear(220));
   return Math.max(.45,m)}
 /* the Hollow Heart's light shield soaks first */
 function xuShield(dmg){const X=xuS();if(!X)return dmg;X.hbT=4;if(!(X.hb>0))return dmg;const a=Math.min(X.hb,dmg);X.hb-=a;fxT(B.p.x,B.p.y-28,'circle_03','#e8e4ff',44,76,.25,.6,0);return dmg-a}
@@ -117,7 +117,7 @@ function xuOnHit(e,dmg){const X=xuS();if(!X||B._dot||B._gu)return;const u=guOn()
   if(on.nine&&++X.nine%9===0&&e.hp>0){xuHit(e,e.max*(e.boss?.003:.04),null,30);fxT(e.x,e.y-e.r*1.6,'star_09','#ff4f7b',50,120,.35,1,0);addNum(e.x,e.y-e.r*2-34,'IX','#ff4f7b',1)}
   if(on.scale&&!X.beam){X.sc++;if(X.sc>=20){X.sc=0;let big=null;for(const o of B.live)if(o.hp>0&&(!big||o.hp>big.hp))big=o;if(big){X.beam={x:big.x,y:big.y,t:.5};xuHit(big,atk()*15,-1.57,20);big.stun=Math.max(big.stun||0,big.boss?.4:1);fxT(big.x,big.y-200,'light_01','#ff9fc0',60,360,.5,1,0);B.flashS=Math.max(B.flashS||0,.15);B.flashC='#ff4f7b';B.shake=Math.max(B.shake,.5);au.sfx('bolt')}}}
   if(as.rivet&&++X.rv%6===0){const a=angTo(p,e);B._gu=1;try{for(const o of B.live.slice()){if(o===e||o.hp<=0)continue;const dx=o.x-e.x,dy=o.y-e.y,al=dx*Math.cos(a)+dy*Math.sin(a),pe=Math.abs(-dx*Math.sin(a)+dy*Math.cos(a));if(al>0&&al<420&&pe<o.r+22)hitEnemy(o,dmg*1.5,a,60,false)}}finally{B._gu=0}fxBolt(e.x,e.y-e.r,e.x+Math.cos(a)*420,e.y-e.r+Math.sin(a)*420,'#ffb35a',.2)}
-  if(as.linked){const o=nearest(e,160,e);if(o){fxBolt(e.x,e.y-e.r,o.x,o.y-o.r,'#c8c4bc',.15);xuHit(o,dmg*.25,null,10)}}}
+  if(as.linked){const o=nearest(e,180,e);if(o){fxBolt(e.x,e.y-e.r,o.x,o.y-o.r,'#c8c4bc',.15);xuHit(o,dmg*.4,null,10);rlC('linked')}}}
 function xuOnKill(e){const X=xuS();if(!X)return;const u=guOn(),as=asOn(),on=rlOn(),p=B.p,heal=f=>{if(p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*f)};umOnKill(e);
   if(u.ledger&&++X.led>=12){X.led=0;X.ledT=8;addNum(p.x,p.y-90,'+25% damage','#c9a25a',1);ring(p.x,p.y-30,'#c9a25a',100);au.sfx('rankup')}
   if(u.names){X.nm++;if(X.nm%10===0&&X.nm<=100)addNum(p.x,p.y-90,(X.nm/10)+' of 10','#e8d2a0',1)}
@@ -164,7 +164,7 @@ function xuTick(dt){const X=xuS();if(!X||B.ended)return;const u=guOn(),as=asOn()
   for(let i=X.fx.length-1;i>=0;i--){const f=X.fx[i];const t0=f.t;f.t+=dt;if(t0<f.l&&f.t>=f.l){xuBurst(f.x,f.y,120,atk()*3,'#ffb35a',.8,200);fxS('boom',f.x,f.y-20,{l:.45,sc:1.2,f0:3,a:.7});B.shake=Math.max(B.shake,.3);au.sfx('explode')}if(f.t>f.l+.3)X.fx.splice(i,1)}
   for(let i=X.pools.length-1;i>=0;i--){const q=X.pools[i];q.t+=dt;if(q.t>=q.l){X.pools.splice(i,1);continue}if(Math.hypot(p.x-q.x,(p.y-q.y)*1.4)<q.r&&p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*.02*dt)}
   if(as.brim){X.brimT+=dt;if(X.brimT>=4&&X.brim<=0){X.brim=5;X.brimT=-99;ring(p.x,p.y-30,'#ffa63a',60)}}
-  if(as.undert&&(X.und-=dt)<=0){X.und=7;for(const e of B.live)if(e.hp>0&&!e.boss&&dist(e,p)<320){const a=angTo(e,p),d=dist(e,p);e.x+=Math.cos(a)*(d-60)*.6;e.y+=Math.sin(a)*(d-60)*.6;e.slw=Math.max(e.slw||0,2)}fxS('vort',p.x,p.y,{l:.9,sc:1.4,sy:.6,vr:-5,f0:2,a:.45});au.sfx('tele')}
+  if(as.undert&&(X.und-=dt)<=0){X.und=5;const pl=[];for(const e of B.live)if(e.hp>0&&!e.boss&&dist(e,p)<340){const a=angTo(e,p),d=dist(e,p);e.x+=Math.cos(a)*(d-60)*.6;e.y+=Math.sin(a)*(d-60)*.6;e.slw=Math.max(e.slw||0,2);pl.push(e)}if(pl.length){rlC('undert');setTimeout(()=>{if(!B||B.ended)return;B._gu=1;try{for(const e of pl)if(e.hp>0)hitEnemy(e,rlDps()*1.2,angTo(p,e),40,false)}finally{B._gu=0}fxS('boom',p.x,p.y-10,{l:.4,sc:1.1,f0:3,a:.5})},450)}fxS('vort',p.x,p.y,{l:.9,sc:1.4,sy:.6,vr:-5,f0:2,a:.45});au.sfx('tele')}
   if(as.orbit){X.orb+=dt;if((X.obT=(X.obT||0)+dt)>=.25){X.obT=0;for(let k=0;k<2;k++){const a=X.orb*3+k*Math.PI,ox=p.x+Math.cos(a)*90,oy=p.y-26+Math.sin(a)*55;for(const e of B.live)if(e.hp>0&&Math.hypot(e.x-ox,e.y-e.r-oy)<e.r+24){xuHit(e,atk()*.4,null,10);break}}}}
   // shadow echoes (What She Took)
   for(let i=X.echo.length-1;i>=0;i--){const q=X.echo[i];q.t-=dt;if(q.t<=0){X.echo.splice(i,1);if(q.e.hp>0){xuHit(q.e,q.d,null,10);fxT(q.e.x,q.e.y-q.e.r,'scratch_01','#6a5a8a',60,70,.25,.8)}}}

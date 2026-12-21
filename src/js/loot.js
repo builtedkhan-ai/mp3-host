@@ -13,7 +13,7 @@
     { id: 'rare', name: 'Rare', col: '#5aa8ff', mul: 1.45, w: 130 },
     { id: 'epic', name: 'Epic', col: '#b67aff', mul: 1.75, w: 42 },
     { id: 'legendary', name: 'Legendary', col: '#ffa63a', mul: 2.15, w: 11 },
-    { id: 'mythical', name: 'Mythical', col: '#ff4f7b', mul: 2.7, w: 1 },
+    { id: 'mythical', name: 'Mythical', col: '#ff4f7b', mul: 2.7, w: 1.5 },
     // above Mythical. Weight 0: never from normal rolls, only from its own roll in drops() (bosses and elites, item level 20+)
     { id: 'unmeasured', name: 'Unmeasured', col: '#9ef3ff', mul: 3.3, w: 0 }
   ];
@@ -60,13 +60,13 @@
   var slotOf = function (eqSlot) { return eqSlot === 'ring1' || eqSlot === 'ring2' ? 'ring' : eqSlot; };
   // Mythical items carry one special ability (ARPG-style procs). Effects live in the engine.
   var ABIL = {
-    chain: { n: 'Arc', d: '15% of hits leap to 2 more enemies for half damage.' },
+    chain: { n: 'Arc', d: '30% of hits leap to 2 more enemies for half damage.' },
     nova: { n: 'Burst', d: 'Kills have a 30% chance to explode, hitting everything nearby.' },
     phoenix: { n: 'Second Wind', d: 'Once per fight, instead of falling you stand back up with half your health.' },
     ward: { n: 'Last Ward', d: 'Dropping below 30% health makes you untouchable for 3 seconds. Every 20 seconds.' },
-    thorns: { n: 'Barbs', d: 'Enemies that hit you take 80% of the damage back.' },
-    execute: { n: 'Finisher', d: 'Hits on enemies under 20% health deal triple damage.' },
-    frenzy: { n: 'Momentum', d: 'Each kill gives +6% damage for 4 seconds. Stacks 10 times.' },
+    thorns: { n: 'Barbs', d: 'When you get hit, the closest enemy takes 150% of that damage back.' },
+    execute: { n: 'Finisher', d: 'Hits on enemies under 25% health deal triple damage.' },
+    frenzy: { n: 'Momentum', d: 'Each kill gives +8% damage for 4 seconds. Stacks 10 times.' },
     vamp: { n: 'Harvest', d: 'Each kill heals 4% of your max health.' },
     midas: { n: 'Golden Touch', d: 'Kills drop 50% more coin and caches twice as often.' },
     still: { n: 'Stillness', d: 'Critical hits have a 15% chance to slow time for a moment.' }
@@ -99,11 +99,11 @@
     fifth: { n: 'Aspect of the Fifth Count', d: 'Every 5th cast adds a heavy bolt that bursts on hit.' },
     bounce: { n: 'Ricochet Aspect', d: 'Your bolts bounce to 2 more enemies.' },
     twin: { n: 'Twin-Cast Aspect', d: 'Each cast has a 25% chance to fire again at once.' },
-    tally: { n: 'Aspect of Tally Marks', d: 'Each hit makes that enemy take 3% more damage, up to 30%.' },
-    last: { n: 'Last Light Aspect', d: 'You deal 35% more damage while under half health.' },
+    tally: { n: 'Aspect of Tally Marks', d: 'Each hit makes that enemy take 5% more damage, up to 50%.' },
+    last: { n: 'Last Light Aspect', d: 'You deal 60% more damage while under half health.' },
     echo: { n: 'Echo Aspect', d: 'Using a skill releases a ring of 8 bolts around you.' },
     ward: { n: 'Lamp-Ward Aspect', d: 'Every 8 seconds, a ward blocks the next hit.' },
-    quick: { n: 'Aspect of Quickening', d: 'Kills make you cast 6% faster for 3 seconds. Stacks 5 times.' },
+    quick: { n: 'Aspect of Quickening', d: 'Kills make you cast 10% faster for 3 seconds. Stacks 5 times.' },
     ember: { n: 'Aspect of Embers', d: 'Your hits set enemies on fire. When a burning enemy dies, the fire jumps to everyone near it.' },
     frost: { n: 'Frost-Glass Aspect', d: 'Your hits chill and slow enemies. The fifth chill freezes them solid, and frozen enemies take double damage.' },
     venom: { n: 'Aspect of Canal Rot', d: 'Your hits stack poison, up to 10. Poisoned enemies burst into a rot cloud when they die.' },
@@ -116,15 +116,24 @@
     storm: { n: 'Storm-Step Aspect', d: 'Moving builds charge. When it is full, your next hit sets off a ring of lightning around you.' },
     cull: { n: 'Aspect of the Last Count', d: 'Normal enemies under 15% health die at once. Each one you finish this way heals you a little.' },
     orbit: { n: 'Aspect of the Wall Lamps', d: 'Two small lamps circle you. Enemies they touch take 40% of your attack.' },
-    giver: { n: 'Aspect of the Giving Table', d: 'Kills heal 1% of your max health. While you are at full health, you deal 8% more damage.' },
-    mote: { n: 'One Mote Aspect', d: 'Your first hit on each enemy deals 80% more damage.' },
-    heavy: { n: 'Aspect of the Heavy Hand', d: 'Hits on stunned or frozen enemies deal 25% more damage.' },
-    brim: { n: 'Brimming Aspect', d: 'Go 4 seconds without using a skill and your next 5 hits deal 60% more damage.' },
+    giver: { n: 'Aspect of the Giving Table', d: 'Kills heal 1% of your max health. While you are at full health, you deal 25% more damage.' },
+    mote: { n: 'One Mote Aspect', d: 'Your first hit on each enemy deals 150% more damage.' },
+    heavy: { n: 'Aspect of the Heavy Hand', d: 'Hits on stunned or frozen enemies deal 60% more damage.' },
+    brim: { n: 'Brimming Aspect', d: 'Go 4 seconds without using a skill and your next 5 hits deal double damage.' },
     rivet: { n: 'Rivet Aspect', d: 'Every 6th hit fires a hot rivet straight through the enemy, hitting everything behind it for 150%.' },
-    linked: { n: 'Aspect of Linked Iron', d: 'Each hit also strikes the closest other enemy for 25% of the damage.' },
-    crowd: { n: 'Aspect of the Asked', d: 'You deal 4% more damage for each enemy near you, up to 32%.' },
-    undert: { n: 'Undertow Aspect', d: 'Every 7 seconds, the water pulls every enemy near you closer and slows them.' },
-    iron: { n: 'Iron Row Aspect', d: 'You take 3% less damage for each enemy near you, up to 15%.' }
+    linked: { n: 'Aspect of Linked Iron', d: 'Each hit also strikes the closest other enemy for 40% of the damage.' },
+    crowd: { n: 'Aspect of the Asked', d: 'You deal 6% more damage for each enemy near you, up to 48%.' },
+    undert: { n: 'Undertow Aspect', d: 'Every 5 seconds, the water pulls every enemy near you closer, slows them, then crashes down on them.' },
+    iron: { n: 'Iron Row Aspect', d: 'You take 5% less damage for each enemy near you, up to 25%.' },
+    // Dec 21, 2026: eight more (powers in engine/17h-gear.js)
+    wire: { n: 'Aspect of the Live Wire', d: 'Your hits build static. At 8, the enemy discharges, hitting and stunning everything near it.' },
+    cut: { n: 'Aspect of the Open Cut', d: 'Critical hits make the enemy bleed for 120% of the hit over 3 seconds.' },
+    quake: { n: 'Aftershock Aspect', d: 'Kills shake the ground. Enemies near the fallen take 30% of its max health.' },
+    bulwark: { n: 'Bulwark Aspect', d: 'Using a skill gives you a barrier worth 12% of your max health for 4 seconds. Every 6 seconds.' },
+    hunt: { n: 'Aspect of the Marked Hunt', d: 'The toughest enemy near you is marked and takes 40% more damage from you. When it dies, you heal 5%.' },
+    step: { n: 'Seam-Step Aspect', d: 'When you get hit, you step away through a seam. The spot you left bursts. Every 4 seconds.' },
+    nest: { n: 'Aspect of the Wasp Nest', d: 'Each skill lets out 4 wasps that hunt enemies and sting them.' },
+    pit: { n: 'Aspect of the Pit', d: 'You deal 40% more damage to enemies right next to you.' }
   };
   var TXT = { great: 'great roll', dust: 'Seam dust', locked: 'fixed' };
   /*ASP_END*/
@@ -197,7 +206,18 @@
     ["Ama's Pill Counter", 'amulet', 'regen', 'She counts pills for a living. Now it counts for you.'],
     ["Wex's Rumour Sheet, Page One", 'amulet', 'xp', 'Page two is mostly made up. Page one is gold.'],
     ["Corin's Spare Whistle", 'amulet', 'armor', 'He wrote it up exactly as he saw it.'],
-    ['Heart of the Undertow', 'amulet', 'leech', 'Two parts in ten, at the root of the basin.']
+    ['Heart of the Undertow', 'amulet', 'leech', 'Two parts in ten, at the root of the basin.'],
+    // Dec 21, 2026: ten more (added at the end, so old saves keep their uniques)
+    ["Thorne's Storm Rod", 'focus', 'crd', 'First on the board. It still hums like it.'],
+    ['Collegium Exam Pen', 'focus', 'cdr', 'Writes answers before you know them.'],
+    ["Coyle's Drill Gloves", 'gloves', 'atkf', 'Up. Again. Up. Again.'],
+    ['Culvert Nine Mitts', 'gloves', 'eli', 'Double pay. Nobody said why.'],
+    ["Kestrel's Night Coat", 'coat', 'hpf', 'She holds the net. This is what she wears to do it.'],
+    ['Sewer Partner Apron', 'coat', 'regen', 'Seventy for him, thirty for you. The apron is free.'],
+    ['Lantern Row Cowl', 'hood', 'luck', 'Every lamp on the row was lit under this hood once.'],
+    ['Wet Ladder Boots', 'boots', 'mvs', 'Every rung. Every night. Still no rust.'],
+    ['Rent Ring', 'ring', 'gold', 'Paid on time, every Friday, until it wasn\'t.'],
+    ['Pit Token', 'amulet', 'crd', 'One fight, one coin. This one is from the night nobody walked out.']
   ];
   // Knack uniques: each one changes how a fight plays. [slot, fixed big bonus, what it does, lore, drop weight]
   var KU = {
@@ -259,6 +279,16 @@
     scale: { n: 'The Empty Scale', s: 'gloves', d: 'Each hit pours light into the scale. At 20 hits it tips: a beam crushes the toughest enemy for 15x your attack.', l: 'It weighed everything and held nothing.' }
   };
   for (var r3 in RELIC3) { RELIC3[r3].lv = 21; RELIC[r3] = RELIC3[r3]; }
+  // Dec 21, 2026: six more Mythicals, each one a new way to fight (powers in engine/17h-gear.js). From item level 8.
+  var RELIC4 = {
+    shade: { n: 'The Second Ledger', s: 'hood', d: 'Each kill raises a shade of the fallen for 6 seconds, up to 3. Shades hunt the nearest enemy and hit it twice a second.', l: 'Every name in it was crossed out once. They came back for the second count.' },
+    debt: { n: "Debtor's Chain", s: 'amulet', d: 'When a hit kills, half of that hit jumps to the nearest enemy. It can jump 3 times.', l: 'Nothing owed is ever really paid.' },
+    lowtide: { n: 'Low Tide Waders', s: 'boots', d: 'Stand still for a second and a tide pool spreads under you. In it you take 30% less damage, and enemies in it are slowed and hurt.', l: 'Made for standing in one place while the water decides.' },
+    match: { n: 'The Last Match', s: 'gloves', d: 'Every 4th skill draws a line of fire from you to the farthest enemy. It burns for 4 seconds.', l: 'Somebody always keeps the last one. For later.' },
+    hollow: { n: 'Hourglass Heels', s: 'boots', d: 'When you drop under 35% health, time slows almost to a stop for 3 seconds. Every 25 seconds.', l: 'The sand runs up. Nobody has asked why.' },
+    coin: { n: "The Ferryman's Coin", s: 'ring', d: 'Kills have a 25% chance to flick a coin that bounces between up to 6 enemies, hitting each one hard.', l: 'He always takes his fare. Sometimes he gives change.' }
+  };
+  for (var r4 in RELIC4) { RELIC4[r4].lv = 8; RELIC[r4] = RELIC4[r4]; }
   RLK = Object.keys(RELIC);
   // Sets (4 pieces each). Wear 2 for the stat bonus, 4 for the power. They drop from the bosses of their acts.
   var SETCOL = '#3fd48a';

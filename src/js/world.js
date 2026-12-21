@@ -157,13 +157,17 @@ const BEAST={
   ogre:['Ogre','Huge. Angry. Takes forever to go down.'],
   drake:['Drake','A small dragon. Still a dragon. Watch the fire.'],
   imp:['Gutter imp','Comes in a pack. Circles you, then darts in from the side.'],
-  sapper:['Sapper','Runs at you with a lit fuse. Kill it near its friends.'],
+  sapper:['Sapper','Crawls at you with a barrel on its back and a lit fuse. Kill it near its friends.'],
   volley:['Hob archer','Shoots up, not at you. Move off the glowing rings.'],
-  warden:['Warden','Shield up, always facing you. Get round it, or hit it until the guard breaks.'],
-  cutpurse:['Cutpurse','Almost invisible. Gets behind you and stabs. Hit it first and it shows.'],
+  warden:['Warden','Armour plates up front, always facing you. Get round it, or hit it until the guard breaks.'],
+  cutpurse:['Cutpurse','A rat in a yellow coat. Almost invisible. Gets behind you and strikes. Hit it first and it shows.'],
   chanter:['Chanter','Heals and shields the others. Kill it first.'],
   cart:['Rail cart','Lines up and rams the whole room. Step out of the line. Hit it while it is dazed.'],
-  brute:['Brute','Three big swings in a row. Nothing pushes it back.']};
+  brute:['Brute','Three big swings of that iron arm in a row. Nothing pushes it back.'],
+  mauler:['Mauler','Lunges and bites, then hangs on. Hit it hard to shake it off.'],
+  leaper:['Leaper','Jumps high and lands where you were standing. Move off the ring.'],
+  maw:['Maw','Floats out of reach and spits a line of acid that stays on the floor. Pops into acid when it dies.'],
+  deserter:['Deserter','Aims first: a thin red line. Then a burst of shots down it. Step sideways.']};
 const MARKS=[10,50,200],MARK_GOLD=[40,150,500];
 const PEOPLE=[['maren',0,'Ren\'s mom. Runs a laundry on Canal Street. Says the cough is nothing.'],['pia',0,'Twelve. Has an opinion on everything, and is usually right.'],['odile',0,'The landlady. Pins jobs by the door. Raises the rent when she has to.'],
   ['bran',1,'Ren\'s sewer partner. Papers say C. Skin like stone. Eats raw onions.'],['wex',2,'Fourteen. Sells rumors and other stuff. Knows where nobody asks for papers.'],['ama',2,'A healer with a medicine cart. Papers say B. Needs a bodyguard.'],

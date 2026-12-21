@@ -11,17 +11,20 @@
       Old saves start from the old ADX number (P.adp.r) so a strong save is not a walkover on its first fight after this update.
       Ubers keep their own tuning. The balance bot resets P.adp per fight, so its Brutal numbers start from 1.
    2. NEW ENEMIES (eight types, each a different job) and NEW MOVES for the old ones as the story goes on.
+      Later (same day, Z: "Get new enemy sprites and add more"): four more kinds (mauler, leaper, maw, deserter), twelve in all.
       Art is all downloaded, nothing drawn: Flare (flarerpg.org) monster art no boss uses (imp = goblin, volley = hobgoblin archer,
-      cart = goblin minecart; baked by tools/cast-bodies/bake_enemies.py) and Flare avatar gear (warden, chanter, cutpurse,
-      sapper, brute; outfits.json, bake.py). Credits in Settings > Credits.
-      Part One fights (not Part Two, not escorts) get one squad of an unlocked new type per wave, rotating so the next fight differs.
+      cart = goblin minecart; tools/cast-bodies/bake_enemies.py) and old-school FPS monster sheets by Nmn on opengameart.org, CC0
+      (warden, chanter, cutpurse, sapper, brute, mauler, leaper, maw, deserter; tools/cast-bodies/bake_fps.py + fps_enemies.json).
+      Credits in Settings > Credits.
+      Fights in both parts (not escorts, bosses, depths or ubers) get one squad of an unlocked new type per wave,
+      rotating so the next fight differs; the kinds unlock across Part One, and all twelve show up in Part Two.
    3. GEAR POWERS YOU CAN SEE: a short name pops over Ren when an aspect or relic fires, and the result screen lists what your gear did.
       (The bigger numbers for the powers themselves are in parts 04/06/11, spells.js and loot.js.) */
 const CZ={tt:[1.7,2.1,2.5],bt:[40,46,52],kMax:16,kbMax:22,kdMax:[2.2,3,4],hitCap:[.4,.45,1],
   /* unlock by old chapter number (LGC), squad size */
-  NEW:[['imp',2,[4,6]],['sapper',4,[2,3]],['volley',7,[2,2]],['warden',10,[2,2]],['cutpurse',13,[2,3]],['chanter',16,[1,1]],['cart',19,[1,1]],['brute',22,[1,1]]]};
+  NEW:[['imp',2,[4,6]],['sapper',4,[2,3]],['volley',7,[2,2]],['warden',10,[2,2]],['cutpurse',13,[2,3]],['chanter',16,[1,1]],['cart',19,[1,1]],['brute',22,[1,1]],['mauler',25,[2,2]],['leaper',28,[2,3]],['maw',31,[2,2]],['deserter',34,[2,2]]]};
 const CZX={up:'They sized you up',upD:'You hit too hard for these. Tougher ones come now.',broke:'Guard broken',blk:'Blocked',gear:'Gear powers',
-  fuse:'Fuse lit',heal:'Mended'};
+  fuse:'Fuse lit',heal:'Mended',latch:'Latched on',shake:'Shaken off'};
 Object.assign(EN,{
  /* swarmer: comes in packs, circles you and darts in from the sides */
  imp:{hp:20,dmg:7,spd:170,r:12,xp:5,gold:1,ai:'czSwarm',s:.9},
@@ -38,9 +41,17 @@ Object.assign(EN,{
  /* charger: lines up and rams across the whole field. Dazed if it misses */
  cart:{hp:130,dmg:26,spd:70,r:22,xp:24,gold:4,ai:'czRam',s:1.15},
  /* heavy: three-swing combo, can't be pushed back, angrier when hurt */
- brute:{hp:240,dmg:24,spd:72,r:22,xp:32,gold:5,ai:'czCleave',s:1.15}
+ brute:{hp:240,dmg:24,spd:72,r:22,xp:32,gold:5,ai:'czCleave',s:1.15},
+ /* biter: lunges, and if the bite lands it hangs on (you slow down and bleed). Hit it hard to shake it off */
+ mauler:{hp:110,dmg:14,spd:120,r:19,xp:20,gold:3,ai:'czMaul',s:1.05},
+ /* leaper: jumps into the air and lands where you stood. Move off the ring. It springs away when hurt */
+ leaper:{hp:70,dmg:20,spd:110,r:16,xp:16,gold:3,ai:'czLeap',s:1},
+ /* spitter: floats at range and spits a line of acid that stays on the floor; bursts into acid when it dies */
+ maw:{hp:66,dmg:12,spd:90,r:17,xp:18,gold:3,ai:'czSpit',s:1},
+ /* gunner: aims (thin red line), then a burst along it. Rolls away if you get close */
+ deserter:{hp:80,dmg:9,spd:95,r:16,xp:18,gold:4,ai:'czBurst',s:1}
 });
-const CZT={imp:1,sapper:1,volley:1,warden:1,cutpurse:1,chanter:1,cart:1,brute:1};
+const CZT={imp:1,sapper:1,volley:1,warden:1,cutpurse:1,chanter:1,cart:1,brute:1,mauler:1,leaper:1,maw:1,deserter:1};
 function czC(){return chal().c}
 function czOn(){return !!(B&&B.cz&&B.ad&&!(B.q&&B.q.uber))}
 function czSeed(){const a=P.adp=P.adp||{r:1,n:0};if(!(a.k>=1)){const s=(a.r||1)>=1.6?1+((a.r||1)-1)*1.6:1;a.k=s;a.kb=s;a.kd=1+(s-1)*.25}if(!(a.kb>=1))a.kb=a.k;if(!(a.kd>=1))a.kd=1;return a}
@@ -49,21 +60,22 @@ function czPool(){const lg=LGC(P.ch|0);return CZ.NEW.filter(n=>lg>=n[1])}
 /* ---- fight start ---- */
 startBattle=(function(o){return function(q,onEnd,opt){const r=o(q,onEnd,opt);
   try{if(B&&B.q===q&&B.ad&&!q.uber){const a=czSeed();B.cz={k:a.k,kb:a.kb,kd:a.kd,k0:a.k,tt:[],win:[],chk:0,lv:1,dlv:1,minHp:1,lost:0,dchk:0,bossAt:0,bossT:0,sq:0,pc:{}};
-    if(czPart1()&&!q.protect)for(const n of czPool())cbFor({type:n[0],d:EN[n[0]]})}}catch(e){console.warn('cz',e)}return r}})(startBattle);
+    if(!q.protect)for(const n of czPool())cbFor({type:n[0],d:EN[n[0]]})}}catch(e){console.warn('cz',e)}return r}})(startBattle);
 /* ---- every normal monster: power match + new moves for the old kinds ---- */
 spawn=(function(o){return function(type,tier,x,y,delay,el){const e=o(type,tier,x,y,delay,el);
   if(e&&!e.boss&&czOn()&&!e.czk){const Z=B.cz;e.czk=1;e.hp*=Z.k;e.max=e.hp;e.dmg=Math.min(e.dmg*Z.kd,B.p.max*.3);e.gold*=1+.3*Math.log2(Math.max(1,Z.k));e.vt=czVetLv(e)}
   return e}})(spawn);
 spawnBoss=(function(o){return function(id){const r=o(id);try{const b=B&&B.boss;if(b&&czOn()&&!b.czk){b.czk=1;b.hp*=B.cz.kb;b.max=b.hp;b.dmg=Math.min(b.dmg*(1+(B.cz.kd-1)*.7),B.p.max*.5);B.cz.bossAt=B.t}}catch(e){console.warn('cz',e)}return r}})(spawnBoss);
 /* ---- squads of new kinds, one per wave in Part One ---- */
-function czSquad(){const Z=B.cz;if(!Z||!czPart1()||B.prot||B.q.protect||B.q.boss||B.q.depth||B.q.uber)return;
+function czSquad(){const Z=B.cz;if(!Z||B.prot||B.q.protect||B.q.boss||B.q.depth||B.q.uber)return;
   const pool=czPool();if(!pool.length)return;if(B.cont&&(Z.sq>=6||Math.random()<.35))return;
   P.cz=P.cz||{i:0};const n=pool[(P.cz.i++)%pool.length];const [lo,hi]=n[2],cnt=lo+Math.floor(Math.random()*(hi-lo+1));Z.sq++;
   let dl=.5;for(let i=0;i<cnt;i++){spawnAtEdge(n[0],B.q.tier||1,dl,false);dl+=.12}}
 spawnGroup=(function(o){return function(w){const r=o(w);try{if(czOn())czSquad()}catch(e){console.warn('cz',e)}return r}})(spawnGroup);
 /* ---- time to kill, boss time, damage taken ---- */
 kill=(function(o){return function(e){const Z=B&&B.cz;if(Z&&e&&!e.czd){e.czd=1;if(e.boss){if(!Z.bossT&&Z.bossAt)Z.bossT=B.t-Z.bossAt}else if(e.born!=null&&!e.elite&&!e.czm){const t=Math.max(0,B.t-e.born);Z.tt.push(t);Z.win.push(t)}
-    if(e.type==='sapper'&&!e.czb)czBoom(e,.35);if(e.type==='slime'&&e.vt>=1&&!e.czm&&!B.ended)czSplit(e)}
+    if(e.type==='sapper'&&!e.czb)czBoom(e,.35);if(e.type==='maw'&&!B.ended)tele({k:'circle',x:e.x,y:e.y,r:70,max:.4,col:'#9adf4a',pool:{r:70,l:3.5,dmg:e.dmg*.35,col:'#8acf3a',k:'pois'}});
+    if(e.type==='mauler'&&e.lat>0)czUnlatch(e);if(e.type==='slime'&&e.vt>=1&&!e.czm&&!B.ended)czSplit(e)}
   return o(e)}})(kill);
 hurt=(function(o){return function(){const Z=B&&B.cz,h0=B&&B.p?B.p.hp:0,a=[].slice.call(arguments);if(Z&&a[0]>0&&B.p.max){const cap=CZ.hitCap[czC()];if(cap<1)a[0]=Math.min(a[0],B.p.max*cap)}const r=o.apply(this,a);if(Z&&B.p)Z.lost+=Math.max(0,h0-B.p.hp);return r}})(hurt);
 function czTick(){const Z=B&&B.cz;if(!Z||B.ended||!czOn())return;const p=B.p;if(p.max)Z.minHp=Math.min(Z.minHp,p.hp/p.max);const T=CZ.tt[czC()];
@@ -84,6 +96,7 @@ function czEnd(won,lostOk){const Z=B&&B.cz;if(!Z||Z.done||!czOn())return;Z.done=
   for(const k of ['k','kb','kd'])a[k]=Math.round(a[k]*100)/100}
 adUpdate=(function(o){return function(won,lostOk){const r=o(won,lostOk);try{czEnd(won,lostOk);if(r&&P.adp)r.r=Math.round(r.r*(P.adp.k||1)*100)/100}catch(e){console.warn('cz',e)}return r}})(adUpdate);
 /* ---- the new kinds: hits ---- */
+function czDf(a,b){let d=(a-b)%6.283;if(d>3.1416)d-=6.283;if(d<-3.1416)d+=6.283;return d}
 function czAng(a,b){let d=(a-b)%6.283;if(d>3.1416)d-=6.283;if(d<-3.1416)d+=6.283;return Math.abs(d)}
 hitEnemy=(function(o){return function(e,dmg,a,kb,crit){if(!e||e.hp<=0||e.spawnT>0||e.boss||!CZT[e.type])return o(e,dmg,a,kb,crit);
   const t=e.type;let m=1;
@@ -92,10 +105,13 @@ hitEnemy=(function(o){return function(e,dmg,a,kb,crit){if(!e||e.hp<=0||e.spawnT>
       else if(B.t-(e.bkN||0)>.6){e.bkN=B.t;addNum(e.x,e.y-e.r*2.2-10,CZX.blk,'#9fe6ff');fxS('shield',e.x+Math.cos(e.sa||0)*e.r,e.y-e.r,{l:.25,sc:.45,a:.6})}}}
   if(t==='cutpurse'&&e.hid){m=.4;e.hid=0;e.alpha=1;e.st='rec';e.t=.5}
   if(t==='cart'&&e.st==='daze')m=1.6;
+  if(t==='leaper'&&e.st==='air')m=.5;
+  if(t==='mauler'&&e.lat>0){m=1.5;e.shk=(e.shk||0)+dmg;if(e.shk>e.max*.25)czUnlatch(e,a)}
   const vx=e.vx,vy=e.vy,r=o(e,dmg*m,a,kb,crit);if(t==='brute'||t==='warden'||t==='cart'){e.vx=vx;e.vy=vy}return r}})(hitEnemy);
 function czBoom(e,delay){e.czb=1;const R=115;tele({k:'circle',x:e.x,y:e.y,r:R,max:delay,dmg:e.dmg,col:'#ff8a3a',boom:1,ren:1});
   setTimeout(()=>{if(!B||B.ended)return;fxT(e.x,e.y-10,'fire_01','#ff7a2a',60,200,.5,.8);fxT(e.x,e.y-10,'smoke_04','#5a4a40',80,220,.7,.5);
     for(const o of B.live)if(o!==e&&!o.boss&&o.hp>0&&Math.hypot(o.x-e.x,o.y-e.y)<R+o.r){o.hp-=o.max*.35;o.flash=.15;addNum(o.x,o.y-o.r*2,Math.round(o.max*.35),'#ff9a5a');if(o.hp<=0)kill(o)}},delay*1000)}
+function czUnlatch(e,a){e.lat=0;e.shk=0;e.st='rec';e.t=1;if(e.hp>0){const k=a!=null?a:Math.atan2(e.y-B.p.y,e.x-B.p.x);e.vx=Math.cos(k)*420;e.vy=Math.sin(k)*420;addNum(e.x,e.y-e.r*2.4,CZX.shake,'#ffd27a')}}
 function czSplit(e){for(let i=0;i<2;i++){const m=spawnPlain('slime',e.tier,e.x+(i?26:-26),e.y+rnd(-10,10),.05);if(m){m.czm=1;m.hp=e.max*.3;m.max=m.hp;m.s*=.7;m.r*=.75;m.xp*=.3;m.gold*=.2;m.vt=0}}}
 /* ---- the new kinds: what they do ---- */
 Object.assign(LATEAI,{
@@ -138,6 +154,35 @@ Object.assign(LATEAI,{
   else if(e.st==='attack'){e.vx=Math.cos(e.la)*1250;e.vy=Math.sin(e.la)*1250;const wall=e.x<=45||e.x>=AW-45||e.y<=55||e.y>=AH-35;if(wall||e.t<=0){e.vx=0;e.vy=0;if(wall){B.shake=Math.max(B.shake,.25);au.sfx('slam');puff(e.x,e.y-10,'#c8a070',14)}e.st='daze';e.t=wall?1.6:.8}}
   else if(e.st==='daze'){e.vx*=.8;e.vy*=.8;if(e.t<=0){e.st='move';e.cd=rnd(1.6,2.4)}}
   else rest(e)},
+ czMaul(e,dt,p,dx,dy,d,ux,uy,toward){
+  if(e.lat>0){e.lat-=dt;e.x=p.x+Math.cos(e.la+3.1416)*24;e.y=p.y+Math.sin(e.la+3.1416)*24+1;e.vx=0;e.vy=0;if(p===B.p)B.slowT=Math.max(B.slowT,.25);
+   e.bt=(e.bt||0)-dt;if(e.bt<=0){e.bt=.45;hurtT(p,e.dmg*.4);puff(p.x,p.y-26,'#b0303a',5)}if(e.lat<=0||p.hp<=0)czUnlatch(e);return}
+  if(e.st==='move'){toward(e.spd);if(e.cd<=0&&d<230){e.st='wind';e.t=.5;e.la=Math.atan2(dy,dx);tele({k:'line',x:e.x,y:e.y,a:e.la,len:230,w:40,max:.5,vis:1,col:'#ff8a8a'});au.sfx('dash')}}
+  else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;if(e.t<=0){e.st='attack';e.t=.3;e.hitA=0;e.vx=Math.cos(e.la)*720;e.vy=Math.sin(e.la)*720}}
+  else if(e.st==='attack'){if(!e.hitA&&d<e.r+26){e.hitA=1;hurtT(p,e.dmg);e.lat=e.vt>=1?2.4:1.8;e.bt=.45;e.shk=0;e.la=Math.atan2(dy,dx);addNum(p.x,p.y-70,CZX.latch,'#ff8a8a')}if(e.t<=0&&!e.lat){e.st='rec';e.t=.6}}
+  else rest(e,rnd(2.2,3))},
+ czLeap(e,dt,p,dx,dy,d,ux,uy,toward,away){
+  if(!e.fled&&e.hp<e.max*.4&&e.st==='move'){e.fled=1;const a=Math.atan2(-dy,-dx)+rnd(-.6,.6);e.tx=clamp(e.x+Math.cos(a)*300,40,AW-40);e.ty=clamp(e.y+Math.sin(a)*300,60,AH-30);e.st='air';e.t=.6;e.vx=(e.tx-e.x)/.6;e.vy=(e.ty-e.y)/.6;e.nod=1;return}
+  if(e.st==='move'){if(d<150)away(e.spd);else if(d>380)toward(e.spd);else{e.vx*=.9;e.vy*=.9}
+   if(e.cd<=0&&d<520){e.st='wind';e.t=.4;e.tx=clamp(p.x+(p.vx||0)*.3,40,AW-40);e.ty=clamp(p.y+(p.vy||0)*.3,60,AH-30)}}
+  else if(e.st==='wind'){e.vx*=.6;e.vy*=.6;if(e.t<=0){const T=.85;e.st='air';e.t=T;e.nod=0;e.vx=(e.tx-e.x)/T;e.vy=(e.ty-e.y)/T;tele({k:'circle',x:e.tx,y:e.ty,r:74,max:T,dmg:e.dmg*1.3,col:'#ffa04a',boom:1});au.sfx('dash')}}
+  else if(e.st==='air'){e.alpha=.75;if(e.t<=0){e.alpha=1;e.vx=0;e.vy=0;e.st='rec';e.t=e.nod?.3:.7;if(!e.nod){B.shake=Math.max(B.shake,.12);puff(e.x,e.y-8,'#c8a070',10);if(e.vt>=1)for(let i=0;i<6;i++)shoot(e.x,e.y-10,i/6*6.283,240,e.dmg*.5,'#c8a070',{r:6,l:1.2})}}}
+  else rest(e,rnd(2.2,3))},
+ czSpit(e,dt,p,dx,dy,d,ux,uy,toward,away){if(e.fa==null)e.fa=Math.random()<.5?-1:1;
+  if(e.st==='move'){const a=Math.atan2(dy,dx);if(d<220)away(e.spd);else if(d>360)toward(e.spd);else{e.vx+=(Math.cos(a+1.5708*e.fa)*e.spd-e.vx)*Math.min(1,dt*2);e.vy+=(Math.sin(a+1.5708*e.fa)*e.spd-e.vy)*Math.min(1,dt*2)}
+   if(e.cd<=0&&d<480){e.st='cast';e.t=.55;e.la=a;tele({k:'line',x:e.x,y:e.y,a,len:Math.min(560,d+140),w:30,max:.55,vis:1,col:'#9adf4a'})}}
+  else if(e.st==='cast'){e.vx*=.8;e.vy*=.8;if(e.t<=0){const n=e.vt>=1?5:4,L=Math.min(560,d+140);for(let i=1;i<=n;i++){const r=L*i/n,x=clamp(e.x+Math.cos(e.la)*r,40,AW-40),y=clamp(e.y+Math.sin(e.la)*r,60,AH-30);
+     tele({k:'circle',x,y,r:46,max:.3+i*.12,dmg:e.dmg,col:'#9adf4a',pool:{r:46,l:3.5,dmg:e.dmg*.3,col:'#8acf3a',k:'pois'}})}au.sfx('shoot');e.st='rec';e.t=.5;e.cd=rnd(3,3.8);e.fa*=-1}}
+  else rest(e,rnd(3,3.8))},
+ czBurst(e,dt,p,dx,dy,d,ux,uy,toward,away){
+  if(e.st==='move'){if(d<170&&e.rl<=0||d<170&&e.rl==null){const a=Math.atan2(dy,dx)+(Math.random()<.5?1.6:-1.6);e.vx=Math.cos(a)*520;e.vy=Math.sin(a)*520;e.rl=2.5;e.st='roll';e.t=.35;puff(e.x,e.y-8,'#8a8a7a',6);return}
+   if(d<300)away(e.spd);else if(d>440)toward(e.spd);else{e.vx*=.9;e.vy*=.9}e.rl=(e.rl||0)-dt;
+   if(e.cd<=0&&d<620){e.st='wind';e.t=.6;e.la=Math.atan2(dy,dx);tele({k:'line',x:e.x,y:e.y-20,a:e.la,len:640,w:10,max:.6,vis:1,col:'#ff5a5a'})}}
+  else if(e.st==='roll'){e.vx*=.92;e.vy*=.92;if(e.t<=0)e.st='move'}
+  else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;e.la+=clamp(czDf(Math.atan2(dy,dx),e.la),-.5*dt,.5*dt);if(e.t<=0){e.st='attack';e.t=.5;e.n=e.vt>=1?6:5;e.bt=0}}
+  else if(e.st==='attack'){e.vx=0;e.vy=0;e.bt-=dt;if(e.bt<=0&&e.n>0){e.n--;e.bt=.09;shoot(e.x+Math.cos(e.la)*18,e.y-22,e.la+rnd(-.05,.05),560,e.dmg,'#ffe08a',{r:5,l:1.4});au.sfx('shoot')}
+   if(e.t<=0){e.st='rec';e.t=.6}}
+  else rest(e,rnd(2.4,3.2))},
  czCleave(e,dt,p,dx,dy,d,ux,uy,toward){if(!e.enr&&e.hp<e.max*.5){e.enr=1;e.spd*=1.3}
   if(e.st==='move'){toward(e.spd);if(e.cd<=0&&d<170){e.k=0;e.st='wind';e.t=.6;e.la=Math.atan2(dy,dx);tele({k:'line',x:e.x,y:e.y,a:e.la,len:180,w:120,max:.6,dmg:e.dmg,col:'#ff6a4a'})}}
   else if(e.st==='wind'){e.vx*=.7;e.vy*=.7;if(e.t<=0){e.st='attack';e.t=.22;e.vx=Math.cos(e.la)*e.spd*2.2;e.vy=Math.sin(e.la)*e.spd*2.2;au.sfx('slam')}}
@@ -145,7 +190,7 @@ Object.assign(LATEAI,{
   else rest(e,rnd(1.8,2.4))}
 });
 /* ---- new moves for the old kinds, unlocked by the battle's tier (the story's danger level) ---- */
-function czVetLv(e){const t=B.q.tier||1;const need={slime:4,bat:5,wolf:3,goblin:3,archer:4,golem:7,knight:9,mage:8,spider:8,wraith:10,ogre:6,drake:12}[e.type];return need&&t>=need?(t>=need+8?2:1):0}
+function czVetLv(e){const t=B.q.tier||1;const need={slime:4,bat:5,wolf:3,goblin:3,archer:4,golem:7,knight:9,mage:8,spider:8,wraith:10,ogre:6,drake:12,mauler:16,leaper:16,maw:16,deserter:16}[e.type];return need&&t>=need?(t>=need+8?2:1):0}
 enemyAI=(function(o){return function(e,dt){o(e,dt);if(e.vt&&czOn())try{czVet(e,dt)}catch(err){console.warn('cz',err)}}})(enemyAI);
 function czVet(e,dt){const p=(e.tg&&e.tg.hp>0)?e.tg:B.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,t=e.type;e.vc=(e.vc==null?rnd(2,5):e.vc)-dt;
   if(t==='bat'){if(e.dv>0){e.dv-=dt;e.vx=Math.cos(e.la)*560;e.vy=Math.sin(e.la)*560;return}

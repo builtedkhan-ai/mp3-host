@@ -1,0 +1,13 @@
+{
+"_note": "Enemy types baked by bake_fps.py from old-school FPS sprite sheets. file: the sheet as published; sha: start of its sha256; stance/run/swing/cast: which rows of the sheet (0 = top) make each move; h: standing height on screen.",
+"_credit": "warden, chanter, cutpurse, sapper, brute, mauler, leaper, maw, deserter: FPS monster sprite sheets by Nmn (opengameart.org), CC0",
+"cutpurse": {"file":"ratman_paletted.png","sha":"28e8e5d3ef8e71f5","page":"monster-rat-man-for-fps-game-of-25-kind","h":70,"stance":[0],"run":[0,1,2,3],"swing":[4,5,5,4],"cast":[4,5]},
+"brute":    {"file":"harubus_sheet_palleted.png","sha":"120722ff81157bcb","page":"monster-for-3d-fps-based-on-sprites-harkubus","h":84,"stance":[0],"run":[0,1,2,3],"swing":[6,7,8,8],"cast":[4,5,6,7]},
+"sapper":   {"file":"wargrinsheet_a_palleted_0.png","sha":"0d1cc7032206394d","page":"monster-for-3d-fps-based-on-sprites-harkubus","h":62,"stance":[0],"run":[0,1,2,3],"swing":[7,8,9,10],"cast":[4,5,6]},
+"warden":   {"file":"enforcer_palette.png","sha":"df17dba3cdc48f6b","page":"human-guard-for-sprite-based-fps","h":76,"stance":[0],"run":[0,1,2,3],"swing":[4,5,6],"cast":[4,5,6]},
+"chanter":  {"file":"outleader_paletted.png","sha":"5c106c9fd02deaaf","page":"monster-mutant-leader-for-fps-game","h":78,"stance":[0],"run":[0,1,2,3],"swing":[4,5,4],"cast":[7,8,9,8]},
+"mauler":   {"file":"hindring_paletted.png","sha":"108c87be9e170af7","page":"monster-mutant-for-fps-game","h":72,"stance":[0],"run":[0,1,2,3],"swing":[4,5,5],"cast":[4,5]},
+"leaper":   {"file":"bmonkey_paletted.png","sha":"a53fe9d0b4c75b13","page":"monster-close-combat-mutant-for-fps-game-using-sprites","h":68,"stance":[0],"run":[0,1,2,3],"swing":[4,5,6],"cast":[4,5,6]},
+"maw":      {"file":"bug_fullsheet_palette_0.png","sha":"d26795253d044bee","page":"monster-for-3d-fps-based-on-sprites-harkubus","h":64,"stance":[0],"run":[0,1,2,3],"swing":[7,8,9],"cast":[4,5,6]},
+"deserter": {"file":"outcast_paletted.png","sha":"de0e852dcab483f3","page":"monster-mutant-grunt-for-fps-game","h":76,"stance":[0],"run":[0,1,2,3],"swing":[4,5,4],"cast":[4,5,4]}
+}

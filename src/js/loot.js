@@ -586,6 +586,17 @@
   }
   // Tide chest: pick a slot, get Epic or better for it
   var TIDE_COST = 20;
+  // test coffer (Z, Dec 21): one item with everything at its top. Every bonus line filled, best tier (T4), top roll,
+  // greater; Temper +10; Polish 12/12 with its three big boosts; late base at its best. Item level stays as given.
+  function maxItem(it) {
+    while (room(it) && addAff(it, true)) {}
+    for (var i = 0; i < it.af.length; i++) { var a = it.af[i], d = AFF[a[0]]; if (!d || d.int) continue; var c = affCount(a, it.lv); it.af[i] = [a[0], +(d.v * c * 1.2 * lvS(a[0], it.lv) * TM[4] * 1.5).toFixed(1), c, 4, 1]; }
+    it.t = 10; it.pol = 12; it.pb = [];
+    var idx = []; for (i = 0; i < it.af.length; i++) if (!AFF[it.af[i][0]].int) idx.push(i);
+    for (i = 0; i < 3 && idx.length; i++) it.pb.push(idx.splice(Math.floor(Math.random() * idx.length), 1)[0]);
+    if (it.im) it.im[1] = 1.1;
+    return it;
+  }
   function tideItem(slot, lv) {
     var r = pickW([0, 0, 0, 70, 27, 3]), types = Object.keys(TAB), it, tries = 0;
     do { it = makeItem(types[Math.floor(Math.random() * types.length)], null, r, lv); } while (it.s !== slot && ++tries < 60);
@@ -652,7 +663,7 @@
     return out;
   }
   function price(it) { return Math.round(sell(it) * 4); }
-  A.loot = { UM: UM, UMK: UMK, UMC: UMC, umText: umText, KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
+  A.loot = { UM: UM, UMK: UMK, UMC: UMC, umText: umText, KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, maxItem: maxItem, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
     SETS: SETS, SETK: SETK, SETCOL: SETCOL, LBASE: LBASE, imText: imText, BSIG: BSIG, bossSig: bossSig, makeItem: makeItem,
     col: function (it) { return it.st && SETS[it.st] ? SETCOL : it.ku || (it.q != null && !it.tr) ? UCOL : RAR[it.r].col; }, rname: function (it) { return it.st && SETS[it.st] ? 'Set' : it.ku || (it.q != null && !it.tr) ? 'Unique' : RAR[it.r].name; },
     RELIC: RELIC, RLK: RLK, ASP: ASP, ASK: ASK, TXT: TXT, affLines: affLines, affText: affText, rerollOpts: rerollOpts, enchantCost: enchantCost, salvage: salvage, imprintCost: imprintCost, asText: asText, migrate: migrate, ABIL: ABIL, abText: abText, lore: lore, UNIQ: UNIQ, PRE: PRE, BASE: BASE, SUFFIX: SUFFIX, SLOT: SLOT, EQS: EQS, slotOf: slotOf, BOX: BOX, boxValue: boxValue, openBox: openBox, shopStock: shopStock, price: price, RAR: RAR, AFF: AFF, TAB: TAB, drops: drops, bonus: bonus, stats: stats, statText: statText, name: name, sell: sell, temperCost: temperCost, matInfo: matInfo };

@@ -203,7 +203,7 @@ function hitEnemy(e,dmg,a,kb,crit){
    Mythical pink pillar, screen pulse and choir. "▲" when it beats what you wear. */
 /* ---- the big moments (cinema.js): Mythical / Unmeasured drops and the boss finisher ---- */
 const CX_SLOT={focus:'Focus',gloves:'Gloves',coat:'Coat',hood:'Hood',boots:'Boots',ring:'Ring',amulet:'Amulet'};
-function cxDrop(x){if(!cxOn()||ASC.cx.off)return false;try{const L=ASC.loot;ASC.cx.drop({r:x.r,name:L.name(x),col:L.col(x),icon:ASC.gi&&ASC.gi.p2d?ASC.gi.p2d(x):null,line:(CX_SLOT[x.s]||'Gear')+(x.lv?' · level '+x.lv:'')});return true}catch(err){console.warn('cx',err);return false}}
+function cxDrop(x){if(!cxOn()||ASC.cx.off)return false;try{const L=ASC.loot;ASC.cx.drop({r:x.r,name:L.name(x),col:L.col(x),icon:ASC.gi&&ASC.gi.pic?ASC.gi.pic(x):null,line:(CX_SLOT[x.s]||'Gear')+(x.lv?' · level '+x.lv:'')});return true}catch(err){console.warn('cx',err);return false}}
 function cxFinish(e){try{const k=camK(),sx=W/2+(e.x-B.cam.x)*k,sy=H/2+(e.y-(e.r||30)*.8-B.cam.y)*k;
   const s=document.createElement('canvas');s.width=cv.width;s.height=cv.height;s.getContext('2d').drawImage(cv,0,0);
   ASC.cx.finisher({snap:s,sx,sy,name:fillN(e.d&&e.d.name||'Boss'),title:e.d&&e.d.title?fillN(e.d.title):'',col:(e.d&&e.d.bul)||'#ff5a3a',id:e.type||(e.d&&e.d.name),slain:!(e.d&&e.d.lives),blood:DCOL[deathKind(e)]})}catch(err){console.warn('cx',err)}}

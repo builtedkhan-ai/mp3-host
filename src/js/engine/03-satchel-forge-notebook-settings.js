@@ -64,7 +64,7 @@ function openBag(){if(P&&P.newN){P.newN=0;bagDot()}const sc=$('shB').scrollTop,a
     b.querySelectorAll('[data-td]').forEach(x=>x.addEventListener('click',()=>{if((P.cm.pearl||0)<L.TIDE_COST)return;if(P.inv.length>=INV_MAX){toast('Your satchel is full.');return}
       P.cm.pearl-=L.TIDE_COST;tcPick=false;const it=L.tideItem(x.dataset.td,gearLv());P.inv.push(it);L.seen(P,it);gearDirty();save();refreshHub();
       const fin=()=>{bagSel=null;bagF=L.slotOf(it.s);openBag()},snd=it.r>=6?'dropU':it.r>=5?'dropM':it.r>=4?'dropL':'dropE';
-      if(cxOn()&&ASC.cx.chest&&!ASC.cx.off){try{ASC.cx.chest({r:it.r,name:L.name(it),rname:L.rname(it),col:L.col(it),icon:ASC.gi&&ASC.gi.p2d?ASC.gi.p2d(it):null,line:SLOTN[it.s]+' · level '+it.lv,done:fin});return}catch(err){console.warn('cx',err)}}
+      if(cxOn()&&ASC.cx.chest&&!ASC.cx.off){try{ASC.cx.chest({r:it.r,name:L.name(it),rname:L.rname(it),col:L.col(it),icon:ASC.gi&&ASC.gi.pic?ASC.gi.pic(it):null,line:SLOTN[it.s]+' · level '+it.lv,done:fin});return}catch(err){console.warn('cx',err)}}
       toast(L.rname(it)+': '+L.name(it));fin();au.sfx(snd)}));
     b.querySelectorAll('[data-sellc]').forEach(x=>x.addEventListener('click',()=>{const worn=new Set(Object.values(P.eq));let c=0;P.inv=P.inv.filter(it=>{if(it.r===0&&!worn.has(it.u)&&!it.lk){c+=L.sell(it);return false}return true});P.gold+=c;done()}));
     b.querySelectorAll('[data-ms]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.ms;if(P.mat[k]>0){P.mat[k]--;P.gold+=L.matInfo[k].price}done()}));

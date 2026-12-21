@@ -252,8 +252,8 @@ body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bint
 #pad,#potB,#nasB,#boss,#hud .top{transition:opacity .35s}
 /* gear icon tiles (game-icons.net). Rarity colour in --c, glow stronger as rarity goes up (D4-style item art) */
 .gt{--gs:46px;flex:none;width:var(--gs);height:var(--gs);border-radius:calc(var(--gs)*.18);position:relative;display:inline-grid;place-items:center;overflow:hidden;vertical-align:middle;background:radial-gradient(circle at 50% 38%,var(--c3) 0%,rgba(20,16,12,.95) 72%),#100d0a;border:1px solid var(--c6);box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),inset 0 -6px 12px rgba(0,0,0,.6)}
-.gt i{width:76%;height:76%;background:linear-gradient(180deg,#fff 0%,var(--c) 75%);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:drop-shadow(0 1px 1px #000)}
-.gt.r0 i{background:linear-gradient(180deg,#e9e5dc,#9a958c)}
+.gt i{width:86%;height:86%;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.9))}
+.gt.r0 i{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.9)) saturate(.8)}
 .gt.r3{box-shadow:inset 0 0 0 1px rgba(0,0,0,.7),inset 0 -6px 12px rgba(0,0,0,.6),0 0 8px -2px var(--c)}
 .gt.r4,.gt.r5{border-color:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 14px var(--c3),0 0 12px -2px var(--c);animation:gtPulse 2.4s ease-in-out infinite}
 .gt.r4::after,.gt.r5::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-70%);animation:gtShine 3.2s ease-in-out infinite;pointer-events:none}
@@ -273,7 +273,7 @@ body.bintro #pad,body.bintro #potB,body.bintro #nasB,body.bintro #boss,body.bint
 .gt.r6{border-color:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 16px var(--c3),0 0 16px 0 var(--c);animation:gtPulse 1.2s ease-in-out infinite}
 .gt.r6::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#9ef3ff,#c9b8ff,#ffd6fb,#fff3a8,#b8ffd9,#9ef3ff);animation:umSpin 2.6s linear infinite;z-index:0}
 .gt.r6::after{content:"";position:absolute;inset:2px;border-radius:inherit;background:radial-gradient(circle at 50% 38%,rgba(158,243,255,.35) 0%,rgba(14,12,20,.97) 72%);z-index:0}
-.gt.r6 i{position:relative;z-index:1;background:linear-gradient(180deg,#fff 0%,#c9f9ff 45%,#ffd6fb 100%)}
+.gt.r6 i{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.gt.r6::before,.umt,[style^="color:#9ef3ff"],[style*=";color:#9ef3ff"]{animation:none!important}}
 .card .msb{display:flex;flex-direction:column;gap:6px;flex:none}.card .msb .btn{padding-left:10px;padding-right:10px}
 /* short landscape phones: story choices used to float in the middle and cover both faces. While choosing, the

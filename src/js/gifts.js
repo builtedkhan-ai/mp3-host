@@ -111,7 +111,7 @@ function give(u,who){const P=E.P,w=WDg(),i=P.inv.findIndex(x=>x.u===u);if(i<0||!
 function tierOf(it){return it.r>=5?'my':it.r===4?'lg':it.r===3?'ep':'lo'}
 function pick(who,tier,list){const w=WDg(),k=who+'.'+tier,n=w.gv.k[k]|0;w.gv.k[k]=n+1;return list[n%list.length]}
 const fill=(s,it)=>{const n=itName(it);let t=E.fillN(String(s));if(/^the /i.test(n))t=t.split('the {item}').join(n);return t.split('{item}').join(n)};
-function panelsFor(who,it,tier,line){const R=RX[who]||RX._,bg=R.bg||'hub',icon=ASC.gi&&ASC.gi.p2d?ASC.gi.p2d(it):null,item={icon,col:itCol(it)};
+function panelsFor(who,it,tier,line){const R=RX[who]||RX._,bg=R.bg||'hub',icon=ASC.gi&&ASC.gi.pic?ASC.gi.pic(it):null,item={icon,col:itCol(it)};
   const mk=q=>{const p=Object.assign({bg,who},q);if(p.say)p.say=fill(p.say,it);if(p.cap)p.cap=fill(p.cap,it);
     if(p.who==='me'){p.side=p.side||'l';if(p.item){p.item=item;p.ix=.72;p.iy=.42}}
     else if(p.item){p.item=item;p.side=p.side||'r';p.ix=.27;p.iy=.58}

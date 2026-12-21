@@ -17,6 +17,7 @@ battle, the result box, any cutscene, act card or panel) and `log-FROM-TO.txt`.
 ## How it gets past things
 
 - Dialogue, choices, cards, battles (Ren is shielded while the battle screenshot is taken, then the fight is won with the debug hook), growth screens and cutscenes have their own handlers.
+- Puzzles and place searches (`src/js/puzzles.js`): `<html data-pz="kind">` is set; the bot screenshots it, calls `ASC.pz.solve(true)` (it solves itself with real moves), screenshots the reward card and calls `ASC.pz.carry()`. Logged as `PUZZLE`.
 - Cutscenes: `<html data-cx="kind">` is set while one plays; the bot screenshots it, lets it run and presses Space if it hangs.
 - **Watchdog:** if nothing on screen changes for 3 seconds, it looks at what is on top (cutscene, sheet, result box,
   card, or any visible Continue / OK / Skip / Close / Done button that is really on top) and taps it, then the screen

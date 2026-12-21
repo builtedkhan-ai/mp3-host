@@ -1,8 +1,8 @@
 // Offline helper: keeps the game on the phone so it runs with no internet.
 // The game page comes from the network when it answers within 4 seconds; otherwise the kept copy opens and the new
 // version downloads in the background for the next open. The kept copy is refreshed every time the page loads online.
-const V='measured-en-ed2a380b8b',FILES=["./fonts.css", "./manifest.webmanifest", "./app/icon-180.png", "./app/icon-192.png", "./app/icon-512.png", "../fonts/07c3c732a90e.woff2", "../fonts/1957dea77b23.woff2", "../fonts/4197af6fbbb4.woff2", "../fonts/4230ff7b3da0.woff2", "../fonts/61ebb3b0391d.woff2", "../fonts/6b2267579203.woff2", "../fonts/7a5693062055.woff2", "../fonts/7f529b00a20c.woff2", "../fonts/9eab880d018f.woff2", "../fonts/ac25a2ed8401.woff2", "../fonts/ced6a51bc8c2.woff2", "../fonts/d61f1d49a117.woff2", "../fonts/e05ecec046b8.woff2", "../fonts/eb4f37277612.woff2"];
-const TOTAL=16937434;
+const V='measured-en-47f93699fd',FILES=["./fonts.css", "./manifest.webmanifest", "./app/icon-180.png", "./app/icon-192.png", "./app/icon-512.png", "../fonts/07c3c732a90e.woff2", "../fonts/1957dea77b23.woff2", "../fonts/4197af6fbbb4.woff2", "../fonts/4230ff7b3da0.woff2", "../fonts/61ebb3b0391d.woff2", "../fonts/6b2267579203.woff2", "../fonts/7a5693062055.woff2", "../fonts/7f529b00a20c.woff2", "../fonts/9eab880d018f.woff2", "../fonts/ac25a2ed8401.woff2", "../fonts/ced6a51bc8c2.woff2", "../fonts/d61f1d49a117.woff2", "../fonts/e05ecec046b8.woff2", "../fonts/eb4f37277612.woff2"];
+const TOTAL=17043588;
 function tell(m){self.clients.matchAll({includeUncontrolled:true,type:'window'}).then(cs=>cs.forEach(c=>c.postMessage(m)))}
 // install is quick (small files only), so it cannot time out on a slow phone connection
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res.ok)return c.put(f,res)}).catch(()=>{})))).then(()=>self.skipWaiting()))});

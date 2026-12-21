@@ -173,7 +173,7 @@ function sceneBattle(cfg){
     if(!won&&lostOk&&cfg.id){P.flags['lost_'+cfg.id]=1}
     if(won&&cfg.id)P.flags['won_'+cfg.id]=1;
     SC=sc;if(story){P.cp={ch:sc.chap,pc:sc.pc+1,bg:sc.bg,L:sc.L,R:sc.R,music:sc.music}}save();
-    setMode('scene');au.music(sc.music);run();
+    setMode('scene');au.music(sc.music);if(won&&hk('pzPost',sc,cfg,()=>{if(SC===sc)run()}))return;run(); // pzPost: puzzles.js may show a place search
   },{retry:go,story:true});
   go();
 }

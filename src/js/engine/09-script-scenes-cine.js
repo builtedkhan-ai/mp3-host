@@ -66,7 +66,7 @@ function run(){
       case 'card':SC.skipping=false;skipRecap();SC.wait='card';$('cardT').textContent=fillN(s.t);show('card',true);au.sfx('ui');return;
       case 'gift':if(GIFT[s.k]){SC.skipping=false;skipRecap();p2Gift(s.k);return}continue;
       case 'choice':SC.skipping=false;skipRecap();SC.wait='choice';showChoice(s);return;
-      case 'battle':SC.skipping=false;skipRecap();sceneBattle(s.cfg);return;
+      case 'battle':{SC.skipping=false;skipRecap();const sc=SC,cfg=s.cfg;if(hk('pzPre',sc,cfg,()=>{if(SC===sc)sceneBattle(cfg)}))return;sceneBattle(cfg);return} // pzPre: puzzles.js may show a puzzle first
     }
   }
 }

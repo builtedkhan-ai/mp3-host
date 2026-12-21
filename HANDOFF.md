@@ -288,3 +288,13 @@ No plot here on purpose (Z: no spoilers). Writers' story bible: project file `me
 - Checks used: `tools/playtest/play.js` por + lan over every Part Two chapter; reuse check against Part One (8-word runs); words 1,350-1,700 per chapter.
 - Part Three: school life is meant to be a big strand (Z, Dec 16). Part Two ends with Ren's school place open.
 
+
+## 17. Puzzles, place searches and quiet work (Dec 21)
+
+Z asked for things to do that are not fights ("where's the puzzles"). All in `src/js/puzzles.js` + `src/css/puzzles.css`; icons in `src/js/pz-icons.js` (`ASC.PZI`, game-icons.net, CC BY 3.0, downloaded from github.com/game-icons/icons; no drawn sprites). No story text was changed.
+- **One puzzle per chapter**, just before the chapter's first fight (hook `hk('pzPre')` in `engine/09` run(), case `battle`). Every odd chapter index also gets a **place search** right after that first fight is won (`hk('pzPost')` in `engine/10` sceneBattle). Shown the first time (and on replays); the reward is paid once per chapter (`P.pz.d`, `P.pz.s`).
+- **Six kinds**, all using Ren's mote or the "measured" theme: `lamps` (lights-out), `memory` (stones light in order), `scale` (weigh it level; from mid game weights can go on either pan), `lock` (wheel lock, later wheels joined by gears), `drain` (turn pipes, valve to drain), `mirror` (bounce the mote into a crystal). Chapters 1-14 teach each kind (`OPEN`), then the kind follows the place (`SETS`: the background at the fight picks water/dark/street/vault/weigh) without repeating the last two. Size grows with the chapter and Ren's growth tier (`lvlFor`).
+- Every puzzle has **Hint** (rings the next good move; costs the clean bonus), **Reset**, **Skip** (tap twice; no reward). Each puzzle is generated from a seed by scrambling a solved board, so it is always solvable and the hint/auto-solve knows a real answer.
+- **Quiet work** (hub button after Job board): three calm jobs a day (fishing plus two puzzles), paid in coin, Tide pearls and Seam dust (`P.pz.q`).
+- **Rewards**: coin (about a third of a chapter's coin), Tide pearls, Seam dust, potions, plain caches. See `payFor`, `qPay` and the search rewards in `HK.pzPost`.
+- **Bots**: `<html data-pz="kind">` while one is open; `ASC.pz.solve(true)` solves it with its own moves (fast), `ASC.pz.carry()` closes the reward card, `ASC.pz.skip()` skips. `tools/playtest/play.js` does this. `?pz=off` or `localStorage['measured.pzoff']='1'` turns story puzzles off. `ASC.pz.open(kind,{lvl,seed})` opens any kind from the console.

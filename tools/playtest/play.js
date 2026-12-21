@@ -26,7 +26,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    const vis=e=>{if(!e)return false;const c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>0.05&&!e.classList.contains('hide')&&e.getClientRects().length>0};
    const ov=['#cx','#sheet','#res','#card','#gr','#cine','#toast'].filter(s=>vis(q(s))).map(s=>s.slice(1));
    return {mode:D.mode,wait:SC&&SC.wait,pc:SC&&SC.pc,chap:SC&&SC.chap,ch:D.P.ch,cx:document.documentElement.dataset.cx||(ASC.cx&&ASC.cx.busy()?(ASC.cx.kind||'cx'):null),cxOn:!!(ASC.cx&&ASC.cx.kind),
-     ov,sheet:vis(q('#sheet'))?(q('#shT')||{}).textContent:null,res:vis(q('#res')),bt:B&&!B.ended?Math.round(B.t):null,ended:B?!!B.ended:null}});
+     pz:document.documentElement.dataset.pz||null,pzWin:vis(q('#pqW')),ov,sheet:vis(q('#sheet'))?(q('#shT')||{}).textContent:null,res:vis(q('#res')),bt:B&&!B.ended?Math.round(B.t):null,ended:B?!!B.ended:null}});
  // tap through whatever is on top; returns a label of what it tried
  async function unstick(st,ch,round){
    const tried=[];
@@ -54,10 +54,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    if(Date.now()-t0>240000){L(`TIMEOUT c${ch+1}`);await shot(`timeout-c${ch+1}`);break}
    const _t=Date.now();const st=await STATE();TM.state=(TM.state||0)+Date.now()-_t;const _k=st.mode+'/'+(st.wait||'')+(st.cx?'/cx':'')+(st.res?'/res':'');TM._k=_k;TM._s=Date.now();
    if(st.chap===ch&&st.mode!=='hub')started=true;
-   const sig=JSON.stringify([st.mode,st.wait,st.pc,st.cx,st.ov,st.sheet,st.res,st.bt,st.ended]);
+   const sig=JSON.stringify([st.mode,st.wait,st.pc,st.cx,st.ov,st.sheet,st.res,st.bt,st.ended,st.pz,st.pzWin]);
    if(sig!==lastSig){lastSig=sig;lastMove=Date.now();round=0}
    else if(Date.now()-lastMove>(st.ended?6000:3000)){round++;if(round>4){L(`STUCK c${ch+1} ${sig}`);await shot(`stuck-c${ch+1}`);break}await unstick(st,ch,round);lastMove=Date.now();await sleep(300);continue}
    if(st.mode==='hub'&&!st.cx&&st.sheet==null&&(started||st.ch>ch)){break}
+   // puzzles and place searches (src/js/puzzles.js): picture it, let it solve itself with its own moves, picture the reward, carry on
+   if(st.pz){const k='pz-'+st.pz;if(st.pzWin){if(!shots[k+'w']){shots[k+'w']=1;await sleep(700);await shot(`c${ch+1}-${k}-done`)}await p.evaluate(()=>ASC.pz.carry());await sleep(150);continue}
+     if(!shots[k]){shots[k]=1;await sleep(900);await shot(`c${ch+1}-${k}`);L(`PUZZLE c${ch+1} ${st.pz}`)}
+     await p.evaluate(()=>{const s=ASC.pz.state();if(s&&!s.auto&&!s.over)ASC.pz.solve(true)});await sleep(300);continue}
    if(st.cx){if(!shots['cx-'+st.cx]){shots['cx-'+st.cx]=1;await sleep(900);await shot(`c${ch+1}-cx-${st.cx}`)}await sleep(400);continue}  // let cinematics play; watchdog taps if they hang
    if(st.sheet!=null){L(`SHEET c${ch+1} "${st.sheet}"`);await shot(`sheet-c${ch+1}-${st.pc}`);await p.evaluate(()=>{const x=document.querySelector('#shX');x&&x.click()});await sleep(150);continue}
    if(st.mode==='scene'&&st.wait==='line'){

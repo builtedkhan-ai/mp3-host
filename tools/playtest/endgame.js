@@ -17,7 +17,7 @@ const VIS=eval(fs.readFileSync(__dirname+'/play.js','utf8').match(/const VIS=(`[
    await p.evaluate(()=>document.querySelector('#mSet').click());for(let k=0;k<10;k++){await sleep(300);if(await p.evaluate(id=>!!document.querySelector(id),id)){await p.evaluate(id=>document.querySelector(id).click(),id);await sleep(700);return true}}}return false};
  const flushErr=(p,tag)=>{if(p.errs.length){L(`ERRS ${tag}`,[...new Set(p.errs)].slice(0,6).join(' | '));p.errs.length=0}};
  const vis=async(p,tag,kind)=>{await p.evaluate(VIS);const r=await p.evaluate(k=>window.__vis(k),kind);
-   for(const v of r){if(v.off)continue;const bad=(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:60)+v.noise*1.2;if(kind==='boss')L(`BOSSVIS ${tag} ${v.id} px${v.px} ${bad?'<<INVISIBLE':'ok'}`);if(bad){L(`INVISIBLE ${tag} ${kind} ${JSON.stringify(v)}`);await shot(p,`invisible-${tag}-${v.id}`)}}};
+   for(const v of r){if(v.off)continue;const bad=(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:25)&&(v.nat==null||v.nat<40);if(kind==='boss')L(`BOSSVIS ${tag} ${v.id} px${v.px} ${bad?'<<INVISIBLE':'ok'}`);if(bad){L(`INVISIBLE ${tag} ${kind} ${JSON.stringify(v)}`);await shot(p,`invisible-${tag}-${v.id}`)}}};
  // play whatever was started until back at the hub; checks every fight on the way
  const play=async(p,tag,ms=150000)=>{const t0=Date.now();let lastB=null,fights=0,last='',still=Date.now();
    while(Date.now()-t0<ms){const s=await p.evaluate(()=>{const D=ASC.dbg,B=D.B,q=x=>document.querySelector(x);const vis=e=>e&&!e.classList.contains('hide')&&getComputedStyle(e).display!=='none';

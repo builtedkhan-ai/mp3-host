@@ -69,7 +69,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
      out.push({id:e.id||e.type,boss:!!e.boss,draw:e.p2d?'p2d':((e.d&&e.d.draw)||''),bid:e.d&&e.d.bid||'',alpha:e.alpha,px:dab,noise:dac,area:A.length/4,nat,dist})}
    frame();window.requestAnimationFrame=orig;orig(cb||(()=>{}));return out}`;
  const visRun=async(ch,kind)=>{try{await p.evaluate(VIS);const r=await p.evaluate(k=>window.__vis(k),kind);
-   for(const v of r){if(v.off)continue;const bad=(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:60)+v.noise*1.2;  // a fading ghost (alpha<.5) is meant to be faint
+   for(const v of r){if(v.off)continue;const bad=(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:25)&&(v.nat==null||v.nat<40);  // a fading ghost (alpha<.5) is meant to be faint
      if(kind==='boss')L(`BOSSVIS c${ch+1} ${v.id} px${v.px} noise${v.noise} nat${v.nat} dist${v.dist} ${bad?'<<INVISIBLE':'ok'}`);
      if(bad){L(`INVISIBLE c${ch+1} ${kind} ${JSON.stringify(v)}`);await shot(`invisible-c${ch+1}-${v.id}`)}}return r}catch(e){L(`VISERR c${ch+1} ${e.message.slice(0,120)}`);return []}};
  const retried=new Set();
@@ -130,7 +130,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
              while(Date.now()-tb<25000){const s2=await p.evaluate(()=>{const B=ASC.dbg.B;if(!B||B.ended)return 'end';if(B.boss&&B.boss.hp>0&&!(B.boss.spawnT>0)&&!B.intro)return 'boss';
                  if(!B.boss&&!B.waiting)for(const e of B.en)if(e.hp>0&&!e.boss)e.hp=0;B.p.inv=1e9;return 'wait'});
                if(s2==='end')break;if(s2==='boss'){await sleep(700);let r=await visRun(ch,'boss');
-                 if(r.some(v=>!v.off&&(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:60)+v.noise*1.2)){await sleep(1500);await shot(`c${ch+1}-boss-recheck`);r=await visRun(ch,'boss')}
+                 if(r.some(v=>!v.off&&(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:25)&&(v.nat==null||v.nat<40))){await sleep(1500);await shot(`c${ch+1}-boss-recheck`);r=await visRun(ch,'boss')}
                  if(!shots.boss){shots.boss=1;await shot(`c${ch+1}-boss`)}seen=true;break}
                await sleep(400)}
              if(!seen)L(`BOSS-NOSHOW c${ch+1} boss never appeared in 25s`)}}

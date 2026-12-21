@@ -45,8 +45,8 @@ if (/data-inline/.test(html)) throw new Error('A data-inline tag in src/index.ht
 const buf = Buffer.from(html, 'utf8');
 const outFile = path.join(OUT, 'index.html');
 // Files served next to the page and fetched when needed: cast fight bodies (src/assets/cast -> en/cast)
-// streamed music (src/assets/music -> en/music), story backdrops (src/assets/bg -> en/bg), and Home Screen icons + iPhone splash screens (src/assets/app -> en/app)
-const LAZY = [['cast', path.join(SRC, 'assets', 'cast'), path.join(OUT, 'cast')], ['music', path.join(SRC, 'assets', 'music'), path.join(OUT, 'music')], ['app', path.join(SRC, 'assets', 'app'), path.join(OUT, 'app')], ['bg', path.join(SRC, 'assets', 'bg'), path.join(OUT, 'bg')]];
+// streamed music (src/assets/music -> en/music), and Home Screen icons + iPhone splash screens (src/assets/app -> en/app)
+const LAZY = [['cast', path.join(SRC, 'assets', 'cast'), path.join(OUT, 'cast')], ['music', path.join(SRC, 'assets', 'music'), path.join(OUT, 'music')], ['app', path.join(SRC, 'assets', 'app'), path.join(OUT, 'app')]];
 const lazyFiles = [];
 for (const [name, from] of LAZY) if (fs.existsSync(from)) for (const f of fs.readdirSync(from).sort()) lazyFiles.push([name, f, fs.readFileSync(path.join(from, f))]);
 function lazySame() {

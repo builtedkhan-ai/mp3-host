@@ -7,23 +7,23 @@
   A.extra = [
 
     /* ---------- SAL FINCH (chapter 8): she saw Mote in the lane, then sees the mark ---------- */
-    {"ch": "c8", "after": "start", "steps": [{"if": "saw_a2_sal", "then": [{"bg": "city", "L": "me", "R": "a2_sal"}, ["nar", "Saturday. Mom sends {N} up past the tannery with a basket of clean shirts. The last name on the list is a room over the yard. Sal Finch opens the door."], ["a2_sal", "Laundry. Good. On the chair."], ["nar", "She holds the money out over his hand. Then she doesn't let go of it."], {"if": "kit_blade", "then": [["nar", "She's staring at his palm. The mark is still there, faint and blue. The shape of a sword handle."]]}, {"if": "kit_aegis", "then": [["nar", "His collar is open. She's staring at his chest, where a little light glows through the shirt. The shape of a shield."]]}, {"if": "kit_comet", "then": [["nar", "She's staring at his boots. The orange streaks up the leather haven't faded yet. Like the tail of a falling star."]]}, ["a2_sal", "I count money with my thumbs, love. I can count other things too."], ["a2_sal", "Thursday, in the alley. The boy in the mask did something those thugs will tell their grandkids about. Then he was gone. All but the mark."], ["me", "It's a burn. From the irons."], ["a2_sal", "Irons don't glow."], ["think", "She's using her money voice. The one that's already made up its mind."], ["a2_sal", "Here's how it is. Rook doesn't know. The crowd doesn't know. I know, and I'm the one who pays you."], ["me", "What do you want?"], ["a2_sal", "Nothing. That's what makes it expensive. You owe me one favour. I'll tell you when I want it."], ["nar", "She drops the coins in his hand. One more than the wash costs."], ["a2_sal", "That's for the walk. Again. And wear gloves to the vat, Mote."], {"set": {"sal_owed": 1}}, ["log", "Sal Finch knows I'm Mote. She figured it out from the mark. She says she wants nothing. Nobody wants nothing."]]}]},
+    {"ch": "c8", "after": "start", "steps": [{"if": "saw_a2_sal", "then": [{"bg": "city", "L": "me", "R": "a2_sal"}, ["nar", "Saturday. Mom sends {N} up past the tannery with a basket of clean shirts. The last name on the list is a room over the yard. Sal Finch opens the door."], ["a2_sal", "Laundry. Good. On the chair."], ["nar", "She holds the money out over his hand. Then she doesn't let go of it."], {"if": "kit_blade", "then": [["nar", "She's staring at his palm. The mark is still there, faint and blue. The shape of a sword handle."]]}, {"if": "kit_aegis", "then": [["nar", "His collar is open. She's staring at his chest, where a little light glows through the shirt. The shape of a shield."]]}, {"if": "kit_comet", "then": [["nar", "She's staring at his boots. The orange streaks up the leather haven't faded yet. Like the tail of a falling star."]]}, ["a2_sal", "I count money with my thumbs, love. I can count other things too."], ["a2_sal", "Friday, in the lane. The boy in the mask did something those thugs will tell their grandkids about. Then he walked me to the safe like nothing happened. All but the mark."], ["me", "It's a burn. From the irons."], ["a2_sal", "Irons don't glow."], ["think", "She's using her money voice. The one that's already made up its mind."], ["a2_sal", "Here's how it is. Slake doesn't know. The crowd doesn't know. I know, and I'm the one who pays you."], ["me", "What do you want?"], ["a2_sal", "Nothing. That's what makes it expensive. You owe me one favour. I'll tell you when I want it."], ["nar", "She drops the coins in his hand. One more than the wash costs."], ["a2_sal", "That's for the walk. Again. And wear gloves to the vat, Mote."], {"set": {"sal_owed": 1}}, ["log", "Sal Finch knows I'm Mote. She figured it out from the mark. She says she wants nothing. Nobody wants nothing."]]}]},
 
     /* ---------- SISTER AMA (chapter 3) ---------- */
     { ch: 'c3', after: 'c3b3', steps: [
       { if: 'seen_ama', then: [
         { bg: 'docks', L: 'me', R: 'ama' },
-        ['nar', "The cart is safe. Ama doesn't climb back on. She stands with one hand on the wheel and looks at his hands, not his face."],
-        ['ama', "That wasn't one spark."],
+        ['nar', "The line is safe. Nobody ran. Ama stands at the front of it with one hand on her bag and looks at his hands, not his face."],
+        ['ama', "That wasn't one spark. Not later on."],
         ['me', 'It was a few.'],
         ['ama', 'It was a lot, {N}. I counted. I count pills for a living.'],
         { ask: 'ama' },
         ['think', "Anything I say would be a lie. So I say nothing."],
-        ['ama', "I'm not telling anyone. I want that clear before you get scared of me."],
+        ['ama', "I'm not telling anyone. Bottles first. Then we talk, at the clinic."],
         ['ama', 'But if it ever hurts, your hands, your chest, anything, you come to the clinic. Not to a doctor. To me.'],
         ['me', 'Does it hurt? When it grows?'],
         ['ama', "I don't know. Nobody's supposed to grow. So nobody ever wrote it down."],
-        ['log', "Ama saw. She says she'll keep it secret. I believe her, which is new."]
+        ['log', "Ama saw. She counted. She hasn't said what she'll do about it yet."]
       ], else: [
         { bg: 'docks', L: 'me', R: 'ama' },
         ['ama', 'You aim like someone who practises.'],
@@ -59,7 +59,7 @@
       { if: 'seen_varga', then: [
         { bg: 'sewer', L: 'me', R: 'varga' },
         ['nar', "The Inspector doesn't write anything down. That's the worst part. She just looks at the wall where the sparks hit, and counts the marks."],
-        ['varga', "Two hundred and eleven holes in the monster in Sewer Nine. I wondered what made them."],
+        ['varga', "Two hundred and eleven holes in the thing in Culvert Nine. I wondered what made them."],
         ['varga', "Now I've watched you make about forty."],
         { ask: 'varga' },
         ['me', 'I can explain.'],
@@ -106,14 +106,14 @@
     { ch: 'c12', after: 'c12b3', steps: [
       { if: 'corinReport', then: [
         { L: 'me', R: 'corin' },
-        ['corin', 'I wrote you up after the culvert steps. Twice. Nobody answered.'],
+        ['corin', 'I wrote you up after the Fishgate steps. Twice. Nobody answered.'],
         ['corin', "I thought the Registry lost it. Now I think someone read it very carefully."]
       ] }
     ] },
     { ch: 'c13', after: 'c13b1', steps: [
       { if: 'corinReport', then: [
         ['nar', "Calloway turns a page in the file. A soldier's report, in very neat writing."],
-        ['calloway', "We also have a report from a Registry lieutenant. The sewer steps. He calls the throws \"neat\". Interesting word choice."],
+        ['calloway', "We also have a report from a Registry lieutenant. The Fishgate steps. He calls the throws \"neat\". Interesting word choice."],
         ['think', "Corin wrote the truth. And they're using it to sink me. Both of those are true."]
       ] }
     ] },
@@ -124,16 +124,16 @@
         { L: 'me', R: 'maren' },
         ['nar', "Mom sits on an upside-down crate. She's quiet for so long that {N} starts counting."],
         ['maren', "Your hands were always warm. Even in winter. At first I thought it was a fever."],
-        ['me', 'How long have you known?'],
+        ['me', 'How long did you know? Before the court, I mean.'],
         ['maren', "Since my cough got bad. The night the candle went out and the room stayed lit."],
         ['me', 'You never said.'],
-        ['maren', "You never said either. I thought you'd tell me when you were ready. You took your time."],
+        ['maren', "You never said either. I thought you'd tell me when you were ready. In the end I heard it from a judge."],
         { ask: 'maren' },
         ['maren', 'Come here. No, closer. You smell like smoke. You always smell like smoke now.'],
         { set: { marenKnew: 1 } }
       ], else: [
         { L: 'me', R: 'maren' },
-        ['maren', "You were very careful just now. One spark at a time."],
+        ['maren', "You held back at first. One spark at a time. Then you stopped holding back."],
         ['me', "I was trying not to scare you."],
         ['maren', "You don't scare me, {N}. Careful scares me. Your father was careful."]
       ] }
@@ -141,14 +141,14 @@
     { ch: 'c24', after: 'end', steps: [
       { if: 'marenKnew', then: [
         { L: 'me', R: 'maren' },
-        ['maren', "Show me. Properly. Nobody's watching but me."],
+        ['maren', "Show me again. Slowly. Nobody's watching but me."],
         ['nar', "So he does. One spark, then a hundred, slowly swirling over the yard like dust in sunlight. She watches every one."],
-        ['maren', "That's what you were hiding? All that time? That?"],
+        ['maren', "In the yard it was all fire and pegs. I never got to look. That's what you were hiding? All that time?"],
         ['me', 'That.'],
         ['maren', "It's beautiful, {N}. You should've shown me years ago."]
       ], else: [
         { L: 'me', R: 'maren' },
-        ['maren', 'Will you show me one day? When it is quiet?'],
+        ['maren', 'Will you show me again one day? Not like the yard. When it is quiet?'],
         ['me', "It's quiet now."],
         ['maren', 'Then not now. I want to be ready. I want to be sitting down.']
       ] }
@@ -314,18 +314,18 @@
     { ch: 'c4', after: 'c4b1', steps: [
       { bg: 'sewer', L: 'me', R: 'bran' },
       ['nar', "Bran waits until the last slime stops twitching. Then he sits down, unwraps his knee, and wraps it again tighter. That's what he does instead of talking."],
-      ['bran', "Odile's board says E. Says one spark."],
+      ['bran', "That light went into the wall. On its own. Odile's board says E. Says one spark."],
       ['me', "The board's old."],
       ['bran', "Board's a week old. I read it Thursday."],
-      ['bran', "Tonight you threw two. Same hand. Same breath. I was watching the hand."],
-      ['think', "He used to be a wall soldier. They watch hands for a living. I forgot that. Stupid."],
+      ['bran', "Lights don't go off on their own. They go where a hand sends them. I was watching the hand."],
+      ['think', "Twenty years in the dark down here. He watches hands for a living. I forgot that. Stupid."],
       { choice: [
         { t: '"Trick of the light down here. You saw one twice."', set: { bran_doubt: 1 }, add: { heat: 1 }, note: "Bran didn't believe you. He'll remember the lie.", steps: [
           ['bran', 'I have a bad knee. Not bad eyes.'],
           ['bran', "Lie better than that, or don't bother."]] },
-        { t: '"I don\'t know how. It started after the Measurement Hall."', set: { t_bran: 1 }, note: 'Bran knows. He will cover for you.', steps: [
+        { t: '"I don\'t know how. It\'s been getting bigger since autumn."', set: { t_bran: 1 }, note: 'Bran knows. He will cover for you.', steps: [
           ['nar', "He looks at {N} for a long time. Then he takes an onion out of his coat, looks at it, and puts it back."],
-          ['bran', "Then here's how it goes. When people are watching, you throw one. When it's just us, throw what you like."],
+          ['bran', "Then here's how it goes. We get out of Nine first. Then you tell me all of it."],
           ['bran', "And don't tell Odile. Odile tells insurance men. Insurance men tell everybody."]] },
         { t: "\"Sixty-forty doesn't buy questions.\"", set: { bran_quiet: 1 }, note: 'Bran lets it drop. For now.', steps: [
           ['nar', "He laughs once, short, like a door shutting."],
@@ -336,18 +336,18 @@
     { ch: 'c8', after: 'start', steps: [
       { L: 'me', R: 'bran' },
       { if: 't_bran', then: [
-        ['bran', "The fight-pit woman watches hands too. Throw one till she looks away."],
+        ['bran', "The Tally's got you on Sundays now. She watches hands too. Show her small first."],
         ['me', 'And if she doesn\'t look away?'],
-        ['bran', "Then throw one really well."]
+        ['bran', "Then show her the rest. Some people you can't fool. You pick those as friends."]
       ], else: [
         { if: 'bran_doubt', then: [
           ['bran', 'Still seeing double down there? Me, I mean. My eyes.'],
           ['think', "He says it like a joke. It isn't one."],
           ['bran', 'Watch yourself with the pit woman. She counts.']
         ], else: [
-          ['bran', "The thirty has a question tonight. The thirty wants to know if you're okay."],
+          ['bran', "Your half has a question tonight. Your half wants to know if you're okay."],
           ['me', "I'm fine."],
-          ['bran', "Thirty says that a lot."]
+          ['bran', "Your half says that a lot."]
         ] }
       ] }
     ] },
@@ -356,8 +356,8 @@
     { ch: 'c5', after: 'c5b1', steps: [
       { bg: 'sewer', L: 'me', R: 'varga' },
       ['nar', "Inspector Varga has a folder under her arm. His name is on the tab. Typed, not handwritten. Somebody had to find a typewriter just for him."],
-      ['varga', "Measured at the Hall: zero point nine. One spark per cast, on and off. The proctor wrote \"on and off\" twice. Rude of him."],
-      ['varga', 'I watched that culvert. You threw two.'],
+      ['varga', "Measured at the Hall: E-minus. Projectile. Negligible. The proctor underlined 'negligible'. Rude of him."],
+      ['varga', 'I watched you down there. Small shots. Slow. Then, for a moment, not small at all.'],
       ['varga', "Answer carefully. I'll know if you answer a different question than the one I asked."],
       { choice: [
         { t: '"That was Bran. Stone-skin throws."', set: { varga_lie: 1 }, add: { heat: 2 }, note: "Varga caught the lie. People will notice you faster now.", steps: [
@@ -404,18 +404,18 @@
     { ch: 'c8', after: 'c8b1', steps: [
       { bg: 'pit', L: 'me', R: 'isolde' },
       ['nar', "Isolde Thray towels off her neck and doesn't stop staring at {N} the whole time."],
-      ['isolde', "Last fight you threw two. Tonight, three."],
-      ['isolde', "That's not getting better. Better is slow and ugly. I'd know. I've done it for eleven years."],
-      ['isolde', 'You are not getting better. You are getting more.'],
+      ['isolde', "Friday, in the ring, your shots were the size of peas. Tonight, in the water, some were the size of plums."],
+      ['isolde', "Mine took twenty years of Sundays to grow that much. Yours took two days. I'd know. I've counted every one."],
+      ['isolde', 'You are not just getting better. You are getting more. Fast.'],
       { choice: [
         { t: '"I practise."', set: { isolde_cold: 1 }, add: { heat: 1 }, note: "Isolde thinks you're hiding something. She's right.", steps: [
-          ['isolde', "Everyone practises. Practice makes your two better. It doesn't make a third."],
+          ['isolde', "Everyone practises. I'm what practice looks like, and it's slow. Yours isn't."],
           ['isolde', "Keep it, then. In the pit, a secret is just extra weight. You'll see."]] },
         { t: "\"I don't know why it's happening. Does that scare you?\"", set: { t_isolde: 1, drills: 1 }, note: 'Isolde wants to see how far it goes. Her drills: +5% attack.', steps: [
           ['isolde', "Scare me? Thray women wrestle bulls at weddings."],
           ['nar', "She thinks about it anyway. Watching her think is like watching someone weigh a coin."],
-          ['isolde', "It interests me. Next month you'll throw four. I want to be standing in front of you when you do."]] },
-        { t: "\"You were counting sparks mid-fight? Then you weren't watching my feet.\"", set: { isolde_spar: 1, drills: 1 }, note: 'You turned it into a lesson. Her drills: +5% attack.', steps: [
+          ['isolde', "It interests me. Next month you'll be bigger again. I want to be standing in front of you when you are."]] },
+        { t: "\"You were counting my shots? Then you weren't watching my feet.\"", set: { isolde_spar: 1, drills: 1 }, note: 'You turned it into a lesson. Her drills: +5% attack.', steps: [
           ['nar', "She opens her mouth, shuts it, and glares at his feet like they were rude to her."],
           ['isolde', '...Huh.'],
           ['isolde', 'Again. This time I watch your feet, and you tell me nothing at all.']] }
@@ -497,13 +497,13 @@
     { ch: 'c18', after: 'start', steps: [
       { L: 'me', R: 'pia' },
       { if: 'pia_ring', then: [
-        ['pia', "They pointed at the tower again last night. Then at the docks. They're changing their mind."],
-        ['think', "I haven't told her about the docks. Nobody has."]
+        ['pia', "Folded small, inside a clean sock in the mail bag: The night before they took you, your lights pointed at the tower. Then at the docks. They changed their mind."],
+        ['think', "I never told her about the docks. Nobody did."]
       ], else: [
         { if: 't_pia', then: [
-          ['pia', "Secret's still kept. I upgraded the sock. It's two socks now."]
+          ['pia', "Folded small, inside a clean sock in the mail bag: Secret's still kept. I upgraded the sock. This is the second one."]
         ], else: [
-          ['pia', "I know what you do at night. I'm not telling you how I know. That's my secret now."]
+          ['pia', "Folded small, inside a clean sock in the mail bag: I knew what you did at night. I'm not saying how. That's my secret now."]
         ] }
       ] }
     ] },

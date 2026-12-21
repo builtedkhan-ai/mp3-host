@@ -102,7 +102,7 @@ function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.
   if(won&&(B.ad.pw||1)>=1.3&&hpf>.35)d=Math.min(.35,Math.max(d,0)+.08);
   P.adp.r=clamp(Math.round((P.adp.r+d)*100)/100,.8,2.2);P.adp.n++;
   let who=null,kind=d>=.12?'fast':d<0?'slow':null;
-  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'])if(pool[k])c.push(k);if(LGC(P.ch)>=2&&pool.wex)c.push('wex')}
+  if(kind){const pool=ADX[kind],c=[];if(B.helper&&pool[B.helper.id])c.push(B.helper.id);else{for(const k of ['odile','pia','maren'].filter(k=>k!=='pia'||P.ch<=CHAP.findIndex(c=>c.id==='c108')))if(pool[k])c.push(k);if(LGC(P.ch)>=2&&pool.wex)c.push('wex')}
     if(c.length)who=c[Math.floor(Math.random()*c.length)]}
   return{d,r:P.adp.r,kind,line:who?ADX[kind][who].replace('{t}',fmtT(B.t)):''}}
 // Unmeasured test coffer (replaced the one-time Mythical "Sealed coffer"). One per save (flag umT2; Z, Dec 16): offered once on its own,

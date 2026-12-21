@@ -103,7 +103,7 @@ const CREW={
   corin:{ch:'c15',role:'Sunline',sp:'Sunline',d:'Fires a beam of light that cuts through a whole line.',cd:9,col:'#fff1a8',
     hi:['I read the report. Twice.','Formation. Then go.','Let\'s be quick about this.'],win:['Efficient.','I\'ll write it up.','Acceptable. More than.'],cov:['Hold. Light coming.','On your feet, Vey.']},
   hanne:{ch:'c16',role:'Knives',sp:'Knife storm',d:'Throws five knives at random enemies.',cd:6,col:'#e8f0ff',
-    hi:['Counting. Go.','I brought extra knives.','Nine years of notes say: hit it.'],win:['Writing that down.','New column. "Easy."','Good numbers.'],cov:['Not yet. You\'re not done.','Pencil down. Hands up. Here.']},
+    hi:['Counting. Go.','I brought extra knives.','Six years of notes say: hit it.'],win:['Writing that down.','New column. "Easy."','Good numbers.'],cov:['Not yet. You\'re not done.','Pencil down. Hands up. Here.']},
   isolde:{ch:'c20',role:'The Tally',sp:'Tally mark',d:'Marks the toughest enemy for a big hit, and patches you up a bit.',cd:10,col:'#ffcf70',
     hi:['One. Two. I\'ll keep count.','Let\'s see what you cast today.','Front row seat.'],win:['I counted every one.','Still not bored of you.','Good total.'],cov:['That\'s a minus. Fixing it.','Don\'t make me count you out.']}
 };
@@ -169,12 +169,12 @@ const BEAST={
   maw:['Maw','Floats out of reach and spits a line of acid that stays on the floor. Pops into acid when it dies.'],
   deserter:['Deserter','Aims first: a thin red line. Then a burst of shots down it. Step sideways.']};
 const MARKS=[10,50,200],MARK_GOLD=[40,150,500];
-const PEOPLE=[['maren',0,'Ren\'s mom. Runs a laundry on Canal Street. Says the cough is nothing.'],['pia',0,'Twelve. Has an opinion on everything, and is usually right.'],['odile',0,'The landlady. Pins jobs by the door. Raises the rent when she has to.'],
-  ['bran',1,'Ren\'s sewer partner. Papers say C. Skin like stone. Eats raw onions.'],['wex',2,'Fourteen. Sells rumors and other stuff. Knows where nobody asks for papers.'],['ama',2,'A healer with a medicine cart. Papers say B. Needs a bodyguard.'],
+const PEOPLE=[['maren',0,'Ren\'s mom. Works at the Canal Street laundry. Says the cough is nothing.'],['pia',0,'Twelve. Has an opinion on everything, and is usually right.'],['odile',0,'The landlady. Pins jobs by the door. Raises the rent when she has to.'],
+  ['bran',1,'Ren\'s sewer partner. Papers say C. Skin like stone. Eats raw onions.'],['wex',2,'Fourteen. Sells rumors and other stuff. Knows where nobody asks for papers.'],['ama',2,'A healer. Runs the free clinic by the docks. Papers say B. Owes nobody a lie but Ren.'],
   ['varga',4,'Registry inspector. She can read the history of anything written. Brings her own tea.'],['isolde',6,'The Tally. Sat in the front row at the Pit and counted every spell out loud.'],
   ['corin',8,'Registry lieutenant. Papers say A. Reads everything twice.'],['calloway',12,'Runs the Registry from the ninth floor. Nobody raises their voice near her.'],
-  ['marrow',13,'Sergeant on the Breakwater. Fraud Company. Keeps the line tidy.'],['teo',13,'Fraud Company. Papers say E. Fights like they say A.'],['hanne',14,'Fraud Company. Nine years of seam notes and one pencil.'],
-  ['penhallow',20,'Papers say S. Walked into Lantern Row alone once. Brought maths.'],['quill',24,'Proctor at the Measurement Hall. Always has an offer.'],
+  ['marrow',13,'Sergeant of the Ninth Company, on the Breakwater. Keeps the line tidy.'],['teo',13,'Ninth Company. Papers say E. Fights like they say A.'],['hanne',14,'Ninth Company. Six years of seam notes and one pencil.'],
+  ['penhallow',20,'Papers say S. Stood in the Registry\'s doorways for forty years. Does sums with his lips moving.'],['quill',24,'Proctor at the Measurement Hall. Stamps what the plate says. Two hundred a day.'],
   ['ka_kestrel',0,'A tutor up at the Collegium. Papers say C. Listens more than she talks, and writes in a little book.','ka2'],['ka_coyle',0,'Drill Master on the hill. Papers say B. Shouts, then waits to see if you get up.','ka2'],
   ['ka_haddow',0,'Fifty-seventh on the rank board. Papers say D. Never stops talking. Makes walls out of Glass.','ka3'],['ka_thorne',0,'First on the rank board. Papers say A. Calls down storms like other people whistle for a dog.','ka3'],
   ['ka_langley',0,'Papers say B. Fire in his hands and a lot to say about bursary boys.','ka3']];
@@ -190,11 +190,11 @@ const LORE=[
   [5,'The Pit','Fights under the old tannery. Masks on, no papers, no questions.'],
   [7,'Ranks are guesses','A fighter is more than a letter. Some people with low papers can do a lot more than they should.'],
   [11,'The Archive','The Registry\'s secret files. Eighty years of records that don\'t add up.'],
-  [13,'The Breakwater','The sea wall. Hundreds of people with D or E papers hold it every storm.'],
-  [14,'Fraud Company','Low-rank Wardens the Registry wrote off. They didn\'t stay written off.'],
+  [13,'The Breakwater','The sea wall. The people the Registry calls frauds hold it every storm.'],
+  [14,'The Ninth Company','People who grew past their papers and got sent to the wall for it. The city calls them Fraud Company. They don\'t mind.'],
   [21,'The Undertow','Twelve hours when anyone could fight, any rank. The whole Row showed up.'],
-  [24,'The lamp','The Measurement Hall has a lamp that reads people. It started to hum. That\'s bad.'],
-  [27,'Second papers','When the lamps hummed, a lot of old ranks stopped meaning much.'],
+  [24,'The lamp','The Measurement Hall had a lamp under the Proctor\'s table. It kept a little of everyone. On Measuring Day it split.'],
+  [27,'Old papers','Nobody is a fraud for growing now. Everyone reads bigger than their papers. A lot of old ranks stopped meaning much.'],
   [33,'The October Tide','Every autumn the sea comes for the wall. Every autumn the Row says no.']];
 /* feats: each gives a title you can wear */
 const FEATS=[
@@ -259,8 +259,8 @@ function openJournal(){const w=WD();E.sheet('Journal',journalHtml(),el=>{
 const TOWN=[
   {k:'laundry',ch:0,n:'Mom\'s laundry',d:'A little coin every day.',g:'coin'},
   {k:'board',ch:0,n:'Odile\'s job board',d:'Odile slips you a tip each day. Some XP.',g:'xp'},
-  {k:'tea',ch:3,n:'Pia\'s tea stand',d:'A free tonic every day.',g:'pot'},
-  {k:'clinic',ch:3,n:'Sister Ama\'s cart',d:'A free naswar every day.',g:'nas'},
+  {k:'tea',ch:3,n:'The tea stand',d:'Pia\'s old stand on the steps. A free tonic every day.',g:'pot'},
+  {k:'clinic',ch:3,n:'Sister Ama\'s clinic',d:'A free naswar every day.',g:'nas'},
   {k:'lamps',ch:5,n:'Fixed lanterns',d:'The street is lit again. +5% XP from fights.'},
   {k:'stall',ch:6,n:'Wex\'s stall',d:'Wex finds you buyers. +5% coin from fights.'},
   {k:'yard',ch:9,n:'Bran\'s yard',d:'Spar every day. +1 bond with your crew.',g:'bond'},
@@ -330,17 +330,17 @@ const EV=[
   {id:'dog',t:'A skinny dog',d:'A skinny dog follows you for three streets. It keeps looking at your bag.',o:[['Feed it (5 coin)',{gold:-5,xp:.6},'It wags so hard it falls over. Worth it.'],['Keep walking',{},'It stops at the corner and watches you go.']]},
   {id:'lamp',t:'Sparking lamp',d:'A street lamp is flickering and sparking. Kids are poking it with sticks.',o:[['Fix it with a mote',{xp:1.2},'A little zap and it glows steady. The kids clap.'],['Tell Odile',{gold:.2},'Odile tips you for "being responsible".']]},
   {id:'toll',t:'Bridge toll',d:'Three guys are blocking the bridge. "Toll is ten coins, Projectile."',o:[['Pay the ten',{gold:-10},'They laugh. You go home a little annoyed.'],['Don\'t pay',{fight:'toll'},'']]},
-  {id:'coal',t:'Four floors of coal',d:'Mrs. Fenn needs help carrying coal up four floors. She is ninety.',o:[['Carry it',{pot:1,xp:.5},'She gives you a jar of her own cough tonic. It works. Kind of.'],['Say you\'re busy',{},'She does it herself. Slowly. You feel watched.']]},
+  {id:'coal',t:'Four floors of coal',d:'Mrs. Fenn from Window Three needs help carrying coal up four floors. Her knees are older than she is.',o:[['Carry it',{pot:1,xp:.5},'She gives you a jar of her own cough tonic. It works. Kind of.'],['Say you\'re busy',{},'She does it herself. Slowly. You feel watched.']]},
   {id:'crack',ch:4,t:'Glowing cellar',d:'A small crack is glowing on a cellar door. Something is scratching on the other side.',o:[['Close it yourself',{fight:'crack'},''],['Report it',{gold:.4},'The Registry sends someone. In three days. They pay you for the report, at least.']]},
   {id:'deal',ch:3,t:'Wex has a deal',d:'Wex has "a great deal". A mystery box. Sixty coins. "No refunds, no questions."',o:[['Buy it (60 coin)',{gold:-60,box:.5},''],['Say no',{},'"Your loss," says Wex. Maybe.']]},
   {id:'song',t:'An old song',d:'A busker plays an old song. Your mom used to hum it while folding sheets.',o:[['Toss 10 coins',{gold:-10,xp:.8},'He nods and plays it again. Slower this time.'],['Just listen',{xp:.3},'You stand there for one more song.']]},
   {id:'flood',ch:13,t:'Drains backing up',d:'Water is coming up through the drains on Canal Street. Shops are flooding.',o:[['Help bail water',{xp:2},'Three hours of buckets. The whole street owes you one.'],['Clear the drain below',{fight:'drain'},'']]},
-  {id:'flyer',ch:8,t:'Get re-measured!',d:'A Registry clerk hands out flyers. "Get re-measured! Only 200 coins!"',o:[['Laugh',{xp:.4},'The clerk does not laugh.'],['Take a flyer',{gold:.1},'You use it to start the stove. It burns nicely.']]},
+  {id:'flyer',ch:8,t:'Keep them steady!',d:'A Registry clerk hands out flyers. "Weekly readings keep your children steady! Only 200 coins!"',o:[['Laugh',{xp:.4},'The clerk does not laugh.'],['Take a flyer',{gold:.1},'You use it to start the stove. It burns nicely.']]},
   {id:'spar',t:'Roof sparring',d:'Your crew wants to spar on the roof. "Just for fun." Sure.',need:'crew',o:[['Spar',{bond:1,xp:.6},'You lose twice and win once. Everyone is happy.'],['Not today',{},'"Coward," they say. Nicely.']]},
   {id:'ticket',ch:3,t:'A letter from the Canal Watch',d:'A letter is waiting under the door. Red wax seal. Very official. CANAL WATCH · NOTICE TO APPEAR. "Skiff 31 was seen doing NINETEEN knots in a FIVE-knot canal, up past the Long Canal locks. Fine: {fine} coin. Or come to court on Tuesday." That was last week, when you were out of town on a job. You were late. You were very late.',o:[['Hide it under the bed',{to:'hide'}],['Read it again. Slower.',{to:'read'}],['Pay it yourself ({fine} coin)',{pay:1},'You pay the whole thing yourself. The clerk stamps it without looking up. Bran hears about it later and nods once. From Bran, that\'s a lot.']],
    s:{hide:{d:'Under the bed. Then under the mattress. Then inside a boot. Somehow it is still there. Every knock on the door could be the Canal Watch. It\'s the milk lady. It\'s the milk lady four times in one day.',o:[['Pack a bag and run off to sea, like Uncle Tam',{to:'mom'}],['Go ask Bran what to do',{to:'bran'}]]},
-      read:{d:'Small print at the bottom: "If you do not come, you may be arrested." You read "arrested" eleven times. Pia reads it over your shoulder. "Ooh. Jail. Can I have your bed?"',o:[['Practice looking innocent in the mirror',{to:'mirror'}],['Go ask Bran what to do',{to:'bran'}]]},
-      mirror:{d:'You practice your innocent face for an hour. Pia says you look "like a guy who did nineteen knots". She\'s right.',o:[['Go ask Bran',{to:'bran'}]]},
+      read:{d:'Small print at the bottom: "If you do not come, you may be arrested." You read "arrested" eleven times. Wex reads it over your shoulder. "Ooh. Jail. Can I have your stuff?"',o:[['Practice looking innocent in the mirror',{to:'mirror'}],['Go ask Bran what to do',{to:'bran'}]]},
+      mirror:{d:'You practice your innocent face for an hour. Wex says you look "like a guy who did nineteen knots". He\'s right.',o:[['Go ask Bran',{to:'bran'}]]},
       mom:{d:'You get as far as the corner. Mom is standing there. She has the letter. She reads it out loud, on the stairs, so the whole Row can hear. "NINETEEN knots?" Then she points down the street. "Go ask Bran. I am not paying for this."',o:[['Go ask Bran',{to:'bran'}]]},
       bran:{d:'Bran reads the letter. He reads it again. He eats a whole onion while he thinks. "Nineteen knots." "The boat was fast!" "You were fast." "There were ducks! I slowed down for the ducks!" Bran lets out the longest sigh in the city.',o:[['"I\'ll pay you back. Promise."',{xp:1,tkt:1},'Bran walks to the Canal Watch office and pays it. He grumbles the whole way there. He grumbles the whole way back. He drops the receipt in your lap. "Five knots. Count them." He says he will never bring it up again. He brings it up at dinner.'],['"Can you just... pay it?"',{xp:1,tkt:1},'"No." He pays it anyway. You find the receipt nailed to your door the next morning. It says: PAID. FIVE KNOTS. DUCKS ARE NOT AN EXCUSE. -B']]}}},
   {id:'kids',ch:6,t:'Pit fans',d:'Some kids from the Row saw you at the Pit. They want to learn a move.',o:[['Show them a little',{xp:1},'You show them how to dodge. They dodge into a wall. Progress.'],['Tell them to go home',{},'They go. They come back tomorrow.']]}];

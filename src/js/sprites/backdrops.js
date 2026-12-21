@@ -18,7 +18,7 @@ var L={
  hub:{g:['#140c26','#ffb060',.35],b:.5,h:[.48,.18,'#ffc8a0',.10],f:'embers_soft'},
  sewer:{g:['#06120c','#7dffb0',.35],b:.45,f:'fog'},
  office:{g:['#0d1220','#ffe2b0',.35],b:.45,f:'motes'},
- hall:{g:['#120a24','#bfe6ff',.4],b:.7,p:[[.5,.5,.5,'#8fd6ff',.2]],r:[[.5,.0,.5,.3,1.0,'#cfeeff',.12]],f:'motes'},
+ hall:{g:['#120a24','#bfe6ff',.3],b:.4,f:'motes'},
  wall:{g:['#060a18','#9fc4ff',.3],b:.4,f:'rain'},
  kaclass:{g:['#121018','#ffe6b0',.35],b:.45,r:[[.2,.0,.45,.2,1.1,'#fff2cc',.12]],f:'motes'},
  seam:{g:['#04141a','#8ff7ff',.3],b:.45,f:'motes_teal'},

@@ -17,7 +17,7 @@ low-health look and comic panels is a downloaded picture; the code places, tints
 | Measuring hall: rank card, wax seal, ornament | "Old Parchment Paper" by cron; "Medieval wax stamp, letters" by Nia Mi | CC0 | `build_panels.py` |
 | Measuring hall: felt board | ambientCG Fabric 030 (dyed baize green) inside ambientCG Wood 020 | CC0 | `build_panels.py` |
 | Measuring hall: brass weights | Varkalandar's weight pieces (battle props atlas) | CC-BY 3.0 | tools/battle-art |
-| Wave, town, castle, doors, scale, rubble, girder, gears, small figures, sword, hearts, the proctor's stamp | game-icons.net by Lorc and Delapouite | CC-BY 3.0 | `build_panels.py` (`render_svg.js` renders the SVGs) |
+| Wave, town, castle, doors, scale, rubble, girder, gears, small figures, sword, hearts, the proctor's stamp, the fishing hook and harpoon chain | game-icons.net by Lorc and Delapouite | CC-BY 3.0 | `build_panels.py` (`render_svg.js` renders the SVGs) |
 
 Rebuild: `bash tools/cinema-art/fetch_panels.sh`, then `python3 -I tools/cinema-art/build_brushes.py` and
 `python3 -I tools/cinema-art/build_panels.py` (needs headless Chromium at /tmp/chromium and Playwright), then `node tools/build.js`.

@@ -7,8 +7,10 @@ let GR=null,GRS=null;
 const GRPAL=[['#8fe9ff','143,233,255'],['#8fe9ff','143,233,255'],['#7fd8ff','127,216,255'],['#7fd8ff','127,216,255'],['#a99bff','169,155,255'],['#a99bff','169,155,255'],['#b9a8ff','185,168,255'],['#c6b4ff','198,180,255'],['#d8c8ff','216,200,255']];
 const GR_IGN=2.1,GR_RDY=3.6;
 function grSprites(){if(GRS)return GRS;const mk=(sz,f)=>{const c=document.createElement('canvas');c.width=c.height=sz;f(c.getContext('2d'),sz/2);return c};
-  const glow=rgb=>mk(64,(x,r)=>{const gr=x.createRadialGradient(r,r,0,r,r,r);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.12,'rgba(245,253,255,.95)');gr.addColorStop(.3,`rgba(${rgb},.5)`);gr.addColorStop(.62,`rgba(${rgb},.12)`);gr.addColorStop(1,`rgba(${rgb},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64)});
-  GRS={glow:{},sil:{},get(rgb){return this.glow[rgb]||(this.glow[rgb]=glow(rgb))}};return GRS}
+  // the glow: Kenney's soft round light (circle_05), a white core inside a tinted one (no drawn gradients)
+  const glow=rgb=>{const a=ASC.fxTex&&ASC.fxTex('circle_05','rgb('+rgb+')'),b=ASC.fxTex&&ASC.fxTex('circle_05','#ffffff');if(!a||!b)return null;return mk(128,(x,r)=>{x.globalCompositeOperation='lighter';x.drawImage(a,-r*.3,-r*.3,r*2.6,r*2.6);x.globalAlpha=.9;x.drawImage(b,r*.45,r*.45,r*1.1,r*1.1)})};
+  const blank=mk(4,()=>{});
+  GRS={glow:{},sil:{},get(rgb){return this.glow[rgb]||(this.glow[rgb]=glow(rgb))||blank}};return GRS}
 // a flat-colour copy of Ren's portrait, used as a rim light behind him
 function grSil(o,col){const k=col;if(GRS.sil[k]&&GRS.sil[k].src===o.c)return GRS.sil[k].c;const c=document.createElement('canvas');c.width=o.c.width;c.height=o.c.height;const x=c.getContext('2d');x.drawImage(o.c,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,c.width,c.height);GRS.sil[k]={src:o.c,c};return c}
 function startGrowth(tier,done){const n=[1,2,3,4,5,7,8,10,12][tier]||3,ms=[],ds=[];
@@ -24,9 +26,8 @@ function updateGrowth(dt){const sl=GR.t>GR_IGN&&GR.t<GR_IGN+.35?.35:1;GR.t+=dt*s
 function grLines(t,mw){const out=[];let line='';for(const w of String(t).split(' ')){const tt=line?line+' '+w:w;if(g.measureText(tt).width>mw&&line){out.push(line);line=w}else line=tt}if(line)out.push(line);return out}
 const grE=x=>1-Math.pow(1-clamp(x,0,1),3),grB=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 function grTx(n,col,x,y,s,rot,al){const t=ASC.fxTex&&ASC.fxTex(n,col);if(!t||al<=0)return false;g.globalAlpha=Math.min(1,al);if(rot){g.save();g.translate(x,y);g.rotate(rot);g.drawImage(t,-s/2,-s/2,s,s);g.restore()}else g.drawImage(t,x-s/2,y-s/2,s,s);g.globalAlpha=1;return true}
-function grBolt(x1,y1,x2,y2,seed,rgb,al){let r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280-.5};const n=9,px=[],py=[];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
-  for(let i=0;i<=n;i++){const f=i/n,o=(i&&i<n)?rnd()*L*.28*Math.sin(f*3.14):0;px.push(x1+dx*f+nx*o);py.push(y1+dy*f+ny*o)}
-  for(const [w,c] of [[7,`rgba(${rgb},${.25*al})`],[2.6,`rgba(${rgb},${.8*al})`],[1.1,`rgba(255,255,255,${al})`]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(px[0],py[0]);for(let i=1;i<=n;i++)g.lineTo(px[i],py[i]);g.stroke()}}
+/* lightning: Kenney's lightning textures stretched between the two points (ASC.wfx.bolt) */
+function grBolt(x1,y1,x2,y2,seed,rgb,al){try{ASC.wfx.bolt(g,x1,y1,x2,y2,'rgb('+rgb+')',al,1,seed|0)}catch(e){}}
 function drawGrowth(){
   const t=GR.t,S=grSprites(),[col,rgb]=GRPAL[GR.tier]||GRPAL[0],gl=S.get(rgb),ign=t-GR_IGN,lit=ign>0;
   const land=W>H*1.1;
@@ -41,7 +42,7 @@ function drawGrowth(){
   const core={x:bx+sz*.02,y:bot-sz*.2};// chest
   // god rays from above
   g.globalCompositeOperation='lighter';
-  const ra=clamp((t-.4)/1.2,0,1)*(lit?1.25:.7);for(let i=0;i<5;i++){const a=-.18+i*.09+Math.sin(T*.3+i)*.03;g.save();g.translate(bx+(i-2)*sz*.12,-H*.1);g.rotate(a);g.globalAlpha=ra*(.1+.05*Math.sin(T*.8+i*2));const gr=g.createLinearGradient(0,0,0,H*1.1);gr.addColorStop(0,`rgba(${rgb},.9)`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(-sz*.05,0,sz*.1,H*1.1);g.restore()}
+  const ra=clamp((t-.4)/1.2,0,1)*(lit?1.25:.7);for(let i=0;i<5;i++){const a=-.18+i*.09+Math.sin(T*.3+i)*.03;g.save();g.translate(bx+(i-2)*sz*.12,-H*.1);g.rotate(a);g.restore();const ax=bx+(i-2)*sz*.12,ay=-H*.1;wB('pk_spotlight_5','rgb('+rgb+')',ax,ay,ax-Math.sin(a)*H*1.1,ay+Math.cos(a)*H*1.1,sz*.22,ra*(.22+.1*Math.sin(T*.8+i*2)))}
   g.globalAlpha=1;
   // halo + big turning sigil behind him
   const ha=clamp((t-.5)/1.3,0,1);g.globalAlpha=ha*.65;g.drawImage(gl,bx-sz*.65,cy-sz*.75,sz*1.3,sz*1.3);g.globalAlpha=1;
@@ -54,10 +55,10 @@ function drawGrowth(){
     else{const s=grE(ign/.9),a=T*1.4+m.ph;dz=Math.sin(a);x=core.x*(1-s)+(oc.x+Math.cos(a)*orR)*s;y=core.y*(1-s)+(oc.y+dz*orRy-Math.sin(a*2+T)*sz*.03)*s;dz=s<1?1:dz}
     m.tr.push(x,y);if(m.tr.length>36)m.tr.splice(0,2);pos.push({m,x,y,dz,i})}
   const drawMote=(o)=>{const m=o.m,k=.62+.38*(o.dz+1)/2;g.globalCompositeOperation='lighter';
-    for(let j=2;j<m.tr.length;j+=2){const f=j/m.tr.length;g.strokeStyle=`rgba(${rgb},${f*.6*k})`;g.lineWidth=f*9*k;g.beginPath();g.moveTo(m.tr[j-2],m.tr[j-1]);g.lineTo(m.tr[j],m.tr[j+1]);g.stroke()}
+    for(let j=2;j<m.tr.length;j+=2){const f=j/m.tr.length;wB('trace_02','rgb('+rgb+')',m.tr[j-2],m.tr[j-1],m.tr[j],m.tr[j+1],f*16*k,f*.7*k)}
     const pul=(1+.2*Math.sin(T*7+o.i*1.3))*k*sz/420,s=26*pul;g.drawImage(gl,o.x-s*2,o.y-s*2,s*4,s*4);
     grTx('star_08','#ffffff',o.x,o.y,48*pul,T*.9+o.i,.8*k);grTx('flare_01',col,o.x,o.y,70*pul,0,.35*k);
-    g.fillStyle='#fff';g.beginPath();g.arc(o.x,o.y,3.4*pul,0,6.283);g.fill();g.globalCompositeOperation='source-over'};
+    grTx('circle_05','#ffffff',o.x,o.y,14*pul,0,1);g.globalCompositeOperation='source-over'};
   for(const o of pos)if(o.dz<0)drawMote(o);
   // Ren: painted portrait, rising out of the dark, rim-lit
   const o=hasPort('me')?portImg('me'):null;const ra2=clamp((t-.3)/1.3,0,1);
@@ -75,7 +76,7 @@ function drawGrowth(){
     g.globalAlpha=1;
     // surprise: little shock lines pop around his head
     if(lit&&ign>.3&&ign<1.3){const q=(ign-.3)/1,al=Math.sin(q*3.14),hx0=ps.lean*.6*sz,hy0=-sz*.78+ps.drop*.6*sz;g.strokeStyle=`rgba(255,255,255,${al*.9})`;g.lineCap='round';g.lineWidth=Math.max(2,sz*.008);
-      for(const sd of [-1,1])for(let k=0;k<3;k++){const a=(sd<0?3.1416:0)+sd*(-.55+k*.42)*-1,r1=sz*(.27+.03*q),r2=r1+sz*(.06+.03*Math.sin(q*3.14));g.beginPath();g.moveTo(hx0+Math.cos(a)*r1,hy0+Math.sin(a)*r1*.9);g.lineTo(hx0+Math.cos(a)*r2,hy0+Math.sin(a)*r2*.9);g.stroke()}g.lineCap='butt'}
+      for(const sd of [-1,1])for(let k=0;k<3;k++){const a=(sd<0?3.1416:0)+sd*(-.55+k*.42)*-1,r1=sz*(.27+.03*q),r2=r1+sz*(.06+.03*Math.sin(q*3.14));wB('trace_01','#ffffff',hx0+Math.cos(a)*r1,hy0+Math.sin(a)*r1*.9,hx0+Math.cos(a)*r2,hy0+Math.sin(a)*r2*.9,Math.max(5,sz*.022),al*.95)}g.lineCap='butt'}
     g.restore()}
   else{const hs=sz/130;drawStill('me',bx,bot-sz*.05,hs,3,{an:'cast',fr:5})}
   for(const o of pos)if(o.dz>=0)drawMote(o);
@@ -86,7 +87,7 @@ function drawGrowth(){
   if(!lit){const q=clamp((t-1.2)/(GR_IGN-1.2),0,1);if(q>0){const s=sz*(.05+.25*q*q);g.globalAlpha=q;g.drawImage(gl,core.x-s,core.y-s,s*2,s*2);grTx('star_09','#ffffff',core.x,core.y,s*2.2,T*3,q*.7);g.globalAlpha=1}}
   // ignition: flash, shockwave, lightning
   if(lit){if(ign<1.4){const e=ign;grTx('twirl_01',col,core.x,core.y,sz*2.4*grE(e/1.2),e*2,1-e/1.4);grTx('circle_05','#ffffff',core.x,core.y,sz*2*grE(e/.7),0,Math.max(0,1-e/.7)*.35);
-      g.strokeStyle=`rgba(${rgb},${Math.max(0,1-e/1)})`;g.lineWidth=8*(1-e/1.4)+1;const rr=grE(e/1)*Math.max(W,H)*.7;g.beginPath();g.ellipse(core.x,core.y,rr,rr*.55,0,0,6.283);g.stroke()}
+      const rr=grE(e/1)*Math.max(W,H)*.7;wR(core.x,core.y,rr,rr*.55,'rgb('+rgb+')',Math.max(0,1-e/1),'circle_02')}
     for(const b of GR.bolts){const L=sz*(.25+.35*((b.seed%7)/7));grBolt(core.x,core.y,core.x+Math.cos(b.a)*L,core.y+Math.sin(b.a)*L*.8,b.seed,rgb,clamp(b.life/.15,0,1))}
     const s=sz*.12*(1+.1*Math.sin(T*9));g.globalAlpha=.85;g.drawImage(gl,core.x-s,core.y-s,s*2,s*2);g.globalAlpha=1}
   g.globalCompositeOperation='source-over';
@@ -232,5 +233,5 @@ const FBS={list:[{id:'skip',name:'Undertow',tier:1,cd:4.5,desc:'Pulls a crowd in
      for(let i=pb.length-1;i>=0;i--)if(pb[i].life<=0)pb.splice(i,1)},
    use(id){const s=FBS.list.find(k=>k.id===id);if(!s||api.tier()<s.tier||(cds[id]||0)>0)return false;cds[id]=s.cd;for(let i=0;i<16;i++)fire(i/16*6.283,api.atk()*.8);api.suspicion(15);return true},
    cd(id){const s=FBS.list.find(k=>k.id===id);return s?(cds[id]||0)/s.cd:0},busy(){return false},
-   drawUnder(){},drawWorld(g){g.fillStyle='#bff3ff';for(const m of pb){g.beginPath();g.arc(m.x,m.y,m.r,0,6.283);g.fill()}},drawScreen(){},destroy(){}}}};
+   drawUnder(){},drawWorld(g){for(const m of pb){try{ASC.wfx.b(g,'trace_02','#bff3ff',m.x-m.vx*.04,m.y-m.vy*.04,m.x,m.y,m.r*3,.8);ASC.wfx.t(g,'circle_05','#bff3ff',m.x,m.y,m.r*7,m.r*7,0,.9)}catch(e){}}},drawScreen(){},destroy(){}}}};
 

@@ -292,12 +292,13 @@ HK.hubDraw=(g,W,H)=>{const P=E.P;if(!P||!P.wd&&!P.ch)return;const T=E.T,n=townBu
   const rows=n>=7?2:1;
   for(let r=0;r<rows;r++){const y0=hubY+26+r*46,sag=22+r*6,cnt=r?Math.max(3,(n-6)*2+3):Math.min(14,3+n*2);
     const yAt=x=>y0+sag*(1-Math.pow((x/W)*2-1,2))+Math.sin(T*.8+r)*2;
-    g.save();g.strokeStyle='rgba(30,26,22,.9)';g.lineWidth=1.5;g.beginPath();for(let x=0;x<=W;x+=W/24){const y=yAt(x);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
-    if(n>=6&&r===0){const cols=['#b8863a','#7a3a3a','#3d4a5c','#6b8a5a'];for(let i=0;i<18;i++){const x=(i+.5)*W/18,y=yAt(x);g.fillStyle=cols[i%4];g.beginPath();g.moveTo(x-7,y);g.lineTo(x+7,y);g.lineTo(x,y+12+Math.sin(T*2+i)*1.5);g.closePath();g.fill()}}
+    // the cord: Flare's painted chain, sagging between the eaves; paper flags: davididev's confetti squares, dyed;
+    // lanterns: Brian Pressley's Evoeon lantern (battle props atlas) with a Kenney glow (no drawn shapes)
+    g.save();try{for(let k=0;k<12;k++){const x0=k*W/12,x1=(k+1)*W/12;ASC.wfx.chain(g,x0,yAt(x0),x1,yAt(x1),.9,0)}}catch(e){}
+    if(n>=6&&r===0&&ASC.pnl){const cols=['#b8863a','#7a3a3a','#3d4a5c','#6b8a5a'];for(let i=0;i<18;i++){const x=(i+.5)*W/18,y=yAt(x);ASC.pnl.draw(g,'conf'+(i%2?1:0),x,y-1,16,{ay:0,col:cols[i%4],shade:.75,rot:Math.sin(T*2+i)*.12})}}
     for(let i=0;i<cnt;i++){const x=(i+.5)*W/cnt,y=yAt(x)+(n>=6&&r===0?14:4),sw=Math.sin(T*1.3+i*1.7)*.08,fl=.85+.15*Math.sin(T*7+i*3.1)*Math.sin(T*3.3+i);
       g.save();g.translate(x,y);g.rotate(sw);
-      g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(0,10,0,0,10,30);gr.addColorStop(0,`rgba(255,190,100,${.32*fl})`);gr.addColorStop(1,'rgba(255,150,60,0)');g.fillStyle=gr;g.fillRect(-30,-20,60,60);
-      g.globalCompositeOperation='source-over';g.fillStyle='#2a1e14';g.fillRect(-1,0,2,3);g.fillStyle=`rgba(255,${170+Math.round(40*fl)},90,.95)`;g.beginPath();g.ellipse(0,10,5.5,7.5,0,0,6.283);g.fill();g.fillStyle='#2a1e14';g.fillRect(-4,2,8,2);g.fillRect(-3,17,6,2);
+      try{ASC.wfx.t(g,'circle_05','#ffbe64',0,16,90,90,0,.45*fl);ASC.propDraw(g,'p2lantern',0,0,34,.8);ASC.wfx.t(g,'circle_05','#ffd890',0,16,24,24,0,.7*fl)}catch(e){}
       g.restore()}
     g.restore()}};
 

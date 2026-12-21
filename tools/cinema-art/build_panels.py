@@ -17,8 +17,8 @@ os.makedirs(TMP, exist_ok=True)
 ICONS = {'wave': 'lorc_big-wave', 'village': 'delapouite_village', 'castle': 'delapouite_castle', 'doors': 'delapouite_closed-doors',
          'scales': 'lorc_scales', 'stones': 'delapouite_stone-pile', 'bricks': 'delapouite_brick-pile', 'wall': 'delapouite_broken-wall',
          'beam': 'delapouite_i-beam', 'gears': 'lorc_gears', 'person': 'delapouite_person', 'walk': 'delapouite_walk',
-         'sword': 'lorc_broadsword', 'heart': 'lorc_glass-heart', 'stamper': 'delapouite_stamper'}
-SIZE = {'person': 300, 'walk': 300, 'heart': 96, 'sword': 300, 'stamper': 160}
+         'sword': 'lorc_broadsword', 'heart': 'lorc_glass-heart', 'stamper': 'delapouite_stamper', 'hook': 'lorc_fishing-hook', 'harpoon': 'lorc_harpoon-chain'}
+SIZE = {'person': 300, 'walk': 300, 'heart': 96, 'sword': 300, 'stamper': 160, 'hook': 96, 'harpoon': 128}
 
 def golem_svg():
     """GuieA_7's golem painting with its backdrop layers switched off."""

@@ -16,5 +16,5 @@ curl -sL -o wax.7z $O/Letters-WaxStamp.7z                        # Nia Mi, CC0 (
 # ambientCG Fabric 030 and Wood 020 colour maps (CC0) into /tmp/pan/tex as Fabric_030.jpg, Wood_020.jpg (zuujis-cc0 mirror, see tools/battle-art/fetch_floors.py)
 cd /tmp/gi   # game-icons.net, Lorc and Delapouite, CC-BY 3.0
 for n in lorc/big-wave delapouite/village delapouite/castle delapouite/closed-doors lorc/scales delapouite/stone-pile delapouite/brick-pile \
-         delapouite/broken-wall delapouite/i-beam lorc/gears delapouite/person delapouite/walk lorc/broadsword lorc/glass-heart delapouite/stamper; do
+         delapouite/broken-wall delapouite/i-beam lorc/gears delapouite/person delapouite/walk lorc/broadsword lorc/glass-heart delapouite/stamper lorc/fishing-hook lorc/harpoon-chain; do
   curl -s -o "$(echo $n | tr / _).svg" $R/$n.svg; done

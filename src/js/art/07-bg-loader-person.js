@@ -13,7 +13,7 @@ function buildLayer(name, W, H, dpr, key) {
   c.scale(dpr, dpr);
   var data = {};
   try { data = BG[name].st(c, W, H, RNG(hashStr(name) + 7), dpr) || {}; } catch (e) { data = {}; data.err = e; }
-  return { key: key, cv: cv, data: data };
+  return { key: key, cv: cv, data: data, w: W, h: H };
 }
 function layerBlank(L) { // Safari stops drawing into new canvases once memory runs out: they come back empty
   try { var c = L.cv.getContext('2d'), w = L.cv.width, h = L.cv.height, pts = [[.5, .5], [.2, .8], [.8, .2]];
@@ -42,7 +42,8 @@ function bg(name, g, W, H, t, opt) {
   try {
     var dpr = dprOf(g), L = getLayer(name, Math.round(W), Math.round(H), dpr);
     g.drawImage(L.cv, 0, 0, W, H);
-    if (!L.data.err) BG[name].dyn(g, W, H, t, opt, L.data);
+    // the layer was built at a rounded-up size and drawn squeezed to fit, so draw the moving parts in the same frame
+    if (!L.data.err) { if (L.w && L.h) g.scale(W / L.w, H / L.h); BG[name].dyn(g, L.w || W, L.h || H, t, opt, L.data); }
   } catch (e) { rep(e); }
   g.restore();
 }

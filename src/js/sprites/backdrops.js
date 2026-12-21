@@ -25,7 +25,7 @@ var L={
  kayard:{g:['#18120a','#ffe0a0',.2],b:.2,f:'dust'},
  market:{g:['#2a2030','#fff0d0',.2],b:.2,f:'dust'},
  kagate:{g:['#141018','#ffe0b0',.2],b:.25,f:''},
- kbculvert:{g:['#0a0816','#b8a8ff',.4],b:.55,p:[[.5,.5,.35,'#c8b8ff',.12]],h:[.62,.25,'#a898e0',.10],f:'fog drips'},
+ kbculvert:{g:['#0a0816','#b8a8ff',.25],b:.4,f:'fog'},
  docks:{g:['#060c1a','#ffc070',.35],b:.45,f:'fog'},
  archive:{g:['#140c08','#ffc070',.3],b:.4,f:'motes'},
  clinic:{g:['#0c1410','#fff0c0',.25],b:.35,f:'motes'},

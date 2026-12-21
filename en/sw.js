@@ -1,44 +1,79 @@
-// Offline helper: keeps the game on the phone so it runs with no internet.
-// The game page comes from the network when it answers within 4 seconds; otherwise the kept copy opens and the new
-// version downloads in the background for the next open. The kept copy is refreshed every time the page loads online.
-const V='measured-en-5f62de2f43',FILES=["./fonts.css", "./manifest.webmanifest", "./app/icon-180.png", "./app/icon-192.png", "./app/icon-512.png", "../fonts/07c3c732a90e.woff2", "../fonts/1957dea77b23.woff2", "../fonts/4197af6fbbb4.woff2", "../fonts/4230ff7b3da0.woff2", "../fonts/61ebb3b0391d.woff2", "../fonts/6b2267579203.woff2", "../fonts/7a5693062055.woff2", "../fonts/7f529b00a20c.woff2", "../fonts/9eab880d018f.woff2", "../fonts/ac25a2ed8401.woff2", "../fonts/ced6a51bc8c2.woff2", "../fonts/d61f1d49a117.woff2", "../fonts/e05ecec046b8.woff2", "../fonts/eb4f37277612.woff2"];
+// Offline helper: keeps the game on the phone so it runs with no internet, and brings in new versions.
+// How updates reach the Home Screen app (the game page is a ~20 MB file):
+//  - The kept copy of the page lives in its own cache (PG), tagged with its build number (x-measured-v).
+//  - On each open, the helper asks the server for version.json (a few bytes, 2.5 s at most).
+//    Same build, offline, or no answer in time: the kept copy opens at once.
+//    A newer build: a small "Getting the new version" screen opens instead. It downloads the new page
+//    in the open app (not in the background, where the phone may stop it when the app closes), shows the
+//    progress, keeps it, and starts the game. "Play the old version" skips it for now.
+//  - The game also checks version.json when it comes back to the front (offline.js) and offers the update.
+// Saves (localStorage / IndexedDB) are never touched here.
+const V='measured-en-2e0a57a3cc',FILES=["./fonts.css", "./manifest.webmanifest", "./app/icon-180.png", "./app/icon-192.png", "./app/icon-512.png", "../fonts/07c3c732a90e.woff2", "../fonts/1957dea77b23.woff2", "../fonts/4197af6fbbb4.woff2", "../fonts/4230ff7b3da0.woff2", "../fonts/61ebb3b0391d.woff2", "../fonts/6b2267579203.woff2", "../fonts/7a5693062055.woff2", "../fonts/7f529b00a20c.woff2", "../fonts/9eab880d018f.woff2", "../fonts/ac25a2ed8401.woff2", "../fonts/ced6a51bc8c2.woff2", "../fonts/d61f1d49a117.woff2", "../fonts/e05ecec046b8.woff2", "../fonts/eb4f37277612.woff2"];
 const LZ={"cast/a10_seren.webp":"5b527fae34","cast/a12_weigher.webp":"32465a4d0c","cast/a13_vask.webp":"c952d323a3","cast/a1_pit_cinder.webp":"0ed3e01000","cast/a1_pit_gannet.webp":"a33d1276c3","cast/a1_pit_hobb.webp":"bcc905c900","cast/a1_pit_lamb.webp":"a563ac1525","cast/a1_pit_marl.webp":"4870015230","cast/a1_pit_pennies.webp":"4626dfff4c","cast/a1_tilda.webp":"df4b93ff5e","cast/a2_anselm.webp":"89872b723a","cast/a2_kettle.webp":"6f370d95da","cast/a2_lamp.webp":"00df0595d2","cast/a2_mosse.webp":"0f65d37238","cast/a2_sal.webp":"9a6eda4230","cast/a3_dace.webp":"29af67cb59","cast/a3_hale.webp":"026432a216","cast/a3_mirror.webp":"f3f633f89b","cast/a3_pim.webp":"47da9a930e","cast/a3_pit_gant.webp":"b4243e6a45","cast/a3_pit_hask.webp":"723f88e878","cast/a3_pit_liesl.webp":"45e9bb107c","cast/a4_haig.webp":"caf4ca9cd6","cast/a6_senn.webp":"9671503767","cast/a8_corvo.webp":"7b520b30a1","cast/a8_ossery.webp":"a4b7d0735a","cast/a9_orrel.webp":"6b8e0a9996","cast/ama.webp":"f4bc078986","cast/b_a11_drinker.webp":"bba8274c3f","cast/b_a11_gilded.webp":"9462aab996","cast/b_a11_harbour.webp":"233688634f","cast/b_a11_hunter.webp":"5537493ede","cast/b_a11_lampless.webp":"b777fe551b","cast/b_a11_snapline.webp":"9116ef3bd7","cast/b_a11_warden.webp":"770fc9e563","cast/b_a12_layer.webp":"568949a314","cast/b_a12_newlamp.webp":"6aca757fad","cast/b_a12_ram.webp":"f56fc26ed0","cast/b_a12_seam.webp":"6d528421dc","cast/b_a13_commodore.webp":"b1fa23e2ee","cast/b_a13_flagtaker.webp":"b9546add2d","cast/b_a13_gold.webp":"3885b61190","cast/b_a13_hound.webp":"aebe440263","cast/b_a13_taker.webp":"5f1363d924","cast/b_a13_tower.webp":"fb1a30b61e","cast/b_a14_fist.webp":"0087d5f8dc","cast/b_a14_quarry.webp":"24ad2b780d","cast/b_a14_seam.webp":"ff646283f7","cast/b_a14_tallow.webp":"7532dffa9c","cast/b_a15_council.webp":"fae9275eb9","cast/b_a15_dark.webp":"e34a709cbd","cast/b_a15_surge.webp":"0ada08c8b0","cast/b_a15_vanguard.webp":"17768d886d","cast/b_a15_wyrm.webp":"73844884f5","cast/b_a16_chainship.webp":"a37a72ddd5","cast/b_a16_hollow.webp":"9abd794e6e","cast/b_a16_lampeater.webp":"d1783a1815","cast/b_a16_maw.webp":"4606296454","cast/b_a16_scale.webp":"462fc0cbc8","cast/b_a17_ledger.webp":"83ce283916","cast/b_a17_tidecalf.webp":"2f93ebd8c0","cast/b_a18_hookcaptain.webp":"f3b850e392","cast/b_a18_memory.webp":"68fe70bbd7","cast/b_a18_whitehook.webp":"e49681787a","cast/b_a18_wildtide.webp":"27015f0789","cast/b_a19_outpost.webp":"9e6cda72e5","cast/b_a19_rimewalker.webp":"3a6089470b","cast/b_a19_rootserpent.webp":"5c3bba1618","cast/b_a19_stormteeth.webp":"1680148f8c","cast/b_a19_weighedagain.webp":"3811b548f6","cast/b_a1_copperjack.webp":"5381ed3f25","cast/b_a1_deacon.webp":"400e323828","cast/b_a1_lamp.webp":"621a875808","cast/b_a1_tallow.webp":"c04532604a","cast/b_a20_icewyrm.webp":"9cfc3b3e55","cast/b_a20_postguard.webp":"3c06a187f3","cast/b_a21_cartwarden.webp":"33530f6244","cast/b_a21_stalker.webp":"336b4d46c5","cast/b_a22_ledgerwyrm.webp":"85d8ca3bde","cast/b_a22_pressarm.webp":"053ac02fad","cast/b_a22_surge.webp":"a2629ca0a5","cast/b_a23_rootmother.webp":"e92427a90d","cast/b_a23_sluicebeast.webp":"7a04742c18","cast/b_a24_archon.webp":"c909931bb1","cast/b_a24_bookwyrm.webp":"57ad1c48f0","cast/b_a24_quietwarden.webp":"0669b0cf55","cast/b_a25_cutter.webp":"f5217946f8","cast/b_a25_keepers.webp":"d0dd3fd66c","cast/b_a26_ironclad.webp":"97af3ac98a","cast/b_a26_whiteadmiral.webp":"e5f4b5d330","cast/b_a27_colossus.webp":"ece05c00e9","cast/b_a27_petal.webp":"2d2c4fb8aa","cast/b_a28_bloom.webp":"b5c9f24b15","cast/b_a2_breaker.webp":"ab756dddd5","cast/b_a2_cistern.webp":"b6eb9d3c3a","cast/b_a2_porter.webp":"5513db49ca","cast/b_a2_reference.webp":"db81f657ff","cast/b_a2_rimer.webp":"12e94f3337","cast/b_a2_tidewalker.webp":"0330f6611d","cast/b_a3_bell.webp":"e29a5ed09d","cast/b_a3_canopy.webp":"648c4b0555","cast/b_a3_crest.webp":"1efeeb15fd","cast/b_a3_gallow.webp":"6f87e74909","cast/b_a3_lock.webp":"491865ddeb","cast/b_a4_lamp.webp":"5e09474118","cast/b_a4_last.webp":"60646188b5","cast/b_a4_nest.webp":"2d68c5abba","cast/b_a5_choir.webp":"9b1faefea8","cast/b_a5_crowd.webp":"7cdd746f75","cast/b_a5_index.webp":"f193ceb750","cast/b_a5_sea.webp":"1b642b1941","cast/b_a6_breach.webp":"2b58352c8b","cast/b_a6_hairline.webp":"a3739ad231","cast/b_a6_ledger.webp":"c22e96eb75","cast/b_a6_sounding.webp":"89f0f99096","cast/b_a6_zero.webp":"804b594b10","cast/b_a7_arm.webp":"4712824c04","cast/b_a7_highwater.webp":"44803002ca","cast/b_a7_kindled.webp":"3a29c99bfe","cast/b_a7_lantern.webp":"b911545fc4","cast/b_a7_twothousand.webp":"ce13e8d0d7","cast/b_a7_unbound.webp":"e53f8d1519","cast/b_a8_ballast.webp":"a5c2079f7d","cast/b_a8_deepling.webp":"4d14e5315f","cast/b_a8_tether.webp":"0b165c378a","cast/b_a8_wake.webp":"e39c03d914","cast/b_a9_chainbound.webp":"44788fb464","cast/b_a9_hound.webp":"fe967a073c","cast/b_a9_ninth.webp":"a4dd8794dc","cast/b_a9_overseer.webp":"06300e0125","cast/b_a9_scale3.webp":"9610e6b3f6","cast/b_ka_coalwife.webp":"2779cf4d84","cast/b_ka_scrape.webp":"7c16737331","cast/b_kb_brassback.webp":"3f697d3dcb","cast/b_kb_drowneel.webp":"e920031ae6","cast/b_kb_gristle.webp":"9275ba171c","cast/bran.webp":"109a4c2f76","cast/corin.webp":"34d710b2e3","cast/e_brood.webp":"8189c9587b","cast/e_brute.webp":"87c23b945b","cast/e_captain.webp":"3cfc6f78d7","cast/e_cart.webp":"1894f887bb","cast/e_chainbound.webp":"686d41746a","cast/e_chanter.webp":"c49ee47bc1","cast/e_cutpurse.webp":"ba44d77571","cast/e_deepeel.webp":"a72f6c5205","cast/e_deserter.webp":"4389c1e896","cast/e_drowned.webp":"ccff578d91","cast/e_fiend.webp":"dfb112ecbf","cast/e_frostthing.webp":"16c9e9d3e1","cast/e_gargoyle.webp":"85c9dd1045","cast/e_goldguard.webp":"1b67957d0b","cast/e_hollowling.webp":"0a69747d93","cast/e_imp.webp":"096bc3a14a","cast/e_kadrill.webp":"00e836df22","cast/e_keeper.webp":"2f77397ae4","cast/e_lampless.webp":"e3c0260a72","cast/e_leaper.webp":"234b7ce62c","cast/e_ledgerling.webp":"be69e9adb3","cast/e_mauler.webp":"e6c82a384c","cast/e_maw.webp":"06ae377b32","cast/e_occultist.webp":"0b7c645331","cast/e_petalguard.webp":"f8974c2b83","cast/e_pruner.webp":"4780db9e4c","cast/e_raider.webp":"c6bb5d342f","cast/e_rooteel.webp":"10dda43422","cast/e_rootspawn.webp":"27240a5fd0","cast/e_sapper.webp":"191045b0ee","cast/e_siegemarine.webp":"d5c07de915","cast/e_taker.webp":"63970f8e4a","cast/e_troll.webp":"9db234a722","cast/e_unlit.webp":"d2deaa9546","cast/e_volley.webp":"50f7f18382","cast/e_warchief.webp":"30b3d8de79","cast/e_warden.webp":"278d54ab0b","cast/e_weigher.webp":"185a3341ef","cast/e_werebear.webp":"81a81e0aa2","cast/e_werewolf.webp":"a328fd446f","cast/e_whitemarine.webp":"1dda520a5b","cast/en_archer.webp":"f9ee58071f","cast/en_knight.webp":"bcfdafedd3","cast/en_mage.webp":"18632a4db4","cast/hanne.webp":"d70f4de1e0","cast/isolde.webp":"a2e55525c8","cast/ka_haddow.webp":"31a2e8dea3","cast/ka_thorne.webp":"c8e491ecba","cast/maren.webp":"52ae193c65","cast/marrow.webp":"8bb54ff859","cast/p2_brannoch.webp":"6c7179fe18","cast/p2_crane.webp":"c390a1731d","cast/p2_mercer.webp":"e6fd6fd94f","cast/p2_oke.webp":"c2bd1bd629","cast/p2_tamsin.webp":"11365c288f","cast/p2_ulla.webp":"4c9e6accd6","cast/penhallow.webp":"7f2c1b51a5","cast/pia.webp":"0c046a5e53","cast/quill.webp":"66aa2850e7","cast/teo.webp":"1c6958a47a","cast/wex.webp":"dde7bcce6d","music/boss-epic.m4a":"424428f115","music/streets.m4a":"28801c4b96","music/under.m4a":"7bfdb9086c"};
-const TOTAL=21448556;
+const TOTAL=21451763;
+const PG='measured-page-en';// not "measured-en-...": older helpers delete those caches, and this one must survive
 function tell(m){self.clients.matchAll({includeUncontrolled:true,type:'window'}).then(cs=>cs.forEach(c=>c.postMessage(m)))}
 // install is quick (small files only), so it cannot time out on a slow phone connection
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(res=>{if(res.ok)return c.put(f,res)}).catch(()=>{})))).then(()=>self.skipWaiting()))});
-// activate: carry the last kept copy of the page into the new cache (so the game still opens at once while the new
-// version downloads), then drop old caches.
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(async ks=>{const c=await caches.open(V);
-  if(!(await c.match('./index.html')))for(const k of ks){if(k===V||!k.startsWith('measured-en-'))continue;const h=await (await caches.open(k)).match('./index.html');if(h){await c.put('./index.html',h);break}}
-  // keep fight bodies and music that did not change, so a new version doesn't throw them away (a boss whose body
-  // can't load shows as a dark shape: on a slow or no connection that looked like an invisible boss)
+// activate: move the kept page of an older helper into PG (untagged, so the next online open updates it),
+// keep fight bodies and music that did not change, then drop old caches.
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(async ks=>{const c=await caches.open(V),pg=await caches.open(PG);
+  if(!(await pg.match('./index.html')))for(const k of ks){if(k===V||!k.startsWith('measured-en-'))continue;const h=await (await caches.open(k)).match('./index.html');if(h){await pg.put('./index.html',h);break}}
+  // (a boss whose body can't load shows as a dark shape: on a slow or no connection that looked like an invisible boss)
   for(const k of ks){if(k===V||!k.startsWith('measured-en-'))continue;const o=await caches.open(k);
     for(const q of await o.keys()){const rel=lzRel(q.url),h=rel&&LZ[rel];if(!h)continue;const key=lzKey(rel);if(await c.match(key))continue;
       const res=await o.match(q);if(!res||!res.ok||res.status!==200)continue;
       const got=new URL(q.url).searchParams.get('h');if(got===h||(!got&&(await hashOf(res.clone()))===h))await c.put(key,res).catch(()=>{})}}
   await Promise.all(ks.filter(k=>k.startsWith('measured-en-')&&k!==V).map(k=>caches.delete(k)));
   // first visit: the page was loaded before this helper existed, so keep a copy for offline now (not awaited, so it can't stall)
-  if(!(await c.match('./index.html')))fetch('./index.html',{cache:'no-cache'}).then(res=>{if(res.ok)return c.put('./index.html',res).then(()=>tell({t:'dl',p:100}))}).catch(()=>{})}).then(()=>self.clients.claim()))});
-// The page comes from the network, but if a kept copy exists and the network has not answered in 4 seconds,
-// the kept copy opens right away and the new version keeps downloading in the background for next time.
-// (A new build is a 16 MB download; on a slow connection, waiting for it looked like a frozen game.)
-function page(e){const cP=caches.open(V),ready=()=>tell({t:'dl',p:100});
-  const work=cP.then(c=>c.match('./index.html')).then(h=>h||caches.match('./index.html')).then(hit=>{
-    const raw=fetch('./index.html',{cache:'no-cache'}).then(res=>{if(!res.ok)throw 0;return res});
-    // nothing kept yet: hand the download straight to the page, and keep a copy
-    if(!hit){const store=raw.then(res=>{const cp=res.clone();return cP.then(c=>c.put('./index.html',cp))}).then(ready).catch(()=>{});return {resp:raw,store}}
-    // a kept copy exists: wait for the WHOLE new page (fetch resolves on headers alone), at most 4 seconds
-    const full=raw.then(res=>res.blob().then(b=>({b,h:res.headers})));
-    const store=full.then(o=>cP.then(c=>c.put('./index.html',new Response(o.b,{headers:o.h})))).then(ready).catch(()=>{});
-    const fresh=full.then(o=>new Response(o.b,{headers:o.h}));
-    return {resp:Promise.race([fresh.catch(()=>hit),new Promise(ok=>setTimeout(()=>ok(hit),4000))]),store}});
-  e.waitUntil(work.then(w=>w.store).catch(()=>{}));
-  return work.then(w=>w.resp)}
+  if(!(await pg.match('./index.html')))fetch('./index.html',{cache:'no-cache'}).then(res=>{if(res.ok)return res.blob().then(b=>keep(b)).then(()=>tell({t:'dl',p:100}))}).catch(()=>{})}).then(()=>self.clients.claim()))});
+// the build number written near the top of the page (<meta name="measured-build">)
+async function buildOf(blob){try{const m=/<meta name="measured-build" content="([^"]+)"/.exec(await blob.slice(0,16384).text());return m?m[1]:''}catch(e){return ''}}
+async function keep(blob,want){const v=await buildOf(blob);
+  await (await caches.open(PG)).put('./index.html',new Response(blob,{headers:{'content-type':'text/html; charset=utf-8','x-measured-v':v,'x-measured-want':want||v,'x-measured-at':String(Date.now())}}))}
+function kept(){return caches.open(PG).then(c=>c.match('./index.html')).catch(()=>null)}
+// the newest build on the server, or null when offline or slow
+function latest(ms){return Promise.race([fetch('./version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),ms))])}
+async function page(e){const u=new URL(e.request.url),hit=await kept();
+  if(!hit){// nothing kept yet: hand the download straight to the page, and keep a copy
+    const raw=await fetch('./index.html',{cache:'no-cache'});
+    if(raw.ok)e.waitUntil(raw.clone().blob().then(b=>keep(b)).then(()=>tell({t:'dl',p:100})).catch(()=>{}));
+    return raw}
+  if(u.searchParams.has('old'))return hit;
+  const live=await latest(2500),have=hit.headers.get('x-measured-v')||'';
+  if(live&&live.v&&live.v!==V)e.waitUntil(self.registration.update().catch(()=>{}));
+  // up to date, offline, or the server already gave us its newest page for this build (don't loop if it is still updating)
+  if(!live||!live.v||live.v===have||live.v===hit.headers.get('x-measured-want'))return hit;
+  return new Response(updater(live),{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store'}})}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
-  if(r.mode==='navigate'||u.pathname.endsWith('/index.html')){e.respondWith(page(e));return}
+  if(u.searchParams.has('get')||u.pathname.endsWith('/version.json'))return;// the updater's download and the version check go straight to the network
+  if(r.mode==='navigate'||u.pathname.endsWith('/index.html')){e.respondWith(page(e).catch(()=>kept().then(h=>h||fetch(r))));return}
   const rel=lzRel(r.url);if(rel&&LZ[rel]&&!r.headers.has('range')){e.respondWith(lazy(rel,r));return}
   e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.status===200)c.put(r,res.clone()).catch(()=>{});return res}))))});
+// The "Getting the new version" screen. It runs in the open app, so the download is not stopped like a background one.
+function updater(live){const sz=+live.size||TOTAL;return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Measured</title>
+<style>html,body{margin:0;height:100%;background:#0b0f1a;color:#e8dfca;font:16px/1.45 system-ui,-apple-system,sans-serif;text-align:center}
+main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+img{width:96px;height:96px;border-radius:22px;box-shadow:0 0 34px rgba(127,230,255,.3)}h1{font:600 30px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:20px 0 4px}
+#t{margin:14px 0 10px;font-weight:600}.bar{width:min(300px,80vw);height:8px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fc3e8,#9ff3ff);transition:width .25s}
+p{color:#b9b2a2;font-size:14px;max-width:320px;margin:12px 0 0}button{display:block;width:240px;margin:12px auto 0;padding:13px;border-radius:8px;border:1px solid rgba(159,243,255,.55);background:transparent;color:#bff4ff;font:600 16px system-ui,sans-serif}
+button.go{background:linear-gradient(180deg,#9ff3ff,#4fc3e8);color:#06121a;border:0}</style></head>
+<body><main><img src="app/icon-192.png" alt=""><h1>Measured</h1><div id="t">Getting the new version…</div><div class="bar"><i id="b"></i></div>
+<p id="n">Keep the app open until this is done. Your save is safe.</p><button id="again" class="go" hidden>Try again</button><button id="old">Play the old version</button></main>
+<script>(function(){var SZ=${sz},WANT=${JSON.stringify(live.v)},t=document.getElementById('t'),b=document.getElementById('b'),n=document.getElementById('n'),ag=document.getElementById('again');
+document.getElementById('old').onclick=function(){location.replace('./?old=1')};ag.onclick=function(){location.reload()};
+function fail(){t.textContent='Could not get the new version.';n.textContent='Check your internet and try again. Your save is safe.';ag.hidden=false}
+function pct(x){var p=Math.min(99,Math.floor(x*100/SZ));b.style.width=p+'%';t.textContent='Getting the new version… '+p+'%'}
+fetch('./index.html?get='+encodeURIComponent(WANT)+'&t='+Date.now(),{cache:'no-store'}).then(function(res){if(!res.ok)throw 0;
+  if(!res.body||!res.body.getReader)return res.blob();var rd=res.body.getReader(),parts=[],got=0;
+  return (function pump(){return rd.read().then(function(s){if(s.done)return new Blob(parts,{type:'text/html'});parts.push(s.value);got+=s.value.length;pct(got);return pump()})})()
+}).then(function(blob){return blob.slice(Math.max(0,blob.size-512)).text().then(function(tail){if(blob.size<SZ*0.5||!/<\\/html>\\s*$/i.test(tail))throw 0;
+  return blob.slice(0,16384).text()}).then(function(head){var m=/<meta name="measured-build" content="([^"]+)"/.exec(head),v=m?m[1]:'';
+  return caches.open(${JSON.stringify(PG)}).then(function(c){return c.put('./index.html',new Response(blob,{headers:{'content-type':'text/html; charset=utf-8','x-measured-v':v,'x-measured-want':WANT,'x-measured-at':String(Date.now())}}))})})
+}).then(function(){b.style.width='100%';t.textContent='Done. Starting…';location.replace('./')}).catch(fail)})()</script></body></html>`}
 // fight bodies (cast/) and music: kept under their content hash, fetched again only when the file changed;
 // a failed download is tried once more before giving up
 function lazy(rel,r){const key=lzKey(rel);return caches.open(V).then(c=>c.match(key).then(hit=>hit||caches.match(key)).then(hit=>{if(hit)return hit;

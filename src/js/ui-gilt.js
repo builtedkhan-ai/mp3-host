@@ -9,6 +9,11 @@ document.head.appendChild(s);
 let portC=null;
 A.ui={gem:(col,sz)=>'<i class="ugem" style="--c:'+(col||'#c9a45e')+(sz?';--gs:'+sz+'px':'')+'"></i>',
   port(){if(portC)return portC;try{const E=A.eng||{},o=E.portImg?E.portImg('me'):null;if(o&&o.c&&o.c.width){portC=o.c.toDataURL('image/webp',.85);document.documentElement.style.setProperty('--ren-port','url('+portC+')');return portC}}catch(e){}return ''}};
+/* the gold frame as a picture, for canvas-drawn boards (puzzle tiles): A.ui.frame(g,x,y,w,h,b) draws it 9-slice with border b px */
+const fim=new Image();fim.src='@asset:img/ui/frame-gilt.webp';
+A.ui.frame=(g,x,y,w,h,b)=>{if(!fim.complete||!fim.naturalWidth)return false;const S=30,W=fim.naturalWidth,H=fim.naturalHeight;b=Math.max(2,Math.min(b,w/2,h/2));
+  const sx=[0,S,W-S,W],sy=[0,S,H-S,H],dx=[x,x+b,x+w-b,x+w],dy=[y,y+b,y+h-b,y+h];
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){if(i===1&&j===1)continue;const sw=sx[i+1]-sx[i],sh=sy[j+1]-sy[j],dw=dx[i+1]-dx[i],dh=dy[j+1]-dy[j];if(sw>0&&sh>0&&dw>0&&dh>0)g.drawImage(fim,sx[i],sy[j],sw,sh,dx[i],dy[j],dw,dh)}return true};
 /* Ren's medal on the battle health bar: set the portrait once it has loaded */
 let tries=0;const tk=setInterval(()=>{if(A.ui.port()||++tries>90)clearInterval(tk)},2000);
 })();

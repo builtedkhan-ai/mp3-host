@@ -197,3 +197,72 @@
 #res .rows .rrw{display:flex;justify-content:center;border:0;padding:0}
 #res h2{padding-top:46px}#res h2::before{width:120px;height:44px}
 @media (orientation:landscape) and (max-height:500px){#res .rows .rt{padding:5px 4px}#res h2{padding-top:34px}#res h2::before{width:92px;height:34px}#res .rows{grid-template-columns:none}}
+
+/* =====================================================================================================
+   PASS 2 (Dec 21, Z: "Redo the rest now"): story dialogue, choices, title cards, title screen, puzzles,
+   quiet work, recap, skip/tap chips. Same frame, gem and swirl art; no new drawing.
+   ===================================================================================================== */
+/* story dialogue */
+#dlg{border:10px solid transparent;border-image:var(--ui-frame) 30/10px stretch;border-radius:0;background:linear-gradient(180deg,rgba(24,29,40,.95),rgba(10,13,19,.97)) padding-box;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:16px 18px 18px}
+#dlg .who{top:-22px;left:16px;padding:3px 14px 3px 26px;border-radius:0;background:linear-gradient(180deg,#f7eed8,#dccaa0);color:#1d1710;border:1px solid #b8914a;box-shadow:0 0 0 1px #3a2a10,0 3px 8px rgba(0,0,0,.5)}
+#dlg .who::before{content:"";position:absolute;left:8px;top:50%;width:11px;height:11px;margin-top:-5.5px;background:#8a6420;-webkit-mask:var(--ui-gem) center/contain no-repeat;mask:var(--ui-gem) center/contain no-repeat}
+#dlg .txt{color:#efe7d6}
+#dlg .nx{color:var(--g2);letter-spacing:.18em;display:flex;align-items:center;gap:6px;animation:gNx 1.6s ease-in-out infinite}
+#dlg .nx::after{content:"";width:9px;height:9px;background:var(--g1);-webkit-mask:var(--ui-gem) center/contain no-repeat;mask:var(--ui-gem) center/contain no-repeat}
+@keyframes gNx{0%,100%{opacity:.55}50%{opacity:1}}
+#dlg.think{background:radial-gradient(ellipse at 20% 0%,rgba(143,233,255,.14),rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(18,30,38,.95),rgba(8,14,19,.97)) padding-box}
+#dlg.think .who{background:linear-gradient(180deg,#d9f7ff,#8fd6ea);color:#062430;border-color:#5fb8d0}
+#dlg.think .who::before{background:#0d4a5e}
+#dlg.log{background:linear-gradient(180deg,#f2e8d0,#e1d1ad) padding-box;color:#2a241c}
+#dlg.log .who{background:linear-gradient(180deg,#3a2f22,#231c14);color:#f3e6c8;border-color:#7a5a22}
+#dlg.log .who::before{background:var(--g2)}
+#dlg.log .nx{color:#7a5a22}#dlg.log .nx::after{background:#7a5a22}
+#dlg.crowd .who{background:linear-gradient(180deg,#5d544b,#3c352f);color:#f0e9dc;border-color:#8a7a62}
+#dlg.crowd .who::before{background:#d8c9a8}
+/* choices */
+.ch{position:relative;border:1px solid rgba(201,164,94,.55);border-radius:2px;background:linear-gradient(180deg,rgba(28,34,46,.97),rgba(13,16,23,.98));color:#f1e9d8;padding-left:32px;box-shadow:inset 0 1px 0 rgba(255,236,196,.08),0 4px 12px rgba(0,0,0,.5)}
+.ch::before{content:"";position:absolute;left:12px;top:50%;width:11px;height:11px;margin-top:-5.5px;background:var(--g2);-webkit-mask:var(--ui-gem) center/contain no-repeat;mask:var(--ui-gem) center/contain no-repeat}
+.ch:active,.ch:focus-visible{border-color:var(--g1);background:linear-gradient(180deg,rgba(60,52,32,.97),rgba(26,22,14,.98))}
+.ch:disabled{opacity:.45}
+/* title cards between scenes */
+#card{background:radial-gradient(ellipse at 50% 50%,rgba(34,28,16,.9),rgba(5,6,8,.95) 66%);flex-direction:column;gap:10px}
+#card::before,#card::after{content:"";width:170px;height:62px;background:var(--ui-swirl) center/contain no-repeat;opacity:.95}
+#card::after{transform:scaleY(-1)}
+#card b{background:linear-gradient(180deg,#fffaf0,#f3dca2 45%,#b98a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.85));letter-spacing:.14em}
+#card.gift::before{content:'Story Gift';width:auto;height:auto;padding-top:62px;background:var(--ui-swirl) top center/170px 62px no-repeat;opacity:1}
+#card.gift::after{display:none}
+#card.gift b{background:linear-gradient(180deg,#fff4d0,#ffd27a);-webkit-background-clip:text;background-clip:text}
+/* skip / tap / trailer chips */
+#skip,#trSkip{border:1px solid var(--g2);background:linear-gradient(180deg,rgba(28,34,46,.92),rgba(12,15,21,.94));color:var(--g1);border-radius:3px;box-shadow:0 0 0 1px #1c140c,0 3px 8px rgba(0,0,0,.5)}
+#tapc{color:var(--g1);letter-spacing:.22em}
+/* title screen */
+#title h1{background:linear-gradient(180deg,#fffaf0,#f3dca2 45%,#b98a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px rgba(0,0,0,.85))}
+#title h1::after{content:"";display:block;width:190px;height:58px;margin:4px auto -6px;background:var(--ui-swirl) center/contain no-repeat;transform:scaleY(-1)}
+#title .row{padding:12px;border:8px solid transparent;border-image:var(--ui-frame) 30/8px stretch;background:linear-gradient(180deg,rgba(24,29,40,.88),rgba(10,13,19,.92)) padding-box}
+#title .trl{border-color:var(--g2);background:rgba(10,13,19,.75);color:var(--g1)}
+/* puzzles, place searches, quiet work */
+.pqc{border:10px solid transparent;border-image:var(--ui-frame) 30/10px stretch;border-radius:0;background:linear-gradient(180deg,rgba(24,29,40,.96),rgba(10,13,19,.97)) padding-box;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+#pq.k-search .pqc{border-image:none;border-color:transparent;background:linear-gradient(180deg,rgba(10,13,19,.84),rgba(10,13,19,0) 22%,rgba(10,13,19,0) 80%,rgba(10,13,19,.86))}
+.pqh{position:relative;padding-bottom:8px}
+.pqh::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--g2) 18%,var(--g2) 82%,transparent);opacity:.7}
+#pq.k-search .pqh::after{display:none}
+.pqt b{background:linear-gradient(180deg,#fff6dc,#e3c27a 60%,#b98a3c);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.1em}
+#pqN{color:var(--g2);font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.pqm{color:#e6dcc6}
+.pqwc{border:10px solid transparent;border-image:var(--ui-frame) 30/10px stretch;border-radius:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,164,94,.22),rgba(0,0,0,0) 60%),linear-gradient(180deg,#1c2230,#0d1118) padding-box;padding:44px 18px 16px;position:relative}
+.pqwc::before{content:"";position:absolute;left:50%;top:6px;width:110px;height:40px;transform:translateX(-50%);background:var(--ui-swirl) center/contain no-repeat}
+.pqwc b{background:linear-gradient(180deg,#fffaf0,#f3dca2 45%,#b98a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pqr{color:#efe6d2}
+/* the story so far */
+#rcp .rcCard{border:10px solid transparent;border-image:var(--ui-frame) 30/10px stretch;border-radius:0;background:linear-gradient(180deg,rgba(24,29,40,.93),rgba(10,13,19,.96)) padding-box}
+#rcp .rcName{background:linear-gradient(180deg,#fffaf0,#f3dca2 45%,#b98a3c);-webkit-background-clip:text;background-clip:text;color:transparent}
+#rcp .rcHead::after{content:"";display:block;width:150px;height:44px;margin:6px auto 0;background:var(--ui-swirl) center/contain no-repeat;transform:scaleY(-1)}
+@media (orientation:landscape) and (max-height:500px){
+  #dlg{padding:12px 16px 14px}#dlg .who{top:-20px}
+  .pqc{border-width:8px;border-image-width:8px}
+  #title .row{padding:8px}
+  #title h1::after{width:130px;height:40px}
+  #card::before,#card::after{width:120px;height:44px}
+  #rcp .rcHead::after{width:110px;height:32px}
+}
+.pqc{background:linear-gradient(180deg,#181d28,#0b0e14) padding-box}

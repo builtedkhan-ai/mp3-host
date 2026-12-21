@@ -23,7 +23,10 @@ function icon(g,n,x,y,sz,fill,o){o=o||{};g.save();g.translate(x,y);if(o.rot)g.ro
   if(o.alpha!=null)g.globalAlpha*=o.alpha;if(o.glow){g.shadowColor=o.glow;g.shadowBlur=(o.gb||18)/k}g.fillStyle=fill;g.fill(ip(n));
   if(o.line){g.shadowBlur=0;g.lineWidth=o.lw/k||6/k;g.strokeStyle=o.line;g.stroke(ip(n))}g.restore()}
 function rr(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-function tileBg(g,x,y,w,h,hl){rr(g,x+1,y+1,w-2,h-2,Math.min(w,h)*.16);const gr=g.createLinearGradient(x,y,x,y+h);gr.addColorStop(0,hl?'rgba(255,214,120,.28)':'rgba(255,255,255,.07)');gr.addColorStop(1,hl?'rgba(255,190,80,.12)':'rgba(0,0,0,.22)');g.fillStyle=gr;g.fill();g.strokeStyle=hl?'rgba(255,214,120,.8)':'rgba(210,190,150,.2)';g.lineWidth=hl?2:1;g.stroke()}
+/* tiles: dark ink inside the gold frame from the screen skin (js/ui-gilt.js, JellyCat CC0); lit tiles glow warm */
+function tileBg(g,x,y,w,h,hl){const U=A.ui,b=Math.max(3,Math.min(w,h)*.09);rr(g,x+1,y+1,w-2,h-2,Math.min(w,h)*.12);const gr=g.createLinearGradient(x,y,x,y+h);gr.addColorStop(0,hl?'rgba(255,214,120,.30)':'rgba(40,48,64,.9)');gr.addColorStop(1,hl?'rgba(255,190,80,.14)':'rgba(10,13,19,.92)');g.fillStyle=gr;g.fill();
+  if(U&&U.frame){g.save();g.globalAlpha=hl?1:.55;const ok=U.frame(g,x+1,y+1,w-2,h-2,b);g.restore();if(ok)return}
+  g.strokeStyle=hl?'rgba(255,214,120,.8)':'rgba(210,190,150,.2)';g.lineWidth=hl?2:1;g.stroke()}
 function txt(g,s,x,y,sz,col,o){o=o||{};g.save();g.font=(o.w||700)+' '+sz+'px "Barlow Condensed",system-ui,sans-serif';g.textAlign=o.al||'center';g.textBaseline='middle';if(o.sh){g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=4}g.fillStyle=col;g.fillText(s,x,y);g.restore()}
 function hintRing(g,x,y,r,t){const p=.5+.5*Math.sin(t*7);g.save();g.strokeStyle=`rgba(143,233,255,${.45+.5*p})`;g.lineWidth=3;g.setLineDash([6,5]);g.lineDashOffset=-t*30;g.beginPath();g.arc(x,y,r*(1+.08*p),0,6.283);g.stroke();g.restore()}
 function sparkBurst(g,x,y,age,col,n){if(age>.7)return;const k=eo(age/.7);g.save();g.globalAlpha=1-k;g.fillStyle=col;for(let i=0;i<(n||10);i++){const a=i/(n||10)*6.283+age;const d=6+k*40;g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,2.6*(1-k)+.6,0,6.283);g.fill()}g.restore()}

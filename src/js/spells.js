@@ -37,61 +37,39 @@
     g.fillStyle = gr; g.fillRect(0, 0, size, size); return c;
   }
   function seeded(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  // Every picture here is downloaded art (Z, Dec 21 2026: no art drawn in code): Kenney Particle Pack and Picster glows,
+  // Cethiel's rune circles ("Arcane Magic Effect", "Cosmic Time"), Kenney smoke for the afterimage. They are copied once into
+  // small canvases (tinted, scaled) when their images have loaded; until then the canvases are simply empty.
+  function later(fn, n) { if (fn()) return; if ((n || 0) < 80) setTimeout(function () { later(fn, (n || 0) + 1); }, 150); }
+  function texSpr(size, name, col, w, h, rot) {
+    var c = cnv(size, size);
+    later(function () { var t = window.ASC && ASC.fxTex && ASC.fxTex(name, col); if (!t) return false; var g = c.getContext('2d'); g.translate(size / 2, size / 2); if (rot) g.rotate(rot); g.drawImage(t, -size * (w || 1) / 2, -size * (h || 1) / 2, size * (w || 1), size * (h || 1)); return true; });
+    return c;
+  }
+  // a rune circle: one frame of Cethiel's sheet, with Pashto words written round it (text, as before)
   function sigilSprite(kind) {
-    var N = 384, c = cnv(N, N), g = c.getContext('2d'), R = N / 2;
-    g.translate(R, R); g.scale(N / 256, N / 256); g.lineCap = 'round'; g.lineJoin = 'round';
-    var passes = [[9, 'rgba(70,170,255,0.13)'], [4, 'rgba(130,225,255,0.4)'], [1.6, 'rgba(240,253,255,0.95)']];
-    function circ(r) { g.moveTo(r, 0); g.arc(0, 0, r, 0, TAU); }
-    function poly(r, n, rot) { for (var i = 0; i <= n; i++) { var a = rot + i / n * TAU; if (i) g.lineTo(Math.cos(a) * r, Math.sin(a) * r); else g.moveTo(Math.cos(a) * r, Math.sin(a) * r); } }
-    for (var p = 0; p < passes.length; p++) {
-      var rr = seeded(kind * 977 + 13);
-      g.lineWidth = passes[p][0]; g.strokeStyle = passes[p][1]; g.beginPath();
-      var i, a;
-      if (kind === 0) { // outer ring: double circle, ticks, rune band
-        circ(119); circ(107); circ(82);
-        for (i = 0; i < 72; i++) {
-          a = i / 72 * TAU; var L = i % 6 === 0 ? 11 : 4;
-          g.moveTo(Math.cos(a) * 107, Math.sin(a) * 107); g.lineTo(Math.cos(a) * (107 + L), Math.sin(a) * (107 + L));
-        }
-        for (i = 0; i < 4; i++) { a = i / 4 * TAU + TAU / 8; var qx = Math.cos(a) * 119, qy = Math.sin(a) * 119; g.moveTo(qx + 6, qy); g.arc(qx, qy, 6, 0, TAU); }
-      } else { // inner: rune band between two rings, broken arcs, small core (no star shapes)
-        circ(80); circ(60);
-        for (i = 0; i < 3; i++) { a = i / 3 * TAU; g.moveTo(Math.cos(a + 0.25) * 46, Math.sin(a + 0.25) * 46); g.arc(0, 0, 46, a + 0.25, a + TAU / 3 - 0.25); }
-        for (i = 0; i < 24; i++) { a = i / 24 * TAU; var tl = i % 2 ? 3 : 6; g.moveTo(Math.cos(a) * 52, Math.sin(a) * 52); g.lineTo(Math.cos(a) * (52 + tl), Math.sin(a) * (52 + tl)); }
-        circ(28); circ(11);
-        for (i = 0; i < 3; i++) { a = i / 3 * TAU + TAU / 6; var nx = Math.cos(a) * 46, ny = Math.sin(a) * 46; g.moveTo(nx + 4, ny); g.arc(nx, ny, 4, 0, TAU); }
-      }
-      g.stroke();
-    }
-    // Pashto words written around the ring (each word kept whole so the letters join)
-    var words = kind === 0 ? SIGW[0] : SIGW[1], wr = kind === 0 ? 94.5 : 70, fs = kind === 0 ? 13 : 10;
+    var N = 384, c = cnv(N, N);
+    later(function () {
+      var A = window.ASC, v = A && A.VFX && A.VFX.sig; if (!v || !A.wfx) return false;
+      var im = new Image(); im.src = v.d; if (!im.complete || !im.naturalWidth) { im.onload = function () { sigilDraw(c, kind); }; return true; }
+      sigilDraw(c, kind); return true;
+    });
+    return c;
+  }
+  function sigilDraw(c, kind) {
+    var N = c.width, g = c.getContext('2d'), R = N / 2; g.clearRect(0, 0, N, N);
+    later(function () { var A = window.ASC; var ok = false; try { var v = A.VFX.sig, im = new Image(); im.src = v.d; ok = im.complete && im.naturalWidth > 0; if (ok) { g.save(); g.translate(R, R); var s = (kind === 0 ? N : N * 0.78) / v.fw; g.scale(s, s); g.globalCompositeOperation = 'lighter'; g.drawImage(im, (kind === 0 ? 4 : 3) * v.fw, 0, v.fw, v.fh, -v.fw / 2, -v.fh / 2, v.fw, v.fh); g.restore(); } } catch (e) { } return ok; });
+    var words = kind === 0 ? SIGW[0] : SIGW[1], wr = kind === 0 ? 94.5 * N / 256 : 70 * N / 256, fs = (kind === 0 ? 13 : 10) * N / 256;
+    g.save(); g.translate(R, R);
     g.font = '600 ' + fs + 'px "Noto Naskh Arabic","Geeza Pro","Damascus","DejaVu Sans",sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
     for (var w = 0; w < words.length; w++) {
       var wa = (w + 0.5) / words.length * TAU;
-      g.save(); g.rotate(wa); g.translate(0, -wr);
-      g.shadowColor = 'rgba(110,210,255,0.9)'; g.shadowBlur = 6; g.fillStyle = 'rgba(235,252,255,0.95)';
-      g.fillText(words[w], 0, 0); g.restore();
-      // a small dot between words
-      var da = (w + 1) / words.length * TAU; g.beginPath(); g.fillStyle = 'rgba(200,245,255,0.9)'; g.arc(Math.sin(da) * wr, -Math.cos(da) * wr, 1.6, 0, TAU); g.fill();
+      g.save(); g.rotate(wa); g.translate(0, -wr); g.shadowColor = 'rgba(110,210,255,0.9)'; g.shadowBlur = 6; g.fillStyle = 'rgba(235,252,255,0.95)'; g.fillText(words[w], 0, 0); g.restore();
     }
-    return c;
+    g.restore();
   }
   var SIGW = [['نسوار', 'چای', 'پکوړې', 'ډوډۍ', 'خټکی', 'کچالو', 'ورېژې'], ['نسوار', 'چای', 'کچالو', 'ډوډۍ']];
-  function ghostSprite() {
-    var w = 56, h = 80, c = cnv(w, h), g = c.getContext('2d');
-    var gr = g.createLinearGradient(0, 0, 0, h);
-    gr.addColorStop(0, 'rgba(225,250,255,0.95)'); gr.addColorStop(0.55, 'rgba(127,230,255,0.6)'); gr.addColorStop(1, 'rgba(110,150,255,0)');
-    function body(s) {
-      g.beginPath();
-      g.arc(28, 15, 8.5 * s, 0, TAU);
-      g.moveTo(28 - 11 * s, 26); g.quadraticCurveTo(28, 22, 28 + 11 * s, 26);
-      g.lineTo(28 + 15 * s, 76); g.quadraticCurveTo(28, 80, 28 - 15 * s, 76); g.closePath();
-    }
-    g.globalAlpha = 0.35; g.fillStyle = gr; body(1.25); g.fill();
-    g.globalAlpha = 1; body(1); g.fill();
-    return c;
-  }
   function shrink(src, n) { // two-step downscale for a clean small sprite
     var m = cnv(n * 2, n * 2), mg = m.getContext('2d'); mg.drawImage(src, 0, 0, n * 2, n * 2);
     var c = cnv(n, n), g = c.getContext('2d'); g.drawImage(m, 0, 0, n, n); return c;
@@ -99,15 +77,14 @@
   function initSprites() {
     if (SPR) return;
     SPR = [];
-    SPR[0] = radial(32, [[0, 'rgba(255,255,255,1)'], [0.22, 'rgba(240,252,255,0.95)'], [0.5, 'rgba(160,238,255,0.35)'], [1, 'rgba(127,230,255,0)']]);
-    SPR[1] = radial(64, [[0, 'rgba(200,246,255,0.9)'], [0.25, 'rgba(127,230,255,0.45)'], [0.6, 'rgba(80,170,255,0.12)'], [1, 'rgba(60,140,255,0)']]);
-    SPR[2] = radial(64, [[0, 'rgba(205,190,255,0.75)'], [0.35, 'rgba(150,125,255,0.28)'], [1, 'rgba(110,80,255,0)']]);
-    SPR[3] = radial(128, [[0, 'rgba(235,252,255,0.95)'], [0.15, 'rgba(170,240,255,0.55)'], [0.45, 'rgba(90,190,255,0.15)'], [1, 'rgba(60,120,255,0)']]);
-    SPR[4] = radial(64, [[0, 'rgba(4,8,18,0.6)'], [0.5, 'rgba(8,16,30,0.32)'], [1, 'rgba(10,20,35,0)']]);
+    SPR[0] = texSpr(32, 'pk_spotlight_5', '#e8fbff');          // white-hot core (Picster)
+    SPR[1] = texSpr(64, 'light_01', '#7fe6ff');                // cyan glow (Kenney)
+    SPR[2] = texSpr(64, 'light_01', '#9a86ff');                // violet glow (Kenney)
+    SPR[3] = texSpr(128, 'pk_spotlight_1', '#bff3ff');         // big soft light (Picster)
+    SPR[4] = texSpr(64, 'scorch_01', '#08101e');               // scorch mark (Kenney, drawn with normal blending)
     SPR.sigA = sigilSprite(0); SPR.sigB = sigilSprite(1);
-    try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { SPR.sigA = sigilSprite(0); SPR.sigB = sigilSprite(1); SPR.sigAs = shrink(SPR.sigA, 112); SPR.sigBs = shrink(SPR.sigB, 112); }); } catch (e) { }
-    SPR.sigAs = shrink(SPR.sigA, 112); SPR.sigBs = shrink(SPR.sigB, 112); // LOD for small sigils (cheaper sampling)
-    SPR.ghost = ghostSprite();
+    SPR.sigAs = SPR.sigA; SPR.sigBs = SPR.sigB;
+    SPR.ghost = texSpr(80, 'smoke_07', '#9fefff', 0.7, 1);     // the afterimage: a wisp of Kenney smoke
     SPR.vig = radial(128, [[0, 'rgba(0,2,10,0)'], [0.5, 'rgba(0,2,10,0)'], [0.8, 'rgba(0,3,14,0.45)'], [1, 'rgba(0,3,14,0.9)']]);
   }
 
@@ -225,6 +202,8 @@
       var o = np(7, x, y, life); if (!o) return null;
       o.tex = name; o.tcol = col || '#7fe6ff'; o.sy = 1; o.size = s0; o.size2 = s1; o.a = a == null ? 1 : a; o.rot = rot == null ? Math.random() * TAU : rot; o.vr = vr || 0; o.delay = delay || 0; return o;
     }
+    function WX() { return window.ASC && ASC.wfx; }
+    function streak(g, name, col, x0, y0, x1, y1, w, a) { var X = WX(); if (X) X.b(g, name, col, x0, y0, x1, y1, w, a); }
     function sa(k, x, y, o) { var A = window.ASC; if (A && A.fxS && inView(x, y, 160)) A.fxS(k, x, y, o); }
     function sparks(x, y, n, ang, spread, s0, s1, life, w, grav) {
       n = Math.round(n * (0.4 + 0.6 * Q));
@@ -275,9 +254,9 @@
     /* ---------------- impact visuals */
     function impactFx(x, y, ang, lvl, big) {
       if (!inView(x, y, 80)) return;
-      var back = ang + Math.PI, CR = window.ASC && window.ASC.crisp;
-      // a sharp spark on every hit (drawn as clean vector shapes, not a blown-up glow)
-      if (CR && lvl >= 1) CR.add('spark', x, y, { m: lvl === 2 ? 0.26 : 0.2, rot: back + rnd(-0.3, 0.3), s: lvl === 2 ? 1.5 : 1, n: lvl === 2 ? 7 : 5 });
+      var back = ang + Math.PI;
+      // every hit: a white impact flipbook (Brackeys VFX Bundle, CodeManu), turned to the hit, plus glows and sparks
+      if (lvl >= 1) sa('wCmImpact', x, y, { l: lvl === 2 ? 0.26 : 0.2, sc: lvl === 2 ? 0.62 : 0.42, rot: back + rnd(-0.3, 0.3), a: 0.95 });
       if (lvl <= 0) { // T0-1: a sting
         glowS(x, y, 26, 0.14, 1, 0.8, 10); glowS(x, y, 10, 0.1, 0, 0.9);
         sparks(x, y, 3, ang, 1.6, 60, 160, 0.22, 1.2, 200);
@@ -288,12 +267,12 @@
       } else if (lvl === 2) { // lance burst
         glowS(x, y, 48, 0.16, 1, 0.7, 20); glowS(x, y, 40, 0.2, 2, 0.35, 60); glowS(x, y, 18, 0.12, 0, 1);
         ring(x, y, 6, 48, 0.28, 3.2, 0, 1); ring(x, y, 4, 30, 0.2, 2, 1, 0.9, 0.04);
-        if (big && CR) CR.add('hit', x, y, { m: 0.22, rot: back + 1.5708 + rnd(-0.4, 0.4), s: 0.6 });
+        if (big) { sa('xcut', x, y, { l: 0.24, sc: 0.7, rot: back + rnd(-0.4, 0.4), f0: 1, a: 0.9 }); sa('wCmStar', x, y, { l: 0.34, sc: 0.75, a: 0.9 }); }
         sparks(x, y, 11, ang, 1.5, 220, 620, 0.36, 2, 600);
         sparks(x, y, 4, back, 1.2, 80, 200, 0.3, 1.2, 300);
         if (big) decal(0, x, y + 4, 34, 2.2, 0, 0.7);
       } else if (lvl === 3) { // storm mote
-        glowS(x, y, 30, 0.12, 1, 0.65, 12); glowS(x, y, 12, 0.1, 0, 1); if (CR && Math.random() < 0.5) CR.add('spark', x, y, { m: 0.18, rot: back, s: 0.9, n: 5 });
+        glowS(x, y, 30, 0.12, 1, 0.65, 12); glowS(x, y, 12, 0.1, 0, 1); if (Math.random() < 0.5) sa('zap', x, y, { l: 0.2, sc: 0.4, f0: 3, rot: back, a: 0.8 });
         if (Math.random() < 0.35) ring(x, y, 4, 30, 0.22, 2, 0, 0.8);
         sparks(x, y, 3, ang, 1.4, 150, 420, 0.28, 1.5, 500);
       }
@@ -1024,8 +1003,7 @@
           g.rotate(d.rot + f * 1.2); g.drawImage(SPR.sigA, -s / 2, -s / 2, s, s);
         } else { // starfall telegraph: shrinking ring + dot
           var r = d.size * (1 - f) + 6;
-          g.globalAlpha = 0.35 + 0.5 * f; g.strokeStyle = '#9fefff'; g.lineWidth = 2.5;
-          g.beginPath(); g.arc(0, 0, r, 0, TAU); g.stroke();
+          g.globalAlpha = 1; if (WX()) WX().ring(g, 0, 0, r, r, '#9fefff', 0.45 + 0.5 * f);
           g.globalAlpha = 0.5 * f; g.drawImage(SPR[1], -20, -20, 40, 40);
         }
         g.restore();
@@ -1144,16 +1122,14 @@
         var cs = 10 + 22 * nf + Math.sin(clock * 60) * 3;
         g.globalAlpha = 1; g.drawImage(SPR[0], PALM.x - cs / 2, PALM.y - cs / 2, cs, cs);
         // aim guide: faint thin line
-        g.globalAlpha = 0.18 * nf; g.strokeStyle = '#bff3ff'; g.lineWidth = 1.5;
-        g.beginPath(); g.moveTo(PALM.x, PALM.y); g.lineTo(PALM.x + Math.cos(needle.a) * 900, PALM.y + Math.sin(needle.a) * 900); g.stroke();
+        g.globalAlpha = 1; streak(g, 'trace_07', '#bff3ff', PALM.x, PALM.y, PALM.x + Math.cos(needle.a) * 900, PALM.y + Math.sin(needle.a) * 900, 8, 0.3 * nf);
+        if (WX()) WX().s(g, 'wCmCharge', WX().at('wCmCharge', needle.t * 1.4, 1), PALM.x, PALM.y, 60 + 60 * nf, { al: 0.9 * nf });
       }
 
       // --- halo ring + crown
       if (halo) {
         var hc = Math.min(1, halo.t / 0.3) * Math.min(1, (halo.dur - halo.t) / 0.3), hy = p.y + CFG.bodyY - 6;
-        g.globalAlpha = 0.5 * hc; g.strokeStyle = '#7fe6ff'; g.lineWidth = 1.5;
-        g.beginPath(); g.ellipse(p.x, hy, 54, 54 * 0.55, 0, 0, TAU); g.stroke();
-        g.globalAlpha = 0.18 * hc; g.lineWidth = 7; g.stroke();
+        g.globalAlpha = 1; if (WX()) { WX().ring(g, p.x, hy, 54, 54 * 0.55, '#7fe6ff', 0.6 * hc); WX().s(g, 'wFlShield', WX().at('wFlShield', clock, 1), p.x, hy, 150, { h: 82, tint: '#7fe6ff', al: 0.25 * hc }); }
         for (k = 0; k < halo.n; k++) {
           haloPos(k, HP);
           var pu = halo.pulse[k], gs = 42 + pu * 34;
@@ -1162,8 +1138,7 @@
           g.globalAlpha = hc; g.drawImage(SPR[0], HP.x - cs2 / 2, HP.y - cs2 / 2, cs2, cs2);
           // tiny trailing arc
           var a0 = halo.rot + k / halo.n * TAU;
-          g.globalAlpha = 0.35 * hc; g.lineWidth = 3; g.strokeStyle = '#9fefff';
-          g.beginPath(); g.ellipse(p.x, hy, 54, 54 * 0.55, 0, a0 - 0.7, a0); g.stroke();
+          g.globalAlpha = 1; if (WX()) WX().arc(g, p.x, hy, 54, 54 * 0.55, a0 - 0.7, a0, '#9fefff', 0.55 * hc);
         }
       }
 
@@ -1178,36 +1153,19 @@
         var B = buckets[c]; if (!B.length) continue;
         var tc = TC[c], nb = tc.nb;
         var dimm = c === 0 ? B[0].dim : 1;
-        for (var ps = 0; ps < tc.passes.length; ps++) {
-          var pass = tc.passes[ps];
-          g.strokeStyle = pass[2];
-          // wide soft passes use 2-point bands (half the strokes); thin bright core keeps full resolution
-          var st = pass[0] >= 4 ? 2 : 1;
-          for (var b = 0; b < nb && b < TL - 1; b += st) {
-            var fb = 1 - (b + (st - 1) * 0.5) / nb;
-            g.lineWidth = Math.max(0.5, pass[0] * (0.35 + 0.65 * fb));
-            g.globalAlpha = pass[1] * fb * dimm;
-            g.beginPath(); var any = false;
-            for (var j = 0; j < B.length; j++) {
-              o = B[j]; if (o.tn <= b + 1) continue;
-              var i0 = ((o.th - b + TL) % TL) * 2;
-              g.moveTo(o.tr[i0], o.tr[i0 + 1]);
-              for (var q2 = 1; q2 <= st && b + q2 < o.tn; q2++) { var i1 = ((o.th - b - q2 + TL) % TL) * 2; g.lineTo(o.tr[i1], o.tr[i1 + 1]); }
-              any = true;
-            }
-            if (any) g.stroke();
-          }
+        for (var j = 0; j < B.length; j++) {
+          o = B[j]; if (o.tn < 2) continue;
+          var bk = Math.min(nb, o.tn - 1), i0 = ((o.th - bk + TL) % TL) * 2, tx0 = o.tr[i0], ty0 = o.tr[i0 + 1];
+          for (var ps = 0; ps < tc.passes.length; ps++) { var pass = tc.passes[ps]; streak(g, ps === tc.passes.length - 1 ? 'trace_07' : 'trace_06', pass[2], tx0, ty0, o.x, o.y, pass[0] * 2.4 + 2, Math.min(1, pass[1] * 1.5) * dimm); }
         }
       }
       // T8: trails connect (link lines between nearby basic projectiles)
       if (ct >= 8) {
-        var LB = buckets[2]; g.strokeStyle = '#bff3ff'; g.lineWidth = 1.2; g.globalAlpha = 0.35; g.beginPath();
-        var lc = 0;
+        var LB = buckets[2]; g.globalAlpha = 1;
         for (k = 0; k < LB.length && k < 40; k++) for (var j2 = k + 1; j2 < LB.length && j2 < 40; j2++) {
           var A = LB[k], Bb = LB[j2], dx = A.x - Bb.x, dy = A.y - Bb.y;
-          if (dx * dx + dy * dy < 110 * 110) { g.moveTo(A.x, A.y); var mx = (A.x + Bb.x) / 2 + rnd(-8, 8), my = (A.y + Bb.y) / 2 + rnd(-8, 8); g.lineTo(mx, my); g.lineTo(Bb.x, Bb.y); lc++; }
+          if (dx * dx + dy * dy < 110 * 110 && WX()) WX().bolt(g, A.x, A.y, Bb.x, Bb.y, '#bff3ff', 0.4, 0.35);
         }
-        if (lc) g.stroke();
       }
 
       // --- beams (needle)
@@ -1217,10 +1175,11 @@
           var fl = t < 0.14 ? 1 : Math.max(0, 1 - (t - 0.14) / 0.36);
           var wcore = t < 0.14 ? 12 * (1 - t / 0.14) + 3 : 3 * fl + 1;
           var pulse = 0.8 + 0.2 * Math.sin(clock * 50);
-          g.strokeStyle = '#8c7cff'; g.lineWidth = wcore * 6; g.globalAlpha = 0.18 * Math.max(fl, 0.4);
-          g.beginPath(); g.moveTo(bm.x0, bm.y0); g.lineTo(bm.x1, bm.y1); g.stroke();
-          g.strokeStyle = '#7fe6ff'; g.lineWidth = wcore * 2.8; g.globalAlpha = 0.5 * Math.max(fl, 0.5) * pulse; g.stroke();
-          g.strokeStyle = '#ffffff'; g.lineWidth = wcore; g.globalAlpha = 1; g.stroke();
+          g.globalAlpha = 1;
+          streak(g, 'trace_06', '#8c7cff', bm.x0, bm.y0, bm.x1, bm.y1, wcore * 9, 0.45 * Math.max(fl, 0.4));
+          streak(g, 'trace_06', '#7fe6ff', bm.x0, bm.y0, bm.x1, bm.y1, wcore * 4.4, 0.8 * Math.max(fl, 0.5) * pulse);
+          streak(g, 'trace_07', '#ffffff', bm.x0, bm.y0, bm.x1, bm.y1, wcore * 2, 1);
+          if (WX() && t < 0.3) WX().bolt(g, bm.x0, bm.y0, bm.x1, bm.y1, '#9fefff', 0.6 * fl, 0.7);
           if (t < 0.14) { // leading shock: bright head travelling down the line
             var hd = Math.min(1, t / 0.06) * bm.L, hx2 = bm.x0 + ca * hd, hy2 = bm.y0 + sa * hd;
             g.globalAlpha = 1; g.drawImage(SPR[3], hx2 - 60, hy2 - 60, 120, 120);
@@ -1230,8 +1189,7 @@
           for (var q = 0; q < 8; q++) { var u = ((clock * 1.7 + q / 8) % 1) * bm.L, sx2 = bm.x0 + ca * u, sy2 = bm.y0 + sa * u; if (inView(sx2, sy2, 20)) g.drawImage(SPR[0], sx2 - 7, sy2 - 7, 14, 14); }
         } else {
           var df = (t - 0.5) / (bm.life - 0.5);
-          g.strokeStyle = '#7fe6ff'; g.lineWidth = 2; g.globalAlpha = 0.5 * (1 - df);
-          g.beginPath(); g.moveTo(bm.x0 + ca * bm.L * df, bm.y0 + sa * bm.L * df); g.lineTo(bm.x1, bm.y1); g.stroke();
+          g.globalAlpha = 1; streak(g, 'trace_07', '#7fe6ff', bm.x0 + ca * bm.L * df, bm.y0 + sa * bm.L * df, bm.x1, bm.y1, 6, 0.6 * (1 - df));
         }
       }
 
@@ -1249,12 +1207,8 @@
           }
           case 2: {
             var rr = lerp(o.size, o.size2, eOut3(f)), rc = o.col === 1 ? '#ffffff' : o.col === 2 ? '#a594ff' : '#7fe6ff';
-            if (rr > 3) { // crisp ring: a soft coloured band under a thin bright line (no blown-up glow texture)
-              g.globalAlpha = o.a * (1 - f) * 0.35; g.lineWidth = Math.max(1, o.w * 2.6 * (1 - f * 0.6)); g.strokeStyle = o.col === 1 ? '#9fdcff' : o.col === 2 ? '#7a64ff' : '#2f9fe0'; g.beginPath(); g.arc(o.x, o.y, rr, 0, TAU); g.stroke();
-            }
-            g.globalAlpha = o.a * (1 - f); g.lineWidth = Math.max(0.5, o.w * (1 - f * 0.7));
-            g.strokeStyle = o.col === 1 ? '#ffffff' : o.col === 2 ? '#a594ff' : '#7fe6ff';
-            g.beginPath(); g.arc(o.x, o.y, rr, 0, TAU); g.stroke();
+            // a ring: Kenney's ring texture (soft coloured band) under its thin bright twin
+            g.globalAlpha = 1; if (WX() && rr > 2) { var big = Math.min(1, 70 / rr); WX().ring(g, o.x, o.y, rr, rr, o.col === 1 ? '#9fdcff' : o.col === 2 ? '#7a64ff' : '#2f9fe0', o.a * (1 - f) * 0.55 * big, rr > 80 ? 'circle_04' : 'circle_03'); WX().ring(g, o.x, o.y, rr, rr, rc, o.a * (1 - f) * (0.4 + 0.6 * big), 'circle_02'); }
             break;
           }
           case 3: {
@@ -1268,12 +1222,11 @@
             if (o.col < 0) { g.translate(o.x, 0); g.scale(-1, 1); g.drawImage(SPR.ghost, -gw * gs2 / 2, o.y - gh * gs2, gw * gs2, gh * gs2); g.scale(-1, 1); g.translate(-o.x, 0); }
             else g.drawImage(SPR.ghost, o.x - gw * gs2 / 2, o.y - gh * gs2, gw * gs2, gh * gs2);
             g.globalAlpha = o.a * (1 - f) * 0.5; g.drawImage(SPR[1], o.x - gh * 0.6, o.y - gh * 1.0, gh * 1.2, gh * 1.2);
+            if (WX()) WX().s(g, 'wFlSparkle', (f * 19) | 0, o.x, o.y - gh * 0.5, gh * 0.9, { al: o.a * (1 - f), tint: '#bff3ff' });
             break;
           }
           case 5: {
-            g.globalAlpha = o.a * (1 - f); g.lineWidth = o.w * (1 - f * 0.8); g.strokeStyle = '#7fe6ff';
-            g.beginPath(); g.moveTo(o.x, o.y); g.lineTo(o.vx, o.vy); g.stroke();
-            g.lineWidth = Math.max(1, o.w * 0.25 * (1 - f)); g.strokeStyle = '#ffffff'; g.stroke();
+            g.globalAlpha = 1; streak(g, 'trace_06', '#7fe6ff', o.x, o.y, o.vx, o.vy, o.w * 2.6 * (1 - f * 0.8) + 2, o.a * (1 - f)); streak(g, 'trace_07', '#ffffff', o.x, o.y, o.vx, o.vy, o.w * 0.8 * (1 - f) + 1, o.a * (1 - f));
             break;
           }
           case 7: {
@@ -1285,25 +1238,17 @@
           case 6: { // converging mote: moves from ring toward point, accelerating
             var e2 = f * f, cx2 = lerp(o.x, o.vx, e2), cy2 = lerp(o.y, o.vy, e2), tx = lerp(o.x, o.vx, Math.max(0, e2 - 0.12));
             var ty2 = lerp(o.y, o.vy, Math.max(0, e2 - 0.12));
-            g.globalAlpha = Math.min(1, f * 3) * 0.9; g.strokeStyle = '#bff3ff'; g.lineWidth = o.w;
-            g.beginPath(); g.moveTo(tx, ty2); g.lineTo(cx2, cy2); g.stroke();
+            g.globalAlpha = 1; streak(g, 'trace_07', '#bff3ff', tx, ty2, cx2, cy2, o.w * 3 + 2, Math.min(1, f * 3) * 0.9);
             break;
           }
         }
       }
-      // sparks, batched in 3 alpha bands
-      g.strokeStyle = '#d8f8ff';
-      for (var band = 0; band < 3; band++) {
-        g.globalAlpha = band === 0 ? 1 : band === 1 ? 0.6 : 0.28;
-        g.lineWidth = band === 0 ? 1.8 : band === 1 ? 1.5 : 1.2;
-        g.beginPath(); var sc = 0;
-        for (k = 0; k < actP.length; k++) {
-          o = actP[k]; if (o.type !== 0 || o.delay > 0) continue;
-          f = o.t / o.life; var bnd = f < 0.4 ? 0 : f < 0.75 ? 1 : 2; if (bnd !== band) continue;
-          if (o.x < V.x - 20 || o.x > V.x + V.w + 20 || o.y < V.y - 20 || o.y > V.y + V.h + 20) continue;
-          g.moveTo(o.x, o.y); g.lineTo(o.x - o.vx * 0.022, o.y - o.vy * 0.022); sc++;
-        }
-        if (sc) g.stroke();
+      // sparks: each one a small Kenney streak along its motion
+      g.globalAlpha = 1;
+      for (k = 0; k < actP.length; k++) {
+        o = actP[k]; if (o.type !== 0 || o.delay > 0) continue;
+        f = o.t / o.life; if (o.x < V.x - 20 || o.x > V.x + V.w + 20 || o.y < V.y - 20 || o.y > V.y + V.h + 20) continue;
+        streak(g, 'trace_07', '#d8f8ff', o.x - o.vx * 0.03, o.y - o.vy * 0.03, o.x, o.y, 4 + o.w, f < 0.4 ? 1 : f < 0.75 ? 0.6 : 0.28);
       }
 
       // --- projectile heads
@@ -1336,35 +1281,18 @@
       // lance bodies: bright needle-shaped core in heading (batched)
       B = buckets[2];
       if (B.length) {
-        for (ps = 0; ps < 2; ps++) {
-          g.strokeStyle = ps ? '#ffffff' : '#9fefff'; g.lineWidth = ps ? 2.6 : 7; g.globalAlpha = ps ? 1 : 0.5;
-          g.beginPath();
-          for (j = 0; j < B.length; j++) { o = B[j]; var ivs = 1 / (o.spd || 1); g.moveTo(o.x + o.vx * ivs * 8, o.y + o.vy * ivs * 8); g.lineTo(o.x - o.vx * ivs * 26, o.y - o.vy * ivs * 26); }
-          g.stroke();
-        }
+        g.globalAlpha = 1;
+        for (j = 0; j < B.length; j++) { o = B[j]; var ivs = 1 / (o.spd || 1), hx3 = o.x + o.vx * ivs * 8, hy3 = o.y + o.vy * ivs * 8, tx3 = o.x - o.vx * ivs * 26, ty3 = o.y - o.vy * ivs * 26;
+          streak(g, 'trace_06', '#9fefff', tx3, ty3, hx3, hy3, 16, 0.7); streak(g, 'trace_07', '#ffffff', tx3, ty3, hx3, hy3, 6, 1); }
       }
       B = buckets[1];
       if (B.length) { // dart tips
-        g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.globalAlpha = 1; g.beginPath();
-        for (j = 0; j < B.length; j++) { o = B[j]; var iv = 1 / (Math.sqrt(o.vx * o.vx + o.vy * o.vy) || 1); g.moveTo(o.x + o.vx * iv * 5, o.y + o.vy * iv * 5); g.lineTo(o.x - o.vx * iv * 12, o.y - o.vy * iv * 12); }
-        g.stroke();
+        g.globalAlpha = 1;
+        for (j = 0; j < B.length; j++) { o = B[j]; var iv = 1 / (Math.sqrt(o.vx * o.vx + o.vy * o.vy) || 1); streak(g, 'trace_07', '#ffffff', o.x - o.vx * iv * 12, o.y - o.vy * iv * 12, o.x + o.vx * iv * 5, o.y + o.vy * iv * 5, 5, 1); }
       }
 
       // --- chain arcs (T8)
-      if (arcs.length) {
-        for (ps = 0; ps < 2; ps++) {
-          g.strokeStyle = ps ? '#ffffff' : '#8fe9ff'; g.lineWidth = ps ? 1.4 : 5; g.globalAlpha = ps ? 1 : 0.4;
-          g.beginPath();
-          for (k = 0; k < arcs.length; k++) {
-            var ar = arcs[k], adx = ar.x2 - ar.x1, ady = ar.y2 - ar.y1, al = Math.sqrt(adx * adx + ady * ady) || 1, nxp = -ady / al, nyp = adx / al;
-            var amp = Math.min(16, al * 0.15) * (1 - ar.t / ar.life * 0.5);
-            g.moveTo(ar.x1, ar.y1);
-            for (var sgm = 1; sgm < 7; sgm++) { var tt2 = sgm / 7, jit = (Math.random() - 0.5) * 2 * amp; g.lineTo(ar.x1 + adx * tt2 + nxp * jit, ar.y1 + ady * tt2 + nyp * jit); }
-            g.lineTo(ar.x2, ar.y2);
-          }
-          g.stroke();
-        }
-      }
+      if (arcs.length && WX()) { g.globalAlpha = 1; for (k = 0; k < arcs.length; k++) { var ar = arcs[k]; WX().bolt(g, ar.x1, ar.y1, ar.x2, ar.y2, '#8fe9ff', 1 - ar.t / ar.life * 0.5, 0.7); } }
       // palm flicker at high tiers while casting
       if (palmSig > 0) {
         palm(PALM); g.globalAlpha = palmSig * 4; g.drawImage(SPR[1], PALM.x - 14, PALM.y - 14, 28, 28);
@@ -1389,15 +1317,12 @@
       if (scr.spd > 0.02) { // anime speed lines converging on a point
         g.globalCompositeOperation = 'lighter';
         var cx = scr.spdX * W, cy = scr.spdY * H, R = Math.sqrt(W * W + H * H);
-        g.strokeStyle = '#bff3ff'; g.globalAlpha = Math.min(0.55, scr.spd * 0.55);
-        g.lineWidth = 1.5 * (W / 400);
-        g.beginPath();
+        g.globalAlpha = 1;
         for (var k = 0; k < SPD_A.length; k++) {
           var a = SPD_A[k][0] + clock * 0.2, ph = (SPD_A[k][1] + clock * 2.5 * SPD_A[k][2]) % 1;
           var r0 = R * (0.22 + 0.5 * (1 - ph)), r1 = r0 + R * 0.25;
-          g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+          streak(g, 'trace_07', '#bff3ff', cx + Math.cos(a) * r1, cy + Math.sin(a) * r1, cx + Math.cos(a) * r0, cy + Math.sin(a) * r0, 6 * (W / 400), Math.min(0.55, scr.spd * 0.55));
         }
-        g.stroke();
       }
       if (scr.flash > 0) {
         var ff = scr.flash / scr.flashMax;

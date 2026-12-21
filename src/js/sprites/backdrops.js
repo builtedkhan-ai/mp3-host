@@ -14,7 +14,7 @@
 var A=window.ASC=window.ASC||{},sin=Math.sin,cos=Math.cos,PI=Math.PI;
 var D={g:['#0b1020','#ffb870',.35],b:.45,f:''};
 var L={
- room:{g:['#120c18','#ffb35c',.45],b:.6,p:[[.5,.62,.55,'#ff9a40',.22]],r:[[.62,.0,.5,.22,1.1,'#ffd7a0',.10]],f:'motes'},
+ room:{g:['#120c18','#ffb35c',.4],b:.3,f:'motes'},
  hub:{g:['#140c26','#ffb060',.4],b:.65,p:[[.5,.55,.7,'#ff9a50',.18]],h:[.48,.18,'#ffc8a0',.12],f:'embers_soft'},
  sewer:{g:['#06120c','#7dffb0',.4],b:.55,p:[[.5,.45,.45,'#3aff8a',.14]],h:[.6,.25,'#5affa0',.10],f:'fog drips'},
  office:{g:['#0d1220','#ffe2b0',.35],b:.45,r:[[.22,.0,.45,.16,1.0,'#fff0d0',.10],[.78,.0,.6,.16,1.0,'#fff0d0',.10]],f:'motes'},
@@ -74,7 +74,7 @@ function grain(){if(GR)return GR;GR=document.createElement('canvas');GR.width=GR
 var NZ=null;
 function noise(){if(NZ)return NZ;var N=256,c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d'),im=x.createImageData(N,N),d=im.data,s=97531;
   function r(){s=(s*16807)%2147483647;return s/2147483647}
-  var oct=[[8,.5],[16,.25],[32,.15],[64,.1]],grid=oct.map(function(o){var g=[];for(var i=0;i<o[0]*o[0];i++)g.push(r());return g});
+  var oct=[[16,.35],[32,.3],[64,.2],[128,.15]],grid=oct.map(function(o){var g=[];for(var i=0;i<o[0]*o[0];i++)g.push(r());return g});
   function val(g,n,u,v){u*=n;v*=n;var i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j;fu=fu*fu*(3-2*fu);fv=fv*fv*(3-2*fv);
     function at(a,b){return g[((b%n+n)%n)*n+((a%n+n)%n)]}
     return (at(i,j)*(1-fu)+at(i+1,j)*fu)*(1-fv)+(at(i,j+1)*(1-fu)+at(i+1,j+1)*fu)*fv}
@@ -83,11 +83,11 @@ function noise(){if(NZ)return NZ;var N=256,c=document.createElement('canvas');c.
 function finish(c,W,H,name){var k=cfg(name),cv=c.canvas,M=Math.max(W,H);
   try{
   // depth and contrast: the picture laid over itself in soft light, then a painted surface (soft noise in several sizes)
-  c.save();c.globalCompositeOperation='soft-light';c.globalAlpha=.45;c.drawImage(cv,0,0,W,H);c.globalAlpha=.22;c.fillStyle=c.createPattern(noise(),'repeat');c.fillRect(0,0,W,H);c.restore();
+  c.save();c.globalCompositeOperation='soft-light';c.globalAlpha=.45;c.drawImage(cv,0,0,W,H);c.globalAlpha=.12;c.fillStyle=c.createPattern(noise(),'repeat');c.fillRect(0,0,W,H);c.restore();
   // bloom: a tiny copy, darks pushed down by multiplying it with itself, scaled back up soft and added as light
   if(k.b){var sw=Math.max(8,Math.round(W/7)),sh=Math.max(8,Math.round(H/7)),s=small(sw,sh),x=s.getContext('2d');
     x.globalCompositeOperation='copy';x.drawImage(cv,0,0,sw,sh);x.globalCompositeOperation='multiply';x.drawImage(s,0,0);x.drawImage(s,0,0);
-    c.save();c.globalCompositeOperation='screen';c.imageSmoothingEnabled=true;c.globalAlpha=k.b;c.drawImage(s,-W*.01,-H*.01,W*1.02,H*1.02);c.globalAlpha=k.b*.7;c.drawImage(s,-W*.06,-H*.06,W*1.12,H*1.12);c.globalAlpha=k.b*.5;c.drawImage(s,-W*.2,-H*.2,W*1.4,H*1.4);c.restore()}
+    c.save();c.globalCompositeOperation='screen';c.imageSmoothingEnabled=true;c.globalAlpha=k.b;c.drawImage(s,-W*.01,-H*.01,W*1.02,H*1.02);c.globalAlpha=k.b*.7;c.drawImage(s,-W*.06,-H*.06,W*1.12,H*1.12);c.globalAlpha=k.b*.3;c.drawImage(s,-W*.12,-H*.12,W*1.24,H*1.24);c.restore()}
   // colour grade: cool shadows from the top, warm light from the lower middle (soft-light keeps the drawing readable)
   if(k.g){c.save();c.globalCompositeOperation='soft-light';c.globalAlpha=k.g[2];var gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,k.g[0]);gr.addColorStop(.55,k.g[0]);gr.addColorStop(1,k.g[1]);c.fillStyle=gr;c.fillRect(0,0,W,H);
     var rg=c.createRadialGradient(W*.5,H*.62,0,W*.5,H*.62,M*.6);rg.addColorStop(0,k.g[1]);rg.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=k.g[2]*.7;c.fillStyle=rg;c.fillRect(0,0,W,H);c.restore()}

@@ -364,5 +364,36 @@ function wallDyn(g,W,H,t,opt,d){if(!d||!d.towers)return;g.save();g.globalComposi
     glow(g,tw[0],tw[1],30*tw[2]*4,'#e8f0ff',.4)});
   var f=.85+.15*sin(t*5)*sin(t*1.9);glow(g,d.lamp[0],d.lamp[1],50*d.lamp[2]*f,'#ffd080',.25*f);g.restore()}
 BG.wall={st:wallSt,dyn:wallDyn};
-A.artHQ={list:['hub','room','sewer','office','docks','wall']};
+
+/* ================= THE SEAM (seam): a mirror floor under an upside-down city, split by a line of light ================= */
+function seamSt(c,W,H,R,dpr){
+  var port=H>W,u=min(W,H)/400,V={x:W*.5,y:H*(port?.5:.52)},S=max(W,H*.9),GY=H*.5,M=max(W,H),data={shards:[]};
+  function p(X,Y,D){return P(V,X,Y,D)}
+  c.fillStyle=vg(c,0,0,0,V.y,[[0,'#020a10'],[.6,'#06303a'],[1,'#3ac8c8']]);c.fillRect(0,0,W,V.y+1);
+  // the hanging city: buildings pointing down from the top, windows lit pale cyan
+  for(var row=0;row<3;row++){var dep=1+row*.8,a=.25+row*.25;for(var x=-20*u;x<W+20*u;){var bw=(16+R()*34)*u/dep*1.6,bh=(V.y*.25+R()*V.y*.45)/dep,col=mixc('#0a2a30','#3ac8c8',row*.22);
+    c.fillStyle=col;c.fillRect(x,0,bw,bh);c.beginPath();c.moveTo(x-1,bh);c.lineTo(x+bw/2,bh+bw*.4);c.lineTo(x+bw+1,bh);c.fill();
+    for(var i=0;i<bw/(6*u);i++)for(var j=0;j<bh/(9*u);j++)if(R()<.3){c.fillStyle='rgba(180,255,250,'+(.5-row*.12)+')';c.fillRect(x+2*u+i*6*u,4*u+j*9*u,2*u/dep*1.4,3*u/dep*1.4)}
+    x+=bw+(1+R()*4)*u}}
+  // the seam: a hard line of light across the horizon, and its glow
+  c.save();c.globalCompositeOperation='screen';var sg=c.createLinearGradient(0,V.y-H*.12,0,V.y+H*.12);sg.addColorStop(0,'rgba(80,255,240,0)');sg.addColorStop(.5,'rgba(160,255,250,.75)');sg.addColorStop(1,'rgba(80,255,240,0)');c.fillStyle=sg;c.fillRect(0,V.y-H*.12,W,H*.24);
+  c.fillStyle='#e8ffff';c.fillRect(0,V.y-1.2*u,W,2.4*u);glow(c,V.x,V.y,M*.35,'#9ffff6',.55);c.restore();
+  // mirror floor: dark glass tiles in perspective, the city upside down again in the glass
+  c.fillStyle=vg(c,0,V.y,0,H,[[0,'#1a7a80'],[.2,'#08343a'],[1,'#020c10']]);c.fillRect(0,V.y,W,H-V.y);
+  c.save();c.globalAlpha=.35;c.translate(0,V.y*2);c.scale(1,-1);c.drawImage(c.canvas,0,0,c.canvas.width,c.canvas.height*V.y/H,0,0,W,V.y);c.restore();
+  for(var k=-14;k<=14;k++){var a2=p(k*S*.12,GY,1),b2=p(k*S*.12,GY,40);c.strokeStyle='rgba(120,255,245,.18)';c.lineWidth=1*u;c.beginPath();c.moveTo(a2[0],a2[1]);c.lineTo(b2[0],b2[1]);c.stroke()}
+  for(var d=1;d<40;d*=1.18){var y=V.y+GY/d;c.strokeStyle='rgba(120,255,245,'+(.2/max(1,d*.3))+')';c.lineWidth=max(.4,1*u/d*2);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+  // glowing cracks spreading through the glass
+  c.save();c.globalCompositeOperation='screen';for(var n=0;n<7;n++){var x0=V.x+(R()-.5)*W*.9,y0=V.y+H*(.15+R()*.35);c.strokeStyle='rgba(150,255,250,.6)';c.lineWidth=1.3*u;c.beginPath();c.moveTo(x0,y0);
+    var x1=x0,y1=y0;for(var m=0;m<6;m++){x1+=(R()-.5)*40*u;y1+=(R()-.3)*16*u;c.lineTo(x1,y1);if(R()<.4){c.moveTo(x1,y1);c.lineTo(x1+(R()-.5)*30*u,y1+(R()-.5)*14*u);c.moveTo(x1,y1)}}c.stroke()}
+  // the bright point where the seam is thinnest
+  glow(c,V.x,V.y+H*.03,M*.12,'#e0ffff',.8);c.restore();
+  for(n=0;n<16;n++)data.shards.push([R()*W,V.y*(.3+R()*.6),(4+R()*10)*u,R()*PI]);
+  c.fillStyle=vg(c,0,H*.82,0,H,[[0,'rgba(0,4,6,0)'],[1,'rgba(0,4,6,.55)']]);c.fillRect(0,H*.82,W,H*.18);
+  data.V=V;return data}
+function seamDyn(g,W,H,t,opt,d){if(!d||!d.shards)return;g.save();g.globalCompositeOperation='lighter';
+  d.shards.forEach(function(s2,i){var y=s2[1]+sin(t*.6+i)*8,r=s2[3]+t*.3*(i%2?1:-1);g.save();g.translate(s2[0],y);g.rotate(r);g.fillStyle='rgba(170,255,250,.35)';g.beginPath();g.moveTo(0,-s2[2]);g.lineTo(s2[2]*.4,0);g.lineTo(0,s2[2]*.8);g.lineTo(-s2[2]*.35,0);g.closePath();g.fill();g.restore()});
+  var f=.8+.2*sin(t*2.2);glow(g,d.V.x,d.V.y+H*.03,max(W,H)*.06*f,'#ffffff',.35*f);g.restore()}
+BG.seam={st:seamSt,dyn:seamDyn};
+A.artHQ={list:['hub','room','sewer','office','docks','wall','seam']};
 })();

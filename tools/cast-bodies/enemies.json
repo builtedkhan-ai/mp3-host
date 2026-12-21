@@ -1,6 +1,17 @@
 {
-"_note": "Ordinary enemy types baked from Flare monster art that no boss uses (bake_enemies.py). Same keys as bosses.json. No recolour (st 0): the art is used as the Flare team made it.",
-"imp":    {"src":"fantasycore/goblin","h":64,"st":0},
-"volley": {"src":"empyrean_campaign/hobgoblin_archer","h":90,"st":0},
-"cart":   {"src":"empyrean_campaign/goblin_minecart","h":78,"st":0}
+"_note": "Ordinary enemy types baked from Flare-format monster art no boss uses (bake_enemies.py). Same keys as bosses.json. No recolour (st 0): the art is used as made. new_game_mod/* is from github.com/igorko/flare-mod-noname (CC-BY-SA 3.0; artists in engine/08 credits).",
+"imp": {"src": "fantasycore/goblin", "h": 64, "st": 0},
+"volley": {"src": "empyrean_campaign/hobgoblin_archer", "h": 90, "st": 0},
+"cart": {"src": "empyrean_campaign/goblin_minecart", "h": 78, "st": 0},
+"werewolf": {"src": "new_game_mod/werewolf", "h": 42, "st": 0},
+"raider": {"src": "new_game_mod/orc_regular", "h": 74, "st": 0},
+"drowned": {"src": "new_game_mod/pirate_ghost_crewman", "h": 84, "st": 0},
+"occultist": {"src": "new_game_mod/skeleton_occultist", "h": 78, "st": 0},
+"troll": {"src": "new_game_mod/troll", "h": 104, "st": 0},
+"brood": {"src": "new_game_mod/spider_giant", "h": 62, "st": 0},
+"warchief": {"src": "new_game_mod/orc_elite", "h": 80, "st": 0},
+"werebear": {"src": "new_game_mod/werebear", "h": 96, "st": 0},
+"captain": {"src": "new_game_mod/pirate_ghost_captain", "h": 90, "st": 0},
+"gargoyle": {"src": "new_game_mod/demon_statue", "h": 96, "st": 0},
+"fiend": {"src": "new_game_mod/demon", "h": 88, "st": 0}
 }

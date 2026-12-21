@@ -17,7 +17,7 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 FG = os.path.join(sys.argv[1], 'mods') if len(sys.argv) > 1 else '/tmp/fg/mods'
 WOLF = sys.argv[2] if len(sys.argv) > 2 else '/tmp/dl/wolf/x'
 ONLY = set(sys.argv[3:])
-MODS = ['fantasycore', 'empyrean_campaign']
+MODS = ['fantasycore', 'empyrean_campaign', 'new_game_mod']
 ANIMS = [('stance', 4), ('run', 8), ('swing', 4), ('cast', 4)]
 FALLBACK = {'cast': ['shoot', 'swing', 'stance'], 'swing': ['stance'], 'run': ['stance']}
 
@@ -43,16 +43,24 @@ def load(src):
                 for d in range(8): a[(i, d)] = ([(a['pos'] + i) * 128, d * 128, 128, 128, 64, 96], '')
         _c[src] = ({'': im}, an); return _c[src]
     mod, name = src.split('/')
-    imgs, an, cur, inc = {}, {}, None, None
-    for ln in open(os.path.join(FG, mod, 'animations', 'enemies', name + '.txt')):
+    imgs, an, cur, inc, rs, ro = {}, {}, None, None, None, (0, 0)
+    for ln in open(os.path.join(FG, mod, 'animations', 'enemies', name + '.txt'), encoding='utf-8-sig'):
         ln = ln.strip()
         if ln.startswith('INCLUDE '): inc = ln[8:].strip()
+        elif ln.startswith('render_size='): rs = tuple(map(int, ln[12:].split(',')))
+        elif ln.startswith('render_offset='): ro = tuple(map(int, ln[14:].split(',')))
+        elif ln.startswith('position=') and cur: an[cur]['pos'] = int(ln[9:])
         elif ln.startswith('image='):
             v = ln[6:].split(','); imgs[v[1] if len(v) > 1 else ''] = Image.open(find(v[0], mod)).convert('RGBA')
         elif ln.startswith('['): cur = ln[1:-1]; an[cur] = {}
         elif ln.startswith('frames=') and cur: an[cur]['n'] = int(ln[7:])
         elif ln.startswith('frame=') and cur:
             v = ln[6:].split(','); an[cur][(int(v[0]), int(v[1]))] = (list(map(int, v[2:8])), v[8] if len(v) > 8 else '')
+    if rs:   # grid sheets (one cell per frame, a row per direction): frame = position + i
+        for a in an.values():
+            if 'pos' in a and not any(isinstance(k, tuple) for k in a):
+                for i in range(a.get('n', 0)):
+                    for d in range(8): a[(i, d)] = ([(a['pos'] + i) * rs[0], d * rs[1], rs[0], rs[1], ro[0], ro[1]], '')
     _c[src] = (imgs, an); return _c[src]
 
 def get(src, anim, i, d):

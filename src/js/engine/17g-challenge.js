@@ -20,7 +20,7 @@
       rotating so the next fight differs; the kinds unlock across Part One, and all twelve show up in Part Two.
    3. GEAR POWERS YOU CAN SEE: a short name pops over Ren when an aspect or relic fires, and the result screen lists what your gear did.
       (The bigger numbers for the powers themselves are in parts 04/06/11, spells.js and loot.js.) */
-const CZ={tt:[1.7,2.1,2.5],bt:[40,46,52],kMax:16,kbMax:22,kdMax:[2.2,3,4],hitCap:[.4,.45,1],
+const CZ={tt:[1.9,2.3,2.9],bt:[40,46,52],kMx:[24,24,32],kbMax:22,kdMax:[4,5,8],kdMin:.6,df:[.025,.035,.065],bf:[.07,.09,0],hitCap:[.4,.45,1],
   /* unlock by old chapter number (LGC), squad size */
   NEW:[['imp',2,[4,6]],['sapper',4,[2,3]],['volley',7,[2,2]],['warden',10,[2,2]],['cutpurse',13,[2,3]],['chanter',16,[1,1]],['cart',19,[1,1]],['brute',22,[1,1]],['mauler',25,[2,2]],['leaper',28,[2,3]],['maw',31,[2,2]],['deserter',34,[2,2]]]};
 const CZX={up:'They sized you up',upD:'You hit too hard for these. Tougher ones come now.',broke:'Guard broken',blk:'Blocked',gear:'Gear powers',
@@ -53,19 +53,25 @@ Object.assign(EN,{
 });
 const CZT={imp:1,sapper:1,volley:1,warden:1,cutpurse:1,chanter:1,cart:1,brute:1,mauler:1,leaper:1,maw:1,deserter:1};
 function czC(){return chal().c}
+/* damage floor (Dec 21, later): a monster's hit is at least a set share of your health (CZ.df by Challenge, scaled by how hard
+   that kind hits: EN dmg / 15, between half and double). Before this, late fights could not dent a strong save at all
+   (bot on Part Two Brutal: biggest hit 2% of health even with damage x6). The floor is what lands after your armour and damage cuts
+   (czMit), so armour still helps against every hit above it. The learning (kd, down to 0.6) still eases it after losses. */
+function czMit(){try{return clamp((1-GB().armor/100)*dmv('taken',1)*asxTakenMul()*kitTaken(),.15,1)}catch(e){return 1}}
+function czFloor(e){const d=EN[e.type];if(!d||!B.p.max)return 0;return B.p.max*CZ.df[czC()]*clamp((d.dmg||10)/15,.5,2)/czMit()}
 function czOn(){return !!(B&&B.cz&&B.ad&&!(B.q&&B.q.uber))}
-function czSeed(){const a=P.adp=P.adp||{r:1,n:0};if(!(a.k>=1)){const s=(a.r||1)>=1.6?1+((a.r||1)-1)*1.6:1;a.k=s;a.kb=s;a.kd=1+(s-1)*.25}if(!(a.kb>=1))a.kb=a.k;if(!(a.kd>=1))a.kd=1;return a}
+function czSeed(){const a=P.adp=P.adp||{r:1,n:0};if(!(a.k>=1)){const s=(a.r||1)>=1.6?1+((a.r||1)-1)*1.6:1;a.k=s;a.kb=s;a.kd=1+(s-1)*.25}if(!(a.kb>=1))a.kb=a.k;if(!(a.kd>=CZ.kdMin))a.kd=1;return a}
 function czPart1(){return P&&(P.ch|0)<P2I}
 function czPool(){const lg=LGC(P.ch|0);return CZ.NEW.filter(n=>lg>=n[1])}
 /* ---- fight start ---- */
 startBattle=(function(o){return function(q,onEnd,opt){const r=o(q,onEnd,opt);
   try{if(B&&B.q===q&&B.ad&&!q.uber){const a=czSeed();B.cz={k:a.k,kb:a.kb,kd:a.kd,k0:a.k,tt:[],win:[],chk:0,lv:1,dlv:1,minHp:1,lost:0,dchk:0,bossAt:0,bossT:0,sq:0,pc:{}};
-    if(!q.protect)for(const n of czPool())cbFor({type:n[0],d:EN[n[0]]})}}catch(e){console.warn('cz',e)}return r}})(startBattle);
+    if(!q.protect)czPreload()}}catch(e){console.warn('cz',e)}return r}})(startBattle);
 /* ---- every normal monster: power match + new moves for the old kinds ---- */
 spawn=(function(o){return function(type,tier,x,y,delay,el){const e=o(type,tier,x,y,delay,el);
-  if(e&&!e.boss&&czOn()&&!e.czk){const Z=B.cz;e.czk=1;e.hp*=Z.k;e.max=e.hp;e.dmg=Math.min(e.dmg*Z.kd,B.p.max*.3);e.gold*=1+.3*Math.log2(Math.max(1,Z.k));e.vt=czVetLv(e)}
+  if(e&&!e.boss&&czOn()&&!e.czk){const Z=B.cz;e.czk=1;e.hp*=Z.k;e.max=e.hp;e.dmg=Math.min(Math.max(e.dmg,czFloor(e))*Z.kd,B.p.max*.3);e.gold*=1+.3*Math.log2(Math.max(1,Z.k));e.vt=czVetLv(e)}
   return e}})(spawn);
-spawnBoss=(function(o){return function(id){const r=o(id);try{const b=B&&B.boss;if(b&&czOn()&&!b.czk){b.czk=1;b.hp*=B.cz.kb;b.max=b.hp;b.dmg=Math.min(b.dmg*(1+(B.cz.kd-1)*.7),B.p.max*.5);B.cz.bossAt=B.t}}catch(e){console.warn('cz',e)}return r}})(spawnBoss);
+spawnBoss=(function(o){return function(id){const r=o(id);try{const b=B&&B.boss;if(b&&czOn()&&!b.czk){b.czk=1;b.hp*=B.cz.kb;b.max=b.hp;b.dmg=Math.min(Math.max(b.dmg,B.p.max*CZ.bf[czC()]/czMit())*(1+(B.cz.kd-1)*.7),B.p.max*.5);B.cz.bossAt=B.t}}catch(e){console.warn('cz',e)}return r}})(spawnBoss);
 /* ---- squads of new kinds, one per wave in Part One ---- */
 function czSquad(){const Z=B.cz;if(!Z||B.prot||B.q.protect||B.q.boss||B.q.depth||B.q.uber)return;
   const pool=czPool();if(!pool.length)return;if(B.cont&&(Z.sq>=6||Math.random()<.35))return;
@@ -80,19 +86,23 @@ kill=(function(o){return function(e){const Z=B&&B.cz;if(Z&&e&&!e.czd){e.czd=1;if
 hurt=(function(o){return function(){const Z=B&&B.cz,h0=B&&B.p?B.p.hp:0,a=[].slice.call(arguments);if(Z&&a[0]>0&&B.p.max){const cap=CZ.hitCap[czC()];if(cap<1)a[0]=Math.min(a[0],B.p.max*cap)}const r=o.apply(this,a);if(Z&&B.p)Z.lost+=Math.max(0,h0-B.p.hp);return r}})(hurt);
 function czTick(){const Z=B&&B.cz;if(!Z||B.ended||!czOn())return;const p=B.p;if(p.max)Z.minHp=Math.min(Z.minHp,p.hp/p.max);const T=CZ.tt[czC()];
   if(B.t-Z.chk>=4&&Z.win.length>=5){Z.chk=B.t;const s=Z.win.slice(-12).sort((a,b)=>a-b),m=s[s.length>>1],A=Z.tt.slice().sort((a,b)=>a-b),ma=A[A.length>>1];Z.win=[];
-    if(m<T*.45&&ma<T*.6&&Z.lv<4){const f=clamp(Math.pow(T*.75/Math.max(.05,m),.5),1.15,1.45);Z.k=Math.min(CZ.kMax,Z.k*f);Z.lv*=f;
+    if(m<T*.45&&ma<T*.6&&Z.lv<4){const f=clamp(Math.pow(T*.75/Math.max(.05,m),.5),1.15,1.45);Z.k=Math.min(CZ.kMx[czC()],Z.k*f);Z.lv*=f;
       for(const e of B.live)if(!e.boss&&e.hp>0){e.hp*=f;e.max*=f}if(!Z.bn){Z.bn=1;banner(CZX.up,CZX.upD,1.6)}}}
   /* too safe: they hit harder. Checked every 12 s while there is something to fight */
   if(B.t-Z.dchk>=12){const rate=p.max?Z.lost/(p.max*Math.max(1,B.t-Z.dchk)):0;Z.dchk=B.t;Z.lost=0;
     if(B.live.length>=3&&rate<.008&&p.hp>p.max*.8&&Z.dlv<1.35){const f=1.15;Z.kd=Math.min(CZ.kdMax[czC()],Z.kd*f);Z.dlv*=f;for(const e of B.live)if(!e.boss&&e.hp>0)e.dmg=Math.min(e.dmg*f,p.max*.3)}
-    else if(rate>.07&&Z.dlv>.7){const f=.88;Z.kd=Math.max(1,Z.kd*f);Z.dlv*=f;for(const e of B.live)if(!e.boss)e.dmg*=f}}}
+    else if(rate>.07&&Z.dlv>.7){const f=.88;Z.kd=Math.max(CZ.kdMin,Z.kd*f);Z.dlv*=f;for(const e of B.live)if(!e.boss)e.dmg*=f}}}
 updateBattle=(function(o){return function(rdt){const r=o(rdt);try{czTick()}catch(e){console.warn('cz',e)}return r}})(updateBattle);
 /* ---- end of fight: learn ---- */
 function czEnd(won,lostOk){const Z=B&&B.cz;if(!Z||Z.done||!czOn())return;Z.done=1;const a=czSeed(),c=czC();
-  if(!won){if(!lostOk){a.k=Math.max(1,Z.k0*.8);a.kb=Math.max(1,a.kb*.8);a.kd=Math.max(1,Math.min(a.kd,Z.kd)*.8)}return}
-  if(Z.tt.length>=6){const L=Z.tt.slice(-Math.max(6,Z.tt.length>>1)).sort((x,y)=>x-y),m=L[L.length>>1];a.k=clamp(Z.k*clamp(Math.pow(CZ.tt[c]/Math.max(.05,m),.6),.75,1.8),1,CZ.kMax)}else a.k=clamp(Z.k,1,CZ.kMax);
+  /* Brutal (Z: "bot should struggle and win only 20%"): their damage takes a big step up after each win and only a small
+     step down after a loss, so it settles where about one fight in five is won (0.2*ln(1.12) ~ 0.8*ln(1/0.97)).
+     Their health still follows the time-to-kill target, so Brutal is dangerous, not a sponge. */
+  if(!won){if(!lostOk){a.k=Math.max(1,(c===2?Z.k*.9:Z.k0*.8));a.kb=Math.max(1,a.kb*.8);a.kd=Math.max(CZ.kdMin,Math.min(a.kd,Z.kd)*(c===2?.95:.8))}return}
+  if(Z.tt.length>=6){const L=Z.tt.slice(-Math.max(6,Z.tt.length>>1)).sort((x,y)=>x-y),m=L[L.length>>1];a.k=clamp(Z.k*clamp(Math.pow(CZ.tt[c]/Math.max(.05,m),.6),.75,1.8),1,CZ.kMx[czC()])}else a.k=clamp(Z.k,1,CZ.kMx[czC()]);
   if(Z.bossT>0)a.kb=clamp(a.kb*clamp(Math.pow(CZ.bt[c]/Z.bossT,.6),.7,1.8),1,CZ.kbMax);
-  const mh=Z.minHp;a.kd=clamp(Z.kd*(mh>.85?1.12:mh>.65?1.04:mh<.15?.8:mh<.3?.9:1),1,CZ.kdMax[c]);
+  const mh=Z.minHp;a.kd=clamp(Z.kd*(mh>.85?1.15:mh>.65?1.06:mh<.15?.8:mh<.3?.9:1),CZ.kdMin,CZ.kdMax[c]);
+  if(c===2)a.kd=clamp(a.kd*1.12,CZ.kdMin,CZ.kdMax[c]);
   for(const k of ['k','kb','kd'])a[k]=Math.round(a[k]*100)/100}
 adUpdate=(function(o){return function(won,lostOk){const r=o(won,lostOk);try{czEnd(won,lostOk);if(r&&P.adp)r.r=Math.round(r.r*(P.adp.k||1)*100)/100}catch(e){console.warn('cz',e)}return r}})(adUpdate);
 /* ---- the new kinds: hits ---- */
@@ -190,7 +200,7 @@ Object.assign(LATEAI,{
   else rest(e,rnd(1.8,2.4))}
 });
 /* ---- new moves for the old kinds, unlocked by the battle's tier (the story's danger level) ---- */
-function czVetLv(e){const t=B.q.tier||1;const need={slime:4,bat:5,wolf:3,goblin:3,archer:4,golem:7,knight:9,mage:8,spider:8,wraith:10,ogre:6,drake:12,mauler:16,leaper:16,maw:16,deserter:16}[e.type];return need&&t>=need?(t>=need+8?2:1):0}
+function czVetLv(e){const t=B.q.tier||1;const need={slime:4,bat:5,wolf:3,goblin:3,archer:4,golem:7,knight:9,mage:8,spider:8,wraith:10,ogre:6,drake:12,mauler:16,leaper:16,maw:16,deserter:16,werewolf:22,raider:22,drowned:24,occultist:24,troll:26,brood:26,warchief:28,werebear:28,captain:30,gargoyle:30,fiend:34}[e.type];return need&&t>=need?(t>=need+8?2:1):0}
 enemyAI=(function(o){return function(e,dt){o(e,dt);if(e.vt&&czOn())try{czVet(e,dt)}catch(err){console.warn('cz',err)}}})(enemyAI);
 function czVet(e,dt){const p=(e.tg&&e.tg.hp>0)?e.tg:B.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,t=e.type;e.vc=(e.vc==null?rnd(2,5):e.vc)-dt;
   if(t==='bat'){if(e.dv>0){e.dv-=dt;e.vx=Math.cos(e.la)*560;e.vy=Math.sin(e.la)*560;return}

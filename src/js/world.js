@@ -167,7 +167,18 @@ const BEAST={
   mauler:['Mauler','Lunges and bites, then hangs on. Hit it hard to shake it off.'],
   leaper:['Leaper','Jumps high and lands where you were standing. Move off the ring.'],
   maw:['Maw','Floats out of reach and spits a line of acid that stays on the floor. Pops into acid when it dies.'],
-  deserter:['Deserter','Aims first: a thin red line. Then a burst of shots down it. Step sideways.']};
+  deserter:['Deserter','Aims first: a thin red line. Then a burst of shots down it. Step sideways.'],
+  werewolf:['Werewolf','Weaves in, claws twice and makes you bleed, then backs off. Gets faster every time it lands one.'],
+  raider:['Orc raider','Throws an axe that comes back the same way. Do not stand on its line twice.'],
+  drowned:['Drowned','Sinks into the floor, where hits go right through, then rises next to you.'],
+  occultist:['Occultist','Raises the fallen back up. Kill it before the room fills again.'],
+  troll:['Troll','Heals whenever nobody is hitting it. Throws rocks. Keep the pressure on.'],
+  brood:['Brood spider','Lays spiders and spits webs that slow you. Kill the mother, not the babies.'],
+  warchief:['Orc warchief','War cry: everything near it hits harder and moves faster. Spins its axe up close.'],
+  werebear:['Werebear','Roars: get out of the ring or be slowed and hurt. Then it charges.'],
+  captain:['Drowned captain','Calls the drowned up from the floor and throws cold lantern light.'],
+  gargoyle:['Gargoyle','A statue until you come close. Stone-hard while asleep, then fires turning rings of bolts. Never moves.'],
+  fiend:['Fiend','A flying demon. Swoops through you along a line, then rains fire round you.']};
 const MARKS=[10,50,200],MARK_GOLD=[40,150,500];
 const PEOPLE=[['maren',0,'Ren\'s mom. Works at the Canal Street laundry. Says the cough is nothing.'],['pia',0,'Twelve. Has an opinion on everything, and is usually right.'],['odile',0,'The landlady. Pins jobs by the door. Raises the rent when she has to.'],
   ['bran',1,'Ren\'s sewer partner. Papers say C. Skin like stone. Eats raw onions.'],['wex',2,'Fourteen. Sells rumors and other stuff. Knows where nobody asks for papers.'],['ama',2,'A healer. Runs the free clinic by the docks. Papers say B. Owes nobody a lie but Ren.'],

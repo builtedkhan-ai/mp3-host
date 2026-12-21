@@ -51,3 +51,18 @@ Look at the screenshots too; numbers alone miss broken art.
 Makes a late-game save with a full satchel, opens every hub button and the first two things inside each, then the
 satchel and its first few slots and caches. Screenshots go to `<out>/menus-<por|lan>/`; `OFF` lines in `log.txt`
 flag anything sticking out of the screen or cut off, `ERRS` lists page errors, `SKIP` a menu it could not finish.
+
+## Invisible-foe check (play.js and endgame.js, Dec 21)
+
+In every fight the bot freezes the game loop (the frame time stops), stands each foe and then the boss beside Ren, draws a frame,
+takes it away, draws again, and counts the pixels that changed. `BOSSVIS c.. id pxN ok` is a boss that is really drawn;
+`INVISIBLE ...` is a foe or boss that barely changes the picture (a missing body shows only as the dark "loading" smoke).
+A ghost fading out (alpha under 0.5) is not counted. `VIS=off` skips it. `CH n = id` lines map the bot's 1-based index to the
+chapter id (the academy opening shifts Part 1 numbers).
+
+## Story checker and side content
+
+    node tools/playtest/static.js /tmp/static.txt   # every chapter/job/pit without playing: speakers, backgrounds, portraits,
+                                                    # unknown enemies/bosses, bosses or foes with no body, body sheets that 404, bad text
+    node tools/playtest/endgame.js por /tmp/pt     # save code round trip (and a broken code refused), every job, every pit,
+                                                    # the Ubers, Depths floors 1-25; each fight gets the invisible-foe check

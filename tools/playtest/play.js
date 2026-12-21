@@ -16,6 +16,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const b=await pw.chromium.launch(opt);
  const ctx=await b.newContext({viewport:VP,isMobile:true,hasTouch:true,deviceScaleFactor:1,serviceWorkers:'block'})// no offline cache: always test the build on disk;
  const p=await ctx.newPage();let errs=[];p.on('pageerror',e=>errs.push('PAGEERR '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push('console '+m.text().slice(0,200))});
+ p.on('requestfailed',r=>{if(!/sw\.js|favicon/.test(r.url()))errs.push('ASSETFAIL '+r.url().slice(-80)+' '+((r.failure()||{}).errorText||''))});
+ p.on('response',r=>{if(r.status()>=400&&!/favicon/.test(r.url()))errs.push('HTTP'+r.status()+' '+r.url().slice(-80))});
  await p.goto(URL);await sleep(2500);
  await p.tap('#tNew');await sleep(500);await p.tap('#nmGo');await sleep(800);
  const s0=+S0,s1=+S1;
@@ -43,6 +45,33 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    L(`UNSTICK c${ch+1} round${round} ${JSON.stringify({mode:st.mode,wait:st.wait,pc:st.pc,ov:st.ov})} -> ${tried.join(', ')}`);
    await shot(`unstick-c${ch+1}-r${round}-${Date.now()%100000}`);
  }
+
+ // VISIBILITY CHECK: freeze the game loop (dt=0), draw a frame with the foe, one with the foe moved far away, one with it back.
+ // If taking the foe away changes almost no pixels where it stands, it is invisible on screen.
+ const VIS=`window.__vis=async(list)=>{const D=ASC.dbg,B=D.B,cv=document.getElementById('cv');if(!B)return [];
+   const orig=window.requestAnimationFrame;let cb=null;window.requestAnimationFrame=f=>{cb=f;return 0};
+   for(let i=0;i<30&&!cb;i++)await new Promise(r=>setTimeout(r,20));if(!cb){window.requestAnimationFrame=orig;return []}
+   const now=performance.now()+1;const frame=()=>{const f=cb;cb=null;if(f)f(now)};frame();frame();
+   const cw=cv.clientWidth,chh=cv.clientHeight,sc=cv.width/cw,ctx=cv.getContext('2d'),k=D.camK();const out=[];
+   for(const e of B.en.filter(list==='boss'?(e=>e.boss&&e.hp>0):(e=>e.hp>0&&!e.boss&&!(e.spawnT>0))).slice(0,list==='boss'?2:3)){
+     // first, where it really stands (if on screen): does the player see it there?
+     let nat=null,dist=Math.round(Math.hypot(e.x-B.p.x,e.y-B.p.y));{const nx=(e.x-B.cam.x)*k+cw/2,ny=(e.y-B.cam.y)*k+chh/2,hw0=Math.max(40,(e.r||20)*2)*k;
+       if(nx>hw0&&nx<cw-hw0&&ny>110*k&&ny<chh-10){const R0=[Math.floor((nx-hw0)*sc),Math.floor((ny-100*k)*sc),Math.ceil(2*hw0*sc),Math.ceil(110*k*sc)],g0=()=>ctx.getImageData(...R0).data;
+         const A0=g0(),ox0=e.x;e.x+=1e5;frame();const B0=g0();e.x=ox0;frame();nat=0;for(let i=0;i<A0.length;i+=4)if(Math.max(Math.abs(A0[i]-B0[i]),Math.abs(A0[i+1]-B0[i+1]),Math.abs(A0[i+2]-B0[i+2]))>36)nat++}}
+     // stand it beside Ren for the test frames (lit area; far foes are hidden by the dark on purpose)
+     const cam0={x:B.cam.x,y:B.cam.y},pos0={x:e.x,y:e.y},dx=Math.max(90,(e.r||20)*2.6+40);e.x=B.p.x+(B.p.x+dx<2000?dx:-dx);e.y=B.p.y+10;frame();
+     const sx=(e.x-B.cam.x)*k+cw/2,sy=(e.y-B.cam.y)*k+chh/2,hw=Math.max(46,(e.r||20)*2.6*Math.max(1,(e.s||1)*.6))*k,up=Math.max(130,(e.r||20)*7*Math.max(1,(e.s||1)*.6))*k;
+     let x0=Math.max(0,sx-hw),x1=Math.min(cw,sx+hw),y0=Math.max(0,sy-up),y1=Math.min(chh,sy+24*k);
+     if(x1-x0<8||y1-y0<8){e.x=pos0.x;e.y=pos0.y;out.push({id:e.id||e.type,off:1});continue}
+     const R=[Math.floor(x0*sc),Math.floor(y0*sc),Math.ceil((x1-x0)*sc),Math.ceil((y1-y0)*sc)];
+     const grab=()=>ctx.getImageData(...R).data;const A=grab();const ox=e.x;e.x+=1e5;frame();const Bd=grab();e.x=ox;frame();const C=grab();e.x=pos0.x;e.y=pos0.y;B.cam.x=cam0.x;B.cam.y=cam0.y;
+     let dab=0,dac=0;for(let i=0;i<A.length;i+=4){const d1=Math.max(Math.abs(A[i]-Bd[i]),Math.abs(A[i+1]-Bd[i+1]),Math.abs(A[i+2]-Bd[i+2])),d2=Math.max(Math.abs(A[i]-C[i]),Math.abs(A[i+1]-C[i+1]),Math.abs(A[i+2]-C[i+2]));if(d1>36)dab++;if(d2>36)dac++}
+     out.push({id:e.id||e.type,boss:!!e.boss,draw:e.p2d?'p2d':((e.d&&e.d.draw)||''),bid:e.d&&e.d.bid||'',alpha:e.alpha,px:dab,noise:dac,area:A.length/4,nat,dist})}
+   frame();window.requestAnimationFrame=orig;orig(cb||(()=>{}));return out}`;
+ const visRun=async(ch,kind)=>{try{await p.evaluate(VIS);const r=await p.evaluate(k=>window.__vis(k),kind);
+   for(const v of r){if(v.off)continue;const bad=(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:60)+v.noise*1.2;  // a fading ghost (alpha<.5) is meant to be faint
+     if(kind==='boss')L(`BOSSVIS c${ch+1} ${v.id} px${v.px} noise${v.noise} nat${v.nat} dist${v.dist} ${bad?'<<INVISIBLE':'ok'}`);
+     if(bad){L(`INVISIBLE c${ch+1} ${kind} ${JSON.stringify(v)}`);await shot(`invisible-c${ch+1}-${v.id}`)}}return r}catch(e){L(`VISERR c${ch+1} ${e.message.slice(0,120)}`);return []}};
  const retried=new Set();
  for(let ch=s0;ch<=s1;ch++){try{
   await p.evaluate(ch=>{const D=ASC.dbg,P=D.P,c=D.CHAP[ch],E=ASC.eng,lg=E&&E.LGC?E.LGC(ch):ch,p2=E&&E.P2I!=null?E.P2I:100;const req=c.req||1;const r2=lg>=36&&ch<p2?Math.max(req,Math.min(100,50+Math.round((lg-35)*.8))):req;
@@ -91,7 +120,20 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
      if(st.ended===false){
        if(!shots.battle){shots.battle=1;await p.evaluate(()=>{const B=ASC.dbg.B;B.p.inv=1e9;if(B.prot)B.prot.inv=1e9});await sleep(2500);const isBoss=await p.evaluate(()=>!!(ASC.dbg.B&&ASC.dbg.B.boss));await shot(`c${ch+1}-battle${isBoss?'-boss':''}`);
          const off=await p.evaluate(()=>{const out=[];for(const e of document.querySelectorAll('#hud *, #pad, #kAtk, [id^=k_], #potB, #nasB, #pause, #boss')){const c=getComputedStyle(e);if(c.display==='none'||c.visibility==='hidden'||e.classList.contains('hide'))continue;const r=e.getBoundingClientRect();if(r.width>2&&r.height>2&&(r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1))out.push((e.id||e.className)+JSON.stringify([r.left|0,r.top|0,r.right|0,r.bottom|0]))}return out});
-         if(off.length)L(`HUD-OFF c${ch+1}`,off.slice(0,8).join(' '))}
+         if(off.length)L(`HUD-OFF c${ch+1}`,off.slice(0,8).join(' '));
+       }
+       // every fight (not just the first of the chapter): is every foe and the boss actually drawn?
+       if(process.env.VIS!=='off'&&await p.evaluate(()=>{const B=ASC.dbg.B;if(!B||B.ended||B.__vc)return 0;B.__vc=1;return 1})){
+         await p.evaluate(()=>{const B=ASC.dbg.B;B.p.inv=1e9;if(B.prot)B.prot.inv=1e9});await sleep(1500);await visRun(ch,'foe');
+           const hasBoss=await p.evaluate(()=>{const B=ASC.dbg.B;return !!(B&&B.q&&B.q.boss)});
+           if(hasBoss){const tb=Date.now();let seen=false;
+             while(Date.now()-tb<25000){const s2=await p.evaluate(()=>{const B=ASC.dbg.B;if(!B||B.ended)return 'end';if(B.boss&&B.boss.hp>0&&!(B.boss.spawnT>0)&&!B.intro)return 'boss';
+                 if(!B.boss&&!B.waiting)for(const e of B.en)if(e.hp>0&&!e.boss)e.hp=0;B.p.inv=1e9;return 'wait'});
+               if(s2==='end')break;if(s2==='boss'){await sleep(700);let r=await visRun(ch,'boss');
+                 if(r.some(v=>!v.off&&(v.alpha==null||v.alpha>=.5)&&v.px<(v.boss?150:60)+v.noise*1.2)){await sleep(1500);await shot(`c${ch+1}-boss-recheck`);r=await visRun(ch,'boss')}
+                 if(!shots.boss){shots.boss=1;await shot(`c${ch+1}-boss`)}seen=true;break}
+               await sleep(400)}
+             if(!seen)L(`BOSS-NOSHOW c${ch+1} boss never appeared in 25s`)}}
        const w=await p.evaluate(()=>{const B=ASC.dbg.B;B.p.inv=0;const pre={hp:Math.round(B.p.hp),max:Math.round(B.p.max),t:+B.t.toFixed(1),ended:B.ended,won:B.won,q:B.q&&B.q.id};ASC.dbg.win();if(B.endT>.3)B.endT=.3;return pre});
        if(w.ended&&!w.won)L(`LOST-BEFORE-WIN c${ch+1}`,JSON.stringify(w))}
      await sleep(250);continue}
@@ -102,7 +144,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   if(after.ch<=ch)L(`NOADVANCE c${ch+1}`,JSON.stringify(after));
   if(errs.length){L(`ERRS c${ch+1}`,[...new Set(errs)].slice(0,6).join(' | '));errs=[]}
   if(process.env.TIMING)console.error(JSON.stringify(TM));
-  console.error(`done c${ch+1} ${Math.round((Date.now()-t0)/1000)}s`);
+  console.error(`done c${ch+1} ${Math.round((Date.now()-t0)/1000)}s`);L(`CH ${ch+1} = ${await p.evaluate(c=>ASC.dbg.CHAP[c].id,ch)}`);
   fs.writeFileSync(OUT+`/log-${S0}-${S1}.txt`,log.join('\n'));
  }catch(e){
   // the game reloads itself when a new build is served; start a fresh run and redo this chapter once

@@ -1904,5 +1904,61 @@ function unlitcampSt(c,W,H,R,dpr){
 function unlitcampDyn(g,W,H,t,o,d){if(!d||!d.bells)return;var u=min(W,H)/400;g.save();g.globalCompositeOperation='lighter';d.bells.forEach(function(b){var s=sin(t*.8+b[2]);if(s>.9)glow(g,b[0],b[1]+5*u,8*u,'#fff0c0',(s-.9)*4)});g.restore()}
 BG.unlitcamp={st:unlitcampSt,dyn:unlitcampDyn};
 
-A.artHQ={list:['hub','room','sewer','office','docks','wall','seam','market','hall','archive','clinic','city','pit','mine','swamp','basin','forest','court','arena','rooftop','void','kaclass','kayard','kagate','kbculvert','kaboard','kapens','kbproving','kacellar','kbunder','kbstair','title','rift','tower','ironship','calder','ironrow','weighhouse','scaletower','shaft','deep','siegewall','hollow','epilogue','blackship','hush','unlitcamp']};
+/* ---------- FLOODCAMP: a camp on a cliff edge over a flooded valley at dusk ---------- */
+function floodcampSt(c,W,H,R,dpr){
+  var port=H>W,u=min(W,H)/400,hz=H*(port?.34:.36),S=max(W,H),ce=H*(port?.5:.52),data={fires:[],wash:[]};
+  c.fillStyle='#2a2a34';c.fillRect(0,0,W,H);sky(c,W,H,hz+2,R,'#2a2e48','#8a7a8a','#f0c090',u);
+  c.save();c.globalCompositeOperation='screen';glow(c,W*.3,hz,S*.45,'#ffb070',.35);c.restore();clouds(c,W,H,H*.03,hz*.8,R,'#4a4458','#e8c0a0',u,10);
+  // the flooded valley: brown water filling the land, roofs and trees standing out of it
+  c.fillStyle='#3a4a3a';c.beginPath();c.moveTo(0,hz);for(var x=0;x<=W;x+=W/12)c.lineTo(x,hz-(8+R()*18)*u);c.lineTo(W,hz+4*u);c.fill();
+  c.fillStyle=vg(c,0,hz,0,ce,[[0,'#a89070'],[1,'#6a5440']]);c.fillRect(0,hz+2*u,W,ce-hz);
+  c.save();c.globalCompositeOperation='screen';for(var i=0;i<60;i++){c.fillStyle='rgba(255,220,170,'+(.05+R()*.15)+')';c.fillRect(R()*W,lerp(hz,ce,R()),(10+R()*40)*u,.8*u)}c.restore();
+  for(i=0;i<(port?10:18);i++){var x=R()*W,y=lerp(hz+6*u,ce-6*u,R()),s=(.4+(y-hz)/(ce-hz)*.8)*u;if(R()<.6){c.fillStyle='#4a3a30';poly(c,[x-14*s,y,x,y-12*s,x+14*s,y]);c.fill();c.fillStyle='rgba(255,210,160,.3)';poly(c,[x,y-12*s,x+14*s,y,x+10*s,y]);c.fill()}else{c.fillStyle='#2a3a2a';c.beginPath();c.arc(x,y-8*s,9*s,0,PI*2);c.fill();c.fillRect(x-1*s,y-4*s,2*s,6*s)}
+    c.fillStyle='rgba(90,70,50,.35)';c.fillRect(x-16*s,y+1*s,32*s,2*s)}
+  // the cliff edge and the camp on top of it
+  c.fillStyle='#4a4a3a';c.beginPath();c.moveTo(0,ce);for(x=0;x<=W;x+=W/16)c.lineTo(x,ce+sin(x/W*6)*4*u+(R()-.5)*4*u);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+  c.fillStyle=vg(c,0,ce,0,H,[[0,'#4a5038'],[.2,'#3a4030'],[1,'#22261c']]);c.fillRect(0,ce+6*u,W,H-ce);
+  // plank walkways over the mud, puddles holding the sky
+  for(i=0;i<9;i++){var y=lerp(ce+10*u,H*.98,Math.pow(i/9,.9)),x=W*.5+sin(i*.9)*W*.12,s=(.5+(y-ce)/(H-ce))*u;c.fillStyle='#7a5a3a';c.fillRect(x-30*s,y,60*s,8*s);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x-30*s,y+8*s,60*s,2*s)}
+  for(i=0;i<10;i++){var x=R()*W,y=lerp(ce+10*u,H,R()),w=(20+R()*60)*u*(.5+(y-ce)/(H-ce));c.fillStyle='rgba(200,180,190,.25)';c.beginPath();c.ellipse(x,y,w,w*.15,0,0,PI*2);c.fill()}
+  // tents of patched canvas with guy ropes, a lamp in some; cookfires; washing on a line
+  [[.14,.66,.8],[.34,.6,.6],[.7,.62,.7],[.86,.72,1],[.24,.82,1.2],[.62,.86,1.3]].forEach(function(q){var x=W*q[0],y=H*q[1],s=q[2]*u;c.fillStyle='#c8b898';poly(c,[x-50*s,y,x,y-50*s,x+50*s,y]);c.fill();c.fillStyle='rgba(0,0,0,.2)';poly(c,[x,y-50*s,x+50*s,y,x+8*s,y]);c.fill();
+    c.fillStyle='#a89878';c.fillRect(x-20*s,y-22*s,14*s,12*s);c.strokeStyle='rgba(60,50,40,.7)';c.lineWidth=s;c.beginPath();c.moveTo(x,y-50*s);c.lineTo(x-70*s,y+4*s);c.moveTo(x,y-50*s);c.lineTo(x+70*s,y+4*s);c.stroke();
+    if(q[2]>.9){c.fillStyle='#ffd080';c.beginPath();c.moveTo(x-8*s,y);c.lineTo(x,y-30*s);c.lineTo(x+8*s,y);c.fill();c.save();c.globalCompositeOperation='lighter';glow(c,x,y-12*s,40*s,'#ffb860',.4);c.restore()}});
+  [[.48,.72],[.8,.9]].forEach(function(q){var x=W*q[0],y=H*q[1];for(var k=0;k<6;k++){c.fillStyle='#3a3a40';c.beginPath();c.arc(x+cos(k)*12*u,y+sin(k)*4*u,4*u,0,PI*2);c.fill()}data.fires.push([x,y-4*u])});
+  var l0=[W*.05,H*.62],l1=[W*.3,H*.58];c.strokeStyle='#3a3028';c.lineWidth=u;c.beginPath();c.moveTo(l0[0],l0[1]);c.quadraticCurveTo((l0[0]+l1[0])/2,l0[1]+16*u,l1[0],l1[1]);c.stroke();for(i=1;i<6;i++){var f=i/6;data.wash.push([lerp(l0[0],l1[0],f),lerp(l0[1],l1[1],f)+16*u*4*f*(1-f)*.5,['#d8c8a8','#8a6a6a','#6a7a8a','#c8a070'][i%4]])}
+  c.fillStyle=vg(c,0,H*.86,0,H,[[0,'rgba(20,20,14,0)'],[1,'rgba(20,20,14,.45)']]);c.fillRect(0,H*.86,W,H*.14);
+  return data}
+function floodcampDyn(g,W,H,t,o,d){if(!d||!d.fires)return;var u=min(W,H)/400;g.save();d.wash.forEach(function(w,i){var sw=sin(t*2+i)*3*u;g.fillStyle=w[2];poly(g,[w[0]-7*u,w[1],w[0]+7*u,w[1],w[0]+7*u+sw,w[1]+14*u,w[0]-7*u+sw,w[1]+13*u]);g.fill()});
+  d.fires.forEach(function(f,i){for(var k=0;k<5;k++){var q=((t*.2+k/5+i*.3)%1);g.fillStyle='rgba(200,200,210,'+.15*(1-q)+')';g.beginPath();g.arc(f[0]+sin(t+k)*6*u,f[1]-q*60*u,(4+q*12)*u,0,PI*2);g.fill()}});
+  g.globalCompositeOperation='lighter';d.fires.forEach(function(f,i){var k=.7+.3*sin(t*9+i)*sin(t*2.3);glow(g,f[0],f[1],30*u*k,'#ff9a40',.5*k);g.fillStyle='rgba(255,200,120,'+.8*k+')';g.beginPath();g.moveTo(f[0]-5*u,f[1]);g.quadraticCurveTo(f[0],f[1]-16*u*k,f[0]+5*u,f[1]);g.fill()});g.restore()}
+BG.floodcamp={st:floodcampSt,dyn:floodcampDyn};
+
+/* ---------- PRESSOUT: a white city crowding the top of a grey sea cliff, outfall pipes down its face ---------- */
+function pressoutSt(c,W,H,R,dpr){
+  var port=H>W,u=min(W,H)/400,hz=H*(port?.5:.52),S=max(W,H),cx0=W*(port?.25:.4),ct=H*(port?.3:.32),data={drips:[]};
+  c.fillStyle='#8a94a4';c.fillRect(0,0,W,H);sky(c,W,H,hz+2,R,'#6a7a94','#b8c4d4','#e8eef4',u);clouds(c,W,H,H*.02,hz*.6,R,'#a8b4c8','#ffffff',u,10);
+  // the sea
+  c.fillStyle=vg(c,0,hz,0,H,[[0,'#7a8aa0'],[.4,'#4a5a74'],[1,'#2a3448']]);c.fillRect(0,hz,W,H-hz);
+  c.save();c.globalCompositeOperation='screen';for(var i=0;i<60;i++){c.fillStyle='rgba(240,250,255,'+(.05+R()*.15)+')';c.fillRect(R()*W,lerp(hz,H,Math.pow(R(),1.5)),(10+R()*40)*u,.8*u)}c.restore();
+  // the city: a hazy back row, then white blocks, domes and towers stepping up
+  var x=cx0;while(x<W+20*u){var bw=(18+R()*30)*u,bh=(30+R()*80)*u;c.fillStyle='#c8d0dc';c.fillRect(x,ct-bh-20*u,bw,bh+20*u);x+=bw+R()*4*u}
+  x=cx0-10*u;while(x<W+20*u){var bw=(20+R()*34)*u,bh=(16+R()*50)*u,col=['#f4f6fa','#e8ecf2','#dce2ea'][floor(R()*3)];c.fillStyle=col;c.fillRect(x,ct-bh,bw,bh+4*u);c.fillStyle='rgba(120,140,170,.35)';c.fillRect(x+bw*.75,ct-bh,bw*.25,bh+4*u);
+    if(R()<.3){c.fillStyle='#f8faff';c.beginPath();c.arc(x+bw/2,ct-bh,bw*.42,PI,0);c.fill();c.fillStyle='rgba(120,140,170,.3)';c.beginPath();c.arc(x+bw/2,ct-bh,bw*.42,-PI/2,0);c.lineTo(x+bw/2,ct-bh);c.fill()}
+    if(R()<.2){c.fillStyle='#e8ecf2';c.fillRect(x+bw*.4,ct-bh-40*u,bw*.2,40*u)}
+    for(var k=0;k<3;k++)if(R()<.6){c.fillStyle='rgba(80,100,130,.5)';c.fillRect(x+bw*(.15+k*.25),ct-bh*.6,bw*.1,bh*.2)}x+=bw}
+  // the cliff: grey rock face with strata, from the city down to the sea
+  c.fillStyle=vg(c,cx0,0,W,0,[[0,'#6a7080'],[.3,'#8a909c'],[1,'#5a606c']]);c.beginPath();c.moveTo(cx0-20*u,ct);c.lineTo(W,ct);c.lineTo(W,H*1.02);c.lineTo(cx0-60*u,H*1.02);for(var y=H;y>ct;y-=H*.04)c.lineTo(cx0-20*u-(R()*30+((H-y)/H)*30)*u,y);c.closePath();c.fill();
+  for(i=0;i<14;i++){var y=lerp(ct+6*u,H,i/14)+R()*6*u;c.strokeStyle='rgba(40,44,56,.35)';c.lineWidth=(1+R()*2)*u;c.beginPath();c.moveTo(cx0-40*u,y);for(x=cx0;x<=W;x+=W/12)c.lineTo(x,y+(R()-.5)*8*u);c.stroke();c.strokeStyle='rgba(230,236,245,.18)';c.lineWidth=u;c.beginPath();c.moveTo(cx0-40*u,y-2*u);c.lineTo(W,y-2*u);c.stroke()}
+  // outfall pipes bending down the face, white and clean
+  [.25,.55,.82].forEach(function(f,j){var px=lerp(cx0,W,f),pw=(port?10:14)*u;c.strokeStyle='#f0f4f8';c.lineWidth=pw;c.lineCap='round';c.beginPath();c.moveTo(px,ct);c.lineTo(px,ct+H*.12);c.quadraticCurveTo(px,ct+H*.18,px-30*u*(j%2?1:-1),ct+H*.2);c.lineTo(px-30*u*(j%2?1:-1),H*.9);c.stroke();
+    c.strokeStyle='rgba(120,140,170,.45)';c.lineWidth=pw*.3;c.beginPath();c.moveTo(px+pw*.3,ct);c.lineTo(px+pw*.3,ct+H*.12);c.stroke();c.lineCap='butt';data.drips.push([px-30*u*(j%2?1:-1),H*.9,pw])});
+  // a white causeway road climbing the cliff to the gate
+  c.fillStyle='#e8ecf2';poly(c,[W*(port?.0:.15),H,W*(port?.2:.3),H,cx0+20*u,ct+H*.05,cx0+4*u,ct+H*.05]);c.fill();c.fillStyle='rgba(100,110,130,.3)';poly(c,[W*(port?.2:.3),H,W*(port?.24:.33),H,cx0+24*u,ct+H*.05,cx0+20*u,ct+H*.05]);c.fill();
+  c.fillStyle=vg(c,0,H*.86,0,H,[[0,'rgba(20,24,34,0)'],[1,'rgba(20,24,34,.35)']]);c.fillRect(0,H*.86,W,H*.14);
+  return data}
+function pressoutDyn(g,W,H,t,o,d){if(!d||!d.drips)return;var u=min(W,H)/400;g.save();d.drips.forEach(function(p2,i){for(var k=0;k<4;k++){var q=((t*.4+k/4+i*.2)%1);g.strokeStyle='rgba(240,248,255,'+.4*(1-q)+')';g.lineWidth=u;g.beginPath();g.ellipse(p2[0],min(H*.98,p2[1]+H*.05),(4+q*30)*u,(1+q*6)*u,0,0,PI*2);g.stroke()}});g.restore()}
+BG.pressout={st:pressoutSt,dyn:pressoutDyn};
+
+A.artHQ={list:['hub','room','sewer','office','docks','wall','seam','market','hall','archive','clinic','city','pit','mine','swamp','basin','forest','court','arena','rooftop','void','kaclass','kayard','kagate','kbculvert','kaboard','kapens','kbproving','kacellar','kbunder','kbstair','title','rift','tower','ironship','calder','ironrow','weighhouse','scaletower','shaft','deep','siegewall','hollow','epilogue','blackship','hush','unlitcamp','floodcamp','pressout']};
 })();

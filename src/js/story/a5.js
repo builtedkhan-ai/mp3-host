@@ -1,2652 +1,725 @@
-
-/* MEASURED - part a5: Act VI, chapters 29-36. Generated from a5.py. */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
-"id": "a5",
-"cast": {},
-"bosses": {
-"a5_choir": {
-"name": "The Well Choir",
-"title": "Readings nobody came back for",
-"draw": "wraith",
-"hp": 10400,
-"dmg": 64,
-"spd": 95,
-"r": 36,
-"s": 2.4,
-"col": "#506070",
-"bul": "#c8e0ff",
-"pat": [
-"ring",
-"summon:wraith",
-"spiral",
-"fan",
-"summon:bat",
-"ring"
-]
-},
-"a5_index": {
-"name": "The Index",
-"title": "Every drawer at once",
-"draw": "spider",
-"hp": 11200,
-"dmg": 66,
-"spd": 125,
-"r": 36,
-"s": 2.5,
-"col": "#5a4a30",
-"bul": "#f0e0b0",
-"pat": [
-"lunge",
-"summon:spider",
-"fan",
-"rain",
-"lunge",
-"spiral"
-]
-},
-"a5_sea": {
-"name": "The October Sea",
-"title": "It comes every autumn",
-"draw": "drake",
-"hp": 12000,
-"dmg": 70,
-"spd": 115,
-"r": 42,
-"s": 2.9,
-"col": "#2a5a70",
-"bul": "#a0e8ff",
-"pat": [
-"rain",
-"slam",
-"beam",
-"summon:wraith",
-"spiral",
-"rain"
-]
-},
-"a5_crowd": {
-"name": "The Unclaimed",
-"title": "Two hundred years, one word each",
-"draw": "golem",
-"hp": 13600,
-"dmg": 74,
-"spd": 70,
-"r": 44,
-"s": 3.0,
-"col": "#8a8a9a",
-"bul": "#ffffff",
-"pat": [
-"beam",
-"summon:wraith",
-"spiral",
-"slam",
-"ring",
-"summon:knight",
-"rain",
-"teleport"
-]
-}
-},
-"chapters": [
-{
-"id": "c29",
-"act": 6,
-"title": "Walk-ins",
-"req": 47,
-"blurb": "No more lamp. Just plates and felt. Three hundred people a week ask to be Measured lower. And the floor under the Hall is humming again.",
-"steps": [
-{
-"title": "Walk-ins"
-},
-{
-"bg": "hall"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"A month after the lamps cracked, the Measuring Hall is open again. Like a shop after a fire. Same door. Smaller sign."
-],
-[
-"nar",
-"The brass lamp sits under a sheet at the top of the steps. Nobody's taken it away. Nobody knows whose job that is."
-],
-[
-"nar",
-"Proctor Quill has gone back to the old way. A long table, four brass plates, and a board of green felt. The plates don't keep anything. They only listen."
-],
-{
-"if": "official",
-"then": [
-[
-"quill",
-"Mr Vey. You came in last week. The felt still has your mark on it. I put a chair in front of it so people stop touching it."
-]
-],
-"else": [
-[
-"quill",
-"Mr Vey. If you've come to be Measured, there's a chair. There's always a chair now. Any day but Sunday."
-]
-]
-},
-[
-"me",
-"How many came in this week?"
-],
-[
-"quill",
-"Three hundred and twelve. Guess what they asked for."
-],
-[
-"me",
-"Higher."
-],
-[
-"quill",
-"Lower."
-],
-[
-"nar",
-"He turns his ledger around. Down the side, in his neat handwriting: \"asks to be read lower.\" \"Asks to be read lower.\" \"Asks lower, mentions bad knee.\""
-],
-[
-"quill",
-"The autumn wall draft is picked from people's papers. The papers came from the lamps. The lamps are broken. So everyone who thinks a lamp read them too high is here, asking me to check again."
-],
-[
-"think",
-"Nobody comes in asking to be read higher. Higher means the wall."
-],
-{
-"L": "me",
-"R": "bran"
-},
-[
-"nar",
-"Bran is fourth in line, cap in both hands, standing on his bad knee a little so it shows."
-],
-[
-"bran",
-"Hm."
-],
-[
-"me",
-"Your knee is fine."
-],
-[
-"bran",
-"My knee is a C. Stone-skin. Eleven autumns on the wall. It'd like a rest. So would the rest of me."
-],
-[
-"me",
-"You want a D."
-],
-[
-"bran",
-"I want Thursdays off. A D is how you get them."
-],
-[
-"nar",
-"He puts his hand on the first plate. The plates hum. Under the table, the floor hums back, a little lower. Plates don't do that."
-],
-[
-"quill",
-"That's not me."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c29b1",
-"name": "The Hall, Again",
-"area": "hall",
-"tier": 17,
-"mission": "protect",
-"protect": "quill",
-"waves": [
-[
-[
-"wraith",
-14
-],
-[
-"bat",
-12
-]
-],
-[
-[
-"spider",
-12
-],
-[
-"wraith",
-10
-]
-],
-[
-[
-"golem",
-4
-],
-[
-"wraith",
-12
-]
-]
-],
-"tip": "Something crawled up through the old crack! Keep Quill alive. He won't leave his ledger."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"What came up was small. Thin threads of light, like the ones that went home in spring. These ones didn't go home. They circled under the floor, searching, and found the plates."
-],
-[
-"quill",
-"The plates listen. That's all they do. Something down there really wanted to be listened to."
-],
-[
-"me",
-"Whose are they?"
-],
-[
-"quill",
-"I guess that's the question."
-],
-{
-"L": "me",
-"R": "bran"
-},
-[
-"nar",
-"Bran's reading is on the felt. A hand-sized scorch mark, plus a crack in the board where he shoulder-charged a ghost into it."
-],
-[
-"quill",
-"C. Stone-skin. Strong. Sorry, Bran."
-],
-[
-"bran",
-"Hm."
-],
-[
-"bran",
-"Worth asking."
-],
-{
-"bg": "office"
-},
-{
-"L": "me",
-"R": "calloway"
-},
-[
-"nar",
-"Calloway waits in Quill's back office in her mended cardigan. Eight weeks of calendar pinned to the wall. A red line through the first week."
-],
-[
-"calloway",
-"Mr Vey. Sit if you like. I won't."
-],
-[
-"calloway",
-"The autumn wall draft is picked in eight weeks. It's picked from papers. The papers came from broken lamps that kept a bit of everyone. I can't trust a single page, and I have to use all of them."
-],
-[
-"calloway",
-"The Saltgate wall needs nineteen hundred people this October. The papers give me twelve hundred I'd actually send. Commander Penhallow is doing the maths right now. He enjoys it less than people think."
-],
-[
-"me",
-"Why tell me?"
-],
-[
-"calloway",
-"Because three hundred people came in this week to be read lower. And one person from Lantern Row could walk in and be read higher, and the whole city would know by dinner. I'm not asking. I'm just showing you the maths."
-],
-{
-"choice": [
-{
-"t": "\"Ask people. Tell them the truth about the wall, and ask for volunteers.\"",
-"set": {
-"a5_ask": 1
-},
-"note": "Calloway wrote it down. She underlined \"ask\".",
-"steps": [
-[
-"calloway",
-"Asking is slow."
-],
-[
-"me",
-"You once told me the wall broke because nobody knew who could hold it."
-],
-[
-"calloway",
-"Yes."
-],
-[
-"me",
-"Nobody asked them either."
-]
-]
-},
-{
-"t": "\"I'll get Measured when I'm ready. Not as an example.\"",
-"set": {
-"a5_ready": 1
-},
-"note": "Your reading is your business. You said so out loud.",
-"steps": [
-[
-"calloway",
-"That's the right answer, and I don't like it."
-],
-[
-"me",
-"Which part?"
-],
-[
-"calloway",
-"The part where it's right."
-]
-]
-},
-{
-"t": "\"Measure the people already on the wall first.\"",
-"set": {
-"a5_wall": 1
-},
-"note": "Calloway will re-Measure the Breakwater Company first.",
-"steps": [
-[
-"me",
-"There are people on that wall whose papers say E. You've seen them hold it. Measure them first."
-],
-[
-"calloway",
-"The Fraud Company."
-],
-[
-"me",
-"The Breakwater Company. They changed the name."
-],
-[
-"calloway",
-"So they did. I signed it."
-]
-]
-}
-]
-},
-{
-"gain": {
-"gold": 600,
-"xp": 2600
-}
-},
-[
-"log",
-"Quill Measures people at the old table now. Plates, felt, no lamp. Almost everyone asks to be read lower."
-],
-[
-"log",
-"Something under the Hall wanted to be heard. Calloway has eight weeks left, and one crossed off."
-],
-{
-"if": "!official",
-"then": [
-[
-"log",
-"The chair at the Hall is mine whenever I want it. Whatever the plates say, everyone will know."
-]
-]
-}
-]
-},
-{
-"id": "c30",
-"act": 6,
-"title": "Left Over",
-"req": 47,
-"blurb": "Hanne has a new column in her notebook. The old wells under the Row are full of light.",
-"steps": [
-{
-"title": "Left Over"
-},
-{
-"bg": "sewer"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"Hanne has kept crack logs for nine years, with a pencil so short she holds it with two fingers. Since spring, she's added a new column. It says \"Left over.\""
-],
-[
-"hanne",
-"Everything the lamp kept went home in spring. Mostly. A thread finds a hand. The hand takes it. Done."
-],
-[
-"hanne",
-"But some threads had no hand to go to."
-],
-[
-"me",
-"People who moved away."
-],
-[
-"hanne",
-"People who died. Two hundred years of Measuring, and the lamp kept a bit of everyone. Most of everyone is dead."
-],
-[
-"nar",
-"She shows him the column. Under the Row are old wells, bricked over when the canal was built. Her pencil marks cluster around them like coins around a drain."
-],
-[
-"hanne",
-"They go where water goes. Down. Then they sit there, pile up, and wait for someone to come get them."
-],
-{
-"L": "me",
-"R": "marrow"
-},
-[
-"marrow",
-"The Company's going down Well Street tonight. Breakwater Company. Fraud Company. Whatever we're called this week. Teo's coming. He's been quiet."
-],
-[
-"me",
-"Teo's always quiet."
-],
-[
-"marrow",
-"Quieter."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c30b1",
-"name": "Under Well Street",
-"area": "sewer",
-"tier": 17,
-"mission": "hold",
-"ally": "teo",
-"time": 60,
-"waves": [
-[
-[
-"bat",
-16
-],
-[
-"slime",
-10
-]
-],
-[
-[
-"wraith",
-14
-],
-[
-"spider",
-8
-]
-],
-[
-[
-"wraith",
-16
-],
-[
-"mage",
-4
-]
-]
-],
-"tip": "The old well is filling up. Hold the tunnel with Teo while the squad lifts the grate!"
-}
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"The well at the end of Well Street is wide and dry, and full to the top with light, like a bowl of milk."
-],
-[
-"nar",
-"It's not one light. It's thousands of tiny ones, each the size of a pea. Nobody's best moment. Everybody's ordinary Tuesday."
-],
-[
-"teo",
-"My nan's in there."
-],
-[
-"me",
-"How do you know?"
-],
-[
-"teo",
-"She used to do a thing with her hands. Make the stove go. It's that colour."
-],
-[
-"nar",
-"Teo holds his hand over the well. One light floats up to it, stops, and doesn't go in. He's not who it's looking for."
-],
-[
-"teo",
-"It doesn't know me. I was four."
-],
-[
-"nar",
-"Then the light in the well does what water does when there's too much in too small a space."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c30b2",
-"name": "The Well Choir",
-"area": "sewer",
-"tier": 17,
-"mission": "boss",
-"ally": "marrow",
-"boss": "a5_choir",
-"waves": [
-[
-[
-"wraith",
-12
-],
-[
-"bat",
-10
-]
-]
-],
-"tip": "Boss! Too many little lights squished into one monster. Break it up so they can spread out."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"When the monster breaks, the lights don't go out. They spread out like they wanted to, along the old tunnel, down to the canal, and away."
-],
-[
-"nar",
-"Teo watches one float past at knee height, the colour of a stove. He doesn't reach for it."
-],
-[
-"teo",
-"Where will they go?"
-],
-{
-"R": "hanne"
-},
-[
-"hanne",
-"The river. Then the sea."
-],
-[
-"teo",
-"Then where?"
-],
-[
-"hanne",
-"I don't log the sea."
-],
-{
-"choice": [
-{
-"t": "Sit with Teo for a while.",
-"set": {
-"a5_teo": 1
-},
-"note": "You sat with Teo by the canal until the last light went under the bridge.",
-"steps": [
-{
-"R": "teo"
-},
-[
-"nar",
-"They sit on the canal wall with their boots over the water. Nobody says anything for a long time. For Teo, this counts as a conversation."
-],
-[
-"teo",
-"Thanks."
-],
-[
-"me",
-"For what?"
-],
-[
-"teo",
-"Not saying anything."
-]
-]
-},
-{
-"t": "\"Log the sea anyway, Hanne.\"",
-"set": {
-"a5_hanne": 1
-},
-"note": "Hanne started a new column. It says \"Sea\".",
-"steps": [
-[
-"hanne",
-"The sea isn't a crack."
-],
-[
-"me",
-"Neither was the Hall floor."
-],
-[
-"nar",
-"She writes \"Sea\" at the top of a clean page and looks at it like it owes her money."
-]
-]
-},
-{
-"t": "Follow the lights down to the river mouth.",
-"set": {
-"a5_river": 1
-},
-"note": "You walked them to the river mouth. They went out with the tide.",
-"steps": [
-[
-"nar",
-"He walks the canal path beside them in the dark, all the way to the river mouth. The water goes wide and grey, and the lights drift out one by one, like people leaving after a long meeting."
-],
-[
-"think",
-"Somebody should see them off. That's all. Somebody should."
-]
-]
-}
-]
-},
-{
-"gain": {
-"gold": 620,
-"xp": 2700
-}
-},
-[
-"log",
-"Not everything went home. The bits of people who died had nowhere to go. They pooled in the old wells under the Row."
-],
-[
-"log",
-"They went to the river. Hanne says then the sea. She doesn't log the sea."
-]
-]
-},
-{
-"id": "c31",
-"act": 6,
-"title": "Arithmetic",
-"req": 48,
-"blurb": "Commander Penhallow walks into Lantern Row alone, with maths that doesn't add up.",
-"steps": [
-{
-"title": "Arithmetic"
-},
-{
-"bg": "city"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"Commander Penhallow comes to Lantern Row on a Wednesday. Alone. On foot. In a coat that's been let out twice."
-],
-[
-"nar",
-"The whole street notices. People stop sweeping and just hold their brooms."
-],
-[
-"penhallow",
-"Mr Vey. I'm not here to arrest you. I'd like that clear before Mrs Marsh throws something."
-],
-{
-"L": "odile",
-"R": "penhallow"
-},
-[
-"odile",
-"I wasn't going to throw it. I was going to drop it. From high up."
-],
-[
-"penhallow",
-"Noted, ma'am."
-],
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"penhallow",
-"Walk with me. I've got maths that won't add up."
-],
-{
-"bg": "wall"
-},
-[
-"nar",
-"The Saltgate is the oldest part of the sea wall. A mile of black stone with the city on one side and nothing on the other. On a calm spring day it looks like it couldn't possibly need nineteen hundred people."
-],
-[
-"penhallow",
-"Nineteen hundred to hold it in October. Twelve hundred I trust on paper. Seven hundred short."
-],
-[
-"penhallow",
-"Before the Levy law, the wall was always short, and people drowned for it. Since then, we've always been full. I know what that cost. I did the maths."
-],
-[
-"penhallow",
-"Now half the city wants to be read lower and the other half doesn't trust the readings. I'm a wall, son. I hold up what's put on me. I can't hold up a rumour."
-],
-{
-"if": "official",
-"then": [
-[
-"penhallow",
-"Your papers crossed my desk. Quill's handwriting. {RK}. I read it twice. I don't do that."
-]
-],
-"else": [
-[
-"penhallow",
-"Your papers still say E-minus. We both know what happened on that roof. I won't say it. It's your business, not mine."
-]
-]
-},
-[
-"nar",
-"Down the wall, something slams into the stone from the sea side, hard enough to scare off the gulls."
-],
-[
-"penhallow",
-"They've been doing that since spring. Little ones. Not storms. Something in the water wants to get in."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c31b1",
-"name": "The Saltgate, in Spring",
-"area": "wall",
-"tier": 18,
-"mission": "clear",
-"witness": "penhallow",
-"waves": [
-[
-[
-"wraith",
-14
-],
-[
-"spider",
-10
-]
-],
-[
-[
-"knight",
-6
-],
-[
-"wraith",
-12
-]
-],
-[
-[
-"drake",
-3
-],
-[
-"mage",
-6
-],
-[
-"wraith",
-8
-]
-]
-],
-"tip": "Penhallow is watching how you fight. Show him what you've got!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-{
-"if": "seen_penhallow",
-"then": [
-[
-"penhallow",
-"There it is."
-],
-{
-"ask": "penhallow"
-},
-[
-"penhallow",
-"I could draft you tomorrow, based on what I just saw. The law lets me."
-],
-[
-"me",
-"Will you?"
-],
-[
-"penhallow",
-"No. Then it'd be my choice again. I'd like it to be yours."
-]
-],
-"else": [
-[
-"penhallow",
-"Neat. Very neat. You hold back like a man carrying soup."
-],
-[
-"me",
-"Is that bad?"
-],
-[
-"penhallow",
-"It's tiring to watch."
-]
-]
-},
-[
-"penhallow",
-"Here's what I'd like. Go to the Hall and get Measured in front of the queue. Not for me. For the twelve hundred."
-],
-[
-"penhallow",
-"When people see someone get read higher and walk out without being shipped to the wall, they stop being scared of the plates."
-],
-{
-"choice": [
-{
-"t": "\"I'll go when I'm ready. I'm not a poster.\"",
-"set": {
-"a5_notposter": 1
-},
-"note": "Penhallow nodded slowly, the way a wall would nod.",
-"steps": [
-[
-"penhallow",
-"Fair. Posters get wet."
-]
-]
-},
-{
-"t": "\"Put the Breakwater Company on the wall first. On full pay.\"",
-"set": {
-"a5_pay": 1
-},
-"note": "Penhallow said he'd try. He doesn't usually say \"try\".",
-"steps": [
-[
-"penhallow",
-"With what money?"
-],
-[
-"me",
-"The Collegium's. Varga has the records."
-],
-[
-"penhallow",
-"I'll try."
-],
-[
-"nar",
-"From his face, he hasn't said \"try\" in thirty years and doesn't like how it tastes."
-]
-]
-},
-{
-"t": "\"Count the volunteers before you draft anyone.\"",
-"set": {
-"a5_vol": 1
-},
-"note": "Penhallow is taking a volunteer count to Calloway.",
-"steps": [
-[
-"penhallow",
-"Volunteers. For the wall. In October."
-],
-[
-"me",
-"Count them. You might be surprised."
-],
-[
-"penhallow",
-"I'm never surprised. That's why they keep me."
-],
-[
-"nar",
-"He writes it down anyway, in a little book, with a pencil way too small for his hand."
-]
-]
-}
-]
-},
-{
-"gain": {
-"gold": 650,
-"xp": 2800
-}
-},
-[
-"log",
-"Penhallow walked me along the Saltgate. Needs nineteen hundred, trusts twelve hundred. Something in the sea keeps hitting the wall."
-],
-[
-"log",
-"He wants me Measured in front of the queue, so people stop being scared of the plates."
-]
-]
-},
-{
-"id": "c32",
-"act": 6,
-"title": "Kindling",
-"req": 48,
-"blurb": "Wex has a job and won't stop talking about it. A chimney on Coal Street hasn't been swept in nine years.",
-"steps": [
-{
-"title": "Kindling"
-},
-{
-"bg": "rooftop"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"Wex has a job. He wants everyone to know. He tells people about it in the bread queue."
-],
-[
-"wex",
-"Fire-keeper. Saltgate, night shift. Four fire pits. Light them at dusk, keep them going till dawn. Long-lasting. It's literally my rank."
-],
-[
-"me",
-"Is it hard?"
-],
-[
-"wex",
-"It's super easy. That's the problem. I keep wanting to mess with it."
-],
-[
-"nar",
-"He holds out his hand. An egg-sized flame sits on his palm. It doesn't grow, doesn't go out, and doesn't seem to need him at all."
-],
-{
-"L": "me",
-"R": "pia"
-},
-[
-"pia",
-"Show him the other thing."
-],
-[
-"wex",
-"There isn't another thing."
-],
-[
-"pia",
-"There is. The lights."
-],
-{
-"L": "pia",
-"R": "wex"
-},
-[
-"nar",
-"Wex closes his hand and opens it again. Around the flame, three or four faint threads of light slowly circle, like moths too polite to land."
-],
-[
-"wex",
-"They come to it. Every night on the wall. Little ones, off the sea. I don't mind. I talk to them."
-],
-[
-"pia",
-"What do you say?"
-],
-[
-"wex",
-"Prices, mostly."
-],
-{
-"bg": "city"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"At ten past nine, a fire starts at the top of Coal Street, in a chimney Mrs Quarrie has meant to get swept for nine years."
-],
-[
-"nar",
-"It should be a small fire. Then hundreds of lost lights rise off the canal toward the heat, and every one that touches the flame makes it bigger."
-],
-[
-"pia",
-"It's eating them. No. They're feeding it. They think it's a person."
-],
-[
-"me",
-"Go home."
-],
-[
-"pia",
-"No."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c32b1",
-"name": "Coal Street Burning",
-"area": "city",
-"tier": 18,
-"mission": "protect",
-"protect": "pia",
-"waves": [
-[
-[
-"bat",
-18
-],
-[
-"wraith",
-10
-]
-],
-[
-[
-"mage",
-6
-],
-[
-"wraith",
-12
-]
-],
-[
-[
-"ogre",
-3
-],
-[
-"bat",
-14
-],
-[
-"wraith",
-8
-]
-]
-],
-"tip": "The fire is pulling in lost lights from the canal, and they're hot! Keep Pia close. She won't go home."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a4_haig"
-},
-[
-"nar",
-"On the stairs of number nine, where the smoke is worst, an old man in a Collegium coat stands up straight with his palm held out. The light coming off it is exactly kitchen-sized."
-],
-[
-"a4_haig",
-"This way. Watch the fourth step. It's never been right."
-],
-[
-"nar",
-"Eleven people come down past him in the light. He counts them out loud, slowly, like Isolde taught him."
-],
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"The fire's out by midnight. Wex walks into the middle of Coal Street and holds up his hand, and the lights leave the chimneys and come to him instead. All of them. They sit around his flame and go quiet."
-],
-[
-"wex",
-"Long-lasting. See? It's in the name."
-],
-[
-"me",
-"You okay?"
-],
-[
-"wex",
-"I'm gonna throw up in a minute. After that, yeah."
-],
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"There's a spark on Pia's palm that isn't hers. She knows. She's getting quick at knowing."
-],
-[
-"pia",
-"This one's from the canal. It's old. It's somebody's grandad."
-],
-{
-"if": "a4_pia",
-"then": [
-[
-"pia",
-"I'm still not asking Quill. I'm telling you so you stop looking at me like that."
-]
-],
-"else": [
-[
-"pia",
-"Don't tell Quill. He'll want to write it down."
-]
-]
-},
-[
-"nar",
-"She lets it go. It floats up past the chimneys toward the hill where the Collegium lamps used to be."
-],
-{
-"choice": [
-{
-"t": "\"You did well.\"",
-"set": {
-"a5_pia_well": 1
-},
-"note": "Pia already knew. She just wanted to hear it.",
-"steps": [
-[
-"pia",
-"I know. I wanted you to say it."
-]
-]
-},
-{
-"t": "\"Stay home next time.\"",
-"set": {
-"a5_pia_home": 1
-},
-"note": "Pia said no, nicely, which was worse.",
-"steps": [
-[
-"pia",
-"No. I'll stand behind you. That's not home. But it's not in front either."
-],
-[
-"me",
-"That's not how it works."
-],
-[
-"pia",
-"It is now."
-]
-]
-},
-{
-"t": "\"Wex. Teach her how to hold one.\"",
-"set": {
-"a5_pia_wex": 1
-},
-"note": "Wex is teaching Pia to hold a light. He charges in buttons.",
-"steps": [
-{
-"R": "wex"
-},
-[
-"wex",
-"One button a lesson."
-],
-[
-"pia",
-"Two lessons a button."
-],
-[
-"wex",
-"Done."
-],
-[
-"nar",
-"Neither of them is sure who won."
-]
-]
-}
-]
-},
-{
-"gain": {
-"gold": 680,
-"xp": 2900
-}
-},
-[
-"log",
-"Lost lights go to heat. A chimney on Coal Street turned into a fire because they thought it was a person."
-],
-[
-"log",
-"Wex called them off it. Haig held the stairs. Pia gave back a spark that was somebody's grandad."
-]
-]
-},
-{
-"id": "c33",
-"act": 6,
-"title": "Window Three",
-"req": 49,
-"blurb": "Mrs Fenn has a tin of biscuits and three thousand forms. The night guard says the lights are reading.",
-"steps": [
-{
-"title": "Window Three"
-},
-{
-"bg": "office"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a1_clerk"
-},
-[
-"nar",
-"Mrs Fenn has worked at Window Three of the Licence office for twenty-six years. The biscuit tin under her counter is older than some of the clerks."
-],
-[
-"a1_clerk",
-"You again. Biscuit?"
-],
-[
-"me",
-"Thank you."
-],
-[
-"a1_clerk",
-"They're from the spring. They were always from the spring."
-],
-[
-"nar",
-"Behind her, the office is stacked to the ceiling with boxes. Every reading Quill has done by hand since the lamps broke has to be copied three times, filed twice, and posted once."
-],
-[
-"a1_clerk",
-"Three thousand and something since the thaw. I do them in pencil first. Ink is for when I'm sure."
-],
-{
-"if": "official",
-"then": [
-[
-"a1_clerk",
-"Yours is in here somewhere. I did it myself. Had to look up how to spell the new word. Never had to write that one at this window before, love."
-]
-]
-},
-[
-"a1_clerk",
-"And something keeps getting into the archive at night. The night guard says it's lights. He says they're reading."
-],
-[
-"me",
-"Reading what?"
-],
-[
-"a1_clerk",
-"The old files. Dead people's files. They float along the shelves, stop at a name, and stay there. This morning he found one sitting on a drawer like a cat on a warm step."
-],
-[
-"think",
-"They go to their names. When there's no hand left to go home to, they go to the paper."
-],
-{
-"L": "me",
-"R": "varga"
-},
-[
-"varga",
-"Every Measuring in two hundred years has a file in the locked stacks. The Registry wrote everything down. I've said that before. I didn't expect it to become a public safety problem."
-],
-{
-"if": "a5_hanne",
-"then": [
-[
-"varga",
-"Hanne's new column says the river has been flowing backwards with light since Tuesday. She was very annoyed."
-]
-]
-},
-[
-"varga",
-"Tonight the lights in the river came back up the drains, all at once. They're in the stacks. Lots of them. And every one is trying to find its own drawer at the same time."
-],
-{
-"bg": "archive"
-},
-{
-"music": "battle"
-},
-{
-"L": "me",
-"R": "isolde"
-},
-[
-"isolde",
-"I came to count. Somebody said there'd be a lot of something."
-],
-{
-"battle": {
-"id": "c33b1",
-"name": "The Sealed Stacks",
-"area": "archive",
-"tier": 19,
-"mission": "clear",
-"ally": "isolde",
-"waves": [
-[
-[
-"wraith",
-16
-],
-[
-"spider",
-12
-]
-],
-[
-[
-"mage",
-6
-],
-[
-"wraith",
-14
-]
-],
-[
-[
-"knight",
-6
-],
-[
-"spider",
-14
-]
-]
-],
-"tip": "Thousands of lost lights are shoving through the archive to find their files. Some of them got rude. Clear them out!"
-}
-},
-{
-"music": "tense"
-},
-[
-"nar",
-"In the middle of the archive is the card index. A hundred little drawers, floor to ceiling, one card for every person the Registry ever Measured. The lights found it first. Way too many of them."
-],
-[
-"isolde",
-"Fifty, sixty, a hundred. No. I can't count that."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c33b2",
-"name": "The Index",
-"area": "archive",
-"tier": 19,
-"mission": "boss",
-"ally": "isolde",
-"boss": "a5_index",
-"waves": [
-[
-[
-"spider",
-12
-],
-[
-"wraith",
-8
-]
-]
-],
-"tip": "Boss! They crammed into the card index and stuck together into a monster. Tear it apart!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a1_clerk"
-},
-[
-"nar",
-"Afterwards the archive is quiet, but full. Lights sit on every drawer, one or two each, waiting."
-],
-[
-"a1_clerk",
-"They want their names."
-],
-[
-"me",
-"They found their names."
-],
-[
-"a1_clerk",
-"No, love. They found the drawer. That's different. Somebody has to say the name."
-],
-[
-"nar",
-"She puts on her glasses, takes down the first ledger, opens it, and licks her thumb."
-],
-[
-"a1_clerk",
-"Abernathy, Joan. Pushing power. Medium. Measured in the spring of the flood year."
-],
-[
-"nar",
-"A light floats off the drawer, circles her head once, and goes out. Not like a candle. Like a person leaving a room."
-],
-{
-"choice": [
-{
-"t": "Hold the ledger for her.",
-"set": {
-"a5_fenn_help": 1
-},
-"note": "You held the ledger. Mrs Fenn read until she lost her voice.",
-"steps": [
-[
-"nar",
-"He holds the ledger. She reads. At four in the morning she loses her voice, and Isolde takes over, reading names like counting steps on a stair."
-]
-]
-},
-{
-"t": "Go get Quill.",
-"set": {
-"a5_fenn_quill": 1
-},
-"note": "Quill came in a coat over his pyjamas and read out names he'd stamped himself.",
-"steps": [
-{
-"R": "quill"
-},
-[
-"nar",
-"Quill shows up in a coat over his pyjamas. He reads the names he stamped himself. There are so many. He doesn't skip one."
-],
-[
-"quill",
-"Ablett, Thomas. Heat power. Slight. I remember him. He asked if \"slight\" was a real category."
-]
-]
-},
-{
-"t": "Read some yourself.",
-"set": {
-"a5_fenn_me": 1
-},
-"note": "You read names until the windows turned grey.",
-"steps": [
-[
-"nar",
-"He takes the second ledger. \"Ablett, Thomas. Heat power. Slight.\" A light circles his head once and goes out. For a second it's warm, like someone brushing past you in a crowd."
-]
-]
-}
-]
-},
-[
-"nar",
-"By morning they've done eleven drawers. There are nine thousand drawers."
-],
-[
-"a1_clerk",
-"Pencil first. Ink when we're sure."
-],
-{
-"gain": {
-"gold": 700,
-"xp": 3000
-}
-},
-[
-"log",
-"The lost lights came back up from the river into the Registry archive. Each one wants its own file."
-],
-[
-"log",
-"Mrs Fenn reads them their names, and they leave. Eleven drawers done. Nine thousand to go."
-]
-]
-},
-{
-"id": "c34",
-"act": 6,
-"title": "Roll Call",
-"req": 49,
-"blurb": "The wall list goes up on the Registry doors. The first October storm. Forty fire pits against the sea.",
-"steps": [
-{
-"title": "Roll Call"
-},
-{
-"bg": "office"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "calloway"
-},
-[
-"nar",
-"The wall list goes up on the Registry doors on October first. Eleven pages long, nailed at the corners because glue won't stick in the damp."
-],
-{
-"if": "a5_vol",
-"then": [
-[
-"calloway",
-"Commander Penhallow brought me a volunteer count. I didn't believe it, so I counted again. Six hundred and forty."
-],
-[
-"calloway",
-"The Breakwater Company. Most of Lantern Row. Everyone from Isolde's yard. And eleven Collegium researchers, who'd like it noted that they walk slowly."
-]
-],
-"else": [
-{
-"if": "a5_ask",
-"then": [
-[
-"calloway",
-"I asked. In the newspaper, with the real numbers. Six hundred people walked in and signed up. I have no idea what to do with that. I've put it in a drawer for now, with the good pens."
-]
-],
-"else": [
-[
-"calloway",
-"We picked from the papers. Old ones and Quill's new ones. It's short. It was always going to be short. Then four hundred people showed up on the steps anyway, without being asked, and I had to make a new form."
-]
-]
-}
-]
-},
-{
-"if": "official",
-"then": [
-[
-"calloway",
-"Your name's on it. Page four. By law, at your rank."
-],
-[
-"nar",
-"It is. VEY, {N}. {RK}. Saltgate, nights. Under it, tiny, in pencil, someone has drawn a wasp."
-]
-],
-"else": [
-[
-"calloway",
-"Your name isn't on it. E-minus doesn't go to the wall. I find that funny, in a way I'm not allowed to show at work."
-],
-[
-"me",
-"I'll be there."
-],
-[
-"calloway",
-"I know. I've set a coat aside for you."
-]
-]
-},
-{
-"bg": "wall"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"The Saltgate on an October night: a mile of wet stone, forty fire pits, and the sea rising on the other side like a crowd at a gate."
-],
-[
-"nar",
-"Wex has all four of his fires lit. He's stuck a little paper flag with a price on each one."
-],
-[
-"corin",
-"Vey."
-],
-[
-"me",
-"Lieutenant."
-],
-[
-"corin",
-"Captain now. They gave it to me in August because nobody else wanted the paperwork."
-],
-[
-"corin",
-"Sunline. Rank A. When it gets bad, I light the whole wall end to end. It gets bad around two in the morning. I want you in the middle."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c34b1",
-"name": "The Saltgate, October",
-"area": "wall",
-"tier": 19,
-"mission": "survive",
-"ally": "corin",
-"time": 80,
-"waves": [
-[
-[
-"wraith",
-18
-],
-[
-"bat",
-16
-]
-],
-[
-[
-"knight",
-8
-],
-[
-"wraith",
-14
-]
-],
-[
-[
-"drake",
-4
-],
-[
-"mage",
-6
-]
-],
-[
-[
-"ogre",
-4
-],
-[
-"wraith",
-16
-]
-]
-],
-"tip": "The first storm! Every lost light in the sea is riding in on it. Hold the middle until Corin lights up the wall."
-}
-},
-{
-"music": "tense"
-},
-[
-"nar",
-"At two in the morning, right when he said, Corin lights the wall. A white line runs a full mile along the stone, and for one breath the whole storm can see itself."
-],
-[
-"nar",
-"And what it shows is one wave taller than the rest, rolling in slowly, carrying something."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c34b2",
-"name": "The October Sea",
-"area": "wall",
-"tier": 19,
-"mission": "boss",
-"ally": "marrow",
-"boss": "a5_sea",
-"waves": [
-[
-[
-"wraith",
-14
-],
-[
-"bat",
-10
-]
-]
-],
-"tip": "Boss! The big autumn wave is carrying a monster this year. Smash it against the wall!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "marrow"
-},
-[
-"nar",
-"At dawn the sea goes back to being just the sea. The wall's still there. Nobody on the Saltgate drowned. Marrow counts everyone twice, then a third time out loud, because Isolde is watching."
-],
-[
-"marrow",
-"Nineteen hundred and four. Four over."
-],
-[
-"me",
-"Who are the four?"
-],
-[
-"marrow",
-"Researchers. From the Collegium. Walked up slowly. Got here at midnight. Each held a fire pit and didn't say a word."
-],
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"penhallow",
-"First year since the Levy law I didn't have to do the maths."
-],
-[
-"me",
-"How was it?"
-],
-[
-"penhallow",
-"Terrible. I didn't know what to do with my hands."
-],
-[
-"nar",
-"He looks out at the sea. Grey, flat, and full of small lights. Too many. They're gathering about a mile out, bunched together, like boats waiting for the tide."
-],
-[
-"penhallow",
-"That's not the storm."
-],
-{
-"gain": {
-"gold": 720,
-"xp": 3100
-}
-},
-[
-"log",
-"The wall list went up. The wall held on its first night. Nineteen hundred and four. Nobody drowned."
-],
-[
-"log",
-"There are lights a mile out at sea, waiting. Penhallow says that's not the storm."
-]
-]
-},
-{
-"id": "c35",
-"act": 6,
-"title": "The October Tide",
-"req": 50,
-"blurb": "Everything the sea sent back is under the Breakwater. Corin says going down is the same as last time.",
-"steps": [
-{
-"title": "The October Tide"
-},
-{
-"bg": "docks"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "hanne"
-},
-{
-"if": "a5_hanne",
-"then": [
-[
-"hanne",
-"I started a column for the sea. You told me to. I've regretted it ever since. Look at it."
-]
-],
-"else": [
-[
-"hanne",
-"I don't log the sea. I've been logging the sea. Don't tell anyone."
-]
-]
-},
-[
-"nar",
-"The page is black with pencil. Marks on top of marks until the paper's gone shiny."
-],
-[
-"hanne",
-"Every light that went out to sea in spring came back on the October tide. They tried to go home. Home was the river. The river was the sea. The sea sent them back."
-],
-[
-"hanne",
-"Now they're under the Breakwater, at the old root where the basin hole was. Thousands. Squashed together. They don't fit."
-],
-{
-"L": "me",
-"R": "a4_ashe"
-},
-[
-"nar",
-"Professor Ashe stands on the dock with her notebook closed. Nobody has ever seen that before."
-],
-[
-"a4_ashe",
-"I spent forty years Measuring people with a machine that kept a bit of each of them. That's what's under the Breakwater now. My life's work. I'd like to see it."
-],
-[
-"a4_ashe",
-"I don't know what it wants. I know what I'd want. I'd want someone to know I was there."
-],
-{
-"L": "me",
-"R": "corin"
-},
-[
-"corin",
-"Going down is the same as last time. Narrow, wet, and it gets worse."
-],
-[
-"me",
-"You came last time."
-],
-[
-"corin",
-"I came last time."
-],
-{
-"bg": "seam"
-},
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c35b1",
-"name": "The Root Stair",
-"area": "seam",
-"tier": 20,
-"mission": "escape",
-"ally": "corin",
-"time": 60,
-"waves": [
-[
-[
-"wraith",
-18
-],
-[
-"spider",
-12
-]
-],
-[
-[
-"mage",
-8
-],
-[
-"wraith",
-14
-]
-],
-[
-[
-"knight",
-8
-],
-[
-"drake",
-3
-]
-]
-],
-"tip": "The stairs are flooding with lights rushing up. Hold on until the way clears, then push through!"
-}
-},
-{
-"music": "tense"
-},
-[
-"nar",
-"At the bottom, the lights aren't a monster yet. They're a room. A room made of tiny lights all pressed together. Each one is a Tuesday at the Measuring Hall a hundred or two hundred years ago. A stamp. And a word."
-],
-[
-"nar",
-"{N} hears the words. Not out loud. More like remembering something you were told once. Slight. Medium. Strong. Negligible. Negligible. Negligible."
-],
-[
-"think",
-"There are a lot of us."
-],
-{
-"if": "official",
-"then": [
-[
-"think",
-"Mine came home in spring, then Quill Measured me again and wrote a new word. These never got a second word. One reading. For life."
-]
-],
-"else": [
-[
-"think",
-"Mine came home in spring. Most of these never got Measured twice. One word, for life, and then the lamp kept it."
-]
-]
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"corin",
-"They're closing in. On the stairs. On us."
-],
-[
-"me",
-"They're scared."
-],
-[
-"corin",
-"Scared things are the dangerous ones. I read that somewhere. I think I wrote it."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c35b2",
-"name": "Every Tuesday",
-"area": "seam",
-"tier": 20,
-"mission": "hold",
-"ally": "corin",
-"time": 70,
-"waves": [
-[
-[
-"wraith",
-20
-],
-[
-"bat",
-16
-]
-],
-[
-[
-"mage",
-8
-],
-[
-"wraith",
-16
-]
-],
-[
-[
-"golem",
-4
-],
-[
-"wraith",
-14
-]
-],
-[
-[
-"knight",
-8
-],
-[
-"mage",
-6
-]
-]
-],
-"tip": "They're pushing in from every side! Keep the stairs behind you open."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"They hold the stairs. That's all. Nothing breaks. The room of lights pulls back a step and waits, shivering, like a crowd nobody has told anything."
-],
-[
-"corin",
-"We can't fight a room."
-],
-[
-"me",
-"We're not going to."
-],
-[
-"think",
-"Mrs Fenn read them their names, and they left. These have no drawers. Nobody wrote them down properly. They only have one word."
-],
-[
-"think",
-"So give them a second one."
-],
-{
-"choice": [
-{
-"t": "Go get Quill and the brass plates.",
-"set": {
-"a5_q": 1
-},
-"note": "You went for Quill. The plates listen. That's all they do.",
-"steps": [
-[
-"me",
-"The plates just listen. That's what these want. Someone to listen, then say something new."
-],
-[
-"corin",
-"I'll hold the stair. Go."
-]
-]
-},
-{
-"t": "Go get Mrs Fenn and the ledgers.",
-"set": {
-"a5_f": 1
-},
-"note": "You went for Mrs Fenn. Pencil first. Ink when you're sure.",
-"steps": [
-[
-"me",
-"Fenn knows how to read to them. She's been doing it for a month."
-],
-[
-"corin",
-"I'll hold the stair. Go."
-]
-]
-},
-{
-"t": "Go get the whole Row.",
-"set": {
-"a5_row": 1
-},
-"note": "You went for Lantern Row. Everyone who'd come.",
-"steps": [
-[
-"me",
-"There are thousands. One person can't do it. A whole street can."
-],
-[
-"corin",
-"I'll hold the stair. Go. Run."
-]
-]
-}
-]
-},
-{
-"gain": {
-"gold": 760,
-"xp": 3200
-}
-},
-[
-"log",
-"Every light the sea sent back is under the Breakwater, in one room. One stamp and one word each, for two hundred years."
-],
-[
-"log",
-"We can't fight a room. I went for help. Corin's holding the stairs."
-]
-]
-},
-{
-"id": "c36",
-"act": 6,
-"title": "Present",
-"req": 50,
-"blurb": "Four brass plates in a laundry basket. One word, said properly, as many times as it takes.",
-"steps": [
-{
-"title": "Present"
-},
-{
-"bg": "seam"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "quill"
-},
-{
-"if": "a5_row",
-"then": [
-[
-"nar",
-"Half of Lantern Row comes down the stairs in a line, carrying lamps, coats over their pyjamas. Odile leads with the job board under her arm, because she wasn't leaving it alone."
-],
-[
-"nar",
-"Quill is somewhere in the middle with the four brass plates in a laundry basket. Mom has the other handle."
-]
-],
-"else": [
-{
-"if": "a5_f",
-"then": [
-[
-"nar",
-"Mrs Fenn comes down one step at a time, a ledger under each arm and the biscuit tin balanced on top. Quill follows with the plates. He was told to bring them. Not asked."
-]
-],
-"else": [
-[
-"nar",
-"Quill comes down with the four brass plates in a laundry basket. Mom has the other handle. She was up anyway, she says. She's not here for him, she says."
-]
-]
-}
-]
-},
-[
-"nar",
-"Quill sets the plates on a crate and lays the felt over a barrel. He sits on another crate, opens his ledger to a clean page, and uncaps his pen."
-],
-[
-"quill",
-"The plates listen. That's all they do. I'd like everyone to be quiet, please, so they can."
-],
-[
-"nar",
-"It goes quiet. Even the water."
-],
-[
-"nar",
-"The first light leaves the wall of lights and drifts across the felt, slowly, like someone walking to a job they hate."
-],
-[
-"nar",
-"It touches the felt. It doesn't go out. It leaves a tiny mark."
-],
-[
-"quill",
-"Present."
-],
-[
-"nar",
-"It leaves. Up the stairs, through the drain, and gone. Somewhere upstairs, somebody feels warm for a second and doesn't know why."
-],
-[
-"nar",
-"The second light crosses. Quill says it again. Then the third."
-],
-[
-"nar",
-"Then the middle of the room, where the lights have been squashed together hardest and longest, starts to move. It's too loud in there to hear one man on a crate saying one word."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c36b1",
-"name": "The Unclaimed",
-"area": "seam",
-"tier": 20,
-"mission": "boss",
-"protect": "quill",
-"boss": "a5_crowd",
-"waves": [
-[
-[
-"wraith",
-14
-],
-[
-"knight",
-6
-]
-]
-],
-"tip": "Final boss! The tightest knot of lights can't hear the plates over its own noise. Break it open. Keep Quill reading!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"When it breaks, it breaks into thousands of ordinary lights, and they don't rush. They line up. Of everything that happened that year, that's the part people will tell their grandkids: the lights lined up."
-],
-[
-"nar",
-"It takes all night. Quill reads until he loses his voice. Then Mrs Fenn. Then Isolde, counting. Then Mom, then Odile, then Bran, who says \"Present\" like it costs him money, then Pia, who says it like she means it. Then {N}."
-],
-[
-"think",
-"Present. Present. Present."
-],
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"Near dawn, a light crosses the felt, the colour of a stove. Teo is standing at the back. He doesn't say anything. Quill looks up at him and waits. And waits. And Teo says it."
-],
-[
-"teo",
-"Present."
-],
-[
-"nar",
-"The last one crosses at seven. The room is dark, wet, and normal. Someone's lamp is the only light left."
-],
-{
-"bg": "hall"
-},
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"A week later, the brass lamp at the top of the Hall steps leaves on a cart. Nobody ever figured out whose job it was. Bran did it, bad knee and all."
-],
-[
-"quill",
-"The Registry asked me to stay on. Plates and felt. Any day but Sunday. I said I'd think about it."
-],
-[
-"me",
-"Will you?"
-],
-[
-"quill",
-"I've thought about it. I'm staying. Somebody has to say the words properly."
-],
-{
-"if": "official",
-"then": [
-[
-"quill",
-"Your papers say {RK}. They'll say something else in a year, I expect. Come back and I'll write it down. It's not a life sentence, Mr Vey. It's a reading."
-]
-],
-"else": [
-[
-"quill",
-"Your papers still say E-minus. The chair's there. It'll be there next year. I'm in no hurry for you."
-]
-]
-},
-{
-"L": "me",
-"R": "calloway"
-},
-{
-"if": "a5_ask",
-"then": [
-[
-"calloway",
-"The Levy law goes to the council in spring. Rule fourteen is deleted. The wall asks for volunteers first and drafts second. Anyone can be Measured again, any year, up or down. Nobody is a fraud for growing."
-]
-],
-"else": [
-{
-"if": "a5_vol",
-"then": [
-[
-"calloway",
-"The Levy law goes to the council in spring. Rule fourteen is deleted. Volunteers first, draft second. Penhallow wrote that part. With a very small pencil."
-]
-],
-"else": [
-[
-"calloway",
-"The Levy law goes to the council in spring. Rule fourteen is deleted. Anyone can be Measured again, any year, and nobody is a fraud for growing. It took nine meetings."
-]
-]
-}
-]
-},
-[
-"calloway",
-"I was rude at four of them. I'd like that noted."
-],
-{
-"bg": "room"
-},
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"Canal Street. The laundry is open, the yard is full, and the washing is out in November. Mom says that's silly and does it every year."
-],
-{
-"if": "a4_pia",
-"then": [
-[
-"pia",
-"I've decided. When I'm sixteen I'm going to Quill. I'm not asking. I'm telling him."
-],
-[
-"me",
-"Telling him what?"
-],
-[
-"pia",
-"Present."
-]
-],
-"else": [
-[
-"pia",
-"When I'm sixteen I'm going to make it go fast on purpose, so it scorches the felt and Quill has to get a new one."
-]
-]
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"maren",
-"She will, too."
-],
-[
-"nar",
-"That night {N} sits on the step of the yard and takes his papers out of his shirt."
-],
-{
-"if": "official",
-"then": [
-[
-"nar",
-"Two sets. The old ones, soft at the folds. The new ones, {RK}, in Quill's neat handwriting. He keeps them together. The new one doesn't cancel the old one. Both were true, on the day."
-]
-],
-"else": [
-[
-"nar",
-"One set. Soft at the folds. \"E-minus. Projectile. Negligible.\" He's started thinking of it like a coat he grew out of and kept anyway."
-]
-]
-},
-[
-"nar",
-"He holds his hand out low over the cobbles and makes one spark, as small as it goes. It drifts across the yard at walking pace, stops, and hangs there, humming a little. Nobody Measures it."
-],
-{
-"gain": {
-"gold": 1200,
-"xp": 4000
-}
-},
-[
-"log",
-"The lights lined up. Quill gave every one a second word. It took all night and most of the Row."
-],
-[
-"log",
-"Rule fourteen is gone. Anyone can be Measured again, any year. Nobody is a fraud for growing."
-]
-]
-}
-],
-"jobs": [
-{
-"id": "j_a5_brazier",
-"tip": "Keep Wex's four fire pits burning while the sea throws monsters at them!",
-"name": "Brazier Watch",
-"giver": "wex",
-"req": 47,
-"area": "wall",
-"tier": 18,
-"mission": "survive",
-"waves": [
-[
-[
-"wraith",
-16
-],
-[
-"bat",
-14
-]
-],
-[
-[
-"knight",
-6
-],
-[
-"wraith",
-12
-]
-],
-[
-[
-"drake",
-3
-],
-[
-"wraith",
-12
-]
-]
-],
-"boss": null,
-"time": 60,
-"reward": {
-"gold": 520,
-"xp": 1500
-},
-"intro": [
-[
-"wex",
-"Four fire pits. One of me. Something keeps climbing the wall at three a.m. I'll pay you in real coins. Don't look at me like that."
-]
-]
-},
-{
-"id": "j_a5_drawers",
-"tip": "Clear the archive so Mrs Fenn can get back to reading names.",
-"name": "Nine Thousand Drawers",
-"giver": "a1_clerk",
-"req": 48,
-"area": "archive",
-"tier": 19,
-"mission": "clear",
-"waves": [
-[
-[
-"wraith",
-16
-],
-[
-"spider",
-12
-]
-],
-[
-[
-"mage",
-6
-],
-[
-"wraith",
-14
-]
-],
-[
-[
-"knight",
-6
-],
-[
-"spider",
-12
-]
-]
-],
-"boss": null,
-"time": 0,
-"reward": {
-"gold": 560,
-"xp": 1650
-},
-"intro": [
-[
-"a1_clerk",
-"Some of them are getting impatient, love. Clear me a shelf and I'll do the rest. Biscuit?"
-]
-]
-},
-{
-"id": "j_a5_wells",
-"tip": "Another old well under the Row is filling up. Empty it before it turns into a monster!",
-"name": "The Other Wells",
-"giver": "hanne",
-"req": 49,
-"area": "sewer",
-"tier": 19,
-"mission": "boss",
-"waves": [
-[
-[
-"wraith",
-12
-],
-[
-"bat",
-10
-]
-]
-],
-"boss": "a5_choir",
-"time": 0,
-"reward": {
-"gold": 640,
-"xp": 1900
-},
-"intro": [
-[
-"hanne",
-"There are seven old wells under the Row. You did one. My notebook says six more. My notebook is never wrong. It's often rude."
-]
-]
-}
-],
-"pits": []
-});})();
+"id":"a5",
+"cast":{
 
+},
+"bosses":{
+"a5_choir":{"name":"The Well Choir","title":"Readings nobody came back for","draw":"wraith","hp":10400,"dmg":64,"spd":95,"r":36,"s":2.4,"col":"#506070","bul":"#c8e0ff","pat":["ring","summon:wraith","spiral","fan","summon:bat","ring"]},
+"a5_index":{"name":"The Index","title":"Every drawer at once","draw":"spider","hp":11200,"dmg":66,"spd":125,"r":36,"s":2.5,"col":"#5a4a30","bul":"#f0e0b0","pat":["lunge","summon:spider","fan","rain","lunge","spiral"]},
+"a5_sea":{"name":"The October Sea","title":"It comes every autumn","draw":"drake","hp":12000,"dmg":70,"spd":115,"r":42,"s":2.9,"col":"#2a5a70","bul":"#a0e8ff","pat":["rain","slam","beam","summon:wraith","spiral","rain"]},
+"a5_crowd":{"name":"The Unclaimed","title":"Two hundred years, one word each","draw":"golem","hp":13600,"dmg":74,"spd":70,"r":44,"s":3,"col":"#8a8a9a","bul":"#ffffff","pat":["beam","summon:wraith","spiral","slam","ring","summon:knight","rain","teleport"]}
+},
+"chapters":[
+{"id":"c29","act":6,"title":"Walk-ins","req":47,"blurb":"The Hall is open again, and the queue is longer than ever. Nobody in it wants what you'd expect.",
+"steps":[
+{"title":"Five weeks later"},
+{"bg":"hall"},
+{"music":"story"},
+{"L":"me","R":"quill"},
+["nar","Five weeks after every lamp in the city cracked, the Hall of Measurement opens its doors again. Same steps. Same green board. No lamp under the table. Where the pipe went down, there's a round patch of fresh plaster with Quill's thumbprint in the middle."],
+["nar","{N} was there on the Monday. He watched Quill take each plate apart with a screwdriver and lift out a little brass cup, the size of a thimble, stamped with a sail. That's the part that caught the thread. Quill keeps both of them in a jam jar on his desk."],
+["quill","A warning to myself. I look at them every morning before I pick up the stamp. Like a man who keeps his old bad tooth on the mantelpiece."],
+["quill","The plates only listen now. They hum, the board burns, I say a letter. Nothing goes anywhere. It's the most honest work I've done in thirty-one years, and the Registry has sent me a letter of complaint."],
+["nar","The queue goes down the steps and round the fountain, like Measuring Day. But it isn't kids. It's grown-ups. Dockers, shop girls, a lamplighter, an old man holding a goose."],
+["quill","Four hundred this week. Walk-ins. Guess what they all want."],
+["me","Higher. Everyone's grown since the basin. They want it on paper."],
+["quill","Lower. Every single one."],
+["nar","A docker the size of a wardrobe puts his hands on the plates. Then he casts at the board like a man blowing out a birthday candle he doesn't want to wake up."],
+["quill","The wall draft goes out in October. It picks from papers. Highest first. So everybody who grew this spring is in my queue, trying very hard to be small."],
+["nar","Behind the docker, a woman pushes her son up to the table by both shoulders. He's maybe twenty. He looks like he'd rather be anywhere, including the sea."],
+["nar","'He's a D,' she says, before Quill can ask anything. 'He's always been a D. Read him a D.'"],
+["nar","The boy puts his hands on the plates. The plates hum, a deep note, a long way past D. He casts at the board, and he does it small, because his mother is watching, and his face goes red with the effort of not being what he is."],
+["quill","(quietly) D."],
+["nar","His mother says thank you three times and takes him home by the elbow. He doesn't look back at the board. {N} does. The scorch mark on the felt is bigger than the boy let it be."],
+["think","Eighty years of being told that growing is a crime. You can strike out a rule in an afternoon. It takes a lot longer to strike it out of a mom."],
+{"L":"me","R":"bran"},
+["nar","Bran is ninth in line, cap in both hands, standing on his bad knee so it shows."],
+["me","Your knee doesn't limp that much."],
+["bran","It does today. It read the draft notice. Eleven autumns on that wall. It's seen enough sea."],
+["me","You know nobody's going to read a man with stone skin as a D."],
+["bran","My knee doesn't know that. Let it hope."],
+{"bg":"office"},
+{"L":"me","R":"calloway"},
+{"if":"c24_print","then":[["nar","Calloway printed the files in spring and lost her post for it. The council put her in charge of the draft anyway: acting, unpaid, because nobody else could do the sums. Her office is Quill's back room. She sits on a crate. She seems to prefer it."]],"else":[["nar","Calloway kept her post by promising to fix things quietly. The draft is one of the things. She sits in Quill's back room in the same mended cardigan, with a calendar on the wall and a red line through June."]]},
+["calloway","Mr. Vey. Nineteen hundred on the wall by October. The papers give me fourteen hundred I could send. Half of them are outside that door right now, getting themselves read lower."],
+["calloway","I can't stop them. It's legal. Nobody's a fraud for growing anymore, or for shrinking. I signed that too."],
+["me","So what do you want from me?"],
+["calloway","One reading. Public. On Quill's plates, with the doors open and the queue watching. Whatever it says, I put you on the list as safe, and I don't send you to the wall."],
+["calloway","They'll see a boy from Lantern Row read big and walk home. They'll stop being scared of growing. I'm not asking for a miracle. I'm asking for a poster."],
+["nar","{N} doesn't sit down. There's only one crate."],
+["me","No."],
+["calloway","You haven't heard the rest."],
+["me","I don't need to. If I get read big in front of the city, they won't think 'anyone can grow'. They'll think 'that odd boy from the Row can grow'. They'll put my face on your poster and still ask to be read small."],
+["me","It isn't me. It's anyone who uses it till it hurts. You don't need a poster. You need people."],
+["calloway","People who'll be drafted anyway."],
+["me","Then ask them first. Before you pick them."],
+["nar","He goes back out into the Hall. On the wall by the door is the draft notice: a long list, in small print, organised by rank. He takes it down. He turns it over. On the clean side, with Quill's pen, in letters big enough to read from the steps, he writes: VOLUNTEERS. BREAKWATER. OCTOBER."],
+["nar","Then, on the first line: {N} VEY. LANTERN ROW. E-MINUS."],
+["me","The wall needs nineteen hundred people by October. I'm one. Anybody who'd rather choose than be picked, sign under me. The draft can have whatever's left."],
+["nar","The queue looks at him. The goose looks at him. Nobody moves."],
+["think","Fine. It's a long summer. I'll stand here."],
+["nar","Then the floor starts to hum."],
+["nar","Not from the plates. From under them. From the cellar, where the old pipe ran. Quill's plaster patch bulges, splits, and light comes up through it in a thin bright stream, like water out of a cracked jug."],
+["nar","It doesn't wander. It goes straight for the plates, the way a moth goes for a window. It wraps round the brass. And where it touches, it grows teeth."],
+["quill","The plates listen. It wants to be listened to. Badly."],
+{"music":"battle"},
+{"battle":{"id":"c29b1","name":"Under the Plaster","area":"hall","tier":17,"mission":"protect","protect":"quill","waves":[[["wraith",14],["bat",12]],[["spider",12],["wraith",10]],[["golem",4],["wraith",12]]],"tip":"Something came up through the floor and went for the plates. Keep Quill alive. He won't leave them."}},
+{"music":"story"},
+["nar","When it's over, the last of the light goes back down through the hole in the plaster like a cat under a fence. One of the plates has a bite out of its rim."],
+["nar","The whole queue saw it. They saw a boy with E-MINUS on a sheet stand in front of the Proctor and not move."],
+["nar","Bran limps up to the door. He doesn't limp quite as much as before. He takes the pen from {N}'s hand."],
+["bran","My knee is going to be furious."],
+["nar","He signs on the second line. Then the docker the size of a wardrobe signs. Then the lamplighter. Then the old man hands {N} the goose to hold, signs, and takes the goose back."],
+{"L":"me","R":"quill"},
+["nar","By evening the sheet is full and there's a second one pinned under it. Quill counts them twice."],
+{"L":"me","R":"calloway"},
+["nar","Calloway comes out of the back room and reads the sheet from top to bottom, the way she reads everything: as if it might have a mistake in it on purpose."],
+["calloway","I'll make you a promise, Mr. Vey, and I'll put it in writing so I can't wriggle. Every name on this sheet is counted before I draft a single person. Volunteers first. Paper second."],
+["me","That's not much."],
+["calloway","It's the whole of what I can do without a council vote. I've learned to be very precise about the whole of what I can do."],
+{"L":"me","R":"quill"},
+["quill","Three hundred and four. Three hundred if four of them are joking, and one of them signed as 'The Goose'."],
+["think","Nineteen hundred. Sixteen hundred short. It's a start. It's a small start."],
+["me","Proctor. That light. Whose was it?"],
+["quill","Everybody got theirs back in the spring. Mrs. Fenn walked the whole Row with a list, asking. Every single person she asked said yes."],
+["me","Every single person who was there to ask."],
+["nar","Quill stops counting. He takes his glasses off, cleans them, and doesn't put them back on."],
+["quill","Two hundred years of readings. And most of the people who gave them are..."],
+["me","Dead. Nobody came back for theirs. So it's still looking."],
+["nar","At the bottom of the hole in the plaster, one last thread is still circling. Thin. Pale. Turning slowly, like someone on a doorstep who's lost their key."],
+{"choice":[{"t":"Catch the last thread in Quill's empty inkwell. Something to show Hanne.","set":{"c29_kept":1},"note":"You've got a dead stranger's light in a glass. Hanne will want to measure it.","steps":[["nar","{N} holds the inkwell over the hole. The thread drifts up into it, like it was waiting to be picked up. Quill corks it."],["nar","It doesn't sit still. It bumps the glass, softly, again and again, always on the same side. East. Downhill."],["quill","It's trying to go somewhere."],["me","Then I'll find someone who can tell me where."]]},{"t":"Let it go, and follow it.","set":{"c29_followed":1},"note":"You followed a dead stranger's light through the streets. You know where it went.","steps":[["nar","{N} lifts the cracked plaster and lets it out. It goes up through the Hall door at walking pace, and he walks with it."],["nar","Down the steps. Down Fish Street. Down, always down, into the Low Wards, where the streets are older and the houses lean. It stops at an old bricked-up well on Pump Lane and sinks into it, through the bricks, like a stone into milk."],["nar","The cracks between the bricks are glowing. Faintly. A lot more than one thread's worth."]]}]},
+{"gain":{"gold":600,"xp":2600}},
+["log","Quill's plates only listen now. Four hundred walk-ins, all asking to be read lower. Calloway wanted a poster. I said no."],
+["log","Started a list instead. Three hundred and four. One goose. Sixteen hundred short."],
+["log","Something came up under the Hall. It belonged to someone dead. It's still looking for them."]
+]},
+{"id":"c30","act":6,"title":"Left Over","req":47,"blurb":"Hanne brings a cocoa tin full of string. The old wells under the Low Wards are glowing.",
+"steps":[
+{"title":"The Breakwater, Sunday"},
+{"bg":"wall"},
+{"music":"story"},
+{"L":"me","R":"hanne"},
+{"if":"c29_kept","then":[["nar","{N} carries the inkwell all the way out to the Breakwater in his coat pocket. The thread inside bumps the glass the whole way. Every time he turns a corner, it swings round to the same side, like a needle."],["nar","Hanne holds it up to the light for a long time. Then she turns round on the spot, slowly, three full turns, watching it."],["hanne","East-southeast. Every time. It doesn't care which way you're facing. It cares which way the coast is."]],"else":[["nar","{N} walks out to the Breakwater on Sunday with a sketch of the Pump Lane well in his notebook: the bricks, the cracks, the glow coming through them, and an arrow where the thread went in."],["nar","Hanne reads the page twice, then once more upside down, which is how she checks people's drawings."],["hanne","One thread went into that well. Your cracks are glowing like a hundred. So it isn't the first one there. It's the latest."]]},
+["nar","Hanne is a D on paper. On the wall, she's the one who knows the numbers. She has kept pressure logs on every crack in the city for nine years in a pencil so short she holds it with two fingers, and she's never once been asked to show anyone."],
+["me","Can you come into town for a night? There are wells in the Low Wards. Old ones. Bricked over. I think they're filling up."],
+["hanne","With what?"],
+["me","With the people nobody came back for."],
+["nar","She doesn't ask what that means. She looks at him the way she looks at a crack, to see which way it's going to run."],
+["hanne","Why me? Take Bran. Bran's in town. Bran hits things."],
+["me","I don't need it hit. I need it counted. Properly. By someone who'll say I'm wrong if I'm wrong."],
+["nar","Hanne goes a bit pink, which on Hanne looks like anger, and isn't."],
+["hanne","Nobody's ever picked me for counting. They pick me for running away from things fast, so I can tell them where the things are."],
+["hanne","Marrow will give me one night. She owes me. I can't remember what for, which means it's big. Bring a lamp. I'll bring the tin."],
+{"bg":"city"},
+{"music":"tense"},
+["nar","The tin is a cocoa tin with a needle soldered through the lid, a lot of string, and a pencil mark for every number Hanne has ever needed. She made it herself out of a stolen pressure gauge and a grudge."],
+["nar","Ten at night. The Low Wards are the oldest streets in the city, at the bottom of the bowl, where the rain ends up. The houses lean on each other like tired men at a bar."],
+["nar","There are three old wells, bricked over when the canals came. Pump Lane. Cooper's Yard. The old cistern under Salt Market. Every one of them is glowing through the cracks in its bricks, pale and steady, like milk with a candle in it."],
+["hanne","First reading. Pump Lane."],
+["nar","She lays the tin on the bricks and lets the needle settle. Writes. Then Cooper's Yard, two streets further down. Writes. Then they wait an hour on a doorstep, eating one of Bran's onions between them, because it's what {N} had in his pocket."],
+["hanne","This onion is a crime."],
+["me","Bran says they keep you warm."],
+["hanne","It's not keeping me warm. It's keeping everyone else away. ...Second reading."],
+["nar","Pump Lane is lower. Cooper's Yard is higher. By the same amount, near enough to make her pencil stop."],
+["hanne","It's not sitting there. It's moving. Out of Pump Lane, into Cooper's, through the old brick channels under the street. Downhill."],
+["me","Water goes downhill."],
+["hanne","Water goes downhill any way it can. It spreads. It gets into cellars. This doesn't spread. It all goes the same way."],
+["think","Then let's see what mine does."],
+["nar","{N} kneels at the Pump Lane well and lets one mote drop through a crack in the bricks. Slow. Walking pace. Down into the glow."],
+["nar","For a second it sinks with the rest. Then it stops, turns, and comes straight back up through the crack to his hand, like a dog called in from a field."],
+["nar","The dead light all around it keeps going. Slowly. Downhill. East-southeast."],
+["me","Mine comes home. It's got somewhere to be: me. Theirs hasn't got anyone. So it should just sit there. Lost things sit."],
+["hanne","But it isn't sitting."],
+["me","No. It's not falling, Hanne. It's being called."],
+["nar","Hanne looks at him for a long moment. Then she writes it down, word for word, and underneath it, in smaller letters: 'Vey worked this out. Not me. Annoying.'"],
+{"bg":"sewer"},
+["nar","The old cistern under Salt Market is the lowest of the three. They go down through a coal hole with the lamp, into a brick room the size of a chapel, half full of black water."],
+["nar","The water isn't black anymore. It's lit from underneath. Thousands of tiny lights, each the size of a pea, packed tight below the surface and pressing toward one corner, where an old channel runs off east."],
+["nar","The channel's blocked. Fifty years of fallen brick. So they've piled up here, waiting, and the waiting has gone sour."],
+["nar","Things are moving at the edge of the light. Thin, pale things, the shape of what's hungry."],
+["hanne","I need a full minute on the tin. The needle's going mad. Don't let anything sit on me."],
+{"music":"battle"},
+{"battle":{"id":"c30b1","name":"The Salt Market Cistern","area":"sewer","tier":17,"mission":"hold","ally":"hanne","time":60,"waves":[[["bat",16],["slime",10]],[["wraith",14],["spider",8]],[["wraith",16],["mage",4]]],"tip":"Hold the cistern steps while Hanne takes her reading. The hungry things come out of the dark at the edge of the light."}},
+{"music":"tense"},
+["nar","Hanne is still crouched over the tin, string wound round three fingers, pencil in her teeth. The needle has stopped going mad. It's pointing, hard, at the blocked east corner, and it's stayed there."],
+["hanne","(through the pencil) Pressure's all on that side. Like a crowd at a door that won't open."],
+["nar","When it's quiet, the surface of the cistern is humming."],
+["nar","Not one note. Words. Thousands of tiny voices, each saying one word over and over, the word that was stamped on it the day it was taken."],
+["nar","'Adequate.' 'Steady.' 'Ordinary.' 'Promising.'"],
+["nar","And, somewhere deep in the middle, quiet and flat: 'Negligible.'"],
+["think","Somebody else got that word. Before me. Somebody who never came back for the bit of them it took."],
+["hanne","(very quietly) Readings. They're humming their readings."],
+["nar","The humming gets louder. The lights rise off the water, all together, the way a flock gets up off a field. They fold into one shape over the cistern: a tall, swaying thing made of thousands of mouths."],
+["nar","Every mouth turns toward Hanne. Toward her warm, living light."],
+["hanne","Oh, I don't like that. I don't like that at all. It wants to be read, and I'm the closest thing with a reading."],
+["me","Stay behind me. It can read me first."],
+{"music":"boss"},
+{"battle":{"id":"c30b2","name":"The Well Choir","area":"sewer","tier":17,"mission":"boss","ally":"hanne","boss":"a5_choir","waves":[[["wraith",12],["bat",10]]],"tip":"It's starved enough to bite the living. Break it apart before it gets its mouths on Hanne."}},
+{"music":"tense"},
+["nar","It comes down at Hanne with every mouth open. {N} puts an Undertow straight into the middle of it, a small dark knot of pull."],
+["nar","The knot drags the whole shape inward. Every mouth is pulled toward the same point, still singing, squashed tighter and tighter, until the voices are on top of each other and there's no room for any of them."],
+["nar","Then the knot bursts."],
+["nar","The Choir tears apart from the inside. The words cut off one by one, mid-word. 'Ordin-.' 'Stea-.' 'Neg-.' Then nothing. Bits of it hit the brick walls and slide down like wet sand, and the light goes out of them, and they're just dark water again."],
+["nar","What's left, the small lights, the ones that were only lost and not yet hungry, drop back into the cistern. The Undertow has knocked a hole through the fallen brick in the east channel."],
+["nar","They go into it at once. Not drifting. Going. A long bright line of them, nose to tail, down the old channel toward the east, like people leaving a hall in a hurry."],
+{"bg":"city"},
+{"music":"story"},
+["nar","They climb out of the coal hole at two in the morning. Hanne sits on the kerb and does sums on the back of her hand, because her notebook is full."],
+["hanne","Pump Lane, Cooper's Yard, Salt Market. Three wells, three arrows. All going the same way, at the same speed."],
+["me","About as fast as an old man walking to the shop."],
+["hanne","About exactly that. If I log every well in the Low Wards, every night, I can draw where the arrows meet. Give me nine nights."],
+["me","They're going to the sea."],
+["hanne","Not to the sea. Water goes to the sea. This is going to something. By the sea. On purpose."],
+["nar","She puts the tin in her coat and stands up, stiff from the cold kerb."],
+["hanne","I'll write to you. In numbers. You'll hate it."],
+["me","I'll read it anyway."],
+["hanne","I know. That's why I'm writing to you and not to anyone else."],
+{"gain":{"gold":620,"xp":2700}},
+["log","Dead people's light pools in the Low Ward wells. It hums the word they were stamped with. One of them said 'Negligible'."],
+["log","Mine came back to my hand. Theirs keeps going. Downhill, east-southeast, as fast as an old man to the shop."],
+["log","It's not falling. Something by the sea is calling it. Hanne's logging nine nights."]
+]},
+{"id":"c31","act":6,"title":"Arithmetic","req":48,"blurb":"Hanne's arrows all point the same way. Commander Penhallow has a chalkboard full of numbers of his own.",
+"steps":[
+{"title":"September. The Breakwater office."},
+{"bg":"office"},
+{"music":"story"},
+{"L":"me","R":"penhallow"},
+["nar","The Breakwater Company's office is one stone room at the foot of the sea wall. One window. One desk. One chalkboard that covers a whole wall."],
+["nar","On the chalkboard, in big square numbers: 1,900. Under it, smaller: 640. Under that, somebody has drawn a very sad gull."],
+["penhallow","Marrow drew the gull. I've asked her to stop. She says it's for morale."],
+["me","Is it working?"],
+["penhallow","Look at it, son."],
+["nar","Commander Penhallow is the size of a door and moves like one. Slowly, on hinges, and only when he means it. There is a chair behind his desk. Nobody has ever seen him in it."],
+["penhallow","Nineteen hundred on the wall by the October storms. Six hundred and forty have signed your list. The rest I take from paper."],
+["me","From the draft."],
+["penhallow","From the draft. Which picks by rank. Which half the city got read lower this summer to get out of."],
+["penhallow","So the paper sends me everybody who was too honest to lie to Quill."],
+["think","Or too poor to know you could."],
+["penhallow","You didn't walk down here to look at my gull. What's in your hand?"],
+["nar","{N} unfolds Hanne's sheet on the desk. It's a map of the Low Wards, covered in tiny arrows, every one drawn in Hanne's small angry pencil."],
+["me","Hanne logged the dead lights for nine nights. The ones in the wells. The readings nobody came back for."],
+["me","They don't wander. They all drift the same way, at the same speed. About as fast as an old man walks to the shop."],
+["penhallow","Drift toward what?"],
+["nar","{N} puts his finger where the arrows meet. It isn't on the map. It's past the edge, so Hanne has stuck a second sheet on with flour paste and drawn one long black line on it."],
+["me","Toward you."],
+["nar","Penhallow looks at the black line for a long time. Then he takes his coat off the hook."],
+["penhallow","Walk with me. I'll show you my maths and you show me yours. Then we'll see whose is worse."],
+["me","Hanne said you'd tell me to put it in writing."],
+["penhallow","Hanne is right about most things. It's why nobody invites her anywhere."],
+{"title":"The Saltgate"},
+{"bg":"wall"},
+["nar","The Breakwater runs the whole coast. Grey stone, a fire pit every hundred steps, and a walkway on top wide enough for two people who like each other."],
+["nar","Past the third tower the grey stops. The last mile is black. Older stone, bigger blocks, worn smooth like a step a million feet have used."],
+["penhallow","The Saltgate. The oldest mile. Everything else was built to match it, and nothing does."],
+["penhallow","My maths. Before the Levy law, this wall was short every October, and every October we paid for it. Some years ten people. One year a whole street."],
+["me","Which street?"],
+["penhallow","Salt Lane. My grandfather watched it go from a roof when he was a boy. The water came over right here and took it like a hand taking a cup. He told me about it every October until he died."],
+["penhallow","Then they froze the ranks, so men like me could count on paper. For eighty years the paper was full. I hated it, and I signed it every autumn."],
+["me","And now?"],
+["penhallow","Now the lamps cracked in spring, and half the Row thinks that was a curse. The other half thinks the draft is a trick to ship growers out here and lose them in a storm."],
+["penhallow","Every morning somebody asks me which rumour is true. I'm a wall, son. I can't hold up a rumour."],
+["nar","Down on the rocks, where the waves pull back, {N} sees them. Faint lights, the size of coins, moving along the waterline. Not floating. Crawling. Like ants along the edge of a table, all going the same way."],
+["nar","They pass the grey stone without stopping. On the black stone they slow down. Halfway along the Saltgate there's a joint between two blocks, thin as a hair, and the lights go into it one by one, the way water goes into sand."],
+["think","There. Nine nights of Hanne's arrows, and this is where they end."],
+["nar","{N} climbs down the inside steps, kneels on the wet ledge, and puts his palm flat on the black stone."],
+["nar","It's warm. Not sun-warm. Warm like a cup someone just set down. Next to the joint it's warmer, and under his hand there's a hum, very low, the same hum the Hall lamp made in spring before it cracked."],
+["me","Commander. Put your hand here."],
+["penhallow","No."],
+["me","It's warm."],
+["penhallow","It's always been warm. The old lamp-men said it stores the summer. I've never needed it to be anything else."],
+["me","Summer doesn't crawl in through a crack."],
+["penhallow","Then that's a question for somebody in a different coat. Not my department. My department is whether it stands up in October."],
+["nar","He says it without looking down. He looks very hard at the sea instead, the way people look at the road when there's an accident beside it."],
+["nar","Then something hits the wall."],
+["nar","Not a wave. Something under a wave. It slams the stone just below the joint, the ledge shivers under {N}'s knees, and every gull on the walkway goes up at once like thrown paper."],
+["penhallow","Every week since spring. Only this mile. Never once the grey."],
+["think","Since spring. Since the lamps cracked and the dead lights started coming here by themselves."],
+["me","They're following the lights. Like gulls after a fishing boat."],
+["penhallow","Then they picked a bad day. I'm in a mood."],
+["nar","Pale wet shapes haul themselves out of the white water, all elbows, and behind them bigger things climb the black stone with their claws in the joints."],
+["penhallow","You take the middle. I'll take the edge. I don't fall off things."],
+{"music":"battle"},
+{"battle":{"id":"c31b1","name":"The Black Mile","area":"wall","tier":18,"mission":"clear","ally":"penhallow","waves":[[["wraith",14],["spider",10]],[["knight",6],["wraith",12]],[["drake",3],["mage",6],["wraith",8]]],"tip":"They're climbing up toward the warm joint. Hold the middle of the walkway and knock them back into the sea."}},
+{"music":"story"},
+["nar","The last climber makes it onto the walkway. Penhallow catches it by the throat with one hand and folds it backwards over the parapet until something inside it cracks like a wet branch."],
+["nar","He lets go. It drops onto the rocks and the next wave rolls it under, and it doesn't come back up."],
+["penhallow","You fight like somebody's about to take it off you."],
+["me","They used to."],
+["penhallow","Well. Nobody takes anything off anybody on my wall. Except the sea, and I'm working on that."],
+["nar","He wipes his hand on his coat and gets out a notebook. It's the size of a playing card in his fist."],
+["penhallow","Here's what I'll do, and then I'll go home and regret it. Anybody who signs your list gets Company pay. Full rate. Same as Marrow."],
+["me","Can you do that?"],
+["penhallow","No. I'll do it anyway and fight the council about it in November. They hate fighting me. I don't blink."],
+["me","Why now?"],
+["penhallow","Because six hundred and forty isn't nineteen hundred, and the sea doesn't read paper. People who are paid turn up. People who turn up because a neighbour asked them stay till dawn."],
+["penhallow","So bring me people, Vey. Real ones. Knock on doors. You've got a face people open doors to. I've seen it work on Mrs Marsh, and she's a fortress."],
+["me","And the stone?"],
+["penhallow","The stone stands up. That's all I've got room for this month."],
+{"choice":[{"t":"Tell him straight what Hanne thinks is going into his wall.","set":{"c31_told":1},"note":"Put it on his desk. Then he has to carry it too.","steps":[["me","Then here's one more thing you haven't got room for. Those lights are dead people's. What the lamps kept, with nobody left to go home to. They're going into your wall."],["nar","Penhallow says nothing for so long that a gull lands on the parapet between them, looks at them both, and leaves."],["penhallow","Put it in writing. Hanne's numbers, your name, the mile marker. On my desk by Friday."],["me","You'll read it?"],["penhallow","I'll file it. So if this wall ever falls down, they'll open my desk and see I was told. That's the kind of man I am. Apparently."]]},{"t":"Keep it to yourself until you can prove it.","set":{"c31_kept":1},"note":"A guess said out loud is just one more rumour for him to hold.","steps":[["think","He just told me he can't hold up a rumour. A warm rock and a hum is exactly what a rumour looks like."],["me","Nothing. It's a warm rock."],["penhallow","Good. I like rocks. They do what they're told."],["think","Not yet. Not until I can put it on his desk and it doesn't blow away."]]}]},
+["me","Who's on the draft list for Lantern Row?"],
+["penhallow","Everybody with a C or better who didn't get read down. The baker's two boys. Mr Tull. Your friend Bran, unless his knee gets him off."],
+["think","Bran's knee is a C on a good day and an E on stairs. He'll go anyway. He always goes anyway."],
+["me","Then I'll start with the baker."],
+["nar","On the walk back, {N} counts the lights crawling along the waterline below them. He gets to a hundred and twelve before the light goes, and they're still coming."],
+["nar","At the office, Penhallow rubs out the sad gull with his sleeve. He looks at the empty space for a moment. Then he draws a slightly less sad one."],
+{"gain":{"gold":650,"xp":2800}},
+["log","Hanne's arrows end at the Saltgate. A joint halfway along the black mile, thin as a hair. The stone's warm there, and it hums."],
+["log","Penhallow will pay anyone who signs. 640 of 1,900. Tomorrow I start knocking on doors."]
+]},
+{"id":"c32","act":6,"title":"Kindling","req":48,"blurb":"Door to door on Lantern Row, Wex has found a new thing to sell, and a chimney on Dyer's Walk is much too bright.",
+"steps":[
+{"title":"Lantern Row. Knocking."},
+{"bg":"hub"},
+{"music":"hub"},
+{"L":"me","R":null},
+["nar","Knocking on doors, it turns out, is a fight with no monsters. Just a lot of people standing in doorways with their arms folded."],
+["crowd","The wall? In October? With my chest?"],
+["me","Company pay. Full rate. Commander Penhallow's word."],
+["crowd","Penhallow's word and two pence buys you a bun."],
+["nar","The baker says his boys are on the draft already, so why should he send them twice. Mr Tull says the wall took his cousin in a storm. Mrs Quarrie says she'll think about it, and shuts the door while she thinks."],
+["think","Seven doors. Two names. Penhallow's going to draw his gull with a black eye."],
+{"R":"wex"},
+["nar","Wex follows him up the Row with a tray hung round his neck. Since Measuring Day he's been selling the one thing his papers say he's good at."],
+["wex","Stoves lit, two pence! Stays lit all day! Long-lasting, it's printed on my papers! Mrs Pell, stove? No? Your loss. It's going to be a cold winter. I can tell from my sales."],
+["me","You're following me so the people who say no to me say yes to you."],
+["wex","You soften them up. I close. It's a team. You should be giving me a cut."],
+["nar","He opens his hand. A blue flame the size of an egg sits on his palm. It doesn't flicker. It doesn't seem to need him at all."],
+["nar","Around it, slowly, three faint threads of light go round and round, like moths that haven't made up their minds."],
+["me","Those are new."],
+["wex","Started after Measuring Day. They come off the gutters at night. I don't mind. I tell them the prices. They never buy."],
+["think","Dead lights. Hanne's arrows, going round Wex's hand like it's a stop on the way to somewhere."],
+["me","Do they stay?"],
+["wex","A minute. Then they get bored of me and wander off down the hill. Everybody does that."],
+{"R":"pia"},
+["nar","Then Pia comes round the corner at a run, black soot up both arms to the elbows."],
+["pia","Haddows' kiln, on Dyer's Walk. The chimney's on fire and it won't go out and it's full of lights. Loads of them."],
+["me","Where's Mrs Haddow?"],
+["pia","In the back with the twins. The yard door's stuck. I left the bucket line going and came for you."],
+["think","Pia sorts broken glass at the Haddows' on Saturdays. A penny a bucket. She was supposed to be home by three."],
+["me","You go back to the bucket line. The far end. The end farthest from the fire."],
+["pia","Fine. Run faster than that."],
+{"title":"Dyer's Walk"},
+{"bg":"city"},
+{"music":"tense"},
+{"L":"me","R":"wex"},
+["nar","The Haddows' glassworks is a narrow brick house with a kiln at the back and a chimney like a thumb. The chimney isn't smoking. It's glowing."],
+["nar","Lights are pouring into it from every gutter on Dyer's Walk. Dozens. Hundreds. They dive down the flue toward the heat, and every one that goes in makes the fire roar louder."],
+["think","They came for the warm. Like they went to the wells. Like they went to Wex's hand. They're cold, they're on their way somewhere, and this is the warmest thing on the street."],
+["crowd","The roof! The roof's going!"],
+["nar","The kiln-house roof splits. A cloud of lights bursts out of the flue in a hot white rush, too many to fit, shoving and burning, and some of them aren't lights anymore. They've packed together into shapes with wings and teeth."],
+["nar","Pia is at the very end of the bucket line, exactly where he told her. That's still only forty steps from the fire."],
+["wex","That's a lot of customers."],
+["me","Keep them off the line. Nothing gets past us."],
+{"music":"battle"},
+{"battle":{"id":"c32b1","name":"The Glassworks Chimney","area":"city","tier":18,"mission":"protect","protect":"pia","waves":[[["bat",18],["wraith",10]],[["mage",6],["wraith",12]],[["ogre",3],["bat",14],["wraith",8]]],"tip":"The lights packed into the hot flue have turned mean. Keep them off Pia and the bucket line."}},
+{"music":"story"},
+["nar","The last winged thing dives at the bucket line. {N} puts a dart through the middle of it and it bursts in the air, spitting sparks. The pieces land in a horse trough and hiss out like dropped coals."],
+["nar","But the chimney is still roaring, and lights are still going in. As long as there's heat in there, more will come."],
+["think","They go round Wex's hand. They go to the warmest thing. So what if the warmest thing walked away?"],
+["me","Wex. Your flame. Can you make it bigger?"],
+["wex","Bigger, no. Longer, yes. That's my whole deal. I'm not a big fire. I'm a fire that won't quit."],
+["me","Then don't quit. Walk in there, let them see it, and walk out. Slowly. All the way down to the canal."],
+["wex","Into the house. The one that's on fire."],
+["me","The kiln room. I go first and I hold the roof up."],
+["wex","I'd like it noted that I'm doing this for free."],
+["me","Noted."],
+["wex","In writing. With a date."],
+["nar","{N} kicks the yard door in. The heat hits like a hand on his face. The beam over the kiln is sagging, so he gets a knot of light under it and holds it there with his arm shaking. Mrs Haddow and the twins go out under his elbow, coughing."],
+["crowd","My Davy's up that hill with his books while my roof falls in. Tell him I'll kill him. Tell him I'm fine."],
+["nar","Wex walks into the middle of the kiln room and holds up his palm."],
+["nar","For a second, nothing. Then the lights in the flue stop. They turn. And they come to him, all of them, the whole roaring chimney, pouring down and round and round his hand like water round a drain."],
+["wex","Hi. Hello. Okay. Prices later. Follow me."],
+["nar","He walks out of the yard at old-man speed. Down Dyer's Walk. Onto the towpath. A river of light follows him a little above the ground, and the whole street comes out of its doors to watch it go past."],
+["nar","Behind them the chimney goes dark. With nothing feeding it, the fire is just a fire. The bucket line has it out in ten minutes."],
+["nar","Where Dyer's Cut meets the Low Canal, Wex stops at the edge of the stone."],
+["nar","The lights leave his hand. They don't scatter. They pull into one line, straight as a rope pulled tight, and go off down the Low Canal toward the sea. Toward the black mile. Not one of them looks back."],
+["wex","Rude."],
+["me","They were never coming to you. You were on the way."],
+["think","Hanne's arrows. The lights crawling on the rocks. Now this. It isn't drifting. Something at the Saltgate is calling, and everything that's lost goes when it's called."],
+["nar","Wex closes his fist. His egg of fire goes out, for the first time anyone's seen. He opens his hand and lights it again, quickly, just to check he still can."],
+["wex","Where does the Low Canal come out?"],
+["me","At the Saltgate."],
+["wex","And the wall's short."],
+["me","A thousand short. About."],
+["wex","Put me on your list."],
+["me","Wex."],
+["wex","Somebody should keep a fire going down there, if that's where they all end up. Mine doesn't quit. Plus it's Company pay, and I've seen the Company. They're terrible at fires."],
+["nar","He says it fast, like he's selling it. His voice cracks a little on 'fires', and he pretends that was smoke."],
+{"bg":"hub"},
+{"L":"me","R":"pia"},
+["nar","Back on the Row, Pia scrubs soot off her arms at the pump and doesn't look at him."],
+["pia","Put me on it too. I carried buckets all afternoon. I can carry them on a wall."],
+["me","No."],
+["nar","She throws the wet rag at him. It's a good throw. He lets it hit him."],
+["think","She'd be good on a wall. She'd be good at anything. That's exactly why not."],
+["nar","By Sunday night the story of Wex walking out of a burning house with a river of light behind him has gone up and down Lantern Row twice and got bigger each time. In one version Wex is on fire. In another the lights bow to him."],
+["nar","On Monday the queue to sign {N}'s list goes round the pump. Odile runs it from her doorway, with the job board for a desk and a face that dares anybody to push in."],
+{"R":"odile"},
+["odile","Nine hundred and two. The last two are Mrs Quarrie and Mrs Quarrie's sister, who I've never liked, so don't thank her."],
+["me","I'll thank Mrs Quarrie."],
+["odile","You'll thank Wex. Half of them asked if he'd be there."],
+{"gain":{"gold":680,"xp":2900}},
+["log","Dead lights stop for heat on the way to the coast. The Haddows' kiln nearly took Dyer's Walk with it."],
+["log","Wex walked them out. At the canal they went for the Saltgate, straight as a rope. 902 signed."]
+]},
+{"id":"c33","act":6,"title":"Window Three","req":49,"blurb":"Mrs Fenn keeps a card for every reading in two hundred years. One drawer has been waiting a long time for {N}.",
+"steps":[
+{"title":"The Registry. Window Three."},
+{"bg":"office"},
+{"music":"story"},
+{"L":"me","R":"a1_clerk"},
+["nar","Window Three has a new sign since spring. It says CLOSED FOR COPYING, and under it, in pencil, Mrs Fenn has added: BUT KNOCK."],
+["nar","{N} knocks. The shutter goes up. Mrs Fenn looks at him over her glasses and slides the biscuit tin across without a word."],
+["a1_clerk","The ginger ones are mine. Take a plain."],
+["me","I need the archive."],
+["a1_clerk","Everybody needs the archive, love. That's why it has a lock."],
+["nar","He lays Quill's old plan on her counter. The lamp-line from the Hall, down into the sewer, east, and up the hill to the box marked HILL STATION."],
+["me","This is the line that goes up. Nine Halls, nine lines, all running up to the Collegium. I've seen where they end."],
+["me","But the dead lights aren't going up. They're going down. To the coast. To the Saltgate. If there's a line that goes up, I think there's one that comes back down. I want to see where it runs."],
+["nar","Mrs Fenn picks up the plan. She turns it over. On the back, in faded red, there's a filing number: L-1."],
+["a1_clerk","L for Lines. That's the old cabinet. The brass one, in the bottom stacks. Nobody opens it. Except me, to dust."],
+["me","Can you open it now?"],
+["a1_clerk","I'm a licence clerk. I'm not allowed down there without a Registrar."],
+["nar","She takes a ring of keys off a hook under the counter. It's the size of a dinner plate."],
+["a1_clerk","But the night guard quit on Tuesday. He says the drawers open by themselves after dark. So somebody has to go and look, and I'm the only one who knows where the light switch is."],
+{"title":"The bottom stacks"},
+{"bg":"archive"},
+{"music":"tense"},
+["nar","The archive goes down four floors under the Registry. The bottom one is colder than the rest, and the shelves are so tall that the ladders have ladders."],
+["nar","In the middle of the floor stands the Index. A brass cabinet the size of a house wall, with nine thousand little drawers, each one with a brass label and a brass pull. A card for every reading in two hundred years."],
+["nar","On the corner of the cabinet, stamped into the brass, very small: a sail inside a circle."],
+["think","Of course it is."],
+["nar","And the drawers are open. Not all the way. A finger's width, here and there, as if something had been looking for its name and lost interest."],
+["nar","Things are moving along the shelves. Faint lights, cold ones, packed together in the dark corners like mice. When the lamp Mrs Fenn is holding swings toward them, they don't run. They turn."],
+["a1_clerk","The night guard said they were friendly."],
+["me","The night guard quit."],
+["a1_clerk","That's fair."],
+["nar","They come off the shelves all together, in shapes that crawl and shapes that float, and every one of them is reaching for the warm thing in the room. The warm thing is Mrs Fenn's lamp. And {N}."],
+["me","Stay behind me. Keep the lamp up."],
+{"music":"battle"},
+{"battle":{"id":"c33b1","name":"The Bottom Stacks","area":"archive","tier":19,"mission":"clear","waves":[[["wraith",16],["spider",12]],[["mage",6],["wraith",14]],[["knight",6],["spider",14]]],"tip":"Cold lights have packed into the stacks and they want Mrs Fenn's lamp. Clear the floor around the Index."}},
+{"music":"story"},
+["nar","The last of them comes apart against a shelf of tax rolls. It leaves a scorch in the shape of a hand and a smell like a struck match."],
+["nar","Mrs Fenn is still holding the lamp up. Her arm is shaking. She hasn't lowered it once."],
+["a1_clerk","All the years I've dusted this floor, and it's never once been this exciting. Don't tell the Registrar."],
+["nar","The L drawers are on the bottom row, by the floor. L-1 is the plan {N} already has. L-2 to L-8 are the other eight Hall lines, all going uphill."],
+["nar","L-9 is the one he wants. It's thicker than the others. It starts at HILL STATION, and it doesn't go up. It comes back down the hill, toward the Registry. Toward this very building."],
+["nar","And then it stops. The last sheet is a slip of yellow card."],
+["a1_clerk","(reading) 'Sheets nine to fourteen withdrawn to the Proctor's office. Signature of a Proctor required.'"],
+["me","So the end of it's missing."],
+["a1_clerk","The end of it's filed. That's different. Somebody wanted it kept where only a Proctor could sign for it."],
+["think","A Proctor. Quill is a Proctor."],
+["nar","{N} looks at the rest of the L row. Lines. Pipes. Lamp posts. And at the very end, a drawer whose label is so worn he has to rub it with his thumb."],
+["nar","SALTGATE. LAMP-MEN."],
+["think","Lamp-men. Why are lamp-men filed with pipes?"],
+["nar","He takes the brass plate out of his pocket. The one from under the Collegium, that he's carried ever since. A. VEY. LAMP-MAN. The reading under the name scratched out with a nail."],
+["think","Because a lamp-man didn't light lamps. Not only. A lamp-man looked after the line."],
+["nar","The drawer is stuck. He pulls harder."],
+["nar","All nine thousand drawers of the Index slide open at once, with a sound like a crowd drawing breath."],
+["a1_clerk","Oh, love. What did you do?"],
+["nar","The lights didn't leave. They went into the drawers. Into the cards. Hundreds of them, maybe thousands, one to every name, waiting. And now every drawer is open, and they're all coming out at the same time, and they're coming out together."],
+["nar","They pull into one shape. Long. Flat. Many-legged, like a cabinet that learned to walk. Every leg is a stack of drawers. Every drawer has a word in it, and all the words are whispering."],
+{"music":"boss"},
+{"battle":{"id":"c33b2","name":"The Index","area":"archive","tier":19,"mission":"boss","boss":"a5_index","waves":[[["spider",12],["wraith",8]]],"tip":"Every drawer at once has stood up. Tear it apart before it buries Mrs Fenn under two hundred years of paper."}},
+{"music":"story"},
+["nar","Shooting its body does nothing. It's mostly air and paper. So {N} sends seeking darts instead, a whole fan of them, one at every brass drawer-pull he can see."],
+["nar","Each dart yanks its drawer clean out. The Index comes apart drawer by drawer, legs first, like a ladder losing its rungs. Cards go up in a white flash, every one at once, and for one second the whole floor is loud with words: Slight. Medium. Strong. Negligible."],
+["nar","Then it falls. It lands in a heap of split brass and burning paper, twitches its last legs against the tiles, and stops."],
+["nar","The smoke smells of old ink. When it clears, the floor is covered in ash and half-cards, and there isn't a light left anywhere on the bottom floor."],
+["nar","Only one drawer is still in one piece. The stuck one. SALTGATE. LAMP-MEN."],
+["nar","Inside are twelve cards. Eleven are lamp-men who died in their beds. The twelfth is in different ink."],
+["nar","ARAN VEY. LAMP-MAN, SALTGATE. Below that, in a clerk's sharp hand: LEFT POST. TOOK ONE."],
+["think","Took one. Took one what?"],
+["nar","Mrs Fenn leans over his shoulder. She goes very quiet. Mrs Fenn is never very quiet."],
+["a1_clerk","Aran. Oh, I knew Aran. Tall. Always cold hands. He came to this window every month for his lamp oil chit."],
+["a1_clerk","He always brought me a biscuit first. Every month. He said it wasn't right that I gave them out all day and nobody ever brought me one."],
+["me","He was my dad."],
+["a1_clerk","I know, love. You've got his ears. I noticed the first day, when you signed for the sewers. I didn't think it was my place."],
+["me","What did he take?"],
+["a1_clerk","I don't know. They never told me. One month he didn't come for his chit, and then that card went in the drawer, and nobody said his name at this window again."],
+["nar","{N} holds the card for a long time. Then he puts it in his shirt, with the brass plate."],
+["a1_clerk","I didn't see that. I'm going to write this whole floor up as water damage, and a card that's gone is a card that got wet."],
+["me","Thank you."],
+["a1_clerk","Bring me a biscuit sometime. That's all."],
+{"bg":"room"},
+{"music":"sad"},
+{"L":"me","R":"maren"},
+["nar","That night the room on Lantern Row is quiet. Pia is asleep with her face in the wall. Mom is at the table, mending a sleeve under the lamp."],
+["nar","The card is in {N}'s shirt. It feels heavier than a card."],
+{"choice":[{"t":"Put the card on the table and ask her.","set":{"c33_asked":1},"note":"She's carried this alone for years. Ask, even if she isn't ready.","steps":[["nar","He lays it down next to her sewing. Then the brass plate beside it. A. VEY. LAMP-MAN."],["me","Mom. He worked on the Saltgate. He looked after something on the line. And he took something when he left. What did he take?"],["nar","Mom reads the card. She doesn't touch it. Her needle stops halfway through the sleeve and stays there."],{"if":"c26_momknows","then":[["maren","You told me about your receipt in the spring. I sat there and let you think you were the only one in this house with a secret."]]},["maren","Not yet."],["me","Mom."],["maren","I said not yet. Not tonight. I can't do it tonight."],["nar","She puts the sleeve down, gets up, and goes out onto the landing. She shuts the door very quietly behind her."],["nar","{N} sits at the table and listens. She isn't crying. She's just standing out there in the cold, breathing, with her bad lung, for a long time."]]},{"t":"Keep the card. Find out more first.","set":{"c33_wait":1},"note":"She's tired and her lung is bad. Bring her answers, not just a question.","steps":[["think","Not tonight. She's been up since five. If I put this on the table, she'll be up till five again."],["think","I'll find out what he took. Then I'll ask her. I'll ask her with something in my hands besides a card."],["nar","He slides the card into his notebook, next to the white thread from the Collegium. Mom looks up."],["maren","You've got a face on."],["me","Long day. The archive."],["maren","Was it the archive, or was it a girl?"],["me","It was a cabinet."],["maren","Well. At least a cabinet can't break your heart."],["me","You haven't met this one."]]}]},
+["nar","Later, in the dark, he lies awake and does the only sum that matters tonight."],
+["think","He left fourteen years ago. He worked on the black mile. And everything that's lost in this city goes to the black mile."],
+{"gain":{"gold":700,"xp":3000}},
+["log","A tenth line comes back down from the hill, toward the Registry. The rest of the sheets are with a Proctor."],
+["log","Dad was a lamp-man on the Saltgate. His card says LEFT POST. TOOK ONE. Mrs Fenn says he always brought her a biscuit first."]
+]},
+{"id":"c34","act":6,"title":"Roll Call","req":49,"blurb":"The wall list goes up on the Registry doors. Not everybody on it chose to be there.",
+"steps":[
+{"title":"October the first. The Registry steps."},
+{"bg":"court"},
+{"music":"tense"},
+{"L":"me","R":"calloway"},
+["nar","The draft list goes up on the Registry doors at eight in the morning. Nine pages, nailed at the corners because glue won't hold in sea air."],
+{"if":"c24_print","then":[["nar","Calloway nails it up herself. She lost her post when she printed the files. She runs the draft anyway, for no pay, and she still comes in at seven every day, because nobody has told her not to."]],"else":[["nar","Deputy Registrar Calloway nails it up herself. She could send a clerk. She says a person who signs a list should be the one who has to stand next to it."]]},
+["calloway","One thousand one hundred and forty volunteers. That is a number I would have called a lie in June."],
+["me","And the rest?"],
+["calloway","Seven hundred and sixty, drafted. From papers. C and above, by law."],
+["nar","A crowd is reading the pages with their fingers, line by line, looking for names they love."],
+{"R":"a7_daws"},
+["nar","A big man with net-cord burns on his hands has his finger on page six and won't take it off."],
+["a7_daws","Sim Daws. My brother. He's a C. Been a C since he was sixteen. Never told Quill a lie in his life. And the Pells' boy got read down to an E in August and he's at home eating soup."],
+{"R":"calloway"},
+["calloway","I know, Mr Daws."],
+["a7_daws","Then do something!"],
+["calloway","I'm doing the only thing the law gives me. I'm standing here so you can shout at me."],
+["nar","Then he stops shouting. His brother is standing next to him, younger, thinner, trying to look like this is fine. Jory Daws turns round and starts fixing his collar. Over and over. The collar is already fine."],
+["think","Low papers stay home. Honest papers go to the wall. The people who lied are safe, and the people who didn't are on page six."],
+["think","Everybody on these steps can see it. And nobody can fix the law before tonight."],
+["me","The law says who goes. Does it say for how long?"],
+["calloway","It says 'the October season'. It doesn't say every night. Commander Penhallow decides the rota."],
+["me","Then the rota's not the law. It's a piece of paper on his desk."],
+["calloway","Mr Vey, almost everything is a piece of paper on somebody's desk. That's the secret of my whole job."],
+{"title":"The Company barracks"},
+{"bg":"wall"},
+{"music":"story"},
+{"L":"me","R":"marrow"},
+["nar","The Breakwater Company lives in a long hut behind the third tower. Ninety bunks, one stove, and a smell of wet wool and spear oil that never leaves."],
+["nar","These are the people the Registry sent out here as frauds. Eighty nights straight, no pay, no rota. Now they're on full pay and they still sleep in their boots."],
+["nar","Sgt Marrow is oiling her spear on the end of a bunk. She doesn't look up."],
+["marrow","You've got the face of a man with a plan that's going to cost me sleep."],
+["me","The drafted ones. Seven hundred and sixty. They didn't choose this, and their families watched them get picked by a law everyone knows is broken."],
+["me","Rotate with them. Every drafted person gets one night in four at home. The Company and the volunteers cover the gaps."],
+["marrow","The Company did eighty nights in a row with no rota. Nobody rotated us."],
+["me","That's why I'm asking you. You know exactly what it feels like."],
+["marrow","I know exactly what it feels like. I'm still tired from it."],
+["nar","She works the oil into the spear for a long time, in slow strokes, the way you'd stroke a dog that's asleep."],
+["marrow","It means doubles. All October."],
+{"R":"hanne"},
+["nar","At the far bunk, Hanne doesn't look up from her book."],
+["hanne","It works if all ninety of us and two hundred volunteers do one double a week. I did it while you were talking. You talk slowly."],
+{"R":"marrow"},
+["me","I'll take doubles. Every night, if it helps the count. I'm not on the draft. I'm on my own list."],
+["marrow","You're on your own list because you wrote the list."],
+["me","Somebody had to put the first name on it."],
+["nar","Marrow stands up. She doesn't make a speech. She just walks down the middle of the hut and kicks every bunk once, and people sit up."],
+["marrow","Vey wants us to cover for the conscripts, one night in four, so they get to see their kids. Doubles for us. Same pay. Hands up if you're an idiot."],
+["nar","Teo puts his hand up first. Then Hanne, still writing with the other hand. Then the whole hut, one by one, some fast, some slow, a few with a groan."],
+["marrow","Ninety idiots. I'll tell the Commander. He'll hate it, then he'll sign it, then he'll pretend it was his idea."],
+{"if":"c33_asked","then":[["think","Mom hasn't said a word about the card since that night. I haven't asked again. We pass each other the bread very politely."]],"else":[["think","The card is still in my notebook. Every time I open it to write, there it is: TOOK ONE."]]},
+{"title":"The Saltgate. Night."},
+{"music":"tense"},
+{"L":"me","R":"corin"},
+["nar","The Saltgate on an October night: a mile of wet black stone, forty fire pits, and a sea rising on the other side like a crowd at a locked gate."],
+["nar","Wex has four pits to keep. His blue flames don't care about rain. He's given each one a name, and he's telling them off by name when they lean."],
+["nar","Lieutenant Corin Vasse stands in the middle of the black mile with his hands behind his back, like a man waiting for a late tram."],
+["corin","You're in the middle. With me. The middle is where it hits hardest, and the middle is where I'll be when I light it."],
+["me","When's that?"],
+["corin","Two in the morning. It's always two in the morning. The tide turns, the wind turns, and the sea remembers it hates us."],
+["corin","Until then we hold. I don't light it early. If I light it early, I can't light it twice."],
+["nar","The first wave comes over the parapet at half past ten. It isn't only water. Things come with it, pale and climbing, and they don't go for the fire pits. They go for the middle. For the joint."],
+{"music":"battle"},
+{"battle":{"id":"c34b1","name":"The Black Mile in October","area":"wall","tier":19,"mission":"survive","ally":"corin","time":80,"waves":[[["wraith",18],["bat",16]],[["knight",8],["wraith",14]],[["drake",4],["mage",6]],[["ogre",4],["wraith",16]]],"tip":"The storm is throwing climbers at the middle of the black mile. Stay alive and hold it until Corin can light the wall."}},
+{"music":"tense"},
+["nar","At two in the morning, exactly, Corin lifts both hands."],
+["nar","Sunline. A white line runs out from his palms along the top of the wall, a mile long, end to end, and for one breath the whole storm can see itself."],
+["nar","And what it shows is one wave taller than all the rest, rolling in slowly, with something inside it. A long shape the colour of deep water, with a mouth that is mostly glow."],
+["corin","I can hold the light or I can fight. I can't do both."],
+["me","Hold the light."],
+{"R":"marrow"},
+["nar","Marrow comes down the walkway at a run, spear up, as if she was always going to be there."],
+["marrow","Middle's mine too. I signed up for doubles."],
+{"music":"boss"},
+{"battle":{"id":"c34b2","name":"The October Sea","area":"wall","tier":19,"mission":"boss","ally":"marrow","boss":"a5_sea","waves":[[["wraith",14],["bat",10]]],"tip":"The storm brought something big, and it's heading for the warm joint. Smash it against the wall before it gets over."}},
+{"music":"story"},
+["nar","It throws itself at the black stone one last time. Marrow's spear goes into its eye up to her hands. {N} puts every mote he has into the hole she made."],
+["nar","The thing bursts against the wall like a wave hitting rock, except it doesn't fall back. It splits open from mouth to tail, and its insides are light, and the light runs down the black stone in sheets."],
+["nar","The torn halves slide into the sea and sink, twitching, and the next wave closes over them."],
+["nar","The light doesn't sink. It runs down the face of the Saltgate, into the joint, and is gone. In three seconds. Like spit on a hot stove."],
+["nar","{N} is close enough to feel it. Under his boots, the stone goes warm. Then warmer. Then so warm that the rain on it starts to steam."],
+["think","It drank it."],
+["nar","The storm breaks just after four. At dawn the sea is flat and grey, as if it never did anything."],
+["nar","Marrow counts everyone on the black mile. Twice. Then she stops at the far tower and counts again, and her face changes."],
+["marrow","One short. Page six. Sim Daws. He went over when the big one came in. Teo got a hook in his coat and pulled him back up, but he'd been under too long."],
+["nar","They've laid him on the walkway under somebody's oilskin. One boot is missing. {N} remembers the steps that morning. A big man fixing a collar that was already fine."],
+["nar","Nobody on the black mile wants to be the one who goes to Gull Quay to tell Jory Daws. In the end Marrow goes, because she's the sergeant, and because she says it should be somebody who'll remember his face."],
+["think","He didn't choose this. He was a C, and he never lied to anyone, and that's why he's gone."],
+{"R":"penhallow"},
+{"if":"c31_told","then":[["nar","Penhallow comes down the black mile at six, slowly, the way he goes everywhere. At the joint he stops."],["nar","He kneels, which takes a while. He puts his big hand flat on the stone, for the first time in his life. He keeps it there."],["penhallow","Your paper's in my desk. I read it. I told myself I'd only filed it."],["penhallow","This is warmer than August. I've been on this wall thirty years, and it has never been warmer than August."],["me","It's drinking, Commander."],["penhallow","Then find out what's pouring. Take Vasse. The low tide is on the twentieth. I'll sign whatever you need."]],"else":[["nar","Penhallow comes down the black mile at six and finds {N} on his knees by the joint, with both hands on the stone."],["penhallow","What are you doing?"],["me","It's warmer than it's ever been. Put your hand here, Commander. Please. Just once."],["nar","Penhallow looks at the sea. Then at the stone. Then he kneels, which takes a while, and puts his hand where {N}'s was. He doesn't take it away for a long time."],["penhallow","Thirty years I've walked this wall. It has never been this warm. Not in August."],["me","It's drinking."],["penhallow","Then find out what's pouring. Take Vasse. The low tide is on the twentieth. I'll sign whatever you need."]]},
+["nar","That afternoon the Company's rota goes up next to the draft list on the Registry doors. One night in four, home. Somebody has drawn a gull in the corner. It's almost smiling."],
+{"gain":{"gold":720,"xp":3100}},
+["log","1,140 volunteers. 760 drafted. The Company and the volunteers cover one night in four, so the drafted get to go home."],
+["log","The wall held. Sim Daws didn't. He was drafted off page six. The Saltgate drank the sea-thing's light in three seconds. The low tide is on the twentieth."]
+]},
+{"id":"c35","act":6,"title":"The October Tide","req":50,"blurb":"Once a year the sea goes out far enough to show the bottom of the black mile. This year, {N} is waiting for it.",
+"steps":[
+{"title":"The twentieth. Low water."},
+{"bg":"docks"},
+{"music":"story"},
+{"L":"me","R":"corin"},
+["nar","The lowest tide of October comes at ten past three in the afternoon, and the sea goes out so far that Gull Quay looks like a table with the cloth pulled off."],
+["nar","Boats lie on their sides in the mud. Kids run out to pick up crabs. Old men stand on the quay and say they've never seen it this low, which they say every year."],
+["nar","Lieutenant Corin Vasse is waiting at the bottom of the quay steps with a lantern, a coil of rope, and a folded paper in his breast pocket."],
+["corin","Inspection order. Signed by the Commander this morning. It says we may look. It doesn't say we may break anything."],
+["me","Then we'll look hard."],
+["nar","Pinned to Corin's sleeve is a scrap of paper in Hanne's tiny pencil. He hasn't noticed it. {N} reads it out loud."],
+["me","'Two hours, ten minutes. Not eleven. Don't be heroes. H.'"],
+["corin","She pinned that to me?"],
+["me","When?"],
+["corin","I have no idea. That's what worries me."],
+["nar","They walk down the steps onto the mud. Corin's boots are polished. In a minute they won't be, and he knows it, and he's walking like a man going to his own execution."],
+["corin","I went to Sim Daws's funeral last week. The brother didn't speak to anybody. He just stood at the back with his hands in his pockets."],
+["me","I couldn't go. I didn't know what I'd say."],
+["corin","Nobody said anything. That was the worst part. Everyone in that room knew why Sim was on page six, and nobody said it."],
+{"if":"c31_kept","then":[["think","I could have told Penhallow in September. I said 'it's a warm rock'. I wanted proof first. Now a man is dead and I'm walking out to get my proof."]],"else":[["think","I told Penhallow in September. He filed it. Then a man went over the wall on page six, and only after that did anybody kneel down and touch the stone."]]},
+{"title":"The foot of the Saltgate"},
+{"bg":"wall"},
+{"music":"tense"},
+["nar","They walk out along the mud to where the black mile meets the seabed. Nobody has seen this part of the wall dry in years. It's furred with weed and crusted with shells, and it's taller from down here than anybody ever says."],
+["nar","Straight below the joint, where the dead lights go in, there's a split at the very bottom of the stone. A seam. It glows a little, the way a stove door glows at the edges."],
+["nar","It's wide enough for one person, sideways. Warm air comes out of it, smelling of hot brass and the sea."],
+["corin","In my report I'll call that 'a fissure'."],
+["me","What will you call it now?"],
+["corin","A hole I don't want to go into. Lantern or light?"],
+["me","Both."],
+["nar","They aren't the first ones here. Things have been living in the seam, the way things live on any warm pipe in a cold city. Pale, glowing, many-legged things that never had to leave because the stone fed them. When the lantern comes in, they all come out at once."],
+{"music":"battle"},
+{"battle":{"id":"c35b1","name":"The Warm Crack","area":"seam","tier":20,"mission":"escape","ally":"corin","time":60,"waves":[[["wraith",18],["spider",12]],[["mage",8],["wraith",14]],[["knight",8],["drake",3]]],"tip":"Everything that's been living off the wall's heat is coming out at once. Hold on until the crack clears, then push inside."}},
+{"music":"tense"},
+["nar","The last of them dies jammed in the mouth of the seam, half in, half out, its legs still scraping at the stone. Corin puts his sword through the soft part and holds it there until the scraping stops. Then they climb over it."],
+{"bg":"seam"},
+["nar","Inside, the wall is not solid."],
+["nar","Six steps in, the stone opens into a long, low space, like the inside of a loaf. And running through it, set into the black rock like veins in the back of a hand, are pipes."],
+["nar","Brass pipes. Old and green, each one as thick as a wrist. Hundreds of them. They branch and branch again, into every block of the wall, up and along and out of sight in both directions."],
+["nar","Inside them, through the gaps where the green has eaten the brass, {N} can see light moving. Slowly. All one way. Deeper into the wall."],
+["think","The dead lights. The crawling ones on the rocks. The rope of them down the Low Canal. They didn't vanish into a crack. They came here. Into these."],
+["nar","One pipe is much bigger than the rest, as thick as Bran's leg, coming in from the land side through a hole cut in the rock. It has a joint every few steps, and each joint has a brass collar."],
+["nar","{N} rubs the green off one collar with his thumb. There it is, very small, stamped into the brass. A sail inside a circle."],
+["corin","You've seen that before."],
+["me","On the plates in the Hall. On the Index in the archive. On the lamp on the hill. It's on everything that takes."],
+["nar","Corin puts his palm on one of the small pipes, then pulls it back."],
+["corin","It's warm. And it's pulling. I can feel my own light leaning toward it, the way your coat leans toward a fire."],
+["me","Don't touch them. That's how it starts."],
+["nar","{N} follows the big pipe in, as far as the lantern reaches. Where it meets the wall's heart, it splits into a hundred small ones, and every block of black stone around that split is glowing very faintly from the inside, the way a hand glows if you hold it over a candle."],
+["think","It isn't storing the light. It's using it. The stone is warm because it's eating."],
+["think","And nobody makes a pipe by accident. Somebody measured this. Somebody cut the holes, and fitted the collars, and stamped them."],
+["think","And somebody looked after them. A lamp-man, on the Saltgate. Down here at low water, with a lantern, checking the collars. Maybe on this exact spot."],
+["nar","For a second {N} can almost see it. A tall man with cold hands, crouching in this warm dark, rubbing the green off a collar with his thumb. Then the lantern swings and it's just pipes again."],
+{"if":"c33_wait","then":[["think","I told myself I'd ask Mom when I had more than a card in my hands. Now I'm going to have a piece of the wall."]],"else":[["think","Mom said 'not yet'. I wonder if she ever came down here. I wonder if she knew what he was looking after."]]},
+["corin","Thirty-one minutes gone."],
+["me","I need something to show Quill. Something he can hold."],
+["nar","{N} grips the collar with the sail mark. It's loose with age. He works it back and forth, and on the third pull it comes away in his hand, heavy and warm."],
+["nar","The pipe behind it splits open."],
+["nar","Light hisses out of the crack like a burst boiler, all the dead light that was pressed inside, and it doesn't go back into the wall. It looks for the nearest warm thing. That's them."],
+["nar","It pulls together into shapes, dozens of them, crowding the low room between {N} and the way out."],
+["corin","The water's coming back in. I can hear it."],
+["me","Then we hold the way out until this stops spraying."],
+["corin","For my report. I said we could only look."],
+{"music":"battle"},
+{"battle":{"id":"c35b2","name":"Inside the Black Mile","area":"seam","tier":20,"mission":"hold","ally":"corin","time":70,"waves":[[["wraith",20],["bat",16]],[["mage",8],["wraith",16]],[["golem",4],["wraith",14]],[["knight",8],["mage",6]]],"tip":"Light is spraying out of the broken pipe and turning on you. Keep the way out of the wall open until it runs dry."}},
+{"music":"story"},
+["nar","The crack in the pipe runs dry. The last shape it made shrinks, and shakes, and goes out like a wet match. The rest are torn up on the floor, already fading into the stone, which drinks them as they go."],
+["nar","They come out of the seam with the sea round their knees, and the mud already gone under. Corin goes first so he can pull {N} up."],
+["nar","On the rocks above the waterline, they sit, soaked, breathing. {N} has the brass collar in both hands. It's still warm. It takes a long time to go cold."],
+["corin","The wall drinks light. Through pipes. Somebody built the pipes. That's three facts, and I have to write them down tonight."],
+["me","Not tonight."],
+["corin","My order says I report within the day."],
+["me","Report what? 'The wall is made of pipes.' They'll ask who built it. They'll ask where the light comes from before it reaches the canal. We don't know yet."],
+["corin","I arrested you once because I wrote a report too fast. I know exactly what it costs."],
+["me","Then you know why I'm asking."],
+{"choice":[{"t":"Let Corin report it tonight, as it is.","set":{"c35_report":1},"note":"Three facts on the Registry's desk by morning, even if they're only half the story.","steps":[["me","Write it. Just the three facts. No guessing."],["corin","I never guess. It's the only thing people like about me."],["nar","He takes out his notebook, which is wet, and starts writing anyway. He writes very small, so it fits on the dry part."]]},{"t":"Ask him for one day, to take the collar to Quill.","set":{"c35_wait":1},"note":"Get the whole story before the Registry gets a half one.","steps":[["me","Give me one day. The end of the line is in a Proctor's office. Quill can get it. Then you can write the whole thing."],["corin","One day."],["me","One day."],["corin","If the wall falls down tonight, I'll be very angry with you at the funeral."],["me","Whose funeral?"],["corin","Probably everybody's. That's why I'd be angry."]]}]},
+["nar","The tide comes in over the foot of the Saltgate. The seam goes under. In half an hour there's nothing to see but water and a mile of black stone, very slightly steaming."],
+{"gain":{"gold":760,"xp":3200}},
+["log","The Saltgate is full of pipes. Brass, hundreds of them, into every block. The dead light goes in and the stone eats it."],
+["log","Somebody built it to eat. The collars have the sail mark. I pulled one off. It's still warm."]
+]},
+{"id":"c36","act":6,"title":"Present","req":50,"blurb":"{N} brings Proctor Quill a piece of the sea wall, and Quill finally opens a drawer he was told never to open.",
+"steps":[
+{"title":"The Hall of Measurement. Seven in the morning."},
+{"bg":"hall"},
+{"music":"story"},
+{"L":"me","R":"quill"},
+{"if":"c35_wait","then":[["nar","{N} is on the Hall steps when Quill unlocks the doors. He hasn't slept. His boots still have mud from the seabed on them."],["quill","You look like a man who's been inside something he shouldn't. Come in before anyone sees you. Show me."]],"else":[["nar","Corin's report reached the Registry at one in the morning. By seven, three clerks have been to the Hall to ask Proctor Quill if he knows anything about 'pipes'. He told all three he knows a great deal about pipes, and gave each of them a short talk on drains until they left."],["quill","They'll be back at nine with someone more senior. So we have two hours. Show me."]]},
+["nar","{N} puts the brass collar on the Proctor's table, next to the plates. It's still faintly warm. The sail mark faces up."],
+["nar","Quill picks up his stamp and turns it over. On the handle, the same little sail. He puts the stamp down next to the collar, very carefully, like two things that shouldn't touch."],
+["me","It's from inside the Saltgate. There are hundreds of pipes in there, into every block. The dead lights go in, and the stone eats them. People built it to."],
+["me","A line comes back down from the hill. It has to end in the wall. But the last sheets of the plan are missing. Mrs Fenn says they're filed with a Proctor."],
+["quill","Sheets nine to fourteen."],
+["me","You know about them."],
+["quill","I've sat on top of them for thirty-one years."],
+["nar","He opens the bottom drawer of the Proctor's table. Inside is a long flat packet tied with red tape and sealed with a blob of red wax. The seal has the sail mark on it."],
+["quill","When they gave me this table, they gave me that packet. 'Not to be opened except on the Registrar's written order.' I've dusted round it every Tuesday since I was twenty-four."],
+["quill","If I break that seal, I'm not a Proctor tomorrow. It's the one rule of this table I've never broken."],
+["me","A man called Sim Daws died on the wall three weeks ago. He was a C. He didn't lie to you, so he went to the wall, and he went over it."],
+["me","I don't think the wall is what everyone thinks it is. And I think the answer is in your drawer. I'm asking you. I'm not going to take it."],
+["nar","Quill looks at the packet for a long time. Then he takes the little knife he uses for cutting tickets, and he cuts the tape."],
+["nar","The seal cracks like a knuckle."],
+{"music":"tense"},
+["nar","They lay the sheets out on the Hall floor, because no table is big enough. Nine Hall lines going up the hill. The tenth line coming back down, as far as the archive had it. Then Quill's sheets, nine to fourteen."],
+["nar","The line comes down from HILL STATION. Under the Registry. Under this floor, the Hall's own floor, through a box drawn in red and marked HALL HEAD. Then down Tide Street, under the Low Canal, and out to the coast."],
+["nar","Sheets twelve to fourteen are the Saltgate. The black mile, drawn from the side, very neatly. The pipes {N} saw are all there, every branch. At one end a word in old capitals: FEED. Along the top, a row of little marks that look like flames."],
+["nar","And it isn't drawn like a wall. It's drawn like the lamp on the Proctor's table. A reservoir, a wick, a glass. Turned on its side and made a mile long."],
+["nar","Quill gets down on his knees on the cold tiles, which {N} has never seen him do, and puts one finger on the drawing."],
+["quill","The wall was never stone. It's a lamp lying down."],
+["nar","Nobody says anything for a while. The Hall clock ticks."],
+["think","Every kid who ever put their hands on these plates. A thread each. Up the hill to the big lamp. Then down this line, into the wall. Every week, for two hundred years."],
+["think","Me, on Measuring Day. Pia, this spring, in Ashe's pocket. Mom, every time she was read for a laundry licence. Everybody."],
+["think","And Dad looked after the pipes. That was the job. He kept it fed."],
+["me","When I broke the lamp on the hill, I cut the line."],
+["quill","You cut its food. The living stopped going in. Only the dead were left, and the dead have been walking there on their own."],
+["nar","{N} looks at the red box on sheet ten. HALL HEAD. A gate on the line, under this floor, with a note beside it in a clerk's hand: opened weekly by the hill station."],
+["think","Opened by the hill. The hill doesn't open anything now. I broke it."],
+["think","So the gate shut. And everything coming down the line from the hill stopped right here, under the Hall, and backed up. That's where they came from. The cellar in the summer. The wells. The chimney. They weren't wandering. The road was shut, and they were looking for another one."],
+["me","Quill. How many readings are behind that gate?"],
+["nar","Quill does the sum in his head and goes grey."],
+["quill","Everybody the big lamp kept who died before you broke it. Two hundred years of them, nobody came back for. All jammed in one pipe."],
+["nar","Under their knees, very faintly, the floor tiles creak, like ice on a pond when somebody's walking out too far."],
+{"title":"Under the Hall"},
+{"bg":"seam"},
+{"music":"tense"},
+["nar","The cellar under the Hall has a trapdoor, and under the trapdoor is the line. A brass pipe as thick as a barrel, running through a tunnel of old brick, hot enough to dry the air."],
+["nar","The Hall Head is a round brass gate the size of a cart wheel, with a handle on each side. It's bulging. The rivets round its edge have started to pop, one by one, and every one that goes lets out a thin white whistle of light."],
+["quill","It's going to go anyway."],
+["me","Then it goes now, with nobody upstairs, instead of on Tuesday with a queue of kids upstairs. Go back up."],
+["quill","No. This is my Hall. I stamped half of them. I'm not going upstairs to listen through the floor."],
+["nar","{N} puts both hands on the handles. Hot enough to blister. He turns."],
+["nar","The gate doesn't open. It blows. It goes off its hinges and across the tunnel and through the brick wall, and what comes out after it isn't light. It's a crowd."],
+["nar","Two hundred years of the dead, jammed into one pipe, all pushing at once, so tight they've stopped being people. It stands up in the tunnel, grey and huge and pressed together, and it has a thousand faces in it, and none of them can hear the others."],
+{"music":"boss"},
+{"battle":{"id":"c36b1","name":"The Unclaimed","area":"seam","tier":20,"mission":"boss","protect":"quill","boss":"a5_crowd","waves":[[["wraith",14],["knight",6]]],"tip":"Two hundred years of jammed light has stood up in the tunnel. Break it open, and keep it off Quill."}},
+{"music":"story"},
+["nar","{N} drives a Lancet into the middle of it, where it's packed hardest, and holds it there, and pours."],
+["nar","The Unclaimed splits down the front like a sack slit with a knife. It tears wider, and wider. The faces in it pull apart from each other, and for one long second every one of them is shouting a different word at once, and then the shape has no middle to hold it up."],
+["nar","It falls apart. Not slowly. All at once, like a wall of water dropped from a height. The pieces burst against the brick and the floor and the ceiling, and the tunnel is full of white for a moment, too bright to see."],
+["nar","When {N} can see again, the brass line is ripped open from end to end, peeled back like a tin can. The Hall Head is in pieces. The thing is gone."],
+["nar","But the light isn't gone. Thousands of single lights, small as coins, pour up through the trapdoor, through the Hall, out of the doors, and down the steps."],
+{"bg":"hall"},
+{"music":"sad"},
+["nar","They go down Tide Street like a river, past people opening their shutters. They don't go into the pipes. The pipes are torn open behind them."],
+["nar","From the top of the Hall steps {N} watches them reach the coast. They go over the Saltgate, not into it. Out over the water, a long way, maybe a mile. And there, far out, they settle on the sea and go under, all in one place, like stones into a pond."],
+["nar","The sea closes over the last of them, and the morning is ordinary again."],
+["nar","Quill sits down on the top step of his Hall. His coat is scorched. His hands are shaking, and he doesn't hide them."],
+["quill","When I was new, I called their names off a list. They'd stand up and say 'Present.' Present, sir. Sixteen years old and so polite."],
+["quill","Hal Brennan. Measuring Day, my first year. He could make a spoon spin on a table without touching it. He was so proud of it. I stamped him Negligible."],
+["quill","Tess Ord, the same morning. Warm hands. She said her gran could warm a whole bed. I stamped her Negligible."],
+["quill","Bel Fairley. He cried before he even touched the plates. I told him it wouldn't hurt. It didn't. I stamped him Negligible."],
+["quill","I've never said them out loud. I can see all three of their faces. They're old now, or dead. And a piece of each of them went into that pipe because I told them to put their hands on my table."],
+["nar","{N} sits down next to him. He doesn't say it's not Quill's fault. They both know whose stamp it was."],
+["me","You just broke your one rule."],
+["quill","I did. It felt like putting down something heavy I'd forgotten I was carrying. I'll probably be sacked by lunchtime."],
+{"R":"calloway"},
+["nar","Calloway comes up Tide Street at a run. Calloway does not run. Her bun has come half down."],
+{"if":"c35_report","then":[["calloway","Lieutenant Vasse's report was on my desk at one. I came here to tell you both that you're in very serious trouble. Then the Commander's runner caught me on the corner."]],"else":[["calloway","I came here because the Commander's runner caught me on the corner. Proctor, why is your Hall door hanging off, and why are you sitting on the step?"]]},
+["calloway","The Saltgate. The oldest mile. It went grey twenty minutes ago."],
+["me","Grey?"],
+["calloway","Grey. Like the rest of the wall. The Commander says it's cold to the touch. He says in thirty years it has never once been cold."],
+["nar","{N} looks down Tide Street, toward the sea, and the black mile that isn't black anymore."],
+["think","I cut its food. I did it in spring and I finished it this morning. And nobody, not one person in this city, ever asked the wall what it was eating."],
+{"gain":{"gold":1200,"xp":4000}},
+["log","The wall is a lamp lying down. It was fed on all of us, through the plates, for two hundred years."],
+["log","The Hall Head broke. The last of the dead went out over the wall to sea. Quill said three names. The Saltgate is grey and cold."]
+]}
+],
+"jobs":[{"id":"j_a5_brazier","tip":"Keep Wex's four fire pits burning while the sea throws monsters at them!","name":"Brazier Watch","giver":"wex","req":47,"area":"wall","tier":18,"mission":"survive","waves":[[["wraith",16],["bat",14]],[["knight",6],["wraith",12]],[["drake",3],["wraith",12]]],"boss":null,"time":60,"reward":{"gold":520,"xp":1500},"intro":[["wex","Four fire pits. One of me. Something keeps climbing the wall at three a.m. I'll pay you in real coins. Don't look at me like that."]]},{"id":"j_a5_drawers","tip":"Clear the archive so Mrs Fenn can get back to reading names.","name":"Nine Thousand Drawers","giver":"a1_clerk","req":48,"area":"archive","tier":19,"mission":"clear","waves":[[["wraith",16],["spider",12]],[["mage",6],["wraith",14]],[["knight",6],["spider",12]]],"boss":null,"time":0,"reward":{"gold":560,"xp":1650},"intro":[["a1_clerk","Some of them are getting impatient, love. Clear me a shelf and I'll do the rest. Biscuit?"]]},{"id":"j_a5_wells","tip":"Another old well under the Row is filling up. Empty it before it turns into a monster!","name":"The Other Wells","giver":"hanne","req":49,"area":"sewer","tier":19,"mission":"boss","waves":[[["wraith",12],["bat",10]]],"boss":"a5_choir","time":0,"reward":{"gold":640,"xp":1900},"intro":[["hanne","There are seven old wells under the Row. You did one. My notebook says six more. My notebook is never wrong. It's often rude."]]}],
+"pits":[]
+});})();

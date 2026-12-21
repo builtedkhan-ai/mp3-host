@@ -1,4260 +1,658 @@
 /* MEASURED - Part Two, act XX: Kell, chapters 126-133. */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
- "id": "a19",
- "cast": {},
- "bosses": {
-  "a20_icewyrm": {
-   "name": "The White Worm",
-   "title": "Under the snow, it hears you walk",
-   "draw": "drake",
-   "bid": "a20_icewyrm",
-   "hp": 111000,
-   "dmg": 308,
-   "spd": 122,
-   "r": 58,
-   "s": 4.0,
-   "col": "#d8e6ee",
-   "bul": "#bfe9ff",
-   "pat": [
-    "chase",
-    "slam",
-    "summon:frostthing",
-    "lunge",
-    "teleport",
-    "ring",
-    "rain"
-   ]
-  },
-  "a20_postguard": {
-   "name": "The Post Guardian",
-   "title": "Made of the stone it guards",
-   "draw": "golem",
-   "bid": "a20_postguard",
-   "hp": 86062,
-   "dmg": 310,
-   "spd": 72,
-   "r": 60,
-   "s": 4.2,
-   "col": "#eeeee8",
-   "bul": "#fff8e6",
-   "pat": [
-    "slam",
-    "beam",
-    "ring",
-    "summon:keeper",
-    "lunge",
-    "spiral",
-    "fan"
-   ]
-  },
-  "a20_brannoch": {
-   "lives": true,
-   "name": "Elder Brannoch",
-   "title": "The hunters' trial. Seventy-three, and huge.",
-   "draw": "person",
-   "hp": 68620,
-   "dmg": 318,
-   "spd": 150,
-   "r": 24,
-   "s": 1.5,
-   "col": "#5c4130",
-   "bul": "#f2f2ee",
-   "pat": [
-    "lunge",
-    "slam",
-    "fan",
-    "chase",
-    "ring",
-    "lunge",
-    "rain"
-   ],
-   "cast": "p2_brannoch"
-  },
-  "a20_mercer": {
-   "lives": true,
-   "name": "Mercer",
-   "title": "In the white, he is already waiting.",
-   "draw": "person",
-   "hp": 61200,
-   "dmg": 323,
-   "spd": 182,
-   "r": 22,
-   "s": 1.4,
-   "col": "#dcdfe3",
-   "bul": "#ffffff",
-   "pat": [
-    "teleport",
-    "lunge",
-    "fan",
-    "chase",
-    "beam",
-    "ring",
-    "teleport",
-    "spiral"
-   ],
-   "cast": "p2_mercer"
-  }
- },
- "chapters": [
-  {
-   "id": "c126",
-   "act": 20,
-   "title": "Ulla's Dogs",
-   "req": 100,
-   "blurb": "Six dogs, one sled, and a girl who doesn't laugh. Something under the snow has been eating the dogs.",
-   "steps": [
-    {
-     "title": "Ulla's Dogs"
-    },
-    {
-     "bg": "kell"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "In Kell, nobody has moved for a long time."
-    ],
-    [
-     "nar",
-     "Low black houses of old ship timber, turf roofs under a foot of snow. A street of packed ice. And all along it, people standing still."
-    ],
-    [
-     "nar",
-     "A man with a bucket, halfway to his door. The water in it is solid. Two kids in a snowball fight, one throwing, one ducking. The snowball is still in the thrower's hand. Frost on their eyelashes. They didn't have time to be scared."
-    ],
-    [
-     "think",
-     "They aren't dead. Lio says they aren't dead. They just aren't anything else, either."
-    ],
-    [
-     "nar",
-     "Dad is going from house to house with a box of little clay fish-oil lamps. He fills one, lights it, and sets it down next to whoever is standing there. On the step. By the bucket man's boots. His cane slips on the ice every third step."
-    ],
-    [
-     "me",
-     "Dad. They can't see them."
-    ],
-    [
-     "a8_aran",
-     "You don't know that."
-    ],
-    [
-     "me",
-     "They're frozen."
-    ],
-    [
-     "a8_aran",
-     "So were you, for a while. After your sister. You couldn't see much either. Your mother kept the lamp on anyway."
-    ],
-    [
-     "nar",
-     "{N} doesn't answer that. He hasn't answered much, since the night on Canal Street. Words come up and stop somewhere around his throat, like the water in the bucket."
-    ],
-    [
-     "nar",
-     "Dad holds out a lamp. Not asking. Just holding it out, the way he holds out everything."
-    ],
-    [
-     "a8_aran",
-     "Here. Hold this while I do the next one. You don't have to talk. Just hold it."
-    ],
-    [
-     "nar",
-     "So {N} holds it. They go down the whole street like that. Forty little flames by the end, in the blue morning, beside forty people who don't know they're there. It doesn't do anything. It's the first thing in weeks that doesn't feel stupid."
-    ],
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "At the end of the street is a long hall with a carved door. On its step stands an old man with a white beard to his belt and a bear-fur cloak, one finger pointing out to sea, mouth open. He was shouting at something when it got him."
-    ],
-    [
-     "nar",
-     "Ulla is sitting by his boots, her back against his frozen legs. Twelve. Fur hood, a spear across her knees with a tip of black glass. She's telling the old man about her morning."
-    ],
-    [
-     "p2_ulla",
-     "...and Biscuit ate a whole fish, head and all, and then she was sick on Mags. Mags didn't even get up. That's how tired Mags is."
-    ],
-    [
-     "nar",
-     "She sees {N} watching. She stops. Her face goes flat, like a door shutting."
-    ],
-    [
-     "p2_ulla",
-     "What."
-    ],
-    [
-     "me",
-     "Nothing. Sorry. Who is he?"
-    ],
-    [
-     "p2_ulla",
-     "Mine. Don't light a lamp by him. He hates fuss."
-    ],
-    [
-     "nar",
-     "She whistles through two fingers, so loud {N} feels it in his teeth. Six big patchy dogs come round the hall at a run, dragging a long low sled. The one at the front has one ear up, one ear down, and a face like she's planning a crime."
-    ],
-    [
-     "p2_ulla",
-     "That's Biscuit. She's the lead. Don't feed her. She'll love you and then she'll never stop."
-    ],
-    [
-     "me",
-     "What do you want?"
-    ],
-    [
-     "p2_ulla",
-     "Meat. The dogs need meat. You're coming."
-    ],
-    [
-     "me",
-     "Why me?"
-    ],
-    [
-     "p2_ulla",
-     "Because you're warm. Dogs like warm. And you're the only one off your ship that isn't old."
-    ],
-    [
-     "nar",
-     "Teo, coming up the street behind {N} with an armful of firewood, stops."
-    ],
-    [
-     "teo",
-     "I'm not old."
-    ],
-    [
-     "p2_ulla",
-     "You're a tree. Trees are old. Everybody knows that."
-    ],
-    [
-     "nar",
-     "Teo thinks about this for a long moment. Then he nods slowly, like she's made a fair point, and walks off with the firewood."
-    ],
-    [
-     "p2_ulla",
-     "Something under the snow ate three of my dogs this month. The hunters called it the white worm, when there were hunters. It got bigger when the post started drinking."
-    ],
-    [
-     "p2_ulla",
-     "I'm going to kill it. You're going to help. Get on."
-    ],
-    {
-     "bg": "iceline"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "A Kell sled isn't built for sitting on. It's built for meat. {N} lies on it on his front, holding two leather loops, while Ulla runs behind shouting at the dogs in words that sound like coughing."
-    ],
-    [
-     "p2_ulla",
-     "Hup! HUP. Biscuit, LEFT. Fire-boy, lean!"
-    ],
-    [
-     "me",
-     "Which way?"
-    ],
-    [
-     "p2_ulla",
-     "LEFT."
-    ],
-    [
-     "nar",
-     "{N} leans right. The sled goes up on one runner and throws him head first into a drift, up to the waist."
-    ],
-    [
-     "nar",
-     "Then something big and warm and very pleased with itself sits down on him. Biscuit. She has come all the way back down the line, dragging the other five, just to sit on his back."
-    ],
-    [
-     "nar",
-     "From above him comes a sound nobody has made in Kell for a long time. High and wild, like a gull. Ulla is laughing, bent double on the ice. {N} gets his head out, snow up his nose. She laughs harder."
-    ],
-    [
-     "p2_ulla",
-     "Your... your FACE. You look like a seal that's been told bad news."
-    ],
-    [
-     "nar",
-     "Then she stops. All at once, like she's been caught stealing. She looks back across the ice toward the town, and the long hall, and the old man on the step."
-    ],
-    [
-     "p2_ulla",
-     "Don't tell anyone."
-    ],
-    [
-     "me",
-     "Who would I tell? Everyone here's frozen."
-    ],
-    [
-     "p2_ulla",
-     "...That's not funny."
-    ],
-    [
-     "nar",
-     "A pause. Biscuit yawns on {N}'s back."
-    ],
-    [
-     "p2_ulla",
-     "It's a bit funny."
-    ],
-    [
-     "nar",
-     "Something moves in {N}'s chest. Not a laugh. The place where a laugh would go. He hasn't felt it since the water came up the Row."
-    ],
-    [
-     "think",
-     "Pia would have laughed till she fell over. She'd have drawn it. Me, upside down. Biscuit on top, with a crown."
-    ],
-    [
-     "nar",
-     "Then Biscuit gets off him, fast, every hair standing up. Over the blue ridge come small white things on too many legs. Frost-things. Behind them, ice wolves, thin as rakes, and starving."
-    ],
-    [
-     "p2_ulla",
-     "Fire-pots. Quick."
-    ],
-    [
-     "nar",
-     "Ulla smacks three clay pots down into the snow in a wide ring and knocks the lids off. Coals and fish oil. They catch with a soft whump."
-    ],
-    [
-     "p2_ulla",
-     "Kell hunters always carry fire. Stay near it. Out there, the cold gets in your legs first. Then it gets in everything."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c126b1",
-      "name": "Wolves on the Ice",
-      "area": "iceline",
-      "tier": 63,
-      "mission": "survive",
-      "style": "cold",
-      "braziers": 3,
-      "chill": 4,
-      "time": 60,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "frostthing",
-         16
-        ],
-        [
-         "frostthing",
-         6
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         10
-        ],
-        [
-         "frostthing",
-         14
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         20
-        ],
-        [
-         "frostthing",
-         8
-        ]
-       ]
-      ],
-      "tip": "Hunger came over the ridge. Stay close to the fire-pots: the cold slows you, then hurts. Keep Ulla's sled in one piece."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "When it's over, the snow inside the ring is pink and trampled flat."
-    ],
-    [
-     "nar",
-     "The frost-things broke like dropped plates, legs still kicking on the ice after. The wolves didn't stop coming until they couldn't. The last one went for Ulla's throat, and she put the glass spear through its open mouth and out the back of its neck, and held it there, teeth gritted, till it stopped."
-    ],
-    [
-     "nar",
-     "She pulls the spear out. Her hands are shaking. She stamps on the snow so he won't see."
-    ],
-    [
-     "nar",
-     "She bends to strap a body onto the sled. That's when {N} sees her fingertips, bare where she pulled her mitts off. White at the ends. Grey, nearly. Like candle wax."
-    ],
-    [
-     "nar",
-     "{N} grabs her hands. He doesn't decide to. He just has them, pressed hard between his own, pushing a spark in, his heart going like a drum."
-    ],
-    [
-     "p2_ulla",
-     "Hey. HEY. What are you doing?"
-    ],
-    [
-     "me",
-     "Your fingers. They're grey. Your fingers are going grey."
-    ],
-    [
-     "p2_ulla",
-     "It's cold. That's what cold does. You put them in your armpits. Everyone knows that."
-    ],
-    [
-     "nar",
-     "He lets go. Her fingers are pink again, steaming a little in the air. She looks at him like a hunter reading tracks."
-    ],
-    [
-     "p2_ulla",
-     "Who went grey?"
-    ],
-    [
-     "nar",
-     "{N} doesn't answer. Ulla doesn't ask again. She puts her mitts back on and goes back to the wolves."
-    ],
-    [
-     "nar",
-     "Then the ice under the sled moves."
-    ],
-    [
-     "nar",
-     "The whole floe humps up like a back stretching. Biscuit throws herself against the traces and drags the team ten feet sideways, just as the ice where they stood bursts up in a fountain of snow."
-    ],
-    [
-     "nar",
-     "The white worm comes up out of the hole, thick as a house is wide. No eyes. Its mouth is a ring, and inside it more rings, all full of teeth, all turning. Caught on one tooth hangs a small leather dog collar with a bit of blue thread."
-    ],
-    [
-     "p2_ulla",
-     "...That's Nettle's."
-    ],
-    [
-     "nar",
-     "Ulla picks up her spear. Her face has gone very calm and very old."
-    ],
-    [
-     "p2_ulla",
-     "I'm going in. Don't stop me."
-    ],
-    {
-     "choice": [
-      {
-       "t": "\"Then we go in together. It's your hunt.\"",
-       "note": "On the ice, you told Ulla the white worm was her hunt and you'd fight beside her. She nodded once, like a hunter.",
-       "set": {
-        "p2_ulla_hunt": 1
-       },
-       "steps": [
-        [
-         "me",
-         "I won't stop you. It's your hunt. I'll just be next to you. Annoyingly close."
-        ],
-        [
-         "p2_ulla",
-         "...Fine. Stay on my left. Don't do anything stupid."
-        ]
-       ]
-      },
-      {
-       "t": "\"Take the dogs back to the fire. I've got it.\"",
-       "note": "On the ice, you told Ulla to keep the dogs safe while you fought the white worm alone. She hated it. She did it anyway.",
-       "set": {
-        "p2_ulla_dogs": 1
-       },
-       "steps": [
-        [
-         "me",
-         "Take the dogs back to the fire-pots. If it gets the team, you've got no sled, and no way home, and nobody to sit on me."
-        ],
-        [
-         "p2_ulla",
-         "It ate MY dogs."
-        ],
-        [
-         "me",
-         "And I'm going to make it sorry. Please. Hold the dogs."
-        ],
-        [
-         "nar",
-         "Ulla stares at him, hard. Then she grabs Biscuit's harness and hauls the team back to the fire, swearing at every step."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "music": "boss"
-    },
-    {
-     "if": "p2_ulla_hunt",
-     "then": [
-      {
-       "battle": {
-        "id": "c126b2",
-        "name": "The White Worm",
-        "area": "iceline",
-        "tier": 63,
-        "mission": "boss",
-        "style": "cold",
-        "braziers": 3,
-        "chill": 4,
-        "boss": "a20_icewyrm",
-        "ally": "p2_ulla",
-        "waves": [
-         [
-          [
-           "frostthing",
-           14
-          ],
-          [
-           "frostthing",
-           6
-          ]
-         ]
-        ],
-        "tip": "Boss! The white worm moves under the ice. When the snow humps up, get away from it. Keep near the fire."
-       }
-      }
-     ],
-     "else": [
-      {
-       "battle": {
-        "id": "c126b3",
-        "name": "The White Worm",
-        "area": "iceline",
-        "tier": 63,
-        "mission": "boss",
-        "style": "cold",
-        "braziers": 3,
-        "chill": 4,
-        "boss": "a20_icewyrm",
-        "waves": [
-         [
-          [
-           "frostthing",
-           14
-          ],
-          [
-           "frostthing",
-           6
-          ]
-         ]
-        ],
-        "tip": "Boss! The white worm moves under the ice. When the snow humps up, get away from it. Keep near the fire."
-       }
-      }
-     ]
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "At the end, the worm comes up one last time, straight under {N}, mouth wide, all its rings turning."
-    ],
-    [
-     "nar",
-     "He doesn't jump away. He drops into it. Down past the first ring of teeth, a hand on each side of its throat, and he lets everything go."
-    ],
-    [
-     "nar",
-     "The worm lights up from inside like a paper lantern, tail to mouth. Then it splits, all down its length, with a sound like a lake breaking in spring. Two long grey halves slide back into the black water under the ice, steaming. {N} climbs out of the hole on his elbows, soaked, with three dog collars in his fist."
-    ],
-    [
-     "nar",
-     "He holds them out. Ulla takes them. She doesn't say thank you. She threads them onto the strap of her spear, one, two, three, and pulls the knot tight with her teeth."
-    ],
-    [
-     "p2_ulla",
-     "Pip. Rook. Nettle."
-    ],
-    [
-     "nar",
-     "She says the names like she's counting them home."
-    ],
-    {
-     "gain": {
-      "gold": 3040,
-      "xp": 11120
-     }
-    },
-    [
-     "log",
-     "Kell. A whole town stopped between one step and the next. Dad lit a lamp by every one of them. I held it. It was the only thing I've done in weeks that made sense."
-    ],
-    [
-     "log",
-     "Ulla's dogs. I fell off the sled and she laughed, and then she was angry that she laughed. The white worm went in two halves under the ice. She took her dogs' collars back."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "They head home with the sun going down red and a sled full of wolf. Halfway back, under the hill, Biscuit stops dead."
-    ],
-    [
-     "nar",
-     "There are two lines in the snow, long and straight, like something heavy dragged on a rope. Boot prints beside them. Many. Neat. In step."
-    ],
-    [
-     "nar",
-     "And every few yards, in the drag-line, a deep curved scrape. The shape of a hook."
-    ],
-    [
-     "p2_ulla",
-     "That's the post road. Up to the white stone. Nobody walks the post road."
-    ],
-    [
-     "me",
-     "The outpost is finished. There's nobody left out there."
-    ],
-    [
-     "nar",
-     "Ulla crouches down. She touches one of the prints with a bare finger, then sniffs it, like the dogs do."
-    ],
-    [
-     "p2_ulla",
-     "These are fresh. This morning. And they came from the sea, not the outpost."
-    ],
-    [
-     "p2_ulla",
-     "Kell hunters don't drag hooks."
-    ]
-   ]
-  },
-  {
-   "id": "c127",
-   "act": 20,
-   "title": "The Tithe-Post",
-   "req": 100,
-   "blurb": "A white stone on the hill, older than Kell. It hums. It's full.",
-   "steps": [
-    {
-     "title": "The Tithe-Post"
-    },
-    {
-     "bg": "kell"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a9_orrel"
-    },
-    [
-     "nar",
-     "The crew has taken over the dog house. It's the only building in Kell with nobody frozen in it, and it's warm, because twenty dogs sleep in a heap at one end. It smells exactly how you'd think."
-    ],
-    [
-     "nar",
-     "Orrel sits closest to the fire, on an upturned bucket, sewing a sail. She has been sewing it since the ice line. It is meant to be a storm sail. It looks like a map of somewhere nobody would want to go."
-    ],
-    [
-     "nar",
-     "{N} tells them about the tracks. Hooks, dragged. Boots, in step. Up the post road."
-    ],
-    [
-     "a9_orrel",
-     "Then they've gone to read it."
-    ],
-    [
-     "me",
-     "Read what?"
-    ],
-    [
-     "a9_orrel",
-     "The post. Boy, every tithe shore has one. A white stone on a hill, where everyone can see it. Every winter it takes its share. A pinch from every house. Then it sends it down."
-    ],
-    [
-     "me",
-     "Down where?"
-    ],
-    [
-     "a9_orrel",
-     "Down to the Root. Back into the dark, where it can't grow anything. That's what pruning is. Not hooks. Hooks are for people who argue."
-    ],
-    [
-     "nar",
-     "Lio has the big hall door's carvings copied out on a long strip of sailcloth. He unrolls it across the floor, between the dogs. Rows and rows of tiny marks. Little houses. A tall stone on a hill. Lines going from every house up to the stone, and one thick line going from the stone down into the sea."
-    ],
-    [
-     "a8_lio",
-     "It's a bill. Three hundred winters of it. Every year, every house, one mark each. They carved their own tithe on their own front door, so nobody could say they hadn't paid."
-    ],
-    [
-     "a8_lio",
-     "The last row is different. Every house, every mark, all at once. Then nothing."
-    ],
-    [
-     "hanne",
-     "This year. It took everything this year."
-    ],
-    [
-     "nar",
-     "Hanne has her feet in a bucket of warm water and her notebook on her knees. She looks up at {N} and doesn't say the next part. Nobody does. They all know it. Lio found it in the Assessors' own lamp-code, on the way south. The north stopped paying. So the south pays double."
-    ],
-    [
-     "think",
-     "The north stopped paying because of me. Because I gave it all back."
-    ],
-    [
-     "think",
-     "So this street is mine too. The bucket man. The snowball kids. Mine."
-    ],
-    [
-     "nar",
-     "Dad is in the corner, oiling his cane. He hasn't said a word since the tracks came up. Now he stands."
-    ],
-    [
-     "a8_aran",
-     "I'm coming up the hill."
-    ],
-    [
-     "me",
-     "No. Your leg. It's a mountain, Dad, and it's dark, and there are hooks."
-    ],
-    [
-     "a8_aran",
-     "I've climbed worse with this leg. Two thousand steps of worse. Somebody has to carry a lamp. I'm the lamp-man."
-    ],
-    [
-     "nar",
-     "He says it like it settles everything. Annoyingly, it does."
-    ],
-    {
-     "bg": "tithepost"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "The post road goes up the hill in long zigzags, marked every hundred steps by a short pole with a rag on it. Ulla goes first with Biscuit. {N} goes second. Dad comes a long way behind, slow, with the lamp, and won't be helped."
-    ],
-    [
-     "nar",
-     "At the top, the snow stops."
-    ],
-    [
-     "nar",
-     "Not the falling snow. The snow on the ground. There's a ring of bare ice up here, wide as the Hall floor, glassy and smooth, like the snow has melted and frozen again a thousand times. In the middle of the ring stands the post."
-    ],
-    [
-     "nar",
-     "It's a pillar of white stone, three times as tall as a man. No joins. No carving. Smooth as a tooth. At about chest height there's a hollow in the side, shaped for a hand. And it hums. You don't hear it. You feel it in your back teeth, low and full, like a pot about to boil."
-    ],
-    [
-     "think",
-     "It's full. That's what that is. It's full of them. Three hundred people's worth of light, in one stone."
-    ],
-    [
-     "nar",
-     "Around the post, a dozen grey hoods. Two Keepers in white stand with their palms flat on the stone, eyes milky, not moving. A Pruner captain is reading something off the pillar with his face close to it, like a man checking a meter, writing in a little grey book."
-    ],
-    [
-     "nar",
-     "A tall iron basket of coals burns at each point of the ring. Somebody's been here a while. Somebody plans to be here longer."
-    ],
-    [
-     "nar",
-     "The captain looks up. He sees {N}. He doesn't look surprised. He looks like a man ticking a box."
-    ],
-    [
-     "p2_pruner",
-     "The breach. Good. That saves a trip."
-    ],
-    [
-     "p2_ulla",
-     "That stone has my grandad in it."
-    ],
-    [
-     "p2_pruner",
-     "It has everyone in it, child. That's how stones work. Hooks."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c127b1",
-      "name": "The Post Road",
-      "area": "tithepost",
-      "tier": 64,
-      "mission": "clear",
-      "style": "cold",
-      "braziers": 4,
-      "chill": 4,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "pruner",
-         16
-        ],
-        [
-         "frostthing",
-         8
-        ]
-       ],
-       [
-        [
-         "pruner",
-         14
-        ],
-        [
-         "keeper",
-         4
-        ],
-        [
-         "frostthing",
-         6
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         8
-        ],
-        [
-         "pruner",
-         14
-        ]
-       ]
-      ],
-      "tip": "Grey hoods at the white stone. Stay near the coal baskets; out on the bare ice the cold gets in fast."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The captain is the last. He tries to hook {N} into the post, the way you'd throw a fish against a rock. {N} goes with the rope, the way Orrel taught him, and puts the captain into the stone instead."
-    ],
-    [
-     "nar",
-     "The captain hits the pillar face first. He sticks there. For one second the post hums louder, and the grey hood just goes. Not burned. Not broken. Drained. His skin goes grey and dry and he falls apart against the white stone like old paper, and the wind takes him off the hill in flakes."
-    ],
-    [
-     "nar",
-     "The two Keepers never took their hands off the stone. They're still there when the fight's done. Still holding. Their fingers have gone grey to the knuckle. Then to the wrist. Then they're dust, two little heaps, with their white robes lying empty on top."
-    ],
-    [
-     "p2_ulla",
-     "...It ate its own."
-    ],
-    [
-     "me",
-     "It eats anything. It doesn't care whose."
-    ],
-    [
-     "nar",
-     "Then the ring of ice cracks."
-    ],
-    [
-     "nar",
-     "Not around the post. Under it. The bare ice breaks in a circle, and something lifts out of the ground beneath the pillar, shedding ice like a dog shedding water."
-    ],
-    [
-     "nar",
-     "It's made of the same white stone. Legs like columns. A body like a pillar laid sideways. A head with no face, just a smooth curve, and in the middle of its chest the same hollow, shaped for a hand. It holds a slab of stone like a shield, and another like a sword."
-    ],
-    [
-     "nar",
-     "It's a knight. A knight made of post. And it turns its smooth head, slowly, toward {N}, and the hollow in its chest starts to glow."
-    ],
-    [
-     "p2_ulla",
-     "Is that one of yours?"
-    ],
-    [
-     "me",
-     "I don't have ones. I've got me, and a lamp-man with a bad leg."
-    ],
-    {
-     "music": "boss"
-    },
-    {
-     "battle": {
-      "id": "c127b2",
-      "name": "The Post Guardian",
-      "area": "tithepost",
-      "tier": 64,
-      "mission": "boss",
-      "style": "cold",
-      "braziers": 4,
-      "chill": 4,
-      "boss": "a20_postguard",
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "frostthing",
-         14
-        ],
-        [
-         "pruner",
-         6
-        ]
-       ]
-      ],
-      "tip": "Boss! The post's guardian is stone all the way through. Keep warm by the coal baskets and hit it where the hand-hollow glows."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "It falls the way a tower falls. First the legs, cracked across by {N}'s sparks, one, then the other. Then the whole white body comes down on the ice and the ice gives way under it."
-    ],
-    [
-     "nar",
-     "{N} doesn't let it get up. He puts both hands into the glowing hollow in its chest and opens. Everything it was holding goes out through him, wild and bright, into the night sky. The guardian goes dark. Cracks run all over it like a dropped plate. Then it shatters, in one long breaking sound, into a thousand white pieces that slide away down the hill."
-    ],
-    [
-     "nar",
-     "Its head rolls the furthest. All the way down the post road, bouncing, and stops against the first house in Kell, by the bucket man's boots, and lies there."
-    ],
-    [
-     "nar",
-     "The pillar is still standing. Still humming. Still full."
-    ],
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "Dad comes up over the edge of the ring a long time later, breathing hard, the lamp held high. He stops at the edge of the bare ice."
-    ],
-    [
-     "nar",
-     "He doesn't look at the broken guardian. He doesn't look at the dead. He looks at the post. At the hollow in its side, at chest height, shaped for a hand. He looks at it for so long that the lamp in his fist starts to tip, and drip, and he doesn't notice."
-    ],
-    [
-     "nar",
-     "{N} walks to the post. The hum gets into his teeth. He can feel them all in there. Hundreds. Cold and close. A man with a bucket. Two kids mid-throw. An old man shouting."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Put your hand in the hollow.",
-       "note": "At the Tithe-Post you put your hand in the hollow. It knew you. It tasted of the spark you grabbed as a baby.",
-       "set": {
-        "p2_post_touched": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} puts his hand in the hollow. It fits. It fits exactly, like it was made for his hand."
-        ],
-        [
-         "nar",
-         "The post goes quiet. The hum stops dead, like something holding its breath. Then a feeling comes up his arm. Not cold. Familiar. Sharp and sweet, like the smell of a match just after it goes out."
-        ],
-        [
-         "think",
-         "I know this. I've tasted this before. A long, long time ago."
-        ],
-        [
-         "think",
-         "I was very small. And it was in my hand. And I laughed."
-        ],
-        [
-         "nar",
-         "He pulls his hand out. His palm is shaking. Behind him, Dad has made a sound. Small. Like someone stepping on a stair that isn't there."
-        ]
-       ]
-      },
-      {
-       "t": "Wait. Look at Dad first.",
-       "note": "At the Tithe-Post you stopped and looked at Dad. He told you not to touch it. Too fast.",
-       "set": {
-        "p2_post_dad": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} lifts his hand toward the hollow. Then he stops, and looks back at Dad."
-        ],
-        [
-         "a8_aran",
-         "Don't."
-        ],
-        [
-         "nar",
-         "It comes out too fast. Too loud. Dad hears it too. He closes his mouth."
-        ],
-        [
-         "me",
-         "Why not?"
-        ],
-        [
-         "a8_aran",
-         "...Because it's not yours to touch. Because you don't know what it'll do. Because I said."
-        ],
-        [
-         "think",
-         "Three answers again. He only does three when it's true and he doesn't want it to be."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "gain": {
-      "gold": 3080,
-      "xp": 11240
-     }
-    },
-    [
-     "log",
-     "The Tithe-Post. A white stone on the hill. It took a pinch from every house in Kell for three hundred winters. This winter it took everything. Because the north stopped paying. Because of me."
-    ],
-    [
-     "log",
-     "The grey hoods were reading it like a meter. Their captain went into it and it drank him to paper. Its guardian was a knight made of post. I broke it into a thousand pieces. The post's still full."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "Dad sets the lamp down on the ice. Very carefully. Like it might break. Then he walks across the bare ring, slowly, cane clicking, and stops in front of the post."
-    ],
-    [
-     "nar",
-     "He doesn't touch it. He puts his hand up, flat, an inch from the white stone, and holds it there. His hand is shaking. In the lamp light, his face has gone the colour of the snow."
-    ],
-    [
-     "me",
-     "Dad?"
-    ],
-    [
-     "a8_aran",
-     "I've seen one of these."
-    ],
-    [
-     "a8_aran",
-     "In the Saltgate wall. Fourteen years ago."
-    ]
-   ]
-  },
-  {
-   "id": "c128",
-   "act": 20,
-   "title": "Warm Hands",
-   "req": 100,
-   "blurb": "A town full of people who aren't dead yet. A stone full of their light. {N} has two hands and one night.",
-   "steps": [
-    {
-     "title": "Warm Hands"
-    },
-    {
-     "bg": "tithepost"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "Neither of them moves for a while. The post hums. The coal baskets tick as they cool."
-    ],
-    [
-     "me",
-     "Fourteen years ago. In our wall. Dad, that's when you rowed out. The night you didn't come back."
-    ],
-    [
-     "nar",
-     "Dad takes his hand away from the white stone. He puts it in his coat pocket, slowly, like he's putting away something he isn't allowed to keep."
-    ],
-    [
-     "me",
-     "Tell me."
-    ],
-    [
-     "a8_aran",
-     "Not tonight."
-    ],
-    [
-     "me",
-     "You keep saying that."
-    ],
-    [
-     "a8_aran",
-     "I know. Look down there."
-    ],
-    [
-     "nar",
-     "He nods down the hill. Kell, small and black in the snow. And all along its one street, forty little lamps, still burning. The ones they lit this morning."
-    ],
-    [
-     "a8_aran",
-     "They've waited a long time. I can wait a bit longer to be ashamed. Come on. Help an old man down a hill."
-    ],
-    {
-     "bg": "kell"
-    },
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "nar",
-     "They hear it before they see it. A sound like mice in a wall. Hundreds of mice."
-    ],
-    [
-     "nar",
-     "The frost-things have come in off the ice. Drawn by the lamps, maybe. Or by the hum from the hill going wrong. They're all over the street. On the doorsteps. On the frozen people. Clinging to their coats, their hair, their faces. Gnawing."
-    ],
-    [
-     "nar",
-     "Teo is in the middle of the street with a fence post in each hand, swinging, with frost-things hanging off his arms like burrs. His face is the angriest {N} has ever seen it."
-    ],
-    [
-     "teo",
-     "They're EATING them. They're eating the stopped people. Not allowed. Counted. NOT ALLOWED."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c128b1",
-      "name": "Gnawers",
-      "area": "kell",
-      "tier": 64,
-      "mission": "clear",
-      "style": "cold",
-      "braziers": 4,
-      "chill": 4,
-      "ally": "teo",
-      "waves": [
-       [
-        [
-         "frostthing",
-         22
-        ],
-        [
-         "frostthing",
-         4
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         24
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         18
-        ],
-        [
-         "frostthing",
-         8
-        ]
-       ]
-      ],
-      "tip": "Frost-things are gnawing at the frozen. Clear the street. Warm up at the fires in the street when the cold creeps in."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "It takes a long time. They have to be picked off people one by one, carefully, like burrs off a dog. {N} pinches them off with a hand full of spark and crushes them, and they crack in his fist like ice in a glass, and the bits drip through his fingers."
-    ],
-    [
-     "nar",
-     "The bucket man has a torn ear, and frost-bites on his cheek. A woman's sleeve is shredded. One of the snowball kids has lost the tip of his nose. None of them flinch. None of them bleed. They can't."
-    ],
-    [
-     "teo",
-     "Counted. Three hundred and twelve stopped. All still here. Some bitten. Three hundred and twelve, and Ulla, three hundred and thirteen."
-    ],
-    [
-     "teo",
-     "They can't stay stopped. Next time it's wolves."
-    ],
-    {
-     "L": "me",
-     "R": "hanne"
-    },
-    [
-     "nar",
-     "They meet in the dog house. Everyone. Hanne has drawn the hill and the town on the back of a sail, with arrows."
-    ],
-    [
-     "hanne",
-     "Two ways. I'll say them plain. I hate both of them."
-    ],
-    [
-     "hanne",
-     "One. You break the post. All that light goes home by itself, like the lamps at home did when they cracked. Fast. Everyone at once."
-    ],
-    [
-     "me",
-     "So we break it."
-    ],
-    [
-     "hanne",
-     "Listen to the rest. The ring up there is warm because it's full. When it goes, its warmth goes too. For about an hour, every bit of cold on that hill comes down on this town at once. The light gets home. The question is whether everyone's still there to catch it."
-    ],
-    [
-     "hanne",
-     "The old ones. The thin ones. The ones nearest the ice. I can't promise you all of them."
-    ],
-    [
-     "me",
-     "And two?"
-    ],
-    [
-     "teo",
-     "Two. You're a door. We give you our light. You put it into them. One at a time. Warm them up slowly. Break the post after, when they're warm enough to take it."
-    ],
-    [
-     "teo",
-     "Three hundred and thirteen. Counted. All night. Maybe longer. And the post keeps drinking the whole time. Drinks some of ours too."
-    ],
-    [
-     "a9_orrel",
-     "You'd empty the whole crew, boy. Grey as fish for a day. Two. And the beasts come to light like gulls to bread. You'd be pouring with one hand and fighting with the other."
-    ],
-    [
-     "a8_aran",
-     "I'll give."
-    ],
-    [
-     "me",
-     "Dad, no. You've got one good leg and you're old..."
-    ],
-    [
-     "a8_aran",
-     "I'm the lamp-man. Pouring light into the dark is my whole job. I'm better at it than you."
-    ],
-    [
-     "nar",
-     "Everyone looks at {N}. Even the dogs."
-    ],
-    [
-     "me",
-     "Ulla. They're your people. What would they want?"
-    ],
-    [
-     "p2_ulla",
-     "You're asking me?"
-    ],
-    [
-     "me",
-     "You're the only one of them awake. I'd ask them if I could."
-    ],
-    [
-     "nar",
-     "Ulla looks down the dark street for a long time. At the lamps. At the hall step."
-    ],
-    [
-     "p2_ulla",
-     "I don't know. Grandad would know. He always knows, even when he's wrong."
-    ],
-    [
-     "p2_ulla",
-     "That's what it is when nobody can tell you. You just have to pick, and carry it after."
-    ],
-    [
-     "think",
-     "Fast, and maybe some of them don't make it. Slow, and everyone I brought here pays for it."
-    ],
-    [
-     "think",
-     "Pia didn't get to choose. She just held. Nobody asked her which way."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Thaw them first. Slowly. All of us give.",
-       "note": "In Kell you chose to warm the frozen first, one by one, with the crew's light through you. Slow, and everyone paid. Nobody was lost.",
-       "set": {
-        "p2_thaw": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "They stand in a line in the snow, in the dark. Dad first, his hand on {N}'s shoulder. Then Teo, then Hanne, then Lio, then Orrel with her needle still stuck in her collar. Ulla at the end, holding Biscuit's harness, because Biscuit wanted to give too."
-        ],
-        [
-         "nar",
-         "{N} puts his hands on the bucket man's frozen face. And opens."
-        ],
-        [
-         "nar",
-         "It goes in like warm water into cold. Through Dad's hand, through {N}, into the man. Slowly. So slowly. Frost melts off one eyebrow. Then the other. It takes eleven minutes. Then they move on to the next one."
-        ],
-        [
-         "nar",
-         "By midnight they've done forty. The post on the hill is humming harder, angry, pulling, and every hand in the line feels it, a tug, like a tide. By one in the morning, the white things are coming back."
-        ],
-        {
-         "music": "battle"
-        },
-        {
-         "battle": {
-          "id": "c128b2",
-          "name": "Warm Hands",
-          "area": "kell",
-          "tier": 64,
-          "mission": "protect",
-          "style": "cold",
-          "braziers": 4,
-          "chill": 5,
-          "time": 70,
-          "protect": "a8_aran",
-          "ally": "p2_ulla",
-          "waves": [
-           [
-            [
-             "frostthing",
-             20
-            ],
-            [
-             "frostthing",
-             6
-            ]
-           ],
-           [
-            [
-             "frostthing",
-             10
-            ],
-            [
-             "frostthing",
-             16
-            ]
-           ],
-           [
-            [
-             "frostthing",
-             22
-            ],
-            [
-             "keeper",
-             3
-            ]
-           ]
-          ],
-          "tip": "Dad is holding the line of givers together. Keep him alive while the beasts come for the light."
-         }
-        },
-        {
-         "music": "story"
-        },
-        [
-         "nar",
-         "Wolves on the doorsteps. Frost-things in the snow. Two pale Keepers, sent down from the hill by the post itself, walking stiffly, hands out, trying to put their palms on the givers. {N} burns them through the middle, and the empty white robes fall on the snow like washing off a line. The wolves he breaks against the frozen houses."
-        ],
-        [
-         "nar",
-         "At dawn they finish. Three hundred and twelve. The crew is lying in the snow. Nobody can stand. Hanne is asleep sitting up. Teo is counting the sky."
-        ],
-        [
-         "nar",
-         "Dad is propped against a doorpost. His hands are in his lap. The fingertips are grey."
-        ],
-        [
-         "nar",
-         "{N} is across the snow and holding them before he knows he's moved."
-        ],
-        [
-         "a8_aran",
-         "It's cold. You put them in your armpits. Everyone knows that. Ulla told me."
-        ],
-        [
-         "me",
-         "Dad."
-        ],
-        [
-         "a8_aran",
-         "It's cold, son. That's all. Go and break your stone."
-        ],
-        [
-         "nar",
-         "{N} goes up the hill alone in the dawn, with no light left in him but one spark, and breaks the post across the middle with it. It goes softly. Like a sigh. What's left in it goes down the hill like warm wind, into people who are already warm enough to catch it."
-        ]
-       ]
-      },
-      {
-       "t": "Break the post now. Fast.",
-       "note": "In Kell you chose to break the post first. The light went home all at once. The cold came down. Two of the oldest didn't wake.",
-       "set": {
-        "p2_break": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} goes up the hill alone. He doesn't let anyone come. He stands in front of the white stone and he doesn't put his hand in the hollow. He puts his fist through the middle."
-        ],
-        [
-         "nar",
-         "The post breaks like a bell breaking. A huge, cracked note that goes out over the ice for miles. Then the light comes out."
-        ],
-        [
-         "nar",
-         "All of it. Three hundred people's worth, at once, out of the broken stone like sparks out of a struck fire. It goes up, and then it comes down on Kell like snow. Golden snow. Every flake looking for its home."
-        ],
-        [
-         "nar",
-         "And behind it, the cold."
-        ],
-        [
-         "nar",
-         "It comes down the hill like a wall. The air goes so cold it hurts to breathe, so cold the snow squeaks. The coal baskets go out. And out of the ice, out of every crack and drift, the white things come up, hungry and fast, all at once."
-        ],
-        {
-         "music": "battle"
-        },
-        {
-         "battle": {
-          "id": "c128b3",
-          "name": "The Cold Comes Down",
-          "area": "kell",
-          "tier": 64,
-          "mission": "survive",
-          "style": "cold",
-          "braziers": 3,
-          "chill": 7,
-          "time": 70,
-          "ally": "teo",
-          "waves": [
-           [
-            [
-             "frostthing",
-             24
-            ],
-            [
-             "frostthing",
-             6
-            ]
-           ],
-           [
-            [
-             "frostthing",
-             12
-            ],
-            [
-             "frostthing",
-             18
-            ]
-           ],
-           [
-            [
-             "frostthing",
-             26
-            ],
-            [
-             "frostthing",
-             8
-            ]
-           ]
-          ],
-          "tip": "The post is broken and the cold is falling on Kell. Survive until the light settles. The fires are few, and the cold is fast."
-         }
-        },
-        {
-         "music": "story"
-        },
-        [
-         "nar",
-         "{N} breaks wolves on doorsteps and crushes frost-things into the snow by the handful. The cold gets into his legs. Then his chest. He fights on with no feeling in his feet."
-        ],
-        [
-         "nar",
-         "After an hour, the cold lifts like a hand. The golden flakes have all landed. They've gone into the frozen, one by one, through the frost, and settled."
-        ],
-        [
-         "nar",
-         "Not into all of them."
-        ],
-        [
-         "nar",
-         "On a step at the edge of the town, nearest the ice, an old man and an old woman stand holding hands. They were going out to look at the sky, Ulla says later. They did it every night. The light came down on them and it couldn't get in. They were too cold, too far, too thin. It slid off them like rain off a window."
-        ],
-        [
-         "nar",
-         "They're not frozen anymore. They're something else. The frost has gone all the way through."
-        ],
-        [
-         "p2_ulla",
-         "Tam and Agna. They made the fire-pots. All of them. Every pot in Kell."
-        ],
-        [
-         "nar",
-         "{N} stands in the snow in front of them for a long time. Nobody tells him it was the right choice. Nobody tells him it wasn't."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "Then nothing happens."
-    ],
-    [
-     "nar",
-     "The sun comes up. The frost is gone from every face in Kell. They're soft again, pink again, warm to touch. And still standing. Still not breathing. Like a room full of people waiting for someone to say go."
-    ],
-    [
-     "nar",
-     "{N} sits down on the hall step next to Ulla. Neither of them says anything for a long time. Biscuit lies across both their feet."
-    ],
-    [
-     "p2_ulla",
-     "Who went grey?"
-    ],
-    [
-     "nar",
-     "{N} looks at the street. The bucket man. The snowball kids. He thinks about not answering again. He's tired of not answering."
-    ],
-    [
-     "me",
-     "My sister. Pia. Sixteen. She could hold things still. Water. Light. She held the sea still on our street, so everyone could get out. It was too much. She went still, and then she went grey, and then she was gone."
-    ],
-    [
-     "me",
-     "I was fighting a machine at the sluice. When I turned round, she'd already done it."
-    ],
-    [
-     "p2_ulla",
-     "...Did they get out? The street?"
-    ],
-    [
-     "me",
-     "Everyone. Every single one."
-    ],
-    [
-     "nar",
-     "Ulla nods. She thinks about it the way she thinks about tracks."
-    ],
-    [
-     "p2_ulla",
-     "Then she was a good hunter. That's what we'd say. Good hunters bring everyone home."
-    ],
-    [
-     "nar",
-     "It's the first time anyone has said something about Pia that didn't make it worse."
-    ],
-    {
-     "panel": [
-      {
-       "bg": "kell",
-       "who": "me",
-       "side": "l",
-       "cam": "in",
-       "grade": "cold",
-       "fx": "sparks",
-       "cap": "The light settles into them. One by one. Like birds coming home to a roof."
-      },
-      {
-       "bg": "kell",
-       "who": "a8_aran",
-       "side": "r",
-       "grade": "cold",
-       "cap": "Dad lights the last lamp on the street. His hands won't stop shaking."
-      },
-      {
-       "bg": "kell",
-       "who": "p2_ulla",
-       "side": "r",
-       "cam": "in",
-       "grade": "cold",
-       "say": "Grandad?"
-      }
-     ]
-    },
-    {
-     "gain": {
-      "gold": 3120,
-      "xp": 11360
-     }
-    },
-    {
-     "if": "p2_thaw",
-     "then": [
-      [
-       "log",
-       "Three hundred and twelve people, warmed one at a time, all night, with the whole crew's light going through me. Nobody lost. Everyone paid."
-      ],
-      [
-       "log",
-       "Dad's fingertips went grey. He said it was just the cold. I broke the post at dawn with my last spark. It went like a sigh."
-      ]
-     ],
-     "else": [
-      [
-       "log",
-       "I broke the post with my fist. The light came down on Kell like gold snow. Then the cold came down behind it."
-      ],
-      [
-       "log",
-       "Tam and Agna, who made every fire-pot in Kell, were standing too close to the ice. The light couldn't get in. That's mine too."
-      ]
-     ]
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "p2_ulla",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "Ulla is on the hall step, at the end of the street, where she always is. Her back against the old man's legs. Her eyes are shut. She's been awake all night."
-    ],
-    [
-     "nar",
-     "Above her, the old man's pointing hand moves."
-    ],
-    [
-     "nar",
-     "Just a little. One finger. It curls, slowly, the way your hand does in your sleep. A flake of frost falls out of his beard and lands on Ulla's hood."
-    ],
-    [
-     "nar",
-     "She opens her eyes. She doesn't move. She doesn't dare."
-    ],
-    [
-     "nar",
-     "Then, all down the street, in the blue light before sunrise, past every little lamp, there's a sound. A small one. Then another. Then hundreds."
-    ],
-    [
-     "nar",
-     "The frozen of Kell are breathing in."
-    ]
-   ]
-  },
-  {
-   "id": "c129",
-   "act": 20,
-   "title": "The Flower",
-   "req": 100,
-   "blurb": "Kell wakes up hungry. Kell wakes up singing. One of those is worse.",
-   "steps": [
-    {
-     "title": "The Flower"
-    },
-    {
-     "bg": "kell"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "Kell wakes up hungry."
-    ],
-    [
-     "nar",
-     "That's the first thing. Before thank you, before who are you, before what happened. Three hundred people come out of the cold and every one of them is starving. Like they skipped a whole winter of dinners. Maybe they did."
-    ],
-    [
-     "nar",
-     "They move slowly, stiff in every joint, holding onto walls. They talk in short bursts, then forget what they were saying. The bucket man finishes walking to his door, very carefully, sets the bucket down, and stares at it for a long time. The snowball kid throws his snowball. It misses. He cries, and nobody knows why, and then everybody does."
-    ],
-    [
-     "nar",
-     "Some of them come up to {N} in the street. A woman squeezes his arm and doesn't let go. A man bows, a short Kell bow from the neck, and says something in the old tongue that sounds like a door creaking."
-    ],
-    [
-     "nar",
-     "Others step back when he passes. Out of his way. Not rude. Careful. The way you'd step round a dog you don't know."
-    ],
-    [
-     "p2_ulla",
-     "They know you broke the post. Everyone knows. Kell's small."
-    ],
-    [
-     "me",
-     "Is that good or bad?"
-    ],
-    [
-     "p2_ulla",
-     "Both. That's Kell. Everything's both."
-    ],
-    {
-     "if": "p2_break",
-     "then": [
-      [
-       "nar",
-       "At midday they carry Tam and Agna out onto the ice, still holding hands, on a sled with no dogs. Kell gives its dead to the sea. They cut a hole and let them go down together into the dark water, and everyone stands round the hole and stamps three times, and that's all."
-      ],
-      [
-       "nar",
-       "Nobody looks at {N}. That's worse than if they did."
-      ]
-     ]
-    },
-    {
-     "L": "p2_ulla",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "In the long hall, the old man sits by the fire in his bear-fur cloak, wrapped in three more on top. His hands are round a bowl of hot water he isn't drinking. His eyes are pale blue and very sharp."
-    ],
-    [
-     "nar",
-     "Ulla goes and stands in front of him. She doesn't hug him. Kell doesn't hug. She just stands there, close, with her hands at her sides, shaking a bit."
-    ],
-    [
-     "p2_ulla",
-     "Grandad. I kept the dogs alive. Mostly. The worm got three. I killed it. Well. Him and me."
-    ],
-    [
-     "nar",
-     "The old man puts his big hand on top of her hood. Leaves it there. Then he looks past her, at {N}, in the doorway. A long, long look. He doesn't say anything at all."
-    ],
-    [
-     "p2_ulla",
-     "That's Elder Brannoch. He's not angry. That's just his face."
-    ],
-    [
-     "think",
-     "That's an angry face. I know an angry face. I lived with Mom."
-    ],
-    {
-     "bg": "iceline"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "There's no meat. The stores froze solid with everything else, and what's under the ice in the store-pits will take days to thaw. The hunters can barely walk. So Ulla takes the sled, and {N}, and the two hunters who could stand up, out to the seal holes on the ice line."
-    ],
-    [
-     "nar",
-     "The hunters are a man called Ost with no front teeth and a woman called Bera with a laugh like a goose. Ost talks to {N} the whole way, in the old tongue, and laughs at his own jokes. {N} laughs too, at the right places, by watching Bera. He doesn't understand one word."
-    ],
-    [
-     "p2_ulla",
-     "He's saying you look like a seal."
-    ],
-    [
-     "me",
-     "Everyone keeps saying that."
-    ],
-    [
-     "p2_ulla",
-     "It's a compliment. Seals are fat. Fat is good. Fat means you made it through winter."
-    ],
-    [
-     "nar",
-     "At the seal holes, everything else is hungry too."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c129b1",
-      "name": "The Seal Holes",
-      "area": "iceline",
-      "tier": 65,
-      "mission": "clear",
-      "style": "cold",
-      "braziers": 3,
-      "chill": 4,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "frostthing",
-         10
-        ],
-        [
-         "frostthing",
-         14
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         20
-        ],
-        [
-         "frostthing",
-         8
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         14
-        ],
-        [
-         "frostthing",
-         12
-        ]
-       ]
-      ],
-      "tip": "The wolves got to the seal holes first. Clear them out. The fire-pots are the only warm places on the ice."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The wolves don't give up the seal holes. They have to be killed at the edges, one by one. {N} drives the last two into the water, and they go under the ice and don't find the hole again. Their claws scrape on the underside for a while, getting fainter, then stop."
-    ],
-    [
-     "nar",
-     "They take four seals. Big ones. Fat ones. Ost sings the whole time he's tying them on the sled. Bera says it's a song about a man who married a walrus. It has a lot of verses."
-    ],
-    [
-     "nar",
-     "Then the snow around the seal holes starts to move. Little lumps, everywhere, all at once, like popcorn in a pan."
-    ],
-    [
-     "p2_ulla",
-     "Frost-things. A nest. We're standing on a nest. Hold the sled. They want the meat."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c129b2",
-      "name": "Hold the Sled",
-      "area": "iceline",
-      "tier": 65,
-      "mission": "hold",
-      "style": "cold",
-      "braziers": 3,
-      "chill": 5,
-      "time": 55,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "frostthing",
-         24
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         22
-        ],
-        [
-         "frostthing",
-         6
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         26
-        ]
-       ]
-      ],
-      "tip": "A frost-thing nest under the seal holes. Hold the ground round the meat sled until the dogs are ready to run."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "When the last one cracks under {N}'s boot, the snow around the sled is full of white bits, like a smashed tea set. Ost picks one up and bites it. He spits it out. He says something. Bera laughs her goose laugh."
-    ],
-    [
-     "p2_ulla",
-     "He says they taste like his wife's cooking."
-    ],
-    {
-     "bg": "kell"
-    },
-    {
-     "L": "me",
-     "R": "a8_lio"
-    },
-    [
-     "nar",
-     "That night the whole town eats seal, in the long hall, round the biggest fire {N} has ever seen inside a building. The smoke goes up through a hole in the roof. The dogs sit in a ring at the edge of the light, very well behaved, because Biscuit is watching them."
-    ],
-    [
-     "nar",
-     "Then an old woman at the back starts to sing."
-    ],
-    [
-     "nar",
-     "Just one voice at first. Low and slow. Then the man beside her joins in. Then the whole hall. Three hundred voices, in the old tongue, all knowing every word. Even the children. Even Ost, who sings it seriously this time, with no jokes, eyes shut."
-    ],
-    [
-     "nar",
-     "Lio is writing as fast as he can, his tongue between his teeth. Ulla leans over to {N} and whispers the words in plain speech, a line behind."
-    ],
-    [
-     "p2_ulla",
-     "Once in an age, the Root grows tall."
-    ],
-    [
-     "p2_ulla",
-     "Once in an age, it opens its hand."
-    ],
-    [
-     "p2_ulla",
-     "Its hand is a flower. The flower is the sea."
-    ],
-    [
-     "p2_ulla",
-     "The sea came up the stair. The sea came up the hill. The sea came up over everyone."
-    ],
-    [
-     "nar",
-     "The singing goes lower. Sad. The fire cracks."
-    ],
-    [
-     "p2_ulla",
-     "Only the counters lived. In their white boats. They had counted the water. They knew it was coming."
-    ],
-    [
-     "p2_ulla",
-     "They came to the shores that were left. They said: cut the Root. Keep the count. Pay your share. And the sea stays down."
-    ],
-    [
-     "p2_ulla",
-     "And the sea stayed down. And the sea stayed down. And the sea stayed down."
-    ],
-    [
-     "nar",
-     "The last line goes round and round, quieter each time, like a cradle song. Then it stops. The fire is the only sound."
-    ],
-    {
-     "L": "me",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "Elder Brannoch speaks from his seat by the fire. For the first time since he woke up. His voice is deep and slow and rough from not being used."
-    ],
-    [
-     "p2_brannoch",
-     "That is the oldest thing Kell knows. Older than the hall. Older than the post. We sing it every year, on the longest night."
-    ],
-    [
-     "p2_brannoch",
-     "The white boats are the counters. They kept the sea down for us. Every age. That is what the post was for."
-    ],
-    [
-     "nar",
-     "Everyone in the hall turns, very slowly, to look at {N}."
-    ],
-    [
-     "think",
-     "Once in an age the Root grows tall. And somebody healed it. Somebody fed it everything back."
-    ],
-    [
-     "think",
-     "Hanne's tide marks. A hand's width since spring. It's growing because I made it well."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Stand up. Tell them it was you.",
-       "note": "In the long hall you stood up and told Kell you healed the Deep. Brannoch already knew. He had heard Ulla tell it, every day, while he was frozen.",
-       "set": {
-        "p2_kell_told": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} stands up. His legs aren't steady. He does it anyway."
-        ],
-        [
-         "me",
-         "It was me. The thing at the bottom of the sea, the Root, it was dying. Somebody was drinking it. I gave it everything back. I made it well."
-        ],
-        [
-         "me",
-         "I didn't know about your post. I didn't know about any of this. I'm not saying that so it's all right. I'm saying it so you know who to be angry at."
-        ],
-        [
-         "nar",
-         "Ulla says it all again in the old tongue, a line behind. The hall is so quiet you can hear the seal fat spit in the fire."
-        ],
-        [
-         "p2_brannoch",
-         "I know, boy. Ulla told me. She sat on my step every day and told me everything. I heard all of it. I just couldn't answer."
-        ]
-       ]
-      },
-      {
-       "t": "Keep quiet. Not tonight.",
-       "note": "In the long hall you kept quiet about healing the Deep. Brannoch looked at you the whole time, like he was waiting.",
-       "set": {
-        "p2_kell_quiet": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} doesn't stand up. He looks at the fire. He feels three hundred people looking at him, and he looks at the fire."
-        ],
-        [
-         "think",
-         "Not tonight. They only just woke up. Let them have one night."
-        ],
-        [
-         "think",
-         "That's what Dad says. Not tonight. I know exactly how that sounds now."
-        ],
-        [
-         "nar",
-         "Brannoch watches him the whole time. Like a hunter at a seal hole. Patient. He can wait all night."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "gain": {
-      "gold": 3160,
-      "xp": 11480
-     }
-    },
-    [
-     "log",
-     "Kell woke up starving. Ulla, two hunters and I took four seals at the seal holes, and killed a lot of things that wanted them first."
-    ],
-    [
-     "log",
-     "Kell's oldest song: once in an age the Root flowers, and the flower is the sea. Only the counters lived. They said cut the Root, pay your share, and the sea stays down. And I made the Root well."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "hanne"
-    },
-    [
-     "nar",
-     "{N} finds Hanne outside, after midnight, out on the harbour ice. She's lying flat on her front by a hole she's cut, with a lantern and her notebook. She's been there since the song started."
-    ],
-    [
-     "nar",
-     "Down through the hole, in the black water, far below, there's a glow. Faint blue-green. The Root. It's been under them the whole time, under the ice, under Kell."
-    ],
-    [
-     "nar",
-     "It's bigger than {N} remembers it. Much bigger. Thick as a house. And it isn't lying still. It's swelling. Slowly, like something breathing in."
-    ],
-    [
-     "hanne",
-     "I've measured it every night since we got here. Its width. Its glow. How fast it moves."
-    ],
-    [
-     "hanne",
-     "It's not growing like a tree grows. Trees grow out. Branches. Roots. Everywhere at once."
-    ],
-    [
-     "hanne",
-     "This is all going one way. Up. Toward one place. And it's getting fatter at the top."
-    ],
-    [
-     "me",
-     "What does that mean?"
-    ],
-    [
-     "nar",
-     "Hanne sits up. She closes the notebook. Her face in the lantern light is the face she had on the wall, years ago, before the big tide, when she'd checked her numbers nine times and hated all nine."
-    ],
-    [
-     "hanne",
-     "The growth, Vey. It's not growth."
-    ],
-    [
-     "hanne",
-     "It's a bud."
-    ]
-   ]
-  },
-  {
-   "id": "c130",
-   "act": 20,
-   "title": "Elder Brannoch",
-   "req": 100,
-   "blurb": "The elder of Kell has put on his good cloak. Somebody always cries when he does that.",
-   "steps": [
-    {
-     "title": "Elder Brannoch"
-    },
-    {
-     "bg": "kell"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "Two days after the thaw, Kell sounds like a town again. Hammers on roofs. Dogs arguing. Somebody singing badly while they dig out a store-pit."
-    ],
-    [
-     "nar",
-     "Dad sits on the step of the long hall with three Kell kids in a row in front of him. He's teaching them to trim a lamp wick. He doesn't speak a word of the old tongue, so he does it all with his hands. Snip. Blow. Light. Nod."
-    ],
-    [
-     "nar",
-     "The smallest kid watches very closely. Then she picks up the wick and bites it."
-    ],
-    [
-     "a8_aran",
-     "No. Well. Yes, that works too. Not how I'd do it."
-    ],
-    [
-     "nar",
-     "{N} sits down on the step beside him. Dad has his left hand in his coat pocket. It's been there since the hill. He lights the lamps with his right now, and fumbles the matches, and pretends he doesn't."
-    ],
-    {
-     "if": "p2_thaw",
-     "then": [
-      [
-       "nar",
-       "The grey went out of his fingertips by noon the next day. {N} checked. Twice. Dad caught him the second time and said nothing, which was worse than a joke."
-      ]
-     ]
-    },
-    [
-     "me",
-     "What was it like? The first time you saw one. The post."
-    ],
-    [
-     "a8_aran",
-     "Cold."
-    ],
-    [
-     "me",
-     "Dad."
-    ],
-    [
-     "a8_aran",
-     "It was cold, son. Hand me that wick. No, the long one. She's chewed the short one."
-    ],
-    [
-     "nar",
-     "That's how it goes now. Dad answers everything. What the weather will do. How long the ice will hold. What Mom would say about Kell's cooking. He answers everything except the one thing."
-    ],
-    [
-     "me",
-     "You'd tell Pia."
-    ],
-    [
-     "nar",
-     "Dad's hands stop."
-    ],
-    [
-     "a8_aran",
-     "Your sister never asked. She just knew when to leave a thing alone."
-    ],
-    [
-     "me",
-     "She went through your tin twice a year. With a knife. She thought I didn't know."
-    ],
-    [
-     "nar",
-     "Dad laughs. A real one, short, surprised out of him. It's the first one {N} has heard from him since the Row. Then it goes, and his face goes with it."
-    ],
-    [
-     "a8_aran",
-     "She did, didn't she. Every spring and every autumn. Like cleaning."
-    ],
-    [
-     "nar",
-     "They sit for a bit. The smallest kid lights her lamp by herself and shows them. Dad gives her a proper nod, the lamp-man's nod, and she glows."
-    ],
-    [
-     "a8_aran",
-     "When I can say it right, you'll be the first to hear it. Before your mother. I don't make many promises. Ask her."
-    ],
-    [
-     "nar",
-     "{N} wants to push. He doesn't. He's starting to think pushing is how you break things that were nearly ready."
-    ],
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "Ulla comes up the street at a run, Biscuit bouncing round her legs."
-    ],
-    [
-     "p2_ulla",
-     "Grandad's called the hall. Everyone. He's put his good cloak on."
-    ],
-    [
-     "me",
-     "Is that bad?"
-    ],
-    [
-     "p2_ulla",
-     "He wore it to bury my gran. And to tell the white boats they were late with the grain. Both times somebody cried."
-    ],
-    {
-     "bg": "kell"
-    },
-    {
-     "L": "me",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "The long hall is full. Three hundred people on benches, on the floor, up in the rafters. Kids hang off the roof beams like washing. The fire is high."
-    ],
-    [
-     "nar",
-     "Elder Brannoch stands in front of it in a cloak of black bear fur, with silver at the collar. He doesn't need to raise his voice. He just starts, and the hall goes quiet in rings, like a stone dropped in a pond."
-    ],
-    [
-     "p2_brannoch",
-     "Three hundred winters ago, Kell was eleven houses and a grave field. Every spring the sea came up and took the low town. Every spring we built it again, a bit higher, a bit smaller."
-    ],
-    [
-     "p2_brannoch",
-     "Then the white boats came. They set the post on the hill. They said: a pinch from every house, every winter. And the sea stays down."
-    ],
-    [
-     "p2_brannoch",
-     "It stayed down. Kell grew to forty houses. In bad winters, the white boats brought grain. In the coughing year, they brought a woman who could cool a fever with her hand. She sat with my mother for three nights."
-    ],
-    [
-     "p2_brannoch",
-     "No child of Kell has drowned in three hundred winters. Count that, boy. Your tall friend likes to count."
-    ],
-    [
-     "nar",
-     "Everyone looks at Teo. Teo goes slowly red, from the neck up."
-    ],
-    [
-     "teo",
-     "I'd need to see the graves."
-    ],
-    [
-     "p2_brannoch",
-     "Go and look. The old part of the grave field is full of children. The new part is full of old men like me. That's the count."
-    ],
-    [
-     "me",
-     "And this winter it took all of you. Every house, at once. It stopped you dead."
-    ],
-    [
-     "p2_brannoch",
-     "This winter it took everything because the north stopped paying. Who stopped the north paying?"
-    ],
-    [
-     "nar",
-     "Nobody says it. The whole hall doesn't say it, very loudly."
-    ],
-    [
-     "p2_brannoch",
-     "Every winter, the elder puts his hand in the post first. That's the law. So every house can see it doesn't bite. I put my hand in that hollow forty-one times."
-    ],
-    [
-     "p2_brannoch",
-     "Nobody froze me, boy. I chose. Forty-one winters, I chose."
-    ],
-    [
-     "nar",
-     "Ulla is sitting on the end of a bench with her knees up. She speaks quietly, to nobody."
-    ],
-    [
-     "p2_ulla",
-     "It made his hand cold for a week. Every year. He held his tea with the other one."
-    ],
-    [
-     "think",
-     "He knew. He knew what it cost, and he paid it, and he'd pay it again."
-    ],
-    [
-     "think",
-     "That's what Pia did. Paid it. Nobody's ever going to tell me she was wrong."
-    ],
-    {
-     "choice": [
-      {
-       "t": "\"They kept you alive. I won't pretend they didn't.\"",
-       "note": "In the long hall you told Brannoch the white boats really did keep Kell alive. You said they also froze Kell without asking. Both true.",
-       "set": {
-        "p2_brannoch_fair": 1
-       },
-       "steps": [
-        [
-         "me",
-         "They kept you alive. I'm not going to stand in your hall and pretend they didn't. Three hundred winters is a lot of children."
-        ],
-        [
-         "me",
-         "They also froze you without asking. Every house. Ulla on your step, talking to you for a month, and you couldn't answer. That's true too."
-        ],
-        [
-         "me",
-         "Ulla says everything in Kell is both. I think she's right."
-        ],
-        [
-         "nar",
-         "Brannoch looks at Ulla. One white eyebrow goes up, very slightly. It might be the most anyone in Kell has ever said with an eyebrow."
-        ]
-       ]
-      },
-      {
-       "t": "\"They kept you like hens in a coop.\"",
-       "note": "In the long hall you told Brannoch the white boats kept Kell like hens in a coop. The hall muttered. Brannoch didn't blink.",
-       "set": {
-        "p2_brannoch_hard": 1
-       },
-       "steps": [
-        [
-         "me",
-         "They kept you alive. Like hens in a coop. Fed, warm, counted. And every winter, they come for the eggs."
-        ],
-        [
-         "nar",
-         "A low sound goes round the hall. Not quite a growl. Ost, near the front, stops chewing."
-        ],
-        [
-         "p2_brannoch",
-         "Hens get fed, boy. Go and ask the fox's hens how free they feel."
-        ],
-        [
-         "p2_brannoch",
-         "You've never been hungry the way we were hungry. I can see it on you. You've been poor. That's different."
-        ]
-       ]
-      }
-     ]
-    },
-    [
-     "p2_brannoch",
-     "You want to speak for Kell. Kell has a law for strangers who want a voice in the hall. The hunters' trial."
-    ],
-    [
-     "p2_brannoch",
-     "First you run the ice to the black cairn and bring back a stone. Then you stand in the fire ring with the elder. If you're still on your feet after, you can speak."
-    ],
-    [
-     "me",
-     "And if I'm not?"
-    ],
-    [
-     "p2_brannoch",
-     "Then you've had a nice walk."
-    ],
-    [
-     "nar",
-     "Dad leans over from the bench behind {N}. He keeps his voice low."
-    ],
-    [
-     "a8_aran",
-     "He's old, son. Go easy on him."
-    ],
-    [
-     "p2_brannoch",
-     "I heard that."
-    ],
-    {
-     "bg": "iceline"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "The black cairn is two miles out on the sea ice. A pile of dark stones taller than a man, alone on all that white. Ulla rides beside {N} on the sled, the whole way, shouting things that aren't help."
-    ],
-    [
-     "p2_ulla",
-     "Faster! Grandad did it at fifteen with a broken toe! Faster! Mind the blue ice, that's thin! No, the OTHER blue!"
-    ],
-    [
-     "nar",
-     "Halfway, the snow starts to hiss. Frost-things come up out of the drifts on either side, dozens of them, drawn by the heat of someone running."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c130b1",
-      "name": "The Long Run",
-      "area": "iceline",
-      "tier": 65,
-      "mission": "escape",
-      "style": "cold",
-      "braziers": 3,
-      "chill": 5,
-      "time": 60,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "frostthing",
-         22
-        ],
-        [
-         "frostthing",
-         4
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         18
-        ],
-        [
-         "keeper",
-         2
-        ],
-        [
-         "frostthing",
-         6
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         26
-        ]
-       ]
-      ],
-      "tip": "Run the ice to the black cairn. Don't stop for long: the fire-pots are few, and the cold catches anyone who stands still."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "{N} doesn't stop for them. He runs through them. The ones that jump on his back, he reaches round and crushes. The ones in front, he goes over. Behind him there's a long line of cracked white legs and black blood on the snow, all the way to the cairn."
-    ],
-    [
-     "nar",
-     "A wolf waits there, on top of the stones. It drops on him as he arrives. He catches it by the neck in mid-air and breaks it over the cairn. Then he takes a stone off the pile and runs back the way he came."
-    ],
-    [
-     "nar",
-     "The stone is black and smooth and carved. Names, in Kell marks. Dozens. Some so worn you can only feel them. Near the bottom, sharper than the rest, there's one Ulla points at as the sled pulls level."
-    ],
-    [
-     "p2_ulla",
-     "That's Grandad's. Fifteen. Broken toe."
-    ],
-    {
-     "bg": "kell"
-    },
-    {
-     "L": "me",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "The fire ring is in front of the hall. Six iron baskets of burning coal in a circle on the snow, and the whole town round the outside of it."
-    ],
-    [
-     "nar",
-     "Brannoch takes off the bear cloak and hands it to Ulla. Underneath he's still huge. Old, but huge, like an old tree. He picks up a spear made of one long whale bone, the end ground to a point."
-    ],
-    [
-     "p2_brannoch",
-     "I'm seventy-three. Don't hold back. I'll know if you do, and I'll be insulted, and I'll tell everybody."
-    ],
-    {
-     "music": "boss"
-    },
-    {
-     "battle": {
-      "id": "c130b2",
-      "name": "The Hunters' Trial",
-      "area": "kell",
-      "tier": 65,
-      "mission": "duel",
-      "style": "cold",
-      "braziers": 4,
-      "chill": 4,
-      "boss": "a20_brannoch",
-      "tip": "The hunters' trial. Brannoch is old and slow, and he hits like a falling tree. Stay by the fires."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "At the end, Brannoch is on his back in the snow inside the ring. Breathing hard. Laughing, a little, with no sound. The whale-bone spear is in two pieces, one each side of him."
-    ],
-    [
-     "nar",
-     "{N} holds out his hand. Brannoch studies the hand like it might be a trick. Then he takes it, and lets himself be pulled up, and doesn't let go straight away."
-    ],
-    [
-     "p2_brannoch",
-     "You fight like you talk. Everything open. I could have put that spear in you six times."
-    ],
-    [
-     "me",
-     "Why didn't you?"
-    ],
-    [
-     "p2_brannoch",
-     "I'm old. Not blind. You'd have been somewhere else every time."
-    ],
-    [
-     "nar",
-     "Behind them there's a sound of tearing fur. Biscuit has the elder's good cloak in her teeth and is dragging it, very slowly, toward the dog house. Ulla is pretending not to see. Half the town is pretending not to see."
-    ],
-    [
-     "p2_brannoch",
-     "That dog has never liked me."
-    ],
-    [
-     "p2_ulla",
-     "She likes you fine. She just likes the cloak more."
-    ],
-    {
-     "gain": {
-      "gold": 3200,
-      "xp": 11600
-     }
-    },
-    [
-     "log",
-     "Dad answers everything except the one thing. He promised I'd be the first to hear it. I didn't push. I'm learning."
-    ],
-    [
-     "log",
-     "Brannoch put his own hand in the post forty-one winters. He chose. The white boats really did keep Kell alive. I ran to the black cairn, and I beat an old man in a ring of fire. I can speak in the hall now."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "That night the wind gets up. {N} finds Brannoch at the top of the town, where the street turns into the post road. He's standing in the dark with no cloak on, looking up the hill at the broken white stump."
-    ],
-    [
-     "nar",
-     "The wind comes straight down off the ice, through the gap where the post used to stand, through the town, through everything. It finds every crack in every wall. The dogs howl in their house. Somewhere a baby starts to cry and doesn't stop."
-    ],
-    [
-     "p2_brannoch",
-     "The post warmed the hill. The hill kept the wind off Kell. Three hundred winters, we never heard it like this."
-    ],
-    [
-     "p2_brannoch",
-     "Listen to it, boy. That's ours now. Every winter, from now on."
-    ],
-    [
-     "nar",
-     "He turns, slowly, and looks at {N}. Not angry. Just very tired, and very sure."
-    ],
-    [
-     "p2_brannoch",
-     "You opened the door. Now the cold is your fault too."
-    ]
-   ]
-  },
-  {
-   "id": "c131",
-   "act": 20,
-   "title": "Seren's Camp",
-   "req": 100,
-   "blurb": "A bit of gold on a post, a hut on a rock, and a woman who left in a hurry.",
-   "steps": [
-    {
-     "title": "Seren's Camp"
-    },
-    {
-     "bg": "kell"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "The morning after the trial, {N} speaks in the hall for the first time. It's a short speech. He asks one question."
-    ],
-    [
-     "me",
-     "Has anyone here seen a woman with a sword and a temper? She'd have a bit of gold on her somewhere. Her old colours. She never quite lets them go."
-    ],
-    [
-     "nar",
-     "He holds up the little bit of gold they found tied to a post out at the outpost. The hall goes still. Then about forty people start talking at once."
-    ],
-    [
-     "p2_ulla",
-     "The gold woman. Everyone knows the gold woman."
-    ],
-    [
-     "p2_ulla",
-     "She came off the ice last autumn with a bad leg and no boat. She stayed a whole month in the old hunters' hut on Gull Point. She taught us to hit things properly. With the pointy end."
-    ],
-    [
-     "p2_ulla",
-     "I bit her. She said good."
-    ],
-    [
-     "me",
-     "That sounds like Seren."
-    ],
-    {
-     "if": "a16_othershores",
-     "then": [
-      [
-       "p2_ulla",
-       "She talked about you. All the time. Not nice things. A Vey with a laughing spark, she said. She said if you ever came this far, you'd come late."
-      ]
-     ],
-     "else": [
-      [
-       "p2_ulla",
-       "She never said your name. She just said 'the other one'. Like you owed her money."
-      ]
-     ]
-    },
-    [
-     "p2_ulla",
-     "She said she'd come back before the ice set. She didn't. Then the post took everything."
-    ],
-    [
-     "me",
-     "Can you take me to the hut?"
-    ],
-    [
-     "p2_ulla",
-     "Course I can. I can take you anywhere. It's getting you back that's hard."
-    ],
-    {
-     "bg": "iceline"
-    },
-    {
-     "L": "me",
-     "R": "a8_lio"
-    },
-    [
-     "nar",
-     "Gull Point is a long finger of black rock that sticks out into the frozen sea, an hour north of Kell by sled. Ulla drives. {N} and Lio hang on. Dad and Teo follow on a second sled behind Ost, who sings the walrus song the whole way, all ninety verses."
-    ],
-    [
-     "a8_lio",
-     "He's added verses. The walrus has a brother now. The brother is a sailor. It's going badly for the brother."
-    ],
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "Halfway there, Ulla lets the dogs slow to a trot. She looks back at {N} over her shoulder, the way she looks at tracks."
-    ],
-    [
-     "p2_ulla",
-     "Is she your friend? The gold woman?"
-    ],
-    [
-     "me",
-     "I don't know. I beat her once, in front of a whole city. Then she stood with the people I was fighting for. Then she went off on her own without telling anyone. I think that's how she says goodbye."
-    ],
-    [
-     "p2_ulla",
-     "That's not a friend. That's a cat."
-    ],
-    [
-     "me",
-     "...Yeah. That's fair."
-    ],
-    [
-     "p2_ulla",
-     "She left me her old knife. She said not to tell Grandad. I told Grandad. He said a spy wouldn't leave a good knife. Then he said maybe a clever spy would."
-    ],
-    [
-     "p2_ulla",
-     "Grandad thinks everyone's clever except dogs. He's wrong about the dogs."
-    ],
-    [
-     "nar",
-     "Biscuit, at the front of the line, puts one ear up. As if she heard. As if she agrees."
-    ],
-    {
-     "L": "me",
-     "R": "a8_lio"
-    },
-    [
-     "nar",
-     "They smell the smoke before they see the hut."
-    ],
-    [
-     "nar",
-     "A white cutter is pulled up on the shingle at the end of the point. Narrow, fast, with a grey sail. A dozen grey hoods are going in and out of a small stone hut, carrying armfuls of paper. They're feeding it into a fire on the rocks. Neatly. One armful at a time. Like people clearing out an old aunt's house."
-    ],
-    [
-     "nar",
-     "A Pruner captain stands by the fire with a list, ticking things off."
-    ],
-    [
-     "p2_pruner",
-     "Seren Gald. Declared void. All papers to be burned. Charts. Notes. Drawings. Anything with a mark on it."
-    ],
-    [
-     "nar",
-     "Lio makes a noise like he's been stabbed."
-    ],
-    [
-     "a8_lio",
-     "That's somebody's notes. You don't burn somebody's notes. That's the worst thing you can do to paper."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c131b1",
-      "name": "Gull Point",
-      "area": "iceline",
-      "tier": 66,
-      "mission": "clear",
-      "style": "cold",
-      "braziers": 3,
-      "chill": 4,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "pruner",
-         18
-        ],
-        [
-         "frostthing",
-         6
-        ]
-       ],
-       [
-        [
-         "pruner",
-         14
-        ],
-        [
-         "whitemarine",
-         6
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         8
-        ],
-        [
-         "pruner",
-         14
-        ]
-       ]
-      ],
-      "tip": "Grey hoods are burning Seren's papers. Stop them before it all goes in the fire. Keep warm near the fire-pots."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The captain is still holding his list when {N} reaches him. He tries to say something official. {N} puts him into his own bonfire, and holds him there, and the list burns first."
-    ],
-    [
-     "nar",
-     "The marines are worse. They come off the cutter in white plate and lock shields on the shingle. {N} breaks the ice under the line instead of the line. They go down through it in their heavy armour, all together, and the black water closes over them and doesn't open again."
-    ],
-    [
-     "nar",
-     "Then the cutter's last crew throw a lamp of oil through the hut's door, and run for the boat. The roof catches."
-    ],
-    [
-     "p2_ulla",
-     "The hut! The roof's going!"
-    ],
-    [
-     "a8_lio",
-     "I'm going in. Somebody stop anything that tries to stop me."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c131b2",
-      "name": "Paper and Fire",
-      "area": "iceline",
-      "tier": 66,
-      "mission": "hold",
-      "style": "cold",
-      "braziers": 4,
-      "chill": 4,
-      "time": 50,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "pruner",
-         16
-        ],
-        [
-         "frostthing",
-         10
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         22
-        ],
-        [
-         "pruner",
-         8
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         6
-        ],
-        [
-         "pruner",
-         14
-        ]
-       ]
-      ],
-      "tip": "Lio is pulling Seren's papers out of the burning hut. Hold the ground outside until he's done."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The cutter never gets off the shingle. {N} catches it by its own mooring rope and pulls it back up the rocks, and the grey hoods on its deck come down with it, hard, onto the stones. The ones who get up again, Ulla finishes with her spear. She doesn't hesitate. Kell hunters don't."
-    ],
-    [
-     "nar",
-     "Lio comes out of the smoke on his knees, coughing, with his coat on fire at the back and a bundle of papers clutched to his chest like a baby. Teo rolls him in the snow. Lio doesn't let go of the papers the whole time."
-    ],
-    [
-     "a8_lio",
-     "Got most of it. Not all. Most."
-    ],
-    {
-     "bg": "kell"
-    },
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "nar",
-     "They read it that night in the dog house, by lamp, with the dogs asleep in a heap and the wind going over the roof."
-    ],
-    [
-     "nar",
-     "Seren's notes are not like anyone else's. Short. Angry. Some pages just say one word, pressed so hard the pen went through."
-    ],
-    [
-     "a8_lio",
-     "'Day four. Leg bad. Kell food worse. Old man Brannoch thinks I'm a spy. Fair.'"
-    ],
-    [
-     "a8_lio",
-     "'Day nine. Taught the brats to hold a sword. One of them bit me. Good.'"
-    ],
-    [
-     "p2_ulla",
-     "That's me. I'm in a book."
-    ],
-    [
-     "nar",
-     "Then the notes change. They get longer. Seren was asking questions. Of hunters. Of traders. Of old women who remembered things."
-    ],
-    [
-     "a8_lio",
-     "'Every white boat that stops here goes south after. Every one. Never north. What's south? Nobody here goes south. Brannoch says the sea goes black.'"
-    ],
-    [
-     "a8_lio",
-     "'Day twenty. Saw a white cart on a boat deck. Small faces in it. Grey fingers through the bars.'"
-    ],
-    [
-     "nar",
-     "Nobody says anything for a while. {N} looks at the lamp."
-    ],
-    [
-     "think",
-     "Small faces. Grey fingers. Keeper papers. That would have been her. That's where they'd have taken her."
-    ],
-    [
-     "think",
-     "If she'd gone with them, she'd be alive. In a cart. Somewhere south."
-    ],
-    [
-     "nar",
-     "Then Lio unfolds the last big sheet, and smooths it flat on the floor."
-    ],
-    [
-     "nar",
-     "It's a drawing. Charcoal, very careful, done again and again until it was right. A black shore with no lights at all. And on a cliff above it, a huge white shape. Towers. Pipes. Wheels. Like a mill, or a city, or both. Light running out of it down the cliff in thick white lines, into the sea."
-    ],
-    [
-     "nar",
-     "Under it, one word, underlined three times. PRESS."
-    ],
-    [
-     "teo",
-     "Counted. Ninety pipes. Ninety, on the front. Probably more round the back. Nobody draws the back."
-    ],
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "Later, when the others are asleep, {N} sits by the door with the lamp. The wind keeps finding a gap in the wall and putting it out. He keeps lighting it. Out. Light. Out."
-    ],
-    [
-     "nar",
-     "Dad shifts on his blanket, sits up, and shuffles over on his knees. Not a word. He takes {N}'s hands and puts them round the lamp. One on each side. Not touching the glass. Just there."
-    ],
-    [
-     "a8_aran",
-     "You're gripping. Don't grip. You hold a flame in the wind like you'd hold a bird. Not tight. Still."
-    ],
-    [
-     "nar",
-     "{N} tries. The flame shivers. Leans. Goes out."
-    ],
-    [
-     "a8_aran",
-     "Again."
-    ],
-    [
-     "nar",
-     "He lights it. Holds. One. Two. Three. Four. Out."
-    ],
-    [
-     "a8_aran",
-     "Four. Your sister did it at six years old. I'd hand her the lamp on the wall in a gale and the wind would just leave it alone. Like it knew her."
-    ],
-    [
-     "me",
-     "Did you know? What she was?"
-    ],
-    [
-     "a8_aran",
-     "I knew she was still. Even as a baby. You screamed the house down day and night. She just lay there and watched everything, like she was keeping count."
-    ],
-    [
-     "a8_aran",
-     "I didn't know there was a name for it. I didn't know anyone was waiting for it."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Take Seren's drawings south with you.",
-       "note": "At Gull Point you took Seren's notes and the drawing of the Press with you. If she ever wants them back, she'll have to find you.",
-       "set": {
-        "p2_seren_took": 1
-       },
-       "steps": [
-        [
-         "me",
-         "We take them. All of it. If she wants them, she can come and get them off me."
-        ],
-        [
-         "a8_aran",
-         "She'll enjoy that."
-        ],
-        [
-         "me",
-         "That's the idea."
-        ]
-       ]
-      },
-      {
-       "t": "Copy them. Leave hers where she'll look.",
-       "note": "At Gull Point Lio copied Seren's notes, and you left the real ones in the hut, under a stone, for when she comes back.",
-       "set": {
-        "p2_seren_copied": 1
-       },
-       "steps": [
-        [
-         "me",
-         "Lio can copy them. We leave hers in the hut, under the hearth stone. She said she'd come back. Maybe she will."
-        ],
-        [
-         "a8_aran",
-         "You think she keeps her promises?"
-        ],
-        [
-         "me",
-         "I think she'd want to find them and be angry we read them."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "gain": {
-      "gold": 3240,
-      "xp": 11720
-     }
-    },
-    [
-     "log",
-     "Seren stayed a month on Gull Point last autumn. She taught the Kell kids to fight. Ulla bit her. The grey hoods came to burn her notes and went into their own fire, and under the ice."
-    ],
-    [
-     "log",
-     "Seren saw white carts going south with small grey fingers through the bars. She drew a white machine on a black shore. PRESS. Dad showed me how to hold a flame in the wind. Four seconds."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a8_lio"
-    },
-    [
-     "nar",
-     "Lio is still awake when {N} lies down. He's turning the last page of the bundle over in his hands. It was folded into the back of Seren's charts, on its own."
-    ],
-    [
-     "a8_lio",
-     "There's one more. She didn't write it in her notes. She wrote it big, for someone else to read. She must have left it for the hunters to hand on."
-    ],
-    [
-     "nar",
-     "He passes it over. One line, in charcoal, in Seren's hard, pressing hand."
-    ],
-    [
-     "nar",
-     "IF VEY COMES, TELL HIM HE'S LATE."
-    ]
-   ]
-  },
-  {
-   "id": "c132",
-   "act": 20,
-   "title": "Whiteout",
-   "req": 100,
-   "blurb": "A white card, a white ship, and a white storm coming in off the ice.",
-   "steps": [
-    {
-     "title": "Whiteout"
-    },
-    {
-     "bg": "kell"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a9_orrel"
-    },
-    [
-     "nar",
-     "The white ship comes in the night. Nobody sees it arrive. In the morning it's just there, outside the ice line, grey sails furled, very still, like it's been there for a hundred years."
-    ],
-    [
-     "nar",
-     "Orrel stands on the hall step and looks at it for a long time. Her needle is stuck in her collar. She's forgotten it's there."
-    ],
-    [
-     "a9_orrel",
-     "That's not a cutter. That's a ship of the Ledger. They don't send those for a broken stone."
-    ],
-    [
-     "me",
-     "Then what do they send them for?"
-    ],
-    [
-     "a9_orrel",
-     "For whoever broke it. Boy, you've broken one of their posts. Every post on every shore is tied to every other, down in the dark. When this one went quiet, they all felt it. Like a tooth going."
-    ],
-    [
-     "nar",
-     "At midday a single grey hood walks across the ice from the ship. He carries no hook. He walks up the street, past the people mending roofs, who stop and watch him go by. He stops at the hall step and holds out a small white card."
-    ],
-    [
-     "nar",
-     "{N} takes it. Neat writing. A hand he hasn't seen before. Smaller than Tamsin's. Sharper."
-    ],
-    [
-     "nar",
-     "THE BREACH IS ASKED TO WALK OUT ONTO THE ICE. ALONE. KELL WILL NOT BE TOUCHED. - M."
-    ],
-    [
-     "think",
-     "M. Mercer."
-    ],
-    [
-     "think",
-     "Last time he put my weight back in my hand and told me to bring someone to hold the door. I brought someone. The door's closed now. For good."
-    ],
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "Ulla reads it upside down over his arm, which she can't do, so she just looks at the shape of it and makes a face."
-    ],
-    [
-     "p2_ulla",
-     "You're not going."
-    ],
-    [
-     "me",
-     "He says Kell won't be touched if I do."
-    ],
-    [
-     "p2_ulla",
-     "A white's coming. Look."
-    ],
-    [
-     "nar",
-     "She points north. The sky over the ice has gone a strange flat colour, like milk. The far end of the town is already going soft at the edges. As they watch, the hall at the end of the street fades out, then comes back, then fades out again."
-    ],
-    [
-     "p2_ulla",
-     "Nobody goes on the ice alone in a white. Nobody. That's not brave. That's dinner."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Go alone, the way he asked.",
-       "note": "When Mercer asked you to walk onto the ice alone, you went alone. You kept his terms so Kell would be left out of it.",
-       "set": {
-        "p2_whiteout_alone": 1
-       },
-       "steps": [
-        [
-         "me",
-         "He asked me alone. If I bring you, he's got a reason to come into the town. I'm not giving him one."
-        ],
-        [
-         "p2_ulla",
-         "You'll get lost. You'll walk in circles till you sit down, and then you won't get up. That's what the white does."
-        ],
-        [
-         "me",
-         "Then light a fire-pot at the end of the street and keep it going. I'll walk toward it."
-        ],
-        [
-         "nar",
-         "Ulla stares at him. Then she takes off her mitts, all three pairs of them, and pushes the warmest pair at his chest."
-        ],
-        [
-         "p2_ulla",
-         "Bring those back. They were my gran's."
-        ]
-       ]
-      },
-      {
-       "t": "Take Ulla. She knows the ice.",
-       "note": "When Mercer asked you to walk onto the ice alone, you took Ulla. A hunter knows the white. You'd rather break his rules than freeze.",
-       "set": {
-        "p2_whiteout_ulla": 1
-       },
-       "steps": [
-        [
-         "me",
-         "Come with me. Not to fight him. To get me there and back. You know the ice. I don't."
-        ],
-        [
-         "p2_ulla",
-         "He said alone."
-        ],
-        [
-         "me",
-         "He also said Kell won't be touched. You're Kell. I'm keeping my end of that, in my own way."
-        ],
-        [
-         "nar",
-         "Ulla grins. It's not a nice grin. It's a hunter's."
-        ],
-        [
-         "p2_ulla",
-         "Stay on my left. When I say stop, stop. Don't argue with the white. The white always wins arguments."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "Dad is at the hall door when {N} comes past. He's heard. Everyone in Kell has heard. Kell is very small and very bored after a month of being frozen."
-    ],
-    [
-     "nar",
-     "He doesn't tell {N} not to go. He looks at the white card in {N}'s hand, then at the sky going milky in the north, then at {N}."
-    ],
-    [
-     "a8_aran",
-     "He's the one with the gloves. From the steps."
-    ],
-    [
-     "me",
-     "Yeah."
-    ],
-    [
-     "a8_aran",
-     "He put your weight back in your hand. I saw him do it. I've thought about that a lot."
-    ],
-    [
-     "me",
-     "What did you think?"
-    ],
-    [
-     "a8_aran",
-     "That he's a man who likes things done properly. Those are the worst kind to fight and the best kind to lose to."
-    ],
-    [
-     "nar",
-     "He reaches out and does up the top button of {N}'s coat. The one {N} hates. Exactly the way Mom did, on the morning of the first trial. {N} lets him."
-    ],
-    [
-     "a8_aran",
-     "If you can't see, stop walking. Stand still and look for a light. There'll be one. I'll see to it."
-    ],
-    {
-     "bg": "iceline"
-    },
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "Out on the ice, the world goes away."
-    ],
-    [
-     "nar",
-     "There's no up. No down. No horizon. Just white, in every direction, close enough to touch. The snow doesn't fall. It goes sideways, and round, and into your eyes, and into your mouth when you breathe. {N} can't see his own boots."
-    ],
-    [
-     "nar",
-     "He can hear, though. Somewhere out in the white, a rope whistling. Then the soft wet sound of a hook landing in snow, and being pulled back. Testing. Looking for him."
-    ],
-    [
-     "think",
-     "They can't see me either. They're just throwing. Waiting for one to bite."
-    ],
-    [
-     "nar",
-     "Then one does. It takes him in the back of the coat and pulls."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "if": "p2_whiteout_ulla",
-     "then": [
-      {
-       "battle": {
-        "id": "c132b1",
-        "name": "Out of the White",
-        "area": "iceline",
-        "tier": 66,
-        "mission": "survive",
-        "style": "cold",
-        "braziers": 3,
-        "chill": 6,
-        "time": 60,
-        "ally": "p2_ulla",
-        "waves": [
-         [
-          [
-           "pruner",
-           18
-          ],
-          [
-           "frostthing",
-           8
-          ]
-         ],
-         [
-          [
-           "pruner",
-           16
-          ],
-          [
-           "frostthing",
-           12
-          ]
-         ],
-         [
-          [
-           "whitemarine",
-           6
-          ],
-          [
-           "pruner",
-           16
-          ]
-         ]
-        ],
-        "tip": "A whiteout. Hooks come out of nowhere. Stay close to the fire-pots: out here, the cold is the real enemy."
-       }
-      }
-     ],
-     "else": [
-      {
-       "battle": {
-        "id": "c132b3",
-        "name": "Out of the White",
-        "area": "iceline",
-        "tier": 66,
-        "mission": "survive",
-        "style": "cold",
-        "braziers": 3,
-        "chill": 6,
-        "time": 60,
-        "waves": [
-         [
-          [
-           "pruner",
-           18
-          ],
-          [
-           "frostthing",
-           8
-          ]
-         ],
-         [
-          [
-           "pruner",
-           16
-          ],
-          [
-           "frostthing",
-           12
-          ]
-         ],
-         [
-          [
-           "whitemarine",
-           6
-          ],
-          [
-           "pruner",
-           16
-          ]
-         ]
-        ],
-        "tip": "A whiteout. Hooks come out of nowhere. Stay close to the fire-pots: out here, the cold is the real enemy."
-       }
-      }
-     ]
-    },
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "He finds them by their own ropes. Every hook that bites is a line back to the hand that threw it. {N} follows each one into the white, fast, and at the far end there's a grey hood with his arms still out, and then there isn't."
-    ],
-    [
-     "nar",
-     "One goes into a seal hole, hook and all, and the current under the ice takes him before he can scream. Two freeze where they fall. By the time the wind drops for a moment, they're white all over, and when {N} steps past one, it breaks at the waist like a dropped jug."
-    ],
-    [
-     "nar",
-     "Then the wind drops completely."
-    ],
-    [
-     "nar",
-     "Just for a moment. The way it does in the middle of a storm. The snow hangs in the air, not falling, not blowing. And standing in a small clear circle in front of {N}, with no hood and no hat and snow on his shoulders, is Mercer."
-    ],
-    {
-     "L": "me",
-     "R": "p2_mercer"
-    },
-    [
-     "nar",
-     "Same grey coat. Same white gloves. The pale hooked sword is still in its sheath. He looks at {N} the way he looked at him on the harbour steps. Already finished measuring."
-    ],
-    [
-     "p2_mercer",
-     "I heard about your sister."
-    ],
-    [
-     "nar",
-     "{N} doesn't answer."
-    ],
-    [
-     "p2_mercer",
-     "Collection is never meant to go like that. A Keeper is a person who is needed. You don't spend one in a street. It was wasteful. And it was wrong."
-    ],
-    [
-     "me",
-     "You told me to bring someone to hold the door."
-    ],
-    [
-     "p2_mercer",
-     "I did."
-    ],
-    [
-     "me",
-     "She held it."
-    ],
-    [
-     "nar",
-     "Mercer is quiet for a moment. Snow settles on his eyelashes. He doesn't blink it off."
-    ],
-    [
-     "p2_mercer",
-     "I didn't mean her. I don't think you'd believe that. I'm saying it anyway."
-    ],
-    [
-     "p2_mercer",
-     "You've healed a Root nobody asked you to heal. You've broken a post nobody asked you to break. Tithe sent me to see what sort of man does a thing like that twice."
-    ],
-    [
-     "me",
-     "And?"
-    ],
-    [
-     "nar",
-     "Mercer draws the sword. Slowly. The pale blade comes out of the sheath with no sound at all."
-    ],
-    [
-     "p2_mercer",
-     "And I'm still looking."
-    ],
-    {
-     "music": "boss"
-    },
-    {
-     "battle": {
-      "id": "c132b2",
-      "name": "Whiteout",
-      "area": "iceline",
-      "tier": 66,
-      "mission": "duel",
-      "style": "cold",
-      "braziers": 3,
-      "chill": 6,
-      "boss": "a20_mercer",
-      "tip": "Mercer, in the white. Watch for the hook. The cold hits harder than he does: keep moving between the fire-pots."
-     }
-    },
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "{N} never knows exactly when the fight ends."
-    ],
-    [
-     "nar",
-     "He hits Mercer. He knows that. More than once. There's blood on the white glove, and a long tear in the grey coat. Mercer made a sound, once, a short breath through the teeth, when {N}'s spark caught him in the side."
-    ],
-    [
-     "nar",
-     "But the cold has been in {N}'s legs for a while now. Then it's in his hands. Then the last fire-pot goes out behind him with a hiss, and his knees just stop. He goes down on the ice. He tells his arm to lift. His arm thinks about it, and doesn't."
-    ],
-    [
-     "nar",
-     "Mercer stands over him. The hook of the pale sword rests on {N}'s collar, cold through the coat. It would take one pull."
-    ],
-    [
-     "nar",
-     "Mercer doesn't pull."
-    ],
-    [
-     "p2_mercer",
-     "You fought well. You fought angry. Angry is easy. Angry always leaves the same gap, in the same place, and you left it six times."
-    ],
-    [
-     "p2_mercer",
-     "You're cold. You're grieving. You're half a man right now. If I take you to Tithe like this, they'll weigh half a man, and we'll learn nothing."
-    ],
-    [
-     "nar",
-     "Far away, out in the white, a light is moving. Small and yellow. Swinging, slow, side to side. Step, and stop. Step, and stop. The way a man walks with a cane."
-    ],
-    [
-     "think",
-     "Dad."
-    ],
-    [
-     "think",
-     "Look up. See Dad. That's the way home."
-    ],
-    [
-     "nar",
-     "Mercer turns his head and watches the little light for a long moment."
-    ],
-    [
-     "p2_mercer",
-     "Your father?"
-    ],
-    [
-     "me",
-     "He's got one good leg. He can't even see his own feet out here."
-    ],
-    [
-     "p2_mercer",
-     "And he came anyway. With a lamp."
-    ],
-    [
-     "nar",
-     "Something moves in Mercer's face. It's gone before {N} can name it. Mercer lifts the sword off his collar, wipes the blade on his sleeve, and puts it away."
-    ],
-    {
-     "gain": {
-      "gold": 3280,
-      "xp": 11840
-     }
-    },
-    [
-     "log",
-     "Mercer came for the one who broke the post. He asked for me alone, on the ice, in a white. His hooks came out of nowhere. They went into seal holes and froze where they fell."
-    ],
-    [
-     "log",
-     "I hit him. More than once. But the cold got into me first, and I went down on the ice, and his hook was on my collar. Then I saw Dad's lamp."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_mercer"
-    },
-    [
-     "nar",
-     "The wind is coming back. The clear circle is closing in, white on every side. Mercer steps back toward the edge of it."
-    ],
-    [
-     "p2_mercer",
-     "Go home to your lamp, Mr Vey. Get warm. Get angry at the right things. Learn to hold something."
-    ],
-    [
-     "p2_mercer",
-     "We'll finish this when you can. I'll know when."
-    ],
-    [
-     "nar",
-     "He's halfway into the white when he stops, and looks back, once."
-    ],
-    [
-     "p2_mercer",
-     "I want you at your best."
-    ]
-   ]
-  },
-  {
-   "id": "c133",
-   "act": 20,
-   "title": "The Cold Gift",
-   "req": 100,
-   "blurb": "Kell has two ways of saying goodbye. Half of Kell uses each.",
-   "steps": [
-    {
-     "title": "The Cold Gift"
-    },
-    {
-     "bg": "kell"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "{N} wakes up in the dog house under a heap of furs and three dogs. His fingers are fat and red and full of needles. The left little finger is white at the tip, like wax."
-    ],
-    [
-     "nar",
-     "Dad is sitting next to him on an upturned bucket, holding the lamp. His cane is across his knees. The bottom of it is wrapped in rags, frozen solid. His good leg is wrapped in more rags. He looks about a hundred."
-    ],
-    [
-     "me",
-     "You came out on the ice. In a white. With your leg."
-    ],
-    [
-     "a8_aran",
-     "Somebody had to hold the lamp. I'm the lamp-man. It's not a big job. You just stand there."
-    ],
-    [
-     "me",
-     "For four hours."
-    ],
-    [
-     "a8_aran",
-     "Ulla says three. Ulla's a liar. It felt like six."
-    ],
-    [
-     "nar",
-     "{N} puts a little spark into his own white finger. It goes pink and hurts like fury. He makes a noise. Dad looks pleased about the noise."
-    ],
-    [
-     "a8_aran",
-     "Good. Hurting means it's still yours."
-    ],
-    [
-     "nar",
-     "They sit for a bit. Biscuit puts her head on {N}'s chest and sighs, like he's the one who's been difficult."
-    ],
-    [
-     "a8_aran",
-     "Don't tell your mother. About the ice. She'll kill me. Then she'll bring me back, and kill me again, slower."
-    ],
-    [
-     "me",
-     "She's not here, Dad."
-    ],
-    [
-     "a8_aran",
-     "She's always here, son. That's the trouble with your mother."
-    ],
-    {
-     "L": "me",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "That afternoon, {N} speaks in the hall. Properly, this time. He's earned it. He stands in front of the fire, in front of the whole of Kell, and his hands still hurt, and he keeps them out of his pockets anyway."
-    ],
-    [
-     "me",
-     "I'm going south. Where the white boats go. Where the light goes. To see who's taking it, and why, and to make them stop taking it without asking."
-    ],
-    [
-     "me",
-     "I'm not asking you to come. Kell's got roofs to fix and dogs to feed and the cold's my fault now. I know that."
-    ],
-    [
-     "me",
-     "I'm asking what you want. Each of you. Not the post. Not me. You."
-    ],
-    [
-     "nar",
-     "Ulla says it all again in the old tongue, a line behind. Then nobody says anything for a long time."
-    ],
-    [
-     "p2_brannoch",
-     "The white boats will come back. They always come back. They'll bring a new post. And Kell will pay its share, the way it always has, and the sea will stay down."
-    ],
-    [
-     "p2_brannoch",
-     "Anyone who thinks that's wise can stay sitting."
-    ],
-    [
-     "nar",
-     "Then Bera stands up. The hunter with the goose laugh. She doesn't laugh. She just stands."
-    ],
-    [
-     "nar",
-     "Then the woman who squeezed {N}'s arm in the street. Then the bucket man. Then two of the snowball kids, and their mother, who tries to pull them down, and then stands up too. Ost stands. Sits. Thinks. Stands again. Somebody laughs at Ost, and Ost laughs too, and stays standing."
-    ],
-    [
-     "nar",
-     "And the rest stay sitting. Not angry. Just sure. Old hunters, mostly. People with children in the old part of the grave field."
-    ],
-    [
-     "p2_brannoch",
-     "Count them, tall boy."
-    ],
-    [
-     "nar",
-     "Teo counts. Twice. He goes a bit pale."
-    ],
-    [
-     "teo",
-     "Half. Exactly half. Counted twice. I'll count it a third time if you want, but it'll be half."
-    ],
-    [
-     "p2_brannoch",
-     "Then half of Kell will answer when you ask, and half of Kell will pay when the white boats come. And the sea won't care which half it drowns."
-    ],
-    [
-     "p2_ulla",
-     "Then I'm going with him."
-    ],
-    [
-     "nar",
-     "She's standing on the bench at the end. Hood back. Spear in her fist. Three dog collars knotted on the strap."
-    ],
-    [
-     "p2_ulla",
-     "Someone from Kell has to go and see. Someone has to come back and say what's true. I'm the best hunter under fifteen. Everyone knows that."
-    ],
-    {
-     "if": "p2_thaw",
-     "then": [
-      [
-       "nar",
-       "Brannoch is quiet so long that the fire settles. He looks at her. Then at {N}. Then down at his own right hand, the one that went in the post forty-one times."
-      ],
-      [
-       "p2_brannoch",
-       "You warmed us one at a time. You and your father, and your whole crew, grey to the knuckle, all night. I saw the lamp-man's hands."
-      ],
-      [
-       "p2_brannoch",
-       "I don't like you, boy. I want that clear. But if you ever ask, Kell will hear you. Both halves. You have my word, and the word of the elder is the oldest thing on this hill, now the post's gone."
-      ],
-      [
-       "nar",
-       "Then he does something nobody in the hall has ever seen. He gets up, crosses to his granddaughter, and puts his arms round her. Kell doesn't hug. Kell has never hugged. Three hundred people watch the elder hug a twelve-year-old, and nobody breathes."
-      ],
-      [
-       "p2_brannoch",
-       "Bring her back, Vey. The way your sister brought her street back."
-      ]
-     ],
-     "else": [
-      [
-       "nar",
-       "Brannoch doesn't look at her. He looks at {N}. Then at the far end of the hall, toward the edge of town, where two people stood holding hands on a step."
-      ],
-      [
-       "p2_brannoch",
-       "You broke it with your fist, and Tam and Agna didn't wake. Go south. Kell will wait for the white boats."
-      ],
-      [
-       "nar",
-       "He turns his back on the hall and sits down by the fire with his hands round a bowl he isn't drinking."
-      ],
-      [
-       "p2_ulla",
-       "Grandad."
-      ],
-      [
-       "nar",
-       "He doesn't turn round. Ulla stands on the bench a moment longer. Then she gets down, and walks out, and doesn't look back either. They're very alike."
-      ]
-     ]
-    },
-    {
-     "bg": "iceline"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "They load the Present that night, in the ice, by the light of fire-pots. Furs. Seal fat. Dog food. A sled. Six barrels of something Ost swears is soup."
-    ],
-    [
-     "nar",
-     "Halfway through, Biscuit stops dead on the gangway and growls at the dark."
-    ],
-    [
-     "nar",
-     "Out on the ice, between the ship and the open water, there are lights moving. Grey hoods with lanterns. Thirty, maybe more. Carrying long iron bars and pots of oil. Mercer's ship has gone, but it left its Pruners behind with one last job."
-    ],
-    [
-     "a9_orrel",
-     "They're going for the rudder. Boy, a ship that can't steer can't breach. They'll freeze us in for the winter, all nice and legal."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c133b1",
-      "name": "Fire on the Ice",
-      "area": "iceline",
-      "tier": 67,
-      "mission": "hold",
-      "style": "cold",
-      "braziers": 4,
-      "chill": 5,
-      "time": 55,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "pruner",
-         20
-        ],
-        [
-         "frostthing",
-         8
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         8
-        ],
-        [
-         "pruner",
-         14
-        ]
-       ],
-       [
-        [
-         "pruner",
-         18
-        ],
-        [
-         "keeper",
-         3
-        ],
-        [
-         "whitemarine",
-         4
-        ]
-       ]
-      ],
-      "tip": "Grey hoods are coming to burn the Present's rudder. Hold the ice by the ship. Keep near the fire-pots."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The oil pots never reach the ship. {N} sets them off in the Pruners' own hands, and they go up like torches, running, screaming, onto the thin ice by the open water, which gives way under all that heat. The black sea takes them, still burning, and puts them out."
-    ],
-    [
-     "nar",
-     "The marines are slower. Ulla kills one herself, with the black glass spear, in the gap under his helmet, and stands over him breathing hard until he stops moving. Then she wipes the spear in the snow, very carefully, like Brannoch taught her."
-    ],
-    [
-     "nar",
-     "Then the ice under the Present starts to crack. Not from the fight. From below. The heat of all that fire has opened a long black lane in the ice, from the ship's bow out to the open sea. And things are coming up it."
-    ],
-    [
-     "p2_ulla",
-     "Root-eels. And frost-things on the floes. Fire-boy, we're free. We have to go NOW, before it closes."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c133b2",
-      "name": "The Lane Opens",
-      "area": "iceline",
-      "tier": 67,
-      "mission": "survive",
-      "style": "cold",
-      "braziers": 3,
-      "chill": 5,
-      "time": 60,
-      "ally": "p2_ulla",
-      "waves": [
-       [
-        [
-         "rooteel",
-         18
-        ],
-        [
-         "frostthing",
-         10
-        ]
-       ],
-       [
-        [
-         "frostthing",
-         20
-        ],
-        [
-         "rooteel",
-         12
-        ]
-       ],
-       [
-        [
-         "rooteel",
-         22
-        ],
-        [
-         "frostthing",
-         8
-        ]
-       ]
-      ],
-      "tip": "The ice is breaking. Hold the deck while the Present pushes out through the lane. Stay warm."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The eels come over the rail glowing blue-green, and go back over it in pieces. The frost-things on the floes crack and drop into the black water as the Present's bow shoulders the ice apart. The ship groans. The ice groans back. Then, slowly, with a long scraping sigh, they're moving."
-    ],
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "Half of Kell is out on the ice to see them go. They stand in a long line by the lane with fire-pots at their feet, so the ship has a road of little lights out to the sea. Bera has the other five dogs on leads. They howl at Biscuit. Biscuit, on the deck, howls back."
-    ],
-    [
-     "nar",
-     "Bera reaches the ship's side last, and holds up two things to {N} at the rail. In one hand, a small clay pot with a lid, warm, with a coal from the long hall's fire inside it. In the other, a spear tip of black glass, wrapped in fur."
-    ],
-    [
-     "p2_ulla",
-     "The hearth-coal, or the cold glass. Kell gives one to anyone who goes. You can't have both. Nobody gets both. That's the rule."
-    ],
-    [
-     "me",
-     "Which would you take?"
-    ],
-    [
-     "p2_ulla",
-     "Not telling. It's your gift. If I tell you, it's mine."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Take the hearth-coal.",
-       "note": "Leaving Kell, you took a coal from the long hall's fire in a clay pot. The warmth of Kell goes with you, and with anyone who stands near you. This choice is permanent.",
-       "set": {
-        "p2_gift_hearth": 1
-       },
-       "steps": [
-        {
-         "gift": "hearth"
-        },
-        [
-         "nar",
-         "{N} takes the little clay pot. It's warm through his sore hands. Warmer than it should be. He can feel it reach out from the pot, a little way, to Ulla beside him, to Dad on the hatch, to the dogs."
-        ],
-        [
-         "p2_ulla",
-         "Good. Now nobody on this ship freezes. Kell fires don't go out. They just move house."
-        ]
-       ]
-      },
-      {
-       "t": "Take the black glass.",
-       "note": "Leaving Kell, you took a spear tip of black Kell glass. It bites cold. Whatever you hit hard, it slows. This choice is permanent.",
-       "set": {
-        "p2_gift_frostbite": 1
-       },
-       "steps": [
-        {
-         "gift": "frostbite"
-        },
-        [
-         "nar",
-         "{N} takes the black glass. Even through the fur, it bites, a clean deep cold, like the inside of the ice. When he closes his hand on it, his spark goes thin and sharp and hungry."
-        ],
-        [
-         "p2_ulla",
-         "Good. Now whatever you hit stays hit. Kell glass doesn't miss twice."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "gain": {
-      "gold": 3320,
-      "xp": 11960
-     }
-    },
-    [
-     "log",
-     "Kell split in half. Half will answer if I ask. Half will pay when the white boats come back. Nobody was wrong. I asked them, and that's what they said."
-    ],
-    [
-     "log",
-     "Ulla came with us, and Biscuit. The grey hoods came to burn our rudder and went into the sea on fire. Half of Kell lit us a road of fire-pots out through the ice."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a9_orrel"
-    },
-    [
-     "nar",
-     "By dawn the ice is behind them. The Present runs south on a hard cold wind, faster than she's gone since the ice line. Ulla is up the mast with Biscuit tied on in a sack, which Biscuit is pretending to hate."
-    ],
-    [
-     "nar",
-     "Then Ulla stops shouting. {N} looks up. She's pointing south, straight ahead, with her whole arm, and she's not saying anything at all."
-    ],
-    [
-     "nar",
-     "{N} climbs up to her. It takes a while. His hands still hurt. He looks where she's looking."
-    ],
-    [
-     "nar",
-     "Ahead of them, the sea changes colour. Not grey. Not blue. Black. A clean line across the water, like ink spilled on a page, from one end of the sky to the other. No light on it. No light under it. Not a single star reflected in it anywhere."
-    ],
-    [
-     "nar",
-     "Orrel is at the wheel below. She looks up at them, and then at the black water, and her face goes very still."
-    ],
-    [
-     "a9_orrel",
-     "You've found it. The edge of every chart. The light goes in there and it never comes out."
-    ],
-    [
-     "a9_orrel",
-     "Sailors call it Hush."
-    ]
-   ]
-  }
- ],
- "jobs": [
-  {
-   "id": "j_a19_seals",
-   "name": "Seal Hole Watch",
-   "giver": "p2_ulla",
-   "tip": "Kell needs meat, and everything on the ice wants the same seals. Hold the seal holes while the hunters fish.",
-   "req": 20,
-   "area": "iceline",
-   "tier": 63,
-   "mission": "hold",
-   "time": 55,
-   "style": "cold",
-   "braziers": 3,
-   "chill": 4,
-   "waves": [
-    [
-     [
-      "frostthing",
-      20
-     ],
-     [
-      "frostthing",
-      5
-     ]
-    ],
-    [
-     [
-      "frostthing",
-      18
-     ],
-     [
-      "frostthing",
-      8
-     ]
-    ],
-    [
-     [
-      "frostthing",
-      24
-     ],
-     [
-      "rooteel",
-      6
-     ]
-    ]
-   ],
-   "boss": null,
-   "reward": {
-    "gold": 3100,
-    "xp": 8400
-   },
-   "bg": "iceline",
-   "intro": [
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "p2_ulla",
-     "Bera's fishing the seal holes. Everything with teeth is coming to watch. Stand by the fire-pots and kill what comes."
-    ],
-    [
-     "me",
-     "How long?"
-    ],
-    [
-     "p2_ulla",
-     "Till she's got four. Or till you're a seal. Whichever."
-    ]
-   ],
-   "outro": [
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "The last frost-thing cracks in half under {N}'s heel. The wolves lie round the seal holes where they dropped, stiff already, their blood frozen into red glass on the ice."
-    ],
-    [
-     "p2_ulla",
-     "Four seals. Bera says thank you. She said it in the old tongue, so it was ruder than that."
-    ]
-   ]
-  },
-  {
-   "id": "j_a19_stump",
-   "name": "The Stump",
-   "giver": "p2_brannoch",
-   "tip": "Grey hoods still climb the post road at night to read the broken stump. Frost-things nest in the warm ring round it. Brannoch wants the hill clean.",
-   "req": 20,
-   "area": "tithepost",
-   "tier": 63,
-   "mission": "clear",
-   "time": 0,
-   "style": "cold",
-   "braziers": 4,
-   "chill": 4,
-   "waves": [
-    [
-     [
-      "pruner",
-      14
-     ],
-     [
-      "frostthing",
-      10
-     ]
-    ],
-    [
-     [
-      "keeper",
-      4
-     ],
-     [
-      "pruner",
-      12
-     ],
-     [
-      "frostthing",
-      8
-     ]
-    ],
-    [
-     [
-      "whitemarine",
-      6
-     ],
-     [
-      "pruner",
-      14
-     ]
-    ]
-   ],
-   "boss": null,
-   "reward": {
-    "gold": 3300,
-    "xp": 8800
-   },
-   "bg": "tithepost",
-   "intro": [
-    {
-     "L": "me",
-     "R": "p2_brannoch"
-    },
-    [
-     "p2_brannoch",
-     "There are lanterns on the post road again. Grey ones. They come at night and put their faces to the stump, like it still has something to say."
-    ],
-    [
-     "p2_brannoch",
-     "I don't like you, boy. But I like them less. Go up the hill."
-    ]
-   ],
-   "outro": [
-    {
-     "L": "me",
-     "R": "p2_brannoch"
-    },
-    [
-     "nar",
-     "The grey hoods lie round the broken post in the snow. The ones who reached for the stump are grey dust on the wind. The rest were broken where they stood. Their lanterns roll slowly down the post road and go out one by one."
-    ],
-    [
-     "p2_brannoch",
-     "Good. Leave them for the crows. The crows have had a bad winter too."
-    ]
-   ]
-  }
- ],
- "pits": []
+"id":"a19",
+"cast":{
+
+},
+"bosses":{
+"a20_icewyrm":{"name":"The White Worm","title":"It hunts by the sound of runners","draw":"drake","bid":"a20_icewyrm","hp":111000,"dmg":308,"spd":122,"r":58,"s":4,"col":"#d8e6ee","bul":"#bfe9ff","pat":["chase","slam","summon:frostthing","lunge","teleport","ring","rain"]},
+"a20_postguard":{"name":"The Door-Warden","title":"Made of the stone it guards","draw":"golem","bid":"a20_postguard","hp":86062,"dmg":310,"spd":72,"r":60,"s":4.2,"col":"#eeeee8","bul":"#fff8e6","pat":["slam","beam","ring","summon:keeper","lunge","spiral","fan"]},
+"a20_brannoch":{"lives":true,"name":"Elder Brannoch","title":"Seventy-three, huge, and grieving.","draw":"person","hp":68620,"dmg":318,"spd":150,"r":24,"s":1.5,"col":"#5c4130","bul":"#f2f2ee","pat":["lunge","slam","fan","chase","ring","lunge","rain"],"cast":"p2_brannoch"},
+"a20_mercer":{"lives":true,"name":"Mercer","title":"In the white, he is already waiting.","draw":"person","hp":61200,"dmg":323,"spd":182,"r":22,"s":1.4,"col":"#dcdfe3","bul":"#ffffff","pat":["teleport","lunge","fan","chase","beam","ring","teleport","spiral"],"cast":"p2_mercer"}
+},
+"chapters":[
+{"id":"c126","act":20,"title":"Ulla's Dogs","req":100,"blurb":"A girl with eight dogs will take you anywhere on the ice. Kell girls don't do anything for free.",
+"steps":[
+{"title":"The Stopped Town"},
+{"bg":"kell"},
+{"music":"story"},
+["nar","Three days after the warden, Kell is still stopped."],
+["nar","Smoke stands over the chimneys in grey columns that don't move. Ulla's father is still up his ladder with the nail in his lips. A boy on a doorstep has one boot on and the other in his hand. Snow has settled on all of them, very neatly, like dust on a shelf."],
+{"L":"me","R":"a8_aran"},
+["nar","Dad is crouched in front of the old woman with the broom, a lit lamp held close to her mouth. He's been doing this since dawn, at every door, leaning on his cane, saying nothing."],
+["me","Dad. What are you doing?"],
+["a8_aran","Watching the flame. Look."],
+["nar","{N} looks. For a long time nothing happens. Then the little flame leans in toward her lips, very slowly, and straightens again."],
+["a8_aran","One breath a minute. I've timed it at nine doors. They're slow. They're not gone."],
+["think","Slow, not gone. Slow I can work with."],
+["me","Then I'm going up to the post. Today."],
+["a8_aran","I'll get my coat."],
+["me","It's a day across the ice, Dad. You've got three legs and one of them is a stick."],
+["a8_aran","The stick is the good one."],
+["nar","But he doesn't get his coat. He looks down the street at the old woman with her broom, and at the boy with one boot, and he nods. Since the Row, Dad has learned when he's being argued with and when he's being told."],
+["a8_aran","Then hear one thing from a lamp-man. Every line I ever trimmed had a cap. Somewhere the light goes in, and somebody can open it. Look for the cap before you look for a hammer."],
+["me","Cap first. Hammer second."],
+["a8_aran","Hammer never, ideally. But I know you."],
+{"L":"me","R":"p2_ulla"},
+["nar","At the top of the square is the long hall. On its step the big old man in the bear-fur cloak is still shouting at the sea, one arm flung out, his beard stiff with frost. He was yelling at something when it took him."],
+["nar","Ulla sits on the step against his frozen boots, rubbing fat into a dog harness. Eight dogs lie round her in the snow like spilled laundry."],
+["me","I need to get to the post. You're the only one in Kell who knows the way."],
+["p2_ulla","Yes."],
+["me","Will you take me?"],
+["p2_ulla","Kell trades. What do you give?"],
+["nar","She points the harness at the dogs. Eight. {N} counts the gaps in the harness line. There's room for eleven."],
+["p2_ulla","Something under the snow eats my dogs. Three gone since the stone went greedy. It follows the sled. It hears the runners. You kill it, I take you up the post road. Hunter's deal."],
+["me","Deal."],
+["p2_ulla","You don't argue?"],
+["me","I've met people like you. I'd lose."],
+["nar","She looks at him for a moment like she's deciding whether that's an insult. Then she stands, and whistles, and the dogs get up all at once, as if they were never asleep."],
+["p2_ulla","You ride the meat-board. You don't steer. You don't talk to Biscuit, she's working. If I say flat, you are already flat."],
+["nar","Biscuit is the lead dog. One ear up, one ear down, and the long patient stare of a dog who has seen visitors before and outlived them."],
+{"bg":"iceline"},
+["nar","A Kell sled runs low and fast and doesn't care who's on it. {N} lies on his front on the meat-board and holds the two leather loops. Behind him Ulla runs, jumps on the runners, runs again, and shouts at the dogs in short barks that sound exactly like the dogs."],
+["nar","On the first hill {N} gets off and pushes, to help. The whole team stops dead and looks back at him over their shoulders, eight faces, deeply hurt."],
+["p2_ulla","Don't push! Now they think they're slow. Now they'll sulk till noon."],
+["me","I was being useful."],
+["p2_ulla","Be useful lying down."],
+["nar","At noon they stop by a ridge of blue ice and Ulla lights a fire-pot, a clay jar of coals and fish oil, and the dogs crowd round it. {N} gets out his notebook and writes the morning down, the way he does every night now, because if he doesn't the days run together."],
+["p2_ulla","What's the little book?"],
+["me","My sister gave it to me."],
+["p2_ulla","Where is she?"],
+["nar","He could say a lot of things. He says the short one."],
+["me","A man came up our stairs. She put the lamps out so he couldn't see her. It didn't matter. He didn't need to see."],
+["nar","Ulla doesn't say sorry. Nobody in Kell seems to have that word. She feeds the fire-pot a lump of fat instead."],
+["p2_ulla","Mine are at home. Mama at the pot. Papa up his ladder with a nail in his mouth. Every day I put wood in the stove. It doesn't do anything. I do it."],
+["me","Does it help?"],
+["p2_ulla","No. I do it."],
+["think","Yeah. I know that one."],
+["nar","Then every dog stands up at once, hackles high, looking the same way."],
+["nar","Over the blue ridge come ice wolves, thin as broom handles, and between their legs the frost-things, white and many-legged and quick, the ones that drink lamp light. They don't want the dogs. They're coming straight at {N}."],
+["p2_ulla","They smell warm. You're very warm. Stay inside the fire-pots, the cold gets your legs first."],
+{"music":"battle"},
+{"battle":{"id":"c126b1","name":"Hungry Ridge","area":"iceline","tier":63,"mission":"survive","style":"cold","braziers":3,"chill":4,"time":60,"ally":"p2_ulla","waves":[[["frostthing",16],["frostthing",6]],[["frostthing",10],["frostthing",14]],[["frostthing",20],["frostthing",8]]],"tip":"They're after your light. Stay near the fire-pots so the cold can't slow you, and don't let them reach the dogs."}},
+{"music":"story"},
+["nar","When it's done, the frost-things lie in pieces round the fire-pots like a dropped dinner service, legs still twitching. The last wolf went for Biscuit. Ulla put her spear through its ribs and leaned on it until the wolf stopped, and then a bit longer, to be sure."],
+["nar","They are packing the pots when the snow behind the sled lifts."],
+["nar","A long hump runs under the crust, slow and smooth, following the sled tracks back the way they came. It stops where the runners stopped. It waits."],
+["p2_ulla","That's it. It listens to the runners. When we move, it comes."],
+["me","Then let's give it something to listen to."],
+["nar","He makes a mote, a hot little pea of light, and pushes it down under the snow crust. Then he rolls it. It goes skittering along under the surface, ticking and fizzing, exactly like a small dog running."],
+["nar","The hump turns. It follows the mote."],
+["p2_ulla","...That's clever. I hate it."],
+{"choice":[{"t":"\"It's your hunt. I'll be on your left.\"","note":"You told Ulla the worm was her hunt, and fought beside her. Hunters remember who stood where.","set":{"p2_ulla_hunt":1},"steps":[["me","It's your hunt. You know where it'll come up. I'll be on your left and I'll keep the mote running."],["p2_ulla","Left. Good. Don't get in front of my spear. I won't stop for you."]]},{"t":"\"Hold the dogs. If it gets the team, we're both walking.\"","note":"You told Ulla to keep the dogs back while you fought the worm. She did it. She didn't like it.","set":{"p2_ulla_dogs":1},"steps":[["me","Hold the dogs. If it gets the team, we're both walking home, and I don't know the way."],["p2_ulla","It ate MY dogs."],["me","And you've got eight left. Hold them."],["nar","Ulla says a Kell word that makes Biscuit put both ears flat. Then she takes the harness and drags the team back behind the fire-pots."]]}]},
+{"music":"boss"},
+{"if":"p2_ulla_hunt","then":[{"battle":{"id":"c126b2","name":"The Worm Under the Crust","area":"iceline","tier":63,"mission":"boss","style":"cold","braziers":3,"chill":4,"boss":"a20_icewyrm","ally":"p2_ulla","waves":[[["frostthing",14],["frostthing",6]]],"tip":"Boss! It hunts by sound under the snow. When the crust humps up, move away, then hit it when it shows its mouth. Keep near the fire-pots."}}],"else":[{"battle":{"id":"c126b3","name":"The Worm Under the Crust","area":"iceline","tier":63,"mission":"boss","style":"cold","braziers":3,"chill":4,"boss":"a20_icewyrm","waves":[[["frostthing",14],["frostthing",6]]],"tip":"Boss! It hunts by sound under the snow. When the crust humps up, move away, then hit it when it shows its mouth. Keep near the fire-pots."}}]},
+{"music":"story"},
+["nar","At the end it comes up straight through the crust, right where his mote is fizzing, mouth wide for a dog that isn't there. Rings of teeth, turning."],
+["nar","{N} puts a Lancet in through the open mouth and out through the top of its skull."],
+["nar","The worm stands up very tall, swaying, with light pouring out of the hole in its head like water out of a cracked jug. Then it falls across the ice. The ice can't take the weight. It breaks under the worm in a long black line, and the worm slides in head first, still twitching, and the current under the floe drags the rest of it away."],
+["nar","On the snow where it fell lies a harness buckle, chewed, with a name burned into the leather strap. Ulla picks it up and reads it and puts it in her coat."],
+["p2_ulla","Tolly. She was slow. She was my favourite."],
+{"gain":{"gold":3040,"xp":11120}},
+["nar","They run on until the light starts to go. At the top of the last ridge Ulla stops the team and points with her spear."],
+{"music":"tense"},
+["nar","A long way off, alone on a hill, there's a white tower. Nobody has lit it. It shines anyway, faintly, like a candle behind a curtain. Even from here {N} can feel it humming in his jaw, the way you feel a cart crossing a bridge you're standing on."],
+["p2_ulla","The post. My whole town is in that."],
+["think","And it's full because of me. I made the Deep well, the Root grew, and a stone on a hill took a whole town to hold it. I can say that in one line now. I've had practice."],
+["me","Then we get them out."],
+["p2_ulla","You say it like it's a fence to fix."],
+["me","It's the only way I know how to say it."],
+["nar","Ulla turns the team toward a snow-hole she knows, under the ridge, out of the wind. As they go, Biscuit looks back at {N} over her shoulder. Not hurt, this time. Just checking he's still there."],
+["log","Kell breathes once a minute. Dad timed it with a lamp. Slow, not gone."],
+["log","Ulla's price was the worm under the snow. It's dead. One of her dogs was called Tolly. The post is a day off, and it hums."]
+]},
+{"id":"c127","act":20,"title":"The Tithe-Post","req":100,"blurb":"A white tower on a hill, one door, and a lock with no keyhole.",
+"steps":[
+{"title":"The White Tower"},
+{"bg":"iceline"},
+{"music":"story"},
+{"L":"me","R":"p2_ulla"},
+["nar","They sleep in the snow-hole with the dogs piled on top of them. {N} wakes up warm, with a paw in his ear and Biscuit's tail across his mouth."],
+{"if":"p2_ulla_hunt","then":[["p2_ulla","Up. You're on my left again today. Hunters keep their places."],["me","Is that a compliment?"],["p2_ulla","It's a place. In Kell that's better."]],"else":[["p2_ulla","Up. Today you hold the dogs. Fair is fair."],["me","I'm not holding the dogs."],["p2_ulla","I know. I already tied them to the sled. I wanted to see your face."]]},
+{"bg":"tithepost"},
+["nar","The post road climbs the hill in long zigzags. They leave the sled below the last bend and go up the rest on their stomachs, to the edge of a ridge, and look over."],
+["nar","The post is not a stone. It's a tower. White, smooth, no windows, no joins, three times the height of the Saltgate lamp-house. Round its foot is a wide ring of bare ice, glazed and shining, where nothing has been allowed to settle. There's one door. Over the door, carved as big as a cartwheel, is a sail inside a circle."],
+["think","Every plate in my city has that mark on the rim, the size of a fingernail. I've never seen it this big. It's like meeting a word you've only ever read."],
+["nar","There's a camp at the edge of the ring. White tents. A dozen grey hoods with hooks on chains. Two Keepers in white, grown men and women, standing very still with their hands folded. A clerk with a book on a string round his neck."],
+{"if":"p2_kell_fed","then":[["nar","Every hood in the camp is facing the post road, hooks loose in their hands. Somebody has told them to expect a visitor. {N} thinks of one spark on a white stone in Kell's square, and the cold slow tug under his ribs."]],"else":[["nar","Nobody in the camp is looking at the road. Nobody has come up it in a hundred years, and they've stopped expecting anyone to."]]},
+["nar","They watch. It's very cold and very boring, and Ulla tells {N} so, in a whisper, every few minutes."],
+["nar","On the hour, one Keeper walks to the door. There's a hollow cut in the stone beside it, the shape of an open hand. She puts her hand in it and stands there. She doesn't move. She doesn't seem to breathe."],
+["nar","The door slides open a hand's width. The clerk leans into the gap, reads something inside, writes it in his book. The Keeper takes her hand out. The door shuts."],
+["p2_ulla","How long do we lie here?"],
+["me","Till I understand it."],
+["p2_ulla","Kell would have charged an hour ago."],
+["me","And how did that go for Kell?"],
+["p2_ulla","...Rude. True. Rude."],
+["nar","An hour later, it happens again. Same Keeper. Same stillness. Same gap."],
+["me","It isn't a key. There's nothing in her hand."],
+["p2_ulla","She's a statue. Like Kell."],
+["me","No. She's holding. Her light's in her hand and she's keeping it dead still. Not giving it, not taking. The door opens for that."],
+["p2_ulla","Can you do it?"],
+["me","For about as long as it takes to sneeze. My dad taught me on the boat. I was bad at it. I'm still bad at it."],
+["p2_ulla","Then we kill them first, and you practise after."],
+["nar","She says it the way she'd say we eat first. {N} looks at the clerk writing Kell's number in his little book every hour, like rent."],
+["me","Yeah. We kill them first."],
+{"music":"battle"},
+{"battle":{"id":"c127b1","name":"The Ring of Ice","area":"tithepost","tier":64,"mission":"clear","style":"cold","braziers":4,"chill":4,"ally":"p2_ulla","waves":[[["pruner",16],["frostthing",8]],[["pruner",14],["keeper",4],["frostthing",6]],[["whitemarine",8],["pruner",14]]],"tip":"Clear the hook-men off the ring of ice. The coal baskets are the only warm places up here: fight near them."}},
+{"music":"story"},
+["nar","The hook-men die on the glaze. It's hard to stand up there, and harder to run. One throws his hook at {N}, misses, and the chain whips back round his own neck as he falls, and the hook bites into the ice behind him and holds him there."],
+["nar","The Keeper who opened the door is the last. She puts both her palms out and holds, and {N}'s next mote stops dead in the air an arm's length from her face. It hangs there, buzzing, stuck, like a wasp in jam. She's good. She's very good."],
+["nar","Ulla's spear goes in under her arm from the side. Her hold breaks. The mote, let go, finishes the job."],
+["nar","The clerk runs. Down the post road, book bouncing on its string. At the first bend the glaze takes his feet and he goes over the edge on his back, still holding the book up out of the snow, as if that's the thing that matters. The string snaps on the rocks. The book stays on the glaze. He doesn't."],
+["nar","Then the ring of ice cracks under the tower."],
+["nar","Something stands up out of it. It's made of the same white stone as the post. Legs like doorposts, arms like lintels, no face at all. In the middle of its chest is a hand-shaped hollow, like the one by the door, and it's glowing."],
+["p2_ulla","The tower has a dog."],
+["me","Then it's a bad dog. Watch for the cracks. Stone breaks where it's already broken."],
+{"music":"boss"},
+{"battle":{"id":"c127b2","name":"The Door-Warden","area":"tithepost","tier":64,"mission":"boss","style":"cold","braziers":4,"chill":4,"boss":"a20_postguard","ally":"p2_ulla","waves":[[["frostthing",14],["pruner",6]]],"tip":"Boss! It's stone all through. Keep warm by the coal baskets, and keep hitting the glowing hollow and the cracks you make."}},
+{"music":"story"},
+["nar","There's a crack at its neck by the end, thin as a hair. {N} puts one Lancet into it. Then a second, into the same place. Then a third."],
+["nar","The head comes off. It rolls down the post road, faster and faster, bouncing at every bend, and bursts on a boulder at the bottom like a dropped plate."],
+["nar","The body doesn't know. It takes six more steps across the glaze, blind, arms out, and walks straight into the wall of its own tower. It breaks against the post in long white slabs that slide down and lie on the ice."],
+["nar","The post hums louder, once. Like something that noticed."],
+{"gain":{"gold":3080,"xp":11240}},
+["nar","{N} picks the clerk's book up off the ice. Grey cover. Neat columns. Every hour, the same line, in the same small hand."],
+["nar","KELL. HOUSES 41. HELD 312. STEADY."],
+["nar","He turns back to the first page. Different ink, older, a bigger hand."],
+["nar","SHARE RAISED: ALL. ON NEWS OF A BREACH IN THE NORTH. ROOT RISING. HOLD UNTIL TOLD."],
+["p2_ulla","What does it say?"],
+["me","It says how many of you are in there. Three hundred and twelve. It says it every hour."],
+["p2_ulla","And the first page?"],
+["nar","He could lie. She'd know. She knows tracks."],
+["me","It says why. It says because of me."],
+["nar","Ulla holds out her hand for the book. He gives it to her. She reads it the slow fish-crate way, lips moving, one word at a time. Then she looks at the page for a long while after she's finished, and puts the book inside her coat, next to the buckle with the dog's name on it."],
+["p2_ulla","Then you open the door. That's how you pay."],
+{"music":"tense"},
+["nar","{N} goes to the door. Up close the hand-hollow is worn smooth, polished by a lot of hands over a lot of years. He puts his in."],
+["nar","It's wrong at once. His light isn't still. It never is. And the stone drinks. Not much. A pinch, out of the middle of his palm, quick and neat, like a clerk taking a fee."],
+["nar","And with the pinch, for one second, he feels what's inside."],
+["nar","Hundreds of them, packed in close and warm. A man laughing at something. A baby, asleep. A woman humming over a pot, off-key, the same four notes again and again. A man swearing quietly at a knot in a net."],
+["nar","He pulls his hand out. The door hasn't moved. His palm is shaking."],
+["p2_ulla","What did it do?"],
+["me","It tasted me. And I tasted them."],
+["me","Your mum hums. Over the pot."],
+["nar","Ulla goes very still. For a moment she looks like the rest of Kell."],
+["p2_ulla","...Badly. She hums badly."],
+["me","Yeah. Really badly."],
+["nar","She laughs once, short, like a cough, and wipes her nose on her mitt."],
+["p2_ulla","Again. Do it properly."],
+["think","Like a held breath. That's what Dad said, on the deck, with the Rootway glowing under us. Don't squeeze it. Don't let it go. Just keep it."],
+["nar","{N} puts his hand back in the hollow. The stone reaches for him again. This time there's nothing moving for it to take hold of. His light sits in his palm, still, heavy, warm, like a stone in a pocket."],
+["nar","It's the hardest thing he's ever done with his hands. Harder than any fight. His arm starts to shake. His teeth hurt."],
+["nar","The door slides open. Slowly, grinding, one hand's width, then two, then wide enough for a person."],
+["p2_ulla","Go. GO. I'm behind you."],
+["nar","They go through. The door slides shut behind them with a sound like a long breath out, and {N} lets go of his own light and nearly falls over."],
+["nar","Inside, it's warm. It smells of hot stone. And all around them in the dark, from the floor up to where they can't see, something is glowing."],
+["log","The post is a tower with one door. The door opens for a hand that's holding still. My first try it took a pinch from me, and I felt Kell inside it. Ulla's mum hums badly."],
+["log","Second try, I held. Long enough. I'm still bad at it. I'm less bad than yesterday."]
+]},
+{"id":"c128","act":20,"title":"Warm Hands","req":100,"blurb":"A tower full of a town. A brass cap, a stone cup, and one night to pick.",
+"steps":[
+{"title":"Inside the Post"},
+{"bg":"tithepost"},
+{"music":"story"},
+{"L":"me","R":"p2_ulla"},
+["nar","The tower is hollow. And it's full."],
+["nar","Kell's light hangs in the dark from the floor to the roof, packed close, warm, moving very slowly, like a crowd in a room too small for it. It isn't bright. It glows the way a hand glows when you hold it over a lamp."],
+["nar","Set into the floor is a brass cap as big as a table top, bolted all round its edge, with the sail mark stamped in its centre. Under it a shaft goes straight down through the hill. {N} can feel it pulling. A slow, endless draw, down through the rock, down through the ice, into the sea."],
+["think","Cap first. Hammer second. Thanks, Dad."],
+["nar","On the wall is a brass dial the size of a cart wheel, with one needle. Half the dial is painted red. The needle is jammed against the far end of the red, as far as it can go."],
+["nar","And under the dial, at chest height, there's a second hand-hollow. Not like the door. Deeper. Shaped like a cup. Worn very smooth on one side, by one big hand, many times."],
+["p2_ulla","Grandad came up every winter. First. On his own. He said there's a room full of light and a cup for your hand, and he puts his hand in so everyone sees it doesn't bite."],
+["me","It bites."],
+["p2_ulla","He knew that. He said it so we'd come up after him."],
+["nar","{N} puts one fingertip into the cup. Just the tip. The post takes a pinch, neat and quick, and the needle on the dial moves. A hair. Less than a hair."],
+["think","It doesn't care whose light it is. It wants an amount. Kell was what was in reach."],
+["think","So there are two ways. Break the cap and the line, and everything in here has nowhere to go but home. Or fill the cup with something big enough, and it lets the small ones go."],
+["think","I'm something big enough. Just about."],
+["nar","He doesn't say any of it. He looks up at the slow warm crowd over his head, and thinks of a woman humming four notes over a pot."],
+["me","I need to talk to my dad."],
+{"bg":"kell"},
+{"music":"tense"},
+["nar","He holds the door open from inside. It comes easier the second time, which he doesn't trust at all."],
+["nar","From the top of the hill, in the blue dusk, Kell is a line of small fires. Dad has put a fire-pot at every door. And moving between the fires, on the people who can't move, are small white shapes. Many of them. Clinging. Drinking."],
+["p2_ulla","They're on them. They're eating what's left."],
+["nar","They don't take the sled. They run."],
+{"L":"me","R":"a8_aran"},
+{"music":"battle"},
+{"battle":{"id":"c128b1","name":"Fires at Every Door","area":"kell","tier":64,"mission":"clear","style":"cold","braziers":4,"chill":4,"ally":"p2_ulla","waves":[[["frostthing",22],["frostthing",4]],[["frostthing",24]],[["frostthing",18],["frostthing",8]]],"tip":"Frost-things are drinking the last light out of the frozen. Clear the street, and warm up at Dad's fire-pots when the cold creeps in."}},
+{"music":"story"},
+["nar","They pick them off one at a time, because they have to. A frost-thing on a frozen face can't be hit hard. {N} pulls them off by hand, one by one, and breaks them on the ice like dropped crockery. Ulla stamps the pieces flat. Neither of them says anything the whole time."],
+["nar","Dad is at the hall, leaning on his cane, swinging his lamp at the last two like a man beating a rug. He looks very tired and very pleased to see them."],
+["me","There's a cap, Dad. And a cup."],
+["nar","He tells him both. Dad listens the way he listens to a lamp, head on one side."],
+["a8_aran","Break the cap, and the line tears. The light runs home all at once, the way the Hall lamps went back home when you cracked the big one. And whatever that post was holding down under Kell isn't held anymore."],
+["a8_aran","Fill the cup, and it's you that's empty. Not for a night. You grew that light for years. It'll take weeks. And the post stays on the hill, full of you, until next winter."],
+["me","What would you do?"],
+["a8_aran","I'm the man who took a spark out of a wall without asking anyone. Don't ask me what I'd do."],
+["nar","{N} turns to Ulla. She's the only person in Kell who can answer."],
+["me","It's your town. You choose."],
+["p2_ulla","No. If I choose, it's mine to carry. In Kell we ask the elder. The elder is on the step with frost on his tongue."],
+["p2_ulla","So it's you. Pick. Then carry it. Nobody gets more than that."],
+["think","Last year I decided for a whole sea, and nobody was asked. Now I want to ask, and there's nobody to ask but me."],
+{"choice":[{"t":"Feed the post yourself.","note":"In Kell you paid the post with your own light so it let the town go. You'll be weak for weeks. The post still stands on the hill.","set":{"p2_thaw_feed":1},"steps":[["nar","{N} goes back up the hill alone. Ulla stays with Dad. He holds the door. He walks into the warm crowd of light and puts his whole hand in the cup."],["nar","And opens."],["nar","The post drinks. Not a pinch now. It pulls like a tide going out. First the warm goes out of his fingers. Then his wrist, then his elbow. He feels it all go past. The drains. The pit. The wall. A year of practice behind the laundry. Everything he grew, down the shaft into the dark."],["nar","The needle crawls. Off the far end of the red. Along it. Out of it."],["nar","The tower shudders. Over his head the crowd of light loosens, the way a held breath loosens, and starts to rise, and pours out of the top of the post into the night. It rolls down the hill toward Kell like a slow warm fog full of sparks."],["nar","{N} takes his hand out of the cup. It's grey to the wrist. He tries to make a mote. Nothing comes. Just a warm thumb."],["nar","Down in the street, Dad is waiting with his lamp held up high, the way a lamp-man stands to fill cans off the big lamp. As the light comes down, he holds each wisp still at each door, just for a moment, so it goes in instead of past."],["nar","And out of the dark on the harbour ice, two white robes are walking up. Keepers, off a cutter nobody saw come in. Behind them, everything hungry on the ice."],["think","I've got almost nothing. Then I'll use almost nothing well."],{"music":"battle"},{"battle":{"id":"c128b2","name":"The Lamp-Man's Street","area":"kell","tier":64,"mission":"protect","style":"cold","braziers":4,"chill":5,"time":70,"protect":"a8_aran","waves":[[["frostthing",20],["frostthing",6]],[["frostthing",10],["frostthing",16]],[["frostthing",22],["keeper",3]]],"tip":"Dad is guiding Kell's light home door by door. Keep everything off him until the last door is lit."}},{"music":"story"},["nar","At the end, one Keeper stands in the middle of the street with her palms up and holds a whole river of loose light still in the air above her, to take it. {N} finds one last mote somewhere in himself and puts it through her wrist."],["nar","Her hold breaks. All of the light she was holding falls on her at once. She burns standing up, a white robe full of fire, and goes down in the snow, and the light goes on past her to its doors."],["nar","The other Keeper runs for the cutter. The ice by the harbour mouth is thin. It takes him without a sound."],["nar","The last door is the house with the whale-rib fence. Dad stands in front of it with the lamp up, and holds the last little wisp of light still on the step, and waits, because Ulla is running."],["nar","She goes past him and through the door without stopping. {N} doesn't follow her in. He stands in the street with his grey hand under his arm, and listens. A pot lid falls on a stone floor. Somebody starts humming, four notes, terribly. Then stops, because somebody else is crying too loud to hum over."],["think","Pia would have gone in. Pia would have been hugged by people she'd never met and made them tea. I stay in the street. That's the kind I am now."],["nar","At dawn Dad sits down on the hall step, very slowly, beside the old man who still has his arm out at the sea, and puts his lamp on his knees."],["a8_aran","You'll want it back by tomorrow. It won't come by tomorrow."],["me","How long?"],["a8_aran","Weeks. It grows. You grew it from one little pea, once. Do it again."]]},{"t":"Break the post.","note":"In Kell you broke the post. The light went home all at once, and the Root under Kell was let go.","set":{"p2_thaw_break":1},"steps":[["nar","{N} goes back up the hill with Ulla. He holds the door. He walks into the warm crowd of light, to the brass cap in the floor, and puts three Lancets into the sail mark, one on top of the other."],["nar","The cap splits. The line under it tears with a sound like a rope going on a ship. The whole tower rings, one huge cracked note that rolls out over the ice for miles."],["nar","Then the light comes out. All of it. Up through the top of the tower and down the hill on every side, all at once, a warm wind full of sparks. Every spark looking for its door."],["nar","They run down the hill after it, slipping on the post road. And everything hungry on the ice smells it."],{"music":"battle"},{"battle":{"id":"c128b3","name":"Light Coming Down","area":"kell","tier":64,"mission":"survive","style":"cold","braziers":3,"chill":7,"time":70,"ally":"p2_ulla","waves":[[["frostthing",24],["frostthing",6]],[["frostthing",12],["frostthing",18]],[["frostthing",26],["frostthing",8]]],"tip":"The light is finding its way home and every hungry thing on the ice wants it. Survive until it's settled. Few fires, fast cold."}},{"music":"story"},["nar","When the last frost-thing is in pieces, the light has settled. It went in through the frost, one by one, into the people it belonged to."],["nar","Then the harbour ice booms."],["nar","Out in the middle of Kell's harbour, the ice heaves up and splits, and a root comes up through it. Thick as a ship's mast. Glowing blue-green. It stands in the black water and sways, and the ice round it melts back in a ring, and it keeps rising, slowly, a hand's width while they watch."],["p2_ulla","That's our harbour."],["me","That's what the post was holding."]]}]},
+{"panel":[{"bg":"kell","who":"me","side":"l","cam":"in","grade":"cold","fx":"sparks","cap":"The frost goes out of them from the inside, slowly, like ice off a window when the stove gets going."},{"bg":"kell","who":"a8_aran","side":"r","grade":"cold","cap":"Dad lights the last fire-pot in the street. His hands are shaking. He says it's the cold."},{"bg":"kell","who":"p2_ulla","side":"r","cam":"in","grade":"cold","say":"Grandad?"}]},
+{"gain":{"gold":3120,"xp":11360}},
+{"if":"p2_thaw_feed","then":[["log","I paid the post with my own light until it let Kell go. It took nearly all of it. My hand was grey to the wrist. I can't make a mote."],["log","Dad guided the light home door by door. Three hundred and twelve. The post is still on the hill, full of me."]],"else":[["log","I broke the cap and the line. Kell's light went home all at once. Three hundred and twelve."],["log","Then a root as thick as a mast came up through the harbour. That's what the post was holding down. Kell's harbour is the Root's now. That's mine too."]]},
+{"music":"tense"},
+{"L":"p2_ulla","R":"p2_brannoch"},
+["nar","On the hall step, very slowly, the old man lowers his arm. The frost cracks off his sleeve. He looks down at Ulla. Then up, past her, at the stranger in the street."],
+["nar","He doesn't say anything. He just looks, for a long time."]
+]},
+{"id":"c129","act":20,"title":"The Flower","req":100,"blurb":"Kell wakes up hungry. Then Kell sings, and the song is going somewhere.",
+"steps":[
+{"title":"Kell Wakes"},
+{"bg":"kell"},
+{"music":"story"},
+{"L":"me","R":"p2_ulla"},
+["nar","The first word anyone in Kell says out loud is a word for food. {N} doesn't need Ulla to tell him. He knows that face."],
+["nar","Ulla's father climbs down off his ladder, very carefully, with the nail still in his fist, and sits on the bottom rung and cries, and then laughs at himself for crying, and then cries again."],
+{"if":"p2_thaw_feed","then":[["nar","Up on the hill the post hums again. Low and steady and pleased with itself, full of {N}. He can feel it from the street, like someone sitting on the tail of his coat."],["nar","He tries a mote behind his back, where nobody can see. Nothing. A warm thumb. He tries again. A warm thumb."]],"else":[["nar","Out in the harbour the root stands in its ring of black water, a little taller than last night. The hunters stand on the shore in a row and look at it the way you'd look at a stranger sitting in your kitchen."],["nar","Nobody fishes. You can't fish a harbour that glows."]]},
+["nar","People look at {N} as he passes. Some nod. Some step back. One old man spits, carefully, to one side, and then nods as well, as if both things were true."],
+["p2_ulla","The stores are frozen solid. Days to thaw. The dogs need meat today and so does everybody. You're coming."],
+["me","Why me?"],
+["p2_ulla","Two runners. And you're the only man in Kell who isn't stiff."],
+{"bg":"iceline"},
+["nar","Out on the ice there's nothing to steer by. No trees, no hills, the sky the same white as the ground. Ulla runs the sled straight anyway, and as she runs she sings under her breath, short lines, in trade talk, for him."],
+["p2_ulla","From the hall door, walk to the black rock."],
+["p2_ulla","Put the dog star on your left ear."],
+["p2_ulla","Three spear-throws to the blue ice,"],
+["p2_ulla","and the seals are breathing there."],
+["nar","There's a black rock. She puts the faint star on her left ear. Three spear-throws on, the ice goes blue, and in the blue there are holes, and in the holes, something breathing."],
+["me","That's not a song. That's directions."],
+["p2_ulla","Every hunting song is a map. You sing it, you get there. Forget a verse, you don't come home. That's why we sing loud."],
+["think","A map you can't drop in the sea. That's clever."],
+["nar","Something else is breathing out here too. Ice wolves lie flat round the seal holes, white on white, waiting for the same dinner."],
+{"music":"battle"},
+{"battle":{"id":"c129b1","name":"The Blue Ice","area":"iceline","tier":65,"mission":"clear","style":"cold","braziers":3,"chill":4,"ally":"p2_ulla","waves":[[["frostthing",10],["frostthing",14]],[["frostthing",20],["frostthing",8]],[["frostthing",14],["frostthing",12]]],"tip":"The wolves got to the seal holes first. Clear them off. The fire-pots are the only warm places on open ice."}},
+{"music":"story"},
+["nar","The wolves won't leave the holes, so they go into them. Two at the end, knocked off the edge into the black water. They come up under the ice in the wrong place. {N} hears their claws on the underside for a while, scraping, looking for a hole that isn't there. Then nothing."],
+["nar","They take four seals. Ulla ties them on the sled by herself and won't let him touch the knots. Then the snow round the sled starts to lift in small lumps, everywhere, like bread rising."],
+["p2_ulla","Nest. We're standing on a nest. They want the meat. Hold the sled till the dogs can pull."],
+{"music":"battle"},
+{"battle":{"id":"c129b2","name":"Bread Rising","area":"iceline","tier":65,"mission":"hold","style":"cold","braziers":3,"chill":5,"time":55,"ally":"p2_ulla","waves":[[["frostthing",24]],[["frostthing",22],["frostthing",6]],[["frostthing",26]]],"tip":"A frost-thing nest under the sled. Hold the ground round the meat until the dogs are ready to run."}},
+{"music":"story"},
+["nar","The last of the nest goes under the sled runners as Biscuit pulls. It makes a noise like a biscuit tin stepped on. Biscuit doesn't look round. She's heard her name."],
+{"bg":"kell"},
+["nar","While they were out, Kell's hunters went to fetch the boat stuck in the ice. Forty of them, out along the white stakes with saws and ropes and every dog that could stand. Now the Present sits creaking at the edge of Kell's harbour ice. Pim, who walked in along the stakes on the fourth day as he promised and found a town of statues, is telling everyone it was his idea."],
+["nar","That night all of Kell eats in the long hall, round a fire so big the smoke-hole can't keep up."],
+{"L":"me","R":"a8_aran"},
+["nar","Dad sits on the bench beside {N} with a strip of seal fat in his fingers, turning it over like a letter in a language he doesn't read."],
+["a8_aran","Your mother would boil this for a week and still say it was raw."],
+["me","You've eaten worse. You ate Calder."],
+["a8_aran","Calder was bad. Calder never looked back at me."],
+["nar","He eats it anyway, all of it, slowly, because a woman across the fire is watching to see if he will. When it's gone she nods at him, satisfied, and he nods back, the lamp-man's nod."],
+{"L":"me","R":"p2_ulla"},
+["nar","When the seal is gone, a grandmother near the door starts a song under her breath. The bench beside her picks it up. Then the whole hall has it, children and all."],
+["p2_ulla","The oldest song. We sing it on the longest night. We missed the longest night. We were busy being statues. So we sing it now. Late."],
+["nar","She leans in and gives it to him in trade talk, a line behind the singing."],
+["p2_ulla","Once in an age the Root comes up. It comes up once, and it asks. Nobody knew the answer. The sea came over the hill."],
+["p2_ulla","Leave the cold town by the dog star. Go where the sea has no lamps. Climb where the lamps go up the cliff. Pass the white house that counts."],
+["p2_ulla","Where the warm water turns around, the stem stands up to the sky. There the Flower opens its hand."],
+["p2_ulla","Then the white boats came with stones. They pressed it down. They pressed it down. Pay the stone, and the sea stays down."],
+["me","What does it ask? The Root."],
+["p2_ulla","Grandad says it asks for the sea. That's the price of it. That's why we pay the stone."],
+["think","It comes up once, and it asks. And I healed it. I made it well enough to come up."],
+["nar","{N} stands up. Nobody asked him to. His legs aren't very steady, and he does it anyway."],
+["me","Tell them it was me. Last year, far north, the Root was being drunk dry, and I put everything back into it. That's why your stone got hungry. Tell them all of that. Don't make it softer."],
+{"if":"p2_ulla_part","then":[["nar","Ulla looks at him. This is the part he didn't tell her at the boathouse. He watches her hear it."],["nar","She doesn't hit him this time. She says it, in the old tongue, all of it, in a clear flat voice, the way you'd read a list. Then she sits down again, a little further from him than before."]],"else":[["nar","Ulla looks at him. Then she says it, in the old tongue, all of it, in a clear flat voice, the way you'd read a list."]]},
+["nar","The hall goes quiet. Even the fire seems to."],
+["nar","At the front, the old man from the step gets up. He's even bigger standing. He pulls his bear-fur cloak round his shoulders, and walks the length of the hall, past {N}, without looking at him, and out into the dark. The door bangs."],
+["p2_ulla","Elder Brannoch. My grandad. He'll talk to you tomorrow."],
+["me","Is that good?"],
+["p2_ulla","No."],
+{"gain":{"gold":3160,"xp":11480}},
+{"bg":"iceline"},
+{"music":"tense"},
+{"L":"me","R":"a9_orrel"},
+["nar","He can't sleep. The song won't leave him alone. Every hunting song is a map."],
+["nar","He goes down to the ship in the ice and sits on a crate in the hold with a lamp, and unfolds the map Orrel drew for him on the way south. Written-off shores in black. The white sails' road in red. He lays the verses over it, one line at a time."],
+["think","The cold town is Kell. The sea with no lamps, she marked that one black and wouldn't talk about it. Lamps going up a cliff. A white house that counts. That's the island."],
+["think","And south of the island, where her red line bends away round nothing, there's one small circle. She called it a reef."],
+["nar","Orrel is awake in her corner, watching him. She usually is."],
+["me","What's this?"],
+["a9_orrel","A reef. The white ships go round it."],
+["nar","{N} turns the map to the lamp. The circle is darker than every other mark on the page. The pen went round it, and round it again, and a third time, hard enough to dent the paper."],
+["me","You drew it three times. Nobody draws a reef three times. And it's on a map of where they sail. If they never sail there, why is it on the map at all?"],
+["nar","Orrel looks at the circle for a long time. Then at him. Then she does something he's never seen her do. She laughs, properly, once, like a cupboard door coming open."],
+["a9_orrel","The woman in white who made me gold. When I was nine. She talked in her sleep, on the boat. She said, south of the counting house there's a place where the sea wants to stand up. And we have been sitting on it since before there were shores."],
+["a9_orrel","I thought it was a dream she was having. I drew it three times because I've thought about it every year since."],
+["me","It's in Kell's song. The stem. The Flower. It's real."],
+["a9_orrel","Of course it's real, Mr Vey. Holding things down is the whole of their trade. You've met their hands."],
+["log","Every hunting song in Kell is a map. Kell's oldest song is a map too: south past the black sea, the cliff, the white island, to where the Flower comes up. Once in an age. It asks something. Nobody knows what."],
+["log","I told Kell's hall it was me who healed the Deep. Ulla said it for me word for word. Her grandad walked out. Orrel's reef is the Flower, and the white ships have been sitting on it."]
+]},
+{"id":"c130","act":20,"title":"Elder Brannoch","req":100,"blurb":"The elder of Kell is awake now. He has been saving something up to say.",
+"steps":[
+{"title":"The Beacon Cairn"},
+{"bg":"kell"},
+{"music":"story"},
+{"L":"me","R":"a8_aran"},
+{"if":"p2_thaw_feed","then":[["nar","In the morning Dad takes {N}'s hand without asking and turns it over in the light from the door, like a lamp glass he's checking for cracks."],["a8_aran","The grey's gone. That's good."],["me","Nothing's come back."],["a8_aran","It won't, yet. Stop trying to make it. You'll wear a groove."]],"else":[["nar","In the morning the root in the harbour is a foot taller. Dad stands at the door of the dog house with his cane and watches it the way he used to watch the sea from the Saltgate, as if staring hard enough might keep it where it is."],["a8_aran","It grew in the night. It'll grow tonight too. Kell will have to fish somewhere else, or live somewhere else."],["me","I know."]]},
+["a8_aran","The old man was up the post road before light. Then down at the harbour. He hasn't said a word to anyone. Not even to her."],
+{"L":"me","R":"p2_ulla"},
+["nar","Ulla is sitting on the hall step where her grandfather stood frozen, mending a harness that doesn't need mending."],
+["p2_ulla","Three hunters were on the far ice when Kell stopped. Two from the boat-house end. And Esk. Grandad's youngest. My uncle."],
+["me","Did they come back?"],
+["p2_ulla","In a white, Kell lights the black cairn on the ice. A fire on top. You steer to it. Nobody lit it. Nobody could. We were statues."],
+["p2_ulla","Sixty days. They didn't come back."],
+["nar","{N} looks out at the white, where the cairn would be, two hours off and too far to see."],
+["me","Then we go and light it."],
+["p2_ulla","Sixty days late."],
+["me","Late is still lit. If they're out there, they steer by it. If they're not, Kell sees it and knows we went."],
+["nar","Ulla looks at him the way she looks at tracks she doesn't trust."],
+["p2_ulla","Kell would say that's stupid."],
+["me","Is it?"],
+["p2_ulla","Yes. Get the oil."],
+{"bg":"iceline"},
+["nar","The beacon is a heap of black stones as tall as two men, with an iron basket for the fire on top, the only dark thing on the ice for miles. They see it for an hour before they reach it."],
+["nar","A spear-throw short of it, they find the hunters."],
+["nar","Three of them, sitting in a ring round a fire that went out a long time ago, backs to the wind, hoods up, sled beside them with nothing on it. Not stopped, like Kell was. Frozen the old way. The way the sea freezes. Grey-blue all through."],
+["nar","Ulla gets off the sled. She takes the lamp from {N} without asking and holds it close to each mouth, the way Dad did in the street. She waits a long time at each one. The flame doesn't lean."],
+["p2_ulla","Esk."],
+["nar","She takes off one mitt and puts it over his face. That's all. Then she puts her bare hand back in her coat, and stands up."],
+["p2_ulla","Light it anyway."],
+["me","Kell will see it and think they're coming home."],
+["p2_ulla","They are."],
+["nar","{N} climbs the cairn and pours the oil and lights it. It goes up tall and yellow in the grey afternoon. Below him Ulla lifts her uncle onto the sled by herself, and the other two, and ties them on, and won't let him help with the knots."],
+["nar","The fire on the cairn is the brightest thing for miles. Everything on the ice that drinks light turns toward it at once. And under their feet, with a long low groan, the floe starts to crack."],
+["p2_ulla","The fire's warming the ice. And they're coming for it. Run. RUN. Don't stop for anything."],
+{"music":"battle"},
+{"battle":{"id":"c130b1","name":"The Run Home","area":"iceline","tier":65,"mission":"escape","style":"cold","braziers":3,"chill":5,"time":60,"ally":"p2_ulla","waves":[[["frostthing",22],["frostthing",4]],[["frostthing",18],["keeper",2],["frostthing",6]],[["frostthing",26]]],"tip":"The ice is breaking and everything hungry is coming for the beacon. Run for Kell with the sled. Don't stand still: the cold catches anyone who stops."}},
+{"music":"story"},
+["nar","They come into Kell at a dead run, with the ice splitting behind them in long black lines and the last frost-things going down into the water, legs still going. The dogs' tongues are out to their collars. Nobody on the sled moves. Nobody on the sled is going to move again."],
+{"bg":"kell"},
+{"L":"me","R":"p2_brannoch"},
+["nar","He's waiting at the top of the street. He saw the cairn lit. Everyone in Kell saw it. Half the town is behind him on the snow."],
+["nar","The sled stops. Brannoch walks to it. He looks at the three on it for a long time, and then at one of them. He unties his son by himself, lifts him off like a child, and lays him on the snow. He takes off the bear-fur cloak and puts it over him."],
+["nar","Then he turns round and walks at {N}, and hits him with a whale-bone club, flat across the chest, so hard {N} goes off his feet and lands on his back in the snow."],
+["p2_brannoch","They told us your name."],
+["nar","His trade talk is slow and rusty and very clear."],
+["p2_brannoch","The white men stood on my step and read it off a paper. The north has stopped paying. A boy called Vey. Your share is now everything. Then they took us."],
+["p2_brannoch","Sixty days I stood on that step with nothing in my head but your name. VEY. Sixty days. And my son was out here with his back to the wind, looking for a fire."],
+["nar","Ulla is shouting at him in the old tongue. Dad is coming up the street on his cane as fast as he can, which isn't fast. {N} gets up on one elbow."],
+["me","Leave him. Let him."],
+["think","I'm not going to hurt this man. He's earned one go at me. He's earned more than one."],
+{"music":"boss"},
+{"battle":{"id":"c130b2","name":"The Elder's Grief","area":"kell","tier":65,"mission":"duel","style":"cold","braziers":4,"chill":4,"boss":"a20_brannoch","tip":"Brannoch isn't fighting to win. He's fighting because his son is dead. Keep away from the club, stay near the fires, and wear him down without breaking him."}},
+{"music":"story"},
+["nar","It goes on a long time. {N} never hits him hard. He takes his feet out from under him. He steps away. He lets a blow go past his ear and feels the wind of it. He takes one on the cheek that he could have stopped, and lets it open his face."],
+["nar","At the end the old man is on his knees in the snow, the club in two pieces, breathing like a forge bellows. He looks at {N} through the white hair stuck to his face."],
+["p2_brannoch","You didn't hit back."],
+["me","You've had a bad year. I gave it to you."],
+{"if":"p2_thaw_feed","then":[["p2_brannoch","Ulla says you went up my hill and put your hand in my cup. Your whole hand. Until it let us go."],["me","Yes."],["p2_brannoch","That is the elder's job. Forty-one winters I put my hand in first. Nobody ever did it for me. Not once."],["p2_brannoch","I can hate you for my son. Kell can't call you a thief."]],"else":[["p2_brannoch","You broke our stone and gave our harbour to the Root. You didn't ask Kell."],["me","Kell was a statue. I asked the only one awake. She told me to pick."],["p2_brannoch","Then you picked. And you stood in my street all night with the white things on you when you could have gone back to your boat. A thief runs. You didn't run."],["p2_brannoch","I can hate you for my son. I can't call you a thief."]]},
+["nar","He gets up. It takes a while. Nobody helps him, because nobody would dare."],
+["p2_brannoch","Your song goes south. The black sea, the cliff, the white house. You'll need somebody who knows the ice past Gull Point. Somebody who saw all of it with her eyes open while the rest of us were stone."],
+["nar","He doesn't look at Ulla. He doesn't need to. Ulla stands up very straight."],
+["p2_brannoch","Take my granddaughter as far as the ice goes. And when you get to the white house, you say my son's name to whoever sits there. Esk, son of Brannoch, who waited for a fire. To their faces."],
+["me","I will."],
+{"gain":{"gold":3200,"xp":11600}},
+{"music":"tense"},
+["nar","That night Kell cuts a hole in the harbour ice and gives the three hunters to the sea, the Kell way, one at a time, with everyone stamping three times on the ice as each one goes down. Brannoch stamps the hardest. {N} stands at the back, with his face still bleeding, and stamps too."],
+{"bg":"iceline"},
+{"L":"me","R":"a3_pim"},
+["nar","Later, the Present sits in the ice at the edge of town, creaking to herself. Pim is on deck in the dark with a lantern, splicing a rope that was fine this morning. He looks up at {N}'s face and winces."],
+["a3_pim","That's open."],
+["me","An old man opened it."],
+["a3_pim","Did you have it coming?"],
+["me","Yes."],
+["nar","Pim nods, as if that settles the medical side of things, and goes back to the rope."],
+["a3_pim","My uncle Abner says the sea doesn't hate anybody. It just doesn't stop. That old man was the sea today. Tomorrow he'll be a man again, and he'll be embarrassed, and you'll both pretend it didn't happen."],
+["me","Is that how it works?"],
+["a3_pim","No idea. It's how it works on boats."],
+["nar","He ties off the splice and bites the end. Then he holds out the lantern so {N} can see the knot. It's a good knot. {N} says so. Pim pretends not to care and is obviously very pleased."],
+["a3_pim","You keep putting your hands in things, Vey. Posts. Cairns. Old men. One day something's going to keep one."],
+["me","Then I'll learn to do it with the other one."],
+["log","We lit Kell's beacon sixty days late. Three hunters were sitting a spear-throw short of it. One was Esk, Brannoch's son."],
+["log","Brannoch knew my name. The white men read it to him. He hit me till he couldn't. I didn't hit back. Now Ulla is my guide, and I owe Esk's name to the white island."]
+]},
+{"id":"c131","act":20,"title":"Seren's Camp","req":100,"blurb":"A hut on a rock, a woman who left in a hurry, and a bundle somebody badly wants burned.",
+"steps":[
+{"title":"Gull Point"},
+{"bg":"kell"},
+{"music":"story"},
+{"L":"me","R":"p2_ulla"},
+["nar","The cut on {N}'s face has stiffened overnight into a line he can feel when he talks. Ulla looks at it at breakfast, approves of it, and says nothing."],
+["me","Your song gets me to a cliff and a white island. It doesn't tell me what's on them. Has anyone come back from down there? Anyone at all?"],
+["p2_ulla","Nobody from Kell goes south. South is where the white boats go."],
+["nar","She chews on that, and on a strip of dried seal, for a while."],
+["p2_ulla","The sword woman. The rude one. She came at the end of summer, before the stop. A gold woman, with a temper and two black boats. Eleven fighters. They camped at Gull Point a whole moon, watching the white ships go by. They took one. They brought the hooks off it to Kell and sold them to the smith."],
+["me","Gold? Like gold paint?"],
+["p2_ulla","Gold like gold. She said she wasn't any more. She was lying. You could tell from how she stood."],
+["think","Seren."],
+["me","Did she leave anything at Gull Point?"],
+["p2_ulla","A hut. Her things. She said she'd be back for them."],
+["p2_ulla","She also said if a Vey came asking, to tell him to mind his business. In those words. I forgot until now."],
+["me","That's definitely her."],
+{"bg":"iceline"},
+["nar","Biscuit takes them north along the shore for an hour, past cliffs with birds' nests frozen into them like buttons. Ulla talks the whole way, mostly to the dogs, partly to him. He learns that the smith's wife is the best cook in Kell and that nobody is allowed to say so in front of the smith."],
+["nar","Gull Point is a crooked black rock sticking out of the ice like a bent finger. On the knuckle there's a stone hut with a turf roof, two empty boat-sheds, and a tall pole with a barrel nailed to the top for a lookout."],
+["nar","They smell smoke before they round the rock. Below the hut, a narrow white cutter is dragged up on the stones. Hook-men are carrying rope and sailcloth out of the boat-sheds by the armful and feeding a bonfire, tidy and quick, like men clearing a house after a funeral."],
+["nar","One stands by the fire with a list."],
+["p2_ulla","They're burning her camp."],
+["me","They're burning her notes. That's what the list is. Somebody told them where she sat."],
+["think","If they burn it, I go south blind. I'm not going south blind."],
+{"music":"battle"},
+{"battle":{"id":"c131b1","name":"The Point","area":"iceline","tier":66,"mission":"clear","style":"cold","braziers":3,"chill":4,"ally":"p2_ulla","waves":[[["pruner",18],["frostthing",6]],[["pruner",14],["whitemarine",6]],[["whitemarine",8],["pruner",14]]],"tip":"The hook-men are burning Seren's camp. Stop them before the hut goes up. Keep warm near the fire-pots."}},
+{"music":"story"},
+["nar","The marines lock their white shields on the shingle. {N} doesn't hit the shields. He hits the ice behind them, where the shingle meets the sea, and the shelf they're standing on tips back into the water all at once with all of them on it. Heavy armour. Black water. Nobody comes up."],
+["nar","The man with the list goes into his own fire. He doesn't scream. They never do. The list goes first."],
+["nar","But one of them got a lamp of oil through the hut door before he died. The turf roof is smoking. Then it's burning."],
+["p2_ulla","Her things!"],
+["nar","{N} is already through the door."],
+["nar","Inside it's all smoke and heat and noise. A cot. A table. On the wall by the cot, a tally of days scratched into the stone, thirty-one of them, each one cut deep, like she was angry with every single day. A sea-chest with the lid open and papers on fire on the top of it. He shoves his arm in under the burning layer and finds a bundle at the bottom, wrapped in oilcloth, tied with a gold cord. He gets it under his coat and comes out backwards with his sleeve alight, and Ulla rolls him in the snow like a dog that's found something to roll in."],
+["nar","When he sits up, the cutter's second boat is coming in fast through the broken ice, full of grey hoods, to finish the job."],
+["p2_ulla","More!"],
+["me","Then we keep the rock. Nobody gets this off me."],
+{"music":"battle"},
+{"battle":{"id":"c131b2","name":"Keep the Rock","area":"iceline","tier":66,"mission":"hold","style":"cold","braziers":4,"chill":4,"time":50,"ally":"p2_ulla","waves":[[["pruner",16],["frostthing",10]],[["frostthing",22],["pruner",8]],[["whitemarine",6],["pruner",14]]],"tip":"They want the bundle under your coat. Hold the rock by the burning hut until the last boat gives up."}},
+{"music":"story"},
+["nar","The last of them try to get back into their boat. {N} puts a Lancet through its bottom boards at the waterline. It fills in a breath and goes down under the floe with all of them in it, still holding their hooks."],
+["nar","The cutter drifts off the shingle on its own, burning, and nobody is left on board to put it out."],
+{"gain":{"gold":3240,"xp":11720}},
+{"bg":"kell"},
+{"music":"tense"},
+["nar","Back in Kell, late, with eight dogs snoring round the stove, {N} unties the gold cord."],
+["nar","Seren's papers aren't written in words. They're pencil ticks. Short ones and long ones, in rows, page after page."],
+["p2_ulla","She can't write."],
+["me","She can. She doesn't want anyone else to read it. That's lamp-code. Long and short. The fleet's code. The whole coast learned it the night everybody talked by lamp."],
+["nar","He reads the first row out loud. It comes out nonsense. He reads it again. Still nonsense. He stares at it till his eyes hurt."],
+["think","Names go tail first. That's the rule in Dad's old signal book. Dad flashed our name off Calder's beacon towers every spring for fourteen years, tail first. Half of Calder grew up watching it."],
+["nar","He reads the row backwards. It's a sentence."],
+["me","She's written everything backwards. Every word. Tail first. That's my family's trick. She stole it off my dad."],
+["p2_ulla","Is that rude?"],
+["me","Very. Hang on."],
+["nar","He thinks about Seren on Gull Point for a whole moon, watching ships with a borrowed code, writing his family's trick backwards in her head every time she wrote anything at all."],
+["nar","It takes him half the night. Ulla falls asleep on Biscuit, and Biscuit falls asleep on Ulla, and {N} reads on by the lamp."],
+["nar","Ship counts first. Every white ship that passed the point, with the day. Thirty-one going south. Four coming north. Next to them, in Seren's hard hand: THEY GO DOWN HEAVY AND COME BACK LIGHT."],
+["nar","Then a drawing, the only one, done over and over until it was right. A cliff above black water. Lamps going up the cliff in long lines. Under it: EVERY SHIP SOUTH STOPS UNDER THIS. LIGHT GOES UP. NOTHING COMES DOWN. THE HUNTERS CALL THE WATER HUSH."],
+["nar","Then a page on its own, written smaller, pressed harder."],
+["nar","IF VEY COMES THIS WAY HE WILL WANT TO FIX IT. HE FIXES THINGS THE WAY A BIG WAVE FIXES A BEACH. TELL HIM KELL IS WHAT HIS FIXING COSTS. TELL HIM I AM NOT HIS TO FIX EITHER."],
+["nar","{N} reads that one twice. He doesn't read it out loud. Ulla, it turns out, isn't asleep."],
+["p2_ulla","What does that one say?"],
+["me","That I break things by mending them."],
+["p2_ulla","Is she right?"],
+["me","Half right. Half right is the worst kind."],
+["nar","The last page is a single row, in a hurry, the ticks smudged."],
+["nar","ICE COMING. GOING SOUTH INTO THE BLACK WATER WITH ELEVEN. DON'T FOLLOW."],
+["think","She knew I'd read it. She knew I'd follow. She wrote it anyway, so later she can say she told me."],
+{"L":"me","R":"a8_aran"},
+["nar","Dad has been awake for a while, on his blanket by the door, watching the lamp. He shuffles over on his knees and reads the last page upside down. He can read lamp-code faster than {N} can. He taught a whole wall to."],
+["a8_aran","Tail first. That's mine. Nobody asked me."],
+["me","Would you have said yes?"],
+["a8_aran","I'd have said it's a terrible code and she should use it."],
+["nar","He turns back to the page about the wave, and reads it, and is quiet."],
+["a8_aran","She's right about the wave."],
+["me","Thanks, Dad."],
+["a8_aran","She's wrong about the beach. I lit a sea wall for nine years. A beach comes back after every wave. Different. But back."],
+["nar","He lies down again with his back to the lamp, which is how he says goodnight."],
+["me","We're following her."],
+["a8_aran","I know. I heard you decide it an hour ago. You breathe different."],
+["log","Seren camped on Gull Point last autumn and watched the white ships. They go south heavy and come back light. She drew a cliff over black water where the lamps go up. Hush."],
+["log","She wrote her notes in lamp-code, tail first, our trick. She thinks I fix things like a wave fixes a beach. She went into the black water with eleven. She said don't follow."]
+]},
+{"id":"c132","act":20,"title":"Whiteout","req":100,"blurb":"A white ship, a white storm, and a man standing very still in the middle of both.",
+"steps":[
+{"title":"A White Ship"},
+{"bg":"kell"},
+{"music":"tense"},
+{"L":"me","R":"p2_ulla"},
+["nar","An hour before dawn every dog in Kell starts to howl at once. They stand in the snow with their noses toward the harbour mouth and won't be shushed."],
+["nar","By first light there's a ship out past the edge of the ice. White hull, white sails furled, very still, as if it had been standing there all winter and Kell had only just noticed."],
+["p2_ulla","The boat-house hunters saw a man come down off it. One man. He walked out across the ice a mile and stopped. He's still standing there. Grey coat. No hood. He hasn't moved since."],
+["nar","{N} doesn't ask what the man's hands look like. He knows. He has seen them every night since the stairs on Lantern Row. Very still hands."],
+["think","Mercer."],
+{"if":"p2_thaw_feed","then":[["nar","He's got almost nothing in him. The post on the hill still has most of it. On a good morning he can make two motes and a headache. He doesn't care."]],"else":[["nar","He's got all of it. Every bit of light he ever grew, in his hands, wanting one place to go."]]},
+["nar","To the north the sky has gone the colour of milk. The far end of the street is going soft at the edges, fading out and back like breath on a window."],
+["p2_ulla","A white's coming. Nobody goes out on the ice in a white. That isn't brave. It's dinner."],
+{"L":"me","R":"a8_aran"},
+["nar","Dad is in the doorway of the dog house. He's heard. Kell is small."],
+["a8_aran","Not angry. Not today. Angry is what he wants."],
+["me","He came up our stairs, Dad."],
+["a8_aran","I know where he came. I've climbed those stairs in my head every night since."],
+["nar","For a moment neither of them says anything. Dad's knuckles are white on his cane."],
+["a8_aran","Then don't throw it. Whatever you've got. Hold it. Hold it the way I showed you on the boat, and see what he does when there's nothing moving to hit."],
+{"L":"me","R":"p2_ulla"},
+{"choice":[{"t":"Go alone. Now.","note":"You went out into the white alone to find Mercer. Nobody else was going to be near him. Not again.","set":{"p2_whiteout_alone":1},"steps":[["me","I'm going on my own. He doesn't get near anyone else of mine. Not ever again."],["p2_ulla","You'll walk in circles in the white till you sit down. Then you won't get up."],["me","Then light fire-pots at the end of the street. I'll walk toward them."],["nar","Ulla stares at him. Then she pulls off her outer mitts, the fur ones, and shoves them hard against his chest."],["p2_ulla","Bring those back. They were my gran's. If you die in them I'll be very angry."]]},{"t":"Take Ulla. She knows the white.","note":"You took Ulla into the white with you. She got you there. You were going to need someone to get you back.","set":{"p2_whiteout_ulla":1},"steps":[["me","Walk me out there. You don't fight. You find him for me, and you find the way home after. I can't read the white. You can."],["p2_ulla","You want me to walk you to him."],["me","I want you to walk me home after. Stay back from him. He kills people who are good at holding things still."],["nar","Ulla thinks about that. Then she picks up her spear."],["p2_ulla","Hold my belt. Don't let go of it for anything. If I stop, you stop, even if he's right there."]]}]},
+{"bg":"iceline"},
+["nar","Two hundred steps out, Kell is gone behind them like a door shut."],
+["nar","There's no sky and no ground. Just white, close enough to lick, moving. The snow doesn't fall. It goes round. {N} holds his hand out in front of his face and can't see his fingers. He can hear, though."],
+["nar","Off to the left, a chain rattling. Something heavy thumps into the drift a yard away and gets dragged off again, scraping. Then the same on his right. Somebody is casting blind."],
+["think","They can't see me either. They're fishing."],
+["nar","The next cast doesn't miss. A hook goes through the back of his coat and yanks him off his feet."],
+{"music":"battle"},
+{"if":"p2_whiteout_ulla","then":[{"battle":{"id":"c132b1","name":"Hooks in the White","area":"iceline","tier":66,"mission":"survive","style":"cold","braziers":3,"chill":6,"time":60,"ally":"p2_ulla","waves":[[["pruner",18],["frostthing",8]],[["pruner",16],["frostthing",12]],[["whitemarine",6],["pruner",16]]],"tip":"A whiteout, and hooks coming out of it. Stay close to the fire-pots: out here the cold is worse than the chains."}}],"else":[{"battle":{"id":"c132b3","name":"Hooks in the White","area":"iceline","tier":66,"mission":"survive","style":"cold","braziers":3,"chill":6,"time":60,"waves":[[["pruner",18],["frostthing",8]],[["pruner",16],["frostthing",12]],[["whitemarine",6],["pruner",16]]],"tip":"A whiteout, and hooks coming out of it. Stay close to the fire-pots: out here the cold is worse than the chains."}}]},
+{"music":"tense"},
+["nar","A hook in your coat is a chain, and a chain leads back to whoever threw it. {N} follows them in, hand over hand. The first chain ends at a hook-man backing away into a seal hole he can't see, and the current under the ice has him before he can shout. The second ends at a man who stood still in the white for too long, waiting for a bite. He's gone hard all through. When {N} shoves past, he snaps at the knees like a frozen post."],
+["nar","And then, between one step and the next, he walks out of the white into a hollow of clear air. The storm goes round it like water round a post. Inside it, the snow lies flat and still."],
+["nar","Mercer is standing in the middle, exactly where the hunters said, with snow on his shoulders and his sword in its sheath. He looks like a man waiting for a ferry that has never once been late."],
+{"L":"me","R":"p2_mercer"},
+["me","You came up our stairs."],
+["p2_mercer","Yes."],
+["me","She was fourteen."],
+["p2_mercer","She held well. Better than you do."],
+["nar","He says it the way you'd say a fence is straight."],
+{"if":"p2_thaw_feed","then":[["p2_mercer","A post on this shore was paid in full four days ago. Out of one hand. Posts aren't paid out of one hand. I was sent to see whose."]],"else":[["p2_mercer","A post on this shore went dark four days ago. Posts don't go dark. I was sent to see who."]]},
+["p2_mercer","Now I've seen."],
+["think","All the way south I've known what I'd say to him. Every word. It's all gone. There's just my hands."],
+{"music":"boss"},
+{"battle":{"id":"c132b2","name":"The Still Man","area":"iceline","tier":66,"mission":"duel","style":"cold","braziers":3,"chill":6,"boss":"a20_mercer","tip":"Mercer, in the white. He waits for you to open up, then strikes once. Don't throw everything. Keep moving between the fire-pots: the cold hits harder than he does."}},
+{"music":"tense"},
+["nar","{N} throws everything at him. That's the trouble."],
+["nar","He's never been this angry in his life, and it comes out of him wide and loud and wasted. Motes everywhere. Lancets into the snow. And Mercer stands in the middle of it with his light held dead still inside him, not moving at all, and every time {N} opens up, the sword comes out once, and goes in, and goes back."],
+["nar","Every cut is small. A sleeve. A cheek, the other one from Brannoch's. The back of a hand. Mercer isn't trying to finish him. He's ticking off the gaps, one at a time, like a clerk going down a list."],
+["nar","He goes down. He gets up. He goes down again."],
+["nar","The third time he's on his knees, he stops. Not because he wants to. Because there's nothing left to throw. And in the gap where the throwing was, he remembers a stone door on a hill, and his dad on a deck, and a held breath."],
+["nar","He holds."],
+["nar","Mercer's sword comes in for the last time, and hits a single mote held dead still in the air in front of {N}'s chest. It stops. The sound is very small and very clean, like a fingernail on a glass."],
+["nar","For one breath Mercer's face changes. Not much. The way a shopkeeper's face changes when the till comes out a penny wrong."],
+["nar","Then the held mote breaks, because {N} can't keep it, and he goes face down in the snow, and the cold flat of the blade rests on the back of his neck."],
+["me","Go on, then."],
+["p2_mercer","Your bill isn't due."],
+["me","Then do it now and save yourself the paper."],
+["p2_mercer","You're itemised, Mr Vey. You'll be collected whole, at the white house, on the day. A light spilled on the ice is a loss on the books. I don't make losses."],
+["nar","The blade lifts. Mercer wipes it on his sleeve and walks back into the white, and the white closes behind him like a door."],
+["nar","{N} gets up on his knees and screams after him. Her name. Every word he has. Every word he didn't say on the stairs. He screams until his voice goes, and then he keeps going without one."],
+["nar","Nobody answers. The snow starts to move again."],
+["think","He didn't spare me. He filed me."],
+{"if":"p2_whiteout_ulla","then":[["nar","Ulla finds him by the noise. She doesn't say anything. She grabs the back of his hood and walks him home through the white like a dog that's got off its lead, left, left, stop, left, and he lets her."]],"else":[["nar","After a long time there's a light in the white. Then another beside it. A line of fire-pots, low and yellow, at the end of a street. He walks toward the nearest one. Then the next. He doesn't remember the last few."]]},
+{"bg":"kell"},
+{"L":"me","R":"a8_aran"},
+["nar","He comes round in the dog house with his feet in a bucket of water that feels like boiling and is actually only warm. Dad is on an upturned crate beside him, rubbing his hands one finger at a time, the way you'd work oil into a cold lamp wick."],
+["a8_aran","Did you hold?"],
+["me","Once. One mote. His sword stopped on it."],
+["nar","Dad's hands stop for a moment. Then they go on."],
+["a8_aran","Once is a start. At your age I couldn't hold my own tea still."],
+["me","He said I'm itemised. He said I'll be collected whole, on the day."],
+["nar","Dad doesn't say anything for a long time. When he does, his voice is very quiet and very level, the voice he uses on a lamp that's about to go out in a gale."],
+["a8_aran","Then we'll see that the sum's wrong when they come to add it up."],
+{"gain":{"gold":3280,"xp":11840}},
+["log","Mercer was waiting in the white. I threw everything at him and it was all wasted. Then I held one mote still, and his sword stopped on it. Once."],
+["log","He could have killed me. He said my bill isn't due. I'm on a list, to be collected whole. I can live through him now. I can't beat him. Not yet."]
+]},
+{"id":"c133","act":20,"title":"The Cold Gift","req":100,"blurb":"Kell gives one gift to anyone who leaves. Just one, and you keep it.",
+"steps":[
+{"title":"Leaving Kell"},
+{"bg":"kell"},
+{"music":"story"},
+{"L":"me","R":"p2_ulla"},
+["nar","For two days {N}'s fingers feel like sausages full of pins. On the third morning he can do up his own buttons, and Ulla comes into the dog house to look at them."],
+{"if":"p2_whiteout_alone","then":[["nar","First she unhooks her gran's mitts from the drying line and turns each one inside out, looking for burns. Then she punches him in the shoulder with her whole weight behind it."],["p2_ulla","You went alone. Into a white. If you do that again, I'll tell the white it can have you."],["me","That's fair."],["p2_ulla","I know it's fair. I said it."]],"else":[["p2_ulla","You walked where I said. Mostly. You let go of my belt once."],["me","He was right there."],["p2_ulla","That's why you hold on. When it's right there."]]},
+{"L":"me","R":"a3_pim"},
+["a3_pim","She's frozen in to the rails, Vey. The Present. I can saw ice for a week, or someone can give me a lot of heat in one go. I'd prefer the heat. My arms prefer the heat."],
+["me","Then we leave tomorrow, if Kell will lend us fire."],
+["a3_pim","Kell will lend you anything if you take that dog off my deck. She's eaten a rope."],
+{"L":"me","R":"p2_brannoch"},
+["nar","He finds Brannoch in the long hall, alone, with a bowl in his hands he isn't drinking from. The bruises from the beacon night are going yellow on both of them."],
+["me","I'm going south tomorrow. Where the white boats go. I came to tell you before I did it, not after."],
+["p2_brannoch","That is new for you, I think."],
+["me","Yes."],
+{"if":"p2_thaw_feed","then":[["p2_brannoch","The stone on the hill is still full of you. Next winter it will be hungry again, and it will want us, the way it always has. So go to where the white boats go and end it there. Before winter."]],"else":[["p2_brannoch","Kell is moving up the hill. The harbour belongs to your root now. We have moved before. The old song says so. Go where the white boats go and tell them Kell isn't theirs to write off."]]},
+["p2_brannoch","And Kell sends someone. One of us, to see the white house with Kell's eyes, and come home and say what is true, in our tongue. That is the old way."],
+["nar","He doesn't say who. He looks at the door. Ulla is leaning in it with her spear, pretending not to listen, very badly."],
+["nar","{N} goes over to her. He doesn't ask Brannoch. He asks her."],
+["me","Do you want to come? Not because he says. Nobody's asked you anything for sixty days. I'm asking."],
+["nar","Ulla frowns at him. Not angry. Puzzled. As if he's handed her a tool and she can't see which end you hold."],
+["p2_ulla","Nobody asked me anything ever. I'm twelve."],
+["p2_ulla","Yes. I want to. Biscuit comes. The others stay with Papa. Mama will say if I die she'll be very angry with me. She'll mean it."],
+["me","Then I'll ask them too."],
+["p2_ulla","Ask who?"],
+["me","Your mum and dad. It's their daughter."],
+["nar","Whale ribs make the fence round Ulla's yard. Inside, her mother stands over the pot on the stove, humming her four notes. Her father is mending a net by the window. Outside, the gutter has its nail in at last. They both stand up when {N} ducks in through the door, and look at him with Ulla's exact face, twice."],
+["nar","He asks them. Ulla puts it into Kell words as he goes, half a breath behind him, without making any of it gentler. Her mother asks one question back, short and sharp."],
+["p2_ulla","She says, will you bring me home."],
+["me","Tell her I won't promise. I don't do promises any more. Tell her I'll try harder than I've tried at anything."],
+["nar","Ulla passes it on, word for word. Her mother studies {N} the way Ulla studies tracks, slow and thorough, from his boots to the new cuts on his face. Then she nods, sharp, and turns back to the stove, and hums louder than before, and worse, so that nobody in the room has to say anything else."],
+{"bg":"iceline"},
+{"music":"tense"},
+{"L":"me","R":"p2_ulla"},
+["nar","That evening they load the Present by fire-pot light. Seal fat, furs, dried fish, a sled lashed upside down on the deck. Biscuit supervises from the top of the hatch."],
+["nar","Then Biscuit stands up and growls at the dark."],
+["nar","Out on the ice, coming from the white ship's side, lanterns. Thirty or more. Hook-men, and white marines behind them, carrying pots of oil and long iron bars. They aren't heading for the town. They're heading for the stern."],
+["think","The rudder. Mercer said I'll be collected on the day. A debtor stuck in the ice can't be late, and he can't go anywhere they haven't planned."],
+["me","They want us frozen in till they're ready for us. Keep them off the stern."],
+{"music":"battle"},
+{"battle":{"id":"c133b1","name":"The Stern","area":"iceline","tier":67,"mission":"hold","style":"cold","braziers":4,"chill":5,"time":55,"ally":"p2_ulla","waves":[[["pruner",20],["frostthing",8]],[["whitemarine",8],["pruner",14]],[["pruner",18],["keeper",3],["whitemarine",4]]],"tip":"They want to burn the rudder and freeze the Present in. Hold the ice by the stern. Stay close to the fire-pots."}},
+{"music":"story"},
+["nar","{N} breaks the first oil pot in its carrier's arms. Burning oil runs out across the ice under the rest of them, and the ice goes soft, and they go through it all together in a ring, still holding their bars."],
+["nar","One marine gets as far as the rudder. Ulla puts her spear in under the rim of his helmet and leans on it, both hands, until he stops pushing back. Then she wipes the glass tip in the snow, very carefully, the way her grandfather wipes his."],
+{"music":"story"},
+{"L":"p2_ulla","R":"p2_brannoch"},
+["nar","Kell comes down to the ship after. Not all of it. Enough. Brannoch walks at the front, slowly, with a small clay pot in his hands, a lid on it, smoke coming out round the edge. Ulla goes to stand beside him with something long, wrapped in fur."],
+["p2_brannoch","Kell gives one thing to anyone who leaves to do Kell's work. One. You choose it. You keep it. There's no taking it back and no trading it, not tomorrow and not ever."],
+["p2_brannoch","A coal from the long hall fire. It has never gone out in three hundred winters. It goes where you go."],
+["p2_ulla","Or black glass from the cold cliffs. A spear tip. It bites, and what it bites stays bitten."],
+["me","Which would you take?"],
+["p2_ulla","If I tell you, it's my gift. Pick."],
+{"choice":[{"t":"Take the hearth-coal.","note":"You took the coal from Kell's long hall fire. Its warmth reaches whoever stands near you. This choice is permanent.","set":{"p2_gift_hearth":1},"steps":[{"gift":"hearth"},["nar","{N} takes the clay pot from Brannoch's hands. It's warm right through, warmer than a pot with one coal in it has any right to be. He feels the warmth reach out past him, a step, two steps. To Ulla. To the dog on the hatch. To Dad by the rail."],["p2_brannoch","It's never gone out. If it goes out with you, I'll know."]]},{"t":"Take the black glass.","note":"You took the black glass spear tip from Kell's cold cliffs. What you hit hard, it slows. This choice is permanent.","set":{"p2_gift_frostbite":1},"steps":[{"gift":"frostbite"},["nar","{N} folds back the fur. The glass is black and long and thin, like a shard of night. It's so cold it feels wet. When he closes his fingers round it, his light pulls in tight and narrow behind it, a held breath with an edge."],["p2_ulla","Good. Now when you hit something, it stays hit."]]}]},
+{"gain":{"gold":3320,"xp":11960}},
+["nar","Then Kell lights the way out."],
+["nar","They come down onto the ice in a long double line from the Present's bow toward open water, and every one of them sets a fire-pot down at their feet and knocks the lid off. The ice between the lines starts to sweat, then soften, then crack into a dark lane."],
+["nar","And up the lane, glowing blue-green, come root-eels, out of the water the Root has been warming under Kell all winter. And frost-things, off every floe, for all that fire."],
+["p2_ulla","Root-eels! Keep them off the deck till we're through!"],
+{"music":"battle"},
+{"battle":{"id":"c133b2","name":"The Lane of Fires","area":"iceline","tier":67,"mission":"survive","style":"cold","braziers":3,"chill":5,"time":60,"ally":"p2_ulla","waves":[[["rooteel",18],["frostthing",10]],[["frostthing",20],["rooteel",12]],[["rooteel",22],["frostthing",8]]],"tip":"The ice is opening and the Root's eels are coming up the lane. Keep them off the deck until the Present is through."}},
+{"music":"story"},
+["nar","The last eel comes over the rail glowing and goes back over it in two halves. The Present shoulders the last of the ice aside with a long scraping groan, and then there's water under her, black and moving, and the sail fills."],
+["nar","Behind them, the double line of fire-pots runs all the way back to Kell, like a street with its lamps lit. Somewhere at the end of it, a big old man is standing very still with his arm up. Not pointing at the sea this time. Just up."],
+["nar","Ulla stands at the stern with Biscuit and watches until the last pot is a spark. She doesn't cry. Biscuit does, a long thin howl, and Ulla lets her do it for both of them."],
+{"L":"me","R":"a8_aran"},
+["nar","Dad comes and leans on the rail beside {N}, cane hooked over it, watching the sparks go out one by one."],
+["a8_aran","You asked her mother."],
+["me","It's her daughter."],
+["a8_aran","Took me fourteen years and a sea to learn to ask your mother anything. You did it in a kitchen in an afternoon."],
+["me","I had a translator."],
+["a8_aran","That helps. I'll grant you that helps."],
+{"L":"me","R":"a9_orrel"},
+{"if":"p2_orrel_free","then":[["nar","That night, once the last fire-pot is out of sight, {N} goes down to the bilge for the irons he threw there on the white road. Orrel is sitting on the hatch. She holds out her wrists before he can ask."],["a9_orrel","Past the ice, boy, I'd like you to know where my hands are. So would I."]],"else":[]},
+["nar","By morning the ice is gone behind them. Orrel is on deck, in her irons, at the rail, facing south. {N} stands beside her, because she's looking at something."],
+["a9_orrel","Every chart I ever saw stops about here. The sea past this line is just drawn black. No soundings. No names."],
+["me","Kell has a name for it."],
+["a9_orrel","So do sailors. They don't say it on deck."],
+["log","Kell gave us a lane of fires out through the ice. Brannoch sent Ulla with us as Kell's eyes. Biscuit came too. She has eaten a rope."],
+["log","I asked Ulla if she wanted to come before I let anyone decide it for her. She said nobody had ever asked her anything. Now we go south, past where the charts stop."]
+]}
+],
+"jobs":[{"id":"j_a19_seals","name":"Seal Hole Watch","giver":"p2_ulla","tip":"Kell needs meat, and everything on the ice wants the same seals. Hold the seal holes while the hunters fish.","req":20,"area":"iceline","tier":63,"mission":"hold","time":55,"style":"cold","braziers":3,"chill":4,"waves":[[["frostthing",20],["frostthing",5]],[["frostthing",18],["frostthing",8]],[["frostthing",24],["rooteel",6]]],"boss":null,"reward":{"gold":3100,"xp":8400},"bg":"iceline","intro":[{"L":"me","R":"p2_ulla"},["p2_ulla","Bera's fishing the seal holes. Everything with teeth is coming to watch. Stand by the fire-pots and kill what comes."],["me","How long?"],["p2_ulla","Till she's got four. Or till you're a seal. Whichever."]],"outro":[{"L":"me","R":"p2_ulla"},["nar","The last frost-thing cracks in half under {N}'s heel. The wolves lie round the seal holes where they dropped, stiff already, their blood frozen into red glass on the ice."],["p2_ulla","Four seals. Bera says thank you. She said it in the old tongue, so it was ruder than that."]]},{"id":"j_a19_stump","name":"The Stump","giver":"p2_brannoch","tip":"Grey hoods still climb the post road at night to read the broken stump. Frost-things nest in the warm ring round it. Brannoch wants the hill clean.","req":20,"area":"tithepost","tier":63,"mission":"clear","time":0,"style":"cold","braziers":4,"chill":4,"waves":[[["pruner",14],["frostthing",10]],[["keeper",4],["pruner",12],["frostthing",8]],[["whitemarine",6],["pruner",14]]],"boss":null,"reward":{"gold":3300,"xp":8800},"bg":"tithepost","intro":[{"L":"me","R":"p2_brannoch"},["p2_brannoch","There are lanterns on the post road again. Grey ones. They come at night and put their faces to the stump, like it still has something to say."],["p2_brannoch","I don't like you, boy. But I like them less. Go up the hill."]],"outro":[{"L":"me","R":"p2_brannoch"},["nar","The grey hoods lie round the broken post in the snow. The ones who reached for the stump are grey dust on the wind. The rest were broken where they stood. Their lanterns roll slowly down the post road and go out one by one."],["p2_brannoch","Good. Leave them for the crows. The crows have had a bad winter too."]]}],
+"pits":[]
 });})();

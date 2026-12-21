@@ -1,2976 +1,604 @@
 /* MEASURED - part a11: Home Fires, chapters 69-74. Generated from a python script (see notes/story-bible-act7.md). */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
-"id": "a11",
-"cast": {
-"a12_weigher": {
-"name": "The Weigher",
-"title": "Orrel's hand · No name, no weight",
-"look": {
-"hair": "#101010",
-"hairStyle": "hood",
-"skin": "#c8b0a0",
-"top": "#141418",
-"top2": "#c8a040",
-"pants": "#101014",
-"eye": "#5a4a3a",
-"weapon": "daggers",
-"weaponCol": "#ffe0a0"
-}
-}
-},
-"bosses": {
-"a12_newlamp": {
-"name": "Grell's Lamp",
-"title": "Built to take a pinch. Took a lot more.",
-"draw": "golem",
-"hp": 40000,
-"dmg": 148,
-"spd": 60,
-"r": 46,
-"s": 3.2,
-"col": "#b89a50",
-"bul": "#fff0b0",
-"pat": [
-"beam",
-"spiral",
-"ring",
-"summon:wraith",
-"slam",
-"beam"
-]
-},
-"a12_seam": {
-"name": "The Market Seam",
-"title": "Market Day, again",
-"draw": "spider",
-"hp": 40800,
-"dmg": 150,
-"spd": 130,
-"r": 44,
-"s": 3,
-"col": "#6a4a7a",
-"bul": "#ffb8f0",
-"pat": [
-"fan",
-"summon:spider",
-"lunge",
-"spiral",
-"rain",
-"ring"
-]
-},
-"a12_weigher_b": {
-"name": "The Weigher",
-"title": "Orrel's hand in your city",
-"draw": "person",
-"hp": 41600,
-"dmg": 152,
-"spd": 170,
-"r": 20,
-"s": 1.2,
-"col": "#141418",
-"bul": "#ffe0a0",
-"pat": [
-"teleport",
-"fan",
-"lunge",
-"spiral",
-"teleport",
-"ring",
-"beam"
-],
-"cast": "a12_weigher"
-},
-"a12_tally": {
-"name": "Isolde Thray",
-"title": "The Tally · For fun, she says",
-"draw": "person",
-"hp": 42200,
-"dmg": 154,
-"spd": 175,
-"r": 20,
-"s": 1.2,
-"col": "#2a2424",
-"bul": "#ffcf70",
-"pat": [
-"teleport",
-"fan",
-"lunge",
-"spiral",
-"ring",
-"teleport",
-"rain"
-],
-"cast": "isolde"
-},
-"a12_layer": {
-"name": "The Chain Layer",
-"title": "It plants chains in walls",
-"draw": "spider",
-"hp": 43000,
-"dmg": 156,
-"spd": 125,
-"r": 44,
-"s": 3,
-"col": "#4a4a40",
-"bul": "#e0e0a0",
-"pat": [
-"lunge",
-"summon:spider",
-"ring",
-"fan",
-"rain",
-"lunge"
-]
-},
-"a12_ram": {
-"name": "The Ram",
-"title": "The flagship sent its nose ahead",
-"draw": "drake",
-"hp": 44000,
-"dmg": 160,
-"spd": 120,
-"r": 48,
-"s": 3.4,
-"col": "#5a4a3a",
-"bul": "#ffd0a0",
-"pat": [
-"lunge",
-"slam",
-"beam",
-"rain",
-"summon:bat",
-"spiral",
-"lunge"
-]
-}
-},
-"chapters": [
-{
-"id": "c69",
-"act": 12,
-"title": "Lamps on the Wall",
-"req": 50,
-"blurb": "Two thousand guests on the dock. Brass lamps on the wall. And Mom, walking very fast.",
-"steps": [
-{
-"title": "Lamps on the Wall"
-},
-{
-"bg": "ironship"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"The last mile is the worst. Dad stands at the bow the whole way in, holding the rail. He doesn't blink. {N} isn't sure he's breathing."
-],
-[
-"nar",
-"The Saltgate comes up out of the morning haze, black and long and low, like a sleeping animal. Then the roofs of the city. Then the towers. Then the sea wall with the brass lamps along the top, humming."
-],
-[
-"a8_aran",
-"...They're Measuring lamps. On MY wall. Who put Measuring lamps on my wall?"
-],
-[
-"me",
-"We were gone too long. The law."
-],
-[
-"nar",
-"Dad's hands go white on the rail. Fourteen years he trimmed lamps on that wall, and he knows exactly what a lamp like that does, and exactly who it does it to."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"Behind them, on the deck, two thousand iron people are looking at the same lamps. Nobody says anything. Some of them sit down. A few start to cry. One old man takes the cloth off his iron weight, which he's still wearing, and holds it up to the light as if to say: you again."
-],
-[
-"a8_lio",
-"They crossed the sea to get away from that. And it's here. Waiting at the dock."
-],
-{
-"bg": "docks"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a6_grell"
-},
-[
-"nar",
-"Six ships tie up in the harbour. Two thousand people from Iron Row climb down onto the dock. Grey clothes, no weights. They look at the city like it might bite."
-],
-[
-"nar",
-"Grell is waiting at the end of the dock. He looks like he hasn't slept since they left."
-],
-[
-"a6_grell",
-"Two weeks short. Then another two. The wall looked fine, so people stopped coming. You know how it goes. It's in your own book."
-],
-[
-"a6_grell",
-"The law started the Levy by itself. Someone had to build the lamps. I said I would. I'd rather it was someone who hates it."
-],
-[
-"a6_grell",
-"I hate it, Mr Vey. I want you to know that. Every Tuesday."
-],
-[
-"nar",
-"He holds out a book. Not Quill's blue Giving Book. A grey one, with LEVY stamped on the front in black. He opens it. Columns of names. Every single person in the city, with a tick next to each one. Taken, every Tuesday, whether they liked it or not."
-],
-[
-"a6_grell",
-"Look at this. Mrs Abbot. She gave at Quill's table every week before. Every week, on her own, with her bad hip. Now she's a tick in my book. Same light. Same pinch. But now nobody says thank you. Nobody even asks."
-],
-[
-"a6_grell",
-"She came to see me. She said, 'Councillor, I'd still like to come to the table.' I had to tell her there's no point. The lamps take it anyway. She cried. Eighty-one years old, crying in my office, because she wasn't allowed to give."
-],
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"Then Mom comes down the dock. Not running. Mom doesn't run. Walking very fast."
-],
-[
-"nar",
-"She stops in front of Dad. Fourteen years. Grey hair on both of them. Nobody on the dock says a word."
-],
-[
-"maren",
-"You tied the oars in."
-],
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"a8_aran",
-"I didn't want the boat to get lost."
-],
-[
-"maren",
-"The BOAT."
-],
-[
-"nar",
-"Then she hits him on the arm, hard. Then she holds on to him and doesn't let go. Pia stands next to them with her mouth open, looking at a dad she doesn't remember."
-],
-{
-"if": "a11_ask_mom",
-"then": [
-[
-"nar",
-"When she finally lets go, Dad takes a breath, and says the thing his son told him to say, on the ship, at night."
-],
-[
-"a8_aran",
-"Maren. Do you want me back? You can say no. I'll understand. I'll live on the dock. I'll wave."
-],
-[
-"nar",
-"Mom looks at him for a very long time. Long enough that {N} starts to feel sick."
-],
-[
-"maren",
-"You ASKED. Fourteen years and you came back and you ASKED. Who taught you that?"
-],
-[
-"a8_aran",
-"...Our son."
-],
-[
-"maren",
-"Yes. Come home, you idiot. Come home."
-]
-],
-"else": [
-[
-"nar",
-"When she finally lets go, she wipes her face with her floury sleeve and looks him up and down like a shirt with a stain on it."
-],
-[
-"maren",
-"You're too thin. You need a haircut. You smell like a chain. Come home."
-]
-]
-},
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"Then everyone remembers Pia. She's standing a little way back, very still, holding the hand of nobody. She's looking at Dad like he's a word she's seen written down but never heard said out loud."
-],
-{
-"choice": [
-{
-"t": "\"Pia. This is Dad.\"",
-"note": "You introduced Pia to Dad. She shook his hand, very formally. Then she didn't let go.",
-"steps": [
-[
-"me",
-"Pia. This is Dad. Dad, this is Pia. She makes rules."
-],
-[
-"nar",
-"Pia steps forward and holds out her hand, very formally, like someone meeting the Deputy Registrar. Dad looks at the hand. Then he crouches down, slowly, his knees cracking, and shakes it."
-],
-[
-"pia",
-"How do you do. I'm Pia. I'm fourteen. I drew you on a boat."
-],
-[
-"a8_aran",
-"...I've heard. I'm Aran. I'm forty-four. I drew you in pencil, guessing. You look better than I guessed."
-],
-[
-"nar",
-"Pia doesn't let go of his hand. She holds it for the rest of the morning. She doesn't seem to notice she's doing it."
-]
-],
-"add": {
-"a8_family": 1
-}
-},
-{
-"t": "Let her come in her own time.",
-"note": "You let Pia come to Dad in her own time. It took a minute. Then she ran.",
-"steps": [
-[
-"nar",
-"{N} doesn't push. Nobody does. They all just wait."
-],
-[
-"nar",
-"Pia stands there for a whole minute. Then she runs, all at once, the way she does everything, and hits Dad in the stomach with her whole body, and holds on round his middle, and doesn't say a single word."
-],
-[
-"nar",
-"Dad looks down at the top of her head. He puts one hand on it. Like a hat."
-]
-],
-"add": {
-"a8_family": 1
-}
-}
-]
-},
-[
-"nar",
-"Pia looks at Dad for a long time. Then she says the strangest thing. She says it very seriously, like a password."
-],
-[
-"pia",
-"Can you lift me up? On your shoulders? I know I'm too big. I'm fourteen. I just want to check something."
-],
-[
-"nar",
-"Dad blinks. Then he crouches down on the dock, and Pia climbs onto his shoulders, all elbows and knees, much too big, and he stands up with a grunt, wobbling. Two thousand iron people watch. Half the Saltgate watches."
-],
-[
-"nar",
-"Pia reaches down and holds on to his ears. Hard."
-],
-[
-"a8_aran",
-"OW. ...Ow. Who told you about the ears?"
-],
-[
-"pia",
-"{N}. He gave it to me. It was the only thing he had."
-],
-[
-"nar",
-"Dad stands very still on the dock with his daughter on his shoulders and his ears being pulled. He looks at {N} over Pia's knee. His face does something complicated, the way it did in the room on Iron Row. Then he laughs, and it turns into something else halfway, and he doesn't put her down for a long time."
-],
-[
-"nar",
-"And up on the wall, the new brass lamps start to hum. Louder. They've noticed the dock. Two thousand people who came from right next to the Deep. Their light is strong. The lamps want it."
-],
-[
-"nar",
-"Light starts to lift off the iron people like steam. They scream. They know this feeling. They crossed the sea to get away from it."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c69b1",
-"name": "The Dock Pulls",
-"area": "docks",
-"tier": 37,
-"mission": "hold",
-"waves": [
-[
-[
-"wraith",
-22
-],
-[
-"bat",
-20
-]
-],
-[
-[
-"weigher",
-12
-],
-[
-"wraith",
-16
-]
-],
-[
-[
-"taker",
-6
-],
-[
-"goldguard",
-12
-]
-]
-],
-"ally": "a8_lio",
-"time": 65,
-"tip": "Grell's lamps are pulling light off the refugees! Hold the dock while Grell runs to shut the lamps off!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c69b2",
-"name": "Grell's Lamp",
-"area": "wall",
-"tier": 38,
-"mission": "boss",
-"waves": [
-[
-[
-"wraith",
-16
-],
-[
-"weigher",
-6
-]
-]
-],
-"ally": "a6_grell",
-"boss": "a12_newlamp",
-"tip": "Boss! The big lamp over the harbour woke up hungry. Break it before it drains the dock!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a6_grell"
-},
-[
-"nar",
-"The lamp cracks. The light goes back down onto the dock, into the people it came from. Grell sits down on the wet stone with his head in his hands."
-],
-[
-"a6_grell",
-"I built that. With my hands."
-],
-[
-"nar",
-"He's standing in the broken glass with his hands open, looking at them, like they belong to somebody else. Behind him, the iron people on the dock are picking each other up. Nobody looks at Grell. That's worse, somehow, than if they'd shouted."
-],
-[
-"me",
-"You built it to take a pinch. It's not the same lamp when there's something stronger next to it."
-],
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"Penhallow walks up the dock. Slower than before. He looks at the two thousand. Then at the missing face in the Breakwater Company."
-],
-[
-"penhallow",
-"Marrow."
-],
-[
-"me",
-"Step nine hundred and twelve."
-],
-[
-"nar",
-"Penhallow takes his hat off. He stands like that for a long time. Then he puts it back on."
-],
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"Then he looks at the two thousand iron people on the dock. Grey jackets. Frightened faces. He walks over to the old man with the weight held up, and takes off his hat again, and holds out his hand."
-],
-[
-"penhallow",
-"Commander Penhallow. The Saltgate. You're welcome here. I'm sorry about the lamps. They're coming down."
-],
-[
-"nar",
-"The old man looks at the hand. Iron doesn't shake hands with Commanders. He doesn't know how. Penhallow waits until he works it out."
-],
-[
-"penhallow",
-"There's a fleet four days behind you. I've done the maths. I don't like the maths."
-],
-[
-"nar",
-"Nobody on the dock says anything. Two thousand iron people, who crossed the sea to get away from Orrel, hear that she's following them. Some of the old ones sit down on their bundles. A baby starts crying somewhere and doesn't stop."
-],
-{
-"bg": "wall"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"That night, Penhallow finds {N} on the grey mile. He doesn't say anything for a long time. He stands with his hands behind his back, looking out at the dark sea where Saltmere is, and past it, where Calder is."
-],
-[
-"penhallow",
-"Tell me how."
-],
-[
-"nar",
-"So {N} tells him. All of it. The warden. The narrow bit at step nine hundred and twelve. 'I've counted. It's maths.' The light of her spear filling the whole shaft. Five. Good. Up."
-],
-[
-"nar",
-"Penhallow listens with his eyes closed. When it's done, he opens them."
-],
-[
-"penhallow",
-"We joined the same week. Forty-one years ago. Her and me. Two scared kids with gold-edged letters. She was better than me at everything except maths. I used to do her sums for her. She used to carry my pack when my legs gave out."
-],
-[
-"penhallow",
-"She did the maths in the end. On her own. Without me. ...I suppose I must have taught her something."
-],
-[
-"nar",
-"He puts his hand on the stone where Marrow used to stand every night patrol, third tower, sea side. He leaves it there. The stone is warm."
-],
-[
-"penhallow",
-"Go home, Vey. Your father's back. Go and sit in a kitchen with him. That's an order. I may not have many more to give."
-],
-{
-"gain": {
-"gold": 2140,
-"xp": 7100
-}
-},
-[
-"log",
-"Home. The Levy started while we were gone. Grell built the lamps and hates it. Mom hit Dad on the arm and didn't let go."
-],
-[
-"log",
-"Grell's lamps tried to drain the iron refugees. Broke the big one. Told Penhallow about Marrow. The fleet is four days out."
-]
-]
-},
-{
-"id": "c70",
-"act": 12,
-"title": "Two Thousand Guests",
-"req": 50,
-"blurb": "Whispers on every corner. Then a seam opens in the market, like it's Market Day all over again.",
-"steps": [
-{
-"title": "Two Thousand Guests"
-},
-{
-"bg": "city"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "odile"
-},
-[
-"nar",
-"Odile puts the two thousand up the way she does everything. A list on the job board. Every spare room on Lantern Row, every attic, every barge."
-],
-[
-"odile",
-"Rent is free. For two weeks. After that we'll talk. I'm not a saint. I'm a landlady with a short memory."
-],
-[
-"nar",
-"She has a list, of course. Room by room. House by house. The empty floors above the chandler's. The back rooms of the bakery. The old sail loft on Pier Lane, swept out overnight by thirty volunteers and Wex, who sold them all brooms first."
-],
-[
-"nar",
-"Mr Pell, from Low Ward, eighty years old, takes in a family of five. Iron. They don't speak much of the language. He doesn't speak much at all. By the second day, the iron grandmother is cooking in his kitchen and he's teaching the kids to play cards and cheating at it, very badly, so they can catch him."
-],
-[
-"odile",
-"He came to my stall. Mr Pell. Said he'd got a spare room and a spare bed and 'too much quiet'. I've known that man forty years. He's never once said he was lonely. He just did then."
-],
-[
-"nar",
-"Not everyone is happy. People whisper on the corners. Iron. From the place that wants our wall. Why are they here."
-],
-{
-"bg": "city"
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"On Lamp Street, a man {N} knows from the fish market stands in front of his shop with his arms folded. In front of him, an iron mother and two little kids with a bag of bread they've just bought."
-],
-[
-"crowd",
-"We don't want trouble. We've got a wall that nearly fell. We've got lamps on it again. And now you lot, from the place that's sending a fleet. How do we know you're not spies?"
-],
-[
-"nar",
-"The iron mother doesn't answer. She doesn't know the words. She just stands very still, the way iron does, waiting to be told what happens next."
-],
-{
-"choice": [
-{
-"t": "Step in. Talk to him.",
-"note": "You talked to the shopkeeper on Lamp Street. He listened. He gave the iron kids a sweet each.",
-"steps": [
-[
-"me",
-"Mr Tarrow. Two years ago you put a sign in your window that said 'No E-ranks.' Remember? Then the wall nearly fell and an E-rank held it. You took the sign down."
-],
-[
-"crowd",
-"...That was different."
-],
-[
-"me",
-"It's exactly the same. They were told they were nothing. Their whole lives. Same as me. They came here because we're the only place that stopped saying it."
-],
-[
-"nar",
-"Mr Tarrow looks at the two little kids. One of them is hiding behind her mother's leg. He goes inside. He comes back with two sticky sweets in paper and holds them out, gruffly, not looking at anyone."
-],
-[
-"crowd",
-"...Spies don't have kids that small. Go on. Take them."
-]
-],
-"add": {
-"city_trust": 1
-}
-},
-{
-"t": "Let Pia handle it.",
-"note": "You let Pia handle the shopkeeper on Lamp Street. She was terrifying. It worked.",
-"steps": [
-[
-"nar",
-"Before {N} can say anything, Pia marches up and stands in front of the iron kids with her hands on her hips."
-],
-[
-"pia",
-"Mr Tarrow, these are my FRIENDS. This is Ada and this is Bo. Ada can hold a spark still for a whole minute. Can you? No. Bo knows forty knots. Do you know forty knots? No."
-],
-[
-"crowd",
-"...I know a few knots."
-],
-[
-"pia",
-"Name them."
-],
-[
-"nar",
-"Mr Tarrow cannot name them. By the end, he's apologised to Ada, Bo, their mother, and Pia, and promised Bo a job sorting rope on Saturdays."
-]
-],
-"set": {
-"a12_pia_tarrow": 1
-}
-}
-]
-},
-{
-"L": "me",
-"R": "a7_daws"
-},
-{
-"if": "a7_daws_table",
-"then": [
-[
-"a7_daws",
-"People are scared. I know scared. I burned a table with it. I'm going round telling them that. It's the only useful thing I've got."
-]
-],
-"else": [
-[
-"a7_daws",
-"People are scared. They're saying the same things I said before I burned the table. Somebody should tell them how that ends."
-]
-]
-},
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"Then a door opens across the street. Mrs Doyle, from next door to the laundry, in her dressing gown and slippers. She walks right into the middle of it with a teapot in one hand and a stack of cups in the other."
-],
-[
-"crowd",
-"Right. Tea. Everyone. Iron, fish, whoever. Nobody shouts with a cup of tea in their hand. It's rude."
-],
-[
-"nar",
-"And they don't. Somehow they don't. The fish-market man stands there holding a teacup with a little blue flower on it, next to an iron woman holding the same cup, and neither of them knows what to do now, so they drink their tea."
-],
-[
-"nar",
-"Pia has made friends with every iron kid on Canal Street in one afternoon. She's teaching them how to hold sparks still, cupped like a match in the wind."
-],
-[
-"pia",
-"They've never been allowed. In Calder, iron's not supposed to have any. They've got LOADS."
-],
-[
-"pia",
-"Also I've got a dad now. He's weird. He talks to lamps. I like him."
-],
-[
-"nar",
-"Down at the canal, she's teaching them to skip stones. Iron kids from the bottom of a cliff have never seen flat water. They throw the stones like they're trying to hurt the canal. Pia shows them how to flick it. Low and sideways. One, two, three bounces."
-],
-[
-"nar",
-"A little iron boy gets four. He stands there staring at the ripples like he's just done magic. Then he picks up another stone, very carefully, like it might be the same one."
-],
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Dad finds {N} in the market that afternoon, standing in front of the Giving Table, which Quill has moved outside into the sun."
-],
-[
-"a8_aran",
-"In Calder, they take it. By the ton. With pipes. Here, an old man with a pen asks, and people line up. I've watched for an hour. I don't understand it."
-],
-[
-"me",
-"It took us two years and a lot of shouting."
-],
-[
-"a8_aran",
-"Your mother said you shouted the most."
-],
-[
-"me",
-"Mom shouted the most. I just stood near her."
-],
-[
-"nar",
-"Then the cobbles in the middle of the market split open. A crack of purple light. A seam. The first one in two years."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"hanne",
-"The Deep is thrashing. Orrel's drinking harder. And Grell's lamps are making it worse. It's pushing back through every crack it can find."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c70b1",
-"name": "Market Day, Again",
-"area": "market",
-"tier": 38,
-"mission": "clear",
-"waves": [
-[
-[
-"spider",
-22
-],
-[
-"bat",
-18
-]
-],
-[
-[
-"wraith",
-16
-],
-[
-"weigher",
-10
-]
-],
-[
-[
-"taker",
-6
-],
-[
-"spider",
-14
-]
-]
-],
-"ally": "pia",
-"tip": "A seam opened in the market, just like years ago. Clear it out!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c70b2",
-"name": "The Market Seam",
-"area": "market",
-"tier": 38,
-"mission": "boss",
-"waves": [
-[
-[
-"spider",
-16
-],
-[
-"bat",
-10
-]
-]
-],
-"ally": "a8_lio",
-"boss": "a12_seam",
-"tip": "Boss! Something big came through the seam. Pia is fighting next to you this time!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "odile"
-},
-[
-"nar",
-"When it's over, the market is wrecked. The iron kids got everyone out. Pia showed them how. They did it the way Odile did it, years ago. A line. Hands on shoulders."
-],
-[
-"nar",
-"The whispers on the corners stop. Not all of them. Enough."
-],
-{
-"choice": [
-{
-"t": "Tell the whole city about the Deep.",
-"set": {
-"a12_truth": 1
-},
-"note": "You told the whole city about the Deep, at the Hall steps. People listened.",
-"steps": [
-[
-"nar",
-"{N} stands on the Hall steps and tells it all. The Deep. The pipes. Marrow. Orrel's plan. Where everyone's light comes from and where it goes."
-],
-[
-"nar",
-"It takes an hour. Nobody leaves."
-],
-[
-"me",
-"Every bit of light any of you has ever had came from under the sea. You borrow it. You use it. You grow it. When you die, it goes home. That's all a knack is. A loan."
-],
-[
-"me",
-"The lamps took it before it could go home. The First Shore takes it with pipes. Now the thing it comes from is dying, and a woman across the sea wants to catch all of it in her hands when it does."
-],
-[
-"me",
-"Including ours. Including the two thousand in our wall. Including yours, when your time comes."
-],
-[
-"nar",
-"At the back of the crowd, Mr Tarrow from Lamp Street takes his cap off. Then the woman next to him. By the end, the whole square is bare-headed, like at a funeral. Nobody told them to."
-]
-]
-},
-{
-"t": "Ask the iron to give at the table.",
-"set": {
-"a12_irongive": 1
-},
-"note": "You asked the iron refugees to give at the Giving Table. They lined up.",
-"steps": [
-[
-"me",
-"Will you give? At the Table? Your light's strong. It could feed the wall better than any lamp."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"An older iron woman answers for all of them. Lio puts it into our words."
-],
-[
-"a8_lio",
-"She says: in Calder they took it. Here you ask. That's enough difference to cross a sea for."
-],
-[
-"nar",
-"And they do. The iron line up at Quill's table in the market, in the wreckage, among the broken stalls. One by one. Hands on the blue felt."
-],
-[
-"nar",
-"The felt glows so bright the whole market goes gold. People stop clearing up to watch. Somebody starts clapping. Then everybody."
-],
-[
-"quill",
-"Name, please. For the book. Everyone gets a name in the book."
-],
-[
-"nar",
-"The first iron woman doesn't understand. Lio explains. She stares at Quill. Then she says her name, very slowly, like she's never said it to anyone who wrote it down."
-]
-]
-}
-]
-},
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"That evening, Hanne finds Lio on the harbour wall with her old map of the Saltgate. The one with 'toffee' written next to the harbour. He's turning it round and round, trying to work out which way is up."
-],
-[
-"a8_lio",
-"Your maps have no weights on them. In Calder, every street on a map has a metal. Gold Street. Tin Steps. Where do you put the people?"
-],
-[
-"hanne",
-"We don't. Maps are for places. People move."
-],
-[
-"a8_lio",
-"...People move. Huh."
-],
-[
-"nar",
-"He says it like he's tasting it. Like a new kind of bread."
-],
-[
-"nar",
-"Hanne sits down next to him and starts teaching him how to read it. Contour lines. Tide marks. The little star she rubbed out a year ago, a mile out to sea, because it looked too happy. Lio asks what the star was. Hanne says it was Saltmere, and she'll draw it back in one day, when it's earned it."
-],
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"Teo spends the whole evening with the iron kids by the canal. He doesn't talk much. He doesn't need to. He grows moss on the stones of the bank, soft and green, so they've got somewhere to sit that isn't cold. One of them falls asleep on it. Then three. Teo sits there with his back to a lamp post and doesn't move until their parents come to carry them home."
-],
-{
-"bg": "room"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"That night, Dad stands in the laundry kitchen and looks at the lamp on the table. Gran's lamp. Brass. Ugly. With a dent in the side."
-],
-[
-"a8_aran",
-"That's new. Well. It's old. But it's new on the table. Your mother always kept it in the bedroom."
-],
-[
-"nar",
-"So {N} tells him. About Saltmere. The yard with the tub. 'Vey. Laundress.' The marks on the wall that stop at twelve. Hetty, who ran back for the lamp. And Hester, her mother, who's now a little gold light holding up a wall three streets away."
-],
-[
-"nar",
-"Dad sits down. He picks up the lamp very carefully, in both hands, the way he picked up the drawing of {N} asleep on the sheets."
-],
-[
-"a8_aran",
-"I looked after the Saltgate for six years. Six years, I walked past her every night. Hester. And I never knew."
-],
-[
-"maren",
-"None of us knew. That's the whole story of this city, love. Nobody ever knew. We're only just finding out now."
-],
-[
-"nar",
-"Dad puts the lamp back on the table. Then he does what he always does. He trims the wick. It doesn't need it. He does it anyway. So it keeps working."
-],
-{
-"gain": {
-"gold": 2180,
-"xp": 7200
-}
-},
-[
-"log",
-"Odile put up two thousand iron refugees. Rent free for two weeks. Some people whisper."
-],
-[
-"log",
-"A seam in the market, first in two years. The Deep is pushing back. The iron kids got everyone out. Pia showed them how."
-]
-]
-},
-{
-"id": "c71",
-"act": 12,
-"title": "Grell's Choice",
-"req": 50,
-"blurb": "Four thousand givers in one day. Grell goes to turn his lamps off. They don't stay off.",
-"steps": [
-{
-"title": "Grell's Choice"
-},
-{
-"bg": "wall"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a6_grell"
-},
-[
-"nar",
-"The night before Tuesday, {N} finds Grell on top of the sea wall, alone, with a little oil can, cleaning the glass of one of his own brass lamps. It's humming. He's cleaning it anyway."
-],
-[
-"a6_grell",
-"Your father tells me a lamp should be clean even if you hate it. Especially if you hate it. Then at least you know it's not the dirt doing the damage."
-],
-[
-"a6_grell",
-"I've cleaned all ninety. Every night. Since the Levy started. I wanted to know what I'd built. I wanted to look at it."
-],
-[
-"me",
-"And?"
-],
-[
-"a6_grell",
-"It works, Mr Vey. That's the worst part. It works. The wall's been warm for four weeks. The kids on my ward sleep dry. I took a pinch from everyone to do it. And every Tuesday a hundred people who didn't want to give, gave anyway, because the law said."
-],
-[
-"a6_grell",
-"I carried two kids out of a window. I'd do it again. I'd build these again. I hate that I'd build these again."
-],
-{
-"choice": [
-{
-"t": "\"You built it so you could break it.\"",
-"note": "You told Grell he built the lamps so someone who hated them would be the one who could switch them off. He didn't argue.",
-"steps": [
-[
-"me",
-"You said someone had to build them, and you'd rather it was someone who hated it. So when the day came, the person holding the switch would want to turn it off."
-],
-[
-"nar",
-"Grell looks at the oil can in his hand for a long time."
-],
-[
-"a6_grell",
-"...I never said that part out loud. Not even to myself."
-]
-],
-"set": {
-"a12_grell_why": 1
-}
-},
-{
-"t": "\"Tomorrow, we'll find out if it's enough.\"",
-"note": "You told Grell tomorrow would tell. If the givers are enough, the lamps go off. He said he'd do it himself.",
-"steps": [
-[
-"me",
-"Tomorrow's Tuesday. The Table. If enough people give, the law says the Levy stops."
-],
-[
-"a6_grell",
-"Then I'll turn them off. Myself. If it's enough. I want it to be enough. I've never wanted anything to be enough so much in my life."
-]
-]
-}
-]
-},
-[
-"nar",
-"{N} picks up a rag from Grell's bucket. Grell looks at him. Neither of them says anything. They walk the wall together, lamp by lamp, cleaning the glass, while the sea rolls in below them. It takes until two in the morning. Grell talks about his mother. {N} talks about his. They turn out to have been very alike. Both of them shouted at landlords. Both of them folded neatly when they were proud."
-],
-[
-"a6_grell",
-"Ninety lamps. You know what I think about, every night, at each one? I think: this is the one that takes Mrs Abbot's pinch. Or this one. Or this one. I can't stop thinking it."
-],
-[
-"me",
-"That's the difference. Senn never thought it once."
-],
-[
-"a6_grell",
-"...I'll take that. It's not much. But I'll take it."
-],
-{
-"bg": "hall"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"Tuesday. The Giving Table. The queue goes out the door, down the steps, round the corner, and back."
-],
-[
-"nar",
-"Half of it is iron. They put their hands on the blue felt and the felt glows so bright Quill has to squint."
-],
-[
-"nar",
-"An iron woman at the front of the line puts her hand on the felt. She's old, and her hand is scarred from the chains, and she does it like she's expecting to be hit. She lets go of a pinch of light. Then she waits."
-],
-[
-"quill",
-"Name?"
-],
-[
-"crowd",
-"...Ama."
-],
-[
-"nar",
-"Quill writes it. Carefully. Then he looks up."
-],
-[
-"quill",
-"Thank you, Ama."
-],
-[
-"nar",
-"She stares at him. Then she bursts into tears. Right there at the table. Sixty-seven years old. Nobody in the Weighing House ever said it. Nobody on the Row had the breath. Quill doesn't know what to do. He hands her his own handkerchief, which is very clean, and ironed, and has his initials on it."
-],
-[
-"nar",
-"She takes it home. She never gives it back. He never asks."
-],
-[
-"nar",
-"Behind her, the next iron person in the queue has seen it all. And the next. When they get to the table, they put their hands on the felt, and they wait for the thank you. Every single one of them waits. Quill says it four thousand and eighty times that day. By the evening, his voice is gone. He keeps saying it in a whisper."
-],
-{
-"bg": "hall"
-},
-[
-"quill",
-"Four thousand and eighty. In one day. I've had to start a second book. Mrs Fenn has gone to buy more pens. She's thrilled. She's pretending not to be."
-],
-{
-"L": "me",
-"R": "a6_grell"
-},
-[
-"a6_grell",
-"That's over the line. The law says if the givers are enough, the Levy stops."
-],
-[
-"a6_grell",
-"I'll turn them off. Every one. Myself."
-],
-[
-"nar",
-"He goes up the Hall steps to the big lamp at the top, the one he built first. He puts his hand on the switch. He looks out at the queue."
-],
-[
-"nar",
-"He turns it off. The hum stops. All along the Saltgate, lamp after lamp goes dark, and the black stone stays warm."
-],
-[
-"nar",
-"Then they come back on. All of them. Brighter. Humming louder than before."
-],
-[
-"a6_grell",
-"I didn't do that."
-],
-{
-"L": "me",
-"R": "varga"
-},
-[
-"nar",
-"Varga is at the lamp's base with her bare hand on the brass. Her face is white."
-],
-[
-"varga",
-"Someone rebuilt the wiring last night. The writing on the new parts isn't ours. It's the First Shore's. Somebody is in the city."
-],
-[
-"nar",
-"A figure on the Hall roof. Dark hood. A gold glint where a weight should be. It steps off the edge and lands in the middle of the queue."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c71b1",
-"name": "The Queue",
-"area": "hall",
-"tier": 38,
-"mission": "protect",
-"waves": [
-[
-[
-"wraith",
-22
-],
-[
-"bat",
-18
-]
-],
-[
-[
-"siegemarine",
-12
-],
-[
-"weigher",
-12
-]
-],
-[
-[
-"taker",
-6
-],
-[
-"wraith",
-16
-]
-]
-],
-"ally": "bran",
-"protect": "quill",
-"tip": "Orrel's agent is in the Hall and the lamps are pulling hard. Keep Quill and the Giving book safe!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c71b2",
-"name": "The Weigher",
-"area": "hall",
-"tier": 39,
-"mission": "duel",
-"boss": "a12_weigher_b",
-"tip": "Boss! Orrel's hand in your city. Fast, quiet, and here to make the lamps take everything."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a6_grell"
-},
-[
-"nar",
-"The Weigher goes down hard on the Hall steps, and the stone under him goes dark and wet. Under the hood, nobody special. A tired face. A gold weight with a number scratched into it instead of a name."
-],
-[
-"nar",
-"Grell goes back up the steps. This time he doesn't use the switch. He takes a hammer from the Hall's toolbox and breaks his own lamp."
-],
-[
-"a6_grell",
-"I'll pay for it. I'll pay for all of them. Out of my own pocket."
-],
-[
-"me",
-"You don't have to."
-],
-[
-"a6_grell",
-"I want to. That's the difference, isn't it? I finally get it."
-],
-{
-"bg": "office"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "varga"
-},
-[
-"nar",
-"They carry the Weigher down to the Watch cells. He won't last till morning, and he knows it. He lies on the bench very straight. He doesn't look at anyone. Varga sits beside him with her gloves off."
-],
-[
-"varga",
-"He won't talk. He doesn't have to. Give me his weight."
-],
-[
-"nar",
-"The Weigher closes his hand around the gold weight. Varga waits. He opens it again. He looks tired, suddenly, like someone who's been holding a heavy bag for a long time and has just noticed his arm hurts."
-],
-[
-"nar",
-"Varga takes the weight in her bare hand and closes her eyes."
-],
-[
-"varga",
-"Number forty-one. No name. He hasn't had a name since he was eight. Weighed gold, given to the Weighing House, trained, numbered."
-],
-[
-"varga",
-"His orders were simple. Keep the lamps on. Keep the wall full. The Magistra doesn't want our wall empty. She wants it FULL. As full as it can get. When the fleet comes, she wants to take it all in one go."
-],
-[
-"think",
-"She's not trying to beat us. She's fattening us up."
-],
-{
-"L": "me",
-"R": "a12_weigher"
-},
-[
-"nar",
-"The Weigher speaks for the first time. His voice is quiet, flat, like a clerk reading out a list."
-],
-[
-"a12_weigher",
-"You broke the Ninth Scale. Nobody has ever done that. She's been waiting four hundred years for something to happen. You happened. She's very pleased with you."
-],
-[
-"a12_weigher",
-"...I would like a name. If that's allowed here. I've heard it's allowed here."
-],
-{
-"choice": [
-{
-"t": "\"Pick one.\"",
-"note": "You told the dying Weigher to pick his own name. He chose 'Tuesday', after the Giving Table. It's on his stone.",
-"steps": [
-[
-"me",
-"Pick one. Any one. It's yours."
-],
-[
-"nar",
-"He thinks about it for a very long time. Varga doesn't hurry him."
-],
-[
-"a12_weigher",
-"...Tuesday. The day people come and give, and nobody makes them. I watched it all morning from the roof. Before I jumped. I'd like to be called that."
-]
-],
-"set": {
-"a12_tuesday": 1
-}
-},
-{
-"t": "\"Ask Quill. He's good with names.\"",
-"note": "You sent for Quill to help the dying Weigher choose a name. It's on his stone.",
-"steps": [
-[
-"me",
-"Quill's good with names. He's written thousands. He'll help."
-],
-[
-"nar",
-"Quill comes down to the cells with his pen and a clean page. He and the Weigher argue about spelling for as long as the Weigher has breath. In the end, the Weigher is called Anders. It was Quill's father's name. Quill doesn't explain why he offered it."
-]
-],
-"set": {
-"a12_anders": 1
-}
-}
-]
-},
-{
-"L": "me",
-"R": "varga"
-},
-[
-"nar",
-"He dies before the lamp burns down, with his new name the last thing he said. Outside the cell, Varga leans against the wall with her eyes closed. She looks very tired. She always does after reading someone."
-],
-[
-"varga",
-"Forty-one wasn't a bad man. He wasn't anything. They took everything out of him except the orders. There was a little boy in there, a long way down, who used to like boats. That's all I could find. Boats."
-],
-[
-"me",
-"Could he have come back? From that?"
-],
-[
-"varga",
-"Mosse did. Lights his lamps with matches now. People come back from all sorts of things. It just takes somebody to ask them a question in time. Nobody asked him in time."
-],
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"Back at the Hall, Quill is still at the table. It's dark. He's turning the pages of the Giving Book under a lamp. Page after page of new names, in a hundred kinds of spelling."
-],
-[
-"quill",
-"I've had to learn how to spell names from Calder. They use a lot of double letters. And they all want their names written exactly right. Every one of them asked me to check it twice."
-],
-[
-"me",
-"Nobody ever wrote their names down before. Just their weight."
-],
-[
-"quill",
-"...Yes. I'd worked that out. I spent thirty years writing down what children weighed, Mr Vey. Only now I'm writing down who they are. It's much slower. It's much better."
-],
-[
-"nar",
-"On the way out, {N} sees Mrs Abbot in the queue. Eighty-one. Bad hip. Walking stick. She's been in the line for two hours. When she gets to the table, Grell is standing behind Quill with his sleeves rolled up, ready to carry things. He sees her. She sees him."
-],
-[
-"nar",
-"She puts her hand on the blue felt. Quill writes her name. Then he says thank you. Then Grell says it too, louder, and his voice cracks halfway through, and Mrs Abbot pats his hand like he's the one who needs looking after."
-],
-{
-"gain": {
-"gold": 2220,
-"xp": 7300
-}
-},
-[
-"log",
-"4,080 givers in one day. Half of them iron. Grell turned the lamps off himself."
-],
-[
-"log",
-"Orrel's agent, the Weigher, rewired them. Killed him. Grell broke his own lamp with a hammer. 'That's the difference. I finally get it.'"
-]
-]
-},
-{
-"id": "c72",
-"act": 12,
-"title": "Canal Street, Full",
-"req": 50,
-"blurb": "One evening with nothing on fire. Dinner, Bran's list, and the Tally in the old pit.",
-"steps": [
-{
-"title": "Canal Street, Full"
-},
-{
-"bg": "room"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"For one evening, nothing is on fire. Mom cooks for everyone. Everyone comes."
-],
-[
-"nar",
-"Dad sits at the head of the table like he's not sure he's allowed. Every lamp in the house is clean. He did it in the afternoon. Nobody asked."
-],
-{
-"L": "me",
-"R": "bran"
-},
-[
-"bran",
-"So you're the dad."
-],
-[
-"a8_aran",
-"So you're the one who takes seventy percent."
-],
-[
-"bran",
-"Seventy-thirty. He agreed. I keep a list."
-],
-[
-"a8_aran",
-"I'll pay his share for the last fourteen years."
-],
-[
-"bran",
-"...Hm. I like him."
-],
-{
-"L": "me",
-"R": "a2_mosse"
-},
-[
-"nar",
-"When everyone has a plate, Mom bangs a spoon on the table. The room goes quiet. She looks at {N}."
-],
-[
-"maren",
-"You're the one who brought them all here. You say something."
-],
-{
-"choice": [
-{
-"t": "\"To Marrow.\"",
-"note": "At dinner you raised your cup to Marrow. Teo stood up.",
-"steps": [
-[
-"me",
-"To Marrow. Who counted."
-],
-[
-"nar",
-"Teo stands up. Nobody's ever seen Teo stand up at a table. He holds his cup in his big green hand and says, very loudly:"
-],
-[
-"teo",
-"Twenty-two."
-],
-[
-"nar",
-"And everyone understands, somehow, and says it back. 'Twenty-two.' The whole room."
-]
-],
-"set": {
-"a12_toast_marrow": 1
-}
-},
-{
-"t": "\"To both shores.\"",
-"note": "At dinner you raised your cup to both shores. Rhee said it back in his own language.",
-"steps": [
-[
-"me",
-"To both shores. And the sea in the middle, which is much smaller than it looks."
-],
-[
-"nar",
-"Rhee says it back in the First Shore language. Then Lio. Then the iron at the far end of the table. Then Bran, badly, trying the foreign words, and everyone laughs at him, and he pretends to be offended, and isn't."
-]
-],
-"set": {
-"a12_toast_shores": 1
-}
-},
-{
-"t": "\"To Mom.\"",
-"note": "At dinner you raised your cup to Mom. She threw a potato at you.",
-"steps": [
-[
-"me",
-"To Mom. Who kept the knife."
-],
-[
-"nar",
-"Mom throws a potato at him. It's a small potato. It's very accurate. Everyone cheers. Dad looks at her like it's the first time he's ever seen her, and the hundredth, at the same time."
-]
-],
-"set": {
-"a12_toast_mom": 1
-}
-}
-]
-},
-[
-"nar",
-"The door bangs. Calloway, late, out of breath, in her mended cardigan, holding a pie dish with a cloth over it."
-],
-[
-"calloway",
-"Apple. I made it myself. I'd like it noted that this is the first thing I've baked in nineteen years and I'm very nervous about it."
-],
-[
-"nar",
-"The pie is a little bit burnt on one side and raw on the other. Everyone eats it. Everyone says it's wonderful. Bran has three slices, which is how everyone knows he means it."
-],
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"Wex and Lio are at the end of the table doing deals. Lio's trading Calder words for chestnuts. 'Thank you' is two chestnuts. 'Please' is one. 'You're cheating me' is free, because Wex says it so often."
-],
-[
-"wex",
-"He's good. He's very good. I'd like to employ him. He's got no weight and no money and he still bargains like a gold."
-],
-[
-"a8_lio",
-"On the Row, you learn to bargain before you learn to walk. Two chestnuts for 'excuse me'."
-],
-[
-"wex",
-"One."
-],
-[
-"a8_lio",
-"Two. I'm not tin any more."
-],
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"Mosse and Dad talk lamps for two hours. Wicks. Oil. The Saltgate stone. They argue about the best lamp on the marsh road. They agree on the worst one."
-],
-[
-"a2_mosse",
-"He did my job before me. Badly. I fixed everything."
-],
-[
-"a8_aran",
-"I left you notes."
-],
-[
-"a2_mosse",
-"Your notes were rude."
-],
-[
-"a8_aran",
-"They were accurate."
-],
-{
-"L": "me",
-"R": "maren"
-},
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"Teo eats four plates. Then he sits in the corner with Marrow's little counting book on his knee. Every so often, he looks up and counts the room. Moving his lips. Twenty-two. Then someone goes to the toilet. Twenty-one. He waits until they come back. Twenty-two."
-],
-[
-"nar",
-"Nobody says anything about it. Hanne sits down next to him after a while, with her own notebook, and starts counting too. In a column. Next to his."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"Corin sits next to Dad for a while. Two men who've spent their lives watching the sea from a tower. They don't say much. Then Corin holds up his hands. Steady."
-],
-[
-"corin",
-"They shook for months. Since the breach. They stopped in Calder. On the second scale."
-],
-[
-"a8_aran",
-"Mine shook for a year when I started on the chain. Then one day I sang, and they stopped. I don't know why. I think hands just want to know you're paying attention to something else."
-],
-[
-"nar",
-"Corin looks at his hands. Then he hums. One line. The Ninth Chain song. Badly. Dad laughs so hard he has to put down his fork."
-],
-[
-"nar",
-"Rhee is there, with his arm in a sling and Mira on his knee. Mira is very interested in the copper. Mom lets her stir it. Rhee watches his daughter stirring someone else's laundry on a Tuesday night in a foreign city and looks like he's going to cry."
-],
-[
-"a8_rhee",
-"Tin, in Calder, does the folding. Here, she's doing the stirring. In a house with gold, brass, tin and iron at the same table. Nobody's even noticed."
-],
-[
-"maren",
-"We noticed. We just don't care. Pass the potatoes."
-],
-[
-"nar",
-"Pia goes round the table refilling everyone's water without being asked. When she gets to Lio, she stops. She's been staring at him all evening, Mom says later. Like a cat staring at a new piece of furniture."
-],
-[
-"pia",
-"Is it true you took your weight off on the ninth floor and threw it?"
-],
-[
-"a8_lio",
-"Off a balcony. Into the clouds. It's probably still falling."
-],
-[
-"pia",
-"...That's the coolest thing I've ever heard."
-],
-[
-"nar",
-"Lio goes red to the ears. Dad notices. Mom notices. {N} notices, and decides to think about it later, much later, preferably never."
-],
-[
-"nar",
-"Later, on the step, Mom and {N}. Inside, Dad is showing Pia how to trim a wick."
-],
-[
-"maren",
-"He doesn't sleep. He sits by the window and listens to the sea. He says it's too quiet here. In Calder he could hear the Deep all night."
-],
-[
-"maren",
-"I don't know who he is yet. I knew who he was. It's not the same."
-],
-[
-"me",
-"Do you want him to stay?"
-],
-[
-"maren",
-"I want him to stay long enough for me to find out. That's all anyone gets, love."
-],
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Inside, through the window, Dad is showing Pia how to trim a wick. He holds her hands on the little scissors, the way he must have held {N}'s once, a long time ago, before the boat."
-],
-[
-"pia",
-"Why do you cut it if it's working?"
-],
-[
-"a8_aran",
-"So it keeps working. You fix things before they break. That way, they never break. That's the whole trick of lamps. And people, maybe."
-],
-[
-"pia",
-"That's not how people work."
-],
-[
-"a8_aran",
-"...No. You're right. I was gone fourteen years. I'm still learning how people work."
-],
-{
-"bg": "pit"
-},
-{
-"L": "me",
-"R": "isolde"
-},
-[
-"nar",
-"{N} goes back inside after a while. Mom doesn't. She stays on the step, in the cold, watching through the window. Watching Dad's hands on the lamp, and Pia's hands copying them. She doesn't come in for a long time. When she does, she goes straight to the sink and washes the same plate twice."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"Hanne is sitting on the bottom stair with Teo. Teo has Marrow's counting book open on his knee. He's reading it. Every page. Every list. Every 'Six. Good. Up.' Hanne doesn't read over his shoulder. She just sits there, close enough that their arms touch."
-],
-[
-"hanne",
-"She counted me forty-one times on the way up the shaft. I've worked it out. Forty-one times somebody checked I was there."
-],
-[
-"teo",
-"Forty-two. She counted you at the bottom, too. Before we started. You didn't see. You were drawing."
-],
-[
-"nar",
-"Hanne goes very quiet. Then she takes out her pencil, and on the inside of her wrist, very small, writes: 42."
-],
-[
-"nar",
-"After dinner, Isolde takes {N} to the old tannery pit. Empty. Just the two of them and a lamp."
-],
-[
-"nar",
-"The pit is empty. It's been empty since the Company went to Calder. Isolde has kept it swept. There's a fresh number painted on the wall at the top, where she always paints the record. It says MARROW: 1,000 (SHE'D HAVE DONE IT). Isolde doesn't mention it. {N} doesn't ask."
-],
-{
-"L": "me",
-"R": "isolde"
-},
-[
-"isolde",
-"Before a fight, I like to know the numbers. How fast you are now. How many casts. I counted to nine the first time. Let's see."
-],
-[
-"isolde",
-"For fun. And so I know who to stand next to when the ships come."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c72b1",
-"name": "The Tally, Again",
-"area": "pit",
-"tier": 39,
-"mission": "duel",
-"boss": "a12_tally",
-"canLose": true,
-"tip": "Boss! Isolde, for fun. She counts every cast out loud. See how high she has to count."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "isolde"
-},
-{
-"if": "lost_c72b1",
-"then": [
-[
-"isolde",
-"Nine hundred and four. Then I got you. You're still bad at the end of a fight. Too nice."
-]
-],
-"else": [
-[
-"isolde",
-"I stopped counting at a thousand. My mouth got tired. Fine. You win."
-]
-]
-},
-[
-"isolde",
-"My gran was Rank C. Her numbers went up every year until they froze her. I count because nobody counted her right."
-],
-[
-"isolde",
-"Count Marrow right. When this is over. Put her on a plaque somewhere and spell it properly."
-],
-[
-"me",
-"I will."
-],
-[
-"isolde",
-"I'm putting it on my list. The promise list. It's getting longer now. People keep making promises. I don't know what's happened to this city."
-],
-[
-"nar",
-"She clicks her stopwatch once. Just to hear it."
-],
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"At midnight, the tower bell. Penhallow, on the wall, with a lamp. Swinging it slowly left and right. The old signal."
-],
-[
-"nar",
-"Ships."
-],
-{
-"bg": "city"
-},
-{
-"music": "tense"
-},
-{
-"L": "me"
-},
-[
-"nar",
-"{N} runs. Down Lamp Street, across the bridge, up Canal Street. Behind him, the city is waking up. Doors opening. Lamps coming on in windows, one after another, all the way up the hill. People in nightshirts, in coats over pyjamas, standing in doorways, looking toward the sea."
-],
-[
-"nar",
-"Mrs Doyle is on her step with a candle. Mr Pell is at his window with the iron grandmother next to him. The iron kids from the sail loft are on the roof, pointing. Nobody screams. Nobody runs. They just look, and then they go and get their boots."
-],
-[
-"think",
-"Two years ago, this city was asleep. Now look at it. Everyone's awake."
-],
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"Penhallow doesn't run. He walks, quickly, down the line of towers, ringing the bell at each one himself. Behind him, men and women come out of the guardhouses pulling on coats. Iron people come up from the fire pits with their crowbars. Nobody's shouting. Everybody knows where they're going. They've been practising for a week."
-],
-[
-"penhallow",
-"Lanterns on the water. Too many to count in the dark. Whatever they are, they've come to look at us first. Let them look."
-],
-{
-"gain": {
-"gold": 2260,
-"xp": 7400
-}
-},
-[
-"log",
-"Dinner on Canal Street. Bran likes Dad. Mosse says Dad's notes were rude. Dad doesn't sleep. Mom wants him to stay long enough to find out who he is."
-],
-[
-"log",
-"Fought Isolde in the old pit for fun. 'Count Marrow right.' At midnight, Penhallow swung the lamp. Ships."
-]
-]
-},
-{
-"id": "c73",
-"act": 12,
-"title": "Fire Pits",
-"req": 50,
-"blurb": "Chains in the shallows. Forty ships coming. Someone has to hold the gate.",
-"steps": [
-{
-"title": "Fire Pits"
-},
-{
-"bg": "wall"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a9_sabe"
-},
-[
-"nar",
-"In the afternoon, the iron people build fire pits along the top of the sea wall. Every forty steps. Big iron bowls full of coal and driftwood. On Iron Row, Lio says, they keep fire pits burning all night, every night, so nobody on the chains is ever in the dark."
-],
-[
-"nar",
-"The Saltgate people watch them do it, at first, from a distance. Then a fisherman brings a cart of driftwood. Then the baker brings yesterday's bread to toast on the coals. Then everyone's helping, and nobody remembers who started."
-],
-[
-"nar",
-"Then Bran walks up with a wheelbarrow full of bricks. He doesn't say anything. He starts building a fire pit next to the iron ones, exactly the same, except a bit neater, because he can't help himself."
-],
-[
-"nar",
-"Then Wex comes with firewood, and doesn't charge for it, which frightens everyone. Then Odile with blankets. Then the fish-market man from Lamp Street, the one who said 'we don't want trouble'. He brings a sack of coal. He puts it down next to an iron woman's fire pit without a word and walks away fast before anybody can thank him."
-],
-[
-"nar",
-"By sunset, there's a fire pit every ten steps, all the way along the Saltgate. Mosse walks the line with a box of matches. He lights every one. With matches. One by one. He says he likes it better this way."
-],
-[
-"a8_lio",
-"Sabe would say: if the enemy comes at night, let them see you're not scared of the dark. Light every pit. Make the wall look like a necklace."
-],
-{
-"choice": [
-{
-"t": "Light the first pit yourself.",
-"note": "You lit the first fire pit on the wall yourself. Two thousand iron people cheered.",
-"steps": [
-[
-"nar",
-"{N} holds his hand over the first iron bowl and lets one spark drop. The coal catches with a whump. The iron people on the wall cheer, loud and sudden, the way they cheered when he broke the scale."
-],
-[
-"nar",
-"Then, one by one, all down the wall, the pits catch. Forty steps. Forty steps. Forty steps. Like a fuse."
-]
-],
-"set": {
-"a12_firstpit": 1
-}
-},
-{
-"t": "Ask an iron kid to light it.",
-"note": "You asked an iron kid to light the first fire pit. She did it with a spark she'd learned from Pia.",
-"steps": [
-[
-"nar",
-"{N} looks round. Ada, the iron girl from Lamp Street, is watching with her mouth open. He waves her over."
-],
-[
-"me",
-"Pia says you can hold a spark still for a whole minute. Can you drop one?"
-],
-[
-"nar",
-"Ada cups her hands. She breathes into them. A spark, small and grey-gold, sits in her palms. She drops it in the bowl. The coal catches. Her face, in the firelight, is the happiest thing on the whole wall."
-]
-],
-"set": {
-"a12_adapit": 1
-}
-}
-]
-},
-{
-"bg": "wall"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"The ships aren't the fleet. Not yet. Small boats, fast and low, out on the Saltmere shallows in the dark. Scouts."
-],
-[
-"penhallow",
-"They're laying chains. In the shallows, right up to the foot of the wall. When the fleet comes, those chains will bite the stone. Like the Taker, but a hundred times."
-],
-[
-"penhallow",
-"We pull them up tonight, or we lose the wall in a day."
-],
-[
-"nar",
-"Low tide. The Breakwater Company goes out on the flats with crowbars and lanterns. Iron people go with them. They know chains better than anyone alive."
-],
-[
-"nar",
-"On the flats, the iron people show the Company how to do it. You don't pull a chain straight. You walk it. Back and forth, side to side, rocking it out of the sand like a loose tooth. Two people on each side. Singing, so you all rock at the same time."
-],
-[
-"nar",
-"The song is the one from the Ninth Chain. The one about a boat that went out too far. Dad starts it. Everyone joins in. On the flats, in the dark, with crowbars, two shores singing the same slow song."
-],
-[
-"think",
-"They wound chains IN for four hundred years with this song. Tonight they're pulling them out with it."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c73b1",
-"name": "The Shallows at Night",
-"area": "basin",
-"tier": 39,
-"mission": "clear",
-"waves": [
-[
-[
-"goblin",
-22
-],
-[
-"archer",
-14
-]
-],
-[
-[
-"spider",
-16
-],
-[
-"wraith",
-14
-]
-],
-[
-[
-"siegemarine",
-12
-],
-[
-"weigher",
-10
-]
-]
-],
-"ally": "a8_lio",
-"tip": "Orrel's scouts are laying chains in the shallows. Drive them off and pull the chains up!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c73b2",
-"name": "The Chain Layer",
-"area": "basin",
-"tier": 39,
-"mission": "boss",
-"waves": [
-[
-[
-"spider",
-16
-],
-[
-"goblin",
-10
-]
-]
-],
-"ally": "a8_aran",
-"boss": "a12_layer",
-"tip": "Boss! The thing that's been planting the chains. Kill it before the tide comes in!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Dad pulls the last chain out of the sand with his bare hands. He's done it ten thousand times. Just the other way."
-],
-[
-"a8_aran",
-"That felt good. Pulling one OUT. Fourteen years I wound them in."
-],
-[
-"nar",
-"All down the flats, iron people are standing in the shallows with chains in their hands, pulled out of the sand. Not wound in. Pulled out. Somebody starts the song again, the Ninth Chain song, but different. Faster. The words are the same. It just sounds like a different song when you sing it while you're breaking something."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"That's a new verse. Somebody just made it up. On the Row, nobody's added a verse to that song in two hundred years."
-],
-[
-"me",
-"What does it say?"
-],
-[
-"a8_lio",
-"It says: the chain comes out, the boat goes home. It's not very good. It's the best verse I've ever heard."
-],
-{
-"bg": "office"
-},
-{
-"L": "me",
-"R": "calloway"
-},
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"Before the meeting, Hanne pins her crack logs to Calloway's wall. Nine years of them. Every crack under the city, every seam, every hit on the wall, all pointing the same way. Out to sea. Down. Toward the Deep."
-],
-[
-"hanne",
-"Everything that's ever gone wrong in this city points in one direction. I just didn't know what was at the other end. Now I do."
-],
-[
-"calloway",
-"And what does that mean for tomorrow?"
-],
-[
-"hanne",
-"Nothing. Tomorrow is a fight. This is for after. If there's an after. I want it on the wall where people can see it, so nobody can say they didn't know. That's the whole problem with this city. Everyone always says they didn't know."
-],
-[
-"nar",
-"The last meeting before the fleet. Calloway's office is full. Penhallow. Corin. Varga. Grell. Odile. Isolde. Rhee, with his arm in a sling from the fight on the dock."
-],
-[
-"calloway",
-"Commander. The maths, please."
-],
-[
-"penhallow",
-"Forty ships. Maybe eight thousand fighters. Takers on every one. We have the wall, the Breakwater Company, the Row, the iron, and the Saltmere dead in the stone, if they'll help."
-],
-[
-"penhallow",
-"We can hold the wall. We can't hold the Saltgate's main gate. It's old. It's the weak bit. Someone has to be at the gate."
-],
-[
-"me",
-"I'll take the gate."
-],
-[
-"penhallow",
-"No. You'll take the middle. The light's in the middle. That's what she wants."
-],
-[
-"penhallow",
-"I'll take the gate. My knack's called Keel. A keel holds a ship together when everything's pushing. I've waited thirty years to find out if it's named right."
-],
-{
-"gain": {
-"gold": 2300,
-"xp": 7500
-}
-},
-{
-"bg": "wall"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-{
-"bg": "office"
-},
-{
-"L": "me",
-"R": "calloway"
-},
-[
-"nar",
-"When everyone else has gone, Calloway stays at her desk. She takes a long brown envelope out of her drawer and puts it on the blotter between them."
-],
-[
-"calloway",
-"My will. Don't look like that. Everyone on the Court has one. I've updated it. I'm leaving my cardigan to Quill, because he's always admired it and never said. My pen to Hanne. My office to whoever's mad enough to want it."
-],
-[
-"me",
-"Nothing's going to happen to you."
-],
-[
-"calloway",
-"I'd like that noted. I'd like it noted very loudly. ...But I've been in this office thirty years and I'm a professional. Professionals plan."
-],
-[
-"nar",
-"She puts the envelope back in the drawer. Then she takes off her glasses and cleans them for a long time."
-],
-[
-"calloway",
-"Look after the girl. Pia. If it goes badly. She's going to be the one who remembers all this, I think. Somebody has to."
-],
-[
-"nar",
-"After the meeting, Penhallow walks {N} along the top of the wall. Slowly. He stops every twenty steps to touch the stone, like Dad touches lamps."
-],
-[
-"penhallow",
-"Thirty years I've walked this wall. I know every stone. I know which ones are warm in winter. I know which ones the kids carve their names on. Look. 'Tam loves Ellie.' 1903. They're both dead now. The stone remembers."
-],
-[
-"penhallow",
-"I've done the maths for tomorrow, Vey. A hundred times. It always comes out the same."
-],
-[
-"me",
-"What does it come out as?"
-],
-[
-"penhallow",
-"We hold. Most of us."
-],
-[
-"nar",
-"He doesn't say anything else. He doesn't have to. {N} knows Penhallow. Penhallow always says exactly what the numbers say. No more."
-],
-{
-"choice": [
-{
-"t": "\"Then change the maths.\"",
-"note": "You told Penhallow to change the maths. He laughed, for the first time in years.",
-"steps": [
-[
-"me",
-"Then change the maths. You taught me that. Two years ago. The numbers are just what happens if nobody does anything different."
-],
-[
-"nar",
-"Penhallow laughs. A short, surprised bark. {N} has never heard him laugh."
-],
-[
-"penhallow",
-"I taught you that? I don't remember. It sounds like something a younger man would say. ...I'll try. I'll try to be a younger man tomorrow."
-]
-],
-"set": {
-"a12_pen_laugh": 1
-}
-},
-{
-"t": "\"Thank you. For everything.\"",
-"note": "You thanked Penhallow, properly, for the first time. He didn't know what to do with it.",
-"steps": [
-[
-"me",
-"Thank you. For the wall. For the Company. For not putting me back in the laundry when you could have. I never said it."
-],
-[
-"nar",
-"Penhallow looks at him. He looks very old, all of a sudden, and very pleased, and very uncomfortable, all at once."
-],
-[
-"penhallow",
-"...Don't make it sound like a goodbye, Vey. I've got a gate to hold."
-]
-],
-"set": {
-"a12_pen_thanks": 1
-}
-}
-]
-},
-{
-"bg": "room"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"Very late, {N} comes home. The kitchen light is on. He stops in the doorway."
-],
-[
-"nar",
-"Mom and Dad are dancing. In the kitchen. No music. Dad's humming the Ninth Chain song, very badly, and Mom has her head on his shoulder and her eyes closed, and they're going round and round, very slowly, between the table and the stove, in their socks."
-],
-[
-"nar",
-"{N} doesn't go in. He backs out of the door, very quietly, and sits on the step in the cold for half an hour. Pia comes and sits next to him in her blanket. She's seen it too."
-],
-[
-"pia",
-"They're so embarrassing."
-],
-[
-"me",
-"Yeah."
-],
-[
-"pia",
-"...I hope they never stop."
-],
-[
-"nar",
-"Then the kitchen door opens behind them. Dad is standing there in his socks, still humming. He doesn't say anything. He just holds out one arm, the way you'd hold out a coat for someone. Behind him, Mom sighs, and doesn't say no. So {N} goes in. And then Pia. And the four of them go round the kitchen together, very badly, in their socks, while Dad hums."
-],
-[
-"log",
-"Orrel's scouts laid chains in the shallows to bite the wall. Pulled them all up with the iron people. Dad says pulling one OUT felt good."
-],
-[
-"log",
-"Forty ships. Eight thousand fighters. Penhallow will hold the main gate. 'I've waited thirty years to find out if my knack is named right.'"
-]
-]
-},
-{
-"id": "c74",
-"act": 12,
-"title": "Lights on the Water",
-"req": 50,
-"blurb": "A white flag, a rowing boat, and forty ships that don't want to talk.",
-"steps": [
-{
-"title": "Lights on the Water"
-},
-{
-"bg": "room"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"Before dawn, the laundry on Canal Street becomes a hospital. Mom decides it. Nobody argues. The big copper is boiling water. The ironing tables are beds. The clean sheets, all of them, the Tuesday sheets, are folded and stacked and ready."
-],
-[
-"maren",
-"Anyone hurt comes here. Anyone. Iron, gold, Saltgate, fleet. I don't care. If they're bleeding, they're mine."
-],
-[
-"pia",
-"What do I do?"
-],
-[
-"maren",
-"You run. Messages. Bandages. Whatever anyone shouts for. And you stay OFF the wall. That's a rule."
-],
-[
-"pia",
-"Whose rule?"
-],
-[
-"maren",
-"Mine. Mine beats yours. I'm older."
-],
-[
-"nar",
-"Mrs Fenn arrives at five with her chair and her biscuit tin. She sets up by the door. She says somebody needs to write down who comes in, and who goes out, and which bed they're in, so nobody gets lost. 'Same as Window Three,' she says. 'Except I'll be nicer. Nobody's getting a stamp.'"
-],
-[
-"nar",
-"Quill comes at half past with forty clean sheets from the Hall's linen cupboard, which he's never been allowed to open in thirty years. He's opened it. He looks very pleased with himself."
-],
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Dad comes down the stairs with a box of lamps. He's been up all night cleaning them. Every lamp in the house. He doesn't say why. Mom doesn't ask."
-],
-[
-"a8_aran",
-"If they put the lights out, people need to see. A lamp's no use if it's dirty. That's all I can do. Lamps."
-],
-[
-"maren",
-"That's not all you can do. You can also come back. Tonight. That's a rule too."
-],
-[
-"nar",
-"Dad's lamps go up all along the Saltgate in the dark. Not Measuring lamps. Not Grell's. Little oil lamps, the kind you'd hang in a kitchen, one every twenty steps, wherever there's a hook. Dad hangs them himself, with Pia handing him the next one, and the next. By the time the sky starts to go grey, the whole wall has a little line of warm yellow lights along the top, like a necklace."
-],
-[
-"a8_aran",
-"If they put out the big lights, these'll still be here. Nobody puts out a kitchen lamp. It's too small to bother with. That's what makes it useful."
-],
-{
-"bg": "siegewall"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a8_rhee"
-},
-{
-"bg": "siegewall"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"Before dawn, {N} walks the wall one more time. Everyone is in place. Isolde on the north stretch, counting under her breath. Corin at the stairs with his shining hands in gloves. Iron people at every fire pit. Grell, with a sword he obviously doesn't know how to hold, standing next to the lamp he broke."
-],
-{
-"choice": [
-{
-"t": "Stand at the gate with Penhallow, just for a minute.",
-"note": "Before the fleet came, you stood at the gate with Penhallow for one minute. He didn't send you away.",
-"steps": [
-[
-"nar",
-"{N} goes down to the main gate. Penhallow is standing in front of it with his coat off and his sleeves rolled up. He doesn't turn round."
-],
-[
-"penhallow",
-"You're supposed to be in the middle."
-],
-[
-"me",
-"One minute."
-],
-[
-"nar",
-"Penhallow doesn't argue. They stand there together, in front of the old gate, and watch the sky go from black to grey. After exactly one minute, Penhallow says 'Go,' and {N} goes."
-]
-],
-"set": {
-"a12_pen_minute": 1
-}
-},
-{
-"t": "Go straight to the middle, as ordered.",
-"note": "You went straight to the middle of the wall, as Penhallow ordered. He saw you go, and nodded.",
-"steps": [
-[
-"nar",
-"{N} goes straight to the middle of the wall, where the Saltmere lights are thickest in the stone, and stands there. That's the order. He keeps it."
-],
-[
-"nar",
-"Far down the wall, at the gate, a small figure with his sleeves rolled up turns and looks at him. Then nods, once."
-]
-],
-"set": {
-"a12_pen_order": 1
-}
-}
-]
-},
-[
-"nar",
-"Isolde at the first tower with her stopwatch. Bran at the second, with a hammer he says is for repairs and nobody believes him. Wex at the fire pits, keeping them lit, talking to the flames. Corin on the tallest tower, hands already glowing. Hanne next to him with her notebook. Teo at the gate, next to Penhallow, Marrow's spear in his hand."
-],
-[
-"nar",
-"And all along the wall, between them, two thousand iron people and twice that many from the Saltgate. Fishermen. Bakers. Mr Pell, in his good hat. Jory Daws, with his net-mender's hands. Grell, in his good coat, with his sleeves rolled up."
-],
-[
-"nar",
-"Dawn. The sea past Saltmere is full of grey sails. Forty ships, in a line, like teeth."
-],
-[
-"nar",
-"Rhee rows out alone under a white flag. He wants to talk to the fleet's admiral. He served with half of them."
-],
-[
-"a8_rhee",
-"They're my people. Some of them have kids on Iron Row. If even one ship turns round, it's worth a rowing boat."
-],
-[
-"nar",
-"He gets halfway. The flagship fires. Not at the wall. At him. The rowing boat goes up in splinters."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"RHEE!"
-],
-[
-"nar",
-"A shape in the water. Swimming. Slowly. Badly. Corin and Teo are off the wall and into the shallows before anyone tells them to."
-],
-[
-"nar",
-"They drag him up the stone. Alive. Burned. Furious."
-],
-[
-"a8_rhee",
-"She told them no talking. She told them I'm a traitor. I am. I'm a very good one."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"You swam. You can't swim. I've seen you try. In Calder, the brass don't learn."
-],
-[
-"a8_rhee",
-"...I learned about four minutes ago. Not well."
-],
-[
-"a8_lio",
-"You need someone to tell you the truth, you said. Here's the truth. That was the stupidest thing I've ever seen. And the bravest. I'm your interpreter. I'm allowed to say both."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"Half of those ships have captains I trained. The admiral was best man at my wedding. He fired on me himself. I saw him do it."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"Lio is crouched next to him, holding his good hand, as if he's tin and Rhee is brass and none of that matters at all."
-],
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"Up on the tallest tower, Corin lights his hands. Not to fight. He points them at the flagship and flashes. Long. Short. Long. The old Saltmere boat code. Everyone on the wall knows what he's sending. Hanne taught half the city."
-],
-[
-"hanne",
-"H. O. W. ...How many."
-],
-[
-"nar",
-"The question the far wall asked them, a year ago. How many. How many of you are there. How many are left. Corin sends it to the grey fleet, over and over, steady as a lighthouse. How many of you want to be here? How many of you were asked?"
-],
-[
-"nar",
-"For a long time, nothing. Then, from one of the grey ships at the back of the line, very small, a lamp blinks. Once. Twice. Then it goes out fast, like someone's knocked it out of a sailor's hand."
-],
-[
-"corin",
-"...One. At least one."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"nar",
-"Then the fleet's front ship pushes ahead of the line. It has a ram on the front like a horn. Something alive is bolted to it. It's coming straight for the gate."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c74b1",
-"name": "The First Wave",
-"area": "siegewall",
-"tier": 40,
-"mission": "survive",
-"waves": [
-[
-[
-"goblin",
-24
-],
-[
-"archer",
-16
-]
-],
-[
-[
-"siegemarine",
-14
-],
-[
-"bat",
-18
-]
-],
-[
-[
-"weigher",
-12
-],
-[
-"drake",
-5
-]
-],
-[
-[
-"chainbound",
-5
-],
-[
-"siegemarine",
-12
-]
-]
-],
-"ally": "isolde",
-"time": 80,
-"tip": "The siege has started. Boats are hitting the wall all along the Saltgate. Hold on!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c74b2",
-"name": "The Ram",
-"area": "siegewall",
-"tier": 40,
-"mission": "boss",
-"waves": [
-[
-[
-"bat",
-16
-],
-[
-"goblin",
-12
-]
-]
-],
-"ally": "penhallow",
-"boss": "a12_ram",
-"tip": "Boss! The flagship's ram is coming for the gate. Stop it before it hits!"
-}
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"The Ram breaks apart at the foot of the gate. The front ship pulls back. The first day is over."
-],
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"At the gate, Penhallow is standing with his feet wide in a heap of broken wood and seaweed. He hasn't moved. Teo is next to him, breathing hard, Marrow's spear shining in his hand."
-],
-[
-"penhallow",
-"You held well, lad. She'd have counted you."
-],
-[
-"teo",
-"She did. I heard her. Every time something hit the gate. 'One. Good.'"
-],
-[
-"nar",
-"Penhallow doesn't say anything. He just puts his hand on Teo's shoulder, heavy, the way Marrow used to. Then he goes back to watching the sea."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"But out on the water, the fleet is doing something. Every ship is lowering brass cages over the side. Takers. Forty of them. Pointing at the wall."
-],
-[
-"nar",
-"They all start humming at once. Inside the black stone, two thousand Saltmere lights wake up and start to scream."
-],
-[
-"penhallow",
-"Tomorrow, then."
-],
-{
-"gain": {
-"gold": 2340,
-"xp": 7600
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "teo"
-},
-[
-"hanne",
-"Forty ships. Forty Takers. I counted them as they lit. All humming the same note. They're not trying to break the wall. They're trying to pull the light out of it. All at once. Like a drain."
-],
-[
-"me",
-"Can it hold?"
-],
-[
-"hanne",
-"Tonight. Maybe tomorrow. The lights are holding on. Two thousand and eleven people who chose to stay. That's a lot of choosing. But they can't hold forever."
-],
-[
-"nar",
-"That night nobody sleeps. The Takers hum all night, out on the water, forty brass cages in a line. Inside the wall, the Saltmere lights pulse in time with them. Like a heart being squeezed."
-],
-[
-"nar",
-"{N} sits on the wall with his back against the warm stone, and he can hear them. Not words. Just names. Over and over. The way he read them out in the drowned streets of Saltmere, three months ago."
-],
-[
-"think",
-"Hester Vey. Laundress. Canal Street."
-],
-[
-"think",
-"Mary Penn. Net-maker."
-],
-[
-"think",
-"Two thousand and eleven. They chose to stay. Tomorrow she's going to try to take them."
-],
-[
-"nar",
-"Teo comes and sits next to him with Marrow's book. He counts the people on the wall. Out loud. Under his breath. All night."
-],
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"Near midnight, Mom comes up the tower stairs with a pot of soup wrapped in a towel and Pia behind her carrying bowls. She's not supposed to be on the wall. Nobody tells her that. She goes along the whole line, ladling soup, iron and Saltgate, without asking who anyone is."
-],
-[
-"nar",
-"When she gets to {N}, she doesn't say anything. She gives him a bowl and sits down on the stone next to him and Teo, and puts her arm round her son, and stays there until the soup's gone and the stars have moved."
-],
-[
-"maren",
-"Rule one."
-],
-[
-"me",
-"I know."
-],
-[
-"maren",
-"Say it."
-],
-[
-"me",
-"...I come home."
-],
-[
-"log",
-"Forty ships. Rhee rowed out under a white flag. They fired on him. Corin and Teo pulled him out. 'I'm a very good traitor.'"
-],
-[
-"log",
-"Stopped the Ram at the gate. Day one held. Then forty Takers came over the sides. The Saltmere lights in the wall are screaming."
-]
-]
-}
-],
-"jobs": [
-{
-"id": "j_a11_refuge",
-"tip": "Seams keep opening near the refugee barges. Clear them.",
-"name": "Barge Watch",
-"giver": "odile",
-"req": 50,
-"area": "docks",
-"tier": 38,
-"mission": "clear",
-"time": 0,
-"waves": [
-[
-[
-"spider",
-20
-],
-[
-"bat",
-18
-]
-],
-[
-[
-"wraith",
-16
-],
-[
-"mage",
-10
-]
-],
-[
-[
-"golem",
-5
-],
-[
-"spider",
-14
-]
-]
-],
-"boss": null,
-"reward": {
-"gold": 1200,
-"xp": 3600
-},
-"intro": [
-[
-"odile",
-"Two hundred guests on the barges and a crack in the canal wall that glows. I don't like things that glow without paying rent."
-]
-]
-}
-],
-"pits": []
+"id":"a11",
+"cast":{
+"a12_weigher":{"name":"The Weigher","title":"Orrel's hand · Gold under grey","look":{"hair":"#101010","hairStyle":"hood","skin":"#c8b0a0","top":"#141418","top2":"#c8a040","pants":"#101014","eye":"#5a4a3a","weapon":"daggers","weaponCol":"#ffe0a0"}}
+},
+"bosses":{
+"a12_newlamp":{"name":"Grell's Lamp","title":"Built to take a pinch. Took a lot more.","draw":"golem","hp":40000,"dmg":148,"spd":60,"r":46,"s":3.2,"col":"#b89a50","bul":"#fff0b0","pat":["beam","spiral","ring","summon:wraith","slam","beam"]},
+"a12_seam":{"name":"The Cobble-Crawler","title":"It came up under the bread queue","draw":"spider","hp":40800,"dmg":150,"spd":130,"r":44,"s":3,"col":"#6a4a7a","bul":"#ffb8f0","pat":["fan","summon:spider","lunge","spiral","rain","ring"]},
+"a12_weigher_b":{"name":"The Weigher","title":"Orrel's hand in your city","draw":"person","hp":41600,"dmg":152,"spd":170,"r":20,"s":1.2,"col":"#141418","bul":"#ffe0a0","pat":["teleport","fan","lunge","spiral","teleport","ring","beam"],"cast":"a12_weigher"},
+"a12_tally":{"name":"Isolde Thray","title":"The Tally · For fun, she says","draw":"person","hp":42200,"dmg":154,"spd":175,"r":20,"s":1.2,"col":"#2a2424","bul":"#ffcf70","pat":["teleport","fan","lunge","spiral","ring","teleport","rain"],"cast":"isolde","lives":true},
+"a12_layer":{"name":"The Chain Layer","title":"It plants chains in walls","draw":"spider","hp":43000,"dmg":156,"spd":125,"r":44,"s":3,"col":"#4a4a40","bul":"#e0e0a0","pat":["lunge","summon:spider","ring","fan","rain","lunge"]},
+"a12_ram":{"name":"The Ram","title":"The flagship sent its nose ahead","draw":"drake","hp":44000,"dmg":160,"spd":120,"r":48,"s":3.4,"col":"#5a4a3a","bul":"#ffd0a0","pat":["lunge","slam","beam","rain","summon:bat","spiral","lunge"]}
+},
+"chapters":[
+{"id":"c69","act":12,"title":"Lamps on the Wall","req":50,"blurb":"Six ships come home to a quiet dock, a wet coat, and brass that wasn't there before.",
+"steps":[
+{"title":"Gull Quay"},
+{"bg":"docks"},
+{"music":"tense"},
+{"L":"me","R":"a8_aran"},
+["nar","Seven in the morning. Six ships nose into Gull Quay, low in the water, every deck packed with grey jackets."],
+["nar","Dad has been at the rail since the Saltgate came up out of the dark. He hasn't sat down. He hasn't said a word."],
+["nar","There are lamps along the top of the oldest mile now. Ninety of them. Brass, squat, each with a round mouth turned toward the city. You can hear them humming over the gulls."],
+["a8_aran","That's not one of ours."],
+["me","It's the law's. If giving falls short two weeks running, the lamps go up by themselves. That was the deal at the vote."],
+["a8_aran","No. I mean the shape. Look at the mouth. The lip turns in."],
+["nar","He holds up his hand and curls his fingers, like he's holding a cup of something that wants to get away."],
+["a8_aran","I pinned mouths like that to the bottom of the shafts for nine years. That's a Calder mouth, son. Somebody put a Calder mouth on my wall."],
+["think","He's said \"my wall\" four times since dawn. I don't think he's noticed."],
+{"L":"me","R":"a8_lio"},
+["nar","Behind them, two thousand and six people from Iron Row are looking at the same lamps. A woman pulls her kids in against her coat."],
+["a8_lio","They crossed a whole sea. And the first thing in the harbour is a mouth."],
+["me","They'll come down."],
+["a8_lio","You say that like you brought a hammer."],
+{"L":"me","R":"a6_grell"},
+["nar","Councillor Grell is waiting at the end of the quay in his wet coat. It isn't raining. His coat is wet anyway. He walks out to meet the gangway like a man walking to his own trial."],
+["a6_grell","Mr Vey. Before anyone else tells you, I will."],
+["a6_grell","After you sailed with the strangers, half the city was sure the next ship would be full of soldiers. People stopped coming to the Table. Four thousand a week, down to two. Then down to one."],
+["a6_grell","Two weeks short. My clause fired. The law said the lamps go up, so somebody had to build them, and fast."],
+["me","You built them."],
+["a6_grell","I bought good drawings, cheap brass, and twelve welders. Ninety lamps in nine days. A pinch from everyone who walks past, every day, and nobody writes their name down."],
+["a6_grell","It works. The wall is warm. I hate it. Both are true."],
+{"L":"me","R":"maren"},
+["nar","Then there are quick steps on the planks behind Grell. Not running. Mom doesn't run. Mom walks so fast that running would be a step down."],
+["nar","She has a basket of wet sheets on her hip. Somebody must have shouted for her at the laundry and she forgot to put it down."],
+["nar","She stops two yards from Dad. Fourteen years, on a wet dock, with everybody pretending not to look."],
+["maren","Aran."],
+{"L":"me","R":"a8_aran"},
+["a8_aran","Maren."],
+["nar","Dad reaches into his coat and takes out the flint. The lamp-man's flint Mom gave {N} at the laundry door, the night before he sailed."],
+["a8_aran","You kept it."],
+["maren","I kept everything. I kept the rent book. You're behind."],
+["nar","He holds the flint out to her. She folds his fingers back over it without looking at it."],
+["nar","Dad laughs, once, a cracked little sound. Then Mom coughs, the deep wet cough that never quite goes away. Dad's face changes. He looks at {N}."],
+["think","He knew. I told him on a cliff. Hearing it is different."],
+["maren","Don't look at him like he did it. Look at me."],
+["nar","Dad looks at her. She looks back for a long time. Then she holds out the basket."],
+["maren","Carry this. It's heavy. You can start there."],
+["nar","He takes it in both arms, like the most important thing anyone has ever handed him."],
+{"L":"me","R":"pia"},
+["nar","Pia has come down the quay behind Mom, slower. She looks up at the man holding the washing."],
+["pia","You're the man from Mom's stories. You've got more beard."],
+["a8_aran","And you're Pia. I learned your name on a cliff. I've said it every night since, to practise."],
+{"if":"c68_pia_sharp&&!c68_pia_funny","then":[["pia","Fourteen years. Do you know what that is in months?"],["a8_aran","...A lot?"],["pia","A hundred and sixty-eight. I worked it out on the quay. You missed all of them."]],"else":[["nar","Pia keeps a straight face for almost four seconds. Then she laughs at the beard so hard she has to hold on to the basket."]]},
+["nar","Then the big lamp at the end of the quay changes its note."],
+["nar","It's newer than the others. Twice the size, bolted to the harbour corner of the wall, its mouth turned down at the dock. And it has noticed two thousand people whose light has never once been taken by a plate."],
+["nar","The hum climbs. Light starts to lift off the grey jackets like steam off a kettle. People scream. They know this feeling. They crossed a sea to stop feeling it."],
+["crowd","Get it off me! GET IT OFF!"],
+["nar","A dock boy is running a mooring line right under the lamp. A Row kid, nine or ten. The light comes off him all at once. Not a pinch. All of it. It goes up into the brass like water down a drain, and the boy folds onto the planks and doesn't get up."],
+["nar","Grell is ten feet away. He makes a sound {N} has never heard a grown man make."],
+{"L":"me","R":"a6_grell"},
+["a6_grell","It's a pinch. I built it for a PINCH. The drawings said a pinch!"],
+["think","It's pulling straight across the open quay. Brick blocks it. Put people behind brick."],
+["me","Lio! Get them behind the fish sheds. Out of its line. Everybody off the open dock!"],
+{"music":"battle"},
+{"battle":{"id":"c69b1","name":"Behind the Fish Sheds","area":"docks","tier":37,"mission":"hold","waves":[[["wraith",22],["bat",20]],[["weigher",12],["wraith",16]],[["taker",6],["goldguard",12]]],"ally":"a8_lio","time":65,"tip":"Light torn off the crowd is turning into things with teeth. Hold the quay while Lio gets everyone behind the brick sheds."}},
+{"music":"tense"},
+{"L":"me","R":"a6_grell"},
+["nar","The crowd is behind the sheds. The boy is still lying under the lamp, white as paper, taking little sips of air."],
+["nar","The lamp swings its mouth around, looking for something else to drink. It finds the next best thing on the dock. It finds {N}."],
+["a6_grell","The wall stairs. There's a service ladder on the harbour side. I know where every bolt is. I put them there."],
+{"music":"boss"},
+{"battle":{"id":"c69b2","name":"The Harbour Mouth","area":"wall","tier":38,"mission":"boss","waves":[[["wraith",16],["weigher",6]]],"ally":"a6_grell","boss":"a12_newlamp","tip":"Boss! Grell's biggest lamp is drinking anyone it can see. Crack the glass and bend that mouth shut."}},
+{"music":"story"},
+["nar","The glass is crazed all over and the mouth is bent, but it's still pulling. {N} lines up one more shot at the seam where the mouth meets the body."],
+["nar","Grell gets there first."],
+["nar","He has a mason's hammer from the welders' box. He hits the lamp in the throat with both hands. Then again. Then again, long after it would have been enough."],
+["nar","The mouth splits like a walnut. The hum turns into a shriek, then a rattle, then nothing. Brass comes down onto the planks in pieces the size of plates."],
+["nar","The light comes out in a rush. Most of it streams down to the grey jackets behind the sheds and sinks back into them. People gasp like they've come up from under water."],
+["nar","But one thin white thread wanders over the planks, lost. It doesn't know where to go. It's never been outside the boy before."],
+["think","I know this. I know what coming home feels like. I felt it on the hill."],
+["nar","{N} kneels by the boy. He doesn't push or grab. He holds his own light still in his open palm, like a lamp in a window, and waits."],
+["nar","The thread finds it. Circles it. Then it finds the boy behind it, and goes in."],
+["nar","The boy coughs and opens his eyes."],
+["nar","Not all of it came back. Some is still in the brass, burnt black around the split lip. The boy will light a candle again. He won't do much more than that. Not for years, maybe."],
+{"L":"me","R":"a6_grell"},
+["nar","Grell climbs down. He looks at the boy. Then at the hammer in his hand, like he's never seen one before."],
+["a6_grell","Take them down. All of them. Today. Every one on the wall."],
+["me","The law says they stay up till the Table's back over the line."],
+["a6_grell","Then the law can arrest me. I'll bring my own chair."],
+["nar","{N} picks up a piece of the mouth. Inside the brass, where nobody was ever meant to look, there's a row of tiny stamps: four little weights, gold, brass, tin, iron. He saw those marks every day in Calder. They're on the Weighhouse doors."],
+["me","Councillor. Where did you get the drawings?"],
+["a6_grell","A man came to my office door. Said he'd done pump work. He asked forty coins and didn't haggle. I should have known. Nobody in this city doesn't haggle."],
+["me","What did he look like?"],
+["a6_grell","Quiet. Plain coat. Like anybody. I'd know him if I saw him again. I think I would."],
+{"L":"me","R":"penhallow"},
+["nar","Commander Penhallow comes down the wall stairs last. He looks at the broken lamp, then the boy, then the spear in {N}'s hand. Marrow's spear."],
+["nar","He doesn't ask. He waits until {N} tells him, in four sentences. There's no longer way that makes it better."],
+["penhallow","Where is she?"],
+["me","In the sea. Two days out. We gave her to it at sunset, in sailcloth."],
+["nar","Penhallow holds out his hand. {N} gives him the spear. The Commander weighs it once, the way you check a balance you already know."],
+["penhallow","Hers was always a bit heavy at the front. She said it kept her honest."],
+["nar","He hands it back."],
+["penhallow","You carry it till you find where it goes. Then you put it there. Not before."],
+["nar","By noon the welders are on the wall with crowbars. Dad is standing in the middle of the quay with a basket of wet sheets, looking lost."],
+{"choice":[{"t":"Go up the wall and help Grell.","note":"You spent Dad's first day home tearing lamps off the wall with Grell. Grell won't forget it.","set":{"c69_lamps":1},"steps":[["me","Dad. Take the basket home. I'll be back by dark."],["a8_aran","You've got a job. Good. Do the job."],["nar","On the wall, Grell hands {N} a crowbar without a word. They work from the harbour end, lamp by lamp, until the sun goes down. Each lamp makes a small sound when it comes away from the stone, like a breath let out."],["nar","At the last one, Grell sits down on the parapet and puts his head between his knees."],["a6_grell","You didn't have to."],["me","Neither did you."]]},{"t":"Walk Dad home.","note":"You walked Dad home on his first day back and left the lamps to Grell. Grell went up alone.","set":{"c69_home":1},"steps":[["me","Councillor, I'll be at the Table on Tuesday. Today I'm walking my dad home."],["nar","Grell nods without looking up, and goes to find his welders on his own."],["nar","Dad carries the basket all the way up Lantern Row. He won't let anyone take it. At Odile's door he stops and stares up at the building."],["a8_aran","Same crack over the door."],["me","Odile says it's holding the house up."]]}]},
+{"bg":"room"},
+{"music":"story"},
+{"L":"me","R":"a8_aran"},
+["nar","That night the room on Lantern Row is very full. Dad sits on the floor by the stove because there are only three chairs and he won't take one."],
+["nar","Pia falls asleep against his shoulder in the middle of a sentence. He doesn't move for an hour, in case he wakes her."],
+["think","Somebody sold Grell a Calder mouth, cheap, two weeks before two thousand people from Calder sailed in under it. That's not luck. That's timing."],
+{"gain":{"gold":2140,"xp":7100}},
+["log","Home. Ninety Levy lamps on the Saltgate. The big one took a dock boy's whole light. Grell broke it with a hammer. Got most of the boy's light back. Not all."],
+["log","The lamps are Calder mouths with Weighhouse stamps. Grell paid forty coins to a quiet man who didn't haggle. Who?"]
+]},
+{"id":"c70","act":12,"title":"Two Thousand Guests","req":50,"blurb":"Odile has a bed for everyone, and a ledger that doesn't do \"roughly\".",
+"steps":[
+{"title":"Odile's Ledger"},
+{"bg":"hub"},
+{"music":"story"},
+{"L":"me","R":"odile"},
+["nar","Odile has been up since four. She's at the job board by the front door with a ledger the size of a paving stone, and a queue of grey jackets that goes round the corner."],
+["odile","Name. How many. Any babies. Anyone who snores like a saw. Chapel, pew nine. Next."],
+["nar","Every attic on Lantern Row. Every barge on the Low Canal. The chapel on Dyer's Walk, the back of the bakery, the empty floors above the chandler's. Two thousand and six people from Iron Row, and Odile has written every one of them down."],
+["odile","Rent's free for a fortnight. After that we'll see who's earning. I'm not a saint. I'm a landlady with good handwriting."],
+["me","How's the Row taking it?"],
+["odile","Three fights at the pump this morning. One about a bucket. One about a look. One I think was about the weather."],
+["odile","And Quill sent a boy. The pledges for Tuesday are thin. People don't fancy queueing at the Table next to strangers."],
+["think","If Tuesday falls short, the clause doesn't care who smashed what. The lamps go back up. Somebody else builds them this time."],
+["nar","At the pump, the fourth fight of the day is warming up. A Row woman with two empty buckets. An iron man with eight full ones on a pole, walking off with all of them."],
+["crowd","One bucket each! That's the rule! It's painted on the pump!"],
+["nar","The iron man doesn't understand a word. He just stands there with his pole, waiting to be hit, the way iron waits."],
+["think","Eight buckets. Eight beds in his barge. On the Row, one man carries for the whole chain-gang so the rest can sleep. He isn't stealing. He's doing the water for his row."],
+["me","He's carrying for eight people, Mrs Tull. Same as you carry for your lot. Just with a longer stick."],
+["nar","Mrs Tull looks at the pole. She looks at her own two buckets. Then she hands him one of them."],
+["crowd","Well, if you're going anyway."],
+{"L":"me","R":"maren"},
+["nar","Round the corner, the laundry has become a kitchen. The big copper is full of soup instead of sheets. Six iron women are folding laundry along the back wall, faster than anyone in the city."],
+["maren","They fold better than me. I'm furious about it. Stir that."],
+["nar","Dad is carrying water from the pump, two buckets at a time, because Mom told him to. He looks happier than he's looked since Calder."],
+["maren","He sleeps on the floor by the stove. It's a good floor. I've kept it warm for fourteen years."],
+["a8_aran","It's a very good floor."],
+["maren","Don't get comfortable on it."],
+["nar","Pia runs bowls out to the queue two at a time and tells everyone the soup is her recipe. It isn't."],
+{"bg":"market"},
+{"L":"me","R":"a8_lio"},
+["nar","At noon the bakers of the Row bring yesterday's bread to the market square for the guests. {N} and Lio hand it out off the back of a cart."],
+["nar","The queue is long and very tidy. Nobody pushes. Nobody even leans."],
+["a8_lio","On the Row you always queue. Even if you just ate. If you're not in the line, the clerk writes \"not needed\" next to your name, and next week there's no line for you."],
+["me","So everyone from the Row is in this queue."],
+["a8_lio","Everyone. My aunt would queue for bread at her own funeral."],
+["nar","Except one man."],
+["nar","He's at the edge of the square, by the well, where he was yesterday and the day before. Grey jacket. Iron Row's grey. He never joins the line. He just watches it, the way you'd watch a clock."],
+["think","He's not thin. Everyone off those ships is thin."],
+["nar","The man lifts a tin cup from the well and drinks. His hands are smooth. No ridges across the palms. Dad's hands look like a rope has been pulled through them every day for fourteen years. Lio's still have faint lines, after seven years of passing for brass."],
+["think","Those hands never touched a chain."],
+["nar","Then the cobbles under the bread queue lift."],
+["nar","A crack runs across the square, quick as a dropped plate. Purple light pours up out of it. The queue breaks in every direction at once."],
+{"L":"me","R":"hanne"},
+["nar","Hanne is at the far stalls with her notebook. She doesn't run. She runs toward it, which is how {N} knows it's bad."],
+["hanne","Nobody's cast a spark in the street for a month. They thought it would feed the lamps. The ground's been filling up the whole time. It had to come out somewhere."],
+["me","Get the stalls cleared. Lio's with me."],
+{"music":"battle"},
+{"battle":{"id":"c70b1","name":"The Bread Queue","area":"market","tier":38,"mission":"clear","waves":[[["spider",22],["bat",18]],[["wraith",16],["weigher",10]],[["taker",6],["spider",14]]],"ally":"a8_lio","tip":"The square split open under a queue of hungry people. Clear what's climbing out so the stalls can empty."}},
+{"L":"me","R":"a8_lio"},
+["nar","Between waves, through the smoke, {N} looks for the man by the well."],
+["nar","Everyone else in the square is running, or pulling a child, or dragging a stall. The man isn't doing any of that. He's crouched at the edge of the crack with his head on one side, watching the light come up. Like someone reading a gauge."],
+["nar","Then something big shoulders its way up through the cobbles, and {N} loses sight of him."],
+{"music":"boss"},
+{"battle":{"id":"c70b2","name":"Under the Cobbles","area":"market","tier":38,"mission":"boss","waves":[[["spider",16],["bat",10]]],"ally":"a8_lio","boss":"a12_seam","tip":"Boss! The thing that's been pushing at the market from below is out. Kill it before it drags the stalls down the crack."}},
+{"music":"story"},
+["nar","The thing dies half in and half out of the crack. {N}'s last shot breaks the joint where its body meets the cobbles, and the seam closes on it like a jaw. Legs keep moving on the square for a minute after. Then they stop."],
+["nar","Bread everywhere. Trampled loaves, a stall on its side, a baker sitting in a puddle of jam saying \"my jam\" over and over, very quietly."],
+["nar","The man by the well is gone."],
+{"bg":"hub"},
+{"L":"me","R":"odile"},
+["nar","{N} goes back to Odile. She's still at the job board. She looks up at his face and puts her pen down."],
+["me","Man with clean hands. Grey jacket. Doesn't queue. Where does he sleep?"],
+["odile","Sail loft. Bed four hundred and twelve. He came last, the first night. Alone. Off the fourth ship, he said."],
+["think","Calloway made Rhee file a passage list for every ship before anyone stepped off. Of course she did."],
+["nar","The harbour office has the lists. Six ships. {N} sits at Odile's table with the lists on one side and her ledger on the other, and goes through the fourth ship name by name, with his finger."],
+["nar","The fourth ship carried three hundred and thirty-eight people. Odile has three hundred and thirty-nine beds down as off the fourth ship."],
+["nar","He counts again. Then he does all six ships. Two thousand and six on the lists. Two thousand and seven in the ledger."],
+["odile","I don't do \"roughly\". If I wrote two thousand and seven, two thousand and seven people stood here and asked me for a bed."],
+["me","Then one of them didn't come off a ship."],
+["nar","Odile looks at the ledger for a long time, like it's a dog that bit her."],
+["odile","Bed four hundred and twelve. Sail loft, top floor, under the window. He hasn't been back since the market."],
+["think","If I search it now, I find out what he is. And if he comes back to a searched bed, he knows I know."],
+{"choice":[{"t":"Search the bed now.","note":"You searched the stranger's bed in the sail loft. You found proof, and he saw you find it.","set":{"c70_search":1},"steps":[{"bg":"hub"},["nar","The sail loft is a long room of straw beds and sleeping babies. Bed four hundred and twelve is made very neatly, with hospital corners. Nobody from the Row makes a bed like that."],["nar","Under the straw, wrapped in oilcloth: a clean shirt, a roll of drawings, and a small gold weight on a cord."],["nar","The drawings are lamps. A round mouth with the lip turned in. The same mouth Grell's hammer split open on the quay."],["think","Gold. In Calder you wear your weight. Iron wear iron. He's been walking around the Row with gold under his shirt."],["nar","{N} looks up from the floor. Through the loft window, down in the lane, a man in a grey jacket is looking straight up at him."],["nar","They look at each other for three seconds. Then the man turns and walks away. Not fast. He doesn't need to be fast."]]},{"t":"Leave it, and watch who comes back.","note":"You left the stranger's bed alone and watched it all night. He doesn't know you're onto him.","set":{"c70_wait":1},"steps":[["me","Don't touch it. Don't move him. Don't look at him funny."],["odile","I don't look at anyone funny. I look at them accurately."],["nar","{N} spends the night on the chandler's roof across the lane, under a sack, with a view of the loft window."],["nar","The man comes back at one in the morning and sleeps like a stone. At five he gets up and walks, not to the market, but down to the Saltgate. To the Sea Gate, the old door in the wall where the road out to Saltmere used to run."],["nar","He stands there with his palm flat on the timbers for a long time, the way Dad touches a lamp he's checking. Then he walks back to the loft and gets into bed."],["think","Nobody's opened that gate in two hundred years. Grell's ward keeps the key."]]}]},
+{"bg":"room"},
+{"music":"tense"},
+{"L":"me","R":"a8_aran"},
+["nar","Late. Dad is awake by the stove, as usual. He says the city is too quiet to sleep in. {N} sits down on the good floor next to him."],
+["me","Dad. In Calder, who wears gold and has never pulled a chain?"],
+["a8_aran","Everyone you'd want to stay away from."],
+["nar","He doesn't ask why. He looks at the stove for a while."],
+["a8_aran","Gold don't come down to the Row. Not unless somebody sent them."],
+["a8_aran","Twice in fourteen years a gold came down the Row in a plain coat. Both times he stood around for a week and watched. Both times, a month later, the chains got shorter."],
+["me","What was he watching for?"],
+["a8_aran","Which of us was tired. Which of us was angry. Which bit of cliff would give first."],
+["nar","He opens the stove door and looks at the coals."],
+["a8_aran","They don't send one to look at nothing, son."],
+{"gain":{"gold":2180,"xp":7200}},
+["log","Odile housed all 2,006. Tuesday's pledges are thin. A seam split the market under the bread queue. Killed what came up."],
+["log","2,006 off the ships. 2,007 in Odile's ledger. Bed 412 has clean hands and doesn't queue."]
+]},
+{"id":"c71","act":12,"title":"Grell's Choice","req":50,"blurb":"A councillor with a key on his watch chain, a Tuesday that has to go right, and a very heavy pin.",
+"steps":[
+{"title":"The Ward Office"},
+{"bg":"office"},
+{"music":"story"},
+{"L":"me","R":"a6_grell"},
+["nar","Monday, before the bells. The Saltgate ward office is two rooms over a rope shop. Grell is already at his desk, in his wet coat, writing to the council about why he broke the law."],
+{"if":"c69_lamps&&!c69_home","then":[["a6_grell","Mr Vey. You carried my crowbars all day. Sit down. There's tea, if you don't mind it stewed."]],"else":[["a6_grell","Mr Vey. I took them down on my own, in the end. It took till midnight. What do you want?"]]},
+{"if":"c70_search&&!c70_wait","then":[["nar","{N} unrolls the oilcloth on the desk. The drawing of the lamp mouth, lip turned in. Grell looks at it and goes grey."],["a6_grell","That's mine. That's the drawing I paid for. Where did you get it?"],["me","Under a bed in the sail loft. Next to a gold weight."]],"else":[["me","A man in bed four hundred and twelve walked down to the Sea Gate at five this morning and put his hand on it. Like he was checking it was still there."],["nar","Grell's hand goes to his watch chain without him meaning it to. There's a key on it, long and black and very old. The Sea Gate's key. The Saltgate ward has kept it for two hundred years."]]},
+["nar","Grell sits back. He looks out of the window at the wall for a long time."],
+["a6_grell","He came the week the giving fell. Plain coat. Good drawings. Forty coins. Then, as a thank you, he asked one small thing."],
+["a6_grell","He wanted to see the Sea Gate's winch room. To check the lamp line could run past it. I let him in. Ten minutes. I held the lamp for him while he looked."],
+["me","At the bars. The winch. The locks."],
+["a6_grell","At everything except the key. Because the key was on me."],
+["nar","Grell takes the key off the chain and puts it on the desk between them. It's as long as his hand."],
+["a6_grell","I should go to the council today. Resign. Tell them I let a stranger into the one door in the wall that opens onto the sea."],
+["me","Not yet. I need you to do something worse first."],
+["a6_grell","Worse than resigning?"],
+["me","Be the bait."],
+["nar","{N} lays it out. Grell sends a note to the sail loft: the council wants the Levy lamp rebuilt over the gate, and he'll pay well for a second drawing. Tuesday morning, at the Hall, by the Giving Table. And he'll have the key on his chain, where it can be seen."],
+["a6_grell","Why the Hall? Why not here, quietly?"],
+["me","Because half the city thinks every grey jacket is a spy. If we catch him quietly, they'll say we caught an iron man. I want them to watch us catch a gold one."],
+{"if":"c70_search&&!c70_wait","then":[["a6_grell","He saw you in the loft. He knows you're onto him."],["me","He needs that key more than he needs to be careful. And he thinks I'm a boy who got lucky with a count."]],"else":[["a6_grell","And if he doesn't come?"],["me","He's been patient for a month. He won't stop being patient one day before the fleet he's waiting for."]]},
+["nar","Grell looks at the key. He looks at his own hands. Then he picks the key up and threads it back onto the chain, and tucks the chain on the outside of his coat."],
+["a6_grell","Use me, then. Apparently I'm very good for that."],
+{"bg":"hall"},
+{"L":"me","R":"quill"},
+["nar","Quill won't close the Table."],
+["quill","If I close on a Tuesday, the count falls short. If the count falls short, the lamps go up on Wednesday. The law can't tell a spy from a sniffle, Mr Vey. It just counts."],
+["me","People could get hurt."],
+["quill","People got hurt on Gull Quay last week. The Table stays open. I'll stand behind it. That's what it's for."],
+["think","He's right. That's the worst thing about Quill. He's usually right, slowly."],
+{"L":"me","R":"bran"},
+["nar","So {N} plans around him. That night he and Bran climb into the Hall's roof."],
+["nar","The old Hall lamp still hangs over the floor, cracked since the night it broke, on an iron chain as thick as a wrist. The chain runs up over a pulley wheel in the roof, then down a shaft in the wall to a counterweight the size of a barrel."],
+["me","In Calder there was a tower full of these. You learn fast what happens when a counterweight lets go."],
+["bran","What happens?"],
+["me","The weight goes down. Whatever's on the other end goes up. Very fast. All the way."],
+["nar","Bran files the counterweight's iron pin until it's thin as a pencil. He doesn't ask what it's for. He's known {N} long enough."],
+["bran","One good shot and that pin goes. Make sure you're not holding the chain."],
+{"music":"tense"},
+["nar","Tuesday. The queue is thin at first. Then it fills. Row people, and grey jackets, standing a little apart, not looking at each other."],
+["nar","Grell stands beside Quill's Table with the black key on his chain, outside his coat. He looks like a man standing on a trapdoor, which he is."],
+["nar","At ten, a man in a grey jacket joins the end of the line."],
+["nar","He waits his turn. He doesn't fidget. When he gets to the front, he puts his smooth hand on the felt as if he's going to give."],
+["a12_weigher","Councillor. The drawing is in my pocket. The key, please."],
+["quill","Name first. For the book. Everyone who stands at this Table gets a name in the book."],
+["nar","The man looks at Quill's pen. For the first time, he doesn't have an answer ready."],
+["me","He won't give you one. A name in a book is something you can be found by."],
+["nar","The man turns his head and finds {N} by the pillar."],
+{"if":"c70_search&&!c70_wait","then":[["a12_weigher","The boy from the loft. You should have burned what you found. I would have."]],"else":[["nar","Surprise crosses his face, very quickly, like a fish under ice. Then it's gone."]]},
+["nar","He opens his coat. It's lined with brass. Small folded things, like hands, dozens of them. They unfold all at once and drop onto the Table, onto the jar that holds the morning's gifts, and start to drink."],
+{"music":"battle"},
+{"battle":{"id":"c71b1","name":"The Giving Table","area":"hall","tier":38,"mission":"protect","waves":[[["wraith",22],["bat",18]],[["siegemarine",12],["weigher",12]],[["taker",6],["wraith",16]]],"ally":"bran","protect":"quill","tip":"Brass hands are drinking the morning's gifts and turning them sour. Keep Quill, the Table and the book safe."}},
+{"L":"me","R":"a12_weigher"},
+["nar","The brass hands lie in pieces across the Hall floor. Quill is still standing, with the book clutched to his chest and his glasses gone."],
+["nar","The man has stepped back from the Table. Not walked. Stepped, from one place to another, with nothing in between."],
+["a12_weigher","You're expensive, Mr Vey. She'll be pleased you're here."],
+{"music":"boss"},
+{"battle":{"id":"c71b2","name":"No Name for the Book","area":"hall","tier":39,"mission":"duel","boss":"a12_weigher_b","tip":"Boss! He steps from place to place without crossing the space between. Watch where he lands, not where he is."}},
+{"music":"tense"},
+["nar","He's cut, and slower, and he knows how this ends if he stays. He goes for the way out he planned."],
+["nar","He jumps for the old lamp chain to climb it to the roof hatch, the way he must have come in to look at the Hall a dozen times. He gets both hands on it and wraps it round his wrist for grip."],
+["think","Don't hold the chain."],
+["nar","{N} shoots the pin."],
+["nar","Somewhere in the wall, a barrel of iron drops down its shaft. The chain goes up like a whip. The man goes up with it, wrist first, so fast he doesn't make a sound until he reaches the pulley wheel."],
+["nar","He makes one then."],
+["nar","The wheel tries to take him round with the chain, and can't, and jams. The Hall goes very quiet. Small brass hands fall out of his coat like hail and bounce on the floor."],
+["nar","Last, the gold weight on its cord. The cord snaps. The weight drops forty feet and rolls across the tiles and comes to rest under Quill's Table."],
+{"L":"me","R":"quill"},
+["nar","The whole queue is looking at it. Gold. Calder gold. Not iron."],
+["nar","An iron woman from the middle of the line walks forward, picks up the weight, and puts it on the Table, very carefully, like evidence. Then she puts her own hand on the felt."],
+["crowd","Hesk. H, E, S, K. Write it right."],
+["quill","H, E, S, K. Thank you, Hesk."],
+["nar","The queue starts moving again. By dark Quill's count is four thousand and nine. Over the line, by nine. The lamps stay down."],
+{"L":"me","R":"a6_grell"},
+["nar","Afterwards, Grell sits on the Hall steps with the key in his fist."],
+["a6_grell","I'm going to stand at that Table next Tuesday and say what I did. Out loud. That I let him in. Unless you think I'd do more good keeping quiet and keeping my seat."],
+{"choice":[{"t":"\"Say it. Out loud. At the Table.\"","note":"You told Grell to confess at the Table, in public. He'll lose his seat, and the city will know why.","set":{"c71_confess":1},"steps":[["me","Say it. People stopped giving because they were scared of something with no face. Show them yours. You were scared too, and you got used, and you came back."],["a6_grell","That'll cost me the ward."],["me","Probably."],["a6_grell","Good. It should cost something."]]},{"t":"\"Keep your seat. We need you on the wall.\"","note":"You told Grell to keep quiet and keep his seat. The council still trusts him, and he still carries it alone.","set":{"c71_quiet":1},"steps":[["me","Keep your seat. When the fleet comes, the Saltgate ward needs a councillor who knows that gate better than anyone. That's you now."],["a6_grell","That's a very practical answer."],["me","It's a very practical week."],["nar","Grell nods. He doesn't look relieved. He looks like a man who has just agreed to carry something heavy for a long way."]]}]},
+{"bg":"office"},
+{"L":"me","R":"a8_rhee"},
+["nar","The coat was lined with more than brass. Sewn into the back, in oilskin, is a fold of paper in Calder writing. {N} takes it to the harbour office, where Rhee is working through the passage lists."],
+["nar","Rhee looks at the first line and goes still."],
+["a8_rhee","I know this hand. He was my purser on the first crossing. He asked to stay behind in your city. I said yes. I was glad to. One less mouth."],
+["me","What does it say?"],
+["a8_rhee","Orders. Forty ships under Admiral Vask, sailing at the new moon. \"The Sea Gate to be opened from within at first low water.\" And if it isn't: \"the nose goes first.\""],
+["me","Who signed it?"],
+["nar","Rhee turns the paper over, then back, then holds it up to the window."],
+["a8_rhee","Vask. Vask's officers. A list of ships and captains. She isn't on any of them."],
+["me","Orrel."],
+["a8_rhee","She signs everything. She signs bread orders. She signed my orders to come here in her own hand, twice. She hasn't signed this."],
+["think","Forty ships. And the one person who wants them here isn't on a single one."],
+{"gain":{"gold":2220,"xp":7300}},
+["log","The stranger was Orrel's man. Gold under a grey coat. He sold Grell the lamps and studied the Sea Gate. Trapped him at the Table with Grell's key. The Hall chain took him up into the wheel."],
+["log","His orders: forty ships, the new moon, the Sea Gate opened from inside. Orrel isn't on any ship."]
+]},
+{"id":"c72","act":12,"title":"Canal Street, Full","req":50,"blurb":"A notice on a door, an onion on a shelf, and Isolde wants a bout. \"For fun,\" she says.",
+"steps":[
+{"title":"The Hall Door"},
+{"bg":"office"},
+{"music":"story"},
+{"L":"me","R":"calloway"},
+["nar","Calloway reads the orders twice with her glasses on and once with them off, as if that might change the number. It doesn't. Forty."],
+["calloway","We keep this inside this room for a week. We get the Company ready, the gate shored, the wards drilled. Then we tell people."],
+["me","They stopped giving because they were scared of strangers they couldn't name. Something with no face. This has a face. Forty of them, with names painted on the front."],
+["calloway","A city that knows forty ships come at the new moon is a city on the road inland by Thursday."],
+["me","Then they go knowing. If they stay, they stay knowing. Either way nobody gets told later that it was for their own good."],
+["nar","Calloway takes her glasses off again and cleans them for much longer than glasses need."],
+["calloway","I can't stop you nailing paper to a door. I've looked. There's no form for it."],
+{"bg":"hall"},
+["nar","At dawn {N} nails the orders to the Hall door. Next to them, Lio's copy in plain words. Next to that, the list of ships, one per line, in big letters."],
+["nar","Calder names its ships like it names its people. The Full Measure. The True Pan. The Gold Standing. The Honest Weight. Forty of them, all the way down the door."],
+["nar","He doesn't say a word. He goes and stands by the Giving Table and waits."],
+["nar","People stop to read. Then they call someone over to read it too. By nine there's a crowd six deep on the steps, and a fishwife reading it out loud for the ones at the back."],
+["crowd","What's \"the nose goes first\"?"],
+["crowd","Means they've got something big for the gate, Moll. Keep reading."],
+["nar","Nobody runs. Some people go home and come back with their mothers. Then they join the queue."],
+{"if":"c71_confess&&!c71_quiet","then":[{"L":"me","R":"a6_grell"},["nar","Grell stands at the Table all morning in his wet coat and tells anyone who asks what he did. That he let the man in. That he held the lamp while the man looked. Some people shake his hand. A few walk past him very slowly, so he can see them not shaking it. He takes both."]],"else":[{"L":"me","R":"a6_grell"},["nar","Grell spends the morning carrying full jars from the Table down to the Saltgate, ten at a time, and doesn't say a word to anyone. He keeps his seat. He keeps his secret. He carries both."]]},
+{"L":"me","R":"quill"},
+["nar","The next Tuesday, Quill's count is eight thousand two hundred and six. Double the line. Mrs Fenn has to go out twice for ink."],
+["quill","For a month I couldn't get four thousand. Now I've got eight, and all I did was let them read the bad news."],
+["me","They were scared before. Now they know what of."],
+["quill","People are much braver once they know what they're scared of. I should have stamped that on things instead."],
+{"bg":"hub"},
+{"L":"me","R":"varga"},
+["nar","That evening Varga comes to the laundry with her own teapot under her arm, wrapped in a scarf."],
+["varga","I don't drink other people's tea. Half the tea in this city is a crime. The other half is dishwater."],
+["nar","She puts the teapot on the ironing table. Then she puts a small brown card next to it."],
+["nar","It's a fresh card from Mrs Fenn's drawers. ARAN VEY, LAMP-MAN, SALTGATE. The old line about Dad is copied over, word for word. Under it, in her round typing, there's a new one: RETURNED TO POST."],
+["varga","Penhallow signed it this afternoon. Lamp-man, the Saltgate, full wages from Monday. Mrs Fenn typed it. She cried on it twice. I blotted it."],
+{"L":"me","R":"a8_aran"},
+["nar","Dad picks up the card in both hands. He reads it for longer than it takes to read."],
+["a8_aran","Fourteen years I was a number on a cliff. And here's a lady with a typewriter who knew my name the whole time."],
+["varga","She says you owe her a biscuit. With interest."],
+{"L":"me","R":"bran"},
+["nar","Then Bran arrives, wiping his boots on the step for a long time, the way he does when he's nervous. He holds out an onion. One large brown onion."],
+["bran","My mom's rule. New neighbour gets an onion. You can't be poor if you've got an onion. You've got soup."],
+["nar","Dad takes it like it's glass."],
+["a8_aran","On the Row, onions were for gold. I haven't held one in nine years."],
+["nar","He doesn't eat it. He puts it on the shelf above the stove, next to Mom's medicine, and turns it so its best side faces the room."],
+["maren","We are eating that onion."],
+["a8_aran","Tomorrow."],
+["nar","Pia names the onion. Nobody is allowed to know what she names it."],
+{"bg":"hub"},
+{"L":"me","R":"maren"},
+["nar","Later, Mom and {N} on the laundry step. The canal is black and still. Up on the Saltgate, the iron people are building something out of bricks in the dark."],
+["maren","I read the door, love. Same as everyone. Now tell me the bit that isn't on the door."],
+["think","She's coughing less this week. She's sleeping more. I could leave her that."],
+{"choice":[{"t":"Tell her the real numbers.","note":"You told Mom the real numbers: the ships, the fighters, and the gate. She went quiet, and then she started planning.","set":{"c72_mom_truth":1},"steps":[["me","Forty ships. Maybe eight thousand on them. Takers on every deck. The wall's strong. The Sea Gate isn't. It's the oldest bit, and it's timber, and they know."],["nar","Mom doesn't say anything for a while. Then she starts counting on her fingers. Not ships. Sheets."],["maren","The ironing tables make twelve beds. The copper does hot water for forty. Ama will want the front room."],["me","Mom."],["maren","You told me. Now I'm doing something with it. That's how telling works."]]},{"t":"Tell her it'll be fine.","note":"You told Mom it would be fine. She let you. She didn't believe you.","set":{"c72_mom_soft":1},"steps":[["me","It'll be fine. The wall's strong. The Company's ready. You don't have to worry about it."],["nar","Mom looks at him for a long time, the way she looks at a shirt that's been washed but still smells."],["maren","You sound like your father did. The night before the boat."],["nar","She pats his knee and goes inside. She doesn't say anything else. She doesn't need to."]]}]},
+{"bg":"pit"},
+{"L":"me","R":"isolde"},
+{"music":"tense"},
+["nar","At eleven, Isolde finds him at the end of Lantern Row and takes him by the collar."],
+["isolde","You haven't slept since the boat. Your hands shake when you hold a cup. I've been watching. Come on."],
+["me","Where?"],
+["isolde","The pit. For fun. Then you'll sleep like a dropped sack."],
+["nar","The Tannery Pit is empty. No crowd, no bets, no masks. Just sawdust, one lamp, and Isolde, rolling her shoulders."],
+["isolde","I count out loud. You know that. Let's see how high I get before you stop being polite."],
+{"music":"boss"},
+{"battle":{"id":"c72b1","name":"For Fun","area":"pit","tier":39,"mission":"duel","boss":"a12_tally","canLose":true,"tip":"Boss! Isolde, at full speed, counting every cast out loud. It's only a bout. Don't hold back. She won't."}},
+{"music":"story"},
+{"L":"me","R":"isolde"},
+{"if":"lost_c72b1","then":[["isolde","Three hundred and ten. You go soft at the end. Like you're scared you'll hurt me. You won't. Fix it before the ships come."]],"else":[["isolde","Four hundred and two, and you put me in the sawdust. Good. That's the first time this month somebody's made me stop counting."]]},
+["nar","She sits down in the sawdust with her back to the pit wall and gets her breath back. {N} sits next to her. His arms feel like wet rope. Good."],
+["isolde","Penhallow asked me to take the third tower. Marrow's stretch."],
+["me","What did you say?"],
+["isolde","Yes, before he'd finished asking. Then I went home and was sick in a bucket. Then I came to find you, so somebody else would be tired too."],
+["me","She'd want you there."],
+["isolde","She'd want me there and she'd say I was standing wrong. I'm going to stand wrong on purpose. For her."],
+["nar","She gets up and offers him a hand. He takes it."],
+["isolde","Go home. Sleep. That's an order from the third tower."],
+{"bg":"hub"},
+{"L":"me","R":null},
+["nar","He walks home the long way, along the canal, because his legs won't do stairs yet."],
+["nar","The city is up. Not panicking. Working. On the Saltgate, iron people are laying bricks in rings by lantern light, building something round and deep every forty steps. On Gull Quay, the net-menders are knotting nets the size of houses and arguing about knots."],
+["nar","Wex has a barrow at the bottom of the wall stairs, selling candles to the bricklayers at half price."],
+["wex","Half price. Because I love my city."],
+["me","You bought too many."],
+["wex","I bought too many AND I love my city. A man can do two things."],
+["nar","Under the bridge on Dyer's Walk, a Row boy and an iron boy are taking turns holding a lamp for each other while they skip stones. Neither of them speaks the other's language. They've worked out the counting."],
+["nar","It's past one when {N} gets back to the laundry. There's a light in the kitchen. He stops at the window."],
+["nar","Mom and Dad are dancing."],
+["nar","No music. Dad's humming something from the cliff, flat and low. Mom has her eyes shut and her cheek on his shoulder. They're going round the ironing table very slowly, in their socks, because the floor is cold and shoes would wake Pia."],
+["think","Fourteen years. Three weeks. A basket, an onion, a card. That's how you get here, I suppose. One thing at a time."],
+["nar","He doesn't go in. He sits down on the step to wait until they're done, and Isolde was right, and he's asleep before the second song."],
+["nar","He wakes at dawn under Dad's coat. Up and down Lantern Row, there's a lamp lit in nearly every window. Not Levy lamps. Kitchen lamps. People who got up early to get ready."],
+{"gain":{"gold":2260,"xp":7400}},
+["log","Nailed the orders to the Hall door. Nobody ran. The next Tuesday, giving doubled: 8,206."],
+["log","Dad is back on the books: RETURNED TO POST. Bran brought him an onion. Isolde has Marrow's tower. Slept on the step."]
+]},
+{"id":"c73","act":12,"title":"Fire Pits","req":50,"blurb":"Chalk marks on the wall, a tide table on a board, and something busy in the dark at low water.",
+"steps":[
+{"title":"Chalk Marks"},
+{"bg":"wall"},
+{"music":"story"},
+{"L":"me","R":"penhallow"},
+["nar","Penhallow walks the Saltgate with a stick of chalk, and {N} walks with him."],
+["nar","Every forty steps there's a ring of new brick on the parapet, waist high, full of coal and driftwood. The iron people built them in three nights without asking anyone."],
+["penhallow","On the Row they keep fires burning all night so nobody on the chains works in the dark. I went up there yesterday to tell them to stop. Then I saw how many there were and how straight."],
+["nar","He draws a neat chalk circle round the nearest pit and writes a number in it."],
+["penhallow","Now they're my idea. That's how command works, Vey. You find out what's already happening and draw a circle round it."],
+["nar","Below the parapet, the net-menders of Gull Quay are hanging nets down the sea face of the wall. Huge ones, weighted, loose. A ladder that hits those won't lie flat. It'll tangle and swing."],
+["penhallow","Nets on the face. Fire on the top. The Company on the Saltgate end to end. Isolde on the third tower. Corin on the tall one, so the whole wall can see him light."],
+["me","And the Sea Gate?"],
+["penhallow","Timber, older than this city, and they know it. I'll be at the Sea Gate. You'll be wherever it breaks first."],
+["me","That's not a place."],
+["penhallow","It will be."],
+{"L":"me","R":"a2_mosse"},
+["nar","At dusk old Mosse comes along the wall with a box of matches. He lost his light in the breach. He lights the pits one at a time anyway, by hand, crouching at each one with his back to the wind."],
+["a2_mosse","Ask you something, Vey. Have you been down the foot of the wall at night?"],
+["me","Not lately."],
+["a2_mosse","Three nights now, at low water, it rings. Tink. Tink. Like a smith a long way off. Funny thing. Since my light went, I hear more."],
+["think","There's no smith on the flats. There's nothing on the flats but sand and Saltmere."],
+{"bg":"basin"},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","Next day's low water is at three in the afternoon. {N} goes down the Sea Gate stair to the foot of the wall and walks the wet sand along the stone."],
+["nar","Twenty yards from the gate he finds the first one. An iron ring as thick as his thumb, driven into the joint between two blocks, just under the weed. Fresh. No rust at all."],
+["nar","A chain runs from the ring out under the sand. He follows it with his boot. It goes straight out toward the sea and doesn't stop."],
+["nar","He finds eleven more before the tide turns."],
+["think","Twelve rings. Why here and not there?"],
+["nar","He puts his hand on the stone by each ring. Then on the stone between them."],
+["think","Warm. Every ring is where the stone is warm. Where Saltmere's dead are thickest inside it. Between the rings, it's just cold rock."],
+["think","The Takers on the ships need something to hold onto. These are handles. Put right where the most light is."],
+{"L":"me","R":"a3_pim"},
+["nar","On the harbour office board there's a tide table, chalked up fresh every morning. Pim is under it, mending a sounding line, and reads it out without being asked."],
+["a3_pim","Low water tonight at ten past two. Lowest of the month. The flats'll be dry right out to the old Saltmere road."],
+["me","How long dry?"],
+["a3_pim","Two hours. Bit more. Then it comes back fast. Faster than you can walk."],
+["think","The rings are all below the high-water mark. Whoever plants them can only work when the sea's out. Ten past two. Two hours."],
+{"bg":"wall"},
+{"L":"me","R":"penhallow"},
+["me","Something's planting chains in the foot of the wall. Only at low water. It'll be back tonight at two."],
+["penhallow","I'll give you the Company."],
+["me","Fifty boots on wet sand and it hears us from a mile off. Two people. One of them knows chains."],
+["nar","Penhallow looks at him for a moment. Then he nods."],
+["penhallow","Your father, then. Tell your mother I said it was an order. She won't believe me, but she'll know whose fault it is."],
+{"bg":"basin"},
+{"music":"tense"},
+{"L":"me","R":"a8_aran"},
+["nar","Ten past two. The sea has gone out so far it's just a grey line under the stars. {N} and Dad wait in the shadow of the Sea Gate with no lamp."],
+["a8_aran","Fourteen years I wound chains in. Let me see what it's like to pull one out."],
+["nar","Small boats come in on the last of the water. Low, black, no lights. Shapes climb out onto the sand carrying coils of chain and bags that clink."],
+{"music":"battle"},
+{"battle":{"id":"c73b1","name":"Two in the Morning","area":"basin","tier":39,"mission":"clear","waves":[[["goblin",22],["archer",14]],[["spider",16],["wraith",14]],[["siegemarine",12],["weigher",10]]],"ally":"a8_aran","tip":"Scout crews are planting chains at the foot of the wall while the sea's out. Clear them off the flats before the tide turns."}},
+{"music":"tense"},
+{"L":"me","R":"a8_aran"},
+["nar","The scouts run for their boats. Most of them make it. Out on the sand, something doesn't run."],
+["nar","It's as big as a cart. Eight legs, each one ending in a flat iron foot like a hammer. It walks to the wall, sets a ring against a warm joint, and drives it in with one leg. Tink."],
+["a8_aran","We had one on the cliff. The gold called it a Layer. It doesn't stop for anything but the tide."],
+["me","Then we've got about an hour."],
+{"music":"boss"},
+{"battle":{"id":"c73b2","name":"Tink","area":"basin","tier":39,"mission":"boss","waves":[[["spider",16],["goblin",10]]],"ally":"a8_aran","boss":"a12_layer","tip":"Boss! It hammers rings into the wall with its legs. Break its legs on one side and it can't stand to work."}},
+{"music":"story"},
+{"L":"me","R":"a8_aran"},
+["nar","{N} takes the legs on its sea side, one after another, at the joints. The Layer lurches. It tries to brace on the wall with the legs it has left."],
+["nar","It falls the other way. Onto the iron spike it was carrying in its jaws for the next ring."],
+["nar","The spike goes in under its belly. It screams. It's a sound like a chain running out too fast."],
+["nar","Dad picks up the end of the Layer's own chain, loops it once round the ring it drove ten minutes ago, and leans back on it with his whole weight. The spike goes the rest of the way through."],
+["a8_aran","Hold still. You've done this to enough walls."],
+["nar","The Layer stops moving. The first wave of the turning tide comes in across the sand and runs into its open mouth, and out again, and in."],
+["nar","Dad stands there holding the chain for a long moment. Then he lets it drop."],
+["a8_aran","Pulling one out feels better. I'll tell you that for free."],
+["nar","By the time the sea is back, iron people have come down the Sea Gate stair with crowbars. They know these rings. Two on each side, rocking each chain, a little each way, until the stone lets go. Forty-one chains out of the sand before the water reaches their knees."],
+["nar","They're piled at the foot of the stair, wet and black. Half a ton of good Calder iron, made to help forty ships drink a wall."],
+{"choice":[{"t":"String the chains across the Sea Gate's approach.","note":"You strung the Layer's chains across the water in front of the Sea Gate. Anything that comes for the gate has to come through them first.","set":{"c73_boom":1},"steps":[["me","They brought us chain. Let's use it. Run it across the channel in front of the Sea Gate, from the rocks to the wall, just under the surface."],["a8_aran","A boom. We had one on the Row, to stop barges drifting. Nothing gets through a good boom without slowing down."],["nar","Bran, Dad and twenty iron people spend the morning anchoring it. The chain lies under the water in front of the gate, invisible, waiting."]]},{"t":"Sink the chains in the deep harbour.","note":"You had the Layer's chains dumped in the deep harbour, where nothing from the fleet can ever use them.","set":{"c73_sink":1},"steps":[["me","Sink them. Out in the deep channel. If it's iron and it came from her, I don't want it anywhere near the wall."],["a8_aran","Waste of good chain."],["me","Good chain is how this started."],["nar","The fishing boats take the chains out at dawn and tip them over the side where the water is black. Dad watches every one go down."]]}]},
+{"bg":"wall"},
+{"music":"story"},
+{"L":"me","R":"penhallow"},
+["nar","That night Penhallow is on the tall tower with a lamp, a board on his knee, and a stack of paper."],
+["nar","{N} thinks it's the battle plan. It isn't. It's a form. One form. He's been trying to fill it in for three days."],
+["penhallow","Killed on duty. There's a box for where. The Breakwater, the Saltgate, the Culverts, Other. \"Other\" has four lines."],
+["me","You could write \"Calder\"."],
+["penhallow","That's where. It isn't what happened."],
+["nar","The wind picks up the corner of the form. Penhallow puts his big hand flat on it."],
+["penhallow","I've never been afraid of the sea, Vey. Not once. The sea does what it does. It doesn't lie and it doesn't hold a grudge. This is what I'm afraid of."],
+["penhallow","Three hundred letters in thirty years. Every one to somebody's mother. And every form has four lines, as if four lines was enough."],
+["me","Write that she was bringing two people up. And she got them up."],
+["nar","Penhallow looks at him. Then he dips his pen and writes, small, to fit: Calder. Shaft Forty. Bringing two up. Got them up."],
+["nar","He blots it. He puts it on top of the pile."],
+{"L":"me","R":"hanne"},
+["nar","At the far end of the tower, Hanne has the long glass to her eye and hasn't moved for a while."],
+["hanne","Commander."],
+["nar","Out past Saltmere, right on the edge of the sea, there's a row of grey points on the sky. Small. Steady. More than ten. She doesn't say the number. She doesn't need to."],
+["penhallow","Light the pits."],
+{"gain":{"gold":2300,"xp":7500}},
+["log","Something was planting chains in the warm stones of the wall at low water. Mosse heard it. Pim read the tide. Dad and I killed the Layer on its own spike."],
+["log","41 chains out of the sand. Penhallow filled in Marrow's form. Sails at dusk."]
+]},
+{"id":"c74","act":12,"title":"Lights on the Water","req":50,"blurb":"Forty lanterns before dawn, a tide table in a pocket, and a very old door.",
+"steps":[
+{"title":"Before Dawn"},
+{"bg":"hub"},
+{"music":"tense"},
+{"L":"me","R":"maren"},
+["nar","Four in the morning. The laundry is a hospital."],
+{"if":"c72_mom_truth&&!c72_mom_soft","then":[["nar","Mom started on it the night {N} told her. The ironing tables stand in two rows of six, each with a clean sheet and a folded blanket. The copper is already hot. Sister Ama has the front room, with her bag open on the mangle."],["maren","You told me. So I counted. Twelve beds, forty basins, and every clean sheet on Lantern Row."]],"else":[["nar","Mom did it anyway. Odile told her the number. The ironing tables stand in two rows of six, each with a clean sheet. The copper is already hot. Sister Ama has the front room."],["maren","Odile told me forty ships. You told me fine. I believed Odile."],["me","I'm sorry."],["maren","I know. Hand me that basin."]]},
+{"L":"me","R":"pia"},
+["pia","I'm on bandages. I'm not allowed on the wall. I asked eleven times. I'm going to ask a twelfth."],
+{"L":"me","R":"a1_clerk"},
+["nar","Mrs Fenn has set up at the laundry door with her chair, her biscuit tin and a fresh ledger."],
+["a1_clerk","Name, bed, and who to send for. Forty years of forms, love. This is the first one I've ever wanted to get exactly right."],
+{"L":"me","R":"maren"},
+["nar","Mom walks {N} to the step. She looks at Marrow's spear in his hand."],
+["maren","Bring that back tonight and I'll get the salt off it. That's the deal. You bring it, I clean it."],
+["me","Deal."],
+["maren","I mean you as well. You're attached to it."],
+{"bg":"siegewall"},
+{"L":"me","R":"penhallow"},
+["nar","Half past four. The Saltgate from end to end: fire in every pit, nets down the sea face, the Company in a line along the top. Isolde on the third tower. Corin on the tall one, his hands already lit, so the whole wall can see where the middle is."],
+{"if":"c71_confess&&!c71_quiet","then":[["nar","Grell is halfway along, in his wet coat, with a borrowed pike he holds like a broom. The people either side of him have shuffled up to make room. Nobody's said anything. Nobody needs to."]],"else":[["nar","Grell is near the Sea Gate, in his wet coat, alone. His hand keeps going to his chest, where the key hangs under his shirt. Nobody else on the wall knows why he looks like that."]]},
+["nar","{N} spent the night with the fleet's orders and Pim's tide table. He's worked it out twice. He goes to Penhallow at the Sea Gate."],
+["me","The nose. The thing they'll send at the gate. The Sea Gate sits on the rock, above the flats. At low water anything big runs aground two hundred yards out."],
+["penhallow","So?"],
+["me","So it can only reach the gate at the top of the tide. High water's at twenty to seven. Whatever comes at dawn is to pull us north. The real thing comes at twenty to seven, straight at this door."],
+["nar","Penhallow takes the tide table out of {N}'s hand and reads it himself. Then he reads the orders. He does maths in his head with his lips moving, like a clerk."],
+["penhallow","Then you're not wherever it breaks first. You're here. With me."],
+["nar","He hands the papers back."],
+["penhallow","Twenty to seven. Good. I like an enemy who keeps time."],
+{"L":"me","R":"a6_grell"},
+["nar","Grell has come down to the gate. He stands there for a while, not saying anything, like a man waiting outside an office. Then he takes the black key off his chain and holds it out."],
+["a6_grell","You hold it. I've been the wrong person holding this once already."],
+["think","He wants to put it down. He's carried it all week like a stone in his shoe."],
+["me","You held it at the Table with that man's hand reaching for it, and you didn't let go. That's the right person. Keep it."],
+["nar","Grell looks at the key. Then he puts it back on the chain, slowly, and buttons his coat over it."],
+["a6_grell","If the gate goes, I'll be standing in front of the lock. So they'll have to ask me first."],
+{"L":"me","R":"a8_aran"},
+["nar","Behind them, Dad is walking the wall with a can of oil and a pair of wick scissors. Not Levy lamps. The Saltgate's own lamps, the old iron ones on their hooks. He trims each one, fills it, and moves on."],
+["me","There's a war in about an hour."],
+["a8_aran","Then it'll be a war with clean lamps. Lamp-man, returned to post. It says so on a card."],
+["nar","Out on the dark water, lights come on."],
+["nar","One. Then a dozen. Then a whole line of them, from one edge of the sea to the other, low and yellow and steady. Lanterns on forty ships, lit all at once so the city can count them."],
+["think","They want us to count. So we know how many. So we're scared before it starts."],
+["nar","Along the Saltgate, a laugh goes up from the iron people at the fire pits. It takes {N} a second to understand why. They've spent their whole lives being counted. They aren't impressed."],
+["nar","The sky goes grey. The lanterns turn into ships."],
+["nar","Then the boats come."],
+{"music":"battle"},
+{"battle":{"id":"c74b1","name":"First Light","area":"siegewall","tier":40,"mission":"survive","waves":[[["goblin",24],["archer",16]],[["siegemarine",14],["bat",18]],[["weigher",12],["drake",5]],[["chainbound",5],["siegemarine",12]]],"ally":"isolde","time":80,"tip":"Boats are hitting the wall all along the Saltgate and ladders are tangling in the nets. Hold your stretch until the tide turns high."}},
+{"music":"tense"},
+{"L":"me","R":"isolde"},
+["nar","The first wave breaks on the nets. Ladders swing and tangle. Boats knock against the stone and pull away with half their crews. Isolde is still counting under her breath when it goes quiet."],
+["isolde","Six hundred and twelve. That was the polite part. Go on. It's nearly twenty to."],
+["nar","She has a cut over one eye and doesn't seem to know about it. Down on the third tower, the Company are throwing a tangled ladder back into the sea, crew and all."],
+["isolde","Marrow's tower is a good tower. I'm standing wrong on it, like I promised."],
+{"L":"me","R":"penhallow"},
+["nar","Twenty to seven. The tide is as high as it gets."],
+["nar","A ship comes out from behind the flagship, where it was hiding. Not one of the forty. Low, heavy, with a prow like a horn. Something is bolted to the horn. Something alive. A grey beast with a long neck and a chain through its jaws, held to the ship's nose with iron straps."],
+{"if":"c73_boom&&!c73_sink","then":[["nar","It hits the boom first."],["nar","The Layer's chain rides up out of the water and catches under the prow. The ship slews sideways. For three long seconds it's broadside to the wall, slowed, the beast on its nose roaring and twisting."],["think","Three seconds. That's what the chain bought. Use them."]],"else":[["nar","Nothing is in its way. The channel in front of the gate is open water, deep and clear, all the way to the door."],["think","It's not slowing down. It's not going to slow down."]]},
+{"music":"boss"},
+{"battle":{"id":"c74b2","name":"The Nose","area":"siegewall","tier":40,"mission":"boss","waves":[[["bat",16],["goblin",12]]],"ally":"penhallow","boss":"a12_ram","tip":"Boss! The fleet's ram-ship is coming for the Sea Gate with a beast bolted to its prow. Hurt it before it hits, then finish it."}},
+{"music":"tense"},
+["nar","It hits the gate."],
+["nar","The whole Saltgate jumps. Dust comes off every stone. A sound goes through the timbers like a tree breaking in a storm."],
+["nar","The beast is still on the prow, stunned, its head swinging against the gate. Its mouth is open. {N} stands on the gate's ledge, close enough to smell it, and puts three shots down its throat."],
+["nar","It jerks against its straps. Then it hangs there."],
+["nar","The tide starts to turn. The ship drifts back from the gate with the dead weight hanging off its nose, and the nose goes down. Water comes over the bow, then over the deck. The crew go over the sides."],
+["nar","The beast doesn't. It's bolted on. It goes down with the ship, very slowly, still facing the gate."],
+["think","Good bolts. Somebody in Calder was proud of those bolts."],
+{"L":"me","R":"penhallow"},
+["nar","The Sea Gate is still standing."],
+["nar","There's a crack in it. Top to bottom, wide enough to put a hand through. Through the crack, {N} can see grey water and a piece of the fleet."],
+["nar","Penhallow puts his shoulder against the timber, as if he could hold it shut with his body. Then he steps back and looks at it, the way he looks at numbers."],
+["penhallow","Cracked is still standing. I'll take standing."],
+["penhallow","You were right about twenty to seven. Write that down somewhere. I'll want it for a form one day."],
+{"L":"me","R":"bran"},
+["nar","Bran is already there with a cart of beams and two iron men. They brace the gate from inside: three great timbers wedged against the stone floor, hammered in with mallets."],
+["bran","That'll hold a day. Maybe two. After that it's a door with ideas."],
+["nar","Out on the water the fleet hasn't moved. Forty ships. They're not coming closer. They're anchoring in a line, just out of reach, as if they have all the time in the world."],
+["nar","On every deck, brass glints in the low sun. Nobody on the wall can tell yet what it is."],
+{"bg":"hub"},
+{"music":"story"},
+{"L":"me","R":"maren"},
+["nar","It's dark when {N} gets back to the laundry. Five beds are full. Sister Ama is sewing a Company man's arm, talking to him about the weather so he doesn't watch."],
+["nar","Mom holds out her hand without looking up from the copper. {N} gives her the spear."],
+["nar","She dips a cloth in clean water and wipes the salt off the blade, slowly, end to end, the way she does a good shirt."],
+["maren","One day. How many more?"],
+["me","I don't know."],
+["maren","Good. That's honest. Go to sleep. I'll have this ready by the morning."],
+{"gain":{"gold":2340,"xp":7600}},
+["log","Forty ships lit their lanterns before dawn so we'd count them. The iron people laughed."],
+["log","Worked out the tide: their ram came at 6:40, right at the Sea Gate. Killed the beast on its nose. The gate is cracked top to bottom. Day one."]
+]}
+],
+"jobs":[{"id":"j_a11_refuge","tip":"Seams keep opening near the refugee barges. Clear them.","name":"Barge Watch","giver":"odile","req":50,"area":"docks","tier":38,"mission":"clear","time":0,"waves":[[["spider",20],["bat",18]],[["wraith",16],["mage",10]],[["golem",5],["spider",14]]],"boss":null,"reward":{"gold":1200,"xp":3600},"intro":[["odile","Two hundred guests on the barges and a crack in the canal wall that glows. I don't like things that glow without paying rent."]]}],
+"pits":[]
 });})();

@@ -7,7 +7,7 @@
   A.core = {
     cast: {
       me:       { name: '{N}', title: 'Papers: E-minus · Projectile', look: L({ hair: '#1f1d1c', hairStyle: 'short', skin: '#e6bf9c', top: '#4a4f58', top2: '#8a6a48', pants: '#2b2e35', eye: '#6fb6d8', weapon: 'none', weaponCol: '#bff3ff' }) },
-      pia:      { name: 'Pia', title: 'Twelve. Opinions.', look: L({ hair: '#2a2420', hairStyle: 'twin', skin: '#e9c3a0', top: '#6b8a5a', top2: '#e8dcc0', pants: '#4a3a30', eye: '#6fb6d8', female: true }) },
+      pia:      { name: 'Pia', title: 'Little sister. Opinions.', look: L({ hair: '#2a2420', hairStyle: 'twin', skin: '#e9c3a0', top: '#6b8a5a', top2: '#e8dcc0', pants: '#4a3a30', eye: '#6fb6d8', female: true }) },
       maren:    { name: 'Maren Vey', title: 'Laundry, Canal Street', look: L({ hair: '#5a4a40', hairStyle: 'bun', skin: '#dcb391', top: '#7a6a5e', top2: '#d8cfc0', pants: '#4a4038', eye: '#5a6b7a', female: true }) },
       odile:    { name: 'Odile Marsh', title: 'Job board · Landlady', look: L({ hair: '#c9c4bc', hairStyle: 'bun', skin: '#d8ad8a', top: '#3d4a5c', top2: '#b8863a', pants: '#2a2a30', eye: '#7a6a50', female: true }) },
       bran:     { name: 'Bran', title: 'Papers: C · Stone-skin', look: L({ hair: '#1a1410', hairStyle: 'bald', skin: '#7a4f33', top: '#5b5f52', top2: '#9aa090', pants: '#33352f', eye: '#3a2a1a', beard: true, weapon: 'fists', weaponCol: '#a8a8a0' }) },

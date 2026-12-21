@@ -4,7 +4,7 @@ function trueRank(){const v=rkScore(),cut=[10,18,26,34,44,999];let i=0;while(v>=
 function rkIdx(r){return RKS.indexOf(String(r||'E-')[0])}
 function rkVal(r){r=String(r||'E-');return rkIdx(r)*3+(r[1]==='-'?0:r[1]==='+'?2:1)}
 function rkWord(r){return ({'-':'-minus','+':'-plus'})[String(r)[1]]?String(r)[0]+({'-':'-minus','+':'-plus'})[String(r)[1]]:String(r)}
-function rmOpen(){if(!P)return false;const i=CHAP.findIndex(c=>c.id==='c28');return i>=0&&P.ch>i}
+function rmOpen(){return false} // story rewrite (Dec 21): no Hall re-reading; Z finds the rank re-measure trope cliché
 function rmOff(){return P&&P.rk||'E-'}
 function rmKnown(){return !!(P&&P.rk&&rkVal(P.rk)>=rkVal(trueRank()))}
 function rmLines(old,nw){const up=rkVal(nw)-rkVal(old),hi=rkIdx(nw)>=4,first=!P.flags.rmN;
@@ -74,7 +74,7 @@ function mkAsk(k,w,nm){sheet(nm+' asks',`<p style="margin:0 0 10px;color:var(--d
    b=>b.querySelectorAll('[data-mq]').forEach(x=>x.addEventListener('click',()=>{const a=MKQA[k][+x.dataset.mq][0];closeSheet();au.sfx('ui');
      P.flags.mkN=P.flags.mkN||{};(P.flags.mkN[k]=P.flags.mkN[k]||[]).push(w);P.flags['mkq_'+w]=a;
      if(!P.knows.includes(w))P.knows.push(w);save();setTimeout(()=>bark(w,MKQR[w][a]),250)})))}
-function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='wex'||LGC(P.ch)>=2)&&(w!=='bran'||LGC(P.ch)>=1))}
+function mkLeft(k){const n=(P.flags.mkN&&P.flags.mkN[k])||[];return MKW.filter(w=>CAST[w]&&!n.includes(w)&&(w!=='pia'||P.ch<=CHAP.findIndex(c=>c.id==='c108'))&&(w!=='wex'||LGC(P.ch)>=2)&&(w!=='bran'||LGC(P.ch)>=1))}
 function mkAfter(){if(mode!=='hub'||!P||!P.flags.mkPend||!P.kit||!MK.where[P.kit])return;if(!$('sheet').classList.contains('hide')){setTimeout(mkAfter,1500);return}P.flags.mkPend=0;const k=P.kit,left=mkLeft(k);if(!left.length){save();return}
   const w=left[Math.floor(Math.random()*left.length)],nm=w==='maren'?'Mom':fillN(CAST[w].name);
   if(mkKnows(w)&&MKQ[k]&&MKQ[k][w]){mkAsk(k,w,nm);return}

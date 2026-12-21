@@ -1,1567 +1,389 @@
-
-/* MEASURED — part a4: Act V, chapters 25-28. Generated from a4.py. */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
-"id": "a4",
-"cast": {
-"a4_ashe": {
-"name": "Professor Linnet Ashe",
-"title": "The Collegium · Readings",
-"look": {
-"hair": "#c8c0b0",
-"hairStyle": "bun",
-"skin": "#ecd2b8",
-"top": "#3a3550",
-"top2": "#d8cfa0",
-"pants": "#24222e",
-"eye": "#5a6a7a",
-"female": true,
-"weapon": "none",
-"weaponCol": "#fff2c0"
-}
-},
-"a4_haig": {
-"name": "Fellow Corvin Haig",
-"title": "The Collegium · Measured 212 times",
-"look": {
-"hair": "#d8d8d8",
-"hairStyle": "long",
-"skin": "#dcd6d0",
-"top": "#5a5a6a",
-"top2": "#b0b0c0",
-"pants": "#2e2e38",
-"eye": "#f0f4ff",
-"glowEyes": true,
-"weapon": "none",
-"weaponCol": "#ffe9a8"
-}
-},
-"a4_tuck": {
-"name": "Tuck Marley",
-"title": "Collegium porter · Papers: E",
-"look": {
-"hair": "#5a4030",
-"hairStyle": "short",
-"skin": "#b88866",
-"top": "#4a3a2a",
-"top2": "#c8b080",
-"pants": "#2a2420",
-"eye": "#3a2a20",
-"beard": true
-}
-}
-},
-"bosses": {
-"a4_nest": {
-"name": "The Unsigned Nest",
-"title": "Culvert Five",
-"draw": "spider",
-"hp": 7600,
-"dmg": 58,
-"spd": 120,
-"r": 34,
-"s": 2.4,
-"col": "#3a3040",
-"bul": "#d8a0ff",
-"pat": [
-"lunge",
-"summon:spider",
-"fan",
-"lunge",
-"ring",
-"summon:spider"
-]
-},
-"a4_lamp": {
-"name": "The Reading Lamp",
-"title": "It measures. It keeps a little.",
-"draw": "golem",
-"hp": 8400,
-"dmg": 60,
-"spd": 55,
-"r": 40,
-"s": 2.6,
-"col": "#8a7a40",
-"bul": "#fff0a0",
-"pat": [
-"beam",
-"spiral",
-"ring",
-"beam",
-"rain",
-"summon:wraith"
-]
-},
-"a4_haig_b": {
-"name": "Fellow Corvin Haig",
-"title": "Measured 212 times",
-"draw": "person",
-"cast": "a4_haig",
-"hp": 8000,
-"dmg": 62,
-"spd": 105,
-"r": 20,
-"s": 1.2,
-"col": "#5a5a6a",
-"bul": "#ffe9a8",
-"pat": [
-"teleport",
-"fan",
-"spiral",
-"teleport",
-"beam",
-"rain"
-]
-},
-"a4_last": {
-"name": "What the Lamp Kept",
-"title": "Two hundred years of readings",
-"draw": "drake",
-"hp": 9800,
-"dmg": 66,
-"spd": 110,
-"r": 40,
-"s": 2.8,
-"col": "#c8b060",
-"bul": "#fff4c0",
-"pat": [
-"rain",
-"beam",
-"slam",
-"spiral",
-"summon:wraith",
-"ring"
-]
-}
-},
-"chapters": [
-{
-"id": "c25",
-"act": 5,
-"title": "Spring Measuring",
-"req": 40,
-"blurb": "First Tuesday after the thaw. Measuring Day. Wex is fourth in line, and the lamp in the Hall has started to hum.",
-"steps": [
-{
-"title": "Spring"
-},
-{
-"bg": "hall"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"Measuring Day. First Tuesday after the thaw. A queue down the Hall steps, and every mom in the city pretending she isn't in it."
-],
-[
-"nar",
-"Wex is fourth in line. He combed his hair with water. It dried in the shape of the comb."
-],
-[
-"wex",
-"I have a plan."
-],
-[
-"me",
-"For being measured?"
-],
-[
-"wex",
-"For after. Whatever they write, I say \"as expected\" and walk out slowly. People respect a slow walk."
-],
-[
-"nar",
-"Proctor Quill stands at the brass lamp at the top of the steps. Same lamp as two years ago. He got his glasses fixed. He looks at {N} over them, then very carefully doesn't."
-],
-{
-"L": "me",
-"R": "quill"
-},
-[
-"quill",
-"Mr Vey. You're not in the queue."
-],
-[
-"me",
-"I came with a friend."
-],
-[
-"quill",
-"Good. Stand at the back. The lamp has been..."
-],
-[
-"nar",
-"He stops. He takes off his glasses, cleans them, and puts them back on. That's what Quill does instead of saying a word he doesn't like."
-],
-[
-"quill",
-"...lively. Since the basin. Kids reading two ranks higher than they should. It hums when nobody's touching it. I've written to the Registry four times. They say lamps don't hum."
-],
-[
-"think",
-"It's humming right now. Very quietly. Like a wasp that changed its mind."
-],
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"Wex steps up and puts his hand on the brass. The lamp gets brighter. And brighter. Way past where it should stop."
-],
-[
-"nar",
-"Under the floor, something answers."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c25b1",
-"name": "The Measurement Hall",
-"area": "hall",
-"tier": 14,
-"mission": "protect",
-"protect": "quill",
-"waves": [
-[
-[
-"wraith",
-12
-],
-[
-"bat",
-10
-]
-],
-[
-[
-"spider",
-12
-],
-[
-"wraith",
-8
-]
-],
-[
-[
-"golem",
-3
-],
-[
-"wraith",
-12
-]
-]
-],
-"tip": "The floor cracked open! Keep Quill alive. He won't leave his lamp."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"The crack in the floor is a hand wide. It runs from the lamp to the door."
-],
-[
-"nar",
-"It's not deep. That's what's wrong with it. {N} has seen plenty of cracks. This one goes down a yard and just stops. Like someone started drawing it and gave up."
-],
-[
-"quill",
-"I didn't leave the lamp."
-],
-[
-"me",
-"I saw."
-],
-[
-"quill",
-"Thirty-one years. I've never left the lamp. I'd like someone to write that down somewhere."
-],
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"Wex is still holding his card. The ink is wet. He hasn't looked. He holds it at arm's length, like a letter from a judge."
-],
-[
-"wex",
-"Read it."
-],
-[
-"me",
-"\"D. Fire-starter. Long-lasting.\""
-],
-[
-"wex",
-"Long-lasting."
-],
-[
-"me",
-"It means it doesn't run out fast."
-],
-[
-"wex",
-"I know what it means."
-],
-[
-"nar",
-"He walks out slowly. He makes it to the bottom step before he starts running."
-],
-{
-"bg": "hall"
-},
-{
-"L": "me",
-"R": "a4_ashe"
-},
-[
-"nar",
-"A woman sits in the empty seats where parents wait. Grey bun. A college robe with ink on the cuffs. A thick notebook with a ribbon in it, on her knee. {N} has seen that notebook before, up in a gallery. She's been writing the whole time."
-],
-[
-"a4_ashe",
-"Linnet Ashe. Professor at the Collegium. I study Measuring. We never met when you were on the hill, but I watched your First Sitting. And now you're the dart boy from the basin."
-],
-[
-"me",
-"I'm the dart boy from Lantern Row."
-],
-[
-"a4_ashe",
-"Good. Accurate. I like accurate."
-],
-[
-"a4_ashe",
-"The lamps are reading high all over the city. Since the basin, one kid in nine reads higher than their rank. Your sister too, I'm told."
-],
-[
-"think",
-"She says \"I'm told\" the way Varga says \"I watched\"."
-],
-[
-"a4_ashe",
-"The Collegium wants to understand it. We're offering places. Room, books, and money for the family. Your sister's name is on my list."
-],
-[
-"me",
-"She's fourteen."
-],
-[
-"a4_ashe",
-"Then she'll have lots of time to study."
-],
-[
-"nar",
-"She tears out a page and hands it over. An address up on the Collegium hill. A time. Thursday."
-],
-{
-"music": "tense"
-},
-{
-"bg": "sewer"
-},
-{
-"L": "me",
-"R": "bran"
-},
-[
-"nar",
-"That night Odile sends them under the Hall. That crack has to come out somewhere, and in this city, everything comes out in the sewers."
-],
-[
-"bran",
-"Thursday."
-],
-[
-"me",
-"You heard."
-],
-[
-"bran",
-"Wex told everyone. Wex is long-lasting now. He tells things in a long-lasting way."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c25b2",
-"name": "Under the Hall",
-"area": "sewer",
-"tier": 14,
-"mission": "clear",
-"ally": "bran",
-"waves": [
-[
-[
-"slime",
-16
-],
-[
-"spider",
-10
-]
-],
-[
-[
-"wraith",
-12
-],
-[
-"bat",
-12
-]
-],
-[
-[
-"golem",
-4
-],
-[
-"spider",
-10
-]
-],
-[
-[
-"ogre",
-2,
-"elite"
-],
-[
-"wraith",
-10
-]
-]
-],
-"tip": "Follow the crack down into the sewers. Bran covers the left side."
-}
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "bran"
-},
-[
-"nar",
-"The crack comes out in the sewer roof and runs uphill, east, toward the Collegium. Every few steps there's a hand-sized scorch mark on the brick."
-],
-[
-"bran",
-"Something's pulling."
-],
-[
-"me",
-"Pulling what?"
-],
-[
-"nar",
-"Bran puts his palm on the brick under the crack. Grey spreads up to his wrist without him trying. He pulls his hand back and stares at it."
-],
-[
-"bran",
-"That."
-],
-{
-"gain": {
-"gold": 300,
-"xp": 900
-}
-},
-[
-"log",
-"Wex: D. Fire-starter. Long-lasting. Ran down the steps. The Hall lamp hums. The crack under it runs uphill to the Collegium."
-],
-[
-"log",
-"Professor Ashe wants Pia. Thursday. Bran's hand went grey by itself."
-]
-]
-},
-{
-"id": "c26",
-"act": 5,
-"title": "Thursday",
-"req": 42,
-"blurb": "A folded note under the salt. Room, books, money, and a ladder on wheels.",
-"steps": [
-{
-"title": "Thursday"
-},
-{
-"bg": "room"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"The note sits on the kitchen table under the salt for three days. Nobody moves the note. Everybody moves the salt."
-],
-[
-"maren",
-"Room and books. And money."
-],
-[
-"me",
-"Yes."
-],
-[
-"maren",
-"Do you know how much money?"
-],
-[
-"me",
-"No."
-],
-[
-"maren",
-"Me neither. That's what worries me. When it's a good number, they always tell you."
-],
-{
-"L": "me",
-"R": "pia"
-},
-[
-"pia",
-"I want to see it."
-],
-[
-"me",
-"The Collegium?"
-],
-[
-"pia",
-"The books. They have a whole room just for books. You said it has nine ladders on wheels. Nine."
-],
-[
-"think",
-"She's fourteen. She has two sparks. And someone offered her a ladder on wheels."
-],
-{
-"choice": [
-{
-"t": "\"We all go together. And we all leave together.\"",
-"set": {
-"a4_together": 1
-},
-"note": "Mom and Pia come with you. Nobody goes up the hill alone.",
-"steps": [
-[
-"maren",
-"All three. I'll wear my good coat."
-],
-[
-"pia",
-"You don't have a good coat."
-],
-[
-"maren",
-"I have a coat. I'll be good in it."
-]
-]
-},
-{
-"t": "\"I'll go first, alone. If it's legit, you come next week.\"",
-"set": {
-"a4_alone": 1
-},
-"note": "You go up the hill alone. Pia isn't happy about it.",
-"steps": [
-[
-"pia",
-"That's what you always do."
-],
-[
-"me",
-"What?"
-],
-[
-"pia",
-"Go first so nobody else has to. It's super annoying. Bring me back something with a ladder in it."
-]
-]
-},
-{
-"t": "\"Ask Varga what the Collegium keeps downstairs.\"",
-"set": {
-"a4_varga": 1
-},
-"note": "Varga will dig. She doesn't like professors.",
-"steps": [
-[
-"maren",
-"You think there's something downstairs."
-],
-[
-"me",
-"I think every building on a hill has a downstairs."
-],
-[
-"maren",
-"Smartest thing you've said since you were nine."
-]
-]
-}
-]
-},
-{
-"bg": "office"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "varga"
-},
-{
-"if": "a4_varga",
-"then": [
-[
-"varga",
-"I asked. Politely, which hurt. The Collegium has studied Measuring for forty years. Eleven researchers. Every one of them grew stronger."
-],
-[
-"varga",
-"Not one has left that hill in nine years. Not to visit family. Not even to die. Officially they're \"living on site\"."
-],
-[
-"me",
-"Maybe they like it there."
-],
-[
-"varga",
-"Maybe. Nobody likes anything for nine years. I've been married."
-]
-],
-"else": [
-[
-"varga",
-"You went up that hill without asking me. Everyone does. Then they come ask me after."
-],
-[
-"varga",
-"Eleven researchers. All grew stronger. None has left in nine years. Took me an hour to find out. You could've had it for free."
-]
-]
-},
-{
-"bg": "city"
-},
-{
-"L": "me",
-"R": "a4_ashe"
-},
-[
-"nar",
-"Four hundred and twelve steps, ivy, and very clean windows. {N} still knows which two steps are broken. Last time he climbed them, he had a white stitch on his cuff. Professor Ashe meets them at the gate herself. Either that's polite, or she wants to be the first thing anyone sees."
-],
-[
-"a4_ashe",
-"The library is at the top of the west tower. The Measuring room is on the first floor. The researchers are downstairs. They don't like visitors before noon."
-],
-[
-"me",
-"Can we see them?"
-],
-[
-"a4_ashe",
-"After noon."
-],
-[
-"nar",
-"It's a quarter to twelve. Something in the ceiling hums the same note as the Hall lamp. Then louder. Then the windows explode."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c26b1",
-"name": "Collegium Hill",
-"area": "court",
-"tier": 15,
-"mission": "hold",
-"time": 60,
-"waves": [
-[
-[
-"wraith",
-14
-],
-[
-"bat",
-12
-]
-],
-[
-[
-"mage",
-6
-],
-[
-"wraith",
-10
-]
-],
-[
-[
-"drake",
-2
-],
-[
-"bat",
-14
-]
-],
-[
-[
-"knight",
-6
-],
-[
-"wraith",
-10
-]
-]
-],
-"tip": "Monsters are crawling up through the lawn! Hold the gate until the students get away."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a4_tuck"
-},
-[
-"nar",
-"Afterwards, a porter in a brown coat finds {N} by the broken gate, picking glass out of the ivy. His papers poke out of his top pocket. You can see the big E through the cloth."
-],
-[
-"a4_tuck",
-"Tuck. Porter. I carry their breakfast downstairs. Twelve trays. Eleven researchers, and the lamp."
-],
-[
-"me",
-"The lamp eats breakfast?"
-],
-[
-"a4_tuck",
-"The lamp gets an empty tray. Professor's orders. I asked once. She said it's an old joke and nobody ever stopped doing it."
-],
-[
-"a4_tuck",
-"The researchers used to chat, when I started. Now they mostly just stare at the tray. They all get Measured every Monday. Some of them for forty years."
-],
-[
-"think",
-"Every Monday. I got Measured once and it felt like it took something from me. What do forty years of Mondays take?"
-],
-[
-"a4_tuck",
-"There's a way down that isn't the stairs. Sewer Five comes up under the kitchens. Nobody ever cleared it. The form never got signed."
-],
-{
-"gain": {
-"gold": 320,
-"xp": 960
-}
-},
-[
-"log",
-"Collegium. Eleven researchers, Measured every Monday. Nobody has left in nine years. An empty tray goes down for the lamp."
-],
-[
-"log",
-"Tuck the porter, rank E. Sewer Five comes up under the kitchens. The form was never signed. I remember that form. And the white X."
-]
-]
-},
-{
-"id": "c27",
-"act": 5,
-"title": "Culvert Five",
-"req": 44,
-"blurb": "The form never got signed. The nest has had two years to grow. Something under the Collegium is warm.",
-"steps": [
-{
-"title": "Culvert Five"
-},
-{
-"bg": "sewer"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "bran"
-},
-[
-"nar",
-"Culvert Five. The white X is still on the wall, faded now. Two years ago, past it, something started a spider nest nobody would clear, because it was under the Collegium and the Collegium never signed the form."
-],
-[
-"nar",
-"Nobody's signed it since. The nest has had two years."
-],
-[
-"bran",
-"Big."
-],
-[
-"me",
-"How big?"
-],
-[
-"bran",
-"Unsigned."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c27b1",
-"name": "Culvert Five",
-"area": "sewer",
-"tier": 15,
-"mission": "clear",
-"ally": "bran",
-"waves": [
-[
-[
-"spider",
-18
-],
-[
-"bat",
-10
-]
-],
-[
-[
-"spider",
-16
-],
-[
-"slime",
-12
-]
-],
-[
-[
-"spider",
-14,
-"elite"
-],
-[
-"wraith",
-8
-]
-]
-],
-"tip": "Two years of nobody signing a form. Clear the way up!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c27b2",
-"name": "The Nest",
-"area": "sewer",
-"tier": 15,
-"mission": "boss",
-"ally": "bran",
-"waves": [
-[
-[
-"spider",
-12
-]
-]
-],
-"boss": "a4_nest",
-"tip": "Boss! The form never got signed. You're signing it now."
-}
-},
-{
-"music": "tense"
-},
-{
-"bg": "archive"
-},
-{
-"L": "me",
-"R": "a4_haig"
-},
-[
-"nar",
-"The kitchens. A long, cold hallway. Eleven doors, and a twelfth at the end with brass on it."
-],
-[
-"nar",
-"A man sits outside the twelfth door on a stool. White hair to his shoulders, though he can't be fifty. His eyes are the colour of the Hall lamp."
-],
-[
-"a4_haig",
-"You're the dart boy."
-],
-[
-"me",
-"Everyone keeps saying that."
-],
-[
-"a4_haig",
-"Corvin Haig. I was a fire-starter. Rank B when I came up the hill, age twenty-three. I could light up a whole street."
-],
-[
-"nar",
-"He holds out his palm. A light comes off it. Tiny, steady, like a candle in another room."
-],
-[
-"a4_haig",
-"Two hundred and twelve Measurings. Every Monday. Each one takes a little. Just a sliver. You don't notice a sliver."
-],
-[
-"a4_haig",
-"The lamp in there keeps it. All of it. Forty years of us. And I think two hundred years before that, from everyone who ever touched any lamp in this city."
-],
-[
-"think",
-"Measured once, at sixteen. I always thought the cruel part was the word they wrote. I didn't know the lamp was hungry."
-],
-{
-"choice": [
-{
-"t": "\"Help me break it.\"",
-"set": {
-"a4_haig_help": 1
-},
-"note": "Haig is with you, for as long as he lasts.",
-"steps": [
-[
-"a4_haig",
-"I've sat outside this door for nine years trying to decide if I wanted to."
-],
-[
-"a4_haig",
-"Yes. I'd like that a lot. Go slow. I'm not quick anymore."
-]
-]
-},
-{
-"t": "\"Why haven't you left?\"",
-"set": {
-"a4_haig_why": 1
-},
-"note": "Haig told you the truth. It wasn't easy to hear.",
-"steps": [
-[
-"a4_haig",
-"Because every Monday there's a little less of me to leave with."
-],
-[
-"a4_haig",
-"And because it's warm in there. So warm. Some of it is mine. Get it? It's the warmest room in the city, and it's made of us."
-]
-]
-},
-{
-"t": "Say nothing. Open the door.",
-"set": {
-"a4_haig_door": 1
-},
-"note": "You didn't wait. Haig didn't stop you.",
-"steps": [
-[
-"nar",
-"Haig watches him reach for the handle. He doesn't move. He doesn't speak. If anything, he looks relieved someone finally got rude."
-]
-]
-}
-]
-},
-{
-"music": null
-},
-{
-"bg": "void"
-},
-{
-"L": "me",
-"R": null
-},
-[
-"nar",
-"The room behind the door is round and very warm. On the far side there's a second door, round and iron, with a brass hand on it and counting marks all around. He has stood on the other side of that door, with a bucket. In the middle, on a stand, is a lamp."
-],
-[
-"nar",
-"Not a brass one. The first one. The lamp every other lamp in the city was copied from. It's as big as a cart, and it's full, like a jar is full."
-],
-[
-"nar",
-"Inside, light slowly swirls. Tons of it. Some is ancient. Some is from last Monday. {N} can somehow tell which. The new light still has sharp edges."
-],
-[
-"nar",
-"Pressed against the inside of the glass, faint as breath on a window, is one small dim spark. About the size of a wasp."
-],
-[
-"think",
-"Sixteen. Tuesday morning. The Proctor said \"negligible\", and something left my hand and went into the brass. I thought it was nerves."
-],
-[
-"think",
-"It wasn't nerves. It was a piece of me. It's still in there."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c27b3",
-"name": "The Reading Lamp",
-"area": "hall",
-"tier": 16,
-"mission": "boss",
-"waves": [
-[
-[
-"wraith",
-10
-]
-]
-],
-"boss": "a4_lamp",
-"tip": "Boss! This lamp has measured the city for two hundred years. Time to measure it back."
-}
-},
-{
-"music": null
-},
-{
-"L": "me",
-"R": "a4_ashe"
-},
-[
-"nar",
-"The lamp doesn't shatter. It cracks, top to bottom, one long line. Then it stops humming. That's all. Somehow that's worse than breaking."
-],
-[
-"nar",
-"Professor Ashe is in the doorway. She's been there a while. Her notebook is open. She hasn't written anything."
-],
-[
-"a4_ashe",
-"I knew it took something. I didn't know how much. I Measured them every Monday because the readings were the only honest thing I had."
-],
-[
-"a4_ashe",
-"That's not an excuse. I just want it written down as a fact before you decide what to do with me."
-],
-{
-"choice": [
-{
-"t": "\"Write it yourself. Publish all of it. Under your own name.\"",
-"set": {
-"a4_ashe_pub": 1
-},
-"note": "Ashe will tell the world. Her name goes on all of it.",
-"steps": [
-[
-"a4_ashe",
-"They'll take my job."
-],
-[
-"me",
-"You'll still have a notebook."
-],
-[
-"a4_ashe",
-"Yes. I guess that was always the part I liked."
-]
-]
-},
-{
-"t": "\"Varga gets everything. Tonight.\"",
-"set": {
-"a4_ashe_varga": 1
-},
-"note": "Varga gets the records. Ashe goes quietly.",
-"steps": [
-[
-"a4_ashe",
-"The Inspector. Good. She'll be thorough, then unkind, then correct. In that order."
-]
-]
-},
-{
-"t": "\"Go sit with the researchers. Tell them. Then we'll talk.\"",
-"set": {
-"a4_ashe_fellows": 1
-},
-"note": "Ashe owes the researchers the truth first.",
-"steps": [
-[
-"nar",
-"She looks down the cold hallway at the eleven doors for a long time."
-],
-[
-"a4_ashe",
-"That's the hardest one. You knew that."
-],
-[
-"me",
-"Yes."
-]
-]
-}
-]
-},
-{
-"gain": {
-"gold": 340,
-"xp": 1000
-}
-},
-[
-"log",
-"Sewer Five: signed. The first lamp is under the Collegium. It keeps what it measures. A piece of me is in there. Wasp-sized."
-],
-[
-"log",
-"It cracked. It stopped humming. Haig sat down on the floor and laughed."
-]
-]
-},
-{
-"id": "c28",
-"act": 5,
-"title": "Second Papers",
-"req": 46,
-"blurb": "Every lamp in the city hums at once. Proctor Quill has an offer.",
-"steps": [
-{
-"title": "Second Papers"
-},
-{
-"bg": "seam"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a4_haig"
-},
-[
-"nar",
-"The lamp is cracked. What it kept isn't staying put."
-],
-[
-"nar",
-"Two days later, every lamp in the city hums at once, at noon, for a full minute. Then the crack under the Measuring Hall rips all the way open, and something climbs out."
-],
-{
-"if": "a4_haig_help",
-"then": [
-[
-"a4_haig",
-"It's everything the lamp ever took, trying to go home all at once. It doesn't know where home is. Neither did we."
-],
-[
-"a4_haig",
-"I'm coming down with you. I said slowly. I meant it."
-]
-],
-"else": [
-[
-"a4_haig",
-"It's everything the lamp ever took, trying to go home at once. Some of it's mine. Go. I'll hold the hallway as long as a candle can hold anything."
-]
-]
-},
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c28b1",
-"name": "Every Lamp at Once",
-"area": "rift",
-"tier": 16,
-"mission": "survive",
-"time": 75,
-"waves": [
-[
-[
-"wraith",
-18
-],
-[
-"bat",
-14
-]
-],
-[
-[
-"mage",
-6
-],
-[
-"wraith",
-14
-]
-],
-[
-[
-"drake",
-4
-],
-[
-"wraith",
-12
-]
-],
-[
-[
-"knight",
-8
-],
-[
-"mage",
-6
-]
-]
-],
-"tip": "Everything the lamps ever took is pouring out of the crack. Hold on until it thins out!"
-}
-},
-{
-"music": "tense"
-},
-{
-"bg": "hall"
-},
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"At the top of the Hall steps, right in the middle of it all, with the lamp humming behind her like a kettle, is Pia."
-],
-[
-"me",
-"You should be at home!"
-],
-[
-"pia",
-"Everybody was running out. So I ran in. That's how you do it, right? I watched."
-],
-{
-"if": "a4_together",
-"then": [
-[
-"maren",
-"She was with me. Then she wasn't. She's very fast. She gets it from nobody."
-]
-]
-},
-[
-"pia",
-"It's not angry. It's lost. It keeps going to people's hands and asking."
-],
-[
-"nar",
-"A thread of light, thin as a hair, rises from the crack and curls around Pia's wrist. Then it lets go. Two sparks fly off her palm. Then a third."
-],
-[
-"pia",
-"That one wasn't mine."
-],
-[
-"me",
-"No."
-],
-[
-"pia",
-"I gave it back. It belonged to someone. It was really small, and it was someone's."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c28b2",
-"name": "What the Lamp Kept",
-"area": "hall",
-"tier": 16,
-"mission": "boss",
-"protect": "pia",
-"waves": [
-[
-[
-"wraith",
-12
-],
-[
-"mage",
-4
-]
-]
-],
-"boss": "a4_last",
-"tip": "Boss! Two hundred years of stolen power in one body. It's not evil, just overfull. Drain it. Keep Pia behind you!"
-}
-},
-{
-"music": "story"
-},
-{
-"bg": "hall"
-},
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"When it's over, the Hall is full of floating light that belongs to nobody, like the end of a festival. It drifts out the doors, one thread at a time."
-],
-[
-"nar",
-"Some goes uphill. Some goes to the river. Lots of it goes to Lantern Row, where people come out on their steps to watch. Some hold out their hands. Some get something back."
-],
-[
-"quill",
-"Mr Vey."
-],
-[
-"me",
-"Proctor."
-],
-[
-"quill",
-"The Registry asked me to offer you a second Measuring. New rules. Totally optional. The lamp's cracked, so it'll be... roughly right."
-],
-[
-"quill",
-"It would say what you are. Properly. On new papers."
-],
-{
-"choice": [
-{
-"t": "Keep the old papers. \"E-minus. Projectile. Negligible.\"",
-"set": {
-"a4_kept": 1
-},
-"note": "You kept the old papers. Quill looked, for a second, proud.",
-"steps": [
-[
-"me",
-"They're soft at the folds now. I'm used to them."
-],
-[
-"quill",
-"I wrote that word. I've thought about it every Tuesday for two years."
-],
-[
-"me",
-"It was the right word. For that day. It just wasn't the last one."
-]
-]
-},
-{
-"t": "Take the Measuring. Let it say whatever it says.",
-"set": {
-"a4_read": 1
-},
-"note": "New papers. You won't tell anyone what they say.",
-"steps": [
-[
-"nar",
-"He puts his hand on the cracked brass. The lamp doesn't hum. It just gets warm, like a stone in the sun."
-],
-[
-"nar",
-"Quill writes for a long time. He folds the paper and hands it over without looking, just like two years ago."
-],
-[
-"think",
-"I don't open it. Not yet. It'll keep."
-]
-]
-},
-{
-"t": "\"Measure Pia instead. When she's sixteen. If she asks.\"",
-"set": {
-"a4_pia": 1
-},
-"note": "Pia decides. When she's ready.",
-"steps": [
-[
-"quill",
-"If she asks."
-],
-[
-"pia",
-"I'm not going to ask. I'm going to tell you."
-],
-[
-"quill",
-"That's what I'm afraid of, Miss Vey."
-]
-]
-}
-]
-},
-{
-"bg": "hub"
-},
-{
-"L": "me",
-"R": "varga"
-},
-{
-"if": "a4_ashe_pub",
-"then": [
-[
-"varga",
-"The Professor published. Eighty pages, under her own name. The paper printed all eighty. Wex sold out of matches reading it out on the steps."
-]
-],
-"else": [
-{
-"if": "a4_ashe_varga",
-"then": [
-[
-"varga",
-"I have the Collegium's records. Forty years. I've read nine. I've started drinking my tea without sugar, as a kind of apology on behalf of the city."
-]
-],
-"else": [
-[
-"varga",
-"The Professor went down and told the researchers. She was down there two days. When she came up, she asked me to arrest her. I said I'd think about it. I'm still thinking."
-]
-]
-}
-]
-},
-[
-"varga",
-"The researchers came down the hill this morning. All eleven. Slowly. Isolde has them in the yard. She's teaching them to count."
-],
-{
-"L": "me",
-"R": "a4_haig"
-},
-[
-"nar",
-"Corvin Haig sits on the laundry step with a cup of Mom's tea, very upright, holding his palm out over the street."
-],
-[
-"nar",
-"The light coming off it is bigger than a candle now. Not a street's worth. But maybe a room's. A kitchen."
-],
-[
-"a4_haig",
-"Some of it came back. Not all. I didn't expect all. I didn't expect any."
-],
-{
-"bg": "room"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"That night {N} sits on the yard step and takes his papers out of his shirt."
-],
-{
-"if": "a4_read",
-"then": [
-[
-"nar",
-"Two sets now. The old ones, soft at the folds. The new ones, still sealed."
-],
-[
-"nar",
-"He tucks the new inside the old and doesn't open either."
-]
-],
-"else": [
-[
-"nar",
-"Soft at the folds. A stain at one corner. \"E-minus. Projectile. Negligible.\""
-],
-[
-"nar",
-"He holds his hand out low. One spark, walking pace. It's a little brighter than before. It has its sharp edges back."
-]
-]
-},
-[
-"maren",
-"Your cup's the right way up again."
-],
-[
-"me",
-"I'm using it."
-],
-[
-"maren",
-"I know. Just saying. I notice."
-],
-{
-"gain": {
-"gold": 800,
-"xp": 2400
-}
-},
-[
-"log",
-"The lamps are cracked. What they kept went home, mostly. Some of it came to the Row."
-],
-[
-"log",
-"The researchers are in Isolde's yard. Haig has a kitchen's worth of light now. Pia gave back a spark that wasn't hers."
-]
-]
-}
-],
-"jobs": [],
-"pits": []
+"id":"a4",
+"cast":{
+"a4_ashe":{"name":"Professor Linnet Ashe","title":"The Collegium · Readings","look":{"hair":"#c8c0b0","hairStyle":"bun","skin":"#ecd2b8","top":"#3a3550","top2":"#d8cfa0","pants":"#24222e","eye":"#5a6a7a","female":true,"weapon":"none","weaponCol":"#fff2c0"}},
+"a4_haig":{"name":"Fellow Corvin Haig","title":"The Collegium · Measured 212 times","look":{"hair":"#d8d8d8","hairStyle":"long","skin":"#dcd6d0","top":"#5a5a6a","top2":"#b0b0c0","pants":"#2e2e38","eye":"#f0f4ff","glowEyes":true,"weapon":"none","weaponCol":"#ffe9a8"}},
+"a4_tuck":{"name":"Tuck Marley","title":"Collegium porter · Papers: E","look":{"hair":"#5a4030","hairStyle":"short","skin":"#b88866","top":"#4a3a2a","top2":"#c8b080","pants":"#2a2420","eye":"#3a2a20","beard":true}}
+},
+"bosses":{
+"a4_nest":{"name":"The Unsigned Nest","title":"Culvert Five","draw":"spider","hp":7600,"dmg":58,"spd":120,"r":34,"s":2.4,"col":"#3a3040","bul":"#d8a0ff","pat":["lunge","summon:spider","fan","lunge","ring","summon:spider"]},
+"a4_lamp":{"name":"The Reading Lamp","title":"It measures. It keeps a little.","draw":"golem","hp":8400,"dmg":60,"spd":55,"r":40,"s":2.6,"col":"#8a7a40","bul":"#fff0a0","pat":["beam","spiral","ring","beam","rain","summon:wraith"]},
+"a4_haig_b":{"name":"Fellow Corvin Haig","title":"Measured 212 times","draw":"person","cast":"a4_haig","hp":8000,"dmg":62,"spd":105,"r":20,"s":1.2,"col":"#5a5a6a","bul":"#ffe9a8","pat":["teleport","fan","spiral","teleport","beam","rain"]},
+"a4_last":{"name":"What the Lamp Kept","title":"Two hundred years of readings","draw":"drake","hp":9800,"dmg":66,"spd":110,"r":40,"s":2.8,"col":"#c8b060","bul":"#fff4c0","pat":["rain","beam","slam","spiral","summon:wraith","ring"]}
+},
+"chapters":[
+{"id":"c25","act":5,"title":"Spring Measuring","req":40,"blurb":"First Tuesday after the thaw. Wex is fourth in line, and the Proctor has been weighing something he shouldn't be able to weigh.",
+"steps":[
+{"title":"First Tuesday after the thaw"},
+{"bg":"hall"},
+{"music":"story"},
+{"L":"me","R":"quill"},
+["nar","Measuring Day. The queue runs down the Hall steps, round the dry fountain, and halfway into the fish market. Every kid in it is holding a letter that says MUST."],
+["nar","{N} turned seventeen on Sunday. Mom made a cake the size of a saucer. Pia ate the middle and said it was the best part, which it was."],
+["nar","This year he isn't in the queue. He's standing behind the Proctor's table, because the Proctor asked him to."],
+["quill","Stand there. Don't touch anything. Don't help. If a child cries, look at the ceiling. They hate being watched crying. I know I did."],
+["nar","Since the day {N} told him the plates keep a piece, Proctor Quill has been weighing his lamp."],
+["nar","It sits under the table, where nobody ever looks: a brass lamp the size of a kettle. Two thin brass pipes run up from it into the two plates. Every evening Quill unhooks it and puts it on the post office scale in his back room."],
+["quill","Nine ounces, the first night. Then nine and a quarter. Last Tuesday, eleven. Light doesn't weigh anything, Mr. Vey. I wrote to the Registry to check. They sent me a pamphlet."],
+["me","What did the pamphlet say?"],
+["quill","'Light does not weigh anything.' There was a drawing of a feather."],
+{"L":"me","R":"wex"},
+["nar","Wex is fourth in line. He wet his hair to comb it flat, and it dried in stripes, like a ploughed field."],
+["wex","I've got a plan. Whatever they write, I say 'as expected'. Then I walk out slowly."],
+["me","Why slowly?"],
+["wex","Fast looks like crying. Slow looks like you've got somewhere better to be. I practised on the stairs all week. Odile thinks I've hurt my back."],
+["nar","Up in the gallery, Mom and Pia have come to cheer, because on Lantern Row you cheer for whoever goes in. Pia has made a sign. It says WEX, and the X is squashed against the edge where she ran out of room."],
+{"L":"me","R":"quill"},
+["nar","First, a baker's girl. Hands flat on the brass. The plates hum. She casts at the green board: a puff of warm air that lifts the felt like a cat's fur."],
+["nar","And {N} sees it. Down the left pipe, slow as honey, slides a thread of pale light, thinner than a hair. It runs into the lamp under the table, and the lamp's glow goes up by exactly that much."],
+["nar","The girl rubs her chest, like she's got a stitch from running. She doesn't know why. Nobody ever knows why."],
+["think","That's the cold spot under my ribs. That's where it went. Down a pipe, under a table, while a man said a word."],
+["quill","(very low) You see it."],
+["me","You see it too."],
+["quill","Thirty-one years at this table. I saw it for the first time in February. Now I can't stop. It's like a damp patch on a ceiling."],
+["nar","Second kid. Third. A thread each time. Quill stamps, reads the letter out, says 'Next.' His voice doesn't shake. His stamping hand does."],
+{"L":"me","R":"wex"},
+["nar","Wex puts his hands on the plates like they might bite. Then he casts. A blue flame, no bigger than a thumb, lands on the board and sits there. It doesn't flare. It doesn't go out. It just keeps burning while Quill writes, like it's waiting to be asked to leave."],
+["quill","D. Fire-starter. Long-lasting."],
+["wex","As expected."],
+["nar","He turns and walks out slowly. Very slowly. He makes it as far as the fountain. Then he runs, whooping, and Pia's sign goes up in the gallery like a flag."],
+["nar","His thread goes down the pipe like all the others."],
+["nar","But this time the lamp under the table doesn't just glow. It's too bright to look at. The brass ticks, the way a kettle ticks just before it sings."],
+["quill","Everyone's reading bigger since the basin. Every child this morning. It was built for a city that didn't grow, and today it's had three hundred of them."],
+["nar","With a crack like a dropped plate, the lamp's base splits. Light pours out across the floor, light with nobody's hands in it. And then it gets up."],
+["nar","It stands up in the shapes of things it half remembers. Wings. Shoulders. A great many legs."],
+["nar","Quill doesn't run. He steps in front of the queue with his stamp in his fist like a rock."],
+{"music":"battle"},
+{"battle":{"id":"c25b1","name":"Spilled Light","area":"hall","tier":14,"mission":"protect","protect":"quill","waves":[[["wraith",12],["bat",10]],[["spider",12],["wraith",8]],[["golem",3],["wraith",12]]],"tip":"The Hall lamp spilled over. Keep Quill standing. He's between the spill and the kids."}},
+{"music":"story"},
+["nar","The last shape breaks against a pillar and comes apart like wet paper. The pale threads that made it slide back across the tiles and down into the cracked lamp, the way water finds a drain."],
+["nar","Quill is still standing. His collar has come undone, and his stamp has a dent in it from something's head."],
+["quill","I'd like that written down. That I stood there. Somebody should."],
+["me","I'll write it down."],
+{"bg":"hall"},
+{"L":"me","R":"a4_ashe"},
+["nar","Someone comes down the gallery stairs while the dust settles. Grey hair, ink on her cuffs, a real smile. Professor Linnet Ashe. The last time {N} saw her, she was saying 'Same time next term.'"],
+["nar","In her palm is a little brass lamp, no bigger than an egg."],
+["a4_ashe","Is anyone hurt? Let me look at the children. It's only a light. It doesn't hurt a bit."],
+["nar","The kids crowd round her. Pia is first. Of course Pia is first."],
+["nar","{N} is across the Hall. Eleven steps. He gets four of them done before the egg glows, and a thread thinner than a hair slips out of Pia's fingers into the brass."],
+{"L":"me","R":"pia"},
+["pia","Ooh. It tickles."],
+{"L":"me","R":"a4_ashe"},
+["a4_ashe","Two sparks, orange, very steady for thirteen. Mrs. Vey, the Collegium has junior places this year. A bed, books, an allowance. She could start in the autumn."],
+{"L":"me","R":"maren"},
+["maren","No."],
+["a4_ashe","You haven't heard the allowance."],
+["maren","I heard 'bed'. She has one. It's next to mine."],
+{"L":"me","R":"pia"},
+["pia","MOM. They have ladders. On WHEELS. You're ruining my whole life in one word."],
+{"L":"me","R":"a4_ashe"},
+["me","(low) Give it back."],
+["a4_ashe","Give what back, Mr. Vey? It's a reading. I read a child in a Hall of Measurement on Measuring Day. That's what the Hall is for."],
+["a4_ashe","And I've kept your secret about the beast all winter. I'd think about who has been kind to whom."],
+["nar","She tucks the egg lamp into her coat pocket and pats it, the way you pat a purse after you've paid for something."],
+["think","She isn't scared of me. Why would she be? She's got me in a jar on a hill."],
+{"bg":"office"},
+{"L":"me","R":"quill"},
+["nar","Quill's back room has a camp bed in it now, squeezed in beside the post office scale. He clears the desk with one arm and lays down two sheets."],
+["nar","The first is a rubbing: black wax on thin paper. The little mark from the edge of every plate. A sail, inside a circle."],
+["quill","It's on both plates. It's on the lamp. It's on my stamp. It's on the brass round the door. I've stamped children under a little boat for thirty-one years and never once asked whose boat."],
+["nar","The second sheet is old and soft at the folds. A Registry plan. 'Lamp-line, Hall of Measurement.' A pipe drawn from under the Proctor's table, down through the cellar, into the sewer. Then east. Then uphill."],
+["nar","It ends at a little box marked HILL STATION, and a stamp beside it in red: COLLEGIUM. BY CHARTER."],
+["me","It goes up the hill."],
+["quill","Every Hall in the city has one. Nine Halls. Nine lines. All of them go up."],
+["think","Up the hill. To a long low room with plates laid out like dinner, and a lamp the size of a cart. And a woman who pats her pocket."],
+["quill","Take the plan. If anyone asks, I lost it. I've never lost anything in my life, so they'll believe me. Nobody suspects a first time."],
+{"bg":"sewer"},
+{"L":"me","R":"bran"},
+{"music":"tense"},
+["nar","10 PM. Under the Hall. Odile put it on the board as 'rats, Hall drains', which is true, the way most of Odile's board is true."],
+["nar","The pipe runs along the sewer roof: brass gone green, as thick as a wrist. Bran lays his palm flat on it."],
+["bran","Warm. Warm pipe in a cold drain. Things will be living on that."],
+["me","How many things?"],
+["bran","All of them. It's the only warm thing down here. I'd live on it."],
+{"music":"battle"},
+{"battle":{"id":"c25b2","name":"The Warm Pipe","area":"sewer","tier":14,"mission":"clear","ally":"bran","waves":[[["slime",16],["spider",10]],[["wraith",12],["bat",12]],[["golem",4],["spider",10]],[["ogre",2,"elite"],["wraith",10]]],"tip":"Everything in the drains has moved onto the warm pipe. Clear it so you can follow the line. Bran covers the left."}},
+{"music":"tense"},
+["nar","The last ogre goes down in the gutter with three of {N}'s motes in its throat. It tries to get up on its knuckles, coughs light, and folds into the water face first. Bran sits on it until it stops twitching, because the water's deep there and he likes to be sure."],
+["nar","Then they follow the pipe. Under the fish market. Under Dyer's Walk. Out of the Low Wards, where it starts to climb, and the brick changes from city brick to the clean, careful brick of rich people's drains."],
+["nar","The water starts to smell of soap. Then of hot metal."],
+["nar","A big white X on the wall. Faded. Unsigned. Bran stops in front of it like it's a person he owes money to."],
+["nar","The pipe doesn't stop at the X. Above it, other pipes come in from other tunnels, one by one, and twist round it, until there's a brass rope as thick as Bran's leg running up into the hill."],
+["bran","So now we know where it goes."],
+["me","We know who's at the end of it."],
+{"gain":{"gold":300,"xp":900}},
+["log","Wex: D. Fire-starter. Long-lasting. He walked out slowly for nine steps."],
+["log","The Hall lamp takes a thread from every kid. It's on a pipe. The pipe goes up the hill, past the X."],
+["log","Ashe took a thread from Pia. In front of me. She patted her pocket."]
+]},
+{"id":"c26","act":5,"title":"Thursday","req":42,"blurb":"A plan drawn on the back of a laundry ticket, an inspector who can't help, and a porter who can.",
+"steps":[
+{"title":"Wednesday, six in the morning"},
+{"bg":"room"},
+{"music":"story"},
+{"L":"me","R":"maren"},
+["nar","{N} drew the plan on the back of a laundry ticket. The pipe. The X. The Spout. The ladder up to the grate. The round iron door. Then he fell asleep and left it on the table, under his notebook, which is how he knows he's tired."],
+["nar","Mom finds it at six, with her first cup of hot water."],
+["maren","This is the Collegium."],
+["me","It's a drain."],
+["maren","It's a drain with the Collegium sitting on it. You drew the steps up the hill. All four hundred and twelve. Two of them have little crosses."],
+["me","Those are the broken ones."],
+["maren","In the winter you said you'd left something up there. Something you'd need back. I said eat first. You ate. So. What are you taking back?"],
+["nar","He could lie. He's good at it now. He's had a year of practice."],
+["nar","He looks at her hands round the cup instead. Laundry hands. Red at the knuckles. The hands that dry a whole line of sheets in the time it takes Odile to complain about the weather."],
+["me","On my Measuring Day, the plates took a piece of me. Not like a saying. An actual piece. I found an old machine that counts it, from before the law. It said one."],
+["me","Davy read it out to me. He said it wasn't a rank. He said it was a receipt."],
+["nar","Mom doesn't say anything for long enough that the water in her cup stops steaming."],
+["maren","A piece of you."],
+["me","Of everyone. You too, probably. Every kid in that Hall yesterday. They pipe it up the hill and keep it in a lamp."],
+{"choice":[{"t":"Tell her all of it: the boy who went downstairs, and what Ashe took from Pia.","set":{"c26_momknows":1},"note":"Mom knows everything. She'll be carrying it too.","steps":[["me","There was a bursary boy. Oswin. They read him every term until there wasn't enough of him left to be a boy. And yesterday, that woman's little lamp took a thread out of Pia. I watched it go."],["nar","Mom puts the cup down very carefully, the way you put down something you're trying not to throw."],["maren","When?"],["me","Thursday night."],["maren","Then you're on that step by the bakers' bell. Four o'clock. If you're not, I'm walking up that hill with the flat iron."],["maren","I've got a lung and a half and a bad temper. I'll get there. It'll take me all day, and they'll hear me coming."]]},{"t":"Tell her about the receipt. Keep Pia's part to yourself.","set":{"c26_half":1},"note":"She knows what they took from you. Not what they took from Pia.","steps":[["maren","And you're the one going to fetch it. Of course you are."],["me","I know where the door is. Nobody else does."],["maren","That's always your reason. It's never once been a good one."],["nar","She folds the laundry ticket in half and hands it back to him."],["maren","Back by four. I'll be up. I'm always up."],["think","I didn't tell her about Pia. She's got enough in that cup already."]]}]},
+{"bg":"office"},
+{"L":"me","R":"varga"},
+["nar","Inspector Varga's office is a cupboard with a window and opinions. She looks up before he knocks."],
+["varga","No."],
+["me","I haven't asked yet."],
+["varga","You were going to ask for a warrant against the Collegium. The answer's no. Not because I don't believe you. Because I can't."],
+["varga","The Collegium has a charter. It's older than the Registry and older than the Levy law. I can audit a bakery, a bank, and the Registrar's own teaspoons. I can't audit a hill."],
+["me","Quill gave me the lamp-line plan."],
+["varga","I know. He gave it to me first. I copied it, and his weights, and sent the copies upstairs asking who signed off on a pipe that runs into a charter."],
+["varga","This morning I got a letter back. The Registrar's clerks are coming at noon to take my copies away. 'For review.'"],
+["me","Somebody upstairs likes the hill."],
+["varga","Somebody upstairs went to school on the hill. Most of them did. That's the thing about hills. Everybody's been up one."],
+{"bg":"court"},
+{"L":"me","R":"varga"},
+{"music":"tense"},
+["nar","Noon. The Old Court steps. Three clerks with a handcart, and a fourth with an order on a clipboard, holding it in front of him like a shield."],
+["nar","Varga stands at the top of the steps with the box of copies under her arm and does not move. She's very good at not moving. It's most of her job."],
+["nar","Then the steps start to hum."],
+["nar","The Old Court has a lamp too. Every hearing reads the accused before the judge sits down. {N} hadn't thought about it. Its line runs under these steps, down to the canal, and up the hill with all the others."],
+["varga","Vey. Is that what it sounded like on Tuesday?"],
+["me","That's exactly what it sounded like."],
+["nar","The grate at the bottom of the steps lifts on a slow bulge of light. It's not one shape this time. It's a whole queue of them, getting up out of the drain one after another, wings and helmets and once something long and scaly with a cough like an old man."],
+["nar","The clerks drop the cart and run for the doors. Varga doesn't. She's still holding the box."],
+["varga","If you're going to do something, I'd do it now. I can't hit anything. I can only read it afterwards."],
+{"music":"battle"},
+{"battle":{"id":"c26b1","name":"The Old Court Steps","area":"court","tier":15,"mission":"hold","time":60,"waves":[[["wraith",14],["bat",12]],[["mage",6],["wraith",10]],[["drake",2],["bat",14]],[["knight",6],["wraith",10]]],"tip":"The court's lamp is spilling up the steps. Hold the top until the doors are shut and the people inside are safe."}},
+{"music":"story"},
+["nar","When the last of it is gone, the court steps are scorched in long stripes, like a griddle. The scaly thing died with its jaws round a lamp post. It's still there, going grey, like a statue nobody asked for."],
+["nar","The clerk with the clipboard comes out from behind a pillar. He looks at the cart. He looks at Varga's box. He looks at {N}."],
+["varga","Your order says 'take for review'. Take them."],
+["nar","The clerk writes something on his clipboard, very small, and leaves without the box."],
+["varga","He's going to write that the copies were lost in an incident."],
+["me","They weren't lost."],
+["varga","No. But he'll never have to carry them through that again, and he'll sleep. People will do almost anything to sleep."],
+["varga","That's twice in two days, Vey. The Hall on Tuesday. The court today. How many lamps are on these lines?"],
+["me","Nine Halls. The courts. Every place that reads people. All of them run up to one lamp on the hill."],
+["varga","Then I can't wait for a warrant. And officially, you never told me you weren't going to."],
+{"bg":"hub"},
+{"L":"me","R":"ka_haddow"},
+["nar","Evening on Lantern Row. Davy comes down the four hundred and twelve steps with his arm out of the sling at last, and a big bearded man in a brown coat walking behind him like a cart behind a pony."],
+["ka_haddow","I said I'd be up there and know where the stairs are. I've been up there. I know where the stairs are. I've brought you a man who carries things down them. Don't thank me. Actually, do."],
+{"L":"me","R":"a4_tuck"},
+["a4_tuck","Tuck Marley. Porter. My papers say E. Nobody ever checks what an E is carrying. It's the only good thing about it."],
+["me","What do you carry?"],
+["a4_tuck","Trays. Down the library stair, every night at eleven, to the floor. Supper for the Fellows. And one tray with nothing on it, for the lamp. The Professor's orders. She says it's tradition. I say it's daft. We've had that talk once, and I lost."],
+["a4_tuck","And in the mornings, I empty the floor's slops down the Spout. Twelve years. I know that culvert from the top end. I know the white X from behind."],
+["me","Why tell me?"],
+["a4_tuck","Because Fellow Haig asks me my name every morning. Has done for a year. He used to know it. He used to know everyone's."],
+["a4_tuck","I can't quit. Porters get a room on the hill, and my mother's in it. But if there's no floor, there's no tray. And then I'm just a porter. I'd like to be just a porter."],
+["nar","{N} unfolds the laundry ticket on the step between them. Tuck looks at it, takes a pencil from behind his ear, and fixes the ladder. It's on the wrong side of the grate."],
+["a4_tuck","Thursday the Professor dines with the Senate. Port and long speeches till two at least. At eleven I take the trays down. After, I turn the wheel on that round door. Left. She always says 'left' like it's clever."],
+["me","And if someone sees you?"],
+["a4_tuck","Then I'm an E who got confused with a door. They'll believe that. They believe anything about an E."],
+["ka_haddow","I'm coming."],
+["me","You're not. You've got one good arm and forty-ninth place, and you're the only one up there who knows what we found in the cellar. If it goes wrong, someone has to still know."],
+["nar","Davy opens his mouth. Then he shuts it. It's the second time in his life he hasn't argued, and both times were with {N}."],
+{"gain":{"gold":320,"xp":960}},
+["log","Varga can't touch the hill. It has a charter. The court lamp spilled up the steps today. Nine Halls and the courts, all on one line."],
+["log","Tuck Marley turns the wheel at eleven on Thursday. Left."],
+{"if":"c26_momknows","then":[["log","Mom knows all of it. Four o'clock, or she brings the iron."]],"else":[["log","Mom knows about the receipt. Not about Pia. Back by four."]]}
+]},
+{"id":"c27","act":5,"title":"Culvert Five","req":44,"blurb":"Past the white X, up a ladder, through a door that only opens from the inside. Someone has to turn the wheel.",
+"steps":[
+{"title":"Thursday, ten at night"},
+{"bg":"kbculvert"},
+{"music":"tense"},
+{"L":"me","R":"bran"},
+["nar","Culvert Five. The rich drain. The water smells of soap for the first mile, and then, past a certain point, of hot metal and something sweet that shouldn't be."],
+["nar","Bran has brought the big lamp, two onions, and a length of rope he says is for 'in case'. He won't say in case of what."],
+["bran","Your mom came by the hut. Asked me what time we'd be out. I said four. She looked at me like I'd said it to a judge."],
+["me","She's going to be on the step."],
+["bran","She's already on the step. She'll be on it till you're on it."],
+["nar","The white X. Faded, greasy, unsigned. Above it, the brass rope of nine braided pipes runs on into the hill, thick as Bran's leg, warm enough that the bricks around it sweat."],
+["nar","Bran stops at the paint. For one second he's a man who has worked for the city for twenty years and never once gone past a line the city drew."],
+["bran","No form. No pay. No witness."],
+["me","No form. I'll owe you."],
+["bran","You already owe me. I've got a page for it. It's a long page."],
+["nar","He steps over the X. {N} follows. Past it, the water churns with backs."],
+{"music":"battle"},
+{"battle":{"id":"c27b1","name":"Downstream of the Spout","area":"sewer","tier":15,"mission":"clear","ally":"bran","waves":[[["spider",18],["bat",10]],[["spider",16],["slime",12]],[["spider",14,"elite"],["wraith",8]]],"tip":"Everything that feeds off the Spout is in your way. Clear a path along the pipe. Bran takes the left."}},
+{"music":"tense"},
+["nar","The Spout is just ahead: the iron mouth at knee height where the research floor's waste comes out, warm and thin. Nothing grows near it. Everything grows downstream."],
+["nar","Right above it, where the warm brass rope runs into the hill, someone has built a house."],
+["nar","It's a nest. Grey silk wound round the pipes for twenty yards, thick as a mattress, sagging in loops. It pulses slowly, in time with the hum in the brass. The whole winter, things have been living on the warmth of what the hill keeps."],
+["bran","That's the unsigned bit. That's what nobody came to clear."],
+["nar","The silk shivers. Something the size of a cart unfolds out of the middle of it, leg by leg, like an umbrella opening the wrong way. Its belly glows faintly. It's been drinking from the pipe."],
+["bran","Lamp up."],
+{"music":"boss"},
+{"battle":{"id":"c27b2","name":"The Unsigned Nest","area":"sewer","tier":15,"mission":"boss","ally":"bran","waves":[[["spider",12]]],"boss":"a4_nest","tip":"It's wrapped round the pipe you need. Bring it down off the brass. Bran will grab it if you slow it."}},
+{"music":"tense"},
+["nar","It comes down off the pipe all at once, legs scrabbling at the brick. Bran gets both stone arms round two of the legs and pulls."],
+["nar","The nest tears loose with a sound like a sail ripping. The whole thing drops into the Spout channel, into the hot waste water, belly up."],
+["nar","It tries to climb out. {N} pins its legs to the brick, one mote per leg, eight shots, until it can't."],
+["nar","It boils there. It takes a long time. The silk goes first, then the glow, then the screaming, which sounds like wet rope being pulled through a hole. By the end, it's just a shape under the steam, and the water carries pieces of it away downstream, to feed the next thing."],
+["bran","(quietly) Signed."],
+["nar","The ladder is past the Spout, up into a square of dark: the grate in the hall under the Pens. Bran looks at it, then at his knee."],
+["bran","My knee and ladders don't speak. And somebody needs to hold the way out."],
+["me","If I'm not back down by three-"],
+["bran","Three knocks. Then two. I know. I'm the one who knocks."],
+{"bg":"kbunder"},
+["nar","The hall at the top. Dark, smooth stone, like the inside of an old pot. The round iron door, taller than Bran. The brass hand on it, small, shining."],
+["nar","Somewhere above, a bell rings eleven."],
+["nar","Then, on the far side of the iron, something heavy squeals and turns. The door moves. It swings in on hinges {N} never found, slow as a ship."],
+["nar","Tuck Marley is standing behind it with an empty tray under his arm."],
+{"L":"me","R":"a4_tuck"},
+["a4_tuck","Left. Like she says. Fellow Haig's by the lamp. He doesn't sleep. Don't make him jump, he's got nothing to spare."],
+["me","Thank you."],
+["a4_tuck","Don't. If anybody asks, I carried a tray and got lost. Good luck, son. Shut it behind you if you can. Draughts are terrible for the Fellows."],
+{"bg":"archive"},
+{"music":"deep"},
+{"L":"me","R":"a4_haig"},
+["nar","The long low room. Tables in rows, brass plates laid out like dinner for guests who never come. The board of names. And in the middle, the lamp the size of a cart, its blue flame leaning toward him like it smells him."],
+["nar","On the board, under VEY, someone has added a new word in neat chalk: WITHDREW. And underlined it twice."],
+["nar","A man sits on a stool beside the lamp. White hair to his shoulders, though he can't be fifty. His eyes are the colour of the flame."],
+["a4_haig","Mr. Vey. The one who withdrew. I wrote that on the board myself. Nobody's ever withdrawn. I was so pleased I had to sit down."],
+["a4_haig","Corvin Haig. Fellow. Rank B when I came up the hill. I could light a whole street. Two hundred and twelve readings later..."],
+["nar","He holds out his palm. A flame sits on it, steady and small. Enough to boil one kettle, if nobody opened the door."],
+["a4_haig","A kitchen. A small one. You've come for something."],
+["me","Something they kept."],
+["a4_haig","Then I'd like to watch. I've been sitting by this lamp for nine years, deciding whether I hate it. I'd like a good seat when it breaks."],
+["nar","{N} walks up to the lamp. Up close it hums through his teeth. On its side are the two brass grips, worn smooth by smaller hands."],
+["nar","He doesn't touch them. But the lamp knows him anyway. FIRST READING KEPT. NOTABLE. The grips swing out on brass arms, and keep swinging out, and the stand under the glass unfolds like a man getting up off a chair."],
+["a4_haig","Oh. It's never done that. It's never had to. Everyone always just put their hands in."],
+{"music":"boss"},
+{"battle":{"id":"c27b3","name":"The Reading Lamp","area":"hall","tier":16,"mission":"boss","waves":[[["wraith",10]]],"boss":"a4_lamp","tip":"The lamp wants to read you whether you like it or not. Break the brass arms before they get a grip on you."}},
+{"music":"deep"},
+["nar","{N} puts motes into the joints until the brass arms hang off the stand like the ribs of a broken umbrella. One arm still reaches for him, closing on nothing, opening, closing. He shoots out the gear at its shoulder. It drops onto the floor and keeps clenching for a while, slower and slower, like a crab on a hot step."],
+["nar","The lamp stands there with its arms torn off. Still burning. Still full."],
+["nar","He looks inside."],
+["nar","It's not one light. It's thousands. Tiny slivers, packed like seeds in a fruit, each one a different colour. The oldest are dull, like pennies in a drawer. The new ones still have sharp edges."],
+{"if":"ka6_receipt","then":[["nar","He knows where to look before he looks. The cold spot under his ribs pulls toward the glass like a compass needle. KEPT. One."],["nar","There. Pressed against the inside of the glass, small as a wasp, the exact colour of his own motes. Taken on a Tuesday, at sixteen, while a man said 'Negligible'."],["think","Davy, you should see this. It's my receipt. And there's the thing I paid for."]],"else":[["nar","Something under his ribs pulls toward the glass. There, small as a wasp, the exact colour of his own motes. Taken on a Tuesday, at sixteen, while a man said 'Negligible'."]]},
+["nar","Next to it, newer still, a thin orange thread that hasn't settled yet. Two sparks' worth. Tuesday's. The Professor must have emptied her pocket into it before she went to bed."],
+["think","Pia."],
+["nar","Then the pin in his pocket goes warm. Oswin's bursary pin, the one he carried up out of the dark. {N} takes it out, and on the far side of the glass a whole column of slivers glows back at it. Grey-blue. Dozens of them, one for every week they kept him down here. The colour of the light in Oswin's eyes at the end."],
+["nar","He looks down at the lamp's brass foot. Stamped there, the size of a hand: a sail inside a circle. He takes Quill's rubbing out of his coat and holds it up beside the brass. Same sail. Same circle. Same maker."],
+["a4_haig","There's something else you should know before you do it. The books."],
+["nar","Haig points at a shelf by the desk. Forty years of ledgers. Every reading of every Fellow, every bursary student, every term. And at the end, three thin notebooks in the Professor's hand: how the lamp is built, and how to build another."],
+["a4_haig","It's all proof. And it's all a recipe. I can't tell you which matters more. I've had nine years and I still can't."],
+{"choice":[{"t":"\"Keep the books, Haig. Take them to Inspector Varga at first light.\"","set":{"c27_haig":1},"note":"The floor's records go to a trial. So does the way to build one.","steps":[["a4_haig","Proof, then. Two hundred and twelve pages of it are me. I'll carry myself down the hill. I'll go slowly."],["me","Lock the recipe in Varga's safe. Not in a courtroom."],["a4_haig","She'll like that. She likes a safe. She told me so once. It's the only thing she's ever told me."]]},{"t":"\"Burn them. Nobody builds one of these again.\"","set":{"c27_burn":1},"note":"No trial from these books. No recipe either.","steps":[["nar","They feed the ledgers into the floor's little stove, one by one. Haig stops at his own: two hundred and twelve pages, his name at the top of each."],["a4_haig","I was going to frame this. As a joke. ...No. I don't want to be a recipe."],["nar","He puts it in himself. The notebooks go last. The Professor's handwriting curls up and goes black, very neat to the end."]]}]},
+["nar","{N} puts his left palm flat on the glass, right over the sail. It's warm. It's made of everybody."],
+["think","Not all at once. One shot. As small as I can make it, and as hard."],
+["nar","He fires one mote into the glass, point blank, the hardest small thing he has ever made. His arm goes numb to the shoulder."],
+["nar","For a second, nothing. Then a crack. One white line, from the sail at the bottom, straight up to the top, quiet as a hair."],
+["nar","The hum stops."],
+["nar","Inside the glass, the thousands of slivers stop drifting. All together, like a crowd that hears its name. Then every one of them turns toward the crack."],
+["nar","Above them, in the brass rope that runs back down to the city, something shudders. Like a long breath being taken in nine tunnels at once."],
+["a4_haig","(softly) Oh. Oh, it's going to go home."],
+["nar","Behind them, at the top of the library stair, a door opens. Grey hair. Port on her breath. Her notebook in her hand, open, nothing written."],
+{"L":"me","R":"a4_ashe"},
+["a4_ashe","Mr. Vey. What have you done?"],
+["me","Brought you a receipt."],
+{"gain":{"gold":340,"xp":1000}},
+["log","Culvert Five: signed. The nest is soup. Tuck turned the wheel."],
+["log","Found mine. Found Pia's. Found Oswin's. Dozens. Same sail on the foot."],
+["log","Cracked it. One shot. It turned to look at the crack. All of it."]
+]},
+{"id":"c28","act":5,"title":"Second Papers","req":46,"blurb":"Something is coming down the hill in a hurry, and every lamp in the city is in its way.",
+"steps":[
+{"title":"Midnight, the same night"},
+{"bg":"archive"},
+{"music":"tense"},
+{"L":"me","R":"a4_ashe"},
+["nar","Professor Ashe comes down the last steps of the library stair and stops at the edge of the light. For the first time since {N} has known her, she doesn't smile."],
+["a4_ashe","Do you know what's in there? Two hundred years. Everyone this city ever read. You can't just open it like a box of buttons."],
+["me","I didn't open it. I cracked it. It's opening itself."],
+["nar","The crack is wider now. Light leans out of it like people leaning out of a window to see a parade. Then, all at once, it goes."],
+["nar","Not out into the room. Up. Into the brass rope in the ceiling, the nine braided lines that run back down the hill. The pipes jump in their brackets. The whole floor rings like a struck bell."],
+["a4_haig","It's going home the only way it knows. Back down the lines. To the Halls."],
+["think","To the lamps. To the one under Quill's table, three streets from our room. And it doesn't know where home is. It only knows the way it came."],
+["a4_ashe","(sitting down very suddenly on a Fellow's stool) It'll come up in every Hall in the city. Looking for hands."],
+["me","Then it can find mine first."],
+["nar","He runs for the round door. Behind him, Haig puts a hand on the Professor's shoulder. She doesn't shake it off."],
+{"bg":"kbculvert"},
+{"L":"me","R":"bran"},
+["nar","Bran is at the foot of the ladder with the lamp up, looking at the ceiling. The brass rope above the Spout is glowing through its own skin, and it's hot enough that the water underneath steams."],
+["bran","That's not three and two."],
+["me","Haig's up there, and the Professor. Get Haig out if he'll come. I'm going down the line."],
+["bran","Down the line. Inside a drain. Running at the thing that's running."],
+["me","Yes."],
+["bran","Go on, then. I'll bring the candle man. Slowly. He's slow and I'm slow. We'll get on."],
+["nar","Twenty yards past the X, the pipe splits open along the roof with a shriek of brass. Light pours out of the tear like grain out of a sack, and it's hungry, and it's everywhere."],
+{"music":"battle"},
+{"battle":{"id":"c28b1","name":"The Torn Line","area":"rift","tier":16,"mission":"survive","time":75,"waves":[[["wraith",18],["bat",14]],[["mage",6],["wraith",14]],[["drake",4],["wraith",12]],[["knight",8],["mage",6]]],"tip":"The line has torn open over your head. Stay alive until the flood thins, then follow it down."}},
+{"music":"tense"},
+["nar","The tear empties. What's left races on down the pipe, ahead of him, faster than any boy can run. {N} runs anyway: under Dyer's Walk, under the fish market, up the iron rungs into the Hall cellar."],
+{"bg":"hall"},
+{"L":"me","R":"pia"},
+["nar","The Hall of Measurement, after midnight. The lamp under the Proctor's table is already cracked from Tuesday. Light is boiling out of it, up through the floor, gathering itself in the middle of the room into one shape."],
+["nar","It's as tall as the gallery. It has too many hands, and all of them are reaching."],
+["nar","Proctor Quill is in the doorway of his back room in a nightshirt, holding a broom like a pike. He's been sleeping on a camp bed since February, to be near the scale."],
+["nar","And on the bottom step of the gallery, in Mom's coat over her nightdress, is Pia."],
+["me","Pia. What are you DOING here?"],
+["pia","It pulled. My hand. Like a dog on a lead. I followed it. Mom fell asleep sitting up on the step. I climbed over her. She snores like a cart on cobbles."],
+["me","Get behind me. Right behind me. Don't move."],
+["pia","I'm always behind you. It's the worst view in the whole city."],
+["nar","The shape turns. Every hand it has turns with it. Toward Pia's small orange glow. Toward him."],
+{"music":"boss"},
+{"battle":{"id":"c28b2","name":"What the Lamp Kept","area":"hall","tier":16,"mission":"boss","protect":"pia","waves":[[["wraith",12],["mage",4]]],"boss":"a4_last","tip":"Two hundred years of readings in one body, grabbing for hands. Keep Pia behind you and tear it apart."}},
+{"music":"tense"},
+["nar","It's on its knees, if it has knees. Its hands are still grabbing, slower now, at the floor, at the air, at him."],
+["nar","{N} walks into it."],
+["nar","Inside, it's loud. Not noise: voices. Two hundred years of people humming one note each. Old women. Dockers. Kids. He pushes past all of them, looking for one."],
+["nar","There. Small as a wasp. The colour of his own motes. It knows him too. It's been waiting since he was sixteen."],
+["nar","He closes his hand round it."],
+["nar","It doesn't go into his hand. It goes into all of him at once, the way you come in from the cold and your whole body notices the fire. Then a click, deep down, like a bone that's been out for a year going back in."],
+["think","Oh. That's what whole feels like. I'd forgotten."],
+["nar","His light steadies. Not bigger, at first. Steadier. Like a hand that's stopped shaking. Then he feels how much there is, now that none of it is missing, and he uses it."],
+["nar","He fires up through the shape's middle from the inside. The shape tears open like a wave breaking against a wall, all at once and very loud. Every voice in it cuts off mid-note. What's left of its body bursts into threads, thousands of them, hissing out through the windows and the door and the cracks in the roof."],
+["nar","One orange thread comes back down. It loops once round Pia's wrist and goes in."],
+["pia","Oh. That's mine. I didn't even know it was gone."],
+["nar","She holds her palm up. Two sparks, orange, brighter than {N} has ever seen them. She looks at them like they're new shoes."],
+{"music":"story"},
+["nar","Then, across the whole city, in the same second, there's a sound like ice going on a canal."],
+["nar","Every Hall lamp cracks. The nine Halls. The courts. The little lamp in a professor's coat pocket. All at once, from the sail on the foot to the top."],
+{"bg":"hub"},
+{"L":"me","R":"maren"},
+["nar","It takes all night. Lantern Row comes out onto its steps in nightclothes to watch. Threads of light come drifting down the street like seeds off a dandelion, and stop at doors, and go in."],
+["nar","Wex, on Odile's step, starts laughing and can't stop. He doesn't know what's funny. Odile hits him with a slipper, and then she starts laughing too."],
+["nar","Mom is on the step. Of course she is. It's twenty past four. She's holding her hands out in front of her, palms up, like she's warming them at a fire that isn't there."],
+{"if":"c26_momknows","then":[["maren","They're warm. My hands. I haven't had warm hands since I was sixteen. I thought that was just laundry."],["maren","That's what you went up there for. Yours, and mine, and hers."],["me","And Oswin's. His didn't have anywhere to go."]],"else":[["maren","They're warm. My hands. I haven't had warm hands since I was sixteen. I thought that was just laundry."],["me","Mom. There's a part I didn't tell you. On Tuesday, Ashe took a thread out of Pia. It's back now. I watched it go in."],["maren","(after a long time) Next time you tell me the whole thing first, and then you go and get yourself killed. In that order."]]},
+["nar","Not every thread finds a door. Some of them circle the Row twice, slowly, like someone looking for a house number that isn't there anymore. Then they give up, and drift off downhill toward the canal."],
+["nar","Nobody watches where they go. Everybody's looking at their own hands."],
+{"bg":"office"},
+{"L":"me","R":"varga"},
+["nar","Saturday. Varga's office. She has had two days of no sleep and looks better than {N} has ever seen her."],
+{"if":"c27_haig","then":[["varga","Fellow Haig walked into my office at six on Friday with forty years of ledgers in a wheelbarrow. The porter pushed it. Three notebooks are in my safe, and they're staying there."],["varga","The Professor read the ledgers too, and signed a full confession. Eleven pages. She corrected my spelling twice."]],"else":[["varga","No ledgers. The porter says there was a fire in a stove. The porter has a very bad memory. It came on suddenly, on Friday."],["varga","So no trial. But no floor either. And whatever the Professor knew about building one went up the chimney."]]},
+["varga","The Collegium Senate has closed the research floor for good. The Professor stays on as a teacher. On probation."],
+["me","She stays?"],
+["varga","The Collegium can't run a single term without her. They checked. That's how the hill works, Vey. It doesn't punish people it needs. It just takes away their basement."],
+["me","And Haig?"],
+["varga","On your mother's laundry step since last night, drinking her tea. His flame came back bigger. A big kitchen now, he says. With a pantry. He keeps showing it to people who didn't ask."],
+["varga","And the porter carries trays to the dining hall now. Upstairs. He says it's the shortest walk of his life."],
+{"bg":"hall"},
+{"L":"me","R":"quill"},
+["nar","The Hall. Broken glass all over the tiles, in a hundred colours. Proctor Quill is sweeping it into a dustpan, one careful line at a time, like he's stamping it."],
+["quill","Mr. Vey. Come back on Monday."],
+["me","To be read?"],
+["quill","No. Never again, by me, not unless you ask, and you won't. I want you to watch me take the plates apart. I'd like someone to see me do it, so I can't change my mind."],
+["nar","{N} holds his hand out low over the broken glass. One mote. Walking pace. It doesn't flicker. It hasn't flickered once since Thursday."],
+["nar","Far off, down at the coast, at the oldest mile of the sea wall, a light flickers once, the way a lamp does when someone opens a door in another room. Nobody on the wall writes it down."],
+{"gain":{"gold":800,"xp":2400}},
+["log","Took mine back. It didn't feel like a present. It felt like coming home."],
+["log","Every lamp in the city cracked at once. Pia got hers. Mom's hands are warm. Wex laughed till Odile hit him."],
+["log","Some threads didn't find a door. I don't know where they went."]
+]}
+],
+"jobs":[],
+"pits":[]
 });})();
-

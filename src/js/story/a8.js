@@ -1,4091 +1,618 @@
 /* MEASURED - part a8: Strangers, chapters 49-54. Generated from a python script (see notes/story-bible-act7.md). */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
-"id": "a8",
-"cast": {
-"a8_rhee": {
-"name": "Envoy Kaspar Rhee",
-"title": "The First Shore · Weighed: Brass",
-"look": {
-"hair": "#1a1410",
-"hairStyle": "short",
-"skin": "#7a5038",
-"top": "#2a3040",
-"top2": "#b89a50",
-"pants": "#1a1e28",
-"eye": "#3a2a1a"
-}
-},
-"a8_lio": {
-"name": "Lio",
-"title": "Interpreter · Weighed: Tin",
-"look": {
-"hair": "#1e1a18",
-"hairStyle": "short",
-"skin": "#e0b490",
-"top": "#3a4a3a",
-"top2": "#8a9a70",
-"pants": "#2a2a24",
-"eye": "#4a3a2a"
-}
-},
-"a8_ossery": {
-"name": "Thane Ossery",
-"title": "The Counterweight",
-"look": {
-"hair": "#c8c0b0",
-"hairStyle": "bald",
-"skin": "#c8946a",
-"top": "#3a3a40",
-"top2": "#b8a060",
-"pants": "#202024",
-"eye": "#5a4a3a",
-"beard": true,
-"weapon": "club",
-"weaponCol": "#d8c080"
-}
-},
-"a8_corvo": {
-"name": "Mate Corvo",
-"title": "First mate · Weighed: Iron",
-"look": {
-"hair": "#3a2a20",
-"hairStyle": "short",
-"skin": "#d0a07a",
-"top": "#2a2a2a",
-"top2": "#6a6a6a",
-"pants": "#1a1a1a",
-"eye": "#5a4a3a",
-"weapon": "daggers",
-"weaponCol": "#c0c8d0"
-}
-}
-},
-"bosses": {
-"a8_wake": {
-"lives": true,
-"name": "The Wake",
-"title": "Something on a chain, following the ship",
-"draw": "drake",
-"hp": 24600,
-"dmg": 100,
-"spd": 130,
-"r": 44,
-"s": 3,
-"col": "#2a4a5a",
-"bul": "#9fe0ff",
-"pat": [
-"lunge",
-"rain",
-"summon:bat",
-"beam",
-"lunge",
-"spiral"
-]
-},
-"a8_ossery_b": {
-"lives": true,
-"name": "Thane Ossery",
-"title": "The Counterweight · Never lost a Weighing",
-"draw": "person",
-"hp": 25200,
-"dmg": 102,
-"spd": 120,
-"r": 22,
-"s": 1.35,
-"col": "#3a3a40",
-"bul": "#ffe0a0",
-"pat": [
-"slam",
-"chase",
-"ring",
-"slam",
-"lunge",
-"beam"
-],
-"cast": "a8_ossery"
-},
-"a8_ballast": {
-"name": "The Ballast",
-"title": "Iron, brass, and something alive inside",
-"draw": "golem",
-"hp": 25800,
-"dmg": 104,
-"spd": 55,
-"r": 46,
-"s": 3.1,
-"col": "#5a5048",
-"bul": "#ffd080",
-"pat": [
-"slam",
-"summon:spider",
-"ring",
-"beam",
-"slam",
-"rain"
-]
-},
-"a8_corvo_b": {
-"lives": true,
-"name": "Mate Corvo",
-"title": "Weighed: Iron · Nothing to lose",
-"draw": "person",
-"hp": 26400,
-"dmg": 106,
-"spd": 160,
-"r": 20,
-"s": 1.2,
-"col": "#2a2a2a",
-"bul": "#c0e0ff",
-"pat": [
-"teleport",
-"fan",
-"lunge",
-"spiral",
-"teleport",
-"ring"
-],
-"cast": "a8_corvo"
-},
-"a8_tether": {
-"name": "The Tether",
-"title": "A chain with a mouth at the end",
-"draw": "spider",
-"hp": 27000,
-"dmg": 108,
-"spd": 135,
-"r": 42,
-"s": 2.9,
-"col": "#4a4a58",
-"bul": "#d0d8ff",
-"pat": [
-"lunge",
-"summon:spider",
-"fan",
-"ring",
-"lunge",
-"rain"
-]
-},
-"a8_deepling": {
-"lives": true,
-"name": "The Deepling",
-"title": "A small piece of something very big",
-"draw": "wraith",
-"hp": 27800,
-"dmg": 110,
-"spd": 120,
-"r": 44,
-"s": 3,
-"col": "#2a6a80",
-"bul": "#bff6ff",
-"pat": [
-"spiral",
-"beam",
-"summon:wraith",
-"teleport",
-"ring",
-"rain",
-"spiral"
-]
-}
-},
-"chapters": [
-{
-"id": "c49",
-"act": 9,
-"title": "Sails",
-"req": 50,
-"blurb": "Three masts, grey sails, a brass weight painted on them. And something on a chain behind the ship.",
-"steps": [
-{
-"title": "Sails"
-},
-{
-"bg": "wall"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"April. Three days after Saltmere. The wall still hums at night, very softly, like someone humming in the next room. Two thousand drowned people decided to hold it. Nobody in the city has quite got used to that."
-],
-[
-"nar",
-"At dawn, Corin rings the tower bell. He has never rung it. Nobody has rung it in forty years. Half of Canal Street comes out in its nightclothes."
-],
-[
-"corin",
-"Breakwater Company. Up here. Now. Bring your boots, Marrow, I can see your feet from here."
-],
-{
-"L": "me",
-"R": "marrow"
-},
-[
-"marrow",
-"It's six in the morning. My feet are allowed to be out at six in the morning."
-],
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"Corin hands {N} his old brass telescope without a word. {N} looks out past the drowned roofs of Saltmere, out to where the sea turns dark."
-],
-[
-"nar",
-"A ship. Three masts. Grey sails, patched with grey. On the biggest sail, painted in brass, there's a shape. A weight. The kind you put on a scale at the market to weigh flour."
-],
-[
-"corin",
-"It's been sailing toward us for two days. I saw it from the tower on Tuesday. I didn't tell anyone."
-],
-[
-"me",
-"Why not?"
-],
-[
-"corin",
-"Because I wanted to be sure it was real. And because last time I told the council something was coming, they formed a committee."
-],
-[
-"me",
-"Is it real?"
-],
-[
-"corin",
-"It's very real. And it's not alone. Look behind it."
-],
-[
-"nar",
-"Behind the ship, in its wake, the water is moving wrong. Something long swims under the surface, the length of four boats. It's tied to the back of the ship by a chain as thick as a man. And it's glowing. Blue-white, like the inside of a wave."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"hanne",
-"They're dragging something. Like a dog on a lead. A very big dog."
-],
-[
-"hanne",
-"Look at the chain. It's not pulling the ship. The ship is holding it BACK."
-],
-[
-"nar",
-"Then the thing on the chain lifts its head out of the sea. It sees the Saltgate. It sees the light in the stones, warm and new and humming. And it pulls."
-],
-[
-"nar",
-"The chain snaps tight. The whole grey ship tips sideways, sails flapping. It's being dragged toward the harbour. Toward the wall.",
-"shake"
-],
-[
-"corin",
-"Right. Orders. Vey, it's your Company. I just ring bells. What do we do?"
-],
-{
-"choice": [
-{
-"t": "\"Light the wall up. Let it come to us.\"",
-"note": "You lit the wall up bright. The beast came straight at it, and you met it on the stones.",
-"steps": [
-[
-"me",
-"Light it up. All of it. If it wants the light, it comes to the wall. Not the boats. Not the streets."
-],
-[
-"nar",
-"Mosse runs along the top of the wall, touching every lamp. The old stones go bright gold. Out at sea, the beast turns toward them like a flower toward the sun."
-],
-[
-"marrow",
-"We're bait. Great. I love being bait. I'm brilliant at it."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c49b1a",
-"name": "Bright Wall",
-"area": "wall",
-"tier": 27,
-"mission": "hold",
-"waves": [
-[
-[
-"bat",
-20
-],
-[
-"spider",
-14
-]
-],
-[
-[
-"drake",
-4
-],
-[
-"bat",
-16
-]
-],
-[
-[
-"spider",
-16
-],
-[
-"wraith",
-12
-]
-]
-],
-"ally": "a2_mosse",
-"time": 60,
-"tip": "The beast's young are climbing the wall toward the light. Hold the top!"
-}
-}
-],
-"set": {
-"a8_lit": 1
-}
-},
-{
-"t": "\"Dim it. Make it look somewhere else.\"",
-"note": "You dimmed the wall. The beast lost interest in it and went for the fishing boats instead. You got there first.",
-"steps": [
-[
-"me",
-"Dim it. Every lamp. Let's be boring for once."
-],
-[
-"nar",
-"The wall goes dark. The beast stops pulling. It turns its huge head, slowly, looking for something else bright."
-],
-[
-"nar",
-"It finds the fishing boats. Forty of them, coming in with their lanterns lit, like every morning."
-],
-[
-"hanne",
-"...Oh. That's worse. That's a lot worse."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c49b1b",
-"name": "The Fishing Fleet",
-"area": "docks",
-"tier": 27,
-"mission": "protect",
-"waves": [
-[
-[
-"bat",
-18
-],
-[
-"spider",
-14
-]
-],
-[
-[
-"drake",
-4
-],
-[
-"spider",
-14
-]
-],
-[
-[
-"bat",
-18
-],
-[
-"wraith",
-10
-]
-]
-],
-"ally": "hanne",
-"protect": "a2_mosse",
-"tip": "The beast's young are swarming the fishing boats. Keep the old harbourmaster safe while the boats come in!"
-}
-}
-],
-"set": {
-"a8_dim": 1
-}
-},
-{
-"t": "\"We row out. Meet it on the water.\"",
-"note": "You rowed out to meet the beast at the harbour mouth, before it reached anything.",
-"steps": [
-[
-"me",
-"We don't let it get to the harbour. We go to it."
-],
-[
-"corin",
-"In what?"
-],
-[
-"me",
-"Daws has a boat."
-],
-[
-"nar",
-"Daws does have a boat. Daws also has opinions about other people using his boat. He shares them all the way out to the harbour mouth, rowing."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c49b1c",
-"name": "Harbour Mouth",
-"area": "docks",
-"tier": 27,
-"mission": "clear",
-"waves": [
-[
-[
-"bat",
-20
-],
-[
-"spider",
-12
-]
-],
-[
-[
-"drake",
-4
-],
-[
-"bat",
-14
-]
-],
-[
-[
-"wraith",
-14
-],
-[
-"spider",
-12
-]
-]
-],
-"ally": "corin",
-"tip": "Small glowing things are pouring off the beast's back onto the harbour chain. Clear them before it gets in!"
-}
-}
-],
-"set": {
-"a8_rowed": 1
-}
-}
-]
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c49b2",
-"name": "The Wake",
-"area": "docks",
-"tier": 27,
-"mission": "boss",
-"waves": [
-[
-[
-"bat",
-14
-],
-[
-"spider",
-8
-]
-]
-],
-"ally": "marrow",
-"boss": "a8_wake",
-"tip": "Boss! The beast on the chain. It only wants light. It wants yours most of all."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "marrow"
-},
-[
-"nar",
-"The beast goes down into the dark water, hurt, trailing light like blood. Its chain goes slack. The grey ship rights itself and drops anchor in the middle of the harbour, like nothing happened. Like it does this every day."
-],
-[
-"marrow",
-"Rude. Not even a wave."
-],
-[
-"nar",
-"A rowing boat comes ashore. Two people get out onto the steps."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"nar",
-"A tall man in a long grey coat with brass buttons. He's dark-skinned and grey at the temples, and he stands very straight, like someone who was told to as a child and never stopped. Around his neck, on a chain, is a brass weight the size of an egg."
-],
-[
-"a8_rhee",
-"Kaspar Rhee. Envoy of the First Shore. Your wall sent a signal across the sea three days ago. A very large one. We came to see who sent it."
-],
-[
-"a8_rhee",
-"That beast was meant to stay on its chain. I apologise for your harbour. It hasn't eaten in a month. Your wall is very bright."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"Behind him, a young man, maybe eighteen, thin as a fishing rod. His coat is too big. Around his neck is a weight too. A small, dull one. Tin."
-],
-[
-"a8_lio",
-"He says sorry. He really means it. He just says it like he's reading you a bill."
-],
-{
-"L": "a8_rhee",
-"R": "a8_lio"
-},
-[
-"a8_rhee",
-"Lio. Interpret only."
-],
-[
-"a8_lio",
-"Sorry, Envoy."
-],
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"Wex has already arrived from nowhere, the way Wex does, holding a tray."
-],
-[
-"wex",
-"Welcome to the Saltgate! Roast chestnuts? Two for a copper. Three for a brass weight. That's a joke. Unless you want to."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"nar",
-"Rhee looks at the chestnuts. Then at Wex. Then he very seriously pays two coppers and takes two chestnuts and holds them in his gloved hand like they might be a test."
-],
-[
-"a8_rhee",
-"We are looking for a family. The name is Vey."
-],
-[
-"nar",
-"Every single person on the dock turns to look at {N}."
-],
-{
-"choice": [
-{
-"t": "\"I'm a Vey. Where's my dad?\"",
-"set": {
-"a8_blunt": 1
-},
-"note": "You asked Rhee straight out about your dad.",
-"steps": [
-[
-"me",
-"I'm a Vey. Where's my dad?"
-],
-[
-"a8_rhee",
-"...Direct. He said you would be, if you were anything like your mother."
-],
-[
-"a8_rhee",
-"Aran Vey is alive. In Calder. In good health, for a lightless man."
-],
-[
-"me",
-"What's a lightless man?"
-],
-[
-"a8_rhee",
-"Not here. Not on a dock, with a man selling chestnuts at my elbow. We'll talk properly."
-]
-]
-},
-{
-"t": "\"Why are you dragging a monster?\"",
-"set": {
-"a8_chain": 1
-},
-"note": "You asked Rhee about the beast on the chain first. He didn't like that.",
-"steps": [
-[
-"me",
-"Why are you dragging a monster on a chain?"
-],
-[
-"a8_rhee",
-"Because it pulls toward light. Always the brightest light. And we needed to find yours. It's a compass. A hungry one."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"He means it's cruel and it works. That's how most things work where we're from."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"Lio."
-],
-[
-"a8_rhee",
-"...Aran Vey is alive. That's the other thing you wanted to ask. I could see it in your face."
-]
-]
-},
-{
-"t": "Get Mom first.",
-"set": {
-"a8_mom": 1
-},
-"note": "You went to get Mom before you said a word. She came in her apron.",
-"steps": [
-[
-"me",
-"Wait here. Don't move. Don't say it to me. Say it to her."
-],
-[
-"nar",
-"{N} runs the whole way to Canal Street and back. Mom comes in her apron with flour up to her elbows. She doesn't run. She walks, very fast, the way she walks when Pia has done something."
-],
-{
-"L": "maren",
-"R": "a8_rhee"
-},
-[
-"nar",
-"She stops in front of the Envoy and looks at him for a long time."
-],
-[
-"maren",
-"Is he alive?"
-],
-[
-"a8_rhee",
-"He is. He talks about you. Too much, some people say."
-],
-[
-"maren",
-"He always did."
-]
-]
-}
-]
-},
-{
-"bg": "docks"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "teo"
-},
-{
-"bg": "docks"
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"When the Envoy goes up the steps to find Calloway, Lio stays behind on the dock. He's staring at everything. The lamp posts. The canal boats. A dog asleep on a coil of rope. Mrs Doyle hanging out washing on a balcony across the water."
-],
-[
-"a8_lio",
-"Where are your weights?"
-],
-[
-"me",
-"Our what?"
-],
-[
-"a8_lio",
-"Your weights. Round your necks. How do you know who to bow to? How do you know who goes first at the bread shop?"
-],
-[
-"me",
-"Whoever gets there first goes first."
-],
-[
-"nar",
-"Lio stares at him like he's just said the sea is made of soup."
-],
-[
-"a8_lio",
-"...That's mad. How does anyone know where they stand?"
-],
-[
-"me",
-"Mostly they don't. We used to have papers. Ranks. Letters on a card. We stopped. It's been about a year. It's still a bit of a mess, honestly."
-],
-[
-"nar",
-"Lio looks at the dog on the rope. Then at the old woman. Then at a boy on the canal bank, maybe ten, throwing stones at a bottle and missing every time. Nobody is bowing to anybody."
-],
-[
-"a8_lio",
-"A mess. Yeah. ...It looks nice, though. As messes go."
-],
-[
-"nar",
-"That afternoon, the grey ship sends its iron sailors ashore to buy bread. Thirty of them, in grey jackets with the sleeves cut off, each with a dull dark weight on a string around the neck. They walk in a line. They don't look at anyone. They pay in exact coins and wait to be told they can go."
-],
-[
-"nar",
-"Teo watches them from the harbour wall, chewing a heel of bread."
-],
-[
-"teo",
-"They walk like Measuring day. Every day."
-],
-[
-"nar",
-"An old woman at the back of the line stops when she passes {N}. She has a missing finger and a face like a walnut. She looks him up and down."
-],
-[
-"crowd",
-"Vey? They said Vey on the dock. You the singer's boy?"
-],
-[
-"me",
-"...The singer?"
-],
-[
-"crowd",
-"Ninth Chain. Sings to the iron, terrible voice, never stops. Got a boy and a girl on the other side, he says. Shows us with his hands how tall. Every year a bit taller. He guesses."
-],
-[
-"nar",
-"Then a brass officer barks something from the front of the line, and she ducks her head and hurries on, and doesn't look back."
-],
-[
-"think",
-"Every year a bit taller. He guesses."
-],
-[
-"think",
-"He's been guessing my height for fourteen years."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"Hanne comes running along the harbour wall with her notebook flapping."
-],
-[
-"hanne",
-"The beast. When it was hurt, it bled light. Into the canal mouth. Something's growing in it. Little things. Lots. They're heading up the canal toward the Row. Toward the laundries."
-],
-[
-"me",
-"Toward the warm."
-],
-[
-"hanne",
-"Toward the warm. Yes. Everything wants the warm this week."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c49b3",
-"name": "Up the Canal",
-"area": "sewer",
-"tier": 27,
-"mission": "clear",
-"waves": [
-[
-[
-"deepeel",
-16
-],
-[
-"slime",
-14
-]
-],
-[
-[
-"deepeel",
-14
-],
-[
-"bat",
-14
-]
-],
-[
-[
-"spider",
-12
-],
-[
-"deepeel",
-14
-]
-]
-],
-"ally": "teo",
-"tip": "The beast's light-blood is hatching things in the canal. Clear them before they reach the laundries!"
-}
-},
-{
-"bg": "room"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"That night, the laundry is very quiet. Mom irons. She irons the same shirt three times. {N} sits at the kitchen table and watches her do it."
-],
-[
-"maren",
-"Fourteen years. I told you he went out on a boat and didn't come back. That was true."
-],
-[
-"maren",
-"I told myself he drowned. That was easier. You can be sad about drowned. You can't be anything about 'somewhere else, alive, not coming home.'"
-],
-[
-"me",
-"He couldn't come home. Their law."
-],
-[
-"maren",
-"I know. I heard. I'm still angry. I'm allowed to be both."
-],
-[
-"nar",
-"{N} watches her look at the empty chair at the end of the table. Dad's chair. The one Pia stands on to reach the jam. Mom pulls it out. She doesn't sit in it. She just pulls it out, a little way, like you'd do for somebody who's about to come in."
-],
-[
-"nar",
-"She puts the iron down. Her hands are shaking. She looks at them like they belong to someone else."
-],
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"Pia comes down the stairs in her nightdress, holding her blanket. She's been listening. She always listens."
-],
-[
-"pia",
-"Tell me more about Dad. Not the ears. I've had the ears all month. What's he LIKE?"
-],
-{
-"choice": [
-{
-"t": "\"He was funny. He did voices.\"",
-"note": "You told Pia Dad did voices. Mom laughed, which surprised everyone.",
-"steps": [
-[
-"me",
-"He did voices. For the laundry. The sheets had a voice. Posh. The socks were angry. Always angry."
-],
-[
-"maren",
-"...The socks were from up north. That was the joke. I never got it."
-],
-[
-"nar",
-"Mom laughs. Just once, short, surprised, like a hiccup. Then she covers her mouth. Pia stares at her like she's seen a ghost."
-]
-],
-"add": {
-"a8_family": 1
-}
-},
-{
-"t": "\"I don't remember much either.\"",
-"note": "You told Pia the truth: you don't remember much. She held your hand.",
-"steps": [
-[
-"me",
-"I don't remember much either, Pia. I was four. A coat. A smell like tar. Someone carrying me."
-],
-[
-"pia",
-"That's not much."
-],
-[
-"me",
-"No."
-],
-[
-"nar",
-"Pia comes and sits next to him and holds his hand. She doesn't say anything else. For Pia, that's a speech."
-]
-],
-"add": {
-"a8_family": 1
-}
-},
-{
-"t": "\"Ask Mom. She knew him best.\"",
-"note": "You let Mom answer. She talked about Dad for an hour. She hadn't done that in fourteen years.",
-"steps": [
-[
-"me",
-"Ask Mom. She knew him best."
-],
-[
-"nar",
-"Mom looks at {N}, startled. Then she sits down at the table. And she talks. About a tall, careful man who fixed things that weren't broken, just to check. Who sang badly on purpose. Who once rowed out three miles to look at a sunset because 'you can't see the whole thing from the dock.'"
-],
-[
-"nar",
-"She talks for an hour. Pia falls asleep halfway through with her head on the table. Mom keeps talking anyway. She needed to."
-]
-],
-"add": {
-"a8_family": 2
-}
-}
-]
-},
-{
-"gain": {
-"gold": 1300,
-"xp": 5000
-}
-},
-[
-"log",
-"A ship from the First Shore. Grey sails, a brass weight painted on them. They dragged a glowing beast on a chain to find our wall."
-],
-[
-"log",
-"Envoy Kaspar Rhee and an interpreter called Lio are looking for the Vey family. Dad is alive, in a city called Calder. Mom ironed one shirt three times."
-]
-]
-},
-{
-"id": "c50",
-"act": 9,
-"title": "Weights",
-"req": 50,
-"blurb": "Gold, brass, tin, iron. The First Shore Weighs people. Dad weighed iron.",
-"steps": [
-{
-"title": "Weights"
-},
-{
-"bg": "court"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "calloway"
-},
-[
-"nar",
-"The Old Court. The long table, the bad chairs, the window that won't close. The council, again. This time the visitor sits at the far end, and Calloway has put out the good pens, the ones with the little brass caps."
-],
-[
-"calloway",
-"Envoy Rhee. You've come a long way, with a monster on a lead. We'd like to know why."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"On the First Shore, we don't Measure people. We find that crude. We Weigh them. Once a year, on the same day, everyone stands on the great scale in the Weighing House, and everyone gets a weight to wear."
-],
-[
-"nar",
-"He holds up the brass weight on his chain. At his elbow, Lio holds up his tin one, a little lower, like he's learned to."
-],
-[
-"a8_rhee",
-"Gold. Brass. Tin. Iron. Gold rules. Brass serves gold and is comfortable. Tin works and is tired."
-],
-[
-"a8_rhee",
-"And iron is lightless. No knack worth the name. Iron works the cliffs and the chains. Iron doesn't vote, or marry gold, or own a boat."
-],
-[
-"think",
-"E-minus. Projectile. Negligible."
-],
-[
-"think",
-"Same thing. Different metal. Heavier."
-],
-[
-"a8_rhee",
-"Fourteen years ago, a man rowed to our shore from yours, in a small boat, at night. Nobody invited him. Our law on this is very old and very simple. Whoever crosses the water uninvited, stays. Forever."
-],
-[
-"a8_rhee",
-"He was Weighed on the dock. Iron. He has worked the cliffs since. He is well. He is not free."
-],
-{
-"if": "a8_mom",
-"then": [
-[
-"nar",
-"Mom is in the public seats, still in the same apron. She hasn't taken it off since yesterday. She grips the rail of the gallery until her knuckles go white."
-]
-],
-"else": [
-[
-"nar",
-"Mom is in the public seats. Nobody told her about the council. Someone always tells her anyway. She grips the rail of the gallery until her knuckles go white."
-]
-]
-},
-[
-"a8_rhee",
-"So. An offer. Your wall is full of new light. Two thousand old souls, from the drowned town, if the stories are right. We would like some of it. A tenth. Two hundred. For that, Aran Vey comes home."
-],
-{
-"L": "me",
-"R": "calloway"
-},
-[
-"calloway",
-"Those people weren't given to us, Envoy. They CHOSE to hold the wall. Every one of them. We read their names out loud in the drowned streets. They're not ours to sell."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"Everything is someone's to sell, Deputy. That is how weights work."
-],
-{
-"L": "me",
-"R": "isolde"
-},
-[
-"nar",
-"Isolde Thray stands up in the front row. The room goes quiet the way it always does when she stands. Even the window stops rattling."
-],
-[
-"isolde",
-"Where she's from, nobody gets sold. Where you're from, Envoy, I'd like to know what YOU weigh."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"Then let's find out. On the First Shore, when talks get stuck, we hold a Weighing. A fight. Your champion and mine. If yours wins, we talk as equals. If mine wins, we talk as we like."
-],
-[
-"nar",
-"Every head in the room turns to {N}. He didn't volunteer. He didn't have to. That's how it works now."
-],
-{
-"bg": "market"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"On the way home, {N} cuts through the fish market. It's late. The stalls are closing. And in the middle of the market, there's a crowd in a ring, the kind of ring that means a fight."
-],
-[
-"nar",
-"In the middle, an iron sailor from the grey ship is on his knees. A young one, sixteen maybe. Three brass marines from the ship stand round him. One of them is holding a loaf of bread."
-],
-[
-"wex",
-"He bought it. I sold it to him. With money. Then they said iron doesn't eat before brass and took it. Then he asked for it back. Asked! Politely! That's when they started kicking."
-],
-[
-"nar",
-"The marine with the bread sees {N}. He smiles. It's not a nice smile."
-],
-[
-"crowd",
-"Champion. This is ship business. Iron knows the rules."
-],
-{
-"choice": [
-{
-"t": "\"Give him his bread.\"",
-"note": "You told the brass marines to give the iron boy his bread back. They didn't. Then they did.",
-"steps": [
-[
-"me",
-"Give him his bread."
-],
-[
-"crowd",
-"Or what? You'll Weigh us?"
-],
-[
-"me",
-"No. I'll Measure you. It's much worse. Ask anyone here."
-],
-[
-"nar",
-"The whole market laughs, because every single person in it was Measured once and hated it. The marines don't understand the joke. They understand being laughed at. They draw their short swords."
-]
-],
-"add": {
-"iron_trust": 1
-}
-},
-{
-"t": "Step between them and say nothing.",
-"note": "You stepped in front of the iron boy without a word. The brass marines didn't like that at all.",
-"steps": [
-[
-"nar",
-"{N} walks into the ring and stands in front of the boy on his knees. He doesn't say anything. He just stands there, looking at the marines, the way Mom looks at a stain."
-],
-[
-"nar",
-"The iron boy stares at {N}'s back like it's the strangest thing he's ever seen. Maybe it is. Nobody has ever stood in front of him."
-],
-[
-"nar",
-"The marines draw their short swords."
-]
-],
-"add": {
-"iron_trust": 1
-}
-}
-]
-},
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c50b0",
-"name": "Fish Market",
-"area": "market",
-"tier": 28,
-"mission": "clear",
-"waves": [
-[
-[
-"goldguard",
-12
-],
-[
-"archer",
-8
-]
-],
-[
-[
-"goldguard",
-14
-],
-[
-"knight",
-6
-]
-]
-],
-"ally": "wex",
-"tip": "Brass marines from the grey ship, picking on an iron boy. Show them how the Saltgate does things."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "wex"
-},
-[
-"nar",
-"The marines leave without their swords, which Wex has already put a price on. The iron boy gets up slowly. He picks up the loaf of bread from the cobbles and brushes the dirt off it and holds it against his chest."
-],
-[
-"nar",
-"He doesn't say thank you. He doesn't seem to know how. He just nods at {N}, once, very deep, and runs back to the ship."
-],
-[
-"wex",
-"Bad for business, that. Fights. ...Good for the swords, though. Look at these. First Shore steel. I could get a fortune."
-],
-{
-"bg": "arena"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-{
-"bg": "pit"
-},
-{
-"L": "me",
-"R": "isolde"
-},
-[
-"nar",
-"Isolde finds {N} before he can go home. She doesn't ask. She just walks him to the old tannery pit and stands at the top with her stopwatch."
-],
-[
-"isolde",
-"One hour. Then you sleep. I've seen the big man on the dock. He moves like a cart going downhill. Slow to start. Impossible to stop. You won't beat him by being stronger."
-],
-[
-"me",
-"Then how?"
-],
-[
-"isolde",
-"By not being where he's going. Again. Go."
-],
-[
-"nar",
-"She makes him dodge rocks for an hour. Not fast ones. Big, slow ones, rolled down the side of the pit. He has to see where they'll be, not where they are. By the end he's covered in dust and his legs are shaking and he hasn't been hit for ten minutes."
-],
-[
-"isolde",
-"Eleven years undefeated means eleven years of people standing in front of him. Brave people. Stupid people. Don't be brave. Be somewhere else."
-],
-[
-"me",
-"That's your whole advice?"
-],
-[
-"isolde",
-"That's my whole advice. I clocked it. It took four seconds to say. Very efficient."
-],
-[
-"nar",
-"The duel is set for noon tomorrow, in the arena behind the Old Court. Nobody's used it since the Pit closed. By that evening, Wex has already printed tickets."
-],
-[
-"nar",
-"{N} finds Lio sitting on the empty arena benches at sunset, eating Wex's chestnuts out of a paper cone."
-],
-[
-"a8_lio",
-"You want to know about Ossery. Everyone always wants to know about Ossery."
-],
-[
-"a8_lio",
-"Thane Ossery. The Counterweight. He's been the Weighing House champion for eleven years. Never lost. Not once. He doesn't hate you. He doesn't anything. He just... wins. Like weather."
-],
-[
-"me",
-"Why are you telling me?"
-],
-[
-"a8_lio",
-"Because my weight is tin. And tin has never once in its whole life seen anybody beat brass. I'd like to. Just once. Before I die."
-],
-[
-"a8_lio",
-"He trains down by the ship at dawn. If you wanted to look. I'm not saying you should. I'm an interpreter. I only interpret."
-],
-{
-"choice": [
-{
-"t": "Watch Ossery train at dawn.",
-"note": "You watched Ossery train. He's slow to start. He hits like a door. He saw you watching.",
-"steps": [
-{
-"bg": "docks"
-},
-[
-"nar",
-"Dawn. Fog on the water. On the dock beside the grey ship, a huge bald man is swinging a club made of iron and brass, slowly, over and over. Each swing makes a sound like a door slamming in a big empty house."
-],
-[
-"nar",
-"He's slow to start. Every time, there's a half-second where he plants his feet. Then the swing comes and nothing can stop it."
-],
-[
-"think",
-"Don't stand in front of the door. Stand where the door isn't."
-],
-[
-"nar",
-"Ossery stops. He doesn't turn around. He just says, to the fog:"
-],
-[
-"a8_ossery",
-"Good morning, champion. It's polite to say hello."
-],
-[
-"me",
-"...Hello."
-],
-[
-"a8_ossery",
-"Hello. See you at noon."
-]
-],
-"set": {
-"a8_scouted": 1
-}
-},
-{
-"t": "Sleep. You'll need it.",
-"note": "You slept properly before the Weighing. Mom made porridge. You felt ready.",
-"steps": [
-{
-"bg": "room"
-},
-[
-"nar",
-"{N} goes home and sleeps nine hours, which he hasn't done since he was eleven. In the morning, Mom makes porridge with too much sugar in it, like on his birthday. She doesn't say good luck. She says 'Eat.'"
-],
-[
-"think",
-"That's good luck, in Mom."
-]
-],
-"set": {
-"a8_rested": 1
-}
-},
-{
-"t": "Ask Lio about Calder instead.",
-"note": "You spent the night asking Lio about Calder and your dad. He talked until the lamps went out.",
-"steps": [
-[
-"nar",
-"{N} sits down on the bench next to Lio and takes a chestnut."
-],
-[
-"me",
-"Forget Ossery. Tell me about my dad."
-],
-[
-"nar",
-"Lio looks surprised. Then pleased. Then careful."
-],
-[
-"a8_lio",
-"He works the Ninth Chain, on the cliffs. Iron work. Very dangerous. He's good at it. He fixes things on the chain that aren't broken. Just to check."
-],
-[
-"me",
-"Mom said he did that."
-],
-[
-"a8_lio",
-"He sings to the chain. Badly. On purpose. The others hate it. They'd hate it more if he stopped."
-],
-[
-"nar",
-"They talk until the arena lamps go out. When {N} goes home, he doesn't sleep much. He doesn't mind."
-]
-],
-"set": {
-"a8_asked_calder": 1
-},
-"add": {
-"lio_trust": 1
-}
-}
-]
-},
-{
-"bg": "arena"
-},
-{
-"music": "battle"
-},
-{
-"L": "me",
-"R": "a8_ossery"
-},
-[
-"nar",
-"Noon. Every seat is full. Bran has a stall selling odds. Wex is selling roasted nuts and little brass weights made of painted wood. Pia has bought three."
-],
-[
-"nar",
-"Thane Ossery walks out onto the sand. Up close, he's even bigger. He bows to {N}, all the way down, slowly, like a tree bending."
-],
-[
-"a8_ossery",
-"No hard feelings. There never are. Begin when you like."
-],
-{
-"if": "a8_scouted",
-"then": [
-[
-"think",
-"Slow to start. Plants his feet. Don't be where the door is."
-]
-],
-"else": [
-{
-"if": "a8_rested",
-"then": [
-[
-"think",
-"Fresh. Clear. I slept like a stone. Let's go."
-]
-],
-"else": [
-[
-"think",
-"I barely slept. Doesn't matter. Dad sings to chains. I can do this."
-]
-]
-}
-]
-},
-{
-"battle": {
-"id": "c50b1",
-"name": "The Weighing",
-"area": "arena",
-"tier": 28,
-"mission": "duel",
-"boss": "a8_ossery_b",
-"tip": "Thane Ossery, the Counterweight. Slow to start, hits like a door. Don't stand in front of the door!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_ossery"
-},
-[
-"nar",
-"Thane Ossery goes down. The whole arena goes quiet. Even Wex.",
-"shake"
-],
-[
-"nar",
-"He lies on the sand on his back, looking up at the sky. He doesn't look angry. He looks surprised. Like someone who found a step on the stairs that wasn't there."
-],
-[
-"nar",
-"Then he laughs. A big, warm, rolling laugh that fills the whole arena. He gets up, slowly, and dusts off his knees."
-],
-[
-"a8_ossery",
-"Eleven years. Eleven years, and I'd forgotten what this felt like. Thank you."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"nar",
-"Rhee stands up in the front row. His face doesn't move. But his hands, holding the two chestnuts from yesterday, squeeze very tight."
-],
-[
-"a8_rhee",
-"...Equals, then."
-],
-[
-"a8_rhee",
-"On the First Shore, they'd Weigh you gold for that, Mr Vey. You'd never work a day in your life. You'd never be ALLOWED to."
-],
-{
-"choice": [
-{
-"t": "\"Then I'm glad I'm not on the First Shore.\"",
-"set": {
-"a8_proud": 1
-},
-"note": "You told Rhee you were glad you're not from his shore.",
-"steps": [
-[
-"me",
-"Then I'm glad I'm not on the First Shore."
-],
-[
-"a8_rhee",
-"So am I, Mr Vey. For now."
-]
-]
-},
-{
-"t": "\"What would my dad weigh now?\"",
-"set": {
-"a8_dadweigh": 1
-},
-"note": "You asked what your dad would weigh. Rhee said: still iron.",
-"steps": [
-[
-"me",
-"What would my dad weigh, if you Weighed him today?"
-],
-[
-"a8_rhee",
-"Iron. The same. Weighing is every year, but nobody ever weighs different. That's the point of it."
-],
-[
-"think",
-"Here, nobody's a fraud for growing. There, nobody's allowed to grow."
-]
-]
-},
-{
-"t": "Help Ossery up.",
-"set": {
-"a8_ossery": 1
-},
-"note": "You helped Thane Ossery up. He remembered it.",
-"steps": [
-[
-"nar",
-"{N} walks over and holds out his hand. Ossery is already standing. He looks at the hand anyway, like it's a strange coin from a country he's never heard of."
-],
-[
-"nar",
-"Then he takes it, and shakes it once, very gently, like he's afraid it'll break."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"On the First Shore, brass doesn't help iron up. Or the other way round. You just made a whole ship full of people very, very confused."
-]
-]
-}
-]
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-{
-"bg": "arena"
-},
-{
-"L": "me",
-"R": "a8_ossery"
-},
-[
-"nar",
-"In the tunnel under the seats, Ossery is sitting on a bench with ice on his shoulder. He waves {N} over with his good arm."
-],
-[
-"a8_ossery",
-"Can I tell you something, champion? When I was twelve, I was brass, and I fought an iron boy in a training yard. He was quicker than me. Much quicker. He beat me. Fair."
-],
-[
-"a8_ossery",
-"They Weighed us both again, after, because it was so strange. He was still iron. I was still brass. They gave me the medal. They said it was an accident. That iron can't beat brass, so it didn't really happen."
-],
-[
-"me",
-"What happened to him?"
-],
-[
-"a8_ossery",
-"Cliffs. Fourth Chain. I don't know his name. I never asked. I've been winning for eleven years, and every time, I think, I hope this one isn't iron. Today you weren't anything. It was the best fight of my life."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"On the way out, Lio catches up with {N} in the tunnel under the seats. He's grinning so wide it looks like it hurts."
-],
-[
-"a8_lio",
-"Tin saw brass lose. Tin is going to remember this for the rest of its life."
-],
-{
-"add": {
-"lio_trust": 1
-}
-},
-{
-"gain": {
-"gold": 1340,
-"xp": 5100
-}
-},
-[
-"log",
-"The First Shore Weighs people: gold, brass, tin, iron. Iron is lightless and works the cliffs. Dad weighed iron. Their law: cross uninvited, stay forever."
-],
-[
-"log",
-"Rhee wants a tenth of the Saltmere light in our wall, in exchange for Dad. I beat Thane Ossery, who never lost in eleven years. He laughed. Now we talk as equals."
-]
-]
-},
-{
-"id": "c51",
-"act": 9,
-"title": "Lio",
-"req": 50,
-"blurb": "A drawing of a boy asleep on the Tuesday sheets. And a machine in the ship's hold called the Taker.",
-"steps": [
-{
-"title": "Lio"
-},
-{
-"bg": "room"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"Lio comes to Canal Street the next morning with a paper bag of strange sweets from the ship. They're grey, and they taste like salt and honey. Pia eats four and decides he's her friend."
-],
-[
-"pia",
-"Do they have laundries on the First Shore?"
-],
-{
-"L": "pia",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"Iron does the laundry. Tin folds it. Brass wears it. Gold doesn't know laundry exists. Gold thinks clothes are just clean."
-],
-[
-"pia",
-"That's stupid."
-],
-[
-"a8_lio",
-"Yes. Don't tell anyone I said yes. I'll get a worse weight."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"He takes a folded paper out of his coat. He holds it out to {N}, not to Mom. Then he stops, and looks at Mom first, like he's asking. Mom nods."
-],
-[
-"nar",
-"It's a pencil drawing. A little boy, about four, fast asleep on a pile of washing. Careful lines. Every fold of every sheet. Someone spent a long time on it. In the corner, in small neat letters: 'Mine. Left behind. A.V.'"
-],
-{
-"L": "me",
-"R": "maren"
-},
-[
-"maren",
-"That's you. On the Tuesday sheets. He drew it the week before he went. I thought he'd lost it."
-],
-[
-"a8_lio",
-"He didn't lose it. He's had it in his shirt for fourteen years. It's been rained on a lot. He gave it to me to bring. In case."
-],
-[
-"me",
-"In case what?"
-],
-[
-"a8_lio",
-"In case you were real. He wasn't sure anymore. Iron gets like that, on the cliffs. You stop being sure about things you can't see."
-],
-[
-"nar",
-"Mom doesn't cry. She folds the drawing back along its old lines, very carefully, the way she folds good linen, and holds it out to Lio."
-],
-[
-"maren",
-"Keep it safe for him. He'll want it back. Tell him we're real."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"Then Lio does a thing he hasn't done before. He closes the kitchen door. And he talks quietly, fast, like he's been holding it in."
-],
-[
-"a8_lio",
-"I'll tell you something the Envoy won't. Our wall is failing too. Like yours was, before Saltmere. The Weighing House says it's fine. Every week, in the paper. 'All is well.' It isn't. The iron on the cliffs can feel it. The chains are cold."
-],
-[
-"a8_lio",
-"And the ship didn't come to talk. Not just to talk. The hold is full of chain. And there's a machine down there. They call it the Taker."
-],
-[
-"me",
-"What does it take?"
-],
-[
-"a8_lio",
-"Light. From anything. From anyone. Like your old lamps, the Measuring ones, but it doesn't ask and it doesn't even pretend to measure. It just pulls."
-],
-{
-"bg": "docks"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "hanne"
-},
-{
-"bg": "room"
-},
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"They plan it in the laundry, around the kitchen table, with Hanne's drawing of the ship weighed down at the corners with Mom's mugs. Teo volunteers first. He doesn't say anything. He just puts his hand on the drawing, flat, on the hold."
-],
-[
-"teo",
-"If there's a machine that takes light, I want to see it. My nan's light went somewhere. Everybody's did. I want to see one of the places it goes."
-],
-[
-"marrow",
-"That's a terrible reason to climb onto an enemy ship."
-],
-[
-"teo",
-"It's the only one I've got."
-],
-[
-"marrow",
-"...Fine. It's a good terrible reason. I'll stay on the steps with a rope and a loud voice. If anything goes wrong, I'll shout. I'm very good at shouting."
-],
-[
-"nar",
-"That night, a rowing boat slides out from the Saltgate steps with its oars wrapped in rags. {N}, Teo and Lio. Hanne stays on the dock with her notebook, counting the guards on deck by their lanterns."
-],
-[
-"hanne",
-"Nine. Nine guards. ...Eleven. No. Nine. Two of them were the same one walking back. Nine."
-],
-[
-"nar",
-"They tie up under the anchor chain and climb it, hand over hand. Lio goes up like a cat. He knows every loose board and every loud one. He grew up on ships like this. Iron kids do."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"At the top, they crouch in the shadow of the rail. Two ways down to the hold. Lio points with his chin."
-],
-[
-"a8_lio",
-"Galley stairs. Hot, smelly, nobody watches, but the cook sleeps there and he snores like a saw. Or the cargo hatch. Straight down. Fast. Right past the night watch."
-],
-{
-"choice": [
-{
-"t": "Galley stairs. Slow and quiet.",
-"note": "You crept down through the galley past the sleeping cook. Something else was awake down there.",
-"steps": [
-{
-"bg": "room"
-},
-[
-"nar",
-"The galley is hot and dark and smells of fish soup. The cook sleeps on a sack of onions, snoring. They step over him one at a time. Teo holds his breath the whole way, which is how Teo shows fear."
-],
-[
-"nar",
-"Halfway down the stairs, something moves in the dark below. Not a guard. Too low. Too many legs. The ship keeps more than one animal."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c51b1a",
-"name": "The Galley Stairs",
-"area": "mine",
-"tier": 28,
-"mission": "clear",
-"waves": [
-[
-[
-"spider",
-22
-],
-[
-"bat",
-14
-]
-],
-[
-[
-"spider",
-18
-],
-[
-"slime",
-16
-]
-],
-[
-[
-"golem",
-4
-],
-[
-"spider",
-14
-]
-]
-],
-"ally": "teo",
-"tip": "Things that live in the bilge. Clear them quietly, before the cook wakes up!"
-}
-}
-],
-"set": {
-"a8_quiet": 1
-}
-},
-{
-"t": "Cargo hatch. Fast.",
-"note": "You went straight down the cargo hatch. The night watch saw you. You ran.",
-"steps": [
-[
-"nar",
-"They drop through the cargo hatch one at a time. Lio first. Then Teo, who lands like a sack of potatoes. The whole ship hears it."
-],
-[
-"nar",
-"A bell rings on deck. Then another. Lanterns swing. Boots.",
-"shake"
-],
-[
-"a8_lio",
-"Okay! New plan! Down! Fast! Faster than that!"
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c51b1b",
-"name": "Below Deck",
-"area": "mine",
-"tier": 28,
-"mission": "escape",
-"waves": [
-[
-[
-"goldguard",
-12
-],
-[
-"archer",
-12
-]
-],
-[
-[
-"taker",
-3
-],
-[
-"goldguard",
-12
-]
-],
-[
-[
-"chainbound",
-10
-],
-[
-"archer",
-12
-]
-]
-],
-"ally": "teo",
-"time": 60,
-"tip": "The night watch is coming down after you. Fight through the hold to the Taker before they catch you!"
-}
-}
-],
-"set": {
-"a8_loud": 1
-}
-}
-]
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"At the foot of the last ladder, a guard steps out of the dark. Iron weight. Young. His bread is in his pocket. {N} knows him. The boy from the fish market. The one on his knees."
-],
-[
-"nar",
-"They look at each other. The boy's hand is on the bell rope. One pull, and the whole ship wakes up."
-],
-[
-"nar",
-"He doesn't pull it. He looks at {N} for a long time. Then he takes his hand off the rope, turns around, and walks away down the dark passage, slowly, whistling, like a man who has seen nothing at all."
-],
-[
-"a8_lio",
-"...That's Tam. From the market. He's never done anything wrong in his whole life. He just did."
-],
-[
-"teo",
-"Will he be in trouble?"
-],
-[
-"a8_lio",
-"Only if anyone finds out. On a ship, everyone finds out. ...But iron keeps iron's secrets. Usually. We'll see."
-],
-[
-"think",
-"Somebody stood in front of him once. Now he's standing aside for us. That's how it spreads."
-],
-[
-"nar",
-"At the very bottom of the hold, in the dark, is the Taker."
-],
-[
-"nar",
-"It's a brass cage, tall as a room, with a lamp at the heart of it. Chains run out from the cage in every direction, through holes in the hull, out into the sea. The lamp isn't lit. It's waiting."
-],
-[
-"nar",
-"Something in the cage is alive. Something big, made of iron and brass plates, curled up around the lamp like a guard dog in front of a fire. It opens one eye. The eye is a dull grey light."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c51b2",
-"name": "The Ballast",
-"area": "mine",
-"tier": 28,
-"mission": "boss",
-"waves": [
-[
-[
-"spider",
-14
-],
-[
-"golem",
-3
-]
-]
-],
-"ally": "teo",
-"boss": "a8_ballast",
-"tip": "Boss! The Taker's guard. Iron and brass, and something alive inside."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"The guard falls in a heap of iron plates with a noise like a whole kitchen dropping. Inside the plates, where a heart should be, there's a lump of dull grey light. Like a coal that went out but is still a little bit warm."
-],
-[
-"nar",
-"Lio kneels next to it. He doesn't touch it."
-],
-[
-"a8_lio",
-"That was a person once. Iron. When iron gets too old for the cliffs, the Weighing House takes their light and puts it into machines. It's what we're for. All of us. In the end."
-],
-[
-"think",
-"Iron. Like Dad."
-],
-[
-"think",
-"That could be Dad, in twenty years. In a cage. Guarding a lamp."
-],
-{
-"L": "me",
-"R": "teo"
-},
-[
-"teo",
-"Boots. On deck. Lots."
-],
-{
-"choice": [
-{
-"t": "Break the Taker. Now.",
-"set": {
-"a8_broke": 1
-},
-"note": "You broke the Taker in the ship's hold. Loud.",
-"steps": [
-[
-"nar",
-"{N} puts a lance straight through the brass heart of the cage. The lamp inside cracks like an egg. All the chains go slack at once, with a sound like a huge sigh, all through the ship."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"That was loud. That was really, really, really loud. RUN."
-]
-]
-},
-{
-"t": "Leave it. Tell the council first.",
-"set": {
-"a8_told": 1
-},
-"note": "You left the Taker alone and went to tell the council. Proof first.",
-"steps": [
-[
-"me",
-"If we break it, they'll say we attacked them. They'll say we started it. The council needs to see it with their own eyes."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"If you don't break it, they'll use it."
-],
-[
-"me",
-"Then we'll be ready when they do."
-],
-[
-"nar",
-"Lio looks at {N} like he's very young. Then they go, back up into the dark."
-]
-]
-},
-{
-"t": "Ask Lio. It's his ship.",
-"set": {
-"a8_liochose": 1
-},
-"note": "You let Lio decide about the Taker. He jammed it with his own tin weight.",
-"steps": [
-[
-"me",
-"It's your people. Your ship. Your call."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"Lio stares at the cage for a long time. Then he takes the tin weight off his neck, the one he's worn since he was six, and jams it into the gears of the cage, hard, with both hands. Something grinds. Something stops."
-],
-[
-"a8_lio",
-"That's my weight. They'll know it was me. Good. I want them to know."
-],
-{
-"add": {
-"lio_trust": 2
-}
-}
-]
-}
-]
-},
-{
-"bg": "docks"
-},
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"They row back in the dark, fast, with the oars unwrapped now because it doesn't matter. Hanne is waiting on the steps with her notebook open."
-],
-[
-"hanne",
-"Nine guards went in after you. Seven came out. I don't want to know. I'm writing seven."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"They sit on the Saltgate steps with their feet in the cold water, because nobody can sleep. Teo has gone to find food. Teo always goes to find food after a fight. It's how he says 'I was scared.'"
-],
-[
-"me",
-"How old were you? When they Weighed you."
-],
-[
-"a8_lio",
-"Six. Everyone's six. You stand on the big scale in the Weighing House, in front of everybody, in your best clothes. My mum made me a shirt. White. It had a little blue boat on the pocket."
-],
-[
-"a8_lio",
-"The arm went up a bit. Not much. Tin. The man in the gold robe said 'Tin' and gave me the weight and that was it. The next kid was already walking up."
-],
-[
-"me",
-"That's how it was for me. Except I was fourteen. And the man said 'Negligible.'"
-],
-[
-"a8_lio",
-"What does that mean?"
-],
-[
-"me",
-"It means 'so small it doesn't count.'"
-],
-[
-"nar",
-"Lio thinks about that for a long time, watching the black water."
-],
-[
-"a8_lio",
-"We don't have that word. We have 'iron.' It means the same thing, but it's heavier. So you can't forget you're wearing it."
-],
-[
-"a8_lio",
-"My mum was iron. She died on the Fourth Chain when I was nine. They gave her light to a machine. Maybe that one. Maybe the one in the cage. I don't know. They don't tell you."
-],
-[
-"nar",
-"{N} doesn't say sorry. Sorry is too small. He just sits there, next to Lio, with his feet in the cold water, until the sun comes up grey over Saltmere."
-],
-{
-"add": {
-"lio_trust": 1
-}
-},
-{
-"gain": {
-"gold": 1380,
-"xp": 5200
-}
-},
-[
-"log",
-"Lio brought Dad's drawing of me asleep on the Tuesday sheets. 'Mine. Left behind.' Dad wasn't sure we were real anymore. Their wall is failing too."
-],
-[
-"log",
-"Snuck into the grey ship. The hold has a machine called the Taker. It pulls light from anyone. Its guard had an old iron person's light inside it."
-]
-]
-},
-{
-"id": "c52",
-"act": 9,
-"title": "Ballast",
-"req": 50,
-"blurb": "Talk or take. Rhee wants to talk. Someone on his ship doesn't.",
-"steps": [
-{
-"title": "Ballast"
-},
-{
-"bg": "wall"
-},
-{
-"music": "story"
-},
-{
-"if": "a8_told",
-"then": [
-{
-"L": "me",
-"R": "calloway"
-},
-[
-"nar",
-"At dawn, the council sees the hold. Calloway walks through it slowly in her mended cardigan, past the cage, past the heap of iron plates. She doesn't say a word."
-],
-[
-"nar",
-"When she climbs back up into the daylight, her face is the scariest thing on the ship."
-],
-[
-"calloway",
-"Bring me the Envoy. Not to the Court. To the wall. I want him to see what he was going to take."
-]
-],
-"else": [
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"By morning, the whole harbour knows someone broke into the grey ship in the night. Fishermen talk. Wex talks more. By nine o'clock there are four different stories and one of them has a dragon in it."
-],
-[
-"nar",
-"Rhee comes ashore alone, without Lio, and walks straight up the steps of the Saltgate to where {N} is standing."
-]
-]
-},
-{
-"L": "me",
-"R": "a8_rhee"
-},
-{
-"bg": "wall"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"Corin is on the wall before {N}. He hasn't slept again. He's watching the grey ship through his telescope, and every few seconds he lowers it and rubs his eyes and lifts it again."
-],
-[
-"corin",
-"They're counting their chains. Over and over. Somebody on that deck is very nervous. I know what nervous looks like through a telescope. It looks like me."
-],
-[
-"me",
-"Is the Envoy coming?"
-],
-[
-"corin",
-"He's in a rowing boat on his own. No Lio. No guards. Rowing himself. Badly."
-],
-[
-"nar",
-"They watch him come. The Envoy of the First Shore, brass weight bouncing on his chest, rowing in circles for the first fifty yards before he gets the hang of it. A fishing boat goes past and the fisherman shouts advice. Rhee doesn't look up. But he takes the advice."
-],
-[
-"corin",
-"I almost like him. Don't tell anyone."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"So. Now you know what the hold is for."
-],
-[
-"me",
-"You came to take it. Whatever we said in the Court. Whatever I did in the arena."
-],
-[
-"a8_rhee",
-"I came with a choice. Talk, or take. I prefer talk. Truly. I'm good at it. Taking is ugly."
-],
-[
-"a8_rhee",
-"I have three children in Calder, Mr Vey. Two girls and a boy. Our wall has six weeks. Maybe eight. The Weighing House prints 'All is well' every Monday, and every Monday the chains are colder."
-],
-[
-"a8_rhee",
-"If you were me, with a ship full of chain, and your children behind a wall that's going grey, what would you bring?"
-],
-[
-"think",
-"He's Grell. He's Senn. He's every scared parent with a plan."
-],
-[
-"think",
-"And he's not wrong. I'd bring the chain. I'd hate myself, and I'd bring it."
-],
-{
-"choice": [
-{
-"t": "\"I'd bring the chain too.\"",
-"note": "You told Rhee the truth: you'd have brought the chain too. He didn't expect that.",
-"steps": [
-[
-"me",
-"I'd bring the chain too."
-],
-[
-"nar",
-"Rhee blinks. Twice. It's the first time {N} has seen his face do anything he didn't tell it to."
-],
-[
-"a8_rhee",
-"...Nobody has ever said that to me. They usually shout."
-],
-[
-"me",
-"I'd bring it. I just wouldn't use it."
-]
-],
-"add": {
-"rhee_trust": 2
-}
-},
-{
-"t": "\"Then you're no different from the lamps.\"",
-"note": "You told Rhee he was no different from the old Measuring lamps. It landed hard.",
-"steps": [
-[
-"me",
-"Then you're no different from the lamps that were under our city. They took a bit of everyone too. For a good reason. For the wall. It was still wrong."
-],
-[
-"a8_rhee",
-"...Your lamps kept your city alive for two hundred years."
-],
-[
-"me",
-"And then they nearly killed it. Ask Hanne. She's got a book."
-]
-],
-"add": {
-"rhee_trust": 1
-}
-},
-{
-"t": "Say nothing. Let him sit with it.",
-"note": "You said nothing. Rhee filled the silence himself.",
-"steps": [
-[
-"nar",
-"{N} doesn't answer. He just looks out to sea. Rhee waits. Then waits longer. Envoys are not used to silence. It's like a cold bath."
-],
-[
-"a8_rhee",
-"...My youngest is called Mira. She's six. She weighs tin. She cried for a week. I told her tin is fine. I've been lying to her for a year."
-]
-],
-"add": {
-"rhee_trust": 1
-}
-}
-]
-},
-{
-"music": "tense"
-},
-[
-"nar",
-"For a while, neither of them says anything. They sit side by side on the cold stone of the Saltgate, the Envoy and the laundry boy, looking at the same grey ship from the same side of the wall."
-],
-[
-"a8_rhee",
-"Your Mr Mosse showed me the stone yesterday. Where the old man fixed the lamp. He made me put my hand on it. It's warm. It's like putting your hand on a sleeping animal."
-],
-[
-"a8_rhee",
-"Our wall is cold, Mr Vey. It has been cold my whole life. We feed it and feed it and it's never warm. I didn't know a wall could feel like that. I didn't know that was allowed."
-],
-[
-"nar",
-"Then, out in the harbour, the grey ship's chains start to move. All at once. Rising up out of the water, dripping, swinging, pointing at the Saltgate like long black fingers."
-],
-[
-"a8_rhee",
-"No. No, I didn't order that. I'm standing right here."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"hanne",
-"The first mate. Corvo. Iron weight. He's been standing at the rail for three days looking at our wall. Like a man looking at bread through a bakery window."
-],
-{
-"if": "a8_broke",
-"then": [
-[
-"hanne",
-"You broke the big Taker. He's using the spare. Smaller. Still enough."
-]
-],
-"else": [
-{
-"if": "a8_liochose",
-"then": [
-[
-"hanne",
-"Lio's tin weight jammed the big one. Corvo's pulled it out. It's lying on the deck. I can see it from here."
-]
-],
-"else": [
-[
-"hanne",
-"It's the Taker. The one we left. Someone's running it."
-]
-]
-}
-]
-},
-[
-"nar",
-"The chains hit the wall. They don't break it. They BITE it, like teeth. And the Saltmere lights inside the old stones start to scream.",
-"shake"
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c52b1",
-"name": "The Chains Bite",
-"area": "wall",
-"tier": 29,
-"mission": "hold",
-"waves": [
-[
-[
-"chainbound",
-14
-],
-[
-"archer",
-10
-]
-],
-[
-[
-"taker",
-4
-],
-[
-"chainbound",
-12
-]
-],
-[
-[
-"deepeel",
-12
-],
-[
-"chainbound",
-12
-]
-]
-],
-"ally": "a8_rhee",
-"time": 65,
-"tip": "The chains are biting the wall and pulling out the Saltmere lights. Hold the wall with Rhee!"
-}
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"nar",
-"One gold light gets pulled half out of the stone. It's small. Stubborn. It hangs on to the edge of the wall like a kid hanging on to a fence."
-],
-[
-"nar",
-"{N} knows it. He saw it come out of a laundry yard in a drowned town, three days ago. He read its name out loud."
-],
-[
-"think",
-"Hester Vey. Laundress. Canal Street. My family."
-],
-[
-"think",
-"Nobody pulls my family out of anything."
-],
-[
-"nar",
-"{N} puts both hands flat on the wall, either side of the little light. He doesn't take. He gives. A pinch. Then more. Then a whole spark, the way Pia did at the Giving Table, too much, too fast."
-],
-[
-"nar",
-"The light stops slipping. It sinks back into the black stone like someone pulling a blanket up to their chin. Warm. Home. It stays."
-],
-[
-"nar",
-"Down on the deck of the grey ship, a man in a black coat is turning the big wheel of the Taker with both hands. He looks up. He sees {N} coming down the harbour steps. He doesn't run. He picks up two long knives."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c52b2",
-"name": "Mate Corvo",
-"area": "docks",
-"tier": 29,
-"mission": "duel",
-"boss": "a8_corvo_b",
-"tip": "Mate Corvo, iron weight. He has nothing to lose, and he fights like it. Watch for the knives!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_corvo"
-},
-[
-"nar",
-"Corvo goes down on the wet deck. The chains go limp and slide back into the sea, one by one, like snakes going home. In the wall, Hester Vey slips back into the stone with the others, like someone getting back into a warm bed."
-],
-[
-"nar",
-"At the rail of the grey ship, a line of iron sailors has gathered to watch. Nobody cheers. Nobody helps Corvo up, either. They just look at him, then at {N}, with faces that don't give anything away. Tam is at the end of the line. When {N} looks at him, he looks at the deck."
-],
-[
-"nar",
-"Corvo lies on his back and laughs. It's not a happy laugh. It's the laugh of someone who knew how it would end."
-],
-[
-"a8_corvo",
-"Iron gets nothing. Ever. You know that? Not a boat. Not a wife. Not a name on a door. I just wanted something. Once. Something warm."
-],
-[
-"me",
-"You wanted two hundred people who chose to stay here."
-],
-[
-"a8_corvo",
-"They're dead, boy. They don't want anything."
-],
-[
-"me",
-"They want to hold the wall. They told me."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"I'll take him home. To the Weighing House. They'll be hard on him."
-],
-[
-"me",
-"He's iron. He was trying to get his kids something too, probably."
-],
-[
-"a8_rhee",
-"He doesn't have children. He has nothing. That's what iron MEANS, Mr Vey."
-],
-{
-"choice": [
-{
-"t": "\"Then change what iron means.\"",
-"set": {
-"a8_change": 1
-},
-"note": "You told Rhee to change what iron means. He wrote it down.",
-"steps": [
-[
-"me",
-"Then change what iron means."
-],
-[
-"a8_rhee",
-"That's not a thing an envoy can do."
-],
-[
-"me",
-"We changed what E-minus means. Here. It took two years and a lot of people shouting. Start."
-],
-[
-"nar",
-"Rhee looks at him for a long time. Then he does something nobody has ever seen him do. He takes a little black book out of his coat, and a pencil, and writes it down."
-],
-{
-"add": {
-"rhee_trust": 1
-}
-}
-]
-},
-{
-"t": "\"Leave Corvo here. We'll deal with him.\"",
-"set": {
-"a8_keepcorvo": 1
-},
-"note": "You asked to keep Corvo here. Rhee agreed. The Watch got a new prisoner.",
-"steps": [
-[
-"me",
-"Leave him here. Our wall, our law."
-],
-[
-"a8_rhee",
-"...Fine. You'll find him easier to talk to without a Weighing House behind him. Most people are."
-],
-[
-"nar",
-"Varga's Watch takes Corvo up the harbour steps in irons. He goes quietly. At the top, he looks back at the wall for a long time."
-]
-]
-}
-]
-},
-{
-"bg": "docks"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"That evening, Lio comes ashore with a bruise on his cheek and his coat buttoned wrong. He sits on the bottom harbour step and doesn't say anything for a while."
-],
-{
-"if": "a8_liochose",
-"then": [
-[
-"a8_lio",
-"They found my weight in the Taker. The officers. They know it was me."
-],
-[
-"a8_lio",
-"The Envoy said it was an accident. That I must have dropped it. In front of all of them. He lied for me. Kaspar Rhee. Brass. Lied for tin."
-],
-[
-"me",
-"Why?"
-],
-[
-"a8_lio",
-"I don't know. I don't think he knows. He looked surprised at himself after. Like he'd sneezed."
-]
-],
-"else": [
-[
-"a8_lio",
-"The officers think I helped you. In the hold. They can't prove it. They don't have to. Tin doesn't need proof against it."
-],
-[
-"a8_lio",
-"The Envoy stopped them. He said he needs his interpreter. He said it like he was talking about a pen. I don't care. It worked."
-]
-]
-},
-[
-"a8_lio",
-"The bruise is from the bosun. He's iron. He hit me because I made things worse for iron. He's right. I did. I'd do it again."
-],
-{
-"choice": [
-{
-"t": "\"Come and eat at ours.\"",
-"note": "You brought Lio home for dinner. Mom fed him until he couldn't move.",
-"steps": [
-[
-"me",
-"Come and eat at ours. Mom's making fish pie. She makes too much when she's angry."
-],
-{
-"bg": "room"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"Mom takes one look at the bruise and sits Lio down and puts a cold cloth on it and a plate in front of him and doesn't ask any questions. Lio eats three helpings. He eats like someone who's never been allowed seconds."
-],
-[
-"maren",
-"When you go back, you tell Aran Vey his son ate with you. Tell him the pie was good."
-],
-[
-"a8_lio",
-"It was REALLY good."
-],
-[
-"maren",
-"Then tell him that."
-]
-],
-"add": {
-"lio_trust": 1
-}
-},
-{
-"t": "Ask about the bosun.",
-"note": "You asked Lio about the bosun who hit him. He said the bosun was the bravest man on the ship.",
-"steps": [
-[
-"me",
-"The bosun. Does he hate tin?"
-],
-[
-"a8_lio",
-"No. He's scared. Every time something goes wrong, they cut iron's bread. Not tin's. Not brass's. He's got a daughter on board. Four kids, you saw them. One's his."
-],
-[
-"a8_lio",
-"He's the bravest man on that ship. He holds the whole crew together with his bare hands. He just hit the wrong person tonight. Happens."
-],
-[
-"think",
-"Everybody over there is scared of the weight above them. All the way to the top."
-],
-[
-"think",
-"Who's at the top? Who's scared of nobody?"
-]
-],
-"set": {
-"a8_bosun": 1
-}
-}
-]
-},
-{
-"bg": "wall"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"Late that night, Mom comes up onto the Saltgate in her coat and slippers. She's never been up on the wall at night. Hanne told her where Hester's light sits. Third tower, a hand's width above the old founding stone."
-],
-[
-"nar",
-"She puts her hand on the stone. It's warm there. Warmer than anywhere else on the wall."
-],
-[
-"maren",
-"Somebody tried to take her. Again. Two hundred years later. The same family has to keep fighting the same fight."
-],
-[
-"me",
-"We won."
-],
-[
-"maren",
-"This time. I'm learning that's all you ever get, love. This time."
-],
-[
-"nar",
-"She stays there a long while with her hand on the stone. When she takes it away, there's a faint gold print of her fingers left behind, that fades very slowly, like breath on a window."
-],
-[
-"maren",
-"Goodnight, Hester. Don't let them push you around. We never do."
-],
-{
-"gain": {
-"gold": 1420,
-"xp": 5300
-}
-},
-[
-"log",
-"Rhee came with a choice: talk or take. Their wall has six to eight weeks. He has three kids. His youngest weighs tin."
-],
-[
-"log",
-"Mate Corvo, iron, ran the Taker on his own. The chains bit the wall. Hester Vey nearly got pulled out. Beat Corvo. 'Iron gets nothing. Ever.'"
-]
-]
-},
-{
-"id": "c53",
-"act": 9,
-"title": "The Crossing Law",
-"req": 50,
-"blurb": "Uninvited stays. Invited can ask. The last night ashore, and everyone comes to the laundry door.",
-"steps": [
-{
-"title": "The Crossing Law"
-},
-{
-"bg": "office"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"nar",
-"Calloway's office, which is really a cupboard with a window. Rhee, Lio, Penhallow, Varga, {N}. And Mom, because nobody was going to be brave enough to tell her she couldn't come."
-],
-[
-"a8_rhee",
-"Our law only bends one way. Whoever crosses the water UNINVITED, stays. That's Aran. But someone who crosses INVITED, and asks the Magistra in person, in the Weighing House, can ask for another person back."
-],
-{
-"L": "me",
-"R": "varga"
-},
-[
-"varga",
-"And you're inviting him."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"I'm inviting the boy who beat Thane Ossery. The Magistra will want to see him. Everyone in Calder will. It hasn't happened in eleven years."
-],
-{
-"L": "me",
-"R": "varga"
-},
-[
-"varga",
-"She'll want to Weigh him."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"Yes."
-],
-{
-"L": "me",
-"R": "varga"
-},
-[
-"nar",
-"Varga holds out her bare hand. After a second, Rhee puts his letter of invitation into it. Varga's eyes close. She stands very still. Everyone in the room holds their breath, because Varga reading paper is like watching someone listen at a door."
-],
-[
-"nar",
-"When she opens her eyes, she looks tired."
-],
-[
-"varga",
-"It's honest. He means every word. He wants your father home. He wants his wall to live."
-],
-[
-"varga",
-"But there are two hands in this paper. The one who wrote it, and the one who told him to write it. In Calder. That one is not honest. That one is... patient."
-],
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"a8_rhee",
-"The order came from the Weighing House. From the Magistra's office. I've never met her. Nobody has. She's... very busy."
-],
-{
-"if": "rhee_trust>=2",
-"then": [
-[
-"a8_rhee",
-"...I'll tell you something I shouldn't, Mr Vey. You were honest with me on the wall. I've wondered about that order since I got it. I thought it was nerves."
-]
-]
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"maren",
-"You'll go."
-],
-[
-"me",
-"Yes."
-],
-[
-"maren",
-"I knew that two days ago. I've packed you socks. And the good tin of biscuits. And give him the knife back. His fishing knife. He'll want the knife."
-],
-[
-"nar",
-"She puts it on the table. A small, old knife with a bone handle, worn smooth. {N} has seen it in the kitchen drawer his whole life. He never knew it was Dad's."
-],
-{
-"if": "a8_keepcorvo",
-"then": [
-{
-"bg": "office"
-},
-{
-"L": "me",
-"R": "a8_corvo"
-},
-[
-"nar",
-"Before he goes, {N} visits the Watch cells under the Old Court. Corvo sits on the bench in his cell with his back straight, like he's waiting to be told he can stand up."
-],
-[
-"a8_corvo",
-"Champion. Come to look at the iron in the box?"
-],
-[
-"me",
-"Who told you to run the Taker?"
-],
-[
-"nar",
-"Corvo smiles. It's a tired smile."
-],
-[
-"a8_corvo",
-"Nobody. That's the funny bit. Nobody TOLD me. But there was a letter in the captain's desk. From the Weighing House. It said: 'If the talks fail, take what you can. If the talks succeed, take what you can anyway.' I just read it first."
-],
-[
-"a8_corvo",
-"Your Envoy doesn't know. He's brass. Brass never reads the captain's desk. Iron cleans it."
-],
-[
-"think",
-"Two hands in the paper. Varga was right."
-],
-[
-"me",
-"Why tell me?"
-],
-[
-"a8_corvo",
-"Because you stood in front of the iron boy in the fish market. Word gets round a ship. And because you're going to Calder, and somebody should know what's waiting."
-],
-{
-"set": {
-"a8_corvo_told": 1
-}
-}
-],
-"else": [
-{
-"bg": "docks"
-},
-{
-"L": "me",
-"R": "a8_ossery"
-},
-[
-"nar",
-"Before he goes, {N} walks down to the harbour. Thane Ossery is sitting on a bollard, carving a little wooden weight with a tiny knife."
-],
-[
-"a8_ossery",
-"Corvo's in our brig. He talks in his sleep. Last night he said: 'take what you can anyway.' Over and over. Like a line from a letter."
-],
-[
-"me",
-"What letter?"
-],
-[
-"a8_ossery",
-"I don't know. I'm brass. Brass doesn't read letters in the captain's desk. Iron cleans the desk."
-],
-[
-"a8_ossery",
-"But if I were invited to Calder, champion, I'd keep my eyes open. And my door locked."
-]
-]
-},
-{
-"bg": "room"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "bran"
-},
-[
-"nar",
-"The last night. People keep coming to the laundry door. Nobody arranged it. They just come, one after another, like the tide."
-],
-[
-"bran",
-"My cut is still seventy-thirty, Vey. You owe me for this trip. Time off. Lost earnings. I'll be keeping a list."
-],
-[
-"me",
-"You always keep a list."
-],
-[
-"bran",
-"It's a long list now. Two pages. Come back and pay it, or I'll come over there and collect. I'm not scared of a cliff."
-],
-[
-"nar",
-"He puts a heavy hand on {N}'s shoulder, just for a second, and then pretends he was brushing off a bit of fluff."
-],
-{
-"L": "me",
-"R": "isolde"
-},
-[
-"isolde",
-"Count everything over there. People. Weights. Chains. Guards on every door. When you come back, tell me the numbers. Numbers don't lie as much as Envoys."
-],
-{
-"L": "me",
-"R": "a1_clerk"
-},
-{
-"L": "me",
-"R": "odile"
-},
-[
-"nar",
-"Odile brings a coat. A proper sailor's coat, thick wool, with a hood and deep pockets. She holds it up against {N} like a tailor."
-],
-[
-"odile",
-"Second hand. Don't ask whose. He doesn't need it any more. It's paid for, so don't try. I keep a list too, you know. Different from Bran's. Mine's people I owe. You're on it. You've been on it since you stopped the fire on Coal Street."
-],
-{
-"L": "me",
-"R": "wex"
-},
-[
-"wex",
-"I've brought chestnuts. And this."
-],
-[
-"nar",
-"Wex hands him a small iron box with holes in the lid. Inside, a single coal, glowing. It doesn't burn the box. It doesn't burn anything. It's just warm."
-],
-[
-"wex",
-"Fire that knows where it belongs. It'll stay lit for a month. For the cold nights. Don't talk to it. It gets clingy."
-],
-{
-"L": "me",
-"R": "calloway"
-},
-[
-"calloway",
-"I've written you a letter of introduction. From the city. Official. It took me three days and eleven drafts. I'd like it noted that it says 'with respect' and not 'with love', because I'm a professional."
-],
-[
-"nar",
-"She hands it over. On the back of the envelope, small, in pencil, where the official seal doesn't reach, it says: 'With love. Come back. C.'"
-],
-[
-"nar",
-"{N} reads it twice. Then he puts it in the inside pocket of Odile's coat, against his chest, next to the little bone-handled knife from Mom."
-],
-[
-"nar",
-"Mrs Fenn from the Hall comes with a tin of her own. Inside: twenty sheets of good paper, two pencils, and a list of words in the First Shore language, copied out in her neat clerk's hand from a book nobody's opened in sixty years."
-],
-[
-"a1_clerk",
-"'Please.' 'Thank you.' 'Where is the toilet.' 'I would like to speak to someone in charge.' The four most important things, in any language."
-],
-{
-"L": "me",
-"R": "quill"
-},
-[
-"nar",
-"Proctor Quill comes last, when it's nearly midnight, in his good coat. He doesn't come in. He stands on the step like he's not sure he's allowed."
-],
-[
-"quill",
-"They'll Weigh you over there. On a scale. In front of everyone. I wanted to say something about that. I've been practising on the walk."
-],
-[
-"me",
-"Go on."
-],
-[
-"quill",
-"When I Measured you, I was very sure. I had a brass plate and a book of rules and thirty years of doing it. I was sure, and I was wrong, and I said it out loud in front of everyone, and you carried it for two years."
-],
-[
-"quill",
-"Whoever Weighs you over there will be very sure too. Remember that being sure is not the same as being right. That's all. That's the whole speech. It was longer on the walk."
-],
-[
-"nar",
-"He nods, once, and goes. {N} watches him all the way down Canal Street, a small stiff man in a good coat, walking home alone."
-],
-{
-"L": "me",
-"R": "a2_mosse"
-},
-[
-"nar",
-"Then Mosse lights the lamp on the laundry gate without touching it. Just by looking at it. He grins like a boy. He's sixty-one."
-],
-[
-"a2_mosse",
-"Bring your dad back to look at this. He'll say I'm showing off. He'll be right. I'll do it anyway."
-],
-{
-"L": "me",
-"R": "pia"
-},
-{
-"if": "a6_pia_rules",
-"then": [
-[
-"pia",
-"Rule one. You come home."
-],
-[
-"me",
-"Rule one."
-],
-[
-"pia",
-"Rule two. You bring HIM home."
-],
-[
-"me",
-"...Rule two."
-]
-],
-"else": [
-[
-"pia",
-"If you don't come back, I'm going over there myself. On a barge. Pim already said yes."
-],
-[
-"me",
-"Pim says yes to everything."
-],
-[
-"pia",
-"I know. That's why I asked her."
-]
-]
-},
-[
-"nar",
-"When the house is quiet, {N} packs his bag on the kitchen table. Socks. Biscuits. Dad's knife. There's room for one more thing that matters."
-],
-{
-"choice": [
-{
-"t": "Your old papers. E-minus. Negligible.",
-"note": "You packed your old Measuring papers. So they could see where you started.",
-"steps": [
-[
-"nar",
-"The old papers, soft at the folds. E-minus. Projectile. Negligible. He's carried them to every fight for two years."
-],
-[
-"think",
-"If they Weigh me, they should know what I was first. So should I."
-]
-],
-"set": {
-"a8_pack_papers": 1
-}
-},
-{
-"t": "Pia's drawing of the wall.",
-"note": "You packed Pia's drawing of the wall with everyone on it.",
-"steps": [
-[
-"nar",
-"Pia's drawing of the wall. Crayon. Everyone's on it: Mom, Bran, Teo, the Company, two thousand little gold dots, and a very big {N} in the middle with a lot of lines coming off him."
-],
-[
-"think",
-"So I don't forget what I'm going for."
-]
-],
-"set": {
-"a8_pack_drawing": 1
-}
-},
-{
-"t": "Nothing else. Travel light.",
-"note": "You packed nothing else. Socks, biscuits, Dad's knife. Light.",
-"steps": [
-[
-"nar",
-"He closes the bag. Socks, biscuits, a knife. That's enough. The rest of it he'll carry the other way."
-]
-],
-"set": {
-"a8_pack_light": 1
-}
-}
-]
-},
-{
-"L": "me",
-"R": "marrow"
-},
-[
-"nar",
-"Corin, Hanne, Teo and Marrow are coming. Nobody asked them to. Marrow said someone has to count everyone twice. Teo didn't say anything at all, which is how Teo volunteers."
-],
-{
-"L": "me",
-"R": "marrow"
-},
-[
-"nar",
-"Marrow packs like a soldier. Two shirts. One knife. A flask that isn't tea. A tin of boot polish she says is for emergencies. She won't say what kind."
-],
-[
-"marrow",
-"I've never been across the sea. Forty years on that wall, looking at it. Never once went to see what it was keeping out. Seems rude, when you put it like that."
-],
-[
-"me",
-"You don't have to come."
-],
-[
-"marrow",
-"I know. That's why I'm coming. First thing I've done in forty years nobody sent me a letter about."
-],
-{
-"bg": "docks"
-},
-{
-"music": "tense"
-},
-[
-"nar",
-"At midnight, the harbour bell rings. The Wake is back. And it brought friends. Lots of them. All on chains, all broken loose from the grey ship, all pulling toward the brightest thing on the whole coast.",
-"shake"
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c53b1",
-"name": "Last Night Ashore",
-"area": "docks",
-"tier": 29,
-"mission": "survive",
-"waves": [
-[
-[
-"deepeel",
-16
-],
-[
-"bat",
-14
-]
-],
-[
-[
-"chainbound",
-12
-],
-[
-"deepeel",
-12
-]
-],
-[
-[
-"drake",
-4
-],
-[
-"deepeel",
-14
-]
-]
-],
-"ally": "penhallow",
-"time": 70,
-"tip": "Chained things from the grey ship are swarming the harbour. Survive until dawn with Penhallow!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c53b2",
-"name": "The Tether",
-"area": "docks",
-"tier": 29,
-"mission": "boss",
-"waves": [
-[
-[
-"spider",
-14
-],
-[
-"bat",
-10
-]
-]
-],
-"ally": "penhallow",
-"boss": "a8_tether",
-"tip": "Boss! A chain with a mouth at the end. It came loose and it's still hungry."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "penhallow"
-},
-[
-"nar",
-"Dawn. The harbour is quiet and steaming. Penhallow is sitting on a bollard with his coat off, steaming too, in the cold. He looks old. He hasn't looked old before."
-],
-[
-"penhallow",
-"I'll hold the wall while you're gone. I've held it thirty years. I can hold it a few weeks."
-],
-[
-"me",
-"And if their fleet comes?"
-],
-[
-"penhallow",
-"Then I'll do the maths. I'm good at maths. You know that better than anyone."
-],
-[
-"nar",
-"He holds out his hand. {N} shakes it. It's the first time, in all these years. Penhallow's hand is like a warm stone that's been in the sun all day."
-],
-[
-"penhallow",
-"Bring him home, Vey. Bring them all home. Then come back and argue with me. I'll miss that."
-],
-{
-"gain": {
-"gold": 1460,
-"xp": 5400
-}
-},
-[
-"log",
-"The crossing law: uninvited stays, but someone invited can ask the Magistra in person. Rhee invited me. Varga felt two hands in the letter. One is patient, and not honest."
-],
-[
-"log",
-"Everyone came to the laundry door. Bran keeps a list. Mrs Fenn gave me 'please' in their language. Mom gave me Dad's knife. Penhallow shook my hand."
-]
-]
-},
-{
-"id": "c54",
-"act": 9,
-"title": "Leaving",
-"req": 50,
-"blurb": "Three days to the First Shore. On the second night, the sea goes flat.",
-"steps": [
-{
-"title": "Leaving"
-},
-{
-"bg": "docks"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "maren"
-},
-[
-"nar",
-"They sail at eight. Mom doesn't wave. She stands on the very end of the dock with her arms folded, until the ship is too small to see. Pia waves enough for both of them. Pia waves until her arm hurts and then switches arms."
-],
-[
-"nar",
-"Then the Saltgate gets small. Then the whole city. Then the drowned roofs of Saltmere slide past under the ship, close enough to touch, and then the water goes deep and dark and there's nothing but sea."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"Three days, with a good wind. Two with a mad one."
-],
-[
-"me",
-"What's Calder like?"
-],
-[
-"a8_lio",
-"Tall. Everything is on the cliffs, because the sea there is angry all the time. The rich live at the top, in the sun. The iron live at the bottom, near the water and the chains. Nine hundred steps between."
-],
-[
-"a8_lio",
-"And when you step off the ship, they'll Weigh you. Right there on the dock. In front of everyone. Don't let them see how heavy you are."
-],
-[
-"think",
-"Keep it small. Hide what you've got. I did that for two years. I'm very good at it."
-],
-[
-"think",
-"I just never wanted to have to do it again."
-],
-{
-"bg": "ironship"
-},
-{
-"L": "me",
-"R": "a8_ossery"
-},
-[
-"nar",
-"The first day at sea, {N} learns how the ship works. Iron sailors do everything: the ropes, the sails, the bilge, the cooking. Tin sailors check their work. Brass officers check the tin. Nobody checks the brass."
-],
-[
-"nar",
-"Thane Ossery is aboard, going home. He sits on a coil of rope at the back of the ship and whittles little wooden weights with a tiny knife, very carefully, and gives them to the iron sailors' children. There are four children aboard. Nobody else on the ship talks to them."
-],
-[
-"a8_ossery",
-"They're not real weights. They're toys. Children should have toys that don't mean anything."
-],
-{
-"choice": [
-{
-"t": "Help the iron sailors with the ropes.",
-"note": "You worked the ropes with the iron sailors all afternoon. They started calling you 'Saltgate'.",
-"steps": [
-[
-"nar",
-"{N} goes to the ropes and starts hauling with the iron sailors. They stare at him. An invited guest, the boy who beat Ossery, hauling rope like iron."
-],
-[
-"nar",
-"Nobody tells him to stop. By the end of the afternoon, his hands are raw, and they've started calling him 'Saltgate,' and one old woman with a missing finger has shown him the trick for the knot that doesn't slip."
-],
-[
-"think",
-"Dad knows this knot. I'd bet anything."
-]
-],
-"add": {
-"iron_trust": 1
-}
-},
-{
-"t": "Ask Lio to teach you the First Shore words.",
-"note": "Lio taught you the First Shore words. Pia's 'please' was wrong. Mrs Fenn's was perfect.",
-"steps": [
-[
-"nar",
-"{N} sits with Lio in the shade of the main sail with Mrs Fenn's list. Lio reads it and laughs so hard he has to lie down."
-],
-[
-"a8_lio",
-"This is perfect. This is old Calder. This is how my grandmother talked. 'I would like to speak to someone in charge.' Nobody says it like this anymore. Everybody will love it."
-],
-[
-"me",
-"What do they say now?"
-],
-[
-"a8_lio",
-"Mostly 'yes, sir.' If you're tin. If you're iron, nothing. You just nod."
-]
-],
-"add": {
-"lio_trust": 1
-}
-},
-{
-"t": "Sit with Ossery and the iron kids.",
-"note": "You sat with Ossery and the iron kids. He carved a little weight for you. It says 'Saltgate'.",
-"steps": [
-[
-"nar",
-"{N} sits down on the coil of rope next to Ossery. The four iron kids stare at him for a while, then forget he's famous and go back to their game, which has complicated rules about who's gold this round."
-],
-[
-"nar",
-"Ossery carves in silence. When he's finished, he hands {N} a little wooden weight. Carved on it, in tiny letters: 'SALTGATE.'"
-],
-[
-"a8_ossery",
-"It doesn't mean anything. That's the point."
-]
-],
-"set": {
-"a8_ossery_weight": 1
-}
-}
-]
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_rhee"
-},
-[
-"nar",
-"In the afternoon, {N} sits with the iron sailors on the lower deck, because nobody tells him he can't. They're mending ropes. Their hands move so fast he can't follow them. Tam is there, the boy from the fish market and the hold. He doesn't say anything about the hold. Neither does {N}."
-],
-[
-"nar",
-"Tam shows him the iron knot. It's a knot that gets tighter the harder you pull it, and comes loose with one flick if you know where to touch it. {N} gets it wrong eleven times. On the twelfth, the whole lower deck claps, slowly, the way you clap for a toddler who's walked."
-],
-[
-"crowd",
-"Iron knot. Holds anything. Holds a ship to a cliff in a storm. Brass don't know it. Brass never needed to."
-],
-[
-"nar",
-"Then an old iron woman starts singing while she works. A long, low song with no words. The others join in, one by one, until the whole lower deck is humming."
-],
-[
-"crowd",
-"Ninth Chain song. Your dad's song. He sings it so badly we had to learn it right, just to drown him out."
-],
-[
-"think",
-"Dad's song. I'm hearing Dad's song."
-],
-[
-"nar",
-"That evening, Rhee invites {N} to eat in the officers' cabin. White cloth. Silver forks. Four kinds of bread. Through the floor, very faintly, {N} can hear the iron sailors in the hold below, eating whatever iron eats, singing something low and slow."
-],
-[
-"a8_rhee",
-"You're wondering why they eat down there and we eat up here."
-],
-[
-"me",
-"No. I know why. I'm wondering if you've ever eaten down there."
-],
-[
-"nar",
-"Rhee puts down his silver fork. Very carefully. Like it might break."
-],
-[
-"a8_rhee",
-"...Once. When I was a boy. My father was brass too, and he took me down into a hold to show me where iron lives. So I would always be grateful to be brass."
-],
-[
-"a8_rhee",
-"There was a woman singing. Like that. The same song, I think. I cried, and my father was ashamed of me, and I never went down again."
-],
-{
-"if": "rhee_trust>=2",
-"then": [
-[
-"a8_rhee",
-"I haven't told anyone that. I don't know why I told you. You keep making me do that."
-],
-{
-"add": {
-"rhee_trust": 1
-}
-}
-],
-"else": [
-[
-"a8_rhee",
-"That's enough about that. The bread is good. Eat."
-]
-]
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "marrow"
-},
-[
-"nar",
-"The second night out, the sea goes flat. Too flat. No wind. No waves. Like a pond, like glass. The sails hang down like washing on a still day. The iron sailors stop talking. One of them prays, very quietly, in a language {N} doesn't know."
-],
-[
-"marrow",
-"I've been on a lot of boats. When sailors go quiet, something's coming."
-],
-[
-"nar",
-"Then the water lights up under the ship. Not one light. A whole field of them. Deep, deep down. Huge and slow, drifting, like the night sky turned upside down.",
-"flash"
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"Oh no. We're over the Deep. We are NOT supposed to be over the Deep. Corvo's chains. They must have dragged us off course before you stopped them."
-],
-[
-"me",
-"What's the Deep?"
-],
-[
-"a8_lio",
-"Where the light comes from. All of it. Every knack. Every lamp. It all comes up from down there. In the end."
-],
-[
-"nar",
-"Something rises off the field of light toward the ship. Small, compared to what's below. Still bigger than the ship. And it's heading for the brightest thing aboard."
-],
-[
-"nar",
-"Lio. The iron sailors' children ran to him when the water lit up, because he's the only one who ever talks to them. He's standing in the middle of the deck with four kids holding onto his coat."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c54b1",
-"name": "Flat Water",
-"area": "ironship",
-"tier": 30,
-"mission": "protect",
-"waves": [
-[
-[
-"deepeel",
-16
-],
-[
-"lampless",
-10
-]
-],
-[
-[
-"lampless",
-14
-],
-[
-"deepeel",
-12
-]
-],
-[
-[
-"drake",
-4
-],
-[
-"deepeel",
-14
-]
-]
-],
-"ally": "hanne",
-"protect": "a8_lio",
-"tip": "Things from the Deep are climbing aboard. Protect Lio and the iron kids holding onto his coat!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c54b2",
-"name": "The Deepling",
-"area": "ironship",
-"tier": 30,
-"mission": "boss",
-"waves": [
-[
-[
-"lampless",
-10
-],
-[
-"deepeel",
-8
-]
-]
-],
-"ally": "corin",
-"boss": "a8_deepling",
-"tip": "Boss! A small piece of something very big. It's not angry. It's curious. It hurts anyway."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"The Deepling breaks apart. But it doesn't die like the others. It sinks, slowly, back down toward the field of light. And all the way down, it's looking at {N}."
-],
-[
-"nar",
-"Not angry. Something else. Like it recognised him."
-],
-[
-"think",
-"It knew me. How does it know me?"
-],
-[
-"nar",
-"For one second, {N} feels the light below. All of it at once. Enormous and very, very old and hurting, like a tooth that's been aching for a hundred years.",
-"flash"
-],
-[
-"nar",
-"Then the wind comes back. The sails fill with a crack like a gunshot. The ship moves on, and the field of light slides away behind them into the dark."
-],
-[
-"nar",
-"The smallest iron kid, a girl of about five, is still holding on to Lio's coat. She looks up at {N}."
-],
-[
-"a8_lio",
-"She wants to know what you weigh. They always want to know."
-],
-[
-"me",
-"Tell her I don't know."
-],
-[
-"a8_lio",
-"...She says that's not allowed."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-{
-"L": "me",
-"R": "a8_ossery"
-},
-[
-"nar",
-"Ossery comes up from below and sits down on the deck next to {N}, which makes the boards creak. He's holding the little iron girl's toy weight. She's asleep in a pile of sailcloth, and she's dropped it."
-],
-[
-"a8_ossery",
-"She'll be Weighed next year. Six. I hope she's iron. Isn't that a strange thing to hope? Iron's hard. But iron is together. Brass is alone. Gold is very, very alone."
-],
-[
-"nar",
-"He puts the toy weight back in the little girl's hand, very gently, without waking her."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"Later, when the deck is quiet, Hanne finds {N} at the rail. She has her notebook open to a clean page. At the top, in her small square writing, it says 'Sea.' Under it, she's drawn the field of light, as well as she can, with a pencil."
-],
-[
-"hanne",
-"The cracks under our city. The ones I've logged for nine years. They all run the same way. I always thought it was the canal. It's not. They run this way. Toward here."
-],
-[
-"me",
-"Toward the Deep."
-],
-[
-"hanne",
-"Everything runs toward the Deep. The lights in the wells. The Saltmere dead. Your knack, probably. It all came from down there, a long time ago, and it all wants to go back."
-],
-[
-"me",
-"Then why did that thing look at me like it knew me?"
-],
-[
-"nar",
-"Hanne chews her pencil for a long time."
-],
-[
-"hanne",
-"Maybe because you're the only light it ever saw that came back up again. After the Measuring took it. Everybody else's went down and stayed down. Yours came back."
-],
-[
-"hanne",
-"I'm guessing. I hate guessing. Write it down as a guess."
-],
-[
-"think",
-"I don't write things down, Hanne. You do."
-],
-[
-"nar",
-"But he remembers it. He remembers all of it."
-],
-{
-"bg": "calder"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"On the third morning, the First Shore comes up out of the fog."
-],
-[
-"nar",
-"Cliffs. Black, and so tall the tops are in the clouds. A city carved into them, row on row, like shelves in a pantry. White steps zigzag up the cliff face, nine hundred of them, from the harbour to the gold houses at the top that catch the sun."
-],
-[
-"nar",
-"And down the cliffs, into the sea, there are chains. Thousands of them. Every one of them glowing, very faintly. Every one of them pulling something up from below."
-],
-[
-"corin",
-"Vey. Those chains go down to the Deep. All of them."
-],
-[
-"me",
-"They're not pulling up fish."
-],
-[
-"corin",
-"No. They're milking it."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"a8_lio",
-"Weighing's on the dock. Right when we land. Keep your hands at your sides. Don't look at the gold robes. Don't make jokes. They don't have jokes in the Weighing House."
-],
-[
-"me",
-"None?"
-],
-[
-"a8_lio",
-"One. It's about a tin man and a bucket. Nobody laughs at it. It's been the same joke for three hundred years."
-],
-[
-"nar",
-"{N} looks up at the cliffs, at the thousands of chains running down into the sea, at the city carved into rock and wrapped in fog. Somewhere up there, on the Ninth Chain, a man is singing badly to the iron."
-],
-[
-"think",
-"I'm here, Dad. I'm on the dock. Hold on to my ears."
-],
-{
-"gain": {
-"gold": 1500,
-"xp": 5500
-}
-},
-[
-"log",
-"Sailed. Mom didn't wave. Learned the iron sailors' knot, or Lio's words, or got a wooden weight from Ossery. Over the Deep: a field of light under the sea, old and hurting."
-],
-[
-"log",
-"A Deepling came up. It looked at me like it knew me. Calder: a city carved into black cliffs, nine hundred steps. Thousands of glowing chains go down into the sea."
-]
-]
-}
-],
-"jobs": [
-{
-"id": "j_a8_wake",
-"tip": "Broken chains keep washing up with hungry things on them. Clear the harbour.",
-"name": "Loose Chains",
-"giver": "a3_pim",
-"req": 50,
-"area": "docks",
-"tier": 27,
-"mission": "clear",
-"time": 0,
-"waves": [
-[
-[
-"bat",
-18
-],
-[
-"spider",
-12
-]
-],
-[
-[
-"wraith",
-16
-],
-[
-"drake",
-3
-]
-],
-[
-[
-"knight",
-8
-],
-[
-"mage",
-6
-]
-]
-],
-"boss": null,
-"reward": {
-"gold": 860,
-"xp": 2600
-},
-"intro": [
-[
-"a3_pim",
-"Chains on my beach. With teeth on the end. I'd like my beach back. It's not technically my beach. I'd still like it."
-]
-]
-},
-{
-"id": "j_a8_ossery",
-"tip": "Thane Ossery wants a rematch. For fun. He means it.",
-"name": "Counterweight Rematch",
-"giver": "a8_lio",
-"req": 50,
-"area": "arena",
-"tier": 28,
-"mission": "duel",
-"time": 0,
-"waves": [],
-"boss": "a8_ossery_b",
-"reward": {
-"gold": 900,
-"xp": 2700
-},
-"intro": [
-[
-"a8_lio",
-"Ossery wants another go. He says he hasn't had that much fun since he was nine. He also says sorry in advance."
-]
-]
-}
-],
-"pits": []
+"id":"a8",
+"cast":{
+"a8_rhee":{"name":"Envoy Kaspar Rhee","title":"The First Shore · Weighed: Brass","look":{"hair":"#1a1410","hairStyle":"short","skin":"#7a5038","top":"#2a3040","top2":"#b89a50","pants":"#1a1e28","eye":"#3a2a1a"}},
+"a8_lio":{"name":"Lio","title":"Interpreter · Wears brass","look":{"hair":"#1e1a18","hairStyle":"short","skin":"#e0b490","top":"#3a4a3a","top2":"#8a9a70","pants":"#2a2a24","eye":"#4a3a2a"}},
+"a8_ossery":{"name":"Thane Ossery","title":"The Counterweight","look":{"hair":"#c8c0b0","hairStyle":"bald","skin":"#c8946a","top":"#3a3a40","top2":"#b8a060","pants":"#202024","eye":"#5a4a3a","beard":true,"weapon":"club","weaponCol":"#d8c080"}},
+"a8_corvo":{"name":"Mate Corvo","title":"First mate · Weighed: Iron","look":{"hair":"#3a2a20","hairStyle":"short","skin":"#d0a07a","top":"#2a2a2a","top2":"#6a6a6a","pants":"#1a1a1a","eye":"#5a4a3a","weapon":"daggers","weaponCol":"#c0c8d0"}}
+},
+"bosses":{
+"a8_wake":{"lives":true,"name":"The Wake","title":"Something on a chain, following the ship","draw":"drake","hp":24600,"dmg":100,"spd":130,"r":44,"s":3,"col":"#2a4a5a","bul":"#9fe0ff","pat":["lunge","rain","summon:bat","beam","lunge","spiral"]},
+"a8_ossery_b":{"lives":true,"name":"Thane Ossery","title":"The Counterweight · Never lost a Weighing","draw":"person","hp":25200,"dmg":102,"spd":120,"r":22,"s":1.35,"col":"#3a3a40","bul":"#ffe0a0","pat":["slam","chase","ring","slam","lunge","beam"],"cast":"a8_ossery"},
+"a8_ballast":{"name":"The Ballast","title":"Iron, brass, and something alive inside","draw":"golem","hp":25800,"dmg":104,"spd":55,"r":46,"s":3.1,"col":"#5a5048","bul":"#ffd080","pat":["slam","summon:spider","ring","beam","slam","rain"]},
+"a8_corvo_b":{"name":"Mate Corvo","title":"Weighed: Iron · Nothing to lose","draw":"person","hp":26400,"dmg":106,"spd":160,"r":20,"s":1.2,"col":"#2a2a2a","bul":"#c0e0ff","pat":["teleport","fan","lunge","spiral","teleport","ring"],"cast":"a8_corvo"},
+"a8_tether":{"name":"The Tether","title":"A chain with a mouth at the end","draw":"spider","hp":27000,"dmg":108,"spd":135,"r":42,"s":2.9,"col":"#4a4a58","bul":"#d0d8ff","pat":["lunge","summon:spider","fan","ring","lunge","rain"]},
+"a8_deepling":{"lives":true,"name":"The Deepling","title":"A small piece of something very big","draw":"wraith","hp":27800,"dmg":110,"spd":120,"r":44,"s":3,"col":"#2a6a80","bul":"#bff6ff","pat":["spiral","beam","summon:wraith","teleport","ring","rain","spiral"]}
+},
+"chapters":[
+{"id":"c49","act":9,"title":"Sails","req":50,"blurb":"Grey sails on the morning sea, and something big on a chain behind them.",
+"steps":[
+{"title":"Sails"},
+{"bg":"wall"},
+{"music":"story"},
+{"L":"me","R":"marrow"},
+["nar","Four days after Saltmere. The Saltgate is warm again. At night the black stones hum, very low, like a full kettle that has decided not to boil."],
+["nar","{N} has the dawn watch with Sgt Marrow. She leans on her spear. He leans on the wall. Old Mosse goes along the parapet lighting the lamps with matches, one match each, because he can't do it any other way now."],
+["marrow","You keep looking at the sea."],
+["me","The far lights went dark after the message. Four nights. Nothing."],
+["marrow","\"We are coming to talk.\" People who say that usually bring a lot of talk. And a lot of people."],
+["me","And my name."],
+["marrow","That too."],
+["nar","Then the fog thins, and there's a ship in it. Three masts. Grey sails, patched with more grey. On the big sail someone has painted a shape in brass. A weight. The kind a market uses to weigh flour."],
+["nar","Behind the ship, the water is wrong. Something long swims under it, longer than four fishing boats, glowing blue-white. A chain as thick as a man runs from its neck to the ship's stern."],
+["think","They're not towing it. They're holding it back."],
+["nar","The glowing thing raises a head as big as a cart. It turns toward the Saltgate, warm and humming with two thousand dead who chose to stay, and it leans on the chain."],
+["nar","The chain snaps tight. The ship tips. Somewhere on its deck a winch screams."],
+["marrow","It's coming for the wall. For them."],
+["think","The wall. The fishing boats coming in. Or out there, before it gets to either."],
+{"choice":[{"t":"\"Hold the wall. Nothing touches the Saltmere dead.\"","set":{"c49_wall":1},"note":"You kept the beast off the wall. The dead stayed where they chose to be.","steps":[["me","Up here. All of us. They chose this wall. Nobody's taking a bite of it."],["marrow","Lovely. We're the bit between the dog and the dinner."],["nar","Small glowing things drop off the beast's back as it comes, and they climb. Straight up the stones, toward the warm."],{"music":"battle"},{"battle":{"id":"c49b1a","name":"Warm Stones","area":"wall","tier":27,"mission":"hold","waves":[[["bat",20],["spider",14]],[["drake",4],["bat",16]],[["spider",16],["wraith",12]]],"ally":"marrow","time":60,"tip":"The beast's young are climbing to the warm stones. Keep the top of the Saltgate clear."}}]},{"t":"\"The boats first. The wall can take a bite.\"","set":{"c49_boats":1},"note":"You saved the fishing boats first. The wall took the beast's teeth for a while.","steps":[["me","The boats. Forty of them, lanterns lit, coming in blind. The wall's had worse."],["nar","Mosse is already out there in his rowing boat, lighting the harbour buoys with matches so the fleet can see the channel. He's slow. The beast's young are faster."],{"music":"battle"},{"battle":{"id":"c49b1b","name":"Lanterns In","area":"docks","tier":27,"mission":"protect","waves":[[["bat",18],["spider",14]],[["drake",4],["spider",14]],[["bat",18],["wraith",10]]],"ally":"marrow","protect":"a2_mosse","tip":"Keep old Mosse alive in his boat while he lights the channel for the fishing fleet."}}]},{"t":"\"We go out. Meet it on the water.\"","set":{"c49_water":1},"note":"You took a boat out to the harbour mouth and met the beast before it reached anything.","steps":[["me","It doesn't reach the harbour. We go to it."],["marrow","In what?"],["nar","In the Company's patrol boat, which leaks, with Marrow rowing and complaining in time with the oars."],{"music":"battle"},{"battle":{"id":"c49b1c","name":"Harbour Mouth","area":"docks","tier":27,"mission":"clear","waves":[[["bat",20],["spider",12]],[["drake",4],["bat",14]],[["wraith",14],["spider",12]]],"ally":"marrow","tip":"The beast's young are pouring onto the harbour chain. Clear them before the beast gets in."}}]}]},
+{"music":"tense"},
+["nar","The beast reaches the harbour. Up close, {N} sees its neck. The iron collar is old. The skin has grown round it and over it, like a tree eating a fence."],
+["nar","On the ship's stern, a lean man in a grey jacket works the chain winch, two knives at his belt, shouting at the iron sailors to haul. They haul. The beast screams and comes on anyway."],
+{"music":"boss"},
+{"battle":{"id":"c49b2","name":"The Wake","area":"docks","tier":27,"mission":"boss","waves":[[["bat",14],["spider",8]]],"ally":"marrow","boss":"a8_wake","tip":"Wear the chained beast down. It wants the wall's light. Don't let it get a mouthful."}},
+{"music":"story"},
+["nar","The Wake sags in the shallows, tangled in its own chain, bleeding light into the water like ink. It isn't fighting anymore. It's just pulling, weakly, toward the wall. Like a dog that has forgotten how to do anything else."],
+["nar","On the ship, the lean man is yelling to winch it in. Chain clanks. The collar bites deeper. The beast makes a sound {N} will remember for a while."],
+["think","It's not a monster. It's a slave with a big mouth."],
+["nar","{N} wades in to his waist. The collar has a hinge pin, rusty, as thick as his thumb. He puts a lance through it. Then another. On the third the pin cracks."],
+["nar","The collar falls open. The chain goes slack. For one second the Wake doesn't understand. Then it turns, slow and enormous, and slides down into the dark water, out past the harbour mouth, down and down, until it's a blue light, then nothing."],
+["nar","On the stern, the lean man stops shouting. He looks at {N} across the water for a long time. Then he spits over the rail."],
+["marrow","You've made a friend."],
+["me","Which one?"],
+["marrow","Neither, probably."],
+{"bg":"docks"},
+{"L":"me","R":"a8_rhee"},
+["nar","A little boat rows in from the grey ship. Two passengers climb out onto the harbour steps."],
+["nar","First, a tall man in grey with brass buttons, hair going silver at the sides. He stands like a ruler on a desk. On a chain at his throat hangs a brass weight, egg-sized, polished every day by somebody."],
+["nar","Behind him, a young man, thin as a broom handle, coat too big, holding a notebook like a shield. His weight is brass too, but smaller."],
+["a8_rhee","Envoy Rhee. Of Calder, on the First Shore. You have just cost me my compass."],
+{"R":"a8_lio"},
+["a8_lio","Envoy Rhee. Of Calder, on the First Shore. You have just cost him his compass."],
+["me","...He said that. I heard him say that."],
+["a8_lio","Yes. Calder law. An envoy on foreign ground speaks through an interpreter. He speaks your language better than you do. I say it again anyway. I'm Lio. I'm the law's echo."],
+{"R":"a8_rhee"},
+["a8_rhee","That beast cost Calder eleven years to catch. It finds the brightest light on any sea. We followed it here."],
+["me","It was starving. You were dragging it by its neck."],
+["a8_rhee","Yes. That is what a chain is for. Now. I came to find a family. Vey."],
+["nar","The whole dock goes quiet and stares at {N}. Marrow stares hardest. He can feel it on his ear."],
+["me","You found one. The lights out there. Who was sending my name?"],
+["a8_rhee","Those lights are Calder's Long Mark. A line of beacon towers on a reef, a day and a half out. It is the edge of our water."],
+["a8_rhee","Every spring a boat takes an iron crew out to fix the beacons. One man on that crew has flashed three letters at your wall for fourteen springs. The overseers thought he was testing the shutters."],
+["think","Fourteen springs."],
+["a8_rhee","The second message was mine. I had him teach me your code. He didn't want to."],
+["me","Is he alive?"],
+["a8_rhee","Aran Vey is alive. He was Weighed iron. He works the cliff chains above Calder harbour. He is well. He is not free."],
+["me","Weighed."],
+["a8_rhee","In Calder, every child stands on the great scale once, at six. Gold, brass, tin, iron. Gold rules. Brass manages. Tin works. Iron works harder, and does not vote, or own a boat, or leave."],
+["a8_rhee","Your father came over the sea in a small boat, uninvited, and was Weighed on the dock like any stranger. Iron. That was fourteen years ago."],
+["think","E-minus. Negligible. Same stamp. Heavier metal."],
+["me","What do you want?"],
+["a8_rhee","Tomorrow. Your Old Court, in front of whoever signs things here. Not on a dock."],
+["nar","He goes up the harbour steps without waiting to be shown the way. He walks like a man who has never once been told no and has a plan for the day it happens."],
+{"if":"c49_wall","then":[["nar","At the top he stops and looks back at the Saltgate, at the warm stones {N} wouldn't let the beast touch. He looks at them for a long time, like a buyer."]],"else":[["nar","At the top he stops and looks back at the Saltgate, at the bite marks the beast left in the warm stones. He looks at them for a long time, like a buyer."]]},
+{"L":"me","R":"a8_lio"},
+["a8_lio","He liked you."],
+["me","That was liking?"],
+["a8_lio","He talked to you for a whole minute. He talks to me for about nine words a day. Four are \"Lio.\""],
+["nar","By afternoon the grey ship lets its iron sailors ashore to buy bread. Thirty of them, sleeveless grey jackets, a dark lump of metal on a string at each throat. Single file. Exact coins. Eyes on the cobbles."],
+["nar","The lean man with the knives walks beside them, counting heads. When he passes {N} he slows down."],
+{"R":"a8_corvo"},
+["a8_corvo","That beast was mine to keep. Eleven years. Now I go home with an empty chain. Iron that comes home empty eats last, boy."],
+["nar","He doesn't wait for an answer. Lio watches him go."],
+{"R":"a8_lio"},
+["a8_lio","Mate Corvo. First mate. Iron too. Don't stand near the edge of anything when he's behind you."],
+{"R":null},
+["nar","At the back of the line, an old iron sailor with a burn on one cheek stops in front of {N}. She looks at his face like she's checking it against something."],
+["crowd","Vey. The singer's boy?"],
+["me","...Singer?"],
+["crowd","Your dad sings at the chains. Badly. Every spring he cuts two marks on the post at the bottom of the cliff stairs. One for a boy. One for the baby that wasn't born yet when he left. He doesn't know if it's a boy or a girl. He guesses girl."],
+["nar","Corvo barks from the front. The old sailor ducks her head and goes."],
+{"bg":"room"},
+{"L":"me","R":"maren"},
+{"music":"story"},
+["nar","Evening. Mom is at the table mending. Pia is pretending to do sums. Nobody in the Row has told them yet, because everybody in the Row assumes somebody else did."],
+["think","If I tell her now, she hopes all night. And I don't even know the price yet."],
+{"choice":[{"t":"Tell Mom tonight. All of it.","set":{"c49_mom":1},"note":"You told Mom and Pia tonight. Mom will be in the Old Court tomorrow.","steps":[["me","Mom. Put the needle down a second."],["nar","He tells her. The ship, the beacons, the three letters every spring. Calder. Iron. Alive."],["nar","Mom sets the needle on the table like it might bite. She stands, opens the junk drawer by the stove, and takes out a small tin box from under the string and candle ends. {N} has seen that box his whole life. Nobody opens it. She holds it in both hands and doesn't open it now either."],["maren","For fourteen years I told people the sea took him. That was simple. You can grieve the sea."],["maren","Alive and not coming home is harder. You have to be angry at somebody."],["me","Be angry at Calder."],["maren","I'll be angry at whoever's nearest. Tonight that's the stove."],{"R":"pia"},["pia","The marks on the post. Did he guess?"],["me","Girl."],["pia","...He guessed right."],["nar","Pia goes back to her sums. She gets every one wrong, and doesn't notice, and doesn't care."],{"R":"maren"},["maren","Tomorrow. This Court. I'm coming."],["me","It'll be politics."],["maren","Then I'll bring mending."]]},{"t":"Wait. Find out the price first.","note":"You kept it to yourself until you know what Calder wants. Mom doesn't know yet.","steps":[["nar","{N} says nothing. He eats. He says the ship was traders. Pia believes him. Mom looks at him once, the long way, and goes back to her mending."],["think","Tomorrow. When I know what it costs. Then I tell her."],["nar","He lies awake until the wall's hum stops sounding like a kettle and starts sounding like someone humming his name."]]}]},
+{"gain":{"gold":1300,"xp":5000}},
+["log","A grey ship from Calder, on the First Shore. Envoy Rhee and Lio, who repeats him."],
+["log","Dad is alive. Weighed iron. Works the cliff chains. Flashed V-E-Y every spring for fourteen years."],
+["log","I let their beast go. Their first mate, Corvo, says it was his."]
+]},
+{"id":"c50","act":9,"title":"Weights","req":50,"blurb":"Calder names its price in the Old Court, and the Old Court has to answer.",
+"steps":[
+{"title":"Weights"},
+{"bg":"court"},
+{"music":"story"},
+{"L":"me","R":"calloway"},
+["nar","The Old Court smells of damp coats and lamp oil. Calloway has laid out the nice pens with the brass caps. Varga sits at the far end, palms flat on the wood, reading the table's memory of every argument it ever held."],
+{"if":"c49_mom","then":[["nar","Mom is in the public seats with a basket of mending on her knee. She hasn't sewn a stitch. She is holding the needle like a knife."]],"else":[["nar","The public seats are full of the Row. Mom isn't there. Mom doesn't know yet. {N} keeps checking the door anyway."]]},
+{"L":"me","R":"a8_rhee"},
+["a8_rhee","Calder wants light. Your wall is full of it. Two thousand dead, from your drowned town, if the fishermen are right."],
+{"R":"a8_lio"},
+["a8_lio","Calder wants light. Your wall is full of it. Two thousand... yes. He said that."],
+{"R":"a8_rhee"},
+["a8_rhee","Two hundred of them. A tenth. Drawn out of the stone and carried home. We have the means to do it gently. In return, Aran Vey sails here on my ship, free, and stays."],
+{"if":"c49_wall","then":[["a8_rhee","Yesterday you guarded those stones like a dog guards a bed. So you know what they are worth. That is good. It makes the price honest."]]},
+{"if":"c49_boats","then":[["a8_rhee","Yesterday you let the stones take the bite and saved the boats. So you already know. The dead are light. The living are people."]]},
+{"if":"c49_water","then":[["a8_rhee","Yesterday you met my beast at sea before it reached anything you own. You like to settle things before they reach the house. Let's settle this."]]},
+["nar","Calloway opens her mouth. {N} gets there first."],
+["me","No."],
+["a8_rhee","You haven't heard the rest."],
+["me","I was in Saltmere when they chose. I heard two thousand names read out in the mud. They went into the wall on purpose. Nobody gave them to us. Nobody gets to sell them."],
+["a8_rhee","Then you refuse your father."],
+["me","I refuse your price. That's a different thing."],
+["nar","Rhee looks at him the way Mrs Fenn looks at a form filled in with the wrong pen. Interested. Disappointed. Mostly interested."],
+["a8_rhee","In Calder, a refused offer doesn't end a talk. It goes to champions. Ours and yours. If ours wins, the offer was accepted after all."],
+{"R":"calloway"},
+["calloway","We don't do that here, Envoy. We have a vote."],
+{"R":"a8_rhee"},
+["a8_rhee","Then I sail at dawn, and Aran Vey stays on his chain, and your city can vote about it."],
+["nar","The Court goes very quiet. Varga's fingers lift off the table."],
+["think","He'd do it. He'd sail. He wants this more than he's showing, but he'd still sail."],
+["me","Fine. Champions. But not for the dead. I'm not betting them either."],
+["a8_rhee","Then what does your side put down?"],
+["me","Me. If your champion wins, I come to Calder and get Weighed on your big scale, in front of everyone, and I stay. If I win, the dead are off your list. In writing. Forever. And you stay and talk anyway."],
+{"if":"c49_mom","then":[["nar","Up in the seats, Mom's needle goes straight through her own thumb. She doesn't make a sound. She just looks at him."]]},
+{"R":"calloway"},
+["calloway","I'm writing this down, Mr Vey, so that later someone can tell me it was a good idea."],
+{"R":"a8_rhee"},
+["a8_rhee","Noon tomorrow. Our champion is Thane Ossery. Gold. He has never lost a Weighing."],
+["me","Has he been allowed to?"],
+["nar","Lio makes a small noise behind his notebook, like a cough that was a laugh until it saw Rhee's face."],
+{"bg":"market"},
+{"music":"tense"},
+{"L":"me","R":"wex"},
+["nar","The fish market, on the way home. There's a crowd in a ring. In the middle, three Calder marines in brass collars have set up a scale. A real one, two pans and a brass arm, bolted to a fish stall."],
+["nar","They're making people stand on it. The fishwife. A porter. Two kids. After each one, a marine chalks a word on their back. TIN. TIN. IRON. He thinks it's funny."],
+["wex","They chalked me IRON. I'm a D. I've got papers. With a stamp."],
+["me","Did you stand on it?"],
+["wex","They lifted me on. I'm not heavy. That's not my fault, that's bread prices."],
+["nar","The marine with the chalk sees {N} and grins."],
+["crowd","The champion! Step up. You should know what you weigh before noon."],
+["me","No."],
+["crowd","Everybody steps up. It's only a scale."],
+["think","It's never only a scale. Somebody always keeps the reading."],
+["me","Nobody weighs me. Not with a plate, not with a pan, not with a fish hook. Take it down. And wipe the kids' backs."],
+["nar","The marines laugh. Then they look at his face and stop laughing, and the one with the chalk draws a short sword instead."],
+{"music":"battle"},
+{"battle":{"id":"c50b0","name":"Fish Market Scale","area":"market","tier":28,"mission":"clear","waves":[[["goldguard",12],["archer",8]],[["goldguard",14],["knight",6]]],"ally":"wex","tip":"Calder marines are weighing the market for fun. Clear them out before somebody gets hurt."}},
+{"music":"story"},
+["nar","The marines limp back toward the harbour without their swords and without their scale. {N} breaks the brass arm across the edge of the fish stall. It takes two tries. The fishwife claps."],
+["wex","I'm keeping the pans. They're good pans. You could fry in these."],
+["nar","The two kids wipe the chalk off each other's backs with their sleeves, very seriously, like it might come back if they miss a bit."],
+{"bg":"pit"},
+{"L":"me","R":"isolde"},
+["nar","That night Isolde finds him at the old pit. She doesn't make him train. She sits on the rail and eats sunflower seeds and spits the shells at the sand."],
+["isolde","I watched the big man on the dock this morning. Ossery. He's good. He swings like a gate closing."],
+["me","How do I beat him?"],
+["isolde","He's gold. His whole life, how many people do you think actually tried to hit him?"],
+["me","...Not many."],
+["isolde","Not many. So he's never had to learn where the floor is. Show him."],
+{"bg":"arena"},
+{"music":"tense"},
+{"L":"me","R":"a8_ossery"},
+["nar","Noon. The empty arena behind the Old Court is not empty. Wex is selling the fish-market pans as souvenirs. Isolde is in the front row. Calloway is taking notes. Somebody has painted a banner that says SALTGATE and spelled it wrong."],
+["nar","Thane Ossery walks out onto the sand. He is bald and huge and calm, with a gold weight on his chest and a club of black iron capped with gold. He looks at {N} like a man looking at weather he's seen before."],
+["a8_ossery","The Envoy says you asked whether I'm allowed to lose."],
+["me","I did."],
+["a8_ossery","That was rude."],
+["me","Is it wrong?"],
+["a8_ossery","...Begin when you like."],
+{"music":"boss"},
+{"battle":{"id":"c50b1","name":"The Weighing","area":"arena","tier":28,"mission":"duel","boss":"a8_ossery_b","tip":"Thane Ossery swings like a closing gate. Don't stand where the gate is going. Make him find the floor."}},
+{"music":"story"},
+["nar","{N} never stands where the club is going. He stands where it's just been. Ossery swings at the place {N} was, and again, and again, each swing a little too far, until his huge feet are planted under a weight that isn't there anymore."],
+["nar","Then {N} puts three motes into the back of one knee, the same spot, one after another. It ends with Ossery on his back on the sand."],
+["nar","He doesn't move for a moment. He isn't hurt badly. He's looking up at the sky with a strange, careful face, like a man who has just found a step on the stairs that was never there before."],
+["nar","The Calder marines in the stands all look away at once. Lio whispers why: brass is not allowed to see gold on the floor. Not ever. So they don't."],
+["nar","Ossery's club has rolled across the sand. It stops against {N}'s boot."],
+{"L":"me","R":"a8_lio"},
+["a8_lio","By custom the winner keeps the loser's weapon. Then everybody on the ship knows, forever. That's the point of it."],
+{"choice":[{"t":"Give Ossery his club back.","set":{"c50_spare_word":1},"note":"You gave Ossery his club back. In front of everyone. Calder people will remember that.","steps":[["nar","{N} picks up the club. It's heavier than it looks. He walks over and holds it out, handle first."],{"R":"a8_ossery"},["nar","Ossery sits up. He looks at the handle for a long time. Every marine in the stands is still looking away, so nobody sees his face. Only {N}."],["a8_ossery","In Calder there's a word gold says to gold. Only to gold. It means \"I'll owe you this.\""],["nar","He says it. It's short and old and sounds like a door with a good hinge. He takes the club."],["think","I don't know what I just bought. But I bought something."]]},{"t":"Keep it. You won it.","note":"You kept Ossery's club. Everyone on the grey ship saw him walk off empty-handed.","steps":[["nar","{N} picks up the club and keeps it. It's heavier than it looks."],{"R":"a8_ossery"},["nar","Ossery gets up on his own. He bows to {N}, very low, and walks off the sand with empty hands. The marines don't look at him. They'll be not looking at him for the rest of his life."],["think","Maybe that's fair. Maybe it's just the rules. I didn't make them. I did use them."]]}]},
+{"L":"me","R":"a8_rhee"},
+["nar","Rhee comes down to the sand. He takes a pen from Lio and writes in a black book, and shows {N} the line. Two hundred dead, struck. His signature under it, very straight."],
+["a8_rhee","Your dead are off the table. I keep my word. We will talk."],
+["me","Then let's talk about my dad."],
+["a8_rhee","We will. I said we'd talk, Mr Vey. I didn't say I'd agree."],
+["nar","He hands the pen back to Lio and walks away up the tunnel."],
+["think","I won. I didn't win him. I won the right to keep asking."],
+{"if":"c49_mom","then":[{"L":"me","R":"maren"},["nar","Outside, Mom is waiting with a rag tied round her thumb."],["maren","You bet yourself. Out loud. With me sitting right there."],["me","It worked."],["maren","I'll tell you whether it worked when he's in the kitchen."]],"else":[{"L":"me","R":"maren"},["nar","Outside, Mom is waiting. She's still in her laundry apron. She has clearly run."],["maren","Odile told me. Odile. At the mangle. While I was folding Mrs Pike's sheets."],["me","I wanted to know the price first."],["maren","Next time you know something about him, I know it the same hour. Even if it's bad. Especially if."]]},
+{"gain":{"gold":1340,"xp":5100}},
+["log","Calder's price for Dad: two hundred of the Saltgate dead. I said no."],
+["log","Beat Thane Ossery in the arena. The dead are struck off, in Rhee's own writing."],
+["log","We talk now. Talking isn't Dad."]
+]},
+{"id":"c51","act":9,"title":"Lio","req":50,"blurb":"Bad food on Gull Quay, a friend from over the sea, and a ship that sits too low in the water.",
+"steps":[
+{"title":"Lio"},
+{"bg":"docks"},
+{"music":"story"},
+{"L":"me","R":"a8_lio"},
+["nar","Gull Quay, at dusk. The talks went nowhere all day. Rhee said no to nine things and maybe to one. Lio wrote down all ten."],
+["nar","Now he's off duty, for the first time since the ship landed. {N} takes him to the eel stall at the end of the quay, because it's cheap and because you can't say you've visited the city until you've regretted it."],
+["a8_lio","What is it?"],
+["me","Eel jelly. Hot."],
+["a8_lio","Why is it a jelly?"],
+["me","Nobody knows. Nobody's ever asked. Old Ma Dunne's been selling it for forty years and she'd hit you."],
+["nar","Lio takes a spoonful. His face goes through about six countries."],
+["a8_lio","It's... very... I want to be polite. My whole job is being polite. I can't do it."],
+["me","It's awful."],
+["a8_lio","It's SO awful. Why are you eating more?"],
+["me","It's warm. And it's ours."],
+["nar","Lio laughs. A real one, loud, with his head back, and then he looks round fast to check who heard. Nobody did. Nobody here cares who laughs."],
+["a8_lio","At home I'd be told off for that. Brass laughs quietly. Into a napkin."],
+["nar","He touches the weight on his chain while he says it. He does that a lot. {N} has been watching him do it for two days."],
+["think","Everyone from that ship touches their weight like it's a key in a pocket. But his is different."],
+["me","Can I see it?"],
+["nar","Lio's hand closes on it. Then, slowly, opens. The brass weight lies in his palm in the lamplight."],
+["nar","There's a seam down one side. Thin as a hair. Rhee's weight doesn't have one. Ossery's gold one didn't either. Theirs were poured in one go."],
+["me","Yours is two halves. Somebody joined it."],
+["nar","Lio goes very still. A gull lands on the rail next to him and he doesn't even look."],
+["a8_lio","You can't say that. Not to anyone. Not to him. Please."],
+["me","I won't. Tell me."],
+["a8_lio","I was Weighed iron at six. My mother worked the Fourth Chain. When I was eleven she paid a man under the Weighing House stairs a year of her wages for this, and a paper to go with it. I went to a school in the brass ward. I learned your language from books, because brass learns things."],
+["a8_lio","I've been brass for seven years. If anyone checks, I go back on the cliff. And her with me, for buying it."],
+["me","And now you have to go home."],
+["a8_lio","Every time I go home somebody might check. Every time. I'm sick on the boat both ways and I tell everyone it's the sea."],
+["nar","{N} picks up his spoon and puts it down again."],
+["me","Then you're a forger."],
+["a8_lio","I'm a very good forger. I've had to be."],
+["nar","{N} looks past him at the grey ship, out on her anchor in the harbour. She's lit along the rail. The water lies high on her painted hull, up near the second stripe."],
+["think","Pim showed me draught marks once. The deeper they sit, the more they're carrying."],
+["me","Lio. What did you bring us? Your ship. What's in her?"],
+["a8_lio","Gifts. Salt. A box of Calder pens for your council. Why?"],
+["me","You unloaded the gifts yesterday. She's lower in the water today than when she came in. Something heavy went aboard, or something heavy was always aboard, and you're not selling it."],
+["a8_lio","It's ballast. Every ship has ballast."],
+["me","Ballast is rocks. When she was tied up by the Saltgate this morning, I could hear her hold humming. Rocks don't hum."],
+["nar","Lio doesn't answer. He looks at the ship. He touches his seam."],
+["a8_lio","Mate Corvo keeps the hold key on his belt. Nobody goes down there. The cook won't even go down for potatoes. The iron crew sleep on deck, all of them, even in the rain."],
+["a8_lio","I sat beside him at your Court all day. His keys were on the bench. I'm a very good forger. I pressed the hold key into a bit of candle wax under the table."],
+["me","Why?"],
+["a8_lio","Because I wanted to know too. I just didn't want to go alone."],
+["me","You're not going alone."],
+{"bg":"ironship"},
+{"music":"tense"},
+["nar","Midnight. They row out with muffled oars and climb the anchor chain. Lio climbs like a cat that has never seen a chain. {N} pushes him up by the boots for the last bit."],
+["nar","The new key, filed from the wax, fits on the second try. The hatch opens on a ladder down into the smell of wet wood and fish and something like hot coins."],
+["nar","At the bottom of the ladder the bilge water is ankle deep and black. Something in it ripples toward the lantern. Then something else. Lots of legs, none of them friendly."],
+{"music":"battle"},
+{"battle":{"id":"c51b1a","name":"The Bilge","area":"mine","tier":28,"mission":"clear","waves":[[["spider",22],["bat",14]],[["spider",18],["slime",16]],[["golem",4],["spider",14]]],"ally":"a8_lio","tip":"Things live in the bilge water. Clear them fast and quiet, before the deck hears."}},
+{"music":"tense"},
+["nar","Not quiet enough. Above them, a bell. Boots on the deck. Lanterns swing down through the gratings."],
+["a8_lio","New plan! Down! Faster! Can you be faster? Be faster!"],
+{"music":"battle"},
+{"battle":{"id":"c51b1b","name":"Below Deck","area":"mine","tier":28,"mission":"escape","waves":[[["goldguard",12],["archer",12]],[["taker",3],["goldguard",12]],[["chainbound",10],["archer",12]]],"ally":"a8_lio","time":60,"tip":"The watch is coming down after you. Break through to the back of the hold before they box you in."}},
+{"music":"tense"},
+["nar","The last door at the back of the hold. Lio's wax key again. They fall through and slam it and Lio sits against it with his eyes shut."],
+["nar","The hold is one big room, and the room is a machine."],
+["nar","A brass frame as big as a house, bolted to the ribs of the ship. Coiled on racks along the walls: chains, dozens, each ending in a brass mouth with teeth like a gate's. The chains run out through ports in the hull, plugged with rags. Ready to go out. Ready to bite something."],
+["nar","In the middle of the frame, where an engine would be, something sits hunched on the floor. A body made of iron plates, bolted together over a dull grey glow. Every plate is stamped with letters."],
+["nar","It lifts its head."],
+{"music":"boss"},
+{"battle":{"id":"c51b2","name":"The Ballast","area":"mine","tier":28,"mission":"boss","waves":[[["spider",14],["golem",3]]],"ally":"a8_lio","boss":"a8_ballast","tip":"The machine's iron heart is awake. Break it apart, plate by plate."}},
+{"music":"story"},
+["nar","The Ballast comes apart the way an old shed does in a storm. One bolt, then all of them. The plates clang down onto the boards in a heap."],
+["nar","The grey glow inside doesn't stay. It breaks into small lights, dozens, each the size of a candle flame. They sink through the floor of the hold, through the planks, through the hull, down into the black harbour water, slowly, like people leaving a room one by one without saying goodbye."],
+["nar","Then there's just iron on the floor, and the hum is gone."],
+["nar","Lio kneels by the heap. He picks up a plate and reads it in the lantern light. Then another. His mouth moves."],
+["a8_lio","Fourth Chain. Ninth Chain. Third. These are numbers from the cliffs. These are people."],
+["a8_lio","When iron gets too slow for the chains, the overseers say they're \"sent to rest.\" There's a house for it. Nobody's ever seen the house."],
+["a8_lio","This is the rest."],
+["think","Brassback. Plates with people in them. Same trick, other side of the sea."],
+["me","Lio. What is this thing? The frame. The mouths."],
+["a8_lio","In Calder we call that a Taker. Every family on the gold stairs pays for the Takers. They're for walls."],
+["me","Whose walls?"],
+["a8_lio","...Whoever's has light in it."],
+["nar","Boots on the ladder. Lots of them. The Taker's frame is solid brass, as thick as a tree. They can't break it in the time they have. {N} kicks the rags out of the nearest hull port. Black water and moonlight."],
+["me","Can you swim?"],
+["a8_lio","I'm from a city on a cliff!"],
+["me","Is that a yes?"],
+["a8_lio","It's a \"today, yes.\""],
+{"bg":"docks"},
+["nar","They come out of the harbour on the Saltgate steps at the first grey of dawn, shaking. Lio lies on the stones and doesn't move. {N} looks back at the grey ship. She sits a little higher in the water now."],
+["think","Lighter by one dead machine. Still carrying the thing it fed."],
+["think","If I tell the city, the talks are over. Rhee sails. And somebody asks how I got in."],
+{"choice":[{"t":"Tell Calloway now. Leave Lio's name out.","set":{"c51_told":1},"note":"You told Calloway what's in the hold. You didn't say who took you there.","steps":[["me","I'm going to Calloway. Now, before breakfast. The Company should be on the wall tonight."],["a8_lio","She'll ask how you got aboard."],["me","I'll tell her I climbed the chain. That's true."],["a8_lio","And the key?"],["me","I'll tell her I'm a very good forger."],["nar","Lio laughs, flat on his back on the wet stones, and then coughs up some harbour."],["a8_lio","Rhee will know somebody was below. He'll look at the crew. He'll look at me."],["me","Then look boring."],["a8_lio","I've been looking boring for seven years. I'm the best at it on the whole ship."]]},{"t":"Keep it between you. Watch the ship yourself.","set":{"c51_quiet":1},"note":"You kept the Taker secret, to keep Lio safe and the talks alive. You'll watch the ship yourself.","steps":[["me","Nobody hears it yet. Not Calloway. Not the Company. If the talks end, so does my dad. And they'd start with you."],["a8_lio","So who watches the ship?"],["me","Me. From the wall. Every night until you sail."],["a8_lio","That's a lot of nights."],["me","I don't sleep much anyway."]]}]},
+{"gain":{"gold":1380,"xp":5200}},
+["log","Lio was born iron. His brass weight is forged. Only I know."],
+["log","In the grey ship's hold: a Taker. A brass frame with chains and mouths, for eating walls. Its heart was old iron workers. I broke the heart. The frame's still there."]
+]},
+{"id":"c52","act":9,"title":"Ballast","req":50,"blurb":"A quiet evening on the wall. The grey ship moves closer for the tide.",
+"steps":[
+{"title":"Ballast"},
+{"bg":"wall"},
+{"music":"story"},
+{"if":"c51_told","then":[{"L":"me","R":"calloway"},["nar","Calloway went out to the grey ship at breakfast with Varga and two clerks and asked to see the hold. Rhee let her. That was the strange part. Rhee walked her down the ladder himself."],["calloway","A brass frame the size of my house, Mr Vey. Chains with teeth. A heap of iron with names on it."],["calloway","The Envoy says every Calder ship carries one. For Calder's own wall. He said it the way you'd say every ship carries a spare sail."],["me","Did you believe him?"],["calloway","I gave him a week to take it home. And I put the Company on the Saltgate every night until he does."]],"else":[{"L":"me","R":"marrow"},["nar","Second night on the wall alone. {N} told the Company he couldn't sleep, which is true, and didn't tell them why, which is the rest."],["nar","Marrow came up anyway at sunset with two cups of tea, drank both, and went back down. That's how Marrow says she's noticed."]]},
+{"L":"me","R":"a8_rhee"},
+["nar","At dusk, Rhee climbs the Saltgate steps alone. No Lio. He stops beside {N} and puts his bare hand on the black stone. It's warm. He leaves it there."],
+["a8_rhee","Your fishermen say these stones were cold all winter. Now they hum."],
+["me","Two thousand people decided to hold them."],
+["a8_rhee","Decided. Here, the dead decide things. And the living ask permission of a council that votes six to five. I find your city very tiring, Mr Vey."],
+["me","What do you actually want?"],
+["a8_rhee","For Calder? Light. For myself? To go home with something. Envoys who go home with nothing are not sent again."],
+["me","And my dad's just the thing you brought to trade."],
+["a8_rhee","Your father is a man on a chain. If you want to bargain for a man, you go to the scale he stands on. You don't shout across a sea at it."],
+["nar","Below them, the grey ship has moved. She weighed anchor at dusk, for the tide, her bosun said, and dropped it again much closer. Now she lies in the deep water right under the Saltgate's foot, her hull a stone's throw from the wall."],
+["think","For the tide."],
+{"L":"me","R":"marrow"},
+{"if":"c51_told","then":[["nar","Marrow comes along the parapet with the night watch behind her and stops beside {N}, looking down at the ship."],["marrow","Quill had the worst day the Table's ever had. Ninety givers. Folk are frightened of the strangers. Funny how being frightened makes people keep their light in their pockets."]],"else":[["nar","Marrow brings the news up with her second round of tea."],["marrow","Quill had the worst day the Table's ever had. Ninety givers. Folk are frightened of the strangers. Funny how being frightened makes people keep their light in their pockets."]]},
+{"music":"tense"},
+["nar","Midnight. The rags come out of the grey ship's hull ports all at once."],
+["nar","Out they come, a dozen chains at once, sliding up the dark like fishing lines cast backwards. The brass mouths smack into the Saltgate and clamp onto the gaps between the stones. The wall shrieks. Nobody hears it with their ears. Everybody feels it in their fillings."],
+["nar","Light starts to come out of the stone where the mouths are. Thin. Pale. With faces in it."],
+{"if":"c51_told","then":[["nar","The Company is already on the wall. Marrow shouts the line into place."]],"else":[["nar","The Company is asleep in the barracks. Marrow is already running down the steps to wake them, bellowing. Up here it's {N}, and nobody else."]]},
+{"L":"me","R":"a8_rhee"},
+["nar","Rhee runs up the steps with his coat flapping, no hat, no Lio, a short brass rod in his hand that crackles at the tip."],
+["a8_rhee","I did not order this."],
+["me","Then hold the wall with me and prove it."],
+{"music":"battle"},
+{"battle":{"id":"c52b1","name":"The Chains Bite","area":"wall","tier":29,"mission":"hold","waves":[[["chainbound",14],["archer",10]],[["taker",4],["chainbound",12]],[["deepeel",12],["chainbound",12]]],"ally":"a8_rhee","time":65,"tip":"Brass mouths are biting the Saltgate and pulling out the dead. Hold the wall with Rhee."}},
+{"music":"tense"},
+["nar","They hold. But the mouths don't let go. They should. Their engine is a heap of plates on the hold floor. {N} broke it himself."],
+["think","Something's still running it."],
+["nar","He looks down. The ship's deck is open over the hold, the hatches thrown back. In the middle of the brass frame, in the Ballast's old seat, a man is strapped in by the chest and wrists."],
+["nar","Corvo. His knives are on his belt. His face is lit from below by the light running out of him, down the straps, into the frame. He's using himself as the engine."],
+{"if":"c51_told","then":[["nar","{N} doesn't wait for the Company. He takes a run along the parapet and jumps, down onto the grey ship's deck. Behind him he hears Marrow swear and Rhee shout something in Calder."]],"else":[["nar","{N} doesn't wait. He takes a run along the parapet and jumps, down onto the grey ship's deck. Behind him he hears Marrow swear and Rhee shout something in Calder."],["nar","As he lands, one of the brass mouths rips free of the wall with a light still in its teeth. A whole one, with a face. The chain snaps, and mouth and light drop into the black harbour together and don't come up."],["think","That one's on me. I could have told them."]]},
+{"L":"me","R":"a8_corvo"},
+["nar","Corvo sees him land. He unbuckles one wrist, then the other, and stands up out of the seat with a knife in each hand. The chains keep biting. The frame keeps drinking what it's already holding."],
+["a8_corvo","The champion. Come to weigh me?"],
+["me","Who promised you?"],
+["a8_corvo","Gold. Somebody on the gold stairs. Bring home light, Corvo, and you'll wear gold too. You took my beast. So I'm bringing your wall."],
+{"music":"boss"},
+{"battle":{"id":"c52b2","name":"Mate Corvo","area":"docks","tier":29,"mission":"duel","boss":"a8_corvo_b","tip":"Corvo has nothing to lose and two knives. Get him away from the Taker's seat."}},
+{"music":"sad"},
+["nar","Corvo goes down on the deck with his knives gone. He's bleeding from the arm and the scalp. He doesn't stay down. He crawls."],
+["nar","Back to the seat. He gets one strap round his chest. Then a wrist. The mouths on the wall clench, and bite deeper, and the light starts running out of him again, bright and fast."],
+["me","Stop. It'll empty you."],
+["a8_corvo","Iron that comes home empty eats last. I'm not coming home empty."],
+["nar","The feed-line runs from his straps into the brass frame, a thick braided cable, glowing."],
+["think","Cut the line, and everything this frame is holding comes back the way it went in. Through him. All at once."],
+["think","Don't cut it, and he takes the wall with him."],
+["nar","{N} puts a lance through the cable."],
+["nar","The light doesn't spill. It turns round. Everything the frame drank tonight wants to go back to the wall, and the only road back is the line, and the line runs through Corvo. It goes through him like a river through a paper dam, and on up the chains, and home into the stone."],
+["nar","Corvo lights up from the inside. It shows in the cracks of his knuckles first, then behind his teeth, then through his eyes, white, then whiter. He doesn't scream. There isn't time. The straps catch fire. What's left in the seat when the light goes out is black and small and still smoking, and it doesn't look like a man anymore."],
+["nar","Up on the wall, the brass mouths go slack, one after another, and fall away from the stone, and the chains slide back down into the sea."],
+{"music":"story"},
+{"bg":"wall"},
+{"L":"me","R":"a8_rhee"},
+["nar","The Saltgate goes back to humming. Lower than before. {N} climbs the harbour steps with his hands shaking and doesn't try to stop them."],
+["a8_rhee","Corvo acted alone."],
+["me","No."],
+["a8_rhee","He acted alone, Mr Vey."],
+["me","He told me who promised him. Somebody on the gold stairs. Iron doesn't promise itself gold. Somebody on your side wanted my wall, and wanted you not to know, or wanted you to say you didn't know."],
+["a8_rhee","You are welcome to believe that."],
+["me","I do. I'm telling you so you know I do."],
+["nar","Rhee doesn't flinch. He takes a folded paper from inside his coat, thick and cream-coloured, and holds it out."],
+["a8_rhee","I came ashore tonight to give you this. Before any of it. It was already written."],
+["nar","An invitation, in Rhee's straight hand. {N} Vey, of the Saltgate, is invited to Calder as a guest of the Weighing House, to speak for his father in person."],
+["nar","Under his signature there's a second seal. Plain gold wax, no crest, no name. Just the press of a thumb and a finger, very neat. Like a pinch."],
+["me","Whose is that?"],
+["a8_rhee","Calder's."],
+["a8_rhee","Come and see your father yourself. That is the only offer I have left that you might take."],
+["nar","He goes down the steps to the grey ship to see what is in his Taker's seat. He doesn't hurry."],
+["nar","{N} reads the invitation twice under the wall lamp. To speak for his father in person. In the Weighing House. Where they put people on a scale."],
+["think","A test. If I don't go, Calder says the Saltgate boy talks big and stays home. If I go, I walk onto their scale with a dead man between us."],
+["think","Dad's been standing on their scale for fourteen years. I can stand next to it for a week."],
+["nar","He folds the invitation small and tucks it in his shirt pocket. It crackles every time he breathes."],
+{"L":"me","R":"a8_lio"},
+["nar","Lio is on the harbour steps when {N} comes down, with a bruise across one cheek going blue."],
+["a8_lio","The officers asked who went below last night. The Envoy told them I was with him all night, taking letters."],
+["me","Were you?"],
+["a8_lio","No."],
+["me","Why would he lie for you?"],
+["a8_lio","I don't know. I don't think he knows. He looked surprised at himself after. That's scarier than the bruise."],
+["think","He lies when it's useful. He told me the truth about Dad. He told me a lie about Corvo. Maybe both were useful."],
+{"gain":{"gold":1420,"xp":5300}},
+["log","Corvo ran the Taker on the Saltgate with his own light. I cut the line. It burned him out. He's dead."],
+["log","Someone on the gold stairs promised him. Rhee says he acted alone. I said I don't believe him."],
+["log","An invitation to Calder. A second seal under his: gold wax, a thumb and finger. No name."]
+]},
+{"id":"c53","act":9,"title":"The Crossing Law","req":50,"blurb":"An old law says nobody leaves by sea. {N} reads the small print.",
+"steps":[
+{"title":"The Crossing Law"},
+{"bg":"office"},
+{"music":"story"},
+{"L":"me","R":"calloway"},
+["nar","Calloway's office is a cupboard with ambitions. Calloway at the desk, Varga in the doorway, {N} on the only spare chair, which is also the coal box."],
+["calloway","I want to say yes. I've been trying for an hour to find a way to say yes."],
+{"if":"c51_quiet","then":[["calloway","Though I'd have liked to hear about that brass thing in their hold before it bit my wall, Mr Vey. Not from Corin, after."],["me","I know. Next time you hear it first."],["calloway","There'd better not be a next time with teeth."]]},
+["me","Then say it."],
+["calloway","It isn't mine to say. The Crossing Law. Year One, Senn's own code. After Saltmere drowned, he wrote that no soul of this city shall go out upon the water to dwell elsewhere. Two hundred years. Nobody's broken it and come back."],
+["me","Dad broke it."],
+["calloway","And didn't come back."],
+{"R":"varga"},
+["varga","To repeal it you need the council. The council meets in five weeks. Grell will speak for an hour against anything with the word \"sea\" in it. The grey ship sails at dawn."],
+["me","Then I'll break it."],
+["varga","Then I'll have to arrest you when you get home. I'll be polite about it."],
+["nar","Varga holds out her hand. {N} gives her the invitation. She doesn't read it with her eyes. She closes her fingers on it and goes still, the way she does, feeling who held it and how."],
+["varga","Two hands. One wrote the words, quickly and honestly. He meant them."],
+["varga","The other pressed the gold seal. That hand held the paper a long time first. Days. Turning it over. Somebody very patient, who wanted you to come and wasn't in a hurry about it."],
+["think","Patient people are worse than angry ones. Angry people run out."],
+{"R":"calloway"},
+["me","Can I see the law? The actual words."],
+["nar","Calloway finds it in a red book on the shelf behind her head, in a copy of Senn's cramped hand. {N} reads it slowly. Then again, slower, with his finger under each word, the way Pia reads recipes."],
+["nar","No soul of this city shall go out upon the water to dwell elsewhere, save those who go out to fish, by licence of the Warden of the Wall, and return with the catch."],
+["me","Who's the Warden of the Wall?"],
+["calloway","That's an old title. It's... it's the Breakwater Commander now."],
+["me","Penhallow."],
+["nar","Calloway looks at the line. Then at {N}. Then she takes off her glasses and rubs her eyes, like someone who has just found the key she's been looking for in her own hand."],
+["calloway","I've read that book every year for twenty years."],
+["me","You were reading the big words."],
+{"bg":"wall"},
+{"L":"me","R":"penhallow"},
+["nar","Commander Penhallow is on the Saltgate checking the new mortar where the brass mouths bit. He reads the line in the red book. He reads {N}'s face. He takes a pen out of his coat."],
+["penhallow","A fishing licence. For how long?"],
+["me","Long enough to get there and back. A month."],
+["penhallow","A man can fish for a month."],
+["nar","He writes it on the back of a Company pay slip, because it's the only paper he has, and signs it, and stamps it with the seal ring on his little finger. LICENCE TO FISH. {N} VEY."],
+["penhallow","Bring a fish back. One. The clerks need something to write down, or they get nervous and write down you."],
+["me","What kind of fish?"],
+["penhallow","I'm a wall, son. I don't know fish. A large one."],
+{"L":"me","R":"marrow"},
+["nar","Corin finds {N} on the wall at sunset with the whole Company behind him. Corin says the Company will go. All of it. Hanne has already drawn the ship."],
+["me","No. One. A crew on that ship is an army. One is a guest."],
+["nar","Corin argues. {N} doesn't. After a while Corin stops, because arguing with someone who isn't arguing back is like pushing a door that's open."],
+["nar","Then the Company drifts off, and only Marrow is left, leaning on her spear and looking at the grey ship."],
+["marrow","You'll want someone who doesn't need looking after."],
+["me","I'll want someone who doesn't talk the whole way."],
+["marrow","I'll talk a bit. Not the whole way."],
+["me","Why you?"],
+["marrow","Somebody has to count you home. I've been counting the Company in off this wall every morning for years. I've never lost one yet."],
+["marrow","Besides. This is the first thing in my life nobody posted me to. I'd like to see what that's like."],
+["think","Not Corin. He's the Company now. Not Hanne, she'd fill a notebook and forget to duck. Not Teo, he'd hate the boat."],
+["me","You. Just you."],
+["marrow","Good. Get Penhallow to write me a fish licence too. I'm not swimming."],
+{"bg":"room"},
+{"music":"sad"},
+{"L":"me","R":"maren"},
+["nar","The laundry door, late. Steam still coming off the coppers inside. Pia is asleep, or pretending, which in Pia looks exactly the same except for the breathing."],
+{"if":"c49_mom","then":[["nar","The tin box from the drawer is on the table, where it has been every night since the grey ship came. Mom opens it now."]],"else":[["nar","Mom goes to the drawer by the stove and takes out the little tin box. {N} has never once seen it open. She opens it now."]]},
+["nar","Inside, on a bit of oilcloth, is a flint and steel. A lamp-man's striker, old, the steel worn into a curve by one man's thumb."],
+["maren","He left it on this table the night he rowed out. He said he'd be back before he needed it."],
+["maren","Give it to him. Don't say anything for me. If he wants to hear what I've got to say, he can come and hear it in this kitchen."],
+["me","That's going to be a long talk."],
+["maren","It's been fourteen years, love. It's going to be a very long talk."],
+{"R":"pia"},
+["nar","Pia isn't asleep. She sits up in the corner bed with her blanket round her like a cape."],
+["pia","Find out what his voice sounds like. Then you can tell me."],
+["me","I'll do it in the voice."],
+["pia","Badly. Mom says he sang badly."],
+["nar","She lies down and turns over, which is how Pia says goodbye. {N} puts the flint in his inside pocket, next to the invitation and Penhallow's pay slip."],
+{"bg":"docks"},
+{"music":"tense"},
+{"L":"me","R":"penhallow"},
+["nar","Midnight. The grey ship is loading water at the long dock for a dawn tide. Penhallow is walking the dock with {N} because, he says, he has never seen anyone off before and wants to get it right."],
+["nar","Then the harbour starts to bubble."],
+["nar","Things come up out of the dark water, lots of them, all heading for the grey ship. And under them, coming up out of the deep part where the brass chains fell when Corvo died, something long, made of links, dragging itself along the harbour floor."],
+["think","One of the Taker's chains. It came loose when I cut the line. It sank still holding what it drank. It's been down there three nights."],
+["think","And now it wants back in its frame."],
+["penhallow","Is that your doing?"],
+["me","Probably."],
+["penhallow","Then you can help me with it."],
+{"music":"battle"},
+{"battle":{"id":"c53b1","name":"Last Night Ashore","area":"docks","tier":29,"mission":"survive","waves":[[["deepeel",16],["bat",14]],[["chainbound",12],["deepeel",12]],[["drake",4],["deepeel",14]]],"ally":"penhallow","time":70,"tip":"Harbour things are swarming the grey ship's dock. Hold out with Penhallow until the big thing shows itself."}},
+{"music":"boss"},
+["nar","It shows itself. A brass mouth comes up over the edge of the dock on a chain as long as a street, the teeth still bright, a dirty light sloshing inside it like bilge."],
+{"battle":{"id":"c53b2","name":"The Tether","area":"docks","tier":29,"mission":"boss","waves":[[["spider",14],["bat",10]]],"ally":"penhallow","boss":"a8_tether","tip":"A loose Taker chain with a mouth at the end. Keep it off the grey ship before it bites its way home."}},
+{"music":"story"},
+["nar","The Tether lunges at the grey ship's hull one last time. {N} is waiting at the place it has to go. He puts every mote he has straight down its open mouth, packed tight, and pulls his hand back."],
+["nar","The light inside the brass mouth goes off like a lamp dropped in oil. The mouth splits along its seam. The chain behind it comes apart link by link, a hundred iron rings bursting one after another down its whole length, rattling into the harbour like somebody pouring out a sack of nails. The dirty light inside goes out in the water with a hiss."],
+{"if":"c51_quiet","then":[["nar","Out of the split mouth rises one pale light with a face in it, the one {N} let the chain take three nights ago. It drifts low over the water to the Saltgate, slow as a sleepwalker, and sinks back into the stone."],["think","Home. Sorry it took me three days."]]},
+["nar","Penhallow looks at the steaming links on the dock. Then he pushes one off the edge with his boot."],
+["penhallow","That one wasn't a fish."],
+["me","No."],
+["penhallow","Doesn't count, then."],
+{"bg":"docks"},
+["nar","Dawn comes up grey. The grey ship rings its bell twice. Lio is at the rail, already green."],
+{"L":"me","R":"marrow"},
+["nar","Marrow comes down the dock with a kit bag, her spear, and a second fishing licence folded in her hat band."],
+["marrow","Ready?"],
+["me","No."],
+["marrow","Good. Ready people are the ones who drown."],
+["nar","{N} looks back once, up the canal to Lantern Row. The laundry chimney is already smoking. Mom's up. She isn't at the window. That's on purpose."],
+{"gain":{"gold":1460,"xp":5400}},
+["log","The Crossing Law has small print: you can go out to fish, with the Warden of the Wall's licence. Penhallow signed mine on a pay slip."],
+["log","Marrow's coming. Just Marrow."],
+["log","Mom gave me Dad's flint to give him. He left it on our table fourteen years ago."],
+["log","Varga says two hands touched the invitation. One honest. One patient."]
+]},
+{"id":"c54","act":9,"title":"Leaving","req":50,"blurb":"Three days on a grey ship, with a friend who is sick every hour, on the hour.",
+"steps":[
+{"title":"Leaving"},
+{"bg":"ironship"},
+{"music":"story"},
+{"L":"me","R":"marrow"},
+["nar","By noon the city is a smudge. By two the Saltgate is a line. By three it's a warm feeling at the back of {N}'s neck that might just be the sun."],
+["nar","The grey ship is all angles and rope. Iron sailors on the ropes, tin on the ladders with clipboards, brass in the cabins, and nobody looking at anybody above or below them. It's like a very quiet staircase that floats."],
+["marrow","Three days of this."],
+["me","You said you wanted to see what it's like when nobody posts you."],
+["marrow","I didn't say I'd like it."],
+{"R":"a8_lio"},
+["nar","Lio is at the rail. He has been at the rail since the harbour mouth."],
+["a8_lio","Four o'clock."],
+["me","What?"],
+["a8_lio","I'm sick once an hour. Exactly. You can set a clock by me. The cook does."],
+{"R":"a8_ossery"},
+{"if":"c50_spare_word","then":[["nar","Thane Ossery passes along the deck with his gold-capped club on his shoulder. He stops beside {N}, says nothing, and moves a coil of rope with his foot so {N} won't trip on it when the ship rolls. Then he goes on."],["a8_lio","That was a lot, for gold. That was practically a hug."]],"else":[["nar","Thane Ossery sits alone at the stern, with empty hands. The brass officers step round him like he's a puddle. He watches the sea and doesn't once look at {N}."],["think","I won his club. It's hanging on the Company's barracks wall. I didn't think about what he'd carry home instead."]]},
+{"L":"me","R":"a8_lio"},
+{"music":"tense"},
+["nar","That evening Lio comes and sits beside {N} on a water barrel, pale, holding a dry biscuit he doesn't plan to eat."],
+["a8_lio","I have to tell you a thing about the dock. When we land."],
+["a8_lio","Everybody who steps off a ship in Calder is Weighed on the dock scales. Sailors, merchants, cows. Guests too. Especially guests. Your invitation says \"guest of the Weighing House.\" The House likes to know what it's hosting."],
+["me","No."],
+["a8_lio","It's just a scale."],
+["me","The last thing that measured me kept a piece of me for a year. I had to break into a hill to get it back. Nobody puts me on a scale again. Not theirs, not anyone's."],
+["a8_lio","...Then you'll need my other trick."],
+{"R":"marrow"},
+["marrow","What's his other trick?"],
+{"R":"a8_lio"},
+["a8_lio","Papers. Brass porter's papers. Two sets. Porters carry bags behind important people and nobody weighs a bag. I can make them in the cabin tonight, on the Envoy's own paper. He has a lot. He won't count it."],
+["me","If they catch you forging for foreigners?"],
+["a8_lio","Then the cliff for me. And my mother."],
+["nar","Lio says it very plainly, like the weather. His hands are shaking round the biscuit. He keeps them shaking. He doesn't hide it."],
+["me","Then don't. I'll find another way."],
+["a8_lio","There isn't another way. That's why it's a favour. Favours are only the ones that cost something. The rest is just being nice."],
+["think","He's terrified of going home. He's going home anyway. And now he's going to make it worse for me."],
+["me","Make them. And Lio. If anyone checks, it was my idea. I made you."],
+["a8_lio","Nobody makes me. I'm very hard to make. Ask my mother."],
+["nar","He goes below. Five o'clock comes. {N} hears it from the rail."],
+{"music":"story"},
+["nar","Past midnight, {N} gives up on sleep and climbs down for a drink. The way to the water butt runs through the iron quarters: hammocks stacked three high, swaying, and at the far end four little ones, the iron kids, hung up like small coats on pegs."],
+["nar","Rhee is there. Alone, in his long grey coat, with no lamp. He is standing beside the smallest hammock. He reaches in and pulls a blanket up over a bare foot, carefully, the way you'd fix a picture on a wall."],
+["nar","Then he sees {N} in the doorway. His face doesn't change. He walks past {N} up the ladder without a word."],
+["think","I didn't see that. That's what his back is saying. All right. I didn't see that."],
+{"music":"tense"},
+{"L":"me","R":"marrow"},
+["nar","The second night, the wind stops."],
+["nar","It doesn't die down. It just quits, between one breath and the next. The canvas sags. The water smooths out into a black floor, polished, with no edge anywhere."],
+["nar","And under the black, far down, there are lights. Huge, slow, pale ones, drifting, the size of towns. As if somebody had sunk a whole city with every lamp still lit, and it had kept going down, and was still going."],
+{"R":"a8_lio"},
+["a8_lio","We're over the Deep. The open part. Sailors don't look. It's bad luck to look."],
+{"R":"marrow"},
+["marrow","Forty years on a sea wall and I never once looked down. I see what I was missing. I'd like to go back to missing it."],
+["nar","Then the water by the hull starts to move."],
+["nar","Things climb the sides. Long eels with lamp-eyes. Grey drowned shapes with no faces. They don't go for the sailors. They go for the hatches. For the hold."],
+["think","The Taker. Years of every wall it ever bit, soaked into its brass. They can smell it."],
+["nar","Lio is at the rail, between them and the hatch, being sick at exactly midnight."],
+{"music":"battle"},
+{"battle":{"id":"c54b1","name":"Flat Water","area":"ironship","tier":30,"mission":"protect","waves":[[["deepeel",16],["lampless",10]],[["lampless",14],["deepeel",12]],[["drake",4],["deepeel",14]]],"ally":"marrow","protect":"a8_lio","tip":"Things from the Deep are climbing for the hold. Lio is in their way. Keep him alive."}},
+{"music":"tense"},
+["nar","The last of them slides back into the black. The deck is wet and steaming. Then the whole ship lifts, very gently, from underneath."],
+["nar","Something rises along the hull. Blue-white, soft at the edges, like a cloud made of light that has decided to have a shape. It's as big as the ship's boat. It is, somehow, very obviously small. A little piece of something enormous, sent up to have a look."],
+["nar","It leans over the rail. It doesn't go for anyone. It comes to {N}."],
+["nar","It touches him, light against light, at the chest and the hands and the back of the neck. Not an attack. A long, careful sniff. Like a dog that has found a coat on a hook and knows the coat."],
+["think","I don't know you. Do I know you?"],
+["nar","Then it turns away from him, to the hold. And it starts to pull the deck apart to get at the Taker, board by board, the way you'd pull a splinter. The ship groans. The mast leans."],
+["marrow","It wants that machine."],
+["me","It'll take the bottom of the ship with it."],
+["marrow","Then talk it out of it. Gently. I'll hold your coat."],
+{"music":"boss"},
+{"battle":{"id":"c54b2","name":"The Deepling","area":"ironship","tier":30,"mission":"boss","waves":[[["lampless",10],["deepeel",8]]],"ally":"marrow","boss":"a8_deepling","tip":"It isn't angry. It wants the Taker, and it'll sink the ship to get it. Drive it off without killing it."}},
+{"music":"story"},
+["nar","{N} doesn't hit it hard. He hits it often. Small shots, all on one side, steering it, the way you'd turn a horse. Off the hatch. Off the mast. Back toward the rail."],
+["nar","At the rail it stops. It turns and looks at {N} one more time, very close. There is nothing in it that could be called a face. It looks at him anyway."],
+["nar","Then it lets go of the ship and sinks, slowly, back down through the black water, smaller and smaller, until it's one more pale light among the big ones, going home."],
+["nar","The wind comes back like someone opened the door again. The sails fill. The ship leans and runs."],
+{"L":"me","R":"marrow"},
+["marrow","It knew you."],
+["me","It's never met me."],
+["marrow","Dogs don't care whether they've met you. They care what you smell like."],
+["think","What do I smell like?"],
+["nar","{N} doesn't have an answer. He puts his hand on his inside pocket instead, where the flint is, and holds it there until his heart slows down."],
+{"bg":"calder"},
+{"music":"tense"},
+{"L":"me","R":"a8_lio"},
+["nar","The third morning. Lio is at the rail, being sick at seven. Then he stops, and wipes his mouth, and just looks."],
+["nar","Calder comes up out of the sea."],
+["nar","Black cliffs. Taller than anything at home, taller than the Registry tower stood on top of itself three times, going up into low cloud. White steps zigzag up the face. Houses cling to the cliff in rows: dark and crowded at the bottom, grey in the middle, and right at the top, where the cloud thins, gold."],
+["nar","And from the cliff face, hanging down into the sea, chains. Thousands of them, as thick as trees, running straight down into the water. Each one glows, very faintly, along its whole length."],
+["a8_lio","Home."],
+["me","You don't sound happy."],
+["a8_lio","I'm not. It's still home. Those are the chains. Your father's is on the left. Ninth. You can't see him from here."],
+["nar","{N} looks at the left of the cliff anyway, at a tiny moving dot on a ledge that could be anybody."],
+{"R":"marrow"},
+["marrow","Dock in an hour. You've got your porter face?"],
+["me","I don't know what a porter face is."],
+["marrow","Bored. Tired. Carrying something heavy for someone worse."],
+["me","I can do that."],
+{"gain":{"gold":1500,"xp":5500}},
+["log","Three days across the Deep. Things came up for the Taker in the hold. Something bigger came up and sniffed me like a coat it knew."],
+["log","Lio made us brass porter papers. If they catch him, it's the cliff for him and his mother."],
+["log","Calder. Black cliffs, gold at the top, chains into the sea. Dad's on the left."]
+]}
+],
+"jobs":[{"id":"j_a8_wake","tip":"Broken chains keep washing up with hungry things on them. Clear the harbour.","name":"Loose Chains","giver":"a3_pim","req":50,"area":"docks","tier":27,"mission":"clear","time":0,"waves":[[["bat",18],["spider",12]],[["wraith",16],["drake",3]],[["knight",8],["mage",6]]],"boss":null,"reward":{"gold":860,"xp":2600},"intro":[["a3_pim","Chains on my beach. With teeth on the end. I'd like my beach back. It's not technically my beach. I'd still like it."]]},{"id":"j_a8_ossery","tip":"Thane Ossery wants a rematch. For fun. He means it.","name":"Counterweight Rematch","giver":"a8_lio","req":50,"area":"arena","tier":28,"mission":"duel","time":0,"waves":[],"boss":"a8_ossery_b","reward":{"gold":900,"xp":2700},"intro":[["a8_lio","Ossery wants another go. He says he hasn't had that much fun since he was nine. He also says sorry in advance."]]}],
+"pits":[]
 });})();

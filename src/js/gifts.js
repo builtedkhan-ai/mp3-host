@@ -56,7 +56,7 @@ function allySheet(id){const P=E.P,a=agOf(id),nm=name(id);
 
 /* ---------- who can get gifts ---------- */
 /* people who leave the story for good, by the chapter id that takes them: no gifts once that chapter is done */
-const GONE={pia:'c116'};
+const GONE={pia:'c108',marrow:'c65',penhallow:'c77',a9_orrel:'c158',a6_grell:'c175',a8_aran:'c190'};
 function gone(id){const c=GONE[id];if(!c)return false;const i=E.CHAP.findIndex(x=>x.id===c);return i>=0&&E.P.ch>i}
 const HOME=[['pia','Your sister'],['maren','Your mom'],['odile','The landlady'],['wex','Runs the stall']];
 function name(id){if(id==='maren')return 'Mom';try{return Wd().castName(id)}catch(e){return E.fillN((E.CAST[id]||{}).name||id)}}

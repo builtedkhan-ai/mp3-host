@@ -1,3046 +1,608 @@
 /* MEASURED - part a14: Undertow, chapters 88-94. Generated from a python script (see notes/story-bible-act7.md). */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
-"id": "a14",
-"cast": {},
-"bosses": {
-"a15_vanguard": {
-"name": "The Gold Vanguard",
-"title": "The last gold who still believe her",
-"draw": "golem",
-"hp": 56400,
-"dmg": 190,
-"spd": 100,
-"r": 46,
-"s": 3.2,
-"col": "#d8b048",
-"bul": "#ffe8a0",
-"pat": [
-"fan",
-"summon:knight",
-"lunge",
-"beam",
-"slam",
-"ring"
-]
-},
-"a15_surge": {
-"name": "The Surge",
-"title": "The Deep, overflowing up the shaft",
-"draw": "wraith",
-"hp": 57600,
-"dmg": 194,
-"spd": 120,
-"r": 48,
-"s": 3.4,
-"col": "#4a8ac0",
-"bul": "#e0f8ff",
-"pat": [
-"spiral",
-"beam",
-"summon:wraith",
-"ring",
-"rain",
-"teleport",
-"spiral"
-]
-},
-"a15_council": {
-"name": "The Gold Council",
-"title": "Nine old weights, holding on",
-"draw": "golem",
-"hp": 58800,
-"dmg": 198,
-"spd": 65,
-"r": 50,
-"s": 3.5,
-"col": "#c8a040",
-"bul": "#fff0a0",
-"pat": [
-"beam",
-"slam",
-"summon:knight",
-"rain",
-"spiral",
-"slam",
-"ring"
-]
-},
-"a15_wyrm": {
-"name": "The Stair Wyrm",
-"title": "It nests where step 912 used to be",
-"draw": "drake",
-"hp": 60000,
-"dmg": 202,
-"spd": 130,
-"r": 50,
-"s": 3.6,
-"col": "#4a4a5a",
-"bul": "#d0d8ff",
-"pat": [
-"lunge",
-"rain",
-"beam",
-"summon:bat",
-"spiral",
-"lunge",
-"slam"
-]
-},
-"a15_orrel1": {
-"lives": true,
-"name": "Magistra Orrel",
-"title": "Brimming · The Deep is pouring into her",
-"draw": "person",
-"hp": 62000,
-"dmg": 206,
-"spd": 160,
-"r": 22,
-"s": 1.4,
-"col": "#1a1a24",
-"bul": "#ffe08a",
-"pat": [
-"teleport",
-"beam",
-"spiral",
-"ring",
-"rain",
-"teleport",
-"fan",
-"beam"
-],
-"cast": "a9_orrel"
-},
-"a15_dark": {
-"name": "The Dark Tide",
-"title": "Where the light has already gone out",
-"draw": "wraith",
-"hp": 63200,
-"dmg": 210,
-"spd": 115,
-"r": 50,
-"s": 3.6,
-"col": "#2a2a3a",
-"bul": "#a0a0c0",
-"pat": [
-"ring",
-"summon:wraith",
-"spiral",
-"slam",
-"beam",
-"rain",
-"summon:knight"
-]
-},
-"a15_orrel2": {
-"lives": true,
-"name": "Orrel, Brimming",
-"title": "Half woman, half Deep",
-"draw": "person",
-"hp": 66000,
-"dmg": 216,
-"spd": 170,
-"r": 24,
-"s": 1.6,
-"col": "#c8a040",
-"bul": "#fff4c0",
-"pat": [
-"beam",
-"teleport",
-"spiral",
-"summon:wraith",
-"rain",
-"ring",
-"teleport",
-"fan",
-"beam"
-],
-"cast": "a9_orrel"
-}
-},
-"chapters": [
-{
-"id": "c88",
-"act": 15,
-"title": "The Top of the Shaft",
-"req": 50,
-"blurb": "Iron Row is a fortress. Seren has cut her own hair. The last gold are coming.",
-"steps": [
-{
-"title": "The Top of the Shaft"
-},
-{
-"bg": "ironrow"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a9_sabe"
-},
-[
-"nar",
-"Iron Row is a fortress now. Barricades of broken chain. Fire pits. Forty thousand lamps. At the mouth of Shaft Forty, a ring of iron people with crowbars."
-],
-[
-"a9_sabe",
-"You came. With ships. With the fleet. Our people on the fleet."
-],
-[
-"nar",
-"Behind {N}, iron sailors are running down the gangplanks into the arms of their families. Sabe watches them with her jaw tight. She doesn't cry. Iron doesn't, she says later. Iron does, actually. Just not in front of people."
-],
-[
-"nar",
-"A man in a grey jacket drops his bag on the dock and runs straight into the crowd, shouting a name. A woman shouts it back. Somewhere a baby is crying and three people are trying to hold it at once. An old woman with a missing finger is being lifted off her feet by four grandchildren."
-],
-[
-"nar",
-"{N} stands on the gangplank and watches. He doesn't go down yet. This bit isn't his."
-],
-[
-"nar",
-"Near the front of the crowd, a boy with stitches still healing on his forehead is standing very still, looking from face to face. Oska. He came over on the Steady. He doesn't run. He doesn't shout. He just looks, and looks, like he's afraid that if he calls her name and she doesn't answer, it'll be true."
-],
-[
-"nar",
-"Then something small and fast comes through the crowd at knee height, shoving people out of the way, and hits Oska in the stomach so hard he sits down on the dock. A girl. Nine. Hair like a broom. She's got her arms round his neck and she's biting his shoulder through his jacket, not hard, the way puppies do."
-],
-[
-"nar",
-"Oska sits on the wet stone with his sister biting him and cries like a baby. Nobody laughs. Half the dock is doing the same thing."
-],
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Dad stands next to him, leaning on the rail. He's looking for one face in the crowd. {N} can see him doing it."
-],
-[
-"a8_aran",
-"The girl with the lamp can. I gave her my can and my rag. When I left. Ten years old. I told her: every night."
-],
-[
-"nar",
-"And there she is. At the bottom of the Row, by the first lamp, with the oil can in her hand. Every lamp on the bottom row is lit. Trimmed. Clean. Every one."
-],
-[
-"a8_aran",
-"...She did it. Every night. Nobody paid her. Nobody said thank you."
-],
-[
-"me",
-"Go and say it, then."
-],
-[
-"nar",
-"Dad goes. Slowly, down the gangplank, through the crowd. The girl sees him coming. She holds up the can, like a proof. Dad kneels down in front of her on the wet stone and says something {N} can't hear. The girl's face does something wonderful."
-],
-[
-"nar",
-"Later, the girl tells {N} her name is Nell, and that she's eleven now, and that she's lit four hundred and twelve lamps every night since the day the singer sailed, and that some nights she cried doing it, and some nights she sang the bad song because it made her feel less alone, and that she never missed one. Not one. Not even in the storm."
-],
-[
-"crowd",
-"He told me somebody's always looking at them. I didn't believe him. I did it anyway. In case."
-],
-[
-"me",
-"He was right. I was looking. From the ship, the night we sailed. I saw the bottom row light up all at once."
-],
-[
-"nar",
-"Nell looks at him for a long time. Then she nods, slowly, the way the Row nods at something that matters."
-],
-[
-"crowd",
-"...Good. Then it counted."
-],
-{
-"L": "me",
-"R": "a10_seren"
-},
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"Pia comes down the gangplank behind him and stops dead. She's never seen Calder. She's heard about it every night for a year. The cliffs. The chains. The gold houses in the clouds. She looks up and up and up until she has to hold her hat on."
-],
-[
-"pia",
-"It's so tall. Why would anyone build a city that tall? You'd have to walk up a thousand steps to borrow a cup of sugar."
-],
-[
-"me",
-"Nine hundred. And gold doesn't borrow sugar. Iron carries it up."
-],
-[
-"pia",
-"...That's stupid."
-],
-[
-"me",
-"Yeah. That's what Lio said. The first week."
-],
-[
-"nar",
-"Down on the dock, three of the iron kids from the Saltgate, Ada and Bo and Wren, who came over on the Steady with their parents, are standing in a little huddle, staring at the Row. Their old home. Bo is holding Ada's hand. He'd never admit it."
-],
-[
-"nar",
-"When Dad comes back up the gangplank, his eyes are red. He's holding the oil can. Nell gave it back to him. Then he gave it back to her. Then she gave it back again. In the end they both held it, at the same time, and agreed to share."
-],
-[
-"nar",
-"Seren comes up from the shaft mouth. Her gold armour is dented. Her hair is cut short and uneven, like she did it herself with a sword. She did."
-],
-[
-"a10_seren",
-"You're half empty. I can see it."
-],
-[
-"me",
-"She Weighed me."
-],
-[
-"a10_seren",
-"Good. Now we're even. She took my weight off me too. Different way."
-],
-[
-"a10_seren",
-"Not a gold one. The one inside. The one that says what everything weighs. It's gone. I keep reaching for it, like a step that isn't there. I look at a person now and I just see a person. It's terrifying. I think it's better."
-],
-[
-"a10_seren",
-"She went down with three hundred gold. We've held the top for nine days. There's a new lot coming. The last ones who still believe her."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c88b1",
-"name": "The Shaft Mouth",
-"area": "shaft",
-"tier": 47,
-"mission": "hold",
-"waves": [
-[
-[
-"goldguard",
-22
-],
-[
-"archer",
-18
-]
-],
-[
-[
-"taker",
-7
-],
-[
-"goldguard",
-16
-]
-],
-[
-[
-"weigher",
-16
-],
-[
-"goldguard",
-16
-]
-],
-[
-[
-"chainbound",
-6
-],
-[
-"taker",
-5
-]
-]
-],
-"ally": "a10_seren",
-"time": 80,
-"tip": "Orrel's last gold are charging the shaft mouth. Hold it with Iron Row!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c88b2",
-"name": "The Gold Vanguard",
-"area": "shaft",
-"tier": 47,
-"mission": "boss",
-"waves": [
-[
-[
-"goldguard",
-18
-],
-[
-"archer",
-10
-]
-]
-],
-"ally": "a9_sabe",
-"boss": "a15_vanguard",
-"tip": "Boss! The last gold who still believe in her. Break their charge!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"nar",
-"The Vanguard breaks. Their captain is dead in the front of the charge, with half the charge dead around him. Some of the gold run. The rest drop to their knees where they are and take their weights off and just look at them."
-],
-[
-"a10_seren",
-"That's how it starts. They look at the weight and think, why am I wearing this?"
-],
-[
-"a10_seren",
-"Took me seventeen years and a bowl of soup."
-],
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"nar",
-"One of the gold who stayed is a young man with a bleeding lip, sitting on the stones with his weight in his lap. Seren kneels in front of him. She doesn't say anything clever. She just takes his hand and turns it over and looks at the cut on his knuckles."
-],
-[
-"a10_seren",
-"You'll want that cleaned. The Row has a woman who does it with lamp oil. She'll talk the whole time. Let her. It helps."
-],
-[
-"crowd",
-"...Miss Gald. What happens to us now?"
-],
-[
-"a10_seren",
-"I don't know. Nobody does. I've been not knowing for nine days. You get used to it."
-],
-[
-"nar",
-"That night, they sit by a fire pit at the top of the shaft. Seren takes her helmet off. Her hair really does look like a hedge. Nobody says so. Sabe already did, apparently, at length."
-],
-[
-"a10_seren",
-"Nine days. She went down with three hundred gold and a cart full of brass. Pipes. Bigger than the ones in the floor. We heard her breaking the glass. It took two days. It sounded like a whole city being smashed very slowly."
-],
-[
-"a10_seren",
-"Then it went quiet. Since then, the light coming up the shaft has been getting stronger. Every hour. Like water rising in a well."
-],
-[
-"me",
-"Did she say anything? Before she went down?"
-],
-[
-"a10_seren",
-"She came to my room. First time ever. She stood in the door. She didn't come in. She said: 'Seren, when this is done, nobody will ever have to be weighed again. Not even you.' Then she went."
-],
-[
-"a10_seren",
-"I've been thinking about it for nine days. 'Not even you.' Like it was a present. Like she was doing it for me."
-],
-{
-"choice": [
-{
-"t": "\"Maybe she was.\"",
-"note": "You told Seren that maybe Orrel really was doing it for her. Seren didn't like that at all.",
-"steps": [
-[
-"me",
-"Maybe she was. In her way."
-],
-[
-"a10_seren",
-"...Don't. Don't make her a person. It's easier when she's just the Magistra."
-],
-[
-"me",
-"She's a person. That's the problem. If she were a monster, this would be easy."
-]
-],
-"set": {
-"a15_orrel_person": 1
-}
-},
-{
-"t": "\"Then it's your choice what to do with it.\"",
-"note": "You told Seren a present is still hers to refuse. She said she'd never refused anything in her life.",
-"steps": [
-[
-"me",
-"If it's a present, you can say no. That's what makes it a present."
-],
-[
-"a10_seren",
-"I've never said no to her. Not once. I didn't know it was allowed."
-],
-[
-"me",
-"You said no to her guard. On the Row. With soup."
-],
-[
-"a10_seren",
-"...That was the guard. Not her. It's different. It's... different."
-]
-],
-"set": {
-"a15_seren_no": 1
-}
-}
-]
-},
-[
-"nar",
-"They sit by the fire a long time after that. Seren eats soup out of a tin mug, the way the Row does, and doesn't complain about it. She's got a scar on her chin that wasn't there in the spring. She catches {N} looking."
-],
-[
-"a10_seren",
-"Day four. A gold I trained with. He didn't want to hit me. He did anyway. Then he cried. Then he came over to our side. It's been that kind of week."
-],
-[
-"me",
-"Are you all right?"
-],
-[
-"a10_seren",
-"...Nobody's asked me that in seventeen years. Not once. Ask me again when this is over. I'll have a real answer then."
-],
-[
-"nar",
-"Late, when the fire's burning down, Seren falls asleep sitting up, with her sword across her knees and her head on {N}'s shoulder. He doesn't move. He sits there until the fire's out and his arm's dead, looking at the lamps down the Row, and at the dark mouth of the shaft, and doesn't move at all."
-],
-{
-"gain": {
-"gold": 2900,
-"xp": 9000
-}
-},
-[
-"log",
-"Iron Row is a fortress. The fleet's iron sailors are home. Seren cut her own hair with a sword. 'Now we're even.'"
-],
-[
-"log",
-"Held Shaft Forty's mouth with Seren and Sabe. Orrel's last gold broke. Some of them sat down and took their weights off."
-]
-]
-},
-{
-"id": "c89",
-"act": 15,
-"title": "Forty Thousand Lamps",
-"req": 50,
-"blurb": "Sabe stands up and asks the Row one question. Who here has ever been asked?",
-"steps": [
-{
-"title": "Forty Thousand Lamps"
-},
-{
-"bg": "ironrow"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"That night, {N} sits at the top of Shaft Forty with his hand held out. Half his light. And the sparks his family gave him. It's a lot. It isn't enough to go down there and face her."
-],
-[
-"a8_aran",
-"She has a pinch of everyone on the First Shore. And she's drinking the Deep. You have half of yourself."
-],
-[
-"a8_aran",
-"When I rowed out, fourteen years ago, I didn't have a plan either. I had a feeling. I'm not saying that's good. That was a terrible plan. I'm saying I know what you look like right now. I've seen it in a mirror."
-],
-[
-"me",
-"I know."
-],
-{
-"L": "me",
-"R": "a9_sabe"
-},
-[
-"nar",
-"Below him, the whole Row is lit. Forty thousand lamps on forty thousand doors. Nell went round them all at dusk with her oil can, Pia beside her, the two of them talking non-stop like they've known each other for years. They have the same walk. Dad noticed it straight away and had to go and sit down."
-],
-[
-"nar",
-"Sabe comes and sits on his other side. She doesn't say anything for a while. Then she stands up and shouts down the Row."
-],
-[
-"a9_sabe",
-"Who here has ever been asked?"
-],
-[
-"nar",
-"Silence. Forty thousand people, all down the Row, turning to look."
-],
-[
-"a9_sabe",
-"Asked. Not told. Not Weighed. Asked. For anything. Ever."
-],
-[
-"nar",
-"Nobody answers. Because nobody has."
-],
-[
-"nar",
-"{N} watches their faces. Forty thousand faces, all the way down the Row, in the fire-pit light. Iron faces. Weighed at six. Told what they were. Never once asked what they wanted. Not about anything. Not a job, not a house, not a name for a baby."
-],
-[
-"think",
-"That's what Measuring was. That's what Weighing is. It's the opposite of being asked."
-],
-[
-"a9_sabe",
-"Then I'm asking. This boy's going down to stop her. He's half empty. If you want to, give him a spark. Just one. You don't have to. That's the point."
-],
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"At first, nothing. Then an old man at the nearest fire pit gets up. He walks over. He holds out his hand. One grey spark. Iron light. He puts it in {N}'s palm."
-],
-[
-"nar",
-"Then a kid. Then her mother. Then a line. Then the whole Row, forty thousand people, one at a time, all night, a spark each."
-],
-[
-"nar",
-"{N} holds out his hand and they come. One by one. He doesn't take. He can't take. Orrel took the part of him that could. He can only hold his hand open and let people decide."
-],
-[
-"nar",
-"It takes all night. {N} sits on an upturned crate at the top of the shaft with his hand out, and they come, one at a time. Each one stops. Each one looks at him. Some say something. Most don't."
-],
-[
-"crowd",
-"For my Da. Fourth Chain. They took his light for a machine."
-],
-[
-"crowd",
-"For the singer. He gave me bread."
-],
-[
-"crowd",
-"I don't know why. I just want to. Is that allowed?"
-],
-[
-"me",
-"That's the whole point."
-],
-[
-"nar",
-"A woman with a baby asks if the baby can give. {N} doesn't know. The baby grabs his finger, hard, the way babies do. Something warm and tiny and absolutely certain goes into his hand. The woman bursts into tears. So does {N}, a bit. He blames the smoke from the fire pits. Nobody believes him."
-],
-[
-"nar",
-"A boy of about six puts his tiny grey spark in {N}'s hand and then looks at his own empty palm, worried."
-],
-[
-"crowd",
-"Will it come back?"
-],
-[
-"me",
-"...No. Not that one. You'll make new ones. You'll grow them. That one's mine now. I'll look after it."
-],
-[
-"nar",
-"The boy nods, very seriously. Then he goes and tells everyone in the queue that the Saltgate boy promised to look after his spark, and after that, everyone says it. 'Look after it.' Forty thousand times."
-],
-[
-"nar",
-"Rhee's family comes in the middle of the night. His wife with her inky fingers. The two older children. And Mira, in her nightdress and coat, with the wooden SALTGATE weight round her neck."
-],
-[
-"nar",
-"Mira puts her hand in {N}'s. A tin spark. Small and bright and very determined. She frowns at it as it goes, like she's checking it does what it's told."
-],
-[
-"crowd",
-"I gave you my lucky weight. Now I'm giving you my spark. You'd better win. That's two things."
-],
-[
-"me",
-"That's a lot. I'll try."
-],
-[
-"crowd",
-"Don't try. Papa says trying is what brass says when it's not going to."
-],
-[
-"nar",
-"Behind her, Rhee goes very red. His wife laughs out loud. Rhee doesn't argue. He puts his own hand in {N}'s, the brass spark of an Envoy who has learned to swim, and gives without a word."
-],
-[
-"nar",
-"Then Ossery. Huge, careful, kneeling so he's level. His spark is slow and heavy, like a cart going downhill. 'Impossible to stop,' Isolde had said about him once. It goes into {N}'s hand and sits there, solid as a stone."
-],
-[
-"a8_ossery",
-"Eleven years, I hoped I'd never hit iron. Now I'm giving to it. That's a good end to a story, champion. I'd like to see the next one."
-],
-[
-"nar",
-"Near dawn, Sabe comes last. She unwraps her iron weight, the one she's kept in cloth for twenty years so it wouldn't clink. She takes it off her neck. She puts it down on the stone at her feet. Then she holds out her hand with a spark in it."
-],
-[
-"a9_sabe",
-"Never been asked before. Not once in forty-one years. ...It feels like being a person."
-],
-[
-"nar",
-"She says it gruffly. She holds her hand over his for a long time before she lets go of the spark. Like she's checking he's real."
-],
-{
-"choice": [
-{
-"t": "Take it, and say thank you.",
-"note": "You took Sabe's spark and said thank you. She said it was the first thank you she'd ever heard from anyone not iron.",
-"steps": [
-[
-"me",
-"Thank you. Sabe. Thank you."
-],
-[
-"a9_sabe",
-"...Don't make it a thing. Iron doesn't cry."
-],
-[
-"nar",
-"Iron does, actually. Just not in front of people. {N} looks the other way until she's finished."
-]
-]
-},
-{
-"t": "Give her one of yours back.",
-"note": "You gave Sabe one spark back in exchange. She didn't know what to do with it. She kept it.",
-"steps": [
-[
-"nar",
-"{N} takes her spark. Then he takes one of his own, one of the old white ones, and puts it in her empty hand."
-],
-[
-"a9_sabe",
-"...What's that for?"
-],
-[
-"me",
-"So it's a swap. Not a gift. Iron and the Saltgate. Even."
-],
-[
-"nar",
-"Sabe looks at the white spark in her palm for a long time. Then she closes her hand around it, and puts the hand against her chest, and doesn't say anything at all."
-]
-],
-"set": {
-"a15_sabe_swap": 1
-}
-}
-]
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"Lio comes after Sabe. He's been at the back of the queue all night, on purpose. He holds out his hand and stops."
-],
-[
-"a8_lio",
-"I gave my mum's light to the Taker. Not on purpose. They took it from her when she died. I've always thought, that's the one thing nobody ever gave on purpose in my family. Nobody ever got asked."
-],
-[
-"a8_lio",
-"So I'm asking myself. And I'm saying yes. For her too."
-],
-[
-"nar",
-"His spark is tin-coloured and bright and shaking a bit. It goes into {N}'s hand and sits next to Mira's, the two tin lights side by side, like they know each other."
-],
-{
-"L": "me",
-"R": "a9_sabe"
-},
-[
-"nar",
-"Iron light isn't grey. It never was. It was just tired. In his hand, it turns gold. Then white. Then something with no name."
-],
-[
-"think",
-"Given. Not taken. Forty thousand times."
-],
-[
-"nar",
-"By dawn, {N} is standing. He doesn't feel full. He feels like a lamp with forty thousand wicks."
-],
-[
-"nar",
-"And the Deep feels it. All of Shaft Forty lights up from the bottom, and a wave of light comes roaring up the stairs, like the Deep is coming up to see what's happening."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c89b1",
-"name": "The Surge",
-"area": "shaft",
-"tier": 48,
-"mission": "boss",
-"waves": [
-[
-[
-"lampless",
-22
-],
-[
-"weigher",
-12
-]
-]
-],
-"ally": "a9_sabe",
-"boss": "a15_surge",
-"tip": "Boss! The Deep is surging up the shaft. You've got forty thousand sparks in your hand. Show them what they gave you!"
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"nar",
-"When the surge breaks, the light doesn't go back down. It hangs in the shaft like a curtain. And in the middle of it, a shape. Long and slow and gentle. The Deepling."
-],
-[
-"nar",
-"It hangs over the shaft like morning mist, gold and silver and iron-grey and tin-bright, all mixed up. Forty thousand colours. People on the Row stand in their doorways and look up at it with their mouths open. Most of them have never seen their own light from the outside before."
-],
-[
-"nar",
-"It reaches out with something that isn't a hand. It touches {N}'s forehead. And he sees: the bottom of the Deep. A woman made of gold, with her arms open, and the Deep pouring into her like water down a drain."
-],
-[
-"a10_seren",
-"...What did it show you?"
-],
-[
-"me",
-"She's not opening it. She's emptying it. Into herself."
-],
-[
-"a10_seren",
-"...Then when it's empty, she'll be the Deep. Everything that was in it. In her. All the light that ever was, on any shore."
-],
-[
-"a10_seren",
-"And everyone born after that gets their light from her. Or doesn't. If she decides."
-],
-[
-"think",
-"A Measuring that never ends. One woman with a brass plate, forever."
-],
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"a10_seren",
-"So. We go down. Two thousand steps. Through the broken floor. Into the Deep, where she is. And then?"
-],
-[
-"me",
-"I don't know yet."
-],
-[
-"a10_seren",
-"...You came all this way without a plan?"
-],
-[
-"me",
-"I came with forty thousand people's sparks and a bad song. Penhallow did the maths. Marrow did the counting. I just turn up."
-],
-[
-"nar",
-"Seren stares at him. Then she laughs. Properly. The way she laughed on Scale Eight, on her back in the sand. Then she gets up and goes to sharpen her sword, still laughing, shaking her head."
-],
-{
-"gain": {
-"gold": 2940,
-"xp": 9100
-}
-},
-[
-"log",
-"Sabe asked Iron Row: who here has ever been asked? Nobody had. Then she asked. Forty thousand people gave me a spark each, all night."
-],
-[
-"log",
-"Iron light isn't grey. It was just tired. I feel like a lamp with forty thousand wicks. The Deepling showed me: Orrel is emptying the Deep into herself."
-]
-]
-},
-{
-"id": "c90",
-"act": 15,
-"title": "Two Shores",
-"req": 50,
-"blurb": "Patched sails from home. Blue felt on Iron Row. Nine old weights come down nine hundred steps.",
-"steps": [
-{
-"title": "Two Shores"
-},
-{
-"bg": "weighhouse"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"nar",
-"More ships arrive at Calder harbour. Not grey sails. Patched ones. From the Saltgate."
-],
-[
-"nar",
-"Commander Corin Vasse, with his hands in gloves. Grell. Daws with nets. Wex with fire pits and a price list. Quill, carrying four brass plates and a roll of blue felt."
-],
-[
-"nar",
-"{N} stares. He wasn't supposed to come. He was supposed to hold the Saltgate. That was the plan. That was the whole point of two ends."
-],
-[
-"me",
-"Corin. The wall."
-],
-{
-"L": "me",
-"R": "corin"
-},
-[
-"corin",
-"Isolde's got the wall. She's better at it than me. She counts the waves now. She says the sea's afraid of her. I believe her."
-],
-[
-"corin",
-"And your mother sent a message by the signal lamps, which Pia taught the whole city in a week, which is terrifying. It said: 'Go and help my son. Bring everyone home. Bring the soup pot back, it's my good one.'"
-],
-[
-"corin",
-"My hands are useless. My mouth works. I can give orders. I've been practising. Calloway says I'm getting worse."
-],
-[
-"nar",
-"Behind him on the gangplank, Grell, holding his good hat on with one hand in the wind off the cliff. Mrs Fenn in her chair, which Bran is carrying, and complaining about. Quill with a folding table under his arm and a fresh book. Wex with a tray. Odile with a list. Calloway, last, very green, holding the rail."
-],
-[
-"calloway",
-"I'd like it noted that I've been sick four times. Once on Mr Grell's shoes. He was very gracious about it."
-],
-[
-"a6_grell",
-"I've had worse on them. I've been a councillor for twenty years."
-],
-[
-"nar",
-"Mrs Fenn gets off the ship, looks up at the cliffs of Calder, at the chains, at the forty thousand lamps, at the gold houses in the clouds. She sniffs."
-],
-[
-"a1_clerk",
-"Very tall. Very showy. I bet their filing's a mess."
-],
-[
-"nar",
-"Then she walks straight past the gold guards at the bottom of the steps, sits down at the foot of Iron Row in her own chair, which Bran has put down there for her, takes out her biscuit tin, and starts handing biscuits to iron kids. Within ten minutes she has a queue. Within twenty, she knows all their names."
-],
-{
-"L": "me",
-"R": "quill"
-},
-{
-"L": "me",
-"R": "corin"
-},
-[
-"me",
-"Is Mom...?"
-],
-[
-"corin",
-"Furious. Proud. Ironing. She ironed the same tablecloth for an hour after Pia's barrel note. Then she went to the Hall and gave a pinch at the table and told Quill to write 'For both of them' after her name. He did."
-],
-[
-"corin",
-"Isolde's sleeping on the wall. In Penhallow's old chair. She's timed the tide every hour for five days. She says if anyone asks, she's fine. That means she isn't. Come home soon, Vey."
-],
-[
-"nar",
-"Quill sets up a table in the middle of Iron Row. Blue felt. A clean book. He sits down and uncaps his pen."
-],
-[
-"quill",
-"If anyone else would like to give, for the Deep, on purpose, I'll write your name. And say thank you. Mrs Fenn insisted I keep that bit."
-],
-[
-"nar",
-"The queue goes down the Row and round the cliff."
-],
-[
-"nar",
-"Mrs Fenn sets up next to Quill with a second book. She writes names on the left and little notes on the right, the way Lio did on the ship. 'Likes the colour blue.' 'Has a cat called Weight, as a joke.' 'Very nervous. Gave anyway.' Quill tells her it's not regulation. She tells him she's seventy-four and can do what she likes."
-],
-[
-"nar",
-"Grell carries water up and down the queue with the iron kids, pole across his shoulders, two buckets. Every time he passes the gold houses, he looks up at them. He doesn't say anything. He doesn't have to."
-],
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"nar",
-"{N} sits by the table for an hour, watching. A fisherman from the Saltgate gives. Then an iron grandmother. Then Daws, grumbling. Then a gold guard, one of the ones who walked away from the Row in the fight, who stands in the queue for forty minutes with his head down and gives without saying a word."
-],
-[
-"quill",
-"Name, please?"
-],
-[
-"crowd",
-"...Forty-four. We have numbers. Not names."
-],
-[
-"quill",
-"Then pick one, please. I'll wait. I'm very good at waiting now. I used to be very bad at it."
-],
-[
-"nar",
-"The fisherman stands there with his hand on the blue felt for a long time. The whole queue waits behind him. Nobody pushes. Then he says, quietly: 'Pell. Like the old man who gave my cousin a room, over the sea.' Quill writes it down. Pell. Then he says thank you. The fisherman walks away saying it to himself. Pell. Pell. Like he's trying it on."
-],
-[
-"nar",
-"{N} watches the queue for a while from the steps above. Iron. Tin. Brass. A few gold, at the very back, standing in line for the first time in their lives behind people who used to carry their water. A gold woman with pearls gets to the table. Quill asks her name. She says it. He writes it. Then he says thank you. Exactly the same way he said it to the fisherman. Exactly the same. She stands there for a moment, like she's waiting for more. There isn't any more. That's the point."
-],
-[
-"nar",
-"Then the bells of the Weighing House ring. All nine. Nine old people in gold robes walk down the nine hundred steps. The Gold Council. The ones who ran Calder under Orrel. Behind them, their own guards."
-],
-[
-"a10_seren",
-"My old teachers. They raised me with her. They're here to take the Row back while she's busy."
-],
-[
-"a10_seren",
-"I'll talk to them first. Then we'll see."
-],
-[
-"nar",
-"Seren climbs the nine hundred steps with {N} beside her. She hasn't been up them since the day she put her sword in Scale Seven. Every terrace, gold people stand in doorways and watch her pass. Some turn away. Some don't. One old woman, gold to the bone, with pearls, steps out of her door and bows. Not to {N}. To Seren."
-],
-[
-"a10_seren",
-"That's my old piano teacher. She hated me. I was terrible."
-],
-[
-"me",
-"She's bowing."
-],
-[
-"a10_seren",
-"...I know. I don't know what to do with that. Keep walking."
-],
-[
-"nar",
-"At the top of the steps, the Gold Council waits in a line. Nine old men and women in white and gold, with the biggest weights in Calder round their necks. Behind them, the Weighing House, and the window at the top where Orrel used to stand and watch."
-],
-[
-"a10_seren",
-"They taught me history. Manners. How to stand. Which fork. ...None of them ever asked me what I wanted for my birthday. Not once. I didn't know you were supposed to."
-],
-[
-"nar",
-"She talks. They don't listen. Gold never listens to gold that took its weight off."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c90b1",
-"name": "The Nine Hundred Steps",
-"area": "calder",
-"tier": 48,
-"mission": "clear",
-"waves": [
-[
-[
-"goldguard",
-24
-],
-[
-"archer",
-18
-]
-],
-[
-[
-"taker",
-7
-],
-[
-"goldguard",
-16
-]
-],
-[
-[
-"weigher",
-16
-],
-[
-"archer",
-16
-]
-]
-],
-"ally": "corin",
-"tip": "The Gold Council's guards are pushing onto Iron Row. Drive them back up the steps!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c90b2",
-"name": "The Gold Council",
-"area": "calder",
-"tier": 48,
-"mission": "boss",
-"waves": [
-[
-[
-"goldguard",
-18
-],
-[
-"weigher",
-8
-]
-]
-],
-"ally": "a10_seren",
-"boss": "a15_council",
-"tip": "Boss! Nine old weights holding on with everything they have. Seren is beside you. Show them it's over."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"nar",
-"The Council goes down. Eight of the nine old people are dead on the steps in their gold robes, burned through, their big weights rolling down the stairs. The oldest is still breathing, just. Seren kneels in front of him. She takes his gold weight gently off his neck."
-],
-[
-"nar",
-"Nobody cheers. Iron Row has come up the nine hundred steps behind them, the first time in four hundred years, and they stand on the top terrace in their grey jackets with their crowbars, looking at the eight dead on the stones and the one still breathing. Nobody laughs. They just look. It's the last thing the Gold Council ever gets. Being looked at."
-],
-[
-"a10_seren",
-"You taught me everyone has a weight. You were wrong. It was a good lesson anyway. I learned the opposite."
-],
-[
-"nar",
-"The old man looks up at her. His face is crumpled and confused, like someone waking up in a room they don't recognise."
-],
-[
-"crowd",
-"...Seren. Little Seren. You were so good. You were the best of all of them. We were so proud."
-],
-[
-"a10_seren",
-"I know. That's why it took me so long."
-],
-[
-"nar",
-"He nods, like that's fair. Then he breathes out and doesn't breathe in again. Seren holds his hand until it goes cold."
-],
-{
-"choice": [
-{
-"t": "Lay their weights on Quill's table.",
-"set": {
-"a15_council_give": 1
-},
-"note": "You had the Gold Council's nine weights laid on Quill's table, for Iron Row to see.",
-"steps": [
-[
-"me",
-"Take their weights down to Quill's table. All nine. Let the Row see what they wore."
-],
-[
-"nar",
-"Seren carries them down herself, nine heavy gold weights on one cord. Quill writes nine names in the Giving Book, the names they had before the gold. Nobody asks him to. He just does it."
-]
-]
-},
-{
-"t": "Lock their weights in the Weighing House.",
-"set": {
-"a15_council_lock": 1
-},
-"note": "You had the Gold Council's weights locked in their own Weighing House, with their scales.",
-"steps": [
-[
-"me",
-"Lock their weights in the Weighing House. With their scales. They can stay with what they loved."
-],
-[
-"a10_seren",
-"That's cruel."
-],
-[
-"me",
-"It's a nice building. They built it."
-]
-]
-}
-]
-},
-{
-"L": "me",
-"R": "a8_lio"
-},
-[
-"nar",
-"Lio sits down on the top step of the Weighing House, where a year ago he took off his tin weight and threw it into the clouds. He looks down at the nine hundred steps, at the queue for Quill's table winding all the way down the cliff to Iron Row."
-],
-[
-"a8_lio",
-"When I was six, I stood on that scale in there. Everybody watched. The arm went up a little bit. Tin. The man in the gold robe gave me a weight and said, 'Go down to the sixth terrace.' I went. I never came up again until you."
-],
-[
-"a8_lio",
-"Now look. There's a man with a blue cloth and a book halfway down the cliff, asking everybody their names. Even the ones with numbers."
-],
-{
-"gain": {
-"gold": 2980,
-"xp": 9200
-}
-},
-[
-"log",
-"Ships from home. Corin can't use his hands but he can give orders. Quill set up a Giving Table on Iron Row. The queue went round the cliff."
-],
-[
-"log",
-"The Gold Council came down to take the Row back. Seren talked first. Then they died on their own steps. She held her old teacher's hand till it went cold."
-]
-]
-},
-{
-"id": "c91",
-"act": 15,
-"title": "Down Again",
-"req": 50,
-"blurb": "Two thousand steps. Step nine hundred and twelve. Seven through.",
-"steps": [
-{
-"title": "Down Again"
-},
-{
-"bg": "shaft"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Shaft Forty. Two thousand steps. A lamp every twenty. Dad has relit all of them."
-],
-[
-"nar",
-"Going down: {N}, Dad, Seren, Sabe, Teo, Hanne, Lio. Corin stays at the top. Somebody has to shout orders down the shaft, and he's getting good at shouting."
-],
-{
-"if": "a14_pia_stay",
-"then": [
-[
-"nar",
-"And Pia. Of course Pia. Right behind {N}, one hand holding the back of his coat, the way the iron kids held Lio's on the ship."
-]
-],
-"else": [
-[
-"nar",
-"And Pia. Of course Pia. Next to Dad, who has her hand and isn't letting go, and won't, he says, until she's thirty."
-]
-]
-},
-[
-"nar",
-"At the top of the shaft, Corin shakes everyone's hand. He doesn't make a speech. Sabe gives Dad a lamp, the one from her own door. Quill gives Hanne a fresh notebook. Mrs Fenn gives everyone a biscuit, and makes them eat it in front of her, and checks."
-],
-[
-"nar",
-"Then they go down. One lamp every twenty steps. Teo's moss still on the walls from last time, soft and green and glowing. Dad touches every lamp. He says hello to each one, quietly, by number."
-],
-[
-"a8_aran",
-"Three hundred. Four hundred. That's where I sat my first winter. ...Six hundred and eleven. Drips. Bring a hat."
-],
-[
-"hanne",
-"You know the map off by heart."
-],
-[
-"a8_aran",
-"I am the map. Half of it's my handwriting."
-],
-[
-"nar",
-"At step one thousand three hundred and forty, Dad stops and puts his finger to his lips. Everyone stops. In the quiet, they can hear it. Breathing. Slow and deep, from somewhere inside the rock. 'Something breathes here. Do not stop,' says the old map."
-],
-[
-"a8_aran",
-"Four hundred years it's been breathing. Nobody knows what it is. Nobody's ever stopped long enough to find out. We're not going to be the first."
-],
-[
-"nar",
-"They don't stop. But Teo, at the back, puts his hand on the rock as he passes, very gently, the way he'd pat a sleeping dog. A little moss grows there. The breathing doesn't change. Maybe it likes it."
-],
-[
-"nar",
-"At step nine hundred and twelve, the stair is blocked with fallen rock. Iron Row dug through it in the nine days. There's a gap now, just wide enough for one person."
-],
-[
-"nar",
-"Teo goes first. He's been quiet since the top. Quieter. He hasn't let go of Marrow's book once."
-],
-[
-"nar",
-"In the rock, still glowing faintly, there's a white line. Like a spear's light, pressed into stone."
-],
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"Teo stops. He puts his big green hand flat on the white line."
-],
-[
-"teo",
-"Five. All out. Good."
-],
-[
-"nar",
-"He says it in her voice. Exactly her voice. It echoes up the shaft and down it, and for a second everyone on the stair goes cold, because it sounds so much like she's there, leaning on the wall, counting."
-],
-[
-"nar",
-"Then he takes the book out of his shirt. He opens it to the last page, where it says FIVE in his own big letters, under hers. He takes the pencil stub. He writes something else. Nobody sees what."
-],
-[
-"nar",
-"Then he tears out the page, folds it small, and pushes it into a crack in the rock, right next to the white line. And climbs through."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"hanne",
-"What did he write?"
-],
-[
-"me",
-"I don't know. I'm not going to ask."
-],
-[
-"hanne",
-"...No. Me neither. I'm not writing that down. It's the first thing I've ever not written down."
-],
-[
-"nar",
-"Hanne stands at the white line for a long time after Teo goes through. Then she takes off her glove and puts her own hand where his was. Flat. On the stone where Marrow held the shaft."
-],
-[
-"hanne",
-"Forty-two."
-],
-[
-"nar",
-"She says it so quietly only {N} hears. Then she puts her glove back on and climbs through."
-],
-[
-"nar",
-"Seren watches all of it from the back. She's never seen anyone mourn on the Row before. In the Weighing House, when gold died, they took the weight off the body and put it in a box and wrote the number in a book. That was all."
-],
-[
-"a10_seren",
-"...Who was she?"
-],
-[
-"me",
-"She counted us. Every landing. Every time. She said nobody counted her when she was new."
-],
-[
-"nar",
-"Seren looks at the white line for a long time. Then, very awkwardly, like she's never done it before, she puts two fingers on the stone, next to Hanne's handprint. 'Counted,' she says, quietly. Teo, on the other side of the gap, hears it, and nods."
-],
-[
-"nar",
-"Then he climbs through the gap. Everyone does. {N} counts them through out loud. Seven. All through."
-],
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"On the other side of the gap, Teo is waiting. He's counting. He counts every one of them as they come through. Out loud. Like she would."
-],
-[
-"teo",
-"One. Two. Three. Four. Five. Six. Seven. Eight. ...Eight. All out. Good."
-],
-[
-"nar",
-"His voice cracks on the last word. He doesn't stop. He just says it again, louder. 'Good.' Then he turns and goes on down, Marrow's spear lighting the stair in front of him."
-],
-[
-"nar",
-"Below the gap, something has made a nest in the shaft. It's been eating the light that spills up from the Deep. It's very big now."
-],
-{
-"choice": [
-{
-"t": "Creep along the wall. Quietly.",
-"note": "Below the gap you tried to creep past the nest along the shaft wall. It didn't work for long.",
-"steps": [
-[
-"nar",
-"They try to creep along the shaft wall, one at a time, in the shadows between the lamps. Sabe goes first. She's done it on cliff ledges her whole life. Lio next. Then Hanne, on her toes, holding her breath."
-],
-[
-"nar",
-"Then Teo, who is very large, and very kind, and very bad at creeping. A stone falls. It bounces down the shaft for a long, long time."
-],
-[
-"nar",
-"Below, in the bright, something opens an eye."
-]
-],
-"set": {
-"a15_creep": 1
-}
-},
-{
-"t": "Straight down the middle. Fast.",
-"note": "Below the gap you went straight down the middle of the stair, fast. The nest woke up anyway.",
-"steps": [
-[
-"me",
-"We're not creeping. Not on Marrow's stair. Straight down. Fast."
-],
-[
-"nar",
-"They run. Down the stair, round and round, lamps flashing past. Below, in the bright, things lift off the walls and turn toward them like sunflowers. Lots of them."
-]
-],
-"set": {
-"a15_rush": 1
-}
-}
-]
-},
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c91b1",
-"name": "Below Nine Hundred",
-"area": "shaft",
-"tier": 49,
-"mission": "escape",
-"waves": [
-[
-[
-"lampless",
-26
-],
-[
-"bat",
-22
-]
-],
-[
-[
-"deepeel",
-20
-],
-[
-"weigher",
-14
-]
-],
-[
-[
-"taker",
-7
-],
-[
-"lampless",
-18
-]
-],
-[
-[
-"drake",
-6
-],
-[
-"goldguard",
-14
-]
-]
-],
-"ally": "teo",
-"time": 70,
-"tip": "Fight your way down past the nest to the bottom of the shaft!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c91b2",
-"name": "The Stair Wyrm",
-"area": "shaft",
-"tier": 49,
-"mission": "boss",
-"waves": [
-[
-[
-"bat",
-18
-],
-[
-"lampless",
-12
-]
-]
-],
-"ally": "teo",
-"boss": "a15_wyrm",
-"tip": "Boss! It nests where Marrow held the stair. Don't let it have that spot."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"When the Wyrm falls, the shaft below is bright. Too bright. Like walking into the sun."
-],
-[
-"nar",
-"Teo is breathing hard, leaning on Marrow's spear. The spear is glowing in his hand, brighter than it ever did for him before. He looks at it, surprised. Then he looks back up the shaft, toward step nine hundred and twelve."
-],
-[
-"teo",
-"...She's helping. I think. Or I'm just tired. Either way."
-],
-[
-"nar",
-"Nobody argues. Pia reaches out and touches the spear, once, very lightly, as she passes. So does Hanne. So does Seren, who never met her. It's the Row's way. Nobody had to teach it to them."
-],
-[
-"a8_aran",
-"On the Row, we say the chain remembers everyone who ever held it. Maybe spears are the same."
-],
-[
-"hanne",
-"The Deep's light is coming up faster than it should. It's not flowing. It's draining. Like a bath with the plug out."
-],
-[
-"hanne",
-"At this speed, I give it a day. Then it's empty. Then the coasts."
-],
-{
-"gain": {
-"gold": 3020,
-"xp": 9300
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "pia"
-},
-{
-"L": "me",
-"R": "a9_sabe"
-},
-[
-"nar",
-"Sabe walks next to Dad on the long stretch between thirteen and fourteen hundred, where the stair is only wide enough for one, and then for two, and then for one again. She doesn't talk. She never talks on the stair. But at the lamp that always goes out, the one at fourteen hundred, she stops and relights it herself, with her own match, before Dad can."
-],
-[
-"a9_sabe",
-"Nine days you weren't here. I did your lamps. All the way down. Every one. Don't look at me like that."
-],
-[
-"a8_aran",
-"...I'm not looking at you like anything."
-],
-[
-"a9_sabe",
-"You are. You've got the face. The singing face. Don't you dare."
-],
-[
-"nar",
-"He doesn't sing. But he hums, very quietly, for the next hundred steps, and Sabe pretends she can't hear."
-],
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"They rest on step one thousand. The step where Dad scratched their names. Pia finds them under the bracket. Maren. Ren. Pia. And ARAN, in {N}'s bad spelling, with Dad's one fixed letter."
-],
-[
-"nar",
-"Pia looks at it for a long time. Then she takes out her own little knife, the one Dad gave her on the ship, and under all four names, very carefully, she scratches a fifth word."
-],
-[
-"pia",
-"HOME."
-],
-[
-"a8_aran",
-"...We're not home yet, love."
-],
-[
-"pia",
-"I know. It's for later. So the step knows."
-],
-[
-"nar",
-"Dad looks at the word for a long time. Then he puts his hand on it. His big rough lamp-man's hand, over his daughter's small careful letters. He doesn't say anything. He doesn't need to."
-],
-[
-"nar",
-"Lio takes the knife from {N}. The bone-handled one. He kneels by the step and, under MAREN and {N} and PIA and ARAN, and Pia's HOME, he scratches one more word, carefully, in Calder letters. Nobody asks what it says. Later, Pia asks him privately, and he tells her, and she goes very red and doesn't tell anyone. It says LIO. Just that. A name, where his weight used to be."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"nar",
-"Hanne sits on step one thousand with her new notebook from Quill. NOTEBOOK 15. She writes for a long time. When {N} looks over, it isn't numbers. It's a letter. 'Dear Mum. I am on step one thousand of a shaft that goes to the bottom of the world. I've been counted forty-three times. If I don't come back, my maps are under the bed. The good ones are in the sock drawer. Love, Hanne.'"
-],
-[
-"hanne",
-"Don't read over my shoulder."
-],
-[
-"me",
-"Sorry."
-],
-[
-"hanne",
-"...You can read the last line. That's the important one."
-],
-[
-"nar",
-"The last line says: 'P.S. I'm not scared. That's a lie. I'm writing it down anyway.'"
-],
-[
-"log",
-"Down Shaft Forty again. Marrow's spear light is pressed into the rock at step 912. Teo said: Six. All out. Good. I counted seven through."
-],
-[
-"log",
-"Beat the Stair Wyrm where Marrow held the stair. Hanne says the Deep has one day. It's draining like a bath with the plug out."
-]
-]
-},
-{
-"id": "c92",
-"act": 15,
-"title": "The Opened Deep",
-"req": 50,
-"blurb": "The glass floor is gone. Orrel floats in a waterfall of light.",
-"steps": [
-{
-"title": "The Opened Deep"
-},
-{
-"bg": "deep"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a9_orrel"
-},
-[
-"nar",
-"The glass floor is gone. Smashed. Where it was, there's a hole into the Deep, and light pouring up out of it like a waterfall in reverse."
-],
-[
-"nar",
-"The air is so bright it hurts. Hanne's pencil isn't glowing now. It's burning, very faintly, at the tip, and she has to keep licking her thumb and pinching it out. Teo's moss doesn't grow here. It just turns to gold dust the moment it touches the rock."
-],
-[
-"a8_aran",
-"This was the most beautiful place I've ever seen. Last time. Look at it now. It's like a house with all the windows smashed."
-],
-[
-"nar",
-"Lio stands at the edge where the glass used to be. The last time he was here, he knelt down and his breath turned gold for one second, and he thought it was his mum. He looks down now at the waterfall, roaring away into the dark, and his face goes very still."
-],
-[
-"a8_lio",
-"If she was down there... she's going too. Isn't she. With everything else."
-],
-[
-"me",
-"Not if we stop it."
-],
-[
-"nar",
-"Lio nods. He doesn't cry. He takes out his list, the one from the ship, two thousand and six names with little notes, and folds it very small and puts it inside his shirt, against his chest. Like Teo with Marrow's book. Like {N} with Calloway's letter. Everybody down here is carrying somebody."
-],
-[
-"a8_lio",
-"...Then stop it. Please. I never got to say goodbye."
-],
-[
-"nar",
-"Through the hole, there's light falling. Not water. Light. A waterfall of it, pouring down from every side of the broken glass into the dark below, roaring like the sea in a storm. It's the most beautiful thing {N} has ever seen. It's also the saddest. It's going the wrong way."
-],
-[
-"nar",
-"In the middle of the waterfall, floating, Magistra Orrel. Her arms open. The light pouring into her. Her skin is starting to glow from the inside."
-],
-[
-"nar",
-"Around the edge of the broken floor, three hundred gold kneel in a ring. Their gold weights are glowing, all of them, linked by thin threads of light to Orrel. Like strings on a puppet. Like chains. They don't move. Their eyes are open. They're not asleep. They're being used."
-],
-[
-"a10_seren",
-"...That's Iver. That's Cass. I trained with them. They're... she's using them. As pipes."
-],
-[
-"nar",
-"Three hundred gold guards in a ring around the hole. Each one standing perfectly still, hands at their sides, eyes open, staring at nothing. Threads of light run from their chests to Orrel in the middle of the waterfall, thin as hair, glowing. Like the pipes. Like the chains. Like the old Measuring lamps under a city two hundred years ago."
-],
-[
-"a10_seren",
-"She's using them as drinkers. Her own guard. They came down here because they loved her."
-],
-[
-"a9_orrel",
-"Mr Vey. You came. Half empty, I thought. You're not. Who filled you?"
-],
-[
-"nar",
-"She looks at his hand. At the light in it. All the colours. Gold, brass, tin, iron. Mom's yellow lamp spark. Dad's steady one. Mira's bright tin. A baby's."
-],
-[
-"me",
-"Forty thousand people. I asked."
-],
-[
-"nar",
-"Something moves in her face. Surprise. Then something worse. Doubt."
-],
-[
-"a9_orrel",
-"Asking doesn't scale. It never has. I've watched people for sixty years. They give a little, and then they forget."
-],
-[
-"a9_orrel",
-"Saltmere asked. Your city asked, for a few months. Calder asked once, four hundred years ago, before I was born. And every time, people stopped coming. Got busy. Forgot. And every time, something drowned."
-],
-[
-"me",
-"Then you remind them."
-],
-[
-"me",
-"So you remind them. Every week. Forever. That's the job."
-],
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"me",
-"You were tin. Once. Your mother did laundry. You told me. On my step."
-],
-[
-"nar",
-"Orrel's face changes. Not much. A flicker. Like something moving under ice."
-],
-[
-"a9_orrel",
-"I was tin for six years. Then I was Weighed again, and again, and again, every year, and every year I was a little heavier than they expected. Gold at twenty. I never stopped climbing. I never once looked down. If you look down, you remember the laundry."
-],
-[
-"me",
-"My mom says looking down is how you know where your feet are."
-],
-[
-"a9_orrel",
-"...Your mother sounds like mine."
-],
-[
-"nar",
-"For a second, the waterfall seems to slow. Just a little. Like someone has put their thumb over the end of a hose. Then Orrel closes her eyes, and it roars again."
-],
-[
-"nar",
-"Seren steps up beside {N}. Her sword is out. Her hand is shaking. Orrel looks at her, for the first time, and her face softens, very slightly. Like a teacher looking at a good student who has made a mistake."
-],
-[
-"a9_orrel",
-"Seren. You came down. With iron. With the boy. I asked you to come home, and you came here instead."
-],
-[
-"a10_seren",
-"This IS home. You said so. 'When this is done, nobody will have to be weighed.' This is where it's being done. So I'm home."
-],
-[
-"a9_orrel",
-"...You always were too clever. I taught you that. I'm sorry I did."
-],
-{
-"L": "me",
-"R": "a9_orrel"
-},
-[
-"a9_orrel",
-"That's not a job. That's a prayer."
-],
-{
-"choice": [
-{
-"t": "\"Then it's a prayer. I'll say it every week.\"",
-"note": "You told Orrel you'd say the prayer every week, forever. She looked, for a second, almost jealous.",
-"steps": [
-[
-"me",
-"Then it's a prayer. Fine. I'll say it every week. Forever. And so will Quill. And Mrs Fenn. And Pia, and Ada, and Bo. Every Tuesday."
-],
-[
-"nar",
-"For one second, Orrel looks at him with something that isn't anger or pity. It looks almost like envy. Then it's gone."
-]
-],
-"set": {
-"a15_prayer": 1
-}
-},
-{
-"t": "\"Let them go. The gold in the ring.\"",
-"note": "You asked Orrel to let the gold in the ring go. She said they volunteered. Seren said that was a lie.",
-"steps": [
-[
-"me",
-"Let them go. The gold. In the ring. They're people."
-],
-[
-"a9_orrel",
-"They volunteered, Mr Vey."
-],
-[
-"a10_seren",
-"LIAR. Iver can't swim. He's terrified of water. He'd never volunteer to stand over the Deep. You TOLD him to."
-],
-[
-"nar",
-"Orrel doesn't answer. That's an answer."
-]
-],
-"set": {
-"a15_ring": 1
-}
-}
-]
-},
-[
-"nar",
-"She closes her hand. Her gold guards come up out of the light, all around the broken floor."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c92b1",
-"name": "The Broken Floor",
-"area": "deep",
-"tier": 49,
-"mission": "clear",
-"waves": [
-[
-[
-"goldguard",
-24
-],
-[
-"weigher",
-16
-]
-],
-[
-[
-"taker",
-8
-],
-[
-"lampless",
-20
-]
-],
-[
-[
-"goldguard",
-20
-],
-[
-"weigher",
-14
-]
-]
-],
-"ally": "a10_seren",
-"tip": "Orrel's guards are made of stolen Deep light now. Clear the broken floor!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c92b2",
-"name": "Magistra Orrel",
-"area": "deep",
-"tier": 50,
-"mission": "duel",
-"boss": "a15_orrel1",
-"tip": "Boss! Orrel, brimming with the Deep. She's strong, but she hasn't finished filling up. Hit her NOW."
-}
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Orrel staggers. Then she lets go of the edge and drops down into the waterfall of light. Into the Deep itself. Gone."
-],
-[
-"nar",
-"And the backlash comes up the hole like a wave. It hits Dad. He was standing closest to the edge, lighting a lamp so the others could see."
-],
-[
-"nar",
-"He goes down hard. He doesn't get up straight away."
-],
-[
-"nar",
-"{N} is already running. Seren grabs him by the back of the coat and hauls him round to face her. Her eyes are very bright."
-],
-[
-"a10_seren",
-"He's breathing. I can see him breathing. Look at the gold. Look at the ring. The threads are snapping. If they all snap at once with nobody there, three hundred people fall in the hole. Your father would tell you to help them. You know he would."
-],
-[
-"nar",
-"She's shaking. She's holding on to {N}'s coat with both hands. It isn't clear who's holding up who."
-],
-[
-"nar",
-"Then she lets go, and turns, and runs to the ring, and {N} runs after her."
-],
-[
-"nar",
-"{N} looks at Dad. Dad, on his back on the rock, lifts one hand. Thumb up. Then points. At the ring. At the gold."
-],
-[
-"me",
-"DAD."
-],
-[
-"a8_aran",
-"...I'm fine. I'm fine. Leg. Probably. Your mother will be furious."
-],
-{
-"gain": {
-"gold": 3060,
-"xp": 9400
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"nar",
-"Around the broken floor, the threads of light snap. The three hundred gold fall over like dolls, one after another. Then they start to wake up. Confused. Crying. Holding their gold weights and looking at them like they've never seen them before."
-],
-[
-"nar",
-"Seren goes from one to the next, kneeling, checking. 'Iver. Iver, it's me.' 'Cass.' 'Dell.' She knows every name."
-],
-[
-"a10_seren",
-"Iver. Iver, look at me. It's Seren. You owe me three silver from cards. You're not allowed to die until you pay."
-],
-[
-"nar",
-"A gold guard with a scar through his eyebrow opens his eyes. He stares at her short hair. Her dented armour. The iron people behind her."
-],
-[
-"crowd",
-"...Seren? You look terrible."
-],
-[
-"a10_seren",
-"I know. I've never felt better. Can you stand? Lean on the iron girl. She's stronger than she looks. Everyone down here is."
-],
-[
-"nar",
-"Pia goes with her, without being asked, with the water bottle. The gold take water from a fourteen-year-old Saltgate girl in a soot-covered coat. None of them say anything about it."
-],
-[
-"nar",
-"Dad sits against the rock with his leg out in front of him at an angle legs aren't meant to go. He's very white. He's looking at {N}, not at his leg."
-],
-[
-"a8_aran",
-"Don't come over here. Don't you dare. I'm fine. Go and help the gold. That's what you're for. You've got their sparks in your hand too, somewhere. From the queue. I saw some of them in it."
-],
-[
-"nar",
-"By the time the last gold guard is pulled back from the edge, there are three hundred of them sitting on the rock in rows, wrapped in iron jackets, shivering. Sabe walks along the line handing out water from a skin. Nobody in the history of Calder has ever seen iron give water to gold. The gold don't know what to say. Most of them say thank you. They've never said it to iron before. It comes out strange, like a word in another language."
-],
-[
-"a9_sabe",
-"Don't thank me. Thank the boy. He's the one who's going to jump down that hole in a minute. Somebody has to say thank you to him before he does something that stupid."
-],
-[
-"log",
-"The glass floor is smashed. Orrel floats in a waterfall of light, filling up. 'Asking doesn't scale.' 'So you remind them. Forever.'"
-],
-[
-"log",
-"Beat her once. She dropped into the Deep itself. The backlash hit Dad. Leg. Mom will be furious."
-]
-]
-},
-{
-"id": "c93",
-"act": 15,
-"title": "Dad's Lamp",
-"req": 50,
-"blurb": "A broken leg, a line of lamps, and the way home.",
-"steps": [
-{
-"title": "Dad's Lamp"
-},
-{
-"bg": "deep"
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Dad's leg is broken. Badly. He's sitting against the rock with his back to the hole, splint made from a lamp pole, cleaning the glass of a lamp like it's any other Tuesday."
-],
-[
-"a8_aran",
-"I can't come down. You'll need light where you're going. It's dark under the waterfall. Where she's drained it, it's dark."
-],
-[
-"a8_aran",
-"So I'll be the lamp. Here, at the edge. You look up, you see me. That's the way home."
-],
-[
-"me",
-"You did this before. Rowed out and didn't come back."
-],
-[
-"a8_aran",
-"No. This time I'm staying exactly where everyone can see me. That's the opposite. I've thought about it a lot."
-],
-[
-"nar",
-"He says it lightly. But his face is grey with pain, and his hands are shaking as he strikes the match. {N} kneels down next to him. He doesn't know what to say. Dad does it for him."
-],
-[
-"a8_aran",
-"When you were four, you used to wake up in the night and shout for me. Not your mother. Me. Because I'd always say the same thing. Do you remember what?"
-],
-[
-"me",
-"...No."
-],
-[
-"a8_aran",
-"'I'm here. Look for the lamp.' And I'd light the little one by your bed. And you'd look at it and go back to sleep. Every night. For a year."
-],
-[
-"a8_aran",
-"So. I'm here. Look for the lamp. That's all you have to do."
-],
-[
-"nar",
-"He lights the lamp. Then another. Then he puts them in a line along the edge of the hole, every twenty steps, like the shaft."
-],
-[
-"a8_aran",
-"Fourteen years I lit lamps at the bottom of a cliff, and nobody looked. Look at this one. Promise."
-],
-{
-"L": "me",
-"R": "pia"
-},
-[
-"nar",
-"{N} helps him with the lamps. They work together, the way they did on the Row the morning after Marrow. Trim. Light. Set. One every few steps along the edge of the hole, curving round in a line, until there's a little path of yellow light all the way round the broken floor."
-],
-[
-"a8_aran",
-"When you look up from down there, you won't see the rock. You won't see the shaft. It'll all be light. You'll only see these. Small. Yellow. Not like the Deep. That's how you'll know which way is up."
-],
-[
-"me",
-"What if they go out?"
-],
-[
-"a8_aran",
-"Then I'll light them again. That's my whole job. That's been my whole job my whole life. I'm very good at it."
-],
-[
-"nar",
-"{N} sits back on his heels and looks at the line of lamps. Little yellow lights on black rock, curving round the edge of a hole full of roaring gold. They look ridiculous. They look like the bravest thing he's ever seen."
-],
-[
-"pia",
-"They look like the kitchen lamps you hung on the Saltgate. The night before the fleet."
-],
-[
-"a8_aran",
-"That's the idea, love. Same lamps. Same job. Bigger hole."
-],
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"Teo kneels down by Dad's leg and puts his big green hand on it, very carefully, above the break. Moss grows. Soft. Thick. It wraps the leg like a bandage, holding it straight. Dad hisses, then sighs."
-],
-[
-"a8_aran",
-"...That's better. That's much better. Where did you learn that?"
-],
-[
-"teo",
-"My nan. She did it for the dog. The dog was fine."
-],
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"Pia sits down next to Dad with her arms folded."
-],
-[
-"pia",
-"I'm staying with him."
-],
-[
-"a8_aran",
-"Pia..."
-],
-[
-"pia",
-"Someone has to hand you the oil. You can't reach the can with your leg like that. And someone has to make sure you don't sing. You're going to sing, aren't you? I can tell."
-],
-[
-"a8_aran",
-"...I might sing a little."
-],
-[
-"pia",
-"Then I'm definitely staying."
-],
-[
-"nar",
-"Lio sits down on Dad's other side. He doesn't say anything. He just starts unpacking lamps from the bags, lining them up on the rock in a row, checking the wicks, the way Dad showed them all on the boat. Pia hands him the oil. Their fingers touch. Neither of them looks at the other."
-],
-[
-"a8_aran",
-"...Ah. Well. That's another thing your mother's going to kill me for."
-],
-{
-"choice": [
-{
-"t": "\"Okay. Look after him.\"",
-"note": "You let Pia stay with Dad at the edge as his lamp-hand. She took it very seriously.",
-"steps": [
-[
-"me",
-"Okay. Look after him. Every lamp."
-],
-[
-"pia",
-"Every lamp. Rule one. You come home. Look up and you'll see us."
-]
-],
-"set": {
-"a15_pia_lamp": 1
-}
-},
-{
-"t": "\"No. Come with me.\"",
-"note": "You told Pia to come with you. She said no. For the first time, she was right to.",
-"steps": [
-[
-"me",
-"No. You come with me. Rule one. I keep you where I can see you."
-],
-[
-"pia",
-"...No. You need to see HIM. To come back. If I'm with you, you'll look at me, and forget to look up. I know you."
-],
-[
-"nar",
-"{N} opens his mouth to argue. She's right. He closes it again."
-],
-{
-"set": {
-"a15_pia_lamp": 1
-}
-}
-]
-}
-]
-},
-{
-"L": "me",
-"R": "hanne"
-},
-{
-"L": "me",
-"R": "teo"
-},
-[
-"nar",
-"Teo kneels by the edge of the hole and looks down into the light. He's been very quiet since step nine hundred and twelve. He takes Marrow's book out and holds it over the hole for a second, like he's showing it to someone. Then he puts it back in his shirt."
-],
-[
-"teo",
-"She'd count us now. Before we went down. So I'm doing it."
-],
-[
-"nar",
-"He counts. Out loud. {N}. Seren. Sabe. Hanne. Lio. Teo. Then he looks back at the lamps on the edge. Dad. Pia."
-],
-[
-"teo",
-"Eight. All here. Good."
-],
-{
-"L": "me",
-"R": "hanne"
-},
-[
-"hanne",
-"Twelve hours. Maybe. I'm not good at guessing. I hate guessing."
-],
-[
-"hanne",
-"If it gets faster, less. If something happens down there, more. I can't tell. Nobody can. There's no map for this. I checked."
-],
-[
-"nar",
-"She holds up the old shaft map, the iron one, four hundred years of notes. At the very bottom, below the last step, there's only one word, in a hand nobody knows. 'Here.' Then nothing. Hanne looks at it for a long time. Then she takes out her burning pencil and writes, underneath, very small: 'We came.'"
-],
-[
-"nar",
-"{N} kneels by the hole and looks down. Under the waterfall, the Deep is a huge round cave of light, gold at the edges. And in the middle, a darkness, growing. Not shadow. Empty. Like a hole cut in a painting."
-],
-[
-"nar",
-"Every few seconds, a little more of the gold at the edge goes grey. Then dark. Like a lamp being turned down, one notch at a time."
-],
-[
-"think",
-"That's her. Drinking. Every second. And what's left behind doesn't heal. It just stops."
-],
-[
-"nar",
-"{N} looks down into the light for a long time. Seren comes and stands next to him, looking too."
-],
-[
-"a10_seren",
-"If you go down there and don't come back, I'm going to be furious."
-],
-[
-"me",
-"You'd get over it."
-],
-[
-"a10_seren",
-"No. I wouldn't. I've never been furious at anyone before. Only scared of them. I'd like to try being furious, at least once, at someone who deserves it. Don't make it you."
-],
-[
-"nar",
-"Hanne sits down by the lamps and starts drawing. Not a map. A picture. Dad against the rock with his mossy leg. Pia with the oil can. Lio with a lamp in each hand. The little yellow line curving round the hole. She draws fast, the way {N} told her to on the barge, a year ago, before her memory could start lying."
-],
-[
-"hanne",
-"In case. Somebody should have this one. Even if it's only me."
-],
-[
-"nar",
-"She tears it out and gives it to Dad. Dad looks at it for a long time. Then he folds it along the middle, carefully, and tucks it inside his shirt, next to the drawing of {N} asleep on the Tuesday sheets."
-],
-[
-"nar",
-"Below the hole, something is coming up. It's dark. Not shadow. Light that has gone out. The parts of the Deep Orrel has already emptied. Dead water, and it's rising."
-],
-{
-"music": "battle"
-},
-{
-"battle": {
-"id": "c93b1",
-"name": "The Lamp Line",
-"area": "deep",
-"tier": 50,
-"mission": "protect",
-"waves": [
-[
-[
-"lampless",
-28
-],
-[
-"bat",
-22
-]
-],
-[
-[
-"deepeel",
-20
-],
-[
-"weigher",
-16
-]
-],
-[
-[
-"taker",
-8
-],
-[
-"lampless",
-20
-]
-],
-[
-[
-"goldguard",
-18
-],
-[
-"drake",
-6
-]
-]
-],
-"ally": "a9_sabe",
-"protect": "a8_aran",
-"tip": "The dark water is rising toward Dad's lamps. Keep it off him. He's the way home!"
-}
-},
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c93b2",
-"name": "The Dark Tide",
-"area": "deep",
-"tier": 50,
-"mission": "boss",
-"waves": [
-[
-[
-"lampless",
-20
-],
-[
-"goldguard",
-10
-]
-]
-],
-"ally": "teo",
-"protect": "a8_aran",
-"boss": "a15_dark",
-"tip": "Boss! The part of the Deep that already died. It wants the lamps out. Don't let it."
-}
-},
-{
-"music": "story"
-},
-{
-"L": "me",
-"R": "a8_aran"
-},
-[
-"nar",
-"The dark sinks back down. The lamps are still lit. All of them."
-],
-[
-"nar",
-"Sabe is on one knee at the edge of the lamp line, her iron weight unwrapped, her crowbar bent. Teo is next to her, moss growing on his knuckles where he hit the dark. Behind them, Dad and Pia and Lio have not let a single lamp go out. Not one."
-],
-[
-"a9_sabe",
-"Iron holds. That's what we do. Go on, boy. We'll hold."
-],
-[
-"nar",
-"Then she looks at Dad. Dad, with his broken leg, a lamp in each hand, still humming. She shakes her head."
-],
-[
-"a9_sabe",
-"Fourteen years I worked next to you, Aran. You were the worst singer on the Ninth Chain. You're the worst singer at the bottom of the world, too. ...Don't stop."
-],
-[
-"a10_seren",
-"I'm coming down with you."
-],
-[
-"me",
-"Seren..."
-],
-[
-"a10_seren",
-"She raised me. She taught me to read. Whatever she is now, she's still the only mother I ever had. I'm not letting you go down there and talk to her without me. You'd say something nice and she'd eat you alive."
-],
-[
-"nar",
-"Dad looks at Seren. Then at {N}. Then he nods, very slightly, the way lamp-men nod across a dark street."
-],
-[
-"a8_aran",
-"Go on. I'll be here. I'm good at waiting. Ask your mother."
-],
-{
-"choice": [
-{
-"t": "\"I love you, Dad.\"",
-"set": {
-"a15_love": 1
-},
-"note": "You told Dad you love him. He said it back first, actually. Then you.",
-"steps": [
-[
-"me",
-"I love you, Dad."
-],
-[
-"a8_aran",
-"I said it first. Fourteen years ago. To a boy asleep on the sheets. You weren't listening. That's fine. Go."
-]
-]
-},
-{
-"t": "\"Mom's going to kill you.\"",
-"set": {
-"a15_momkill": 1
-},
-"note": "You told Dad Mom is going to kill him. He laughed so hard the lamps shook.",
-"steps": [
-[
-"me",
-"Mom's going to kill you."
-],
-[
-"nar",
-"Dad laughs so hard the lamps shake. It's the first time {N} has heard him really laugh. It sounds like his own laugh. Weird."
-],
-[
-"a8_aran",
-"Yes. I'm looking forward to it. Go."
-]
-]
-},
-{
-"t": "Give him a spark.",
-"set": {
-"a15_dadspark": 1
-},
-"note": "You gave Dad one of your sparks. His lamps burned brighter.",
-"steps": [
-[
-"nar",
-"{N} takes one spark out of the forty thousand. Just one. He puts it in Dad's hand. Iron hands. The spark stays."
-],
-[
-"a8_aran",
-"...Oh. That's what it's like. Okay. Go. Before I cry in front of Sabe."
-]
-]
-}
-]
-},
-[
-"nar",
-"{N} stands at the edge of the hole. Below him, the waterfall of light, roaring down into the dark. Behind him, a line of small lamps in the rock, and a man with a broken leg and a girl with an oil can, humming."
-],
-[
-"think",
-"Look for the lamp."
-],
-[
-"nar",
-"He steps off the edge."
-],
-{
-"gain": {
-"gold": 3100,
-"xp": 9500
-}
-},
-[
-"log",
-"Dad's leg is broken. He's staying at the edge as a lamp. 'This time I'm staying exactly where everyone can see me.'"
-],
-[
-"log",
-"Held the lamp line against the Dark Tide. Twelve hours left. Going down under the waterfall. Look up, see Dad. That's the way home."
-]
-]
-},
-{
-"id": "c94",
-"act": 15,
-"title": "Undertow",
-"req": 50,
-"blurb": "The first trick he ever made, in a sewer. With forty thousand sparks.",
-"steps": [
-{
-"title": "Undertow"
-},
-{
-"bg": "deep"
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"nar",
-"Under the waterfall, the Deep is a cave made of light. Enormous. Gold at the edges, black in the middle, where Orrel has drunk it dry."
-],
-[
-"nar",
-"{N} falls a long way. Then he isn't falling. He's floating, the way you float in the sea on a warm day, on your back, looking up. The light holds him. It's warm, and very old, and very tired, and it knows him. He can feel it remembering him. A baby in a jar. A boy in a sewer. A hand on the glass."
-],
-[
-"think",
-"Hello again."
-],
-[
-"nar",
-"Somewhere far above, very small, there's a line of lamps. Steady. Yellow. One of them is moving a little from side to side, like someone is waving it."
-],
-[
-"nar",
-"Seren lands next to him, hard, on her knees, on nothing. She stands up slowly. She looks round at the light. Her short hair lifts like it's underwater."
-],
-[
-"a10_seren",
-"...It's warm. I thought it would be cold. She always said the Deep was cold. That it didn't care about anyone."
-],
-[
-"me",
-"She was wrong. It cares. It's just very tired."
-],
-[
-"nar",
-"Around them, in the light, there are shapes. Faint. Moving. People. Thousands. Millions. Everyone who ever lived on any shore, going round and round in the light like leaves in a river. Some of them turn to look. A woman in an apron. A man with a lamp pole. A girl, about nine, with a blue door behind her."
-],
-[
-"nar",
-"At the very centre, Orrel. She isn't floating any more. She's standing on nothing, and the Deep is pouring into her from every side. She's taller. Brighter. Her edges are starting to look like water."
-],
-[
-"a9_orrel",
-"Too late, Mr Vey. Nearly full. When it's all in me, I'll hold it. Every coast safe. Forever. Nobody will ever need to be asked."
-],
-[
-"me",
-"Nobody will ever get to say yes."
-],
-[
-"a9_orrel",
-"Saying yes is a luxury. For people with time. The Deep doesn't have time. I've done the maths, Mr Vey. For sixty years. Every night. Asking doesn't scale."
-],
-[
-"think",
-"Penhallow did the maths every night too. He got a different answer. Because he put the people in the sum. She just put the light."
-],
-[
-"a10_seren",
-"She can't hear you. She hasn't heard anyone in sixty years."
-],
-{
-"if": "a14_asked_o",
-"then": [
-[
-"me",
-"Magistra. The weight on Scale Seven. The O. Whose was it?"
-],
-[
-"nar",
-"Orrel's face, made half of water now, flickers. For one second she's just an old woman, very small, very far away."
-],
-[
-"a9_orrel",
-"...Stop asking me that."
-],
-[
-"think",
-"It's the only thing she can still hear. That question."
-]
-],
-"else": [
-[
-"think",
-"She's been talking to herself for sixty years. In letters. To people she never touched."
-]
-]
-},
-{
-"choice": [
-{
-"t": "\"What was your mother's name?\"",
-"note": "In the Deep, you asked Orrel her mother's name. She answered before she could stop herself.",
-"steps": [
-[
-"me",
-"What was your mother's name? The laundress. In the yard like ours."
-],
-[
-"nar",
-"Orrel's face goes still. All of it. Even the parts made of water."
-],
-[
-"a9_orrel",
-"...Hessa. Hessa Orrel. Tin. She folded the Magistra's sheets. She was very good at corners."
-],
-[
-"nar",
-"She stops. She looks surprised, like someone who's opened a drawer they thought was empty. For a second, just a second, she isn't drinking. The light at the edges flickers brighter."
-],
-[
-"think",
-"That's it. That's the bit she can't weigh."
-]
-],
-"set": {
-"a15_hessa": 1
-}
-},
-{
-"t": "Say nothing. Look for the lamps.",
-"note": "In the Deep, you said nothing to Orrel. You looked up for Dad's lamps instead.",
-"steps": [
-[
-"nar",
-"{N} doesn't answer her. There's nothing to say that she hasn't already weighed and put on a shelf. He looks up instead."
-]
-]
-}
-]
-},
-[
-"nar",
-"Seren is standing very close to him. Her sword is out, but she's not holding it like she's going to use it. She's holding it like a kid holds a toy in the dark. Her eyes haven't left Orrel's face once."
-],
-[
-"nar",
-"{N} looks up. Far, far above, through the waterfall, at the edge of the broken floor, there's a line of tiny yellow lamps. Steady. Every twenty steps. And next to them, two figures, one big, one small, waving."
-],
-[
-"think",
-"There they are. That's the way home."
-],
-[
-"think",
-"Then don't talk. Pull."
-],
-[
-"think",
-"Undertow. The first trick I ever made. Push hard, the light stays in the air, and pulls everything in."
-],
-[
-"think",
-"I made it in a sewer to blow up a slime. Let's see what it does with forty thousand sparks."
-],
-[
-"nar",
-"He thinks about the sewer. The smell. The drip. Bran counting. The stone face with no ear. Fourteen and terrified and E-minus, pushing everything he had into one point in the air, because a slime was coming and he didn't know any other way."
-],
-[
-"nar",
-"Fourteen years old. Forty a night. A slime the size of a dog in Culvert Nine, and his hornets bouncing off it, and Bran yelling. And then, without thinking, he'd pulled. Not pushed. Pulled. A tiny ball of light that sucked in everything round it and then burst. He'd called it Undertow later, because Hanne said every trick needs a name or it doesn't know it's real."
-],
-[
-"think",
-"I didn't know what it was. I just knew I had to pull things toward me. Because nothing ever came toward me on its own."
-],
-[
-"think",
-"Now forty thousand things came toward me. On their own. Because they were asked."
-],
-[
-"nar",
-"{N} raises his hand. He doesn't throw. He holds. A tiny point of light forms in the air between him and Orrel. And it starts to pull."
-],
-[
-"nar",
-"It's small. Smaller than any spark he's made since the sewer. A little knot of light, sitting in the middle of his palm, quiet. And inside it, forty thousand sparks. Mom's lamp spark. Dad's. Pia's. Mira's tin one. Ossery's heavy one. The baby's. Sabe's, on top, the last one, iron and fierce."
-],
-[
-"nar",
-"He doesn't push them. He asks them. One question, without words. 'Will you help?' And every one of them says yes. He can feel it. Like a whole street at night, in pyjamas, putting their hands up."
-],
-[
-"nar",
-"Not at her. At what she took. Every pinch of every person on the First Shore. Every gram of Deep. It all leans, very slightly, toward the point. Toward going back."
-],
-[
-"a9_orrel",
-"...What are you doing?"
-],
-[
-"me",
-"Giving it a choice."
-],
-{
-"L": "me",
-"R": "a10_seren"
-},
-[
-"a10_seren",
-"What do you need?"
-],
-[
-"me",
-"Time. And for her not to notice."
-],
-[
-"a10_seren",
-"...I've been the thing she notices for seventeen years. I can do that."
-],
-[
-"nar",
-"And Seren walks forward, alone, into the light, with her sword down and her short hair burning gold at the tips. She stands in front of Orrel and says, very clearly, the way you'd say it to a teacher: 'Magistra. I'd like to tell you what I think everything weighs.'"
-],
-[
-"nar",
-"Orrel turns. For the first time in sixty years, she listens to somebody else."
-],
-{"panel":[{"bg":"deep","who":"me","side":"l","fx":"sparks","px":0.74,"py":0.45,"cam":"in","cap":"A tiny point of light. Inside it, forty thousand sparks."},{"bg":"deep","who":"a10_seren","side":"r","fx":"gold","cap":"Seren walks forward, alone, into the light."},{"bg":"deep","who":"a9_orrel","side":"r","fx":"glow","cam":"in","cap":"For the first time in sixty years, she listens."}]},
-{
-"L": "me",
-"R": "a9_orrel"
-},
-[
-"nar",
-"All the pinches inside her feel it. Four hundred thousand pinches of four hundred thousand people. Gold and brass and tin and iron. Every one of them was taken. None of them was ever asked."
-],
-[
-"nar",
-"{N} can feel them too. Through the Undertow. Little voices, not words, just feelings. A fisherman's pinch, tired. A child's, surprised. Ottile's. The woman who brought Dad sour apples. He met her light on the shaft stairs, a year ago. He'd know it anywhere."
-],
-[
-"think",
-"You never got asked either. Any of you. Not once."
-],
-[
-"nar",
-"And then, so faintly he almost misses it, from somewhere deep inside the light Orrel took, one small voice that isn't a feeling. A woman's voice. Tired. Kind. Saying a name. Not his. Hers. 'Ana. Ana, come and help me fold.' And Orrel, in the middle of the light, flinches like she's been slapped."
-],
-[
-"nar",
-"And now, for the first time, something is offering them a way home. Not pulling. Leaning. Like an open door with a light on."
-],
-{
-"music": "boss"
-},
-{
-"battle": {
-"id": "c94b1",
-"name": "Undertow",
-"area": "deep",
-"tier": 50,
-"mission": "boss",
-"waves": [
-[
-[
-"lampless",
-24
-],
-[
-"goldguard",
-14
-]
-]
-],
-"ally": "a10_seren",
-"boss": "a15_orrel2",
-"tip": "Final boss of the act! Orrel, half woman, half Deep. Your Undertow is pulling the stolen light out of her. Keep hitting until it all comes loose!"
-}
-},
-{
-"music": "tense"
-},
-{
-"L": "me",
-"R": "a9_orrel"
-},
-[
-"nar",
-"The Undertow bursts. Light tears out of Orrel in every direction. Gold. Grey. White. Every pinch she ever took, going home."
-],
-{"panel":[{"bg":"deep","fx":"burst","cam":"shake","sfxw":"FWOOOM","sfxpos":"c","sfxc":"#ffd36a","cap":"The Undertow bursts. Every pinch she ever took, going home."}]},
-[
-"nar",
-"She falls to her knees. Smaller. Just a woman. Old. Her edges still look like water."
-],
-[
-"nar",
-"Seren is beside her before {N} can move. Not with a sword. Kneeling. Holding Orrel's shoulders so she doesn't fall further. The Magistra looks up at the girl she raised. Her face is old now. Just old. A tired woman in white, with her hands shaking."
-],
-[
-"a10_seren",
-"I've got you. I've got you. I'm not letting go."
-],
-[
-"a9_orrel",
-"...You cut your hair."
-],
-[
-"a10_seren",
-"It got in the way."
-],
-[
-"nar",
-"Orrel almost laughs. It comes out as a cough. She looks down at her own hands, which are just hands now, old and spotted, the light running out of them like water out of a sieve. She looks surprised that they're hers."
-],
-[
-"a9_orrel",
-"I haven't seen my hands in forty years. I'd forgotten they had freckles. My mother had freckles."
-],
-[
-"nar",
-"Seren takes one of the freckled hands in hers. Holds it. Doesn't say anything. Orrel lets her."
-],
-[
-"nar",
-"Above them, very far away, the line of little yellow lamps is still there. One of them is still swinging from side to side. Somebody up there hasn't stopped waving."
-],
-[
-"a9_orrel",
-"You fool. You don't understand. The Deep's light was IN me. Holding it was the only thing keeping it from falling apart."
-],
-[
-"nar",
-"Around them, the cave of light shakes. The gold at the edges is going dark. Fast."
-],
-[
-"a9_orrel",
-"It's dying, boy. It's dying right now, and there's nothing holding it."
-],
-[
-"a9_orrel",
-"Then hold it yourself."
-],
-[
-"nar",
-"And the whole Deep, everything it has left, turns toward the spark that laughed, and pours."
-],
-{
-"gain": {
-"gold": 3150,
-"xp": 9600
-}
-},
-[
-"log",
-"Under the waterfall: Orrel, standing on nothing, drinking the Deep. 'Nobody will ever need to be asked.' 'Nobody will ever get to say yes.'"
-],
-[
-"log",
-"Undertow, with forty thousand sparks. Pulled every pinch she took out of her. Then the Deep started dying, and it turned to me, and poured."
-]
-]
-}
-],
-"jobs": [
-{
-"id": "j_a14_row",
-"tip": "Gold stragglers keep raiding Iron Row's soup kitchens. Clear them.",
-"name": "Soup Duty",
-"giver": "a9_sabe",
-"req": 50,
-"area": "mine",
-"tier": 47,
-"mission": "clear",
-"time": 0,
-"waves": [
-[
-[
-"knight",
-22
-],
-[
-"archer",
-16
-]
-],
-[
-[
-"golem",
-6
-],
-[
-"knight",
-14
-]
-],
-[
-[
-"mage",
-14
-],
-[
-"archer",
-14
-]
-]
-],
-"boss": null,
-"reward": {
-"gold": 1500,
-"xp": 4500
-},
-"intro": [
-[
-"a9_sabe",
-"Gold who won't give up keep stealing our soup. Our SOUP. That's a war crime on Iron Row."
-]
-]
-}
-],
-"pits": []
+"id":"a14",
+"cast":{
+
+},
+"bosses":{
+"a15_vanguard":{"name":"The Gold Vanguard","title":"The last gold who still believe her","draw":"golem","hp":56400,"dmg":190,"spd":100,"r":46,"s":3.2,"col":"#d8b048","bul":"#ffe8a0","pat":["fan","summon:knight","lunge","beam","slam","ring"]},
+"a15_surge":{"name":"The Surge","title":"The Deep, overflowing up the shaft","draw":"wraith","hp":57600,"dmg":194,"spd":120,"r":48,"s":3.4,"col":"#4a8ac0","bul":"#e0f8ff","pat":["spiral","beam","summon:wraith","ring","rain","teleport","spiral"]},
+"a15_council":{"name":"The Gold Council","title":"Nine old weights, holding on","draw":"golem","hp":58800,"dmg":198,"spd":65,"r":50,"s":3.5,"col":"#c8a040","bul":"#fff0a0","pat":["beam","slam","summon:knight","rain","spiral","slam","ring"]},
+"a15_wyrm":{"name":"The Stair Wyrm","title":"It nests on step 912","draw":"drake","hp":60000,"dmg":202,"spd":130,"r":50,"s":3.6,"col":"#4a4a5a","bul":"#d0d8ff","pat":["lunge","rain","beam","summon:bat","spiral","lunge","slam"]},
+"a15_orrel1":{"lives":true,"name":"Magistra Orrel","title":"Brimming · The Deep is pouring into her","draw":"person","hp":62000,"dmg":206,"spd":160,"r":22,"s":1.4,"col":"#1a1a24","bul":"#ffe08a","pat":["teleport","beam","spiral","ring","rain","teleport","fan","beam"],"cast":"a9_orrel"},
+"a15_dark":{"name":"The Dark Tide","title":"Where the light has already gone out","draw":"wraith","hp":63200,"dmg":210,"spd":115,"r":50,"s":3.6,"col":"#2a2a3a","bul":"#a0a0c0","pat":["ring","summon:wraith","spiral","slam","beam","rain","summon:knight"]},
+"a15_orrel2":{"lives":true,"name":"Orrel, Brimming","title":"Half woman, half Deep","draw":"person","hp":66000,"dmg":216,"spd":170,"r":24,"s":1.6,"col":"#c8a040","bul":"#fff4c0","pat":["beam","teleport","spiral","summon:wraith","rain","ring","teleport","fan","beam"],"cast":"a9_orrel"}
+},
+"chapters":[
+{"id":"c88","act":15,"title":"The Top of the Shaft","req":50,"blurb":"Back across the sea, with a friend who swore he'd never go home.",
+"steps":[
+{"title":"The Top of the Shaft"},
+{"bg":"ironship"},
+{"music":"story"},
+{"L":"me","R":"a8_lio"},
+["nar","The ship used to be gold. One of the crew spent the whole crossing scraping the paint off the rail with a knife. Now it's just wood again, pale and splintery."],
+["nar","Every sailor on board is iron. Pressed into the fleet, sent across the sea to burn a city, then told by a flashing tower that their home street was free. They're going home to see if that's true."],
+["nar","{N} stands at the bow with a long bundle of sailcloth on his back. Inside it is Marrow's spear. He hasn't unwrapped it since the wall."],
+["nar","Lio holds the rail beside him with both hands. He has only been sick four times this crossing. On the first crossing it was once an hour."],
+["a8_lio","I'm getting good at the sea. That's the one nice thing about this trip. Put it in your little book."],
+["me","You're grey."],
+["a8_lio","I'm grey because of that."],
+["nar","He points. Calder's black cliffs are coming up out of the fog. Chains hang down them like wet hair. Halfway up there's a long stripe of smoke and small fires. Iron Row."],
+["a8_lio","The night we met, I told you I was never going back. I had a speech. There was a bit about the moon in it. It was very good."],
+["me","You can stay on the ship."],
+["a8_lio","And let you walk in there with nobody who speaks gold? You'd say something polite and they'd hang you for it."],
+["think","He's scared and he's coming. That's the whole of Lio, really."],
+["nar","Lio left his forged brass weight on the dock at home, in front of his mother. But in his coat he still keeps one set of forged brass papers, the last of eleven. He keeps touching the pocket, like checking for a key."],
+{"bg":"calder"},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","The harbour is wrong. Orrel is gone. The Ninth Scale is broken. Iron Row is free on paper. And the dock scales are still standing on the quay, big brass pans, with gold clerks sitting behind them and their books open."],
+["crowd","Off the boat. One at a time. Onto the pan. The Council says the Weighing goes on until the Magistra comes back up."],
+["nar","The first sailor down the plank stops at the scale. Behind a rope at the end of the quay, an old woman is waving at him with both arms. He looks at the pan. At her. At the pan."],
+{"R":"a8_lio"},
+["a8_lio","They're weighing them home. These men burned half a coast for Calder, and Calder wants to know what they're worth before it lets them off the dock."],
+["a8_lio","I've still got one set of my old brass papers. I can walk us past like last time. Nobody looks twice at a porter."],
+["think","Lie our way in again. Or stop acting like this thing means anything."],
+{"choice":[{"t":"Break the scale.","set":{"a15_scale_broke":1},"note":"You broke the harbour scale in front of the whole dock. Calder will know you're back.","steps":[["nar","{N} walks down the plank, past the sailor, and puts one mote through the scale's beam where the brass is thinnest."],["nar","The arm snaps. Both pans hit the stones like two dropped cymbals. The clerk falls off his stool with the book still in his lap."],["me","It's broken. You'll have to write them down as people."],["nar","For a second nobody moves. Then the sailor steps over the pan and walks to his mother. Then the next one. Then the whole ship, iron going down the quay unweighed, and not one clerk getting up to stop it."],["nar","High on the cliff, a gold bell starts to ring. Then another."],["a8_lio","Well. They know you're here."],["me","Good. Saves knocking."]]},{"t":"Walk past on Lio's papers.","set":{"a15_scale_quiet":1},"note":"Lio's forged papers got them past one last time. Quiet. Nobody up the cliff knows you're back yet.","steps":[["nar","Lio goes first with the brass papers held out. The clerk barely looks up. {N} follows with his head down, a porter with a long bundle."],["a8_lio","Don't look back. I always look back. It's the worst bit."],["nar","{N} looks back. A sailor is standing very still on the pan while his mother waits behind a rope, and the clerk is writing down what her son weighs."],["think","Next time I walk past that thing, it goes in the sea."]]}]},
+{"bg":"ironrow"},
+{"music":"story"},
+{"L":"me","R":"a9_sabe"},
+["nar","Iron Row is a fort now. Walls of broken chain. A fire pit every twenty steps. Kids running buckets of sand. At the top, where the Row meets the cliff, there's one more wall, and behind it the round black mouth of Shaft Forty."],
+["a9_sabe","The lamp man's boy. With his light back. I can see it on you from here. Good. You'll need every bit."],
+["me","Where's my dad?"],
+["a9_sabe","Down. With her."],
+["nar","Sabe tells it short, the way iron tells everything. Orrel came up the Row with her own guard around her and Aran Vey on a chain. She went down Shaft Forty in the cage. Nobody has come up since."],
+{"R":"a10_seren"},
+["nar","Seren Gald is sitting on the barricade with her sword across her knees. There's a cut on her cheek, stitched badly. She looks at {N} the way she always does, like a sum she hasn't finished."],
+["a10_seren","She walked past me. I was standing in the road with my sword out, and she walked past me like I was a lamp post."],
+["a10_seren","She stopped for your father, though. He was limping and she waited for him. That's the part I keep thinking about."],
+["me","Who's holding the shaft?"],
+["a10_seren","The Vanguard. Sixty gold who still think she's coming back up with the sun in her pocket. They've chained themselves together, belt to belt, so nobody can run. It's an old gold thing. We used to think it was romantic."],
+["nar","{N} climbs the barricade to look. The shaft yard. The winch house with its big iron wheel. And across the shaft, high on the rock, a narrow ledge."],
+["think","That ledge."],
+["nar","He knows it. He sees it every night, just before he falls asleep. It's where the archer stood while Marrow was counting the winch."],
+["nar","There are archers on it now. Gold ones. Anybody who stands at that wheel, they can hit."],
+{"if":"a15_scale_broke","then":[["nar","The bells are still ringing up the cliff. Down in the yard, the Vanguard is forming up. They heard."]],"else":[["nar","Then one of the archers on the ledge points. At the barricade. At the porter with a bundle the shape of a spear. Down in the yard, the Vanguard starts to form up."]]},
+["a10_seren","They're coming for the wall. They want you before you get anywhere near that hole."],
+["nar","She stands up. She doesn't look at {N} while she does it."],
+["a10_seren","I'll hold it with you. Once. Not for you. I still haven't forgiven you for my family's tower. These are my people, and somebody they trained with should be the one standing in front of them."],
+{"music":"battle"},
+{"battle":{"id":"c88b1","name":"The Chain Barricade","area":"shaft","tier":47,"mission":"hold","waves":[[["goldguard",22],["archer",18]],[["taker",7],["goldguard",16]],[["weigher",16],["goldguard",16]],[["chainbound",6],["taker",5]]],"ally":"a10_seren","time":80,"tip":"The Vanguard is charging the Row's last wall. Hold it with Seren until they break."}},
+{"music":"tense"},
+{"L":"me","R":"a10_seren"},
+["nar","The charge breaks on the chain wall and falls back. The Vanguard drags its wounded into the shaft yard and closes up again, a long gold line across the lip of the shaft, belt chained to belt."],
+["nar","Seren wipes her sword on her trousers and sits back down on the barricade, breathing hard."],
+["a10_seren","That's my one. Don't ask for another."],
+["me","I wasn't going to."],
+["a10_seren","You were. You had the face."],
+["nar","{N} watches the gold line for a long time. Sixty people, chained together so none of them can run. Every one of them would rather die than step back."],
+["think","They chained themselves so nobody leaves. Which means nobody can stay, either. Wherever the end of the line goes, the rest go with it."],
+["nar","He turns round to Sabe and points past the ledge, up the cliff. The old work chains hang there, rusty and long, the ones Iron Row climbed every day for four hundred years."],
+["me","Up the chains, over the ledge, down on the end of their line. The end next to the hole."],
+["a9_sabe","Nobody's climbed those since the Ninth broke. They might not hold."],
+["me","You climbed them every day for twenty years."],
+["a9_sabe","I'm old, boy. Not stupid. ...Fine. Me and you. Mind your feet on the third bracket. It bites."],
+{"music":"boss"},
+{"battle":{"id":"c88b2","name":"The Gold Vanguard","area":"shaft","tier":47,"mission":"boss","waves":[[["goldguard",18],["archer",10]]],"ally":"a9_sabe","boss":"a15_vanguard","tip":"Boss! Come down on the end of their chained line, by the shaft. Break it and the rest follow."}},
+{"music":"tense"},
+{"L":"me","R":"a9_sabe"},
+["nar","The archers on the ledge go first. Sabe swings in off the chain and kicks the nearest one into the air, and he doesn't come down anywhere they can see."],
+["nar","Then {N} drops onto the end of the gold line, right on the lip of the shaft, and hits it with everything he has."],
+["nar","The last man in the line goes backwards over the edge. His belt chain snaps tight. The man next to him digs his heels in, and slides, and goes. Then the next. Then the next."],
+["nar","Nobody unhooks. They were never taught how. The chain pulls them over the lip one after another, gold scraping on stone, and the sound goes on down the shaft for a long, long time."],
+["nar","The captain is last. He holds on to the winch wheel with both hands while every one of his own men hangs off his belt. His arms shake. He looks at {N}. Then his fingers open."],
+["nar","The yard is very quiet after that. Somewhere far down the shaft, something metal is still falling, step by step."],
+["a9_sabe","Gold. Too proud to carry a knife for their own belts."],
+{"music":"story"},
+{"L":"me","R":"a8_lio"},
+["nar","{N} walks to the winch. He unwraps the sailcloth, slowly, and stands Marrow's spear against the wheel where she used to stand."],
+["nar","Lio comes up the Row behind him, puffing, with a bag of bread nobody asked him to carry. He stops when he sees the wheel."],
+["a8_lio","Is that the one?"],
+["me","That's the one."],
+["nar","Lio puts his hand on the iron. Then takes it off fast, like it's hot. It isn't."],
+["nar","{N} goes to the lip of the shaft and looks down. For a moment it's black. Then light comes rushing up out of the deep, gold and blinding, like a breath. It hangs there. Then it drains back down, and the black comes back."],
+["think","She's drinking. Every one of those is her swallowing."],
+["a8_lio","How do you go down a hole that does that?"],
+["me","I don't know yet. But it's ours now."],
+{"gain":{"gold":2900,"xp":9000}},
+["log","Back in Calder. The dock scales still run. Iron Row is a fort. Dad is down Shaft Forty with her."],
+["log","The Vanguard chained themselves together so nobody could run. Took the end of the line. The rest followed it down. The shaft head is ours."]
+]},
+{"id":"c89","act":15,"title":"Forty Thousand Lamps","req":50,"blurb":"Two thousand steps down, and the dark eats every light {N} makes. Every light but one kind.",
+"steps":[
+{"title":"Forty Thousand Lamps"},
+{"bg":"shaft"},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","That night {N} sits on the lip of Shaft Forty with his legs over the edge and tries to see the way down."],
+["nar","He throws one mote out over the hole to light the first steps. It doesn't light anything. It wobbles. Then it slides sideways and down, faster and faster, like a drop of water on a tipped plate, and it's gone before it reaches the first landing."],
+["think","That wasn't falling. That was being pulled."],
+["nar","He tries three at once. They go together, in a little spiral, like bathwater round a plug. He tries a Lancet, a hard straight line of light. It bends like a reed in a river and snaps off into the black."],
+["nar","Then the shaft breathes out. Gold comes roaring up from below, so bright he can't see the steps, or the walls, or his own hand. It hangs. It drains away. Black again."],
+["think","When she breathes out, it's too bright to see. When she breathes in, it's black, and she drinks anything I light."],
+["think","Two thousand steps. Some of them broken. In the dark. With nothing I can hold up."],
+{"L":"me","R":"a9_sabe"},
+["nar","Behind him, Sabe hangs a lamp on the hook by the winch house door. An ordinary iron lamp, oil and a wick, with a dent in the glass. She sits on the step under it and starts mending a glove."],
+["nar","The shaft breathes out again. Gold roars up past them. {N}'s hair lifts toward it. The loose threads on Sabe's glove lift toward it."],
+["nar","The lamp flame doesn't move. It stands straight up in its glass, small and yellow, like nothing is happening at all."],
+["nar","{N} gets up. He holds his hand next to the glass. Warm. Plain fire. He watches it all through the next breath, and the next."],
+["think","Oil. Wick. A match. Nothing in that flame ever came out of the Deep. She can't drink it, because it was never hers."],
+["me","Sabe. How many lamps are there on the Row?"],
+["a9_sabe","One on every door. Your father started that, his first winter here. Said the night shift should be able to find home without counting doors in the dark. Forty thousand, near enough. Iron counts its lamps. We pay for the oil."],
+["me","And the stair. Is there anywhere to hang a lamp down there?"],
+["a9_sabe","Brackets. Every twenty steps, all the way down. Your father again. He dug it, he lit it. Why?"],
+["nar","{N} looks down the black hole, then back up the Row, at forty thousand small yellow lights on forty thousand doors."],
+["me","Because I need all of them."],
+["nar","Sabe puts the glove down."],
+["a9_sabe","That's every light the Row has. In a fort. With the gold still on the cliff above us. Take them, and every family on the Row sits in the dark until you come back up. If you come back up. And you'll lose half of them down there."],
+["me","I know."],
+["a9_sabe","Then somebody has to ask them."],
+{"choice":[{"t":"Ask the Row yourself.","set":{"a15_asked_row":1},"note":"You stood up and asked forty thousand strangers for help. You're bad at asking. You did it anyway.","steps":[{"L":"me","R":"a8_lio"},["nar","{N} climbs onto the winch house roof. Lio climbs up after him, because Iron Row speaks Calder and {N} doesn't, not well."],["nar","Down the Row, people come to their doors. A lot of people. {N} has fought things the size of houses. His knees have never felt like this."],["me","I'm going down to get my dad, and to stop her. It's dark down there, and she eats any light I make. She can't eat yours. I need your lamps. Not your light. Your lamps. The ones on your doors."],["me","You'll sit in the dark. I'll lose some of them. I'm sorry. I'm asking anyway."],["nar","Lio shouts it down the Row in Calder. It takes him a lot longer than it took {N}."],["me","What did you say?"],["a8_lio","What you said. With manners in. You don't put any in, so I add them. It's my job."]]},{"t":"Ask Sabe to do it.","set":{"a15_sabe_asked":1},"note":"You asked Sabe to ask the Row for you. She did. She made sure you knew it.","steps":[["me","They'd say yes to you."],["a9_sabe","That's exactly why you should be the one asking."],["me","Sabe. Please."],["nar","She looks at him for a long moment. Then she gets up, walks to the top of the Row and shouts down it in Calder. It's short. It doesn't sound polite. Doors start opening anyway."],["a9_sabe","Next time it's you. I'm not your mouth."]]}]},
+{"L":"me","R":"a9_sabe"},
+["nar","At first nothing happens. Then an old man with no front teeth unhooks the lamp from his door and walks it up the Row in both hands, careful, like a bowl of soup."],
+["nar","Then the woman next door. Then a boy carrying two. Then the whole Row is moving, a river of small yellow flames running uphill in the dark, and behind it, door after door going black."],
+["nar","Some of the gold who threw down their weights come too, from the barricade, carrying their own lamps. Fancy ones, with coloured glass. Nobody says anything about the colour."],
+["nar","Nobody gives {N} anything but oil and wick and glass. That's all he asked for. It's still more than he's ever been given in one night."],
+["nar","The chain crews take over. They tie lamps onto work chains, forty to a chain, and wait at the lip with them."],
+["nar","{N} watches the shaft breathe. In. Out. In. He times it on his fingers, against the drips from the winch house roof, until he has it."],
+["me","She drinks for a long time and breathes out for a short time. Lower them in the black. Get them into the brackets before the gold comes up. The flood goes up the middle. In the brackets, they're tucked in the wall."],
+["a9_sabe","You heard him. Down in the black. Back in the wall. Anyone who gets burned, it's his fault."],
+["nar","They work all night. Chains go down in the dark, lamps swing into brackets, the gold roars up the middle of the shaft and past them, and when it drains away, the little flames are still there. A ring of them. Then two rings. Then ten."],
+{"L":"me","R":"a8_lio"},
+["a8_lio","It looks like a street. Upside down. Going the wrong way."],
+["me","It is a street. It's theirs."],
+["nar","Lio sits on the edge next to him with an empty oil jar in his lap. He's been carrying them up the Row all night. His shirt is black to the elbows."],
+["a8_lio","I lived down there until I was eleven. Fifth terrace. I found our door in the dark by counting lamps from the corner. Seven, eight, nine, ours."],
+["me","Which one's yours now?"],
+["a8_lio","Somewhere down that hole. Ring thirty, maybe. My mother will hate it. She always says lamps go on doors, not in holes, and people go in beds, not in shafts."],
+["think","His mother's back on our Row, singing about herring to Odile's washing. I bet she doesn't miss this cliff one bit."],
+["nar","Near dawn the shaft doesn't breathe in. It breathes out, and keeps breathing out."],
+["nar","The gold comes up slow and thick this time, like water in a well that's been filled too fast. It doesn't rush up the middle. It fills the whole shaft, wall to wall, and the lowest ring of lamps goes out. Then the next ring. Then the next. Each one drowned in light."],
+["a8_lio","That's not a breath. That's too much."],
+["think","She's drinking faster than it can come out. It's backing up. If it reaches the top, it pours out over the Row. Over all those dark doors."],
+["nar","Fourteen rings from the top, the light stops rising and stands up. It has a shape now. Long arms. No face. It reaches for the nearest lamp with a hand like poured honey."],
+{"L":"me","R":"a9_sabe"},
+["a9_sabe","Not those. Those are mine. Third one from the left is my mother's."],
+{"music":"boss"},
+{"battle":{"id":"c89b1","name":"The Surge","area":"shaft","tier":48,"mission":"boss","waves":[[["lampless",22],["weigher",12]]],"ally":"a9_sabe","boss":"a15_surge","tip":"Boss! The Deep is backing up the shaft and drowning the lamps. Push it back down before it reaches the Row."}},
+{"music":"tense"},
+{"L":"me","R":"a9_sabe"},
+["nar","{N} tears its arms off first. It doesn't care. It grows new ones. So he goes for the middle, where the light is thickest, and he keeps going for it, shot after shot, until his arm is shaking and the middle has a hole in it you could walk through."],
+["nar","The shape tries to close the hole. It can't. It sags. Then it comes apart all at once, like a wave hitting a wall, and falls back down the shaft as rain."],
+["nar","Big cold drops of gold, thousands of them. Every one goes out before it reaches the stair. Whatever made it into a shape doesn't make it again."],
+["nar","Below the fourteenth ring, every lamp is out, black and dripping. Above it, every one is still burning."],
+["a9_sabe","Fourteen rings held. The rest drowned. Get the crews up and the oil jars. We relight from the top, going down. Nobody sleeps."],
+{"music":"story"},
+["nar","Nobody sleeps. It takes the whole day. By the time the sun goes into the sea, the drowned rings are relit, and {N} stands at the lip and looks down."],
+["nar","The shaft breathes out, gold and roaring. It drains away. And through the black, all the way down, there are lamps. Small. Yellow. Steady. Two thousand steps of them, turning round and round into the dark, like a street that goes down instead of along."],
+["nar","Behind him, Iron Row sits on its doorsteps in the falling dark with no lamps at all, and watches him look."],
+["think","Somebody down there is going to look up and see that. I hope it's Dad."],
+{"gain":{"gold":2940,"xp":9100}},
+["log","My light can't go down the shaft. She drinks it. Oil and wick she can't drink. Iron Row lent me every lamp on every door."],
+["log","The Deep backed up the shaft at dawn and drowned fourteen rings. Broke it. Relit them all day. The way down is lit."]
+]},
+{"id":"c90","act":15,"title":"Two Shores","req":50,"blurb":"Patched sails from home, a folding desk, and a piece of paper that wants the right names on it.",
+"steps":[
+{"title":"Two Shores"},
+{"bg":"calder"},
+{"music":"story"},
+{"L":"me","R":"corin"},
+["nar","In the morning a fishing boat comes into Calder harbour with patched brown sails and the Saltgate's colours on a rag at the mast. Nobody on the quay has ever seen a boat that small cross that much sea."],
+["nar","Corin Vasse steps off first, in a Commander's coat that still looks borrowed. Behind Corin comes Proctor Quill with a satchel of ink, and then Deputy Registrar Calloway, carrying a folding writing desk in both arms like a baby."],
+["me","Who's got the wall?"],
+["corin","Isolde. She moved into the tower and won't come out. She says the sea is quieter when she watches it. I've stopped arguing with her about things like that."],
+["corin","I've brought post. Your mother says, and I'm told to say it exactly: 'Tell his father the flint was a loan. I want it back. In his hand.'"],
+["corin","Your sister sent a list. It's headed 'Birthdays Dad Owes Me'. There are twelve. One of them is just the word 'cake', underlined."],
+["think","I'm going to read that list to him. Every line. Slowly."],
+{"L":"me","R":"calloway"},
+["me","Why are you all here? Somebody has to run the city."],
+["calloway","The city has been run without me for three days and will survive four more. This shore has not. Iron Row is free on paper. Which paper? Signed by whom? Kept where?"],
+["calloway","The Levy was a good idea written down in a hurry by frightened people. I have spent my whole life signing what came after it. I will not watch that happen twice. If two shores are going to stop hurting each other, it goes on paper, and the paper goes in a drawer, and the drawer has a key."],
+{"bg":"ironrow"},
+{"L":"me","R":"quill"},
+["nar","They draft it at the top of the Row, on the folding desk, on a barrel, next to the winch. Calloway writes. Lio puts every line into Calder underneath. Quill reads each line back out loud, both languages, slowly, while half the Row listens from its doorsteps."],
+["quill","I read things to people now. Only when they ask. They keep asking."],
+["nar","Then Calloway stops writing."],
+["calloway","Who signs for Calder?"],
+["nar","Nobody answers straight away. Up the cliff, the Weighhouse sits in the clouds with its nine bells. The Gold Council lives there. Nine old weights who say they rule Calder until the Magistra comes back up."],
+["a9_sabe","Not them. They'll never sign away the Weighing. It's the only thing holding them up."],
+["me","Then who?"],
+["calloway","The people it binds. That's the oldest rule there is. Iron Row signs for Iron Row. And somebody gold has to sign for the gold who've had enough."],
+{"L":"me","R":"a10_seren"},
+["nar","Everyone looks at Seren. She's sitting on the barricade, sharpening a sword that is already sharp."],
+["a10_seren","I'm a Gald. We had a seat on that Council for three hundred years. I suppose that means I've got the right hand for it."],
+["a10_seren","I'll sign. For the ones who threw their weights down on that barricade and haven't got anywhere to go."],
+["nar","{N} reads Lio's Calder copy, slowly, sounding out the letters. It's good. It frees the Row, it opens the harbour, it lets people cross. Then he sees what's missing."],
+["me","It doesn't stop anything. It says who's free. It doesn't say what nobody's allowed to do to them again."],
+["calloway","Then tell me what it should say. One line. A pact with forty clauses is a pact nobody reads."],
+{"choice":[{"t":"\"Nobody gets Weighed. Ever.\"","set":{"a15_clause_weigh":1},"note":"Your line in the pact: no scale, plate or lamp may weigh a person again, on either shore.","steps":[["me","Nobody gets Weighed again. Not on a scale, not on a plate, not under a lamp. Not on this shore and not on mine."],["calloway","That ends the Registry as I know it."],["me","Yes."],["nar","Calloway looks at the pen for a long moment. Then writes it, in very neat letters."]]},{"t":"\"The shafts close. All forty.\"","set":{"a15_clause_shafts":1},"note":"Your line in the pact: the forty shafts close, and nobody drinks from the Deep again.","steps":[["me","The shafts close. All forty. Nobody drinks from the Deep again, for any reason, however good it sounds."],["a9_sabe","Half the Row dug those shafts. Half the Row will cry filling them in."],["me","Then they can fill them in crying."],["nar","Calloway writes it, in very neat letters."]]}]},
+{"L":"me","R":"corin"},
+["nar","{N} picks up the paper when the ink is dry."],
+["me","I'm taking it up to them."],
+["calloway","They won't sign."],
+["me","Probably. But if they do, nobody on those steps has to die. I want to have asked."],
+["corin","Then I'm walking up with you. One of us should know how to stand on stairs in a fight. You never learned."],
+["calloway","Don't fold it."],
+{"bg":"weighhouse"},
+{"music":"tense"},
+["nar","Nine hundred steps. Gold houses on every terrace, doors shut, faces at the windows."],
+{"if":"a15_scale_broke","then":[["nar","They know who he is. On the fourth terrace a clerk leans out of a window and shouts something about the harbour scale. Lio isn't there to put manners in. {N} gets the gist."]],"else":[["nar","Nobody up here knows his face yet. They look at the Commander's coat, and at the porter next to it holding a sheet of paper flat in both hands like a tray."]]},
+["corin","Can I tell you something, since nobody else is on these stairs?"],
+["me","Go on."],
+["corin","I thought the worst part of his job would be the letters to families. It isn't. It's that everyone waits for me to say what happens next, and half the time I'm guessing. He made it look like he always knew."],
+["me","He didn't. He told me. On the wall, the night before the sails. He said he was only ever scared of paperwork."],
+["corin","...Then I'm doing it right. I'm terrified of Calloway."],
+["nar","Halfway up, the Weighhouse doors open at the top of the steps, and the guard comes down them. A lot of guard. The Council has read the paper without opening it."],
+["corin","They've decided. Keep the paper flat. I'd hate to explain a crease to Calloway."],
+{"music":"battle"},
+{"battle":{"id":"c90b1","name":"The Nine Hundred Steps","area":"calder","tier":48,"mission":"clear","waves":[[["goldguard",24],["archer",18]],[["taker",7],["goldguard",16]],[["weigher",16],["archer",16]]],"ally":"corin","tip":"The Weighhouse guard is coming down the steps at you. Clear them and keep climbing."}},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","At the top of the steps, in front of the Weighhouse doors, the Gold Council waits in a line. Nine old men and women in white and gold. Round their necks hang the heaviest weights in Calder, big as loaves, so heavy they have to stand very straight to wear them."],
+["nar","{N} walks up the last step, out of breath, and holds out the paper."],
+["me","It's a pact. Iron Row's free. The harbour's open. And one more line. I came up here to ask you to sign it."],
+["nar","The oldest of them looks at the paper. She doesn't take it."],
+["crowd","Calder is weighed, boy. Or Calder is nothing. We will not put our names under the end of it."],
+["nar","Then all nine lift their hands, and the light comes out of their weights. Not out of them. Out of the weights. Thick old gold, years of it, poured out together into one shining wall in front of the doors."],
+["think","That isn't their light. That's what the pens took. Iron kids on a cliff, read and read until they went grey. Stored in a lump of gold round an old neck."],
+{"L":"me","R":"corin"},
+["corin","Well. You asked."],
+{"music":"boss"},
+{"battle":{"id":"c90b2","name":"The Gold Council","area":"calder","tier":48,"mission":"boss","waves":[[["goldguard",18],["weigher",8]]],"ally":"corin","boss":"a15_council","tip":"Boss! Nine old weights casting with stolen light. Break their wall of gold on their own doorstep."}},
+{"music":"tense"},
+["nar","The gold wall cracks down the middle. Then the weights crack."],
+["nar","All nine at once, a sound like a shelf of plates falling. And everything stored inside them, years of other people's light, comes out the only way left to it. Through the people wearing them."],
+["nar","They light up from the inside. For one second the whole Council is nine tall lamps on the top step. Then the robes catch. Then the rest of them does."],
+["nar","When it's over there are nine black shapes on the steps of the Weighhouse, each one with a lump of cracked gold melted into its chest. The wind off the sea moves the ash about. Nobody up here makes a sound."],
+["corin","I've seen a lot of people die this summer. I've never seen anyone killed by their own jewellery."],
+{"music":"story"},
+{"L":"me","R":"a10_seren"},
+["nar","They sign it there, an hour later, on the top step, because Seren says that's where it should be signed. The Row climbs the nine hundred steps behind them to watch. Most of them have never been this high."],
+["nar","Quill reads it out first. All of it. Both languages. Every word."],
+["nar","Then Sabe signs for Iron Row, a big square name. Seren signs for the gold who've had enough, and doesn't look at the nine shapes beside her while she does it. Calloway signs for the Saltgate, and blots it, and blows on it, and locks it in the folding desk."],
+["a10_seren","They taught me which fork to use. They also signed the papers for the pens every spring. I knew that and I ate their cake anyway. I'm not crying over them. I want that written down somewhere."],
+["quill","I'll remember it. I don't write everything down any more."],
+{"L":"me","R":"a8_lio"},
+["nar","Lio sits on the top step after, where the Council stood. He takes the last set of forged brass papers out of his coat and looks at them for a while."],
+["a8_lio","I left the weight on the dock at home. I kept these, just in case somebody ever tried to put me back down there. Now there's a paper that says nobody can. It's a very ugly paper. There's a tea stain on the corner. Calloway says that's how you know it's real."],
+["nar","He tears the brass papers in half, and in half again, and lets the wind off the sea take the pieces down the nine hundred steps."],
+["nar","{N} looks down. Nine hundred steps, the Row, the barricade, and at the very top of the Row, the round black mouth of Shaft Forty, breathing gold."],
+["think","Two shores. One paper. And one hole left."],
+{"gain":{"gold":2980,"xp":9200}},
+["log","Corin, Quill and Calloway came on a fishing boat. Calloway wants a pact on paper. I added one line."],
+["log","The Gold Council refused. They burned in their own weights on their own step. Sabe, Seren and Calloway signed. Lio tore up his last forged papers."]
+]},
+{"id":"c91","act":15,"title":"Step 912","req":50,"blurb":"One rope, one winch, and one friend who is scared of both.",
+"steps":[
+{"title":"Step 912"},
+{"bg":"shaft"},
+{"music":"story"},
+{"L":"me","R":"a8_lio"},
+["nar","The cage is an iron basket the size of a wardrobe, hanging over the shaft on a cable as thick as {N}'s wrist. The cable runs up to the winch house and round the big wheel."],
+["nar","Sabe offered to work the wheel. Three chain crews offered. Lio said no to all of them, very loudly, and then went and stood next to the wheel looking sick."],
+["a8_lio","I want to say something, and I want you to let me finish, because if you stop me I won't start again."],
+["me","Okay."],
+["a8_lio","The last person who stood here got shot through the neck while she was counting you up. I never met her. I've thought about her every day since you told me. I am not brave. I'm the least brave person you know. I was sick on a boat four times this week."],
+["a8_lio","And I'm doing it anyway. Because if somebody else does it and it happens again, I'd have to live with that, and I'm too lazy to live with that."],
+["nar","His hands are shaking on the wheel. He holds on harder so they'll stop. They don't."],
+["think","He's right to be scared. Somebody stood on that ledge and waited until she was busy."],
+["nar","{N} looks across the shaft. The ledge is empty now. The Vanguard's archers are gone. But the ledge is still there, a shelf of black rock with a perfect view of the wheel."],
+["me","Give me a minute."],
+{"L":"me","R":null},
+["nar","He climbs up to it, the way Sabe showed him, on the old work chains. It takes longer than he thought. Then he's standing where the archer stood."],
+["nar","From here you can see everything. The wheel. The cable. The spot where whoever works the wheel has to stand, with their back to this ledge, their eyes on the hole."],
+["think","She never saw him. She was looking down. At us."],
+["nar","He climbs back onto the chain above it, and hangs there, and puts twelve motes into the crack where the ledge meets the cliff. Then twelve more. Then he leans."],
+["nar","The ledge breaks off with a noise like a tree coming down. It drops into the gorge below the Row and bounces twice and is gone. Where it was, there's just a scar of pale fresh rock, flat as a wall."],
+{"L":"me","R":"a8_lio"},
+["nar","When he gets back down, Lio is staring at the scar."],
+["a8_lio","You knocked a cliff off. For me."],
+["me","Nobody stands there again. Not ever."],
+["a8_lio","That's the nicest thing anyone's ever done for me. It's also completely mad. My mother would have married you on the spot."],
+["me","New rules. If the winch stops, you don't come down. You get behind the wall of the winch house and stay there. I climb."],
+["a8_lio","If the winch stops I'm going to scream. Just so you know. That's my whole plan."],
+["me","And don't count."],
+["a8_lio","She counted?"],
+["me","Every turn. Out loud. So I'd know she was there."],
+["a8_lio","...Then what do I do?"],
+["me","Talk. Rubbish. Anything. If I can hear rubbish coming down the shaft, you're fine."],
+["a8_lio","I can do rubbish. Rubbish is my best language."],
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","{N} steps into the cage. Lio leans on the wheel. The iron basket drops into the dark."],
+["nar","The lamps go past. Ring after ring of small yellow flames in the wall brackets, each one from a door on Iron Row. Some have names scratched on the glass. One has a ribbon. One is shaped like a fish."],
+["nar","The shaft breathes out. Gold roars up past the cage, so bright he shuts his eyes. It drains away. When he opens them, the lamps are still there."],
+["nar","From far above, Lio's voice comes down the shaft, very small and very echoey."],
+["a8_lio","Did I ever tell you about my uncle's goat? It ate a whole Weighing book once. They had to Weigh the goat to find out how many pages. It came out brass. Best day of my uncle's life."],
+["nar","{N} laughs out loud, alone in an iron basket deep under a cliff. It echoes all the way down."],
+["a8_lio","Then it ate a chair. Then my uncle sold it to a gold family as a guard goat."],
+["nar","Then the cage jerks, and stops, and swings."],
+["nar","Not the winch. The cable is still tight. The cage is hanging on something below it, something that has wrapped round the cable like ivy round a post."],
+["think","Step nine hundred and twelve."],
+["nar","He knows the step without counting. The cage hung right here, the night the winch stopped. He and Dad climbed out onto this step, here, and went up the rest by hand."],
+["nar","And when the cable came slithering down after them, it was wet. It dripped. Right there, on the stone at the end of the step, there's still a brown mark worked into the grain of the rock. It didn't wash off. Nothing down here washes."],
+["nar","{N} climbs out of the cage onto step 912 and stands next to the mark for a moment. He doesn't say anything. There isn't a sentence for it."],
+["nar","Then he looks down at what's holding the cage."],
+["nar","It's a nest. Below the step, all across the shaft, a great hanging mat of something grey and ropy, stuck to the walls and the cable, full of holes. Light spills down into it from the gulps above, and the nest soaks the light up like bread in gravy."],
+["nar","Things move in the holes. A lot of things. They turn toward {N}'s light the way flowers turn to the sun."],
+{"music":"battle"},
+{"battle":{"id":"c91b1","name":"Below the Nest","area":"shaft","tier":49,"mission":"escape","waves":[[["lampless",26],["bat",22]],[["deepeel",20],["weigher",14]],[["taker",7],["lampless",18]],[["drake",6],["goldguard",14]]],"time":70,"tip":"The nest is waking. Fight your way down the stair past it, alone, and don't stop."}},
+{"music":"tense"},
+["nar","He gets past. Down the stair, round and round the wall, under the nest and out of the bottom of it, with things dropping off it behind him into the dark."],
+["nar","Then the whole nest shivers. Something uncoils out of the middle of it."],
+["nar","It's long. Grey. Wet. It has a head like a shovel and no eyes, and it is wrapped round and round step 912, round the brown mark, round the cable. It's been lying on that step, fat with spilled light, the whole time."],
+["nar","It comes down the stair after him. Every ring of lamps it passes, it eats. The little flames go into its mouth one after another, glass and all."],
+["think","Those are the Row's lamps. That's my way back up."],
+{"music":"boss"},
+{"battle":{"id":"c91b2","name":"The Stair Wyrm","area":"shaft","tier":49,"mission":"boss","waves":[[["bat",18],["lampless",12]]],"boss":"a15_wyrm","tip":"Boss! It's eating the lamps on the stair. Kill it before it eats your way home."}},
+{"music":"tense"},
+["nar","It opens its mouth wide to take another ring of lamps, and {N} puts everything he has into the mouth instead. Not one shot. A swarm of them, all at once, straight down its throat."],
+["nar","He holds them there, inside it, for one long breath. Then he lets them all go off together."],
+["nar","The Wyrm splits. Along its belly, from the throat down, like a sack that was packed too full. Light and glass and lamp oil pour out of it onto the stair. It hangs over the edge, twitching, half its body still coiled round the step above."],
+["nar","Then the weight of the open half pulls the rest loose. It slides off the step slowly, coil by coil, and drops into the shaft without a sound, and keeps dropping."],
+{"music":"sad"},
+["nar","{N} climbs back up the stair to step 912. The nest is torn open. The cage hangs free again on its cable."],
+["nar","He takes Marrow's spear off his back. He hasn't fought with it. He can't fight with a spear. He's carried it across a sea and up a cliff and down a hole because he couldn't think what else to do with it."],
+["nar","Now he knows. He sets the butt of it in a crack in the step, right beside the brown mark, and leans on it until it stands on its own. Then he takes the lamp with the ribbon from the bracket above and hangs it on the spearhead."],
+["think","You never got to come down here. You stood at the top and counted. So now you're halfway. And whoever comes up this stair in the dark, there's a light on your spear."],
+["think","I'll pick it up on the way back. If I don't, it stays."],
+["nar","He shouts up the shaft, as loud as he can."],
+["me","Still here!"],
+["nar","A long wait. Then, so faint it might be the wind:"],
+["a8_lio","Still talking rubbish! The goat had a name! It was Magistra!"],
+["nar","{N} gets back in the cage and pulls the cable twice. It drops. Below step 912 the lamps go down and down. Then they stop, because there's nowhere to hang them."],
+["nar","Below the last ring there is no more stair. There's a huge round cave, and a floor of broken glass, and in the middle of it, roaring, a waterfall of light falling the wrong way."],
+{"gain":{"gold":3020,"xp":9300}},
+["log","Lio at the winch. Knocked the archer's ledge off the cliff so nobody stands there again. Told him not to count. He talked about a goat."],
+["log","The Stair Wyrm was lying on step 912, eating the Row's lamps. Burst it from the inside. Left Marrow's spear standing on the step, with a lamp on it."]
+]},
+{"id":"c92","act":15,"title":"The Opened Deep","req":50,"blurb":"At the bottom of the world, someone has been very busy.",
+"steps":[
+{"title":"The Opened Deep"},
+{"bg":"deep"},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","The cage bumps down on rock at the bottom of Shaft Forty. {N} climbs out into a cave so big he can't see the far wall."],
+["nar","The Warden's brass lid, the one that capped the foot of the shaft the night Marrow died, lies tipped against the cave wall. Somebody's gold levered it out of the way."],
+["nar","Last time, the floor here was glass, thick and green, with the Deep moving underneath it like a huge slow animal. Now the glass is smashed. Broken sheets of it lie everywhere, tilted up like ice on a river in spring."],
+["nar","In the middle, where the glass was thickest, there's a hole. Round. Wide as a town square. And out of it, the Deep is coming up."],
+["nar","It rises in a column of gold, roaring, higher than a house. At the top, the column bends over like a fountain and falls back. But it doesn't fall back into the hole. It falls onto one person."],
+["nar","Magistra Orrel stands on a raft of broken glass in the middle of the falling light, with her arms out and her eyes shut, and the Deep pours down into her like rain into a barrel."],
+["nar","She glows. Not like a person with a light. Like a lamp with a person drawn on the glass."],
+["think","That's not drinking from it any more. That's drinking it."],
+["nar","Around the edge of the hole stand her gold. A hundred of them, maybe more, the ones who came down with her. They don't move. Light runs off them like water off a roof. Their eyes are full of it."],
+["nar","And at the edge of the cave, by the wall, under a brass lamp nobody has lit, a man sits on the rock with his leg out in front of him and a chain round his ankle."],
+["think","Dad."],
+["nar","Far above, at the top of the cave, where the shaft opens in the roof, he can see the last ring of the Row's lamps. Small and yellow and steady, a tiny crown of them, while the gold roars and drains beneath."],
+{"L":"me","R":"a8_aran"},
+["nar","{N} goes round the edge of the cave. Slowly. Behind the tilted sheets of glass, from shadow to shadow. The gulps help him. Every time the light roars, nobody can see anything, so he moves. When it drains, he stops."],
+["nar","It takes a long time. Then he's crouching behind a slab of glass next to his father."],
+["me","Dad."],
+["a8_aran","No. Absolutely not. You're meant to be at home with your mother, being shouted at."],
+["me","I've been shouted at. It's done."],
+["nar","Dad laughs, and it hurts him, and he stops. His face is thin. There are burns on his hands from something hot and brass. He grabs {N}'s sleeve and holds on to it with his whole fist, like a small boy at a market."],
+["a8_aran","Listen. I did what I said I'd do. I took her down. I showed her where the heart is. She had what she came to our yard for, and I showed her where to put it, and she opened it. That's my fault. You hear me? Not yours."],
+["me","She'd have killed me."],
+["a8_aran","That's why I did it. And I'd do it again. And I'm still sorry."],
+["a8_aran","How did you see your way down? That stair's black as a boot, and she drinks anything that shines."],
+["me","Not everything. The Row lent me their lamps. Off the doors. Two thousand steps of them."],
+["nar","Dad goes very still."],
+["a8_aran","All of them?"],
+["me","All of them. They're sitting up there in the dark."],
+["nar","Dad looks away, at the wall, for a while. When he looks back his eyes are wet and he's pretending they aren't."],
+["a8_aran","I put those lamps on those doors so tired people could find their way home. Nobody told me they'd end up finding you."],
+["nar","{N} looks at the chain. It ends in a little brass lock the size of a fist. On the front of the lock there's a tiny scale, with two pans. One pan has a gold bead in it. The other is empty."],
+["a8_aran","It's a Calder weight-lock. It opens when the empty pan weighs more than the full one. She put her own light in the bead. Nobody in the world weighs what she weighs right now."],
+["nar","{N} puts one mote into the empty pan. It doesn't even tip. He puts in ten. The pan sits there, as if nothing is in it."],
+["a8_aran","Leave it. Look over there. Look at the walls."],
+["nar","{N} looks. Round the far side of the cave, where the gold light used to run all the way up the rock, the rock is going dark. Not shadowed. Dark. Like a lamp turned down to nothing. And at the very bottom, along the rim of the broken floor, something black is lapping at the glass."],
+["a8_aran","Every time she drinks, another bit goes out. It doesn't come back. I've been sitting here watching it for days. It's like watching a street lose its lamps one at a time."],
+["think","She can't hold all of it. She's taking it faster than it heals, and what she can't hold just dies."],
+["think","I can't open the lock. I can't wait while it goes out."],
+{"choice":[{"t":"Walk out and ask her to stop.","set":{"a15_asked_orrel":1},"note":"You stood up in the open and asked Orrel to stop. She heard you. She said no.","steps":[{"L":"me","R":"a9_orrel"},["nar","{N} stands up and walks out from behind the glass, into the open, where everyone can see him."],["me","Magistra. Stop. Please."],["nar","The light keeps falling. Then, slowly, Orrel opens her eyes."],["me","Look at the walls. Whatever you think you're saving, you're killing it while you save it. Please stop."],["nar","She looks at him for a long time. Something moves in her face. It might be surprise."],["a9_orrel","You found your light, Mr Vey. On my ship. I thought it would take you longer. And now you've come all the way down here to say please."],["a9_orrel","No."]]},{"t":"Hit her while her eyes are shut.","set":{"a15_struck_first":1},"note":"You hit Orrel without warning while she was drinking. It didn't hurt her.","steps":[{"L":"me","R":"a9_orrel"},["nar","{N} stands up behind the glass and throws a Lancet at her back with everything in his arm."],["nar","It goes straight into her. A clean hole, right through the shoulder. And the hole fills with gold, like a cup under a tap, and closes, and is gone."],["nar","Slowly, Orrel opens her eyes. She doesn't turn round."],["a9_orrel","You found your light, Mr Vey. On my ship. I thought it would take you longer."]]}]},
+["nar","She lifts one finger. All round the hole, her gold turn their heads at once, light running out of their eyes, and walk toward him."],
+["a8_aran","Don't you dare get hurt. Your mother will kill me first and ask questions second."],
+{"music":"battle"},
+{"battle":{"id":"c92b1","name":"The Broken Floor","area":"deep","tier":49,"mission":"clear","waves":[[["goldguard",24],["weigher",16]],[["taker",8],["lampless",20]],[["goldguard",20],["weigher",14]]],"tip":"Her gold are so full of the Deep they don't feel pain. Clear the broken floor so you can reach her."}},
+{"music":"tense"},
+["nar","They go down. Every one of them, when they fall, cracks open like a dropped jug, and the light runs out of them across the glass and back into the hole. What's left on the floor is grey and thin and doesn't move."],
+["nar","{N} stands on the edge of the hole, breathing hard. Orrel steps off her raft of glass and walks across the broken floor toward him. Light drips from her fingers and hisses on the glass."],
+{"L":"me","R":"a9_orrel"},
+["a9_orrel","You've spent half of yourself on my guard. I'm sorry about that. Some of them were good at their jobs."],
+{"music":"boss"},
+{"battle":{"id":"c92b2","name":"Magistra Orrel","area":"deep","tier":50,"mission":"duel","boss":"a15_orrel1","tip":"Boss! She's full of the Deep and it heals her. Hit her as hard and as fast as you can, and see what happens."}},
+{"music":"tense"},
+["nar","{N} hits her. He hits her harder than he's ever hit anything. With motes, with darts, with Lancets, with everything he's learned since the sewer."],
+["nar","Every wound fills up gold and closes. She doesn't bleed. She doesn't even breathe hard. Every time he hurts her, the Deep pours a little more into her to mend it, and the far wall goes a little darker."],
+["think","I'm not hurting her. I'm making her drink faster."],
+["nar","He stops. Too late. She puts out one hand, almost gently, and the light that comes out of it hits him like the whole sea."],
+["nar","He flies across the broken floor. He hits a slab of glass and goes through it. He lands in the dark at the edge of the cave, on cold rock, with his ears ringing and his ribs on fire."],
+["nar","Orrel stands over him. She looks down at him the way you'd look at a puppy that has bitten your shoe."],
+["a9_orrel","I told your father I would leave you breathing. I keep the promises I make. There are very few of them."],
+["a9_orrel","Go home, Mr Vey. Hold your mother's hand. When I'm finished, she'll be safe. So will you. You'll never know how close it was."],
+["nar","She turns her back on him and walks back to the hole. The light comes down on her again. Her eyes close."],
+{"L":"me","R":"a8_aran"},
+["nar","{N} lies on the rock and breathes, which hurts. Across the cave, Dad is pulling at his chain with both hands, the brass lock banging on the stone. He's shouting {N}'s name. It sounds very far away."],
+["nar","{N} lifts one hand. Thumb up. Dad stops pulling. He sits back against the wall, shaking."],
+["nar","Next to {N}'s hand, at the rim of the broken floor, something cold touches his fingers. He looks."],
+["nar","Black water. Not water. The Deep, where the light has gone out of it. It's flat and thick and it doesn't shine at all, and it's rising, very slowly, over the edge of the glass."],
+["think","I hit her with everything I've got and she barely noticed. I can't beat that by hitting it."],
+["think","Okay. Then I stop hitting it."],
+{"gain":{"gold":3060,"xp":9400}},
+["log","The glass floor is smashed. The Deep is falling into Orrel. Dad is chained by the wall with a lock only she can open."],
+["log","Fought her. Every hole I made filled up and closed. She let me live because she promised Dad. Hitting her makes her drink faster."]
+]},
+{"id":"c93","act":15,"title":"Dad's Lamp","req":50,"blurb":"A lamp-man's job is simple. Light it, and stay with it.",
+"steps":[
+{"title":"Dad's Lamp"},
+{"bg":"deep"},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","{N} lies on the cold rock at the rim of the cave with his ribs on fire and watches the black water touch his fingers."],
+["nar","He makes one mote and lowers it into the black. It doesn't splash. It doesn't sink. It just goes out, the way a candle goes out when you pinch it, and the black doesn't even ripple."],
+["think","It's hungry. It eats light. That's all it does now, because there's none left in it."],
+["think","And that lock doesn't care what anything is. It only weighs light. Her light, in a little gold bead."],
+["think","So what happens to the bead if this gets on it?"],
+["nar","He sits up. That hurts a lot. He crawls along the rim, behind the glass, round to the wall where his father is sitting with his chain."],
+{"L":"me","R":"a8_aran"},
+["a8_aran","You gave me a thumbs up. From the floor. After being thrown through a window. You're your mother's son, all right."],
+["me","Hold the lock still."],
+["nar","{N} picks up a curved piece of broken glass, like a big spoon, and scoops it full of black water from the rim. It's heavy and cold and it doesn't shine at all."],
+["nar","He pours it slowly over the little brass scale, over the pan with Orrel's gold bead in it."],
+["nar","The bead goes grey. Then dull. Then it's just a little stone, with nothing in it. The full pan rises."],
+["nar","{N} puts one mote in the empty pan. One. It tips. Something inside the lock goes click."],
+["nar","The chain falls off Dad's ankle onto the rock."],
+["a8_aran","...Where did you learn that?"],
+["me","Just now. Watching it eat my light."],
+["nar","Dad rubs his ankle. Then he grabs {N} by the back of the neck and pulls his head against his shoulder and holds it there, hard, for about three seconds. Then he lets go and pretends that didn't happen."],
+["me","Mom sent a message."],
+["a8_aran","Oh no."],
+["me","She says the flint was a loan. She wants it back. In your hand."],
+["nar","Dad goes quiet. He pats his shirt. The flint is there, the little steel and stone {N} carried across the sea for him in the spring. He's kept it on him every day since."],
+["a8_aran","In my hand. That means she wants me home to give it to her. That's how she does it. She never just says a thing."],
+["me","And Pia sent a list. 'Birthdays Dad Owes Me.' There are twelve. One just says cake. Underlined."],
+["a8_aran","Twice?"],
+["me","Three times."],
+["a8_aran","Then that's the one I do first."],
+{"if":"a15_asked_row","then":[["a8_aran","Who asked the Row for those lamps? Sabe?"],["me","Me."],["a8_aran","You? You won't ask a shopkeeper where the salt is. You walk round every shelf twice."],["me","I know. I still asked."],["nar","Dad looks at him like he's seeing a new bit of him for the first time."]],"else":[["a8_aran","Who asked the Row for those lamps? You?"],["me","Sabe. I asked Sabe to."],["a8_aran","Then you owe her for the rest of your life. She'll never mention it. Not once. That's how you'll know she's counting."]]},
+{"music":"tense"},
+["nar","The black water comes over the rim."],
+["nar","Not lapping now. Rising. All round the edge of the cave at once, a slow flat flood of dead Deep, crawling up the rock toward anything that shines. Toward {N}. Toward the little light still left in Dad."],
+["nar","Dad tries to stand, and his foot is in it. The black closes round his leg like a fist, and squeezes, and there's a crack like a stick breaking."],
+["nar","Dad doesn't scream. He makes a sound in his throat like someone lifting something much too heavy. Then he's on the rock with his leg bent the wrong way under the black."],
+["me","DAD."],
+["a8_aran","Get it off. Get it off and then I'll scream properly."],
+{"music":"battle"},
+{"battle":{"id":"c93b1","name":"The Black Rim","area":"deep","tier":50,"mission":"protect","waves":[[["lampless",28],["bat",22]],[["deepeel",20],["weigher",16]],[["taker",8],["lampless",20]],[["goldguard",18],["drake",6]]],"protect":"a8_aran","tip":"The dead water is coming over the rim for Dad. Keep it off him. Everything it touches goes out."}},
+{"music":"tense"},
+["nar","{N} drags Dad up the rock, away from the rim, against the wall. The black keeps coming. Everything {N} throws at it, it drinks."],
+["nar","Then it gathers. All the dead water along that side of the cave pulls together into one heap, and the heap stands up. Tall. Flat. No face. Just a darkness the shape of a wave, leaning over them."],
+["think","I can't hit it. It eats what I hit it with."],
+["nar","Then he sees the brass lamp on the wall above Dad's head. The one nobody lit. A lamp-man's lamp, big, full to the top with oil."],
+["think","Not the Deep. Oil and wick. It can't eat fire."],
+["me","Dad. Flint."],
+["nar","Dad already has it out."],
+{"music":"boss"},
+{"battle":{"id":"c93b2","name":"The Dark Tide","area":"deep","tier":50,"mission":"boss","waves":[[["lampless",20],["goldguard",10]]],"protect":"a8_aran","boss":"a15_dark","tip":"Boss! The part of the Deep that has already died. Hold it off Dad until he can strike the flint."}},
+{"music":"tense"},
+["nar","{N} rips the brass lamp off the wall and throws it, whole, into the middle of the dark."],
+["nar","The glass breaks. Oil goes everywhere, all over the black, shining on it in long greasy streaks. The dark doesn't know what it is. It isn't light. It can't eat it."],
+["nar","Dad strikes the flint. Once. A spark. Small, orange, ordinary. It lands on the oil."],
+["nar","The fire runs across the dark like a dog let off its lead. It goes everywhere the oil went. The dark tries to swallow it and can't, and tries again, and the fire just keeps burning on top of it, eating down into it."],
+["nar","It makes a sound. Not a scream. A long hiss, like the sea pulling back over hot stones. Then it falls in on itself, black flakes coming off it, smoke rolling up to the roof, until there's nothing left on the rock but a wet, burnt smell."],
+{"music":"story"},
+{"L":"me","R":"a8_aran"},
+["nar","Dad lies against the wall with his leg out in front of him at a bad angle. He's grey and sweating. He's still holding the flint."],
+["a8_aran","Well. That's me done for walking. Your mother always said I'd break something important one day. She meant a plate."],
+["nar","{N} kneels by the leg. He doesn't know how to set a bone. He's watched Sister Ama do it once, at the clinic, on a docker who swore the whole time."],
+["a8_aran","Pull it straight. On three. Don't actually wait for three. Nobody ever waits for three."],
+["nar","{N} pulls on one. Dad says a word {N} has never heard him say. Then {N} binds the leg straight with the only thing to hand: Orrel's chain, wrapped round and round a broken lamp pole, the little brass lock hanging off the end."],
+["a8_aran","Her own chain. She'd hate that. Good."],
+["a8_aran","What are you going to do? You hit her with everything and she didn't even blink."],
+["me","I'm not going to hit her again. Hitting her is what she wants. Every time I hurt her, she drinks more to fix it."],
+["a8_aran","Then what?"],
+["me","I'm still working it out. First I have to find her."],
+["nar","{N} looks out across the cave, toward the hole, toward Orrel."],
+["nar","He can't see her. The falling light is so bright, and she's so full of it, that she's just part of it now. Gold in gold. He could walk straight past her. He could walk straight into her."],
+["me","I can't see her. It's all the same light. There's no edge to anything."],
+["a8_aran","No. There wouldn't be. The Deep shines from everywhere at once. Light from everywhere doesn't throw shadows."],
+["nar","He looks at the flint in his hand. Then he pulls a spare wick out of his shirt pocket, because a lamp-man always carries one, and dips it in the last of the oil shining in the broken glass by his hand."],
+["a8_aran","Fire comes from one place. One place makes a shadow."],
+["nar","He strikes the flint. The wick catches. He holds the little flame up as high as he can reach, sitting against the wall with his broken leg."],
+["nar","And out across the gold, across the falling light, a shadow appears. Long. Thin. Thrown away from Dad's flame like a dark road. At the end of it, standing in the middle of the light, the shape of a woman with her arms out."],
+["a8_aran","There she is. Follow the dark bit. Easy."],
+["me","You can't hold that up for long. Your leg. If she sees it, she'll put it out."],
+["a8_aran","I've been holding lamps up my whole life, son. In the rain. On a cliff. With a cold. This is a nice dry cave."],
+["a8_aran","Fourteen years I lit lamps for people who never looked at them. You look at this one. I'll be right here. That's the whole job. Light it and stay with it."],
+{"choice":[{"t":"\"Keep it lit. I'll find my way back by it.\"","set":{"a15_dad_lit":1},"note":"You asked Dad to keep the flame lit so you could find your way back.","steps":[["me","Keep it lit. I'll find my way back by it."],["a8_aran","It won't go out. I'll burn my own beard in it if I have to. Your mother hates the beard anyway."]]},{"t":"Read him the rest of Pia's list.","set":{"a15_dad_list":1},"note":"You read Dad all twelve of Pia's birthdays before you went.","steps":[["nar","{N} sits down next to him for one minute. He takes out Pia's list and reads it to him. All twelve. A kite. A trip on a barge. A day where nobody coughs. Cake, three times underlined."],["nar","Dad laughs at the kite. He doesn't laugh at the one about coughing. He takes the list and holds it in his free hand."],["a8_aran","Eleven to go after the cake. Go on. I've got a lot to do when we get home."]]}]},
+["nar","{N} stands up. His ribs scream. He ignores them."],
+["nar","Behind him, against the wall, a man with a broken leg holds a small orange flame up in the dark. In front of him, across the gold, the shadow runs straight to her like a path."],
+["think","I can see you now."],
+{"gain":{"gold":3100,"xp":9500}},
+["log","The dead Deep eats light. Poured it on the weight-lock and it opened. Dad is free. The dark broke his leg."],
+["log","Burned the Dark Tide with lamp oil and Dad's flint. Deep light makes no shadows. Fire does. Dad is holding the lamp. I can see her."]
+]},
+{"id":"c94","act":15,"title":"Undertow","req":50,"blurb":"The first trick he ever made was a knot that pulls.",
+"steps":[
+{"title":"Undertow"},
+{"bg":"deep"},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","{N} walks the shadow."],
+["nar","It runs out from the wall, from Dad's little orange flame, across the broken glass, straight into the falling light. A thin dark road on a floor of gold. He keeps his eyes on it and nothing else."],
+["nar","Then he's inside the light. It's like walking into a waterfall that's warm instead of cold. It pushes on his face. It fills his ears with roaring. Everything is gold, up, down, behind. He can't see his own feet."],
+["nar","He can see the shadow. Dark under him, running on ahead. Every time the Deep gulps, it shakes. It doesn't go out."],
+["think","He's holding it up. With a broken leg. Keep walking."],
+["nar","The light is full of small sounds. Not voices. More like the noise a busy street makes when you hear it through a wall. Doors, feet, somebody laughing a long way off. Everything that was ever lit and then went home."],
+["nar","It doesn't stop him. It doesn't notice him. It's all going the other way, down, toward the hole. Except where she stands. Where she stands, it's being dragged back up."],
+["nar","At the end of the shadow, Orrel."],
+{"L":"me","R":"a9_orrel"},
+["nar","Close up she isn't really standing any more. She's in the middle of the falling light like a stone in a stream, and the light runs into her instead of round her. Her edges have gone soft, like ink in water. Her hair floats. Her eyes are two bright coins."],
+["nar","She opens them."],
+{"if":"a15_asked_orrel","then":[["a9_orrel","Mr Vey. You asked me to stop, earlier. I've been thinking about it. Nobody has asked me for anything in a very long time. They tell me what they need, and I see to it."],["a9_orrel","I liked being asked. It changes nothing. Go back to your father."]],"else":[["a9_orrel","Mr Vey. Back to hit me again? I did tell you how that goes. Every hole you make, I fill. Go back to your father."]]},
+["nar","She looks past him, along the shadow, all the way back to the little flame at the wall. For the first time, something in her face is not calm."],
+["a9_orrel","Fire. Of course. A lamp-man. I should have taken the flint."],
+["nar","{N} doesn't answer. He's thinking. Fast, the way he thinks in a sewer when something is coming and the lamp is low."],
+["think","She's a cup under a tap. Hitting the cup doesn't empty it. It makes the tap run harder."],
+["think","And all of it, every drop in her, wants to go home. That's what light does. It's borrowed. It goes back down when you're done with it, like water goes downhill. She's holding it uphill, inside her, by pure stubbornness."],
+["think","So don't push it out. Give it somewhere lower to go."],
+["nar","He remembers. Culvert Four, a Sunday, alone, with the notebook propped on a stone. Asking for everything at once until his nose bled. The motes didn't fly. They knotted. A little hard ball that hung in the air and pulled. Dust, water, a dead leaf, the edge of his coat. Everything leaned in."],
+["think","Undertow. The first thing I ever made that wasn't small. I thought it was a weapon because it went bang at the end."],
+["think","It's not the bang. It's the pull. It's a hole things fall into."],
+["nar","He doesn't throw anything. He opens his hand and makes the knot. Small. Hard. Low, down near the broken floor, between him and her. And instead of letting it burst, he holds it."],
+["nar","It pulls. Gold leans toward it out of the air. A thread. Then a stream. Out of the falling light, and then, slowly, out of her."],
+{"panel":[{"bg":"deep","who":"me","side":"l","fx":"sparks","px":0.74,"py":0.45,"cam":"in","cap":"Not a shot. A knot. Small, low, and pulling."},{"bg":"deep","who":"a8_aran","side":"r","fx":"glow","cap":"Far away, at the wall, a small orange flame does not go out."},{"bg":"deep","who":"a9_orrel","side":"r","fx":"glow","cam":"in","cap":"And everything she took starts leaning toward home."}]},
+["a9_orrel","What are you doing?"],
+["me","Leaving the door open."],
+["nar","She understands. He sees it land in her face. She closes her hands into fists and pulls back, hard, with everything she has, and the whole falling column bends toward her."],
+{"music":"boss"},
+{"battle":{"id":"c94b1","name":"Undertow","area":"deep","tier":50,"mission":"boss","waves":[[["lampless",24],["goldguard",14]]],"boss":"a15_orrel2","tip":"Final boss of the act! Your Undertow is pulling the stolen light out of her. Keep the knot open and keep her busy until it all comes loose."}},
+{"music":"tense"},
+["nar","It's the hardest thing {N} has ever done, and none of it looks like fighting. He holds the knot. She pulls. He holds. She throws light at him, and he lets it hit him and holds."],
+["nar","He thinks about anything except letting go. Forty thousand dark doors on Iron Row. Lio up at the wheel, talking about a goat to an empty hole. A flint that's only a loan. A list with cake on it, underlined three times."],
+["think","Not yours. None of it's yours. Let it go home."],
+["nar","His nose starts to bleed. A warm line onto his lip, just like that Sunday."],
+["think","Matching set. Still."],
+["nar","Then the light stops fighting her and starts leaving her. Not his doing. Its own. It comes out of her the way a crowd leaves a hall when someone opens the doors at the back. First a few. Then all of it."],
+["nar","The knot fills. It shakes in his hand like a kettle about to boil. He can't hold any more. He lets it go."],
+{"panel":[{"bg":"deep","fx":"burst","cam":"shake","sfxw":"FWOOOM","sfxpos":"c","sfxc":"#ffd36a","cap":"The knot bursts. Everything she ever took goes home."}]},
+["nar","The Undertow bursts. All of it, every drop she drank, every pinch the shafts ever took, goes down. Not out. Down. Into the hole, into the Deep, in one long roaring fall, like a lake let out through a broken dam."],
+{"music":"sad"},
+["nar","Orrel is on her knees on the glass."],
+["nar","She's small. Smaller than {N} has ever seen her. An old woman in a black dress that's too big now, with her hair in wet strings and her hands in her lap. Just hands. Old ones, with brown spots, shaking."],
+["nar","She looks at them for a long time, like they belong to somebody she used to know."],
+["think","She's alive. She's empty. That's enough."],
+["a9_orrel","You could finish it. I would, in your place."],
+["me","I know you would."],
+["a9_orrel","Then why don't you?"],
+["me","You kept your word to my dad. You left me breathing when it would have been easier not to. So I'm leaving you breathing. And because there's been enough of that down here for one summer."],
+["nar","She looks at him as if he has said something in a language she used to speak as a girl and has nearly forgotten."],
+["a9_orrel","Is he alive? Your father?"],
+["me","He's holding a lamp."],
+["a9_orrel","...Of course he is."],
+["a9_orrel","They'll Weigh you, you know. When you go back up. Somebody always does."],
+{"if":"a15_clause_weigh","then":[["me","Not any more. There's a paper now. One line. Nobody gets Weighed. Not on a scale, not on a plate. Sabe signed it. So did Seren."],["nar","Orrel's face moves when he says Seren's name. Just once."],["a9_orrel","Paper."],["me","Calloway's paper. It's in a drawer with a key. You'd hate Calloway."]],"else":[["me","Maybe. But the shafts are closing. All forty. It's on a paper now. Sabe signed it. So did Seren."],["nar","Orrel's face moves when he says Seren's name. Just once."],["a9_orrel","Paper."],["me","Calloway's paper. It's in a drawer with a key. You'd hate Calloway."]]},
+{"music":"tense"},
+["nar","Then the floor shakes."],
+["nar","{N} looks down into the hole. The light he sent home is still falling into it. But it isn't settling. It's sloshing. Swirling. Breaking up against itself, like water poured into a jar with no bottom."],
+["nar","Round the edges of the cave, the dark is spreading again, faster than before. Gold going grey. Grey going black."],
+["a9_orrel","It was in me. All of it. I was the only thing it had left to sit in. And you've opened the door and poured it back into a broken jar."],
+["a9_orrel","It can't hold itself, boy. Not torn like that. Nothing's holding it now."],
+["nar","{N} stands on the edge of the hole and looks down at the Deep, coming apart. Very old. Very tired. Scared."],
+["nar","And it looks back at him. The way it did once through the glass. The way a dog looks at a coat it knows."],
+["think","Oh."],
+["nar","It knows him. It knows the spark in him, the one that came out of the wall's own line the night he was born. It has known it since the first time he put his hand on the glass."],
+{"if":"a15_dad_list","then":[["nar","Far away, at the wall, the little orange flame is still burning. A man is holding it up with a list of birthdays in his other hand."]],"else":[["nar","Far away, at the wall, the little orange flame is still burning. Steady. Exactly where he asked for it to be."]]},
+["think","If I step back from this edge, it goes out. All of it. Mom's warm hands on the sheets. Wex's blue flame. Every light on every shore, one after another, like the lamps on the walls down here."],
+["think","It isn't telling me to. It isn't taking. It's just looking at me. I could still say no."],
+["nar","He thinks about the Row sitting on its doorsteps in the dark, because he asked. He thinks about a man with a broken leg holding up a flame, because that's the job."],
+["nar","He doesn't say no. He takes one breath instead."],
+["nar","The Deep turns toward him, all of it at once, everything it has left, and pours."],
+{"gain":{"gold":3150,"xp":9600}},
+["log","Walked Dad's shadow into the light. Stopped hitting her. Made a knot that pulls, like the first Sunday in Culvert Four, and held it open."],
+["log","Everything she took went home. Orrel is empty and alive. Then the Deep came apart, and it knew me, and it poured into me."]
+]}
+],
+"jobs":[{"id":"j_a14_row","tip":"Gold stragglers keep raiding Iron Row's soup kitchens. Clear them.","name":"Soup Duty","giver":"a9_sabe","req":50,"area":"mine","tier":47,"mission":"clear","time":0,"waves":[[["knight",22],["archer",16]],[["golem",6],["knight",14]],[["mage",14],["archer",14]]],"boss":null,"reward":{"gold":1500,"xp":4500},"intro":[["a9_sabe","Gold who won't give up keep stealing our soup. Our SOUP. That's a war crime on Iron Row."]]}],
+"pits":[]
 });})();

@@ -1,3692 +1,706 @@
 /* MEASURED - Part Two, act XXVIII: The Asking, chapters 193-200. */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
- "id": "a27",
- "cast": {},
- "bosses": {
-  "a28_bloom": {
-   "lives": true,
-   "name": "The Bloom",
-   "title": "The Flower's heart, wild with fear",
-   "draw": "wraith",
-   "bid": "a28_bloom",
-   "hp": 214500,
-   "dmg": 487,
-   "spd": 60,
-   "r": 74,
-   "s": 5.0,
-   "col": "#ffd6ea",
-   "bul": "#fff3b0",
-   "pat": [
-    "ring",
-    "spiral",
-    "rain",
-    "summon:petalguard",
-    "beam",
-    "fan",
-    "summon:unlit",
-    "ring"
-   ]
-  }
- },
- "chapters": [
-  {
-   "id": "c193",
-   "act": 28,
-   "title": "What It Wants",
-   "req": 100,
-   "blurb": "A well, a fin held open, and pictures from something very big.",
-   "steps": [
-    {
-     "title": "What It Wants"
-    },
-    {
-     "bg": "flowerheart"
-    },
-    {
-     "music": "sad"
-    },
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "The heart opens the way a hand does when you stop making a fist. Slowly. A fold at a time."
-    ],
-    [
-     "nar",
-     "{N} doesn't get up. He's still kneeling in the sap with Dad's cane across his knees. He watches the folds peel back, gold and pink and wet, and he waits for something terrible to come out."
-    ],
-    [
-     "nar",
-     "Nothing comes out."
-    ],
-    [
-     "nar",
-     "Inside the heart there's a hole. A round well, wide as the Hall floor, going straight down. The walls of it shine. And far down, so far it makes his stomach turn, there's a circle of sea. Gold sea. The bottom of the whole stem, all the way down at the water."
-    ],
-    [
-     "nar",
-     "All round the inside of the well, set into the shining walls like seeds in a cut fig, there are dark round shapes. Thousands of them. Each one the size of a fist. Each one very slowly turning."
-    ],
-    [
-     "a10_seren",
-     "What are those?"
-    ],
-    [
-     "me",
-     "I don't know."
-    ],
-    [
-     "a10_seren",
-     "You've got the face you get when you do know."
-    ],
-    [
-     "nar",
-     "He does, a bit. He's felt it with his hands on the heart. Not hunger. Not anger. Something more like a held breath."
-    ],
-    [
-     "me",
-     "They're seeds."
-    ],
-    {
-     "L": "me",
-     "R": "p2_oke"
-    },
-    [
-     "nar",
-     "Oke crouches at the edge of the well and looks down. Then she signs, very small, so only he can see."
-    ],
-    [
-     "p2_oke",
-     "[She signs] Something is coming up."
-    ],
-    [
-     "nar",
-     "It's coming up from the gold water at the bottom. A dark shape. Long and smooth. Rows of soft blue lights down its side. It's swimming straight up the inside of the stem, the way a fish comes up a waterfall, slowly, carefully, as if the water were stairs."
-    ],
-    [
-     "nar",
-     "Slow, slow, fast. Slow, slow, fast."
-    ],
-    [
-     "me",
-     "That's the Deepling."
-    ],
-    [
-     "a10_seren",
-     "How is it getting up here? That's half a mile."
-    ],
-    [
-     "me",
-     "I don't think it's swimming. I think it's being carried."
-    ],
-    [
-     "nar",
-     "The Deepling comes up and up until its head is level with the rim of the well, and its great eye is right there, a cartwheel of black with a blue ring round it. It looks at {N}. The harpoon wound in its side has healed into a pale star."
-    ],
-    [
-     "nar",
-     "It lifts its fin out of the gold and holds it open. Palm up. Waiting."
-    ],
-    [
-     "nar",
-     "{N} looks at the cane in his hands. He doesn't want to put it down. He doesn't want to touch anything ever again."
-    ],
-    [
-     "a10_seren",
-     "I'll hold it."
-    ],
-    [
-     "me",
-     "You'll drop it."
-    ],
-    [
-     "a10_seren",
-     "I have never dropped a single thing in my life that I didn't mean to drop. Give it here."
-    ],
-    [
-     "nar",
-     "He gives her the cane. She holds it like a sword at rest, point down, both hands on the handle. He gets up. His knees crack. He walks to the edge and puts his hand flat on the Deepling's fin."
-    ],
-    {
-     "if": "a16_tight",
-     "then": [
-      {
-       "music": "story"
-      },
-      [
-       "nar",
-       "The Door opens, and he grabs. He can't help it. It's what he did in the Deep, years ago, when it all came into him at once and he held on so tight it burned. Not one drop."
-      ],
-      [
-       "nar",
-       "The Deepling flinches. The whole well flinches. The seeds in the walls stop turning."
-      ],
-      [
-       "think",
-       "Too tight. Too tight. Let go a bit. It's not a fire. It's not going anywhere."
-      ],
-      [
-       "nar",
-       "He opens his fingers on the fin, a little. Not dropping. Just not squeezing. It takes everything he's got. He's never been good at this part."
-      ],
-      [
-       "nar",
-       "The seeds start turning again."
-      ]
-     ],
-     "else": [
-      {
-       "music": "story"
-      },
-      [
-       "nar",
-       "The Door opens, and he doesn't grab. He just lets it lean on him. The way it leaned on him in the Deep, years ago, when he held it like a hurt bird and it stopped thrashing."
-      ],
-      [
-       "nar",
-       "The Deepling knows that. He can feel it knowing. Its lights go slow and even. All round the well, the seeds turn a little faster, like heads turning toward a voice they know."
-      ]
-     ]
-    },
-    [
-     "nar",
-     "And then it's not the Deepling talking any more."
-    ],
-    [
-     "nar",
-     "It's something under the Deepling. Under the stem. Under the sea. The Deepling is only the mouth. What's speaking is so big that {N} can't see the edge of it, the way you can't see the edge of the sky when you lie on your back in a field."
-    ],
-    [
-     "nar",
-     "The Root."
-    ],
-    [
-     "nar",
-     "It talks in pictures. But they're clearer now, much clearer than in the harbour. Like it's had time to practise."
-    ],
-    [
-     "nar",
-     "A white hook going into a green stem, and the stem bleeding gold. Again. Again. A thousand years of hooks."
-    ],
-    [
-     "nar",
-     "A white post in a wall, with a chain on it, and the chain going down into the sea, and pulling."
-    ],
-    [
-     "nar",
-     "A long knife. Crane's knife. Going into the root floor. Cut, cut, cut."
-    ],
-    [
-     "me",
-     "I know. I know they did. I'm sorry."
-    ],
-    [
-     "nar",
-     "Then a new picture. A flower opening, huge, over all the sea. And out of it, like dust off a dandelion clock, the seeds. Going out on the gold water. Every way at once. To every shore."
-    ],
-    [
-     "me",
-     "That's what you want? To send them out?"
-    ],
-    [
-     "nar",
-     "Yes. A warm feeling, like the sun on your back."
-    ],
-    [
-     "me",
-     "Last time you did that, the world drowned."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Ask it what it wants. Just that.",
-       "note": "You asked the Root what it wanted.",
-       "set": {
-        "p2_root_want": 1
-       },
-       "steps": [
-        [
-         "me",
-         "What do you want? Not what you're doing. What do you want?"
-        ],
-        [
-         "nar",
-         "The pictures stop. For a long moment there's nothing. Just the blue lights going slow, slow, fast."
-        ],
-        [
-         "nar",
-         "Then a hand. An open hand. And another hand, coming to meet it. Not grabbing. Not taking. Asking. And the first hand giving."
-        ],
-        [
-         "nar",
-         "{N} understands, and it goes through him like cold water."
-        ],
-        [
-         "me",
-         "Nobody's ever asked you. Not once. In all that time. They just pruned you. Or chained you. Or stole from you. Like Dad did."
-        ],
-        [
-         "nar",
-         "The warm feeling again. Not angry. Just tired. Very, very old and tired."
-        ]
-       ]
-      },
-      {
-       "t": "Ask it why the world drowned last time.",
-       "note": "You asked the Root why the world drowned.",
-       "set": {
-        "p2_root_why": 1
-       },
-       "steps": [
-        [
-         "me",
-         "Why did it drown? Last time. Did you mean it?"
-        ],
-        [
-         "nar",
-         "A picture, fast and ugly. White sails, first ones, very old. Men on the decks with scoops and buckets, fighting each other to get at the seeds as they come down. Everyone grabbing. Nobody asking. The seeds going into the wrong water, and the wrong water swelling and swelling."
-        ],
-        [
-         "nar",
-         "Then the same flower, and the same seeds, but going out slowly. One here. One there. Each one landing in an open hand."
-        ],
-        [
-         "me",
-         "You didn't mean it. They grabbed. They grabbed so hard it all came out at once."
-        ],
-        [
-         "nar",
-         "The warm feeling. Yes. Tired. Very, very old and tired."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "music": "battle"
-    },
-    [
-     "nar",
-     "The well shudders."
-    ],
-    [
-     "nar",
-     "Down at the bottom, the gold water shoves up, and the Deepling slides back a body's length. Out of the shining walls, out of the folds of the opened heart, the Flower's fear comes crawling. It doesn't trust them. It can't. Every hand that's ever reached in here has held a hook."
-    ],
-    [
-     "nar",
-     "Thin pale guards with no faces. Dark crawling things from the root. Shapes like burnt-out lamps that drink the light around them."
-    ],
-    [
-     "nar",
-     "But something else is coming up the well too. Little sparks. Gold ones. Rising up the stem from somewhere far below, from the sea, drifting up the well like bubbles in a glass."
-    ],
-    [
-     "nar",
-     "{N} can feel where they're from. Home. The tower. A lamp going long, short, short. Somebody at home is giving already."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c193b1",
-      "name": "The Opened Heart",
-      "area": "flowerheart",
-      "tier": 97,
-      "mission": "clear",
-      "style": "given",
-      "waves": [
-       [
-        [
-         "petalguard",
-         10
-        ],
-        [
-         "unlit",
-         12
-        ]
-       ],
-       [
-        [
-         "rootspawn",
-         16
-        ],
-        [
-         "petalguard",
-         8
-        ]
-       ],
-       [
-        [
-         "unlit",
-         14
-        ],
-        [
-         "petalguard",
-         10
-        ]
-       ]
-      ],
-      "tip": "The Flower's fear is coming out of the walls. Catch the gold sparks rising from home. The Count fills and your hits get stronger."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The last faceless guard crumples at the rim of the well. Its petals tear down the middle and it folds into the gold and goes under, and the sap closes over it without a ripple. A burnt-lamp thing tries to crawl away up the wall. Oke catches it by what would be its neck and it comes apart in her hands like wet ash."
-    ],
-    [
-     "nar",
-     "{N} sits down on the edge of the well with his feet over the drop. He's breathing hard. The sparks from home are still coming up, a few at a time, and some of them have stuck to him. They're warm."
-    ],
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "Seren sits next to him. She puts the cane back across his knees without a word."
-    ],
-    [
-     "a10_seren",
-     "Well? What does the giant flower want?"
-    ],
-    [
-     "me",
-     "It's not a flower. Not really. It's a plant. Plants want to grow. That's all it's doing. It's seeding."
-    ],
-    [
-     "a10_seren",
-     "And the seeds drown everybody."
-    ],
-    [
-     "me",
-     "Only if everybody grabs. It wants to be asked. That's the whole thing. That's all it ever wanted."
-    ],
-    [
-     "a10_seren",
-     "So ask it. You're good at asking. It's the only thing you're good at, apart from falling off things."
-    ],
-    [
-     "me",
-     "I did ask. It doesn't want me."
-    ],
-    {
-     "gain": {
-      "gold": 5720,
-      "xp": 19160
-     }
-    },
-    [
-     "log",
-     "The heart opened. Inside is a well all the way down to the sea, and the walls are full of seeds."
-    ],
-    [
-     "log",
-     "The Deepling came up the well. The Root talked through it. It isn't hungry. It's seeding."
-    ],
-    [
-     "log",
-     "For a thousand years it's been pruned, chained and cut. Nobody ever asked it."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "He puts his hand on the Deepling's fin again, and the last picture comes. Slowly. Carefully. Like the Root is choosing it."
-    ],
-    [
-     "nar",
-     "One open hand. His hand. He'd know it anywhere."
-    ],
-    [
-     "nar",
-     "Then the one hand gets smaller and smaller and smaller, until it's a dot. And all round the dot, more dots. Thousands. Then a long line of little marks, like the tally Teo scratches on the wall when he's counting crates. The line goes on and on. And at the end of it, an empty space."
-    ],
-    [
-     "nar",
-     "It's not one hand it wants. One hand is what a thief has. One hand is what a beggar has."
-    ],
-    [
-     "nar",
-     "It wants to be asked by everyone it feeds. And it wants it counted."
-    ],
-    [
-     "nar",
-     "{N} tells Seren. She listens with her jaw tight, looking down the well at the gold circle of sea."
-    ],
-    [
-     "a10_seren",
-     "Everyone. Every shore. Every person with a lamp."
-    ],
-    [
-     "me",
-     "Yes."
-    ],
-    [
-     "a10_seren",
-     "They're not here, {N}. It's you and me and Oke and a fish. Ask who?"
-    ],
-    [
-     "nar",
-     "He looks down the well. Down at the bottom, half a mile below, where the stem meets the sea, there's a tiny light on the gold water. Then another. Then another. Lamps. Coming from every way at once, on boats, on rafts, across the sea."
-    ],
-    [
-     "nar",
-     "And on the very edge of the world, on a tower at a harbour mouth, a light is blinking. Long, short, short."
-    ],
-    [
-     "nar",
-     "It's Teo. He's counting."
-    ]
-   ]
-  },
-  {
-   "id": "c194",
-   "act": 28,
-   "title": "The Count",
-   "req": 100,
-   "blurb": "A voice down a pipe, a long list, and somebody asking about one more name.",
-   "steps": [
-    {
-     "title": "The Count"
-    },
-    {
-     "bg": "flowerheart"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "The sparks start coming up the well properly at midnight."
-    ],
-    [
-     "nar",
-     "Not a few at a time any more. A stream of them. Gold and silver and blue and iron-grey, rising out of the circle of sea half a mile down, up through the hollow stem, faster and faster, like bubbles in a pan that's coming to the boil."
-    ],
-    [
-     "nar",
-     "{N} is lying on his front at the rim with his arms over the edge. He's the only one who can feel them properly. Every spark that goes past his hands is warm. And every one of them is somebody."
-    ],
-    [
-     "nar",
-     "He doesn't know how he knows. He just does. It's like when you're half asleep in a house and you can tell who's walking on the stairs by the sound of their feet. That one's an old man. That one's a girl younger than Fen. That one's somebody who's never given anything in their life and is scared they're doing it wrong."
-    ],
-    [
-     "a10_seren",
-     "You're smiling."
-    ],
-    [
-     "me",
-     "Am I?"
-    ],
-    [
-     "a10_seren",
-     "It's horrible. Stop it."
-    ],
-    [
-     "nar",
-     "He doesn't stop."
-    ],
-    [
-     "nar",
-     "Then, under the sparks, very small, like a voice at the far end of a drainpipe, he hears Teo."
-    ],
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "nar",
-     "He's not really hearing him. Teo is on the harbour tower, half the sea away. But the light is coming from there, and Teo is reading the count out loud while it comes, and the sound of it is in the light somehow. Folded into it. Like a smell in a coat."
-    ],
-    [
-     "teo",
-     "Box one. The Saltgate. Canal Street, every house. Lantern Row, every house but number nine, and number nine is empty. The cellar table. The Collegium. The Hall."
-    ],
-    {
-     "if": "p2_thaw",
-     "then": [
-      [
-       "teo",
-       "Box two. Kell. Both halves of Kell. Elder Brannoch says he'll give, but only if somebody writes down that he said it was a stupid idea."
-      ],
-      [
-       "nar",
-       "{N} laughs out loud, into the well. Oke looks at him like he's gone mad."
-      ]
-     ],
-     "else": [
-      [
-       "teo",
-       "Box two. Kell. Brannoch said no. But half of Kell didn't ask him. They lit the ice-holes anyway and flashed their number from the hunting camp. Ulla's cousins did the shutter."
-      ],
-      [
-       "nar",
-       "{N} laughs out loud, into the well. Oke looks at him like he's gone mad."
-      ]
-     ]
-    },
-    [
-     "teo",
-     "Box three. Hush."
-    ],
-    [
-     "nar",
-     "The light coming up the well changes. Thinner. Shaking. Hush never had much light. A few fires. A few lamps from the boats. They're giving what little they got, back."
-    ],
-    [
-     "nar",
-     "{N} puts his face down on his arms."
-    ],
-    {
-     "L": "me",
-     "R": "p2_oke"
-    },
-    [
-     "nar",
-     "Oke kneels down next to him. She puts her hand flat on the rim of the well, next to his, as if she might be able to feel it too if she tries hard enough. She can't. He can see her not feeling it."
-    ],
-    [
-     "p2_oke",
-     "[She signs] Tell me. What are they like?"
-    ],
-    [
-     "me",
-     "Small. Shaky. Like somebody holding out a cup with both hands because they're scared of spilling it."
-    ],
-    [
-     "p2_oke",
-     "[She signs] That is my people. We have never had a cup before."
-    ],
-    [
-     "me",
-     "There's one that's really slow. It keeps stopping on the way up. Like it wants to go back down."
-    ],
-    [
-     "nar",
-     "Oke thinks about that. Then her hands move, quick and sure, and her mouth does the thing it does instead of laughing."
-    ],
-    [
-     "p2_oke",
-     "[She signs] That is my uncle. He has never done anything quickly in his life. Not even be born. Ask my grandmother."
-    ],
-    [
-     "nar",
-     "{N} laughs so hard he nearly goes over the edge. Seren grabs his belt."
-    ],
-    {
-     "if": "a11_marrow_counts",
-     "then": [
-      [
-       "nar",
-       "And Teo is reading it the way Marrow taught him. Not just the numbers. The names. Every one he's got. He's not leaving anybody behind a crate."
-      ],
-      [
-       "teo",
-       "Hush. Fen. Everyone from Fen's fire. Oke's three cousins. The old man by the north fire who doesn't have a name, so he says I should write Old Man By The North Fire, so I have."
-      ],
-      [
-       "nar",
-       "Every name Teo says, the light comes up thicker. Like the name makes it heavier. Like being said out loud is part of the gift."
-      ]
-     ],
-     "else": [
-      [
-       "nar",
-       "Teo reads it fast. Numbers, mostly. Shore, count, next shore. He always reads fast when he's scared."
-      ],
-      [
-       "teo",
-       "Hush. One hundred and six. That's all of them. Every single one."
-      ]
-     ]
-    },
-    {
-     "music": "battle"
-    },
-    [
-     "nar",
-     "The Flower feels it too."
-    ],
-    [
-     "nar",
-     "The walls of the well jerk. The seeds in them all spin at once, like a crowd turning its heads. And the heart's fear comes back, harder. Pale guards peel off the folds of the heart with their arms out. Burnt-lamp things come crawling up the walls toward the stream of sparks, to drink it before it gets anywhere."
-    ],
-    [
-     "nar",
-     "{N} gets up."
-    ],
-    [
-     "nar",
-     "Seren is already up, sword out, standing over the cane where she's put it on the root floor. Oke has her glass knife."
-    ],
-    [
-     "a10_seren",
-     "Do your thing. We'll do ours."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c194b1",
-      "name": "The Count Comes Up",
-      "area": "flowerheart",
-      "tier": 97,
-      "mission": "survive",
-      "style": "given",
-      "time": 70,
-      "waves": [
-       [
-        [
-         "unlit",
-         14
-        ],
-        [
-         "petalguard",
-         8
-        ]
-       ],
-       [
-        [
-         "unlit",
-         16
-        ],
-        [
-         "rootspawn",
-         10
-        ]
-       ],
-       [
-        [
-         "petalguard",
-         12
-        ],
-        [
-         "unlit",
-         14
-        ]
-       ]
-      ],
-      "tip": "The giving is coming up the well and the Flower's fear wants to drink it. Catch the sparks before they do. The Count fills and your hits grow."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "A burnt-lamp thing gets its mouth on a spark right at the rim. {N} catches it by the back and pulls, and it tears like old cloth, and the spark it was drinking spills out of it and floats up past his face. He doesn't let go until there's nothing left in his hands but grey dust."
-    ],
-    [
-     "nar",
-     "The last pale guard goes over the edge. It falls the whole half mile without a sound."
-    ],
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "nar",
-     "Teo's voice is still coming up with the light. Box after box. Calder. Iron Row. Shaft Forty, six hundred, no words. The three shores nobody knew, giving in their slow copied code. A whale-boat crew from somewhere with ice on its sails who just flash a number and nothing else."
-    ],
-    [
-     "nar",
-     "Then Teo stops. The light keeps coming, but his voice stops."
-    ],
-    [
-     "nar",
-     "When it starts again it's different. Slower."
-    ],
-    [
-     "teo",
-     "The dead. Saltmere. Two thousand and eleven. They asked if they could. Hester said I should write down that nobody had to ask them twice."
-    ],
-    [
-     "teo",
-     "I'm putting the others in too. The ones from before. They gave already, so they count."
-    ],
-    [
-     "teo",
-     "Orrel. Maud Vey. Abel Grell. Pia Vey."
-    ],
-    [
-     "nar",
-     "{N} doesn't move."
-    ],
-    [
-     "nar",
-     "He thinks of Pia at the canal, with her hands out and the tide stopped dead in front of her, and a row of little kids watching with their mouths open. She'd hate this. Being read out in a list. She'd say it in that voice. Obviously. She'd be pleased anyway. She'd pretend she wasn't."
-    ],
-    [
-     "teo",
-     "And the ones who aren't here because they went. Seren. Oke. Ulla, and Ulla's dogs, because Ulla says the dogs gave too, and I'm not arguing with Ulla. {N}'s friends at the stem. They gave by going. That counts. I've decided it counts."
-    ],
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "Seren has gone a funny colour."
-    ],
-    [
-     "a10_seren",
-     "He put me in."
-    ],
-    [
-     "me",
-     "He puts everyone in. It's his thing."
-    ],
-    [
-     "a10_seren",
-     "I was horrible to all of you. For years. On purpose."
-    ],
-    [
-     "me",
-     "He knows. He put you in anyway. That's also his thing."
-    ],
-    [
-     "nar",
-     "Seren looks down the well for a long time. Then she turns her back on it and goes to stand guard by the cane again, and doesn't say anything else for a while, and {N} doesn't make her."
-    ],
-    [
-     "teo",
-     "There's one more name. Mom's here. She says it's up to you."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Count Dad. Out loud. He'd hate it.",
-       "note": "You had Teo count Dad, out loud.",
-       "set": {
-        "p2_count_dad": 1
-       },
-       "steps": [
-        [
-         "me",
-         "Count him."
-        ],
-        [
-         "nar",
-         "He knows Teo can't hear him. He says it anyway, into the light, as hard as he can. Count him. Count him. And somehow, half a mile down and half a sea away, it gets there."
-        ],
-        [
-         "teo",
-         "Aran Vey. Lamp-man. Gave everything."
-        ],
-        [
-         "nar",
-         "It's the shortest thing Teo has said all night. The light that comes up the well after it is very warm."
-        ]
-       ]
-      },
-      {
-       "t": "Don't count Dad. He gave it back. That's different.",
-       "note": "You didn't count Dad. He gave it back, which is different.",
-       "set": {
-        "p2_count_nodad": 1
-       },
-       "steps": [
-        [
-         "me",
-         "No. Leave him off."
-        ],
-        [
-         "nar",
-         "He knows Teo can't hear him. But Mom can. Mom always knows."
-        ],
-        [
-         "teo",
-         "Mom says you're right. She says he wasn't giving. He was paying back. She says that's his business and the Root's, and not the count's."
-        ],
-        [
-         "nar",
-         "And under that, so faint he nearly misses it, he hears Mom laugh. Once. Wet and short."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "gain": {
-      "gold": 5760,
-      "xp": 19280
-     }
-    },
-    [
-     "log",
-     "The giving came up the stem at midnight. I could feel every spark. Every one was somebody."
-    ],
-    [
-     "log",
-     "Teo read the count from the tower. Every shore. The Saltmere dead asked if they could."
-    ],
-    [
-     "log",
-     "He counted the ones who'd already given. Orrel. Maud. Grell. Pia."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "Teo finishes at four in the morning. The last box. His voice is hoarse."
-    ],
-    [
-     "teo",
-     "That's it. That's all of it. That's everybody I've got."
-    ],
-    [
-     "nar",
-     "Then, quieter, the way he talks when he thinks nobody's listening:"
-    ],
-    [
-     "teo",
-     "I counted it four times. I'm going to count it a fifth. Mom says go to bed. I'm not going to bed."
-    ],
-    [
-     "nar",
-     "{N} can picture him exactly. On the cold stone floor of the lamp room, cross-legged, with the Ledger open on his knees and a stub of pencil behind each ear, because he always loses the first one. Hanne asleep against the wall. Mom in the doorway with a blanket she'll put over him in ten minutes whether he likes it or not."
-    ],
-    [
-     "nar",
-     "The sparks still float up for a while after, the slow ones, the stragglers, the people who gave late because they couldn't make up their minds. Then even they stop."
-    ],
-    [
-     "nar",
-     "{N} goes to the Deepling and puts his hand on its fin."
-    ],
-    [
-     "nar",
-     "The picture comes at once, like the Root was waiting with it ready. The long line of little marks, like a tally on a wall. It's much longer than before. It goes on and on and on, further than he can follow."
-    ],
-    [
-     "nar",
-     "And at the end of it, there's still a space."
-    ],
-    [
-     "nar",
-     "Small. A finger's width. But there."
-    ],
-    [
-     "a10_seren",
-     "Well?"
-    ],
-    [
-     "nar",
-     "{N} takes his hand away. It's shaking. Not from tiredness."
-    ],
-    [
-     "me",
-     "It's not enough. Everyone gave. Everyone. And it's still short."
-    ]
-   ]
-  },
-  {
-   "id": "c195",
-   "act": 28,
-   "title": "The Bloom",
-   "req": 100,
-   "blurb": "Everybody gave, and it's still one short. Who didn't get asked?",
-   "steps": [
-    {
-     "title": "The Bloom"
-    },
-    {
-     "bg": "flowerheart"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "The Flower knows it's short before {N} says it out loud."
-    ],
-    [
-     "nar",
-     "It starts at the bottom. A shudder that comes up the stem from the sea, through the root floor, through the soles of his feet. The seeds in the walls of the well stop turning. Every one of them goes still at once, the way birds go still before a storm."
-    ],
-    [
-     "nar",
-     "Then they start to rattle."
-    ],
-    [
-     "a10_seren",
-     "What's it doing?"
-    ],
-    [
-     "me",
-     "It's going to open anyway. It can't stop. It's like a sneeze. It's been holding it in for a thousand years."
-    ],
-    [
-     "a10_seren",
-     "And if it opens short?"
-    ],
-    [
-     "me",
-     "Then they go out like last time. Everywhere. All at once. And everybody grabs."
-    ],
-    [
-     "nar",
-     "The folds of the heart start to peel back further. Wider than they've ever been. The pink and gold pulls away from the well like lips pulling back from teeth. And the gold sap that runs over the root floor starts to climb, uphill, toward the opening, pulled by something."
-    ],
-    [
-     "nar",
-     "Oke grabs {N}'s sleeve and points at the well."
-    ],
-    [
-     "nar",
-     "Something is coming up it. Not the Deepling. The Deepling has backed away down the shaft, scared, its lights going fast, fast, fast."
-    ],
-    [
-     "nar",
-     "What's coming up is the heart's heart. The bit of the Flower that's under all the folds. A huge round knot of petals and seeds and gold, as big as a house, spinning on itself, and screaming. Not with a mouth. With everything. {N} can feel it in his back teeth. It's the sound a lamp would make if a lamp could panic."
-    ],
-    [
-     "nar",
-     "The Bloom."
-    ],
-    [
-     "nar",
-     "It rises out of the well and hangs over the root floor, turning, shedding gold."
-    ],
-    [
-     "a10_seren",
-     "Tell me we don't have to kill that."
-    ],
-    [
-     "me",
-     "We don't. We can't. If it dies, every lamp in the world goes out."
-    ],
-    [
-     "a10_seren",
-     "Wonderful. Then what do we do?"
-    ],
-    [
-     "me",
-     "We find what's missing. Before it finishes opening."
-    ],
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "He thinks. He makes himself think, with the Bloom screaming over his head and the sap climbing past his boots."
-    ],
-    [
-     "nar",
-     "Everyone gave. Every box on Teo's page. Every shore on Orrel's map, and three that weren't. The dead. The ones who were gone already."
-    ],
-    [
-     "nar",
-     "And it's still short. By a finger's width."
-    ],
-    [
-     "nar",
-     "His head is full of Teo's voice. Box after box. Name after name. He goes through them the way you go through your pockets for a key, faster and faster, the same pockets over and over."
-    ],
-    [
-     "a10_seren",
-     "Who isn't on the page?"
-    ],
-    [
-     "me",
-     "Nobody. Teo had everybody."
-    ],
-    [
-     "a10_seren",
-     "Teo had everybody who was asked. Who didn't get asked?"
-    ],
-    [
-     "nar",
-     "{N} looks at her."
-    ],
-    [
-     "nar",
-     "Seren isn't looking at him. She's looking out through a gap in the folds, down at the sea at the foot of the stem. At the white ships. Sallow's eleven, with the Comptroller's lantern. And past them, broken and drifting, what's left of Crane's."
-    ],
-    [
-     "a10_seren",
-     "They never asked anybody, those people. Not once in a thousand years. So nobody ever asked them either. It works both ways, {N}. You should know. You're the one who's always on about it."
-    ],
-    [
-     "nar",
-     "It goes through him like the first cold of the sea."
-    ],
-    [
-     "nar",
-     "The Tithe isn't on Orrel's map. It was never a shore. It was where the taking went. Nobody flashed the Asking Ledger at the white ships. Why would you? They were the ones you were asking about."
-    ],
-    [
-     "nar",
-     "He runs to the edge of the well. The Deepling is down there, a long way down, lights flickering."
-    ],
-    [
-     "me",
-     "Come up. Please. I need you to take something down."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Ask every white ship. Even what's left of Crane's.",
-       "note": "You asked every white ship, even Crane's.",
-       "set": {
-        "p2_ask_all": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "The Deepling comes up the well, slow, scared, close enough to touch. He puts both hands on its fin and he asks. Not the Root this time. The ships."
-        ],
-        [
-         "me",
-         "Every one. Sallow's. Crane's. The ones who turned and the ones who didn't. The men who held the hooks. Everybody. Same as everybody else."
-        ],
-        [
-         "nar",
-         "The Deepling takes it. He can feel it taking it, the way you feel someone take a letter out of your hand. Then it turns and dives, straight down, a long dark shape getting smaller and smaller in the gold."
-        ]
-       ]
-      },
-      {
-       "t": "Ask the ships that turned. Not Crane's.",
-       "note": "You asked only the white ships that had turned.",
-       "set": {
-        "p2_ask_turned": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "The Deepling comes up the well, slow, scared, close enough to touch. He puts both hands on its fin and he asks. Not the Root this time. The ships."
-        ],
-        [
-         "me",
-         "Sallow's ships. The ones that turned. The ones who came. Not Crane's. Crane's men had their chance."
-        ],
-        [
-         "nar",
-         "The Deepling takes it. It's slower to take it than he expected. Then it turns and dives, straight down, a long dark shape getting smaller and smaller in the gold."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "music": "boss"
-    },
-    [
-     "nar",
-     "The Bloom has stopped turning. It's facing him."
-    ],
-    [
-     "nar",
-     "It doesn't have a face. But it has a front, now, the way a storm has a front. Every petal on it is pointing at the small person at the edge of its well who keeps sending things down it."
-    ],
-    [
-     "nar",
-     "It comes at him."
-    ],
-    [
-     "nar",
-     "Seren steps up on his left, sword low. Oke picks up the cane and backs off to the far roots with it held tight against her chest, because somebody has to keep it out of the sap, and she's decided it's her."
-    ],
-    [
-     "a10_seren",
-     "For the record. I don't know how to fight a flower without killing it."
-    ],
-    [
-     "me",
-     "Hit it gently."
-    ],
-    [
-     "a10_seren",
-     "That's not a thing. You've just made that up."
-    ],
-    [
-     "me",
-     "Hit it the way you'd hit me."
-    ],
-    [
-     "a10_seren",
-     "Oh. That I can do."
-    ],
-    {
-     "music": "boss"
-    },
-    {
-     "battle": {
-      "id": "c195b1",
-      "name": "The Bloom",
-      "area": "flowerheart",
-      "tier": 98,
-      "mission": "boss",
-      "style": "given",
-      "boss": "a28_bloom",
-      "ally": "a10_seren",
-      "waves": [
-       [
-        [
-         "petalguard",
-         10
-        ],
-        [
-         "unlit",
-         10
-        ]
-       ],
-       [
-        [
-         "petalguard",
-         12
-        ],
-        [
-         "rootspawn",
-         10
-        ]
-       ]
-      ],
-      "tip": "The Flower's heart, wild with fear. You can't kill it. Catch every spark of giving that comes up the well, fill the Count, and wear its fear down."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The Bloom drops onto the root floor so hard it splits the gold. Petals come off it in sheets. It's not hurt, exactly. It's just tired. It's been screaming too long. Its seeds rattle like teeth."
-    ],
-    [
-     "nar",
-     "And up the well, a new kind of light is coming."
-    ],
-    [
-     "nar",
-     "White. Cold white, the colour of a weight in a grey glove. But warm, too, underneath. Rising slow and careful, the way people do things the first time."
-    ],
-    [
-     "nar",
-     "The white ships are giving."
-    ],
-    [
-     "nar",
-     "{N} can feel them going past his hands. A marine who has never in his life been asked for anything. A clerk. A ship's cook. An old woman with a shawl, who gives exactly what she said she would and not one spark more, and he knows who that is without being told."
-    ],
-    {
-     "if": "p2_mercer_spare",
-     "then": [
-      [
-       "nar",
-       "And someone very precise. Someone who doesn't waste a single move, even when he's giving. Mercer. One spark, perfectly round."
-      ]
-     ]
-    },
-    {
-     "if": "p2_ask_all",
-     "then": [
-      [
-       "nar",
-       "And then, last of all, a handful of thin, shaking sparks from the broken ships. Crane's men. The ones still alive in the water. Nobody made them. They were just asked."
-      ]
-     ]
-    },
-    [
-     "nar",
-     "The Count goes up. {N} can feel it filling, like a cup under a tap."
-    ],
-    [
-     "nar",
-     "He puts his hand on the Deepling as it comes back up the well, and looks at the picture."
-    ],
-    [
-     "nar",
-     "The long line of marks. It reaches almost to the end now. Almost."
-    ],
-    [
-     "nar",
-     "There's a gap left. A tiny one. The width of one mark."
-    ],
-    [
-     "nar",
-     "One."
-    ],
-    [
-     "me",
-     "Who's left? Everybody's given. Who's left?"
-    ],
-    [
-     "nar",
-     "Seren is looking at him in a way he doesn't like."
-    ],
-    [
-     "a10_seren",
-     "You've spent your whole life putting other people's light through your hands. You're the Door. Everything goes through you. Has anybody ever counted you?"
-    ],
-    [
-     "nar",
-     "{N} opens his mouth. Shuts it."
-    ],
-    [
-     "nar",
-     "Nobody has. Not in the count. He's never been on the list. He's always been the one holding the list."
-    ],
-    [
-     "nar",
-     "And he's got one. He kept one. At the bottom of the Deep, when he gave everything back, he kept one spark, and it laughed at him, and he's carried it ever since like a coin in the lining of a coat. He never told anyone. He didn't think anyone knew."
-    ],
-    {
-     "gain": {
-      "gold": 5800,
-      "xp": 19400
-     }
-    },
-    [
-     "log",
-     "Everyone gave and it was still short. Seren worked it out. Nobody had ever asked the white ships."
-    ],
-    [
-     "log",
-     "I sent the Deepling down with the ask. The white ships gave. Even Sallow. It was still one short."
-    ],
-    [
-     "log",
-     "I had one spark left. The one I kept at the bottom of the Deep. I'd never been on the list."
-    ],
-    {
-     "music": "sad"
-    },
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "He walks to the Bloom. It doesn't come at him. It's lying in the sap, panting gold, watching him with no eyes."
-    ],
-    [
-     "nar",
-     "He holds out his hand. Palm up. There's nothing in it. Then there is. One small spark, warm and a bit lopsided, the same as it was at the bottom of the Deep."
-    ],
-    [
-     "me",
-     "It's mine. I'm asking you to take it. Count me."
-    ],
-    [
-     "nar",
-     "The spark goes. He feels it go. A tiny thing. Like losing a tooth."
-    ],
-    [
-     "nar",
-     "Far away, on a tower, Teo makes one more mark."
-    ],
-    [
-     "nar",
-     "The Bloom stops shaking."
-    ],
-    [
-     "nar",
-     "It doesn't happen all at once. It goes slow, the way a crying kid goes quiet. The petals stop rattling. The screaming in his teeth drops to a hum, then to nothing. The gold settles. The seeds in the walls of the well start to turn again, slowly, every one, all together, calm."
-    ],
-    [
-     "nar",
-     "It calms."
-    ]
-   ]
-  },
-  {
-   "id": "c196",
-   "act": 28,
-   "title": "The Lamp-Man",
-   "req": 100,
-   "blurb": "A slide, a saw, a crate in a doorway, and a flame on a fin.",
-   "steps": [
-    {
-     "title": "The Lamp-Man"
-    },
-    {
-     "bg": "flowerheart"
-    },
-    {
-     "music": "sad"
-    },
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "The Bloom sinks back down the well in the grey before dawn. Slowly. Like a big animal lying down in straw. The folds of the heart stay open over it, but loose now, soft, the way your hand goes when you're nearly asleep."
-    ],
-    [
-     "nar",
-     "{N} sleeps too. He doesn't mean to. He sits down against a root with the cane across his knees and the next thing, Seren is kicking his boot."
-    ],
-    [
-     "a10_seren",
-     "Up. We're going down."
-    ],
-    [
-     "me",
-     "How? Crane cut the stairs."
-    ],
-    [
-     "a10_seren",
-     "Look."
-    ],
-    [
-     "nar",
-     "He looks. Where the spiral used to be, at the edge of the root floor, the petals have folded over each other into a long smooth slope. Like a slide. Going down into the stem, round and round, out of sight."
-    ],
-    [
-     "a10_seren",
-     "It made us a way out. I didn't ask it to. I think it's being polite."
-    ],
-    [
-     "me",
-     "It's being thankful."
-    ],
-    [
-     "a10_seren",
-     "Same thing, with plants."
-    ],
-    [
-     "nar",
-     "He gets up. His legs are stiff. He takes the cane in his left hand, because that's the hand Dad used. It's wrong. It doesn't help him walk at all. He's not lame. He carries it anyway."
-    ],
-    [
-     "nar",
-     "Oke goes first. Seren goes last. {N} goes in the middle, which he hates, and which he knows they're doing on purpose."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "It takes them two hours to wind down the slope. The inside of the stem is quiet now. No screaming. The walls glow slow and steady. Every so often the slope passes a place where Crane's long knife went in, and the cut is healing, gold sap knitting across it like ice across a puddle."
-    ],
-    [
-     "nar",
-     "Halfway down, they hear sawing."
-    ],
-    {
-     "L": "me",
-     "R": "p2_pruner"
-    },
-    [
-     "nar",
-     "There are men in the stem. Eight of them, maybe ten. Crane's rowers, in grey hoods, crowded on a ledge by one of the deep cuts. They've got a long two-handed saw with white teeth, and they're working it into the stem, back and forth, sweating, grunting, like men cutting down a tree in a hurry."
-    ],
-    [
-     "nar",
-     "The one in charge sees {N} and doesn't stop."
-    ],
-    [
-     "p2_pruner",
-     "Stay back. The Auditor gave an order."
-    ],
-    [
-     "me",
-     "The Auditor's dead. It's over. The Flower's calm. Didn't you feel it?"
-    ],
-    [
-     "p2_pruner",
-     "I felt it. I don't believe it. Nobody tells it to be calm. It doesn't listen. You'll see. Next week. Next year. It'll open, and it'll take every shore, and you'll wish you'd let us finish."
-    ],
-    [
-     "me",
-     "Put the saw down. Please."
-    ],
-    [
-     "p2_pruner",
-     "Somebody has to be sure."
-    ],
-    [
-     "nar",
-     "He nods to the others. They let go of the saw. They pick up their hooks instead."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c196b1",
-      "name": "The Last Saw",
-      "area": "flowerstem",
-      "tier": 98,
-      "mission": "clear",
-      "style": "given",
-      "waves": [
-       [
-        [
-         "pruner",
-         14
-        ],
-        [
-         "whitemarine",
-         8
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         14
-        ],
-        [
-         "pruner",
-         10
-        ]
-       ],
-       [
-        [
-         "pruner",
-         18
-        ]
-       ]
-      ],
-      "tip": "Crane's last men won't stop cutting. Stop them on the ledge. The Flower is giving now. Catch the sparks and your hits grow."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The one in charge is the last. He swings his hook at {N}'s head and misses and the hook goes into the stem wall and sticks. While he's pulling at it, the cut he was sawing closes."
-    ],
-    [
-     "nar",
-     "It closes fast. Gold sap comes across it like a door swinging shut, and his arm is in it to the elbow, and then to the shoulder. He screams once. Then the stem has him, and the sap goes over his head, and there's a hooded shape in the gold, very still, going slowly darker. Then just the gold."
-    ],
-    [
-     "nar",
-     "The long white saw falls off the ledge and goes down the stem, end over end, and they never hear it land."
-    ],
-    [
-     "nar",
-     "Seren wipes her sword on her trouser leg."
-    ],
-    [
-     "a10_seren",
-     "Somebody has to be sure. I'll put that on my headstone."
-    ],
-    {
-     "bg": "flowerstem"
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "At the bottom, the cut in the stem is still open, just about. Light comes in through it. Sea light. Morning."
-    ],
-    [
-     "nar",
-     "Ulla is sitting in it."
-    ],
-    [
-     "nar",
-     "She's on a crate, wrapped in two blankets, with all her dogs asleep round her feet in a heap. She's been holding the door. She's been holding it all night. Biscuit opens one eye, sees {N}, and thumps her tail."
-    ],
-    [
-     "nar",
-     "Ulla looks at him, and at the cane, and at the space next to him where nobody is."
-    ],
-    [
-     "nar",
-     "She doesn't say anything. She stands up, and comes over, and puts her arms round his middle. She's so short her head comes to his chest. She smells of dog and woodsmoke."
-    ],
-    [
-     "p2_ulla",
-     "Kell way. When somebody gone, you hold. Long time. No talk."
-    ],
-    [
-     "nar",
-     "They stand like that for a long time. No talk."
-    ],
-    {
-     "L": "me",
-     "R": "p2_sallow"
-    },
-    [
-     "nar",
-     "Sallow is on the root-shelf too. Her ships are moored to the roots, with their white sails all the way down. She's standing very straight in her shawl, and she doesn't come close. She just waits till he looks at her."
-    ],
-    [
-     "p2_sallow",
-     "I gave one spark, Mr Vey. That's what I wrote down that I'd give, so that's what I gave. It was the first time anybody ever asked me for anything. I'm a hundred years old."
-    ],
-    [
-     "me",
-     "How was it?"
-    ],
-    [
-     "p2_sallow",
-     "Frightening. I recommend it."
-    ],
-    [
-     "nar",
-     "She looks at the cane."
-    ],
-    [
-     "p2_sallow",
-     "I knew your father's name. From the page. I never knew his face. I'm sorry I never will."
-    ],
-    {
-     "if": "p2_mercer_spare",
-     "then": [
-      [
-       "nar",
-       "Behind her, Mercer stands on the rail of her ship with his white gloves folded. He looks at {N}, and at the cane, and touches two fingers to his forehead. It's an Assessor thing. Tamsin told him once. It's what you do for someone who paid in full."
-      ]
-     ]
-    },
-    {
-     "music": "sad"
-    },
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "nar",
-     "Pim brings the Present right up to the root-shelf. He steers her like she's made of eggs."
-    ],
-    [
-     "nar",
-     "The Deepling is there, in the gold water beside the stem. It's waiting for {N}. When he steps onto the deck, it comes up alongside, slow, and lifts its fin out of the water, open, palm up."
-    ],
-    [
-     "nar",
-     "And on the fin, there's a light."
-    ],
-    [
-     "nar",
-     "Small. A single flame, the size of a candle flame, gold, sitting on the wet fin with nothing under it. Not taken. Not stolen. Not held by a chain or a post or a hook. Just given."
-    ],
-    [
-     "nar",
-     "The first light the Root has ever given freely."
-    ],
-    [
-     "nar",
-     "{N} reaches down off the rail and cups his hands round it. There's a wind off the sea, the first wind in weeks. The flame leans. He holds it still. One second. Two. Three. Four."
-    ],
-    [
-     "nar",
-     "He keeps holding. Five. Six. Ten. Twenty."
-    ],
-    [
-     "nar",
-     "That's good, Dad would say. That's better than I ever did."
-    ],
-    [
-     "nar",
-     "He doesn't need to imagine it. He can hear it."
-    ],
-    [
-     "nar",
-     "The Present has a lamp on its bow. A brass one. Pim says it went out on its own the night Dad went into the stem, and nobody could get it to light again. Lighting it was always Dad's job. {N} puts the Root's flame in it, and shuts the little glass door, and the brass goes warm under his hands."
-    ],
-    [
-     "nar",
-     "Then he sits down on the deck next to the bow lamp, with his back against the rail, and finally cries. Properly. For the first time since the heart. Loud and ugly, with his whole chest, like a little kid. Pim stands at the wheel and looks at the sea and doesn't say anything at all. Seren sits next to him. Oke sits on his other side. Biscuit lies across his feet."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Keep the cane. Take it home to Mom.",
-       "note": "You kept Dad's cane, to take home to Mom.",
-       "set": {
-        "p2_cane_kept": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "At sunset he's still holding the cane. He puts it down next to him on the deck, carefully, the way you'd put down something that's asleep."
-        ],
-        [
-         "me",
-         "It's going home. Mom can decide. It's her husband's. I'm just carrying it."
-        ]
-       ]
-      },
-      {
-       "t": "Give the cane to the sea, where Dad rowed out.",
-       "note": "You gave Dad's cane to the sea, where he rowed out once.",
-       "set": {
-        "p2_cane_sea": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "At sunset Pim lets the Present drift over a patch of water that never moves. The one spot in the sea that's always still. Pim doesn't say he knows. He just knows."
-        ],
-        [
-         "nar",
-         "{N} stands at the rail and holds the cane out over it. He opens his fingers."
-        ],
-        [
-         "nar",
-         "It floats, for a moment. Then it goes down, slowly, handle first, the way Dad would have gone into a cold sea. Steady. Not making a fuss."
-        ],
-        [
-         "me",
-         "There. You can have that one back too."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "gain": {
-      "gold": 5840,
-      "xp": 19520
-     }
-    },
-    [
-     "log",
-     "Crane's last men were still sawing at the stem. They wouldn't stop. The stem closed on them."
-    ],
-    [
-     "log",
-     "Ulla held the door all night. Sallow said giving was frightening. She recommends it."
-    ],
-    [
-     "log",
-     "The Root gave me a light. Nobody took it. I held it still for twenty seconds. It's in the bow lamp now."
-    ],
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "They sail at dark. The bow lamp is the only light on the water for miles, steady and gold."
-    ],
-    [
-     "nar",
-     "{N} is at the stern. He wants to watch the stem go. He's been looking at it for so long he can't stop now."
-    ],
-    [
-     "nar",
-     "It's still there, tall and shining, with the open Flower on top. Every white ship is gone from round it. Every boat. Just the stem, and the Deepling's lights going slow, slow, fast at the foot of it."
-    ],
-    [
-     "nar",
-     "Then, as he watches, the very tips of the petals move."
-    ],
-    [
-     "nar",
-     "Not out. In."
-    ],
-    [
-     "nar",
-     "The Flower is beginning to close."
-    ]
-   ]
-  },
-  {
-   "id": "c197",
-   "act": 28,
-   "title": "The Compact",
-   "req": 100,
-   "blurb": "A tide mark on a hull, three lines in plain words, and a fourth.",
-   "steps": [
-    {
-     "title": "The Compact"
-    },
-    {
-     "bg": "harbourdusk"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "nar",
-     "On the fourth day, the sea starts going down."
-    ],
-    [
-     "nar",
-     "{N} sees it first on the Present's hull. There's a line on the paint where the gold water has sat for weeks, a dirty yellow tide mark. In the morning it's a finger above the water. By noon, a hand."
-    ],
-    [
-     "nar",
-     "Pim leans over the rail and looks at it for a long time."
-    ],
-    [
-     "a3_pim",
-     "It's going out. The tide. It's actually going out."
-    ],
-    [
-     "me",
-     "Tides do that."
-    ],
-    [
-     "a3_pim",
-     "Not lately they haven't. I'd forgotten what it looks like. Like a bath with the plug pulled. Lovely."
-    ],
-    [
-     "nar",
-     "Behind them, a long way back now, the Flower is still on the edge of the sea. Every morning it's smaller. Not because they're further away, though they are. Because it's closing. The petals are folding in, slow as a clock's hour hand, one a day."
-    ],
-    [
-     "nar",
-     "The waves come back on the fifth day. Little ones. The Present starts to rock. Ulla is sick over the side, and laughs, and is sick again."
-    ],
-    [
-     "p2_ulla",
-     "Good sea. Proper sea. Kell sea."
-    ],
-    {
-     "music": "sad"
-    },
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "They come into the Saltgate on the sixth evening. The wall has a dark wet band all along it, a man's height deep, where the water was and isn't any more. The bottom steps of the quay are green and slippery and out in the air."
-    ],
-    [
-     "nar",
-     "Every lamp in the city is lit."
-    ],
-    [
-     "nar",
-     "The whole Row is on the quay. They're not cheering. They know. The tower saw the bow lamp come over the edge of the sea an hour ago, one gold light, and they counted the people on deck through Hanne's glass, and they know who isn't on it."
-    ],
-    [
-     "nar",
-     "Mom is at the front. She's standing exactly where Dad used to stand every evening, at the end of the quay. She isn't leaning on anything."
-    ],
-    [
-     "nar",
-     "{N} gets off the boat. He walks up the green steps. He stops in front of her."
-    ],
-    [
-     "me",
-     "He said tell you."
-    ],
-    [
-     "maren",
-     "Tell me what?"
-    ],
-    [
-     "me",
-     "He said you'd know. He said tell you anyway."
-    ],
-    [
-     "nar",
-     "Mom looks at him. Her face doesn't move at all. Then she nods, once, the way she nods at the end of a long sum that's come out right."
-    ],
-    [
-     "maren",
-     "Did he make a fuss?"
-    ],
-    [
-     "me",
-     "No."
-    ],
-    [
-     "maren",
-     "Good. He'd have hated that."
-    ],
-    [
-     "nar",
-     "And then her face goes. All at once, like a wall coming down. She puts both hands over it and bends nearly double on the quay, and {N} holds her up, and the Row stands round them in a ring and doesn't let anyone through."
-    ],
-    {
-     "if": "p2_cane_kept",
-     "then": [
-      [
-       "nar",
-       "Later, on the steps, he gives her the cane. She takes it by the handle. Her hand doesn't fit it either. She keeps it there anyway."
-      ],
-      [
-       "maren",
-       "It'll go by the door. Where it always was."
-      ]
-     ],
-     "else": [
-      [
-       "nar",
-       "Later, on the steps, he tells her where the cane is. She listens. She doesn't cry about that part."
-      ],
-      [
-       "maren",
-       "Good. He'd been wanting to put it down for years. He never would have done it himself."
-      ]
-     ]
-    },
-    {
-     "bg": "hall"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "nar",
-     "The Hall is full the next morning. Nobody called a meeting. They just came."
-    ],
-    [
-     "nar",
-     "Tamsin is on a chair by the counter with her side strapped up and her face grey. She's got the Ledger open on her knees, Teo's copy, the Asking one, with the forty-one boxes all full and a long list of names down every margin. Teo is next to her with his pencils. Quill is behind the brass with his new plate. And Sallow is in the front row, in her shawl, upright, as if she always sits in the front row of other people's halls."
-    ],
-    [
-     "p2_tamsin",
-     "We need it written down. What the Root agrees to. What we agree to. Plain. In words anybody can read."
-    ],
-    [
-     "p2_sallow",
-     "The Tithe has eleven hundred years of rules about the Root, Miss Hale. Every one of them is about stopping it."
-    ],
-    [
-     "p2_tamsin",
-     "Then we'll need a new page."
-    ],
-    [
-     "nar",
-     "They all look at {N}."
-    ],
-    [
-     "nar",
-     "He goes down to the harbour. The Deepling has followed the Present all the way home. It's lying in the deep water at the bottom of the quay steps, where it lay the first time, with its lights going slow, slow, fast. The wound on its side is a pale star."
-    ],
-    [
-     "nar",
-     "He sits on the bottom dry step and puts his hand on its fin and asks."
-    ],
-    [
-     "nar",
-     "It takes all morning. The Root is very old and very slow, and so is he today. But by noon he walks back up to the Hall with three things in his head, and he says them out loud, and Tamsin writes them down in plain words."
-    ],
-    [
-     "p2_tamsin",
-     "One. The Root grows slowly. One seed at a time. Not all at once."
-    ],
-    [
-     "p2_tamsin",
-     "Two. It's only fed by what's given. Nothing taken. No hooks. No chains. No posts in walls."
-    ],
-    [
-     "p2_tamsin",
-     "Three. Everything given gets counted. Honestly. Out loud. The same for everyone."
-    ],
-    [
-     "nar",
-     "Teo puts his pencil down."
-    ],
-    [
-     "teo",
-     "That's my job."
-    ],
-    [
-     "p2_tamsin",
-     "That's your job."
-    ],
-    [
-     "teo",
-     "Good. I was worried it'd be somebody bad at it."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Add a fourth line: nobody gets written off.",
-       "note": "You added a fourth line to the Compact: nobody gets written off.",
-       "set": {
-        "p2_compact_off": 1
-       },
-       "steps": [
-        [
-         "me",
-         "There's a fourth. Not from the Root. From us. Nobody gets written off. No shore. No street. Not ever. Not even if the sums say so."
-        ],
-        [
-         "nar",
-         "Sallow looks at him for a long moment. Then she nods."
-        ],
-        [
-         "p2_sallow",
-         "Write it, Miss Hale. Under my name, if you like. I wrote off Saltmere. I'd like to be the one who signs that it doesn't happen again."
-        ],
-        [
-         "p2_tamsin",
-         "Four. Nobody gets written off."
-        ]
-       ]
-      },
-      {
-       "t": "Add a fourth line: everybody gets asked. Assessors too.",
-       "note": "You added a fourth line to the Compact: everybody gets asked, Assessors too.",
-       "set": {
-        "p2_compact_ask": 1
-       },
-       "steps": [
-        [
-         "me",
-         "There's a fourth. Not from the Root. From us. Everybody gets asked. Every shore. Every street. The Tithe too. The white ships. Nobody's only ever the one doing the asking."
-        ],
-        [
-         "nar",
-         "Sallow looks at him for a long moment. Then something happens to her face that might be a smile, if she still remembers how."
-        ],
-        [
-         "p2_sallow",
-         "Write it, Miss Hale. I'd like to be asked for something again. It was interesting."
-        ],
-        [
-         "p2_tamsin",
-         "Four. Everybody gets asked."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "music": "battle"
-    },
-    [
-     "nar",
-     "Tamsin dips her pen to write the last word."
-    ],
-    [
-     "nar",
-     "Under the Hall, something bangs."
-    ],
-    [
-     "nar",
-     "Then it bangs again, and the floor jumps, and the brass plate rings like a bell. Calloway, at the back, goes white."
-    ],
-    [
-     "calloway",
-     "The ledger room. The old ones. The Tithe's books."
-    ],
-    [
-     "nar",
-     "Up through the trapdoor behind the counter, out of the room where two hundred years of white ledgers are kept, the books come. Not people. Books. Bound in white, with brass corners, scuttling on their own spines like crabs. Some of them have opened up into shapes with too many legs. Their pages flap. Every page is a rule about pruning. And every one of them wants the new page torn out."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c197b1",
-      "name": "The Old Rules",
-      "area": "charter",
-      "tier": 99,
-      "mission": "protect",
-      "style": "given",
-      "ally": "p2_tamsin",
-      "protect": "p2_tamsin",
-      "waves": [
-       [
-        [
-         "ledgerling",
-         20
-        ]
-       ],
-       [
-        [
-         "ledgerling",
-         18
-        ],
-        [
-         "unlit",
-         8
-        ]
-       ],
-       [
-        [
-         "ledgerling",
-         26
-        ]
-       ]
-      ],
-      "tip": "The old Tithe books have woken up and want the new page torn out. Keep them off Tamsin while she writes. The whole Hall is giving to help. Catch the sparks."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The biggest one gets nearly to the counter. It's a huge book with a brass lock, the size of a door, opened out into a thing like a white spider. {N} gets his hands into its spine and pulls in two directions at once. It comes apart down the middle with a noise like a sail ripping. Pages go everywhere, a snowstorm of old rules, and they're still flapping when Quill sweeps them into the fireplace with his foot and they go up all at once in a tall white flame."
-    ],
-    [
-     "nar",
-     "Quill watches them burn with his hands folded behind his back."
-    ],
-    [
-     "quill",
-     "I'd like it noted that I have wanted to do that for forty years."
-    ],
-    [
-     "nar",
-     "Bran is sitting on the end of the counter, swinging his legs, with a brass-cornered leg still kicking in his fist. He looks at it with deep dislike and throws it on the fire after the rest."
-    ],
-    [
-     "bran",
-     "Rules. All legs and no manners. Always the same."
-    ],
-    [
-     "nar",
-     "Tamsin writes the last word. She blots it. She turns the Ledger round so the whole Hall can see the page."
-    ],
-    [
-     "nar",
-     "Out in the harbour, the sea goes down another hand."
-    ],
-    {
-     "gain": {
-      "gold": 5880,
-      "xp": 19640
-     }
-    },
-    [
-     "log",
-     "Came home. The tide's going out. Told Mom what Dad said. She knew."
-    ],
-    [
-     "log",
-     "Asked the Root what it would agree to, through the Deepling. Tamsin wrote it in plain words. We call it the Compact."
-    ],
-    [
-     "log",
-     "The old Tithe books came up out of the cellar to tear the page out. They burned very well."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_sallow"
-    },
-    [
-     "nar",
-     "That evening the Hall is empty except for a few of them. Teo is doing what he does after anything big. He's counting it again. Everyone who gave, everyone who signed, everyone who came to the Hall. He's starting a new page for the Compact. The first page of the new count."
-    ],
-    [
-     "nar",
-     "Sallow sits very still in the front row and watches him for a long time."
-    ],
-    [
-     "nar",
-     "Then she gets up. It takes her a while. She walks to the counter, slowly, and puts one old hand flat on the brass, next to Teo's book."
-    ],
-    [
-     "p2_sallow",
-     "Mr Teo."
-    ],
-    [
-     "teo",
-     "Yes?"
-    ],
-    [
-     "p2_sallow",
-     "I'd like to be counted. Properly. In the new book."
-    ],
-    [
-     "teo",
-     "You're already in. You gave one spark. I wrote it down."
-    ],
-    [
-     "p2_sallow",
-     "Not like that. Not on the list of people who gave. On the other list. The one where you write who's still here, and who's done."
-    ],
-    [
-     "nar",
-     "Teo looks at {N}. {N} doesn't know what to say. Nobody's ever asked Teo for that before. Nobody's ever asked to be put at the end."
-    ],
-    [
-     "nar",
-     "She looks at {N}. Her eyes are tired all the way to the bottom."
-    ],
-    [
-     "p2_sallow",
-     "Put me last. After everyone. That's where I belong."
-    ]
-   ]
-  },
-  {
-   "id": "c198",
-   "act": 28,
-   "title": "Saltmere Rests",
-   "req": 100,
-   "blurb": "The lowest tide in two hundred years, and roofs coming up out of the sea.",
-   "steps": [
-    {
-     "title": "Saltmere Rests"
-    },
-    {
-     "bg": "harbourdusk"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "hanne"
-    },
-    [
-     "nar",
-     "Hanne says the lowest tide will come on the ninth night after the Compact. She's worked it out on four sheets of paper and she won't let anyone see the sums."
-    ],
-    [
-     "hanne",
-     "It's going to go further out than it's gone in two hundred years. Maybe further. The Root's breathing in. It's taking back what it pushed."
-    ],
-    [
-     "me",
-     "How far out?"
-    ],
-    [
-     "hanne",
-     "Far enough to see the bottom of the wall."
-    ],
-    [
-     "nar",
-     "Nobody in the Saltgate has seen the bottom of the wall. Not ever. Not even the oldest people. It's been under the sea since before Quill's master's master was born."
-    ],
-    [
-     "nar",
-     "On the ninth night, the whole city comes down to watch."
-    ],
-    [
-     "nar",
-     "The tide goes out like a held breath being let go. Slowly, and then all at once. The green steps come up out of the water, and then steps nobody knew were there, older ones, cut in a different stone. Then the rocks at the foot of the wall. Then the sand. Wet and ribbed and shining in the lamplight, with crabs running across it in a panic and little fish flipping in the pools."
-    ],
-    [
-     "nar",
-     "And then, a long way out, where the sand slopes down toward the dark, something else comes up out of the sea."
-    ],
-    [
-     "nar",
-     "The drowned roofs."
-    ],
-    [
-     "nar",
-     "Everybody in the Saltgate knows the tips of them. At low water you can see a few of them past the harbour mouth, like the backs of sleeping animals. Nobody has ever seen what's under them. Now it all comes up."
-    ],
-    [
-     "nar",
-     "Slate, green with weed, holes in them. A chimney. A street running down between the roofs, cobbled. A pump at a corner, the handle rusted solid. A doorway with a step."
-    ],
-    [
-     "hanne",
-     "Oh."
-    ],
-    [
-     "nar",
-     "It's Saltmere. Not all of it. The top end. The streets that were nearest the hill. They've been lying under the water all this time, right outside the wall that Saltmere's own people built."
-    ],
-    {
-     "L": "me",
-     "R": "p2_hester"
-    },
-    [
-     "nar",
-     "The dead come out of the wall at midnight."
-    ],
-    [
-     "nar",
-     "They don't burst out. They step out, the way you'd step out of a doorway into the rain. Two thousand and eleven of them, grey and soft-edged, down the old steps onto the sand, in their old clothes. Fishermen in boots. Women with their hair tied up. Kids. A man still carrying a net."
-    ],
-    [
-     "nar",
-     "Hester comes last, as always. She stops on the bottom step next to {N}."
-    ],
-    [
-     "p2_hester",
-     "Look at that. There's my street. The one with the pump. I used to get told off for swinging on that handle."
-    ],
-    [
-     "me",
-     "Are you going down there?"
-    ],
-    [
-     "p2_hester",
-     "We're going home, love. We're going to lie down. Properly. In our own beds, or near enough. Two hundred years of standing in a wall. My feet are killing me."
-    ],
-    [
-     "nar",
-     "She starts down the steps. Then she stops."
-    ],
-    [
-     "p2_hester",
-     "Only we can't."
-    ],
-    [
-     "nar",
-     "She points. Not at Saltmere. At the wall."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "At the very bottom of the Saltgate wall, where the stones go down into the sand, there's a post. A white one. Set into the stone like a bone in an arm, so deep in the wall it's always been under the water. Its top must be up there somewhere, among the lamps, painted over, forgotten. But its foot is down here, and out of its foot comes a chain. A long white chain, thick as a wrist, running out across the sand and down into the dark water."
-    ],
-    [
-     "nar",
-     "And on the chain, and in the cracks of the post, and in the shadow of it, things have grown. Crawling things from the root. Pale, blind, fat. And blacker shapes that drink the lamplight, that have lived down there in the dark at the foot of the post for a hundred years and have never once been seen."
-    ],
-    [
-     "p2_hester",
-     "That's the Tithe's post. It's how they counted us into the stones. It's still got hold. We can feel it. Like a hand round your ankle."
-    ],
-    [
-     "me",
-     "Dad took a sliver out of that post."
-    ],
-    [
-     "p2_hester",
-     "I know. I watched him do it. He was nineteen. Dived down with a knife between his teeth, like an idiot."
-    ],
-    [
-     "nar",
-     "{N} goes down the old steps onto the sand."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c198b1",
-      "name": "The Foot of the Wall",
-      "area": "harbourdusk",
-      "tier": 99,
-      "mission": "clear",
-      "style": "given",
-      "waves": [
-       [
-        [
-         "rootspawn",
-         16
-        ],
-        [
-         "unlit",
-         10
-        ]
-       ],
-       [
-        [
-         "unlit",
-         16
-        ],
-        [
-         "rooteel",
-         8
-        ]
-       ],
-       [
-        [
-         "rootspawn",
-         14
-        ],
-        [
-         "unlit",
-         14
-        ]
-       ]
-      ],
-      "tip": "Things have grown on the Tithe's old post at the foot of the wall. Clear them so the dead can go home. The whole city is giving from the quay. Catch the sparks."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The last of the blind things is wrapped round the chain, right where it goes into the post. It won't let go. {N} gets it by the head and pulls, and it stretches, and stretches, and then it bursts like a wet sack all over the white stone, and the black things that were hiding behind it in the post's shadow shrivel up in the lamplight all at once and blow away across the sand like burnt paper."
-    ],
-    [
-     "nar",
-     "He puts both hands on the post."
-    ],
-    [
-     "nar",
-     "It's cold. Colder than anything in the city. And he can feel it pulling. Out along the chain, into the sea, a long way, toward the Tithe. A tiny steady pull, like a leak in a boat. It's been pulling for two hundred years."
-    ],
-    [
-     "nar",
-     "The Compact says no posts in walls."
-    ],
-    [
-     "nar",
-     "He doesn't break it. He doesn't have to. He just opens the Door the other way, and asks the post to let go."
-    ],
-    [
-     "nar",
-     "It does. The chain goes slack. It drops onto the sand with a long, heavy rattle, link after link, all the way out to the water. The post goes grey, then cracks down the middle, then is just a stone."
-    ],
-    [
-     "nar",
-     "Behind him, two thousand and eleven people let out their breath at once."
-    ],
-    {
-     "gain": {
-      "gold": 5920,
-      "xp": 19760
-     }
-    },
-    [
-     "log",
-     "Lowest tide in two hundred years. Saltmere came up out of the harbour. Roofs, streets, a pump."
-    ],
-    [
-     "log",
-     "The Tithe's old post at the foot of the wall still held the dead. I asked it to let go. It did."
-    ],
-    {
-     "music": "sad"
-    },
-    {
-     "L": "maren",
-     "R": "p2_hester"
-    },
-    [
-     "nar",
-     "They go down to Saltmere in a long grey line across the sand. Nobody on the quay makes a sound."
-    ],
-    [
-     "nar",
-     "Hester doesn't go yet. She comes back up the steps, slowly, to where Mom is standing with the whole Row behind her."
-    ],
-    [
-     "nar",
-     "The two of them look at each other for a long time. A dead woman, two hundred years old, with her hair tied up in a cloth. A living one, with flour on her apron and her husband not three weeks gone."
-    ],
-    [
-     "p2_hester",
-     "You married one of ours."
-    ],
-    [
-     "maren",
-     "I did."
-    ],
-    [
-     "p2_hester",
-     "They're no good, Vey men. They always go out to sea. Every single one. You can't stop them. I couldn't stop my father. I couldn't stop my brothers."
-    ],
-    [
-     "maren",
-     "I didn't want to stop him. I just wanted him to come back."
-    ],
-    [
-     "p2_hester",
-     "He did come back, love. Every time. Till the last time. That's all any of us ever get."
-    ],
-    [
-     "nar",
-     "Mom nods. She doesn't cry. She's done that already. She just takes Hester's grey hand in both of hers, flour and all, and holds it."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Ask Hester what she saw of Dad, all those years.",
-       "note": "You asked Hester what she saw of Dad.",
-       "set": {
-        "p2_hester_dad": 1
-       },
-       "steps": [
-        [
-         "me",
-         "You watched him? All those years?"
-        ],
-        [
-         "p2_hester",
-         "Every evening. Fifty years, near enough. Stood on the end of the quay, right over my head, looking out to sea. Never said a word. I thought, there's a lad who's left something out there. And then one night I thought, no. There's a lad who's waiting for something to come back for him."
-        ],
-        [
-         "p2_hester",
-         "Didn't know it'd be his own son that went. Would've told him not to stand there so long, if he could have heard me. Bad for the knees."
-        ]
-       ]
-      },
-      {
-       "t": "Ask Hester what she wants said, when Teo counts.",
-       "note": "You asked Hester what she wanted said in the count.",
-       "set": {
-        "p2_hester_name": 1
-       },
-       "steps": [
-        [
-         "me",
-         "When Teo counts. In the new book. What do you want said?"
-        ],
-        [
-         "p2_hester",
-         "My name. That'll do. Hester Vey, of Saltmere, by the pump. Not drowned. Not written off. Just done."
-        ],
-        [
-         "p2_hester",
-         "And tell him to put Maud next to me. She'll want to be by me. She was always scared of the dark."
-        ]
-       ]
-      }
-     ]
-    },
-    [
-     "nar",
-     "Then Hester lets go and walks down the steps onto the sand, and across it, toward the pump at the top of the drowned street, without looking back. She sits down on a doorstep. She lies down on it, with her head on her arm, the way you'd lie down on a step on a hot day."
-    ],
-    [
-     "nar",
-     "Then she isn't there."
-    ],
-    [
-     "nar",
-     "All down the drowned streets, the grey shapes are lying down in doorways, on steps, in the lee of walls. One after another, they go. Like lamps being turned down in a house at night, room by room."
-    ],
-    [
-     "nar",
-     "The tide turns at four in the morning. It comes back in, slow and gentle, over the sand, over the roofs, over the doorsteps. By dawn there's nothing out there but water."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "nar",
-     "Teo comes down at dawn to start the count. The new page. Who's still here, and who's done."
-    ],
-    [
-     "nar",
-     "He stops at the top of the quay steps."
-    ],
-    [
-     "nar",
-     "At the bottom, where the water has come back to, there's a boat. A small one, painted white, tied to the old iron ring with a white rope. The oars are shipped neatly along its sides. There's a lamp on its bow, unlit."
-    ],
-    [
-     "nar",
-     "Nobody came in it. Nobody's on the quay. Nobody saw it arrive."
-    ],
-    [
-     "nar",
-     "It's just sitting there on the morning tide, rocking a little, empty. Waiting for someone."
-    ]
-   ]
-  },
-  {
-   "id": "c199",
-   "act": 28,
-   "title": "Accounts",
-   "req": 100,
-   "blurb": "A white boat on fire, a garden with onions, and a tin lamp on a black rock.",
-   "steps": [
-    {
-     "title": "Accounts"
-    },
-    {
-     "bg": "harbourdusk"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "p2_sallow"
-    },
-    [
-     "nar",
-     "The white boat is still there at noon. Nobody's touched it. People walk round the top of the steps so they don't have to look at it."
-    ],
-    [
-     "nar",
-     "Then Sallow comes down the quay, very slowly, on Tamsin's arm."
-    ],
-    [
-     "p2_sallow",
-     "Ah. Good. It came."
-    ],
-    [
-     "me",
-     "You sent it?"
-    ],
-    [
-     "p2_sallow",
-     "I had it brought from my ship. It's not mine. It's yours. It belongs to this harbour. It's been in the Tithe's sheds since the night it came back from here empty."
-    ],
-    [
-     "nar",
-     "{N} looks at it again. The neat white oars. The white rope. The unlit lamp."
-    ],
-    [
-     "nar",
-     "He knows it. He's only ever seen it once, by lamplight, on Canal Street, with the sea coming in. It's the boat that came to collect Pia."
-    ],
-    [
-     "p2_sallow",
-     "Every harbour had one. A collection boat. Six hundred years of them. I signed for most of them myself. This is the last one I have left to sign for."
-    ],
-    [
-     "nar",
-     "She hands Tamsin her shawl, and stands up straight without it, and goes down the green steps one at a time. She won't let anyone help. At the bottom, she takes something out of her coat. A white weight, the size of an egg. The one the Comptroller carries. She puts it in the bottom of the boat."
-    ],
-    [
-     "nar",
-     "Tamsin goes down after her and puts in her own. Then a Pruner's white hook, from the Hall. Then a whole armful of brass plate-corners from the old books Quill burned."
-    ],
-    [
-     "p2_sallow",
-     "Mr Vey. If you would. I'm told it's your job now."
-    ],
-    {
-     "if": "p2_cane_kept",
-     "then": [
-      [
-       "nar",
-       "{N} goes down. He doesn't have a lighter. He doesn't need one. He cups his hand round the boat's wick and asks, and it lights, the way the Present's bow lamp lit. Steady. A lamp-man's light."
-      ]
-     ],
-     "else": [
-      [
-       "nar",
-       "{N} goes down. He doesn't have a lighter. He doesn't need one. He cups his hand round the boat's wick and asks, and it lights, the way the Present's bow lamp lit. Steady. A lamp-man's light. Dad's cane is at the bottom of the sea, but this is what it was for."
-      ]
-     ]
-    },
-    [
-     "nar",
-     "Sallow unties the white rope herself. She gives the boat a push with her old foot. It drifts out on the turning tide, and the lamp tips, and the oil spills into the bottom, and the whole thing goes up in one tall quiet flame, white weights and all."
-    ],
-    [
-     "nar",
-     "They watch it burn until it's out past the tower and gone."
-    ],
-    [
-     "p2_sallow",
-     "That's the last collection. Write it down, Mr Teo."
-    ],
-    [
-     "teo",
-     "Already have."
-    ],
-    [
-     "p2_sallow",
-     "Good. Then I'm retired. I'm going to sit in a garden. I've never had one. I'm told there are onions."
-    ],
-    [
-     "maren",
-     "Friday's greens are mine. You can have the onions."
-    ],
-    [
-     "p2_sallow",
-     "Done."
-    ],
-    {
-     "bg": "hub"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "nar",
-     "After that, the days start doing what days do. They just go."
-    ],
-    [
-     "nar",
-     "Tamsin takes the Tithe. Not Sallow's old chair. She has that carried down to a cellar. She stands up at the front of the great white Archive and tells two thousand clerks that from now on they're Askers. They wear the same grey. No weights. They go out on the same white ships to every shore on Orrel's map, and they ask. And they count. Out loud, in the square, so everyone can hear the numbers."
-    ],
-    [
-     "nar",
-     "Some of the clerks leave. Most of them don't. Tamsin says a lot of them cried. She says she did too, but only once, and in private, and if he tells anyone she'll have him written off."
-    ],
-    [
-     "me",
-     "You can't. It's in the Compact."
-    ],
-    [
-     "p2_tamsin",
-     "I know. It's very annoying."
-    ],
-    {
-     "if": "p2_mercer_spare",
-     "then": [
-      [
-       "nar",
-       "Mercer goes with her as her champion. He says the Askers will need somebody who can win an argument without raising their voice. He's very good at that. He still wears the white gloves."
-      ]
-     ]
-    },
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "Ulla goes home in the spring, on the first Kell whaler that comes south since the ice. She takes all the dogs. She leaves Biscuit's old collar on the hook in Mom's kitchen, so she'll have to come back for it."
-    ],
-    [
-     "p2_ulla",
-     "I come back. Next winter. You come Kell. We fish. You catch nothing. Funny."
-    ],
-    [
-     "me",
-     "I caught one. Last time. A big one."
-    ],
-    [
-     "p2_ulla",
-     "Biscuit catch it. You hold bucket. Dogs remember."
-    ],
-    [
-     "nar",
-     "Orrel's sail flies on the Present now. The patched one she sewed, badly, the year she came home. Pim won't take it down. He says it's the worst sail on any ship in the world and he'll be buried in it."
-    ],
-    {
-     "bg": "hush"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_fen"
-    },
-    [
-     "nar",
-     "And in the summer {N} goes south. To Hush."
-    ],
-    [
-     "nar",
-     "Seren meets the Present at the shore with a torch in her fist. Oke is next to her. Fen is next to Oke, holding something wrapped in a cloth against his chest with both arms, the way {N} held the cane."
-    ],
-    [
-     "nar",
-     "It's a lamp. A small one. Plain tin, with a glass chimney. Bran made it in the Row and sent it down on the boat with a note that said: For the first one. Don't drop it."
-    ],
-    [
-     "p2_fen",
-     "I'm lighting it. Me. Oke said."
-    ],
-    [
-     "me",
-     "You are."
-    ],
-    [
-     "p2_fen",
-     "In the middle. Where everybody can see."
-    ],
-    [
-     "nar",
-     "The middle of Hush is a flat black rock with the whole camp round it. Everyone's there. Seren's raiders. Oke's people. The ones who came north and came back. The ones who never left. Fen climbs up on the rock and sets the lamp down and takes the glass off."
-    ],
-    [
-     "nar",
-     "And the dark notices."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c199b1",
-      "name": "The First Lamp",
-      "area": "hush",
-      "tier": 100,
-      "mission": "protect",
-      "style": "given",
-      "ally": "a10_seren",
-      "protect": "p2_fen",
-      "waves": [
-       [
-        [
-         "unlit",
-         18
-        ],
-        [
-         "rootspawn",
-         8
-        ]
-       ],
-       [
-        [
-         "unlit",
-         20
-        ],
-        [
-         "rootspawn",
-         10
-        ]
-       ],
-       [
-        [
-         "unlit",
-         26
-        ]
-       ]
-      ],
-      "tip": "Fen is lighting Hush's first lamp. The dark doesn't want it. Keep the drinking shapes off him. All of Hush is giving. Catch the sparks."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The burnt-lamp shapes come up out of the rocks round the camp, more of them than {N}'s ever seen, crawling and drinking. They go for the little tin lamp like moths. Seren cuts the first one in half in the air. Oke opens the second from neck to belly with her glass knife and its dark spills out onto the rock and fades. {N} catches the biggest by the arm as it reaches for Fen and pulls it backward off the rock, and it hits the ground and splits, and its insides are just smoke, and the smoke blows away."
-    ],
-    [
-     "nar",
-     "Fen strikes the match. His hand shakes. The flame leans in the wind off the sea."
-    ],
-    [
-     "nar",
-     "{N} doesn't help him. He just says it."
-    ],
-    [
-     "me",
-     "Feet first. Then hands. Hold it still."
-    ],
-    [
-     "nar",
-     "Fen holds it still. One second. Two. Three. Four."
-    ],
-    [
-     "nar",
-     "The wick catches."
-    ],
-    [
-     "nar",
-     "It's not much. A tin lamp on a black rock. But every face in Hush turns to it like flowers to the sun, and nobody says anything, and Oke, who doesn't speak, makes a sound in her throat that's halfway to a word."
-    ],
-    {
-     "L": "me",
-     "R": "a10_seren"
-    },
-    [
-     "nar",
-     "Seren stays in Hush. She was always going to."
-    ],
-    [
-     "a10_seren",
-     "Somebody has to teach them to fight. And somebody has to teach them to stop."
-    ],
-    [
-     "me",
-     "Which one are you better at?"
-    ],
-    [
-     "a10_seren",
-     "Fighting. I'm working on the other one. Go home. Come back next summer. Bring more lamps."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Go back to your desk at the Collegium in the autumn.",
-       "note": "You went back to desk 117 at the Collegium.",
-       "set": {
-        "p2_desk_kept": 1
-       },
-       "steps": [
-        {
-         "bg": "kaclass"
-        },
-        [
-         "nar",
-         "In the autumn, {N} goes back up the hill and sits at desk 117, at the very back, by the window. Wex drops into the desk next to him like a sack of potatoes. Nell Ammery taps his finger, once, under the desk, without looking."
-        ],
-        [
-         "nar",
-         "It's strange. It's ordinary. It's the most ordinary thing he's done in a year."
-        ]
-       ]
-      },
-      {
-       "t": "Go back, and bring a kid from Sewer Five with you.",
-       "note": "You went back to the Collegium and brought a kid from Sewer Five.",
-       "set": {
-        "p2_desk_kept": 1,
-        "p2_desk_brought": 1
-       },
-       "steps": [
-        {
-         "bg": "kaclass"
-        },
-        [
-         "nar",
-         "In the autumn, {N} walks up the hill with a girl from Sewer Five. She's eleven, and her boots are tied on with string, and she's never been inside a building with glass in every window. Tuck at the gate looks at her boots, and looks at {N}, and says nothing, and lets them both in."
-        ],
-        [
-         "nar",
-         "There's no desk for her. Wex goes and steals one from the room next door, and puts it next to 117, at the very back, by the window. Nobody asks where it came from."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "kaboard"
-    },
-    {
-     "L": "me",
-     "R": "ka_haddow"
-    },
-    [
-     "nar",
-     "At lunch, Davy Haddow has saved him a seat under the rank board. He's been saving it all summer, just in case. Up on the board, at the very bottom, in wet gold paint, a clerk has painted VEY. Ansel Thorne walks past it and doesn't say a word, which from Thorne is a speech."
-    ],
-    [
-     "ka_haddow",
-     "You're back. AGAIN. You keep coming back. It's your best subject."
-    ],
-    {
-     "L": "me",
-     "R": "a4_ashe"
-    },
-    [
-     "nar",
-     "Ashe finds him after the last bell. She has a stack of papers under her arm as tall as Fen."
-    ],
-    [
-     "a4_ashe",
-     "You've missed most of a year. You're behind in everything. Sums. Letters. The history of the shores, which I'm told you've been busy changing. You failed a test last week that you didn't know existed."
-    ],
-    [
-     "me",
-     "Sorry."
-    ],
-    [
-     "a4_ashe",
-     "Don't be sorry. Be here. Tomorrow, and the day after, and the day after that. Not a few weeks between floods. Years."
-    ],
-    [
-     "nar",
-     "She puts the stack of papers in his arms."
-    ],
-    [
-     "a4_ashe",
-     "Start with these. You've got a lot to learn, Mr Vey. So have we."
-    ],
-    {
-     "gain": {
-      "gold": 5960,
-      "xp": 19880
-     }
-    },
-    [
-     "log",
-     "Sallow burned the last collection boat. Then she retired to Mom's onions."
-    ],
-    [
-     "log",
-     "Tamsin runs the Tithe now. They're called Askers. They count out loud."
-    ],
-    [
-     "log",
-     "Fen lit Hush's first lamp. He held it still for four seconds. The dark didn't like it. The dark lost."
-    ],
-    {
-     "bg": "hub"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "On the last night of the year, Mom carries the Giving Table up out of the cellar."
-    ],
-    [
-     "nar",
-     "She does it herself. She won't let anyone help, the same as Sallow on the steps. She carries the old kitchen table up the cellar stairs and out the front door and sets it down in the middle of Lantern Row, under the lamps, where anybody can see it. She puts the bowl on it. She puts Teo's new book next to the bowl."
-    ],
-    {
-     "if": "p2_cane_kept",
-     "then": [
-      [
-       "nar",
-       "And she leans Dad's cane against the table leg. Where he'd have stood."
-      ]
-     ]
-    },
-    [
-     "nar",
-     "People come. They give. Teo counts, out loud. Nobody makes them. Nobody's watching."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "hanne"
-    },
-    [
-     "nar",
-     "It's after midnight when Hanne comes running down from the harbour tower. She's got her coat on over her nightdress and her notebook in her fist."
-    ],
-    [
-     "hanne",
-     "Message. From the Tithe. From Tamsin. In the old code, the one only Assessors use."
-    ],
-    [
-     "me",
-     "What does it say?"
-    ],
-    [
-     "nar",
-     "Hanne reads it off her page. Her voice is careful. She's read it three times on the way down."
-    ],
-    [
-     "hanne",
-     "Found the oldest page. In the deepest vault. Under all the others. Coming home on the next tide. Bringing it."
-    ],
-    [
-     "hanne",
-     "Then one more line. It says: Don't let anyone read it before I'm there. Not even the Root."
-    ]
-   ]
-  },
-  {
-   "id": "c200",
-   "act": 28,
-   "title": "Balance Owing",
-   "req": 100,
-   "blurb": "The longest roll in the history of the Company, and a box from under the floor.",
-   "steps": [
-    {
-     "title": "Balance Owing"
-    },
-    {
-     "bg": "hub"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "quill"
-    },
-    [
-     "nar",
-     "Tamsin's ship is due on the first day of the new year. So is the roll."
-    ],
-    [
-     "nar",
-     "Quill reads the Hall roll every year, for the Breakwater Company's year book. He's done it for forty years, and he's not stopping for the end of the world, or the end of the end of the world either. He sets up his high stool on the Hall steps at noon, with the book on his knees and his spectacles on the end of his nose, and the whole Row comes up the hill and stands in the cold to listen."
-    ],
-    [
-     "nar",
-     "{N} stands at the side, by the pillar, where he can see the harbour."
-    ],
-    [
-     "quill",
-     "Let it be noted that this is the longest roll in the history of the Company. I've had to sew in extra pages. I'd also like it noted that I'm not complaining. I'm only noting."
-    ],
-    [
-     "nar",
-     "He clears his throat."
-    ],
-    [
-     "quill",
-     "Teo."
-    ],
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "teo",
-     "Here. Counted."
-    ],
-    [
-     "quill",
-     "Hanne."
-    ],
-    [
-     "hanne",
-     "Here. With a pencil."
-    ],
-    [
-     "quill",
-     "Bran."
-    ],
-    [
-     "bran",
-     "Here. Late. Toffee."
-    ],
-    [
-     "nar",
-     "He holds up the tin. People laugh. Somebody throws a hat at him."
-    ],
-    [
-     "quill",
-     "Corin. Isolde. Wex. Lio. Odile. Mrs Fenn of the Hall."
-    ],
-    [
-     "nar",
-     "They answer, one after another. Wex says \"Here\" twice because he wasn't sure the first one counted. Mrs Fenn says it like she's correcting a form."
-    ],
-    [
-     "quill",
-     "Ulla, of Kell."
-    ],
-    [
-     "teo",
-     "She's in Kell. She sent a letter. It just says HERE, in very big letters. And there's a paw print."
-    ],
-    [
-     "quill",
-     "That will do nicely."
-    ],
-    [
-     "quill",
-     "Agnes Sallow, retired."
-    ],
-    [
-     "p2_sallow",
-     "Here. I did ask to be last, Mr Quill."
-    ],
-    [
-     "quill",
-     "And you will be, madam, in Teo's book. Mine goes by the alphabet, more or less, and by my mood."
-    ],
-    [
-     "quill",
-     "Orrel."
-    ],
-    [
-     "nar",
-     "There's a pause. Then, from the back, Pim's voice."
-    ],
-    [
-     "a3_pim",
-     "Here. On the mast."
-    ],
-    [
-     "nar",
-     "Everyone looks down at the harbour. The Present is at the quay with her worst-sail-in-the-world up, and it's snapping in the wind, patched and crooked and stubborn."
-    ],
-    {
-     "music": "sad"
-    },
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "Quill turns a page. He takes his spectacles off, and cleans them on his sleeve, and puts them back on. He's had this page ready for weeks. {N} can tell by how slowly he does it."
-    ],
-    [
-     "quill",
-     "Pia Vey."
-    ],
-    [
-     "nar",
-     "Nobody says anything."
-    ],
-    [
-     "nar",
-     "The wind blows across the steps. A gull goes over. Down on the quay a rope creaks against a post. Mom has gone very still. Teo is looking at his boots."
-    ],
-    [
-     "nar",
-     "Most of the names, people say Present. Some of them, people say it for them."
-    ],
-    [
-     "nar",
-     "{N} says it."
-    ],
-    [
-     "me",
-     "Present."
-    ],
-    [
-     "nar",
-     "He doesn't say it loud. He doesn't need to. Quill nods, and writes something small in the margin, and doesn't look up for a moment."
-    ],
-    [
-     "quill",
-     "Aran Vey."
-    ],
-    [
-     "nar",
-     "Mom answers. She doesn't hesitate at all. She's been waiting for it."
-    ],
-    [
-     "maren",
-     "Home."
-    ],
-    [
-     "nar",
-     "The Row lets out a breath. Somebody in the crowd starts to cry and turns it into a cough. Quill writes. Then he turns the page, and looks over his spectacles at the boy by the pillar."
-    ],
-    [
-     "quill",
-     "{N} Vey."
-    ],
-    [
-     "nar",
-     "{N} has answered this roll his whole life. As a kid, half asleep. As a sewer boy, hiding at the back. As a lamp boy. As a Door. He's never once thought about what the word means."
-    ],
-    [
-     "nar",
-     "It means: here. Still here. Counted."
-    ],
-    [
-     "me",
-     "Present."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "And down in the harbour, at the mouth, a white sail comes round the tower."
-    ],
-    [
-     "nar",
-     "It's Tamsin's ship. {N} knows the lantern on its mast. But it's coming in too fast, leaning over hard, and behind it, out of the grey sea, come three long white boats with no lanterns at all, rowing like they're chasing something they've lost."
-    ],
-    [
-     "nar",
-     "There are grey hoods in the boats. Not Askers. Old Tithe. The ones who never turned."
-    ],
-    [
-     "nar",
-     "Seren came up from Hush on the new-year boat. She's already running down the hill with her sword out, shouting at {N} to hurry up."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c200b1",
-      "name": "The Last Chase",
-      "area": "harbourdusk",
-      "tier": 100,
-      "mission": "hold",
-      "style": "given",
-      "ally": "a10_seren",
-      "time": 60,
-      "waves": [
-       [
-        [
-         "whitemarine",
-         18
-        ],
-        [
-         "pruner",
-         8
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         20
-        ],
-        [
-         "pruner",
-         10
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         26
-        ]
-       ]
-      ],
-      "tip": "Old Tithe boats are chasing Tamsin's ship into the harbour. Hold the quay until she's tied up. The whole Row is giving. Catch the sparks."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The last of the grey hoods comes up the quay steps with a hook in each hand, straight for Tamsin's gangplank. {N} meets him at the top step. The man swings both hooks at once. {N} goes under them and hits him in the middle with everything the Row just gave him, and the man goes backward off the quay, through the air, and into the gap between Tamsin's hull and the stone just as the ship swings in to tie up. The hull meets the wall. There's no sound from him at all. Then there's only the rope going taut, and the ship settling."
-    ],
-    [
-     "nar",
-     "One of the grey hoods is still alive, face down on the wet stone, with Seren's boot on his back."
-    ],
-    [
-     "nar",
-     "He says something into the stone. {N} crouches down to hear it."
-    ],
-    [
-     "p2_pruner",
-     "You shouldn't have opened that vault. You don't know what you're asking for."
-    ],
-    [
-     "nar",
-     "Then he doesn't say anything else, and Seren doesn't take her boot off, and Corin's guards take him away."
-    ],
-    {
-     "bg": "hall"
-    },
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "nar",
-     "Tamsin comes down the gangplank with a box in her arms. Lead. Grey. The size of a loaf. She carries it up the hill to the Hall like it might go off."
-    ],
-    [
-     "nar",
-     "She doesn't open it on the steps. She waits until they're inside. Quill. Teo. Hanne. Mom. Sallow, with onion dirt under her nails. Seren. {N}."
-    ],
-    [
-     "p2_tamsin",
-     "It was under the floor of the deepest vault. Under the vault under that. Under the first Ledger. Nobody's opened that floor in a thousand years. There was a seal on it with no name. Just a weight. A black one."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Read it out loud. To everyone. Counted.",
-       "note": "You had the oldest page read out loud, to everyone.",
-       "set": {
-        "p2_page_loud": 1
-       },
-       "steps": [
-        [
-         "me",
-         "Read it out loud. Open the doors. Let the Row hear."
-        ],
-        [
-         "p2_tamsin",
-         "You're sure?"
-        ],
-        [
-         "me",
-         "That's the Compact. Out loud. Same for everyone. If it's bad, it's everybody's bad."
-        ],
-        [
-         "nar",
-         "Quill opens the big doors. The Row is still on the steps. They go quiet."
-        ]
-       ]
-      },
-      {
-       "t": "Read it just between you first.",
-       "note": "You had the oldest page read between a few of you first.",
-       "set": {
-        "p2_page_quiet": 1
-       },
-       "steps": [
-        [
-         "me",
-         "Just us. First. Then we decide how to tell everyone."
-        ],
-        [
-         "nar",
-         "Tamsin nods. She looks relieved."
-        ],
-        [
-         "p2_tamsin",
-         "The Tithe would have said that too. That's not a reason not to. It's just a reason to be careful."
-        ],
-        [
-         "nar",
-         "Quill shuts the big doors. They go quiet."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "music": "sad"
-    },
-    [
-     "nar",
-     "Tamsin opens the box."
-    ],
-    [
-     "nar",
-     "Inside there's one sheet. Not paper. Something older. Skin, maybe, or bark, brown and stiff, folded once. The writing on it is in an ink that's gone the colour of dried blood, in a hand nobody in the room knows. It's not the Tithe's neat clerk writing. It's bigger. Older. Like someone who wrote very rarely, and pressed hard."
-    ],
-    [
-     "nar",
-     "Teo leans in. Teo can read almost anything."
-    ],
-    [
-     "teo",
-     "It's not a law."
-    ],
-    [
-     "p2_tamsin",
-     "No."
-    ],
-    [
-     "teo",
-     "It's a receipt."
-    ],
-    [
-     "nar",
-     "He reads it out. His voice goes flat and careful, the way it does when he's counting something that scares him."
-    ],
-    [
-     "teo",
-     "One Root. Sold to the people of the shores. Paid in light."
-    ],
-    [
-     "teo",
-     "Balance owing."
-    ],
-    [
-     "teo",
-     "Collector due when the Flower opens."
-    ],
-    {
-     "gain": {
-      "gold": 6000,
-      "xp": 20000
-     }
-    },
-    [
-     "log",
-     "Quill read the roll. Nobody answered for Pia, so I did. Mom answered for Dad. Then he read my name."
-    ],
-    [
-     "log",
-     "Old Tithe boats chased Tamsin into the harbour. They wanted the box at the bottom of the sea."
-    ],
-    [
-     "log",
-     "The oldest page isn't a law. It's a bill of sale. The Root was sold to us. And we never finished paying."
-    ],
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "hanne"
-    },
-    [
-     "nar",
-     "Nobody says anything for a long time."
-    ],
-    [
-     "nar",
-     "Then Sallow, very quietly, from her chair:"
-    ],
-    [
-     "p2_sallow",
-     "Sold. By whom?"
-    ],
-    [
-     "nar",
-     "Nobody knows. There's no name. Just the black weight on the seal."
-    ],
-    [
-     "nar",
-     "Tamsin turns the sheet over. The back is blank, except for one thing, in the bottom corner, very small. A tally. The kind Teo scratches on walls. A long line of little marks, and at the end of it, a space."
-    ],
-    [
-     "nar",
-     "{N} thinks of the Root. Of how old it felt. Tired all the way down. A thousand years of hooks and chains and posts. A thing that only ever wanted to be asked. Somebody had it first. Somebody sold it. Somebody's been waiting a very long time to be paid."
-    ],
-    [
-     "nar",
-     "And the Flower opened."
-    ],
-    [
-     "nar",
-     "He goes to the window. Everyone goes with him."
-    ],
-    [
-     "nar",
-     "Out past the harbour mouth, the Deepling is lying in the grey water where it always lies now. As they watch, every blue light down its side goes dark at once. Then it dives. Straight down. Fast. Like something hiding."
-    ],
-    [
-     "nar",
-     "Hanne grabs his arm."
-    ],
-    [
-     "hanne",
-     "The tower. Look."
-    ],
-    [
-     "nar",
-     "Not their tower. Past it. Past the harbour mouth. Past the end of the sea. Out where Orrel's map goes to pencil, and then to nothing, out at the very edge of the world, where there are no shores at all."
-    ],
-    [
-     "nar",
-     "A light."
-    ],
-    [
-     "nar",
-     "One. Steady. Not blinking in any code they know. Just there, on the edge of the sea, where nothing has ever been."
-    ],
-    [
-     "nar",
-     "And then, so low they feel it in the floor before they hear it, a sound comes across the water. Deeper than the Deepling. Deeper than the Root. Like a very large door, very far away, being opened."
-    ],
-    [
-     "nar",
-     "Something has heard."
-    ],
-    [
-     "nar",
-     "Something is answering."
-    ],
-    {
-     "panel": [
-      {
-       "bg": "epilogue",
-       "cap": "Out past the end of every map, a light where no shore has ever been.",
-       "fx": "sea"
-      },
-      {
-       "bg": "epilogue",
-       "who": "p2_tamsin",
-       "side": "r",
-       "say": "Collector due when the Flower opens.",
-       "fx": "white"
-      },
-      {
-       "bg": "epilogue",
-       "who": "me",
-       "side": "l",
-       "cap": "The Flower opened. Something is coming to collect."
-      }
-     ]
-    },
-    {
-     "title": "End of Part Two"
-    },
-    [
-     "nar",
-     "MEASURED will continue in Part Three."
-    ]
-   ]
-  }
- ],
- "jobs": [
-  {
-   "id": "j_a27_lamps",
-   "name": "The Bow Lamps",
-   "giver": "a3_pim",
-   "tip": "Pim is lighting the bow lamps on every boat in the harbour, one by one, and eels keep coming up the mooring ropes after the light. Keep them off him until the last lamp is lit.",
-   "req": 74,
-   "area": "harbourdusk",
-   "tier": 97,
-   "mission": "survive",
-   "time": 50,
-   "style": "given",
-   "waves": [
-    [
-     [
-      "rooteel",
-      18
-     ]
-    ],
-    [
-     [
-      "rooteel",
-      14
-     ],
-     [
-      "rootspawn",
-      10
-     ]
-    ],
-    [
-     [
-      "rooteel",
-      22
-     ]
-    ]
-   ],
-   "boss": null,
-   "reward": {
-    "gold": 5720,
-    "xp": 11700
-   },
-   "bg": "harbourdusk",
-   "intro": [
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "a3_pim",
-     "Forty boats. Forty lamps. I said I'd do it, so I'm doing it."
-    ],
-    [
-     "me",
-     "In the dark? With eels?"
-    ],
-    [
-     "a3_pim",
-     "Especially with eels. They hate a lit boat. That's how you know you're doing it right."
-    ]
-   ],
-   "outro": [
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "nar",
-     "The last eel gets halfway up Pim's rope with its jaws open. {N} pulls it off by the tail and swings it into the iron mooring ring, hard, and it hangs there limp, and then slides off into the water in a slow curl and sinks."
-    ],
-    [
-     "a3_pim",
-     "Forty. All lit. Look at that. Like a street on the water."
-    ]
-   ]
-  },
-  {
-   "id": "j_a27_wall",
-   "name": "The Wet Band",
-   "giver": "corin",
-   "tip": "The sea has gone down and left a wet band along the wall, and things have nested in the cracks. Corin wants them out before the masons start. Clear the wall.",
-   "req": 75,
-   "area": "charter",
-   "tier": 97,
-   "mission": "clear",
-   "style": "given",
-   "waves": [
-    [
-     [
-      "rootspawn",
-      20
-     ]
-    ],
-    [
-     [
-      "rootspawn",
-      16
-     ],
-     [
-      "unlit",
-      10
-     ]
-    ],
-    [
-     [
-      "rootspawn",
-      26
-     ]
-    ]
-   ],
-   "boss": null,
-   "reward": {
-    "gold": 5760,
-    "xp": 11800
-   },
-   "bg": "charter",
-   "intro": [
-    {
-     "L": "me",
-     "R": "corin"
-    },
-    [
-     "corin",
-     "The masons won't touch it. They say the cracks are looking at them."
-    ],
-    [
-     "me",
-     "Are they?"
-    ],
-    [
-     "corin",
-     "Probably. Go and look back. Harder than they are."
-    ]
-   ],
-   "outro": [
-    {
-     "L": "me",
-     "R": "corin"
-    },
-    [
-     "nar",
-     "The last pale thing tries to squeeze back into its crack. {N} gets it by the middle and drags it out and slams it against the wet stone until it splits open and stops moving, and the crack is just a crack."
-    ],
-    [
-     "corin",
-     "Good. Now the masons can complain about something else."
-    ]
-   ]
-  }
- ],
- "pits": []
+"id":"a27",
+"cast":{
+
+},
+"bosses":{
+"a28_bloom":{"lives":true,"name":"The Bloom","title":"The Flower's heart, wild with fear","draw":"wraith","bid":"a28_bloom","hp":214500,"dmg":487,"spd":60,"r":74,"s":5,"col":"#ffd6ea","bul":"#fff3b0","pat":["ring","spiral","rain","summon:petalguard","beam","fan","summon:unlit","ring"]}
+},
+"chapters":[
+{"id":"c193","act":28,"title":"What It Wants","req":100,"blurb":"A small flame in a shut room, and an answer nobody ever asked for.",
+"steps":[
+{"title":"What It Wants"},
+{"bg":"flowerheart"},
+{"music":"deep"},
+["nar","The answer doesn't come as a voice. It comes as a draught."],
+["nar","{N} is kneeling on the wet root floor with Dad's flint in his pocket and a lit wick in his fingers, holding the little flame still, with room round it, the way Pia's sparks sat over the stew. Then the air moves. Warm, from somewhere underneath. The flame leans toward it."],
+["nar","The wall in front of him loosens. Nobody tears it. Nobody forces it. It unfolds one wet gold fold at a time, the way Mom's hands open when she finally sits down at night."],
+["nar","Behind it there's a well."],
+["nar","It's round, as wide as Lantern Row is long, and it drops straight down through the middle of the stem. At the very bottom, so far down it makes his stomach turn over, there's a coin of sea. The walls shine. And set into the walls in rows, all the way down, are dark round things the size of a fist. Thousands of them. Every one is turning, very slowly, like something asleep and dreaming."],
+["think","Seeds. It's a seed head. I'm kneeling inside a flower, and it's full of seed."],
+["nar","Something rises out of the coin of sea. Long and dark, with soft blue lights down its side. The Deepling. It climbs the inside of the well on the water itself, the way a gull climbs a cliff on the wind, and stops a body's length below the rim."],
+["nar","It looks at the wick in his fingers. Not at him. At the flame."],
+["me","Dad lit it. I'm just holding it."],
+["nar","The Deepling's lights go dim and bright, dim and bright. He knows that from the harbour. It isn't hunger. It's being careful."],
+["nar","Nobody is going to explain this to him. So he does what Hanne would do. He tests."],
+["nar","First test. He reaches for the nearest seed in the wall, the way you'd take an apple off a stall."],
+["nar","Every seed in the well snaps shut at once. The whole heart flinches. Gold sap beads along the folds like sweat, and the floor under his knees goes hard as a fist."],
+["me","Sorry. Sorry. Wrong one."],
+["nar","He pulls his hand back. Slowly, the seeds start turning again."],
+["nar","Second test. He doesn't reach. He sets his feet, the way Ashe made him stand in the Collegium yard until his ankles ached, and holds his whole light still. Then he says it out loud, like a kid at a shop counter."],
+["me","Can I have one?"],
+["nar","Nothing. Then one seed, just one, works itself loose from the wall and drifts across the well and settles in his open hand. It's warm. It's lighter than it looks. It sits there like it's waiting to see what he'll do with it."],
+["nar","The seed beside it doesn't move."],
+["me","Can I have another?"],
+["nar","Another one comes. Then nothing, however long he waits, until he asks again."],
+["think","One at a time. Only when it's asked. That's the whole rule. It's the rule of Mom's Tuesday queue."],
+["nar","Third test. He doesn't push the seeds back in. He holds them near the wall and opens his hand. They find their own holes and settle, turning."],
+["nar","The heart breathes out. He feels it come up through his knees."],
+["think","Kell's song. The last verse that nobody could make sense of. The Flower comes once, and asks. We all thought it meant it comes asking for something. It doesn't. It means it wants asking."],
+{"music":"tense"},
+{"L":"me","R":"a10_seren"},
+["nar","Boots on the stem stairs below. Fast, not careful. {N} pinches the wick out and has a mote in his hand before he's turned round."],
+["nar","Seren Gald climbs out of the dark with a signal lantern strapped to her back, shutters closed, and sits down hard on the top step with her sword across her knees."],
+["a10_seren","Don't. I've had a long day."],
+["me","How did you get up here?"],
+["a10_seren","Stairs. Oke's holding the hatch with the Kell girl, and the dogs won't climb. Somebody had to bring a lamp up, or you'd be talking to a flower in the dark with nobody to tell. So. Me."],
+["nar","She doesn't look at him for a moment. Then she does."],
+["a10_seren","I passed your father. On the stairs. About forty steps down."],
+["nar","{N} doesn't say anything. He can't find anything that fits in his mouth."],
+["a10_seren","I put my coat over him. It's a good coat. I'll want it back. Not soon."],
+["me","Thank you."],
+["a10_seren","Don't. I didn't do it for you. In your harbour he mended the shutter on this lantern without asking, and never said. I found it working."],
+["nar","She looks past him, into the well. At the turning seeds. At the Deepling, waiting below the rim."],
+["a10_seren","So. What does it want?"],
+["me","I'm finding out. I think it gives if you ask. One at a time."],
+["a10_seren","And if somebody just takes one?"],
+["nar","She doesn't wait for him to answer. She leans over the rim, closes her fist round the nearest seed, and pulls."],
+["me","Seren, don't..."],
+["nar","It comes out of the wall with a sound like a tooth."],
+["nar","The heart screams. Not out loud. Through the floor, through his teeth, through the bones of his face. Every seed slams shut. The folds overhead clench like a fist. And out of the shining walls, things start to peel themselves loose. Tall pale shapes with petals where their faces ought to be. Low dark crawlers off the root. Hunched black things that drink the light around them, the kind that live under every sea where nobody ever looks."],
+["a10_seren","Right. Now we know."],
+["me","You did that on purpose."],
+["a10_seren","Of course I did. You'd have spent all night being polite to it. Now we know what grabbing costs. Fight now. Sulk later."],
+["nar","She throws the seed back into the well. Too late. The Flower's fear is out, and it's coming for the only two pairs of hands in the room."],
+{"music":"battle"},
+{"battle":{"id":"c193b1","name":"What Grabbing Costs","area":"flowerheart","tier":97,"mission":"clear","style":"given","waves":[[["petalguard",10],["unlit",12]],[["rootspawn",16],["petalguard",8]],[["unlit",14],["petalguard",10]]],"tip":"The heart's fear has come out of the walls. Kill what comes for you. Catch the gold sparks drifting up the well: they make your hits stronger."}},
+{"music":"story"},
+["nar","The last petal-faced guard reaches the rim before {N} catches it. He puts a Lancet through where a face should be. It splits down the middle like a pea pod, and both halves drop the whole way down the well, turning slowly, and hit the coin of sea without a sound."],
+["nar","The black drinkers die harder. One wraps itself round Seren's boot and she cuts it into three and kicks each piece over the edge one at a time, like she's sorting the post."],
+["nar","Then it's quiet. The seeds stay shut. The heart doesn't trust them now. He can't blame it."],
+["nar","{N} sits on the rim with his legs over the drop. His hands are shaking. He waits until they stop."],
+["me","It isn't hungry. It isn't angry. It's a plant. It's full of seed, and it's been held down so long it's about to burst. If it bursts, every seed goes at once, into every sea, and the water comes up behind them. That's the First Flood. That's what the Tithe's founders saw."],
+["a10_seren","So the Tithe was right."],
+["me","Half right. That's worse. You can't argue with half right. It just keeps nodding."],
+["nar","He gets up. Sets his feet. Holds still. Asks, out loud. After a long moment, one seed comes out of the shut wall, slow and suspicious, and lands in his hand. He gives it to Seren. She holds it like it might bite."],
+["me","It wants to give. One at a time, to someone who asks. That's slow, and slow is safe. Nobody's ever tried it. For a thousand years everybody either grabbed it or pushed it down."],
+["a10_seren","One at a time. There's thousands."],
+["me","Hundreds of thousands. And it's open now. It can't stay open for the years it would take me to ask for every one. It needs asking by everyone it feeds. Every shore. All at once. Tonight, or near enough."],
+["a10_seren","And counted, I suppose. You lot love counting."],
+["me","Yes. Counted. Out loud, where everyone can hear the number."],
+["a10_seren","Why out loud? It's a plant. It hasn't got ears."],
+["me","The Tithe kept two books. What it showed, and what it kept. This thing has been robbed in the dark for a thousand years. I don't think it believes anything that isn't said out loud any more. I wouldn't."],
+["a10_seren","You got all that from a seed."],
+["me","From a seed, a song, Mom's queue, and you grabbing. Mostly you grabbing."],
+["nar","Seren doesn't give the seed back to him. She holds it out over the well and opens her hand, and watches it float home like someone she was rude to."],
+["nar","He takes the lantern off her back. Through a gap in the folds he can see the sea, flat and enormous, and the Present at the foot of the stem with her bow lamp lit. Past her, the long line of ships Seren brought north, each one a single lamp on the water, all the way back over the edge of the world to a tower he can't see."],
+["nar","Dad's relay. Every lamp sends twice, and the next one sends back."],
+["nar","He opens the shutter and spells it slowly, so Pim won't have to ask him to say it again."],
+["me","TO TEO. FROM THE HEART. IT GIVES IF ASKED. IT NEEDS EVERY SHORE TO ASK AND GIVE. TONIGHT. COUNT EVERY GIFT OUT LOUD."],
+["nar","His hand stops on the shutter. There's another line. Everyone on every ship in the relay will read it. Mom will read it off a tower lamp, in Hanne's handwriting."],
+{"choice":[{"t":"Send it: Dad is dead. Mom shouldn't hear it last.","note":"You sent word home on the relay that Dad was dead, so Mom would know before you landed.","set":{"p2_dad_sent":1},"steps":[["nar","He spells it before he can stop. Short. Nothing extra. Dad never liked anything extra."],["me","ARAN VEY IS DEAD. CRANE KILLED HIM. CRANE IS DEAD. TELL MOM FIRST."],["nar","The Present's bow lamp takes it. A long pause. Pim is reading it twice. Then the lamp blinks it on, and the next ship's lamp takes it, and the next."]]},{"t":"Don't. You'll tell Mom yourself, at home.","note":"You kept Dad's death off the relay, to tell Mom yourself, face to face.","set":{"p2_dad_kept":1},"steps":[["nar","He doesn't spell it. Some things don't go on a lamp. Some things you carry up the quay steps yourself and say in a kitchen."],["think","She'll ask why I didn't send it. I'll tell her I wanted her to hear it in my voice. That's true. It's also true I couldn't do it."]]}]},
+["nar","Ship by ship, the line of little lights carries his words away across the sea, getting smaller."],
+["a10_seren","And if they say no?"],
+["me","Then they say no. That's what asking means."],
+{"gain":{"gold":5720,"xp":19160}},
+{"music":"tense"},
+["log","The heart opened. Inside it's a well down to the sea, and the walls are seed."],
+["log","It gives one seed at a time, and only when you ask. Grab, and it shuts and fights. Seren proved it. On purpose."],
+["log","Sent home on the relay: every shore has to ask, and give, tonight. Counted out loud."]
+]},
+{"id":"c194","act":28,"title":"The Count","req":100,"blurb":"A long night, a longer list, and the people nobody ever thought to ask.",
+"steps":[
+{"title":"The Count"},
+{"bg":"flowerheart"},
+{"music":"story"},
+{"L":"me","R":"a10_seren"},
+["nar","At midnight the giving starts to come up the well."],
+["nar","It doesn't come as sparks. It comes as water comes into a canal lock, from the bottom, slow and steady, a gold tide rising up the inside of the stem. {N} grew up on five canals. He knows exactly what a lock looks like when somebody opens the low gate."],
+["nar","Wherever the gold reaches, the seeds stop rattling. They turn calm, all together, and one at a time, very slowly, they let go of the wall and sink away down toward the sea."],
+["nar","Above the gold line, the rest of the seeds are dark. Rattling. Waiting to see if anyone else will come."],
+["nar","{N} lies on his front in the gap in the folds with Seren's lantern beside him and the relay lights stretching away over the sea. Seren sits on a root with her knife, scratching marks into a petal. She can't read lamp code. She says it's for clerks. She can count, though."],
+["nar","The relay starts. He reads it aloud as it comes, so she can mark it."],
+["me","COUNT STARTS. TEO. QUILL'S PLATES ON EVERY SHORE. THEY ONLY READ WHAT'S GIVEN. NOTHING ELSE."],
+["me","BOX ONE. THE ROW. EVERY HOUSE. ODILE KNOCKED ON THE ONES THAT DIDN'T ANSWER. MOM GAVE FIRST."],
+{"if":"p2_dad_sent","then":[["me","SHE SAYS: COME HOME. BRING HIM IF YOU CAN."],["nar","He reads it twice. Seren doesn't ask him to."]],"else":[["me","SHE SAYS: ASK YOUR FATHER IF HE'S EATING."],["nar","He can't answer that. He reads on, because the next lamp is already blinking."]]},
+["me","BOX TWO. THE SALTGATE. THE WALL. THE COMPANY. ISOLDE SHUT THE PIT AT TEN. WEX TRIED TO GIVE TWICE. QUILL SAID ONCE. WEX SAID THE SECOND ONE WAS A DIFFERENT ONE."],
+["a10_seren","Was it?"],
+["me","Knowing Wex, it was a better one."],
+["me","BOX THREE. CALDER. IRON ROW. EVERY DOOR LAMP ON THE CLIFF. THE GOLD TERRACE: ELEVEN HOUSES. SABE SAYS THE OTHER GOLD HOUSES CAN COME AND ASK HER WHY."],
+["nar","Seren's knife stops for a second. Then it goes on."],
+{"if":"p2_thaw_break","then":[["me","BOX FOUR. KELL. ALL OF IT. BRANNOCH SAYS: YOU BROKE OUR POST AND THE ROOT CAME UP UNDER OUR FEET ALL WINTER. WE KNOW WHAT IT WANTS BETTER THAN YOU. WE GIVE BECAUSE WE'RE TIRED OF LISTENING TO IT."],["nar","That's a lot of words for Kell. Somebody paid a signal boy extra."]],"else":[{"if":"p2_thaw_feed","then":[["me","BOX FOUR. KELL. ALL OF IT. BRANNOCH SAYS: YOU PAID FOR OUR THAW WITH YOUR OWN LIGHT. KELL PAYS ITS DEBTS. ALSO HE STILL DOESN'T LIKE YOU."],["nar","{N} laughs into the petal so hard Seren has to grab his belt to keep him off the edge."]],"else":[["me","BOX FOUR. KELL. ALL OF IT. BRANNOCH SAYS HE GIVES UNDER PROTEST. ULLA'S COUSINS WORKED THE SHUTTER."],["nar","{N} laughs into the petal so hard Seren has to grab his belt to keep him off the edge."]]}]},
+["me","BOX FIVE. HUSH. EVERYONE WHO CLIMBED. EVERYONE WHO CAME BACK DOWN."],
+["nar","The gold in the well changes when Hush comes up it. Thinner. Shaking. Hush has had its light for less than a year. It's giving back what it only just got."],
+["nar","{N} puts his face on his arms for a moment."],
+["a10_seren","What's it like?"],
+["me","Like a kid carrying a full bowl across a kitchen. Both hands. Tongue out. Terrified of the floor."],
+["me","BOX SIX. SEVEN. EIGHT. THE THREE SHORES. NO NAMES. THEY SEND THEIR NUMBERS IN COPIED CODE. SLOW. EVERY LETTER RIGHT."],
+["nar","Three places nobody has a name for, giving to a flower they've never seen because someone asked them nicely on a lamp. The gold climbs. Half the well. More."],
+["nar","Then the heart's fear comes up to meet it."],
+["nar","Out of the dark top of the well, out of the folds above, the pale petal-faced things peel loose again, and the black drinkers crawl down the walls toward the rising gold with their mouths open. Whatever is given, they want to drink before it gets anywhere. The Flower is still scared. Part of it is still certain that every gift is a hook in disguise."],
+["a10_seren","Keep reading. I'll keep them off you."],
+["me","I'm not lying on my face while you fight that alone."],
+["a10_seren","Then fight and read. You're always telling everyone you can do two things."],
+{"music":"battle"},
+{"battle":{"id":"c194b1","name":"The Count Comes Up","area":"flowerheart","tier":97,"mission":"survive","style":"given","time":70,"waves":[[["unlit",14],["petalguard",8]],[["unlit",16],["rootspawn",10]],[["petalguard",12],["unlit",14]]],"tip":"The giving is rising up the well and the Flower's fear wants to drink it first. Hold on until the count is in. Catch the gold: it makes your hits stronger."}},
+{"music":"story"},
+["nar","A drinker gets its mouth right into the gold at the rim. {N} takes it by the back of the neck and pulls, and it tears like wet paper, and the light it swallowed runs back out of it into the well. He doesn't let go until there's nothing in his hands but grey dust."],
+["nar","The last pale guard goes over the edge backwards with Seren's sword in its chest. She lets go of the hilt rather than go with it. Then she climbs down two folds to fetch it back, swearing in gold Calder the whole way."],
+["nar","By three in the morning the relay is slowing down. Late givers. People who couldn't make up their minds. Then the lamps stop."],
+["me","THAT IS EVERYONE I HAVE. COUNTED FOUR TIMES. GOING TO COUNT IT A FIFTH. TEO."],
+["nar","The gold has stopped two-thirds of the way up the well."],
+["nar","Above it, a whole third of the seeds are still dark. Rattling harder now. He can feel it in his back teeth, the way you feel a kettle about to go."],
+["a10_seren","Everyone gave. I've got the marks. Every shore on Orrel's map, and three that weren't on it."],
+["me","Everyone who was asked."],
+["nar","He looks at Seren's petal. Long rows of scratches. Box one to box eight. He goes over it the way you'd go over your pockets for a key, and then he stops going over it and looks down through the gap instead. At the sea."],
+["nar","At the white ships."],
+["nar","Sallow's, with the dented bow from ramming the saw. The half of Crane's fleet that turned when Tamsin's message came. What's left of the half that didn't. Every one of them is lit up like a feast day. Brighter than any shore's lamps. Brighter than the Row on a wedding night."],
+["think","Kept light. They live on it. Their island's harbour is held flat with it. Their lamps burn it. They're the richest shore in the world, and they're not on anybody's map, because nobody puts the taker on the list."],
+["me","Nobody asked the Tithe."],
+["a10_seren","Why would you? You were asking about them."],
+["me","The Tithe's people. Keepers. Pruners. Clerks. Cooks. They've been taking for a thousand years. Nobody's ever once asked them for anything."],
+["a10_seren","They killed your sister."],
+["me","Mercer did. Mercer's dead. Most of the men down there have never been asked for anything in their lives. They've only ever been told."],
+["a10_seren","And if they laugh at you?"],
+["me","Then they laugh. Ask, and then count. Out loud. Both. That's all it ever was. It doesn't stop being true because I don't like who's next on the list."],
+["nar","He opens the lantern. Not the relay code with its tail-first names. Plain fleet code. Hanne's code. The code every white ship's signal boy has read perfectly since the day they first sailed up to the Saltgate and said good evening."],
+{"choice":[{"t":"Ask them clean. No list of what they did.","note":"You asked the Tithe's own people to give, without a word about what they'd done.","set":{"p2_ask_clean":1},"steps":[["me","TO EVERY WHITE SHIP. THIS IS {N} VEY. NOBODY HAS EVER ASKED YOU FOR ANYTHING. I AM ASKING. GIVE IF YOU WILL. IT WILL BE COUNTED OUT LOUD, THE SAME AS EVERYONE."]]},{"t":"Tell them what it cost first. Then ask.","note":"You told the Tithe's own people what their taking had cost, and then you asked them to give.","set":{"p2_ask_named":1},"steps":[["me","TO EVERY WHITE SHIP. THIS IS {N} VEY. SALTMERE. KELL. HUSH. MY SISTER PIA. THAT IS WHAT YOUR TAKING COST. NOW I AM ASKING. GIVE IF YOU WILL. IT WILL BE COUNTED OUT LOUD."]]}]},
+{"if":"p2_msg_truth","then":[["think","Ten of those ships already know about the two columns. Tamsin told them from the tower. They've had a week to work out what Kept means."]],"else":[["think","Ten of those ships turned on an order. Nobody ever told them why. Tonight nobody is ordering them anything."]]},
+["nar","For a long time, nothing. The white lamps sit on the water, lit and silent."],
+["nar","Then one of them blinks. A small ship near the back. A Keeper's lamp, by the colour."],
+["me","WHAT IF WE SAY NO."],
+["nar","He answers straight away. He doesn't have to think about it."],
+["me","THEN SAY NO. NOBODY WILL WRITE YOU DOWN FOR IT."],
+["nar","Another long nothing. And then the gold at the bottom of the well shivers, and starts to rise again."],
+["nar","He can feel who it is going past. Keepers, who have spent their whole lives holding still, and give like it, steady as a breath held and then let go. Pruners, clumsy, like men who have only ever pulled and don't know which way pushing goes. A ship's cook. A clerk who gives exactly the amount written on a form somewhere, and not a spark more, and he knows that one is Sallow without anyone telling him."],
+["nar","The gold passes the dark third of the well. The rattling stops, row by row, as it climbs. It reaches the rim and comes over it in a warm sheet across the root floor, round his elbows, round Seren's boots."],
+["nar","It's warm. It smells like the laundry on a Monday, steam and soap and somebody else's clean shirts. {N} lies there in it and doesn't move. He's been cold since the stairs. Since forty steps down."],
+["nar","Seren tries to scratch a mark for each white ship. Then she gives up and scratches one long line down the whole length of the petal, and sits back and looks at it."],
+["a10_seren","That's the ugliest tally I've ever made."],
+["me","It's the best one I've ever seen."],
+["me","TEO. ANYTHING?"],
+["me","OVER. DON'T KNOW BY HOW MUCH. STOPPED CARING. NOT GOING TO BED."],
+{"gain":{"gold":5760,"xp":19280}},
+{"music":"tense"},
+["log","Every shore gave. Teo counted it all, box by box. It filled two-thirds of the well."],
+["log","Nobody had asked the white ships. I asked them, in plain code. One said: what if we say no? I said then say no."],
+["log","They gave. It's enough. Teo says he doesn't know by how much."]
+]},
+{"id":"c195","act":28,"title":"The Bloom","req":100,"blurb":"Enough was given. Something in the heart still doesn't believe it.",
+"steps":[
+{"title":"The Bloom"},
+{"bg":"flowerheart"},
+{"music":"story"},
+{"L":"me","R":"a10_seren"},
+["nar","Dawn comes in through the gaps in the folds, grey and then pink."],
+["nar","The gold lies over the rim of the well like a full bath. Under it, the seeds turn calm and slow, and every little while one lets go of the wall and sinks away down the stem toward the sea. One. Then a long pause. Then another. No rush. Nobody grabbing."],
+["nar","{N} watches them go. He's too tired to move. Seren has fallen asleep sitting up against a root, blade in her lap, mouth open. He will never, ever mention the mouth."],
+["think","It worked. It actually worked. Everyone asked, and it's giving slow."],
+["nar","He thinks about telling Dad. It's the first thing he thinks, every time something goes right. Mom told him once that's how it goes, after. For years, she said. It doesn't stop. It just gets quieter."],
+["nar","Forty steps down, under Seren's coat, Dad is lying very still on the stairs. {N} hasn't gone down. He will. Not yet."],
+["nar","Then the floor shudders."],
+["nar","Not the well. Under the well. Something at the very middle of the heart, under all the folds, under the seeds, under the gold. Seren is on her feet before she's awake."],
+["a10_seren","What did you do?"],
+["me","Nothing. I was lying here."],
+["a10_seren","That's usually when you do it."],
+["nar","The gold in the well bulges upward like a blister. Then it splits, and something comes up through it."],
+["nar","It's a knot. A great round knot of petals and seed and wet gold, as big as Odile's whole building, turning on itself. Every petal on it is shaking. It doesn't have a mouth, but it's screaming anyway, a high thin sound he feels in his teeth and the backs of his eyes. Like every kettle on the Row going at once, and nobody coming to lift them off."],
+["nar","The Bloom. The heart's own heart. The part that was there before the hooks and the posts and Crane's saw. The part that never learned to stop being afraid."],
+["nar","It rises over the root floor, shedding gold like rain. And then it turns. All of it at once. Every petal points the same way."],
+["nar","At {N}."],
+["a10_seren","Why you?"],
+["me","I don't know."],
+["a10_seren","Do we kill it?"],
+["me","No. If it dies, the seeds burst all at once. Everything we did last night, gone. We wear it down. We make it tired. Then we find out what it wants with me."],
+["a10_seren","Hit a flower gently. Wonderful. My grandmother would be so proud."],
+{"music":"boss"},
+{"battle":{"id":"c195b1","name":"The Bloom","area":"flowerheart","tier":98,"mission":"boss","style":"given","boss":"a28_bloom","ally":"a10_seren","waves":[[["petalguard",10],["unlit",10]],[["petalguard",12],["rootspawn",10]]],"tip":"The Flower's frightened heart is coming for you. You can't kill it. Wear its fear down, keep moving, and catch the gold it sheds."}},
+{"music":"story"},
+["nar","The Bloom comes down on the root floor so hard the floor splits. Petals tear off it in sheets. It isn't hurt, exactly. It's worn out. It's been screaming for a thousand years and it's run out of breath."],
+["nar","It lies there, heaving, shedding seed like loose teeth. It doesn't come at him any more."],
+["nar","But it doesn't stop reaching, either."],
+["nar","One long fold of petal lifts off the floor and feels its way toward him across the gold. Slowly. Not grabbing. Not striking. It stops a hand's width from his chest and just stays there, trembling, the way a dog noses a coat pocket where it knows there's something of its own."],
+["nar","Not his hands. Not his light. His chest. His breath."],
+["nar","{N} goes very still."],
+["think","The night I was born, blue in the lamp-house, Dad opened the feed-line with his knife and took one sliver, and I breathed it in."],
+["think","The feed-line ran to the Tithe. The Tithe held the Root down with what it skimmed. And everything anyone ever skimmed came from the Deep in the end. From this."],
+["me","It's not mine."],
+["a10_seren","What isn't?"],
+["me","The sliver. The one in me. The one that made the plates go cold. The one the Tithe put on their bill with my name on it. Return of stolen property, one sliver."],
+["me","They had the right bill. Wrong address. It was never theirs. It was never mine either. It's this thing's."],
+["nar","The petal stays where it is, trembling, a hand from his ribs."],
+["me","Last night the whole world gave it a present. And I've been standing in the middle of its house with my hand in its pocket the whole time. No wonder it doesn't believe any of us."],
+["nar","Seren looks at him for a long time. She lowers her sword."],
+["a10_seren","If that comes out of you, what's left?"],
+["me","What I grew."],
+["nar","He says it like a list, because it is one."],
+["me","Every Sunday at the quarry with Isolde. Every night in the drains with Bran. A year on the wall. Every Tuesday at Mom's table. Every time it hurt and I did it again. That's mine. Nobody gave me that. Nobody can bill me for it."],
+["a10_seren","And the other bit?"],
+["me","The other bit is the last thing Dad ever gave me."],
+["nar","Neither of them says anything for a while."],
+["a10_seren","Then keep it. Nobody's watching. You could walk out of here with it and nobody in the world would know but me, and I wouldn't tell. I'd hold it over you, but I wouldn't tell."],
+["me","He gave it to me so I'd breathe. I'm breathing. He'd want it back where it goes. He was a lamp-man. They're fussy about where things go."],
+{"choice":[{"t":"Don't count it. It isn't a gift. It's a debt, paid.","note":"You gave back the stolen sliver as a debt paid, not a gift. It went on no list.","set":{"p2_sliver_paid":1},"steps":[["me","And don't mark it. It's not a gift. You don't get thanked for giving back what you took."],["a10_seren","I wasn't going to thank you."],["me","Good."]]},{"t":"Have Seren mark it, with everyone else's.","note":"You gave back the stolen sliver, and had Seren mark it on the tally with everyone else's.","set":{"p2_sliver_counted":1},"steps":[["me","Mark it. On the petal. With everyone else's."],["a10_seren","It's not a gift. You said."],["me","No. But it should be counted. Out loud. Same as everyone. That's what we promised it."],["nar","Seren takes out her knife and waits, the point resting on the end of her long ugly line."]]}]},
+["nar","He sets his feet. Holds still. All of him, the way Pia's sparks sat over the stew and Ashe drilled into his ankles. Still, until he can hear the gold moving in the well."],
+["nar","And then he can feel it. The one part of his light that has never once in his life sat still. It hums. It always hummed. Under his ribs, a little to the left, where his first breath went. He used to think that was just what his light felt like."],
+["nar","It isn't. The rest of him is quiet. Only that bit hums."],
+["nar","He breathes in. Then he breathes out, long and slow, into the trembling fold of petal, and lets it go with the breath. On purpose. Not dropped. Not torn out. Handed over."],
+["nar","It feels like the end of a held note. The room is still ringing. He isn't."],
+["nar","The petal closes round it, very gently, the way you'd close your hand round a moth."],
+["nar","The Bloom stops shaking."],
+["nar","It takes a while. It goes the way a sobbing kid goes quiet, in hiccups, with long gaps between. The noise in his teeth fades to a buzz, and then he can't hear it at all. The torn petals settle. And the whole great knot sinks back down into the gold, slowly, like an old animal lying down in straw, and the folds of the heart close softly over it, loose now, not clenched. A sleeping hand."],
+["nar","All down the well, the seeds turn. Calm. One lets go, and sinks away. Then, after a while, another."],
+{"if":"p2_sliver_counted","then":[["nar","Seren scratches one small mark on the end of the line. She doesn't say anything about it."]]},
+["nar","{N} looks at his hands."],
+["nar","They're cold. Not freezing. Just cold, the way everyone's hands are on a winter morning. For the first time in his life, his hands are the same temperature as everybody else's."],
+["a10_seren","You look the same."],
+["me","I'm not."],
+["a10_seren","You look smaller. Around the edges. Like a lamp somebody turned down."],
+["me","I'm the right size."],
+["nar","He knows what it means, even if she doesn't. The plates went cold on him because of that sliver. It was the bit that couldn't be kept. Now it's gone, and what's left is just light. His own. Grown the slow way, like anyone's."],
+["think","A plate would read me now. Any plate. Quill's old brass ones would read me like a page."],
+["think","Good thing I'm never putting my hands on one again."],
+["a10_seren","Will it still grow? What you've got?"],
+["me","Same as yours. If I use it till it hurts. Slower than before."],
+["a10_seren","Slower is fine. You were getting unbearable."],
+["nar","Far below, through the gap in the folds, one white lamp blinks on the water. Sallow's ship, with the dented bow."],
+["me","COUNTS MATCH. BET LOST. GLADLY. THE TITHE STANDS DOWN. SALLOW."],
+{"gain":{"gold":5800,"xp":19400}},
+{"music":"sad"},
+["log","The Bloom came up out of the heart, scared out of its mind, and came straight at me."],
+["log","It wanted the sliver. Dad's sliver. It was the Root's all along. I gave it back on purpose. I kept what I grew."],
+["log","My hands are cold. The Flower is calm. Sallow says the Tithe stands down."]
+]},
+{"id":"c196","act":28,"title":"The Lamp-Man","req":100,"blurb":"A long way down, a slow way home, and a lamp that needs lighting.",
+"steps":[
+{"title":"The Lamp-Man"},
+{"bg":"flowerstem"},
+{"music":"sad"},
+{"L":"me"},
+["nar","Forty steps down, Seren's coat is a dark shape on the stairs, and under it is Dad."],
+["nar","{N} sits down on the step beside him. He doesn't lift the coat straight away. He sits there long enough for the gold light in the stem to move a hand's width along the wall."],
+["nar","Then he folds the coat back off Dad's face."],
+["nar","Dad looks annoyed. Not hurt. Not scared. Annoyed, the way he looked when a lamp wouldn't take, like he'd just thought of a better way to do it and was about to tell you. His eyes are shut. Somebody shut them. Seren, probably. She'd never say."],
+["nar","{N} turns Dad's hands over. Both palms have the round white scars, smooth and shiny, the ones he got the night he took what didn't belong to him and put it in his son."],
+["me","I gave it back. Last night. You can stop holding it now."],
+["nar","Dad doesn't say anything. Dad was never much for saying anything when you got it right. He'd just nod, and go and do something else."],
+["nar","{N} folds the coat back over him, and puts his arms under him, and lifts."],
+["nar","The last time he carried Dad, it was up Shaft Forty, and Dad complained about the angle the whole way. This time there's no complaining. That's worse. He'd give anything for the complaining."],
+{"L":"me","R":"a10_seren"},
+["a10_seren","I'll take the front. You take him."],
+["me","I've got him."],
+["a10_seren","I know you've got him. I'm telling you I'm in front."],
+["nar","Down they go, round and round the inside of the stem, Seren ahead with the lantern, {N} behind her with Dad on his back. The walls hum. Every so often they pass a place where Crane's blades went in, and the wound is closing, new pale wood growing over the cut like skin over a graze."],
+["nar","Halfway down, they hear sawing."],
+{"music":"tense"},
+{"R":"p2_pruner"},
+["nar","On a ledge cut into the stem wall, a dozen men in white are working a long two-handled saw into the wood. Pruners, with their hook chains slung on their backs. White-coated marines from Crane's ships. They came in through a cut, and the cut has grown shut behind them in the night, and they've been trapped in here ever since with Crane's last order."],
+["p2_pruner","Stay back. The Auditor said cut it through."],
+["me","Crane's dead. The Flower's calm. Your own ships gave to it last night. Sallow's lamp says the Tithe stands down."],
+["p2_pruner","Sallow's a soft old clerk. The Auditor was the only one of them who ever told us the truth. It'll drown the world. Better it falls now, while we can still pick where."],
+["me","The hatch at the bottom is open. Two friends of mine are holding it. Put your hooks down and walk past me, and nobody touches you. Nobody's collecting you. You can go home."],
+["nar","Two of the marines look at each other. Then, slowly, one of them lays his hook on the ledge, and the other does too, and they come past {N} on the narrow stair with their backs to the wall and their eyes on the shape under the coat, and keep going down."],
+["nar","The captain watches them go. Then he looks at the coat. At the boots sticking out from under it."],
+["p2_pruner","That's the lamp-man. The thief. The one on the bill."],
+["nar","{N} sets Dad down on the step behind him. Gently. Then he stands up."],
+["p2_pruner","The Tithe bills the thief. Body counts as payment. Take it."],
+{"music":"battle"},
+{"battle":{"id":"c196b1","name":"The Ledge","area":"flowerstem","tier":98,"mission":"clear","style":"given","waves":[[["pruner",14],["whitemarine",8]],[["whitemarine",14],["pruner",10]],[["pruner",18]]],"tip":"Crane's last men won't stop cutting, and now they want Dad. Clear the ledge. Nobody touches him."}},
+{"music":"story"},
+["nar","The captain is the last one standing. He doesn't come at {N}. He swings his hook chain past him, low and fast, at the coat on the stairs."],
+["nar","{N} doesn't think about it. The Lancet goes through the man's raised arm and on into his chest in the same breath, and comes out of his back, and the hook drops on the stair a hand from Dad's boot."],
+["nar","The captain looks down at the hole in himself like a sum that won't come out. Then his knees fold, and he sits down hard against the stem wall beside his own saw, with his head back against the wood, and stays like that."],
+["nar","The long saw is still stuck in the wood. As they watch, the new pale growth closes round its teeth and swallows it to the handle."],
+["nar","{N} picks up the hook chain and throws it off the ledge into the dark. Then he picks Dad up again."],
+["a10_seren","You all right?"],
+["me","No."],
+["a10_seren","Good. Me neither. Keep walking."],
+{"bg":"flowerstem"},
+{"L":"me","R":"p2_ulla"},
+["nar","At the bottom of the stem, the hatch is still open, and Ulla is sitting in it on an upturned crate with a blanket round her and all her dogs asleep in a heap on her feet. Oke stands behind her, hands loose, watching the stairs. Neither of them has slept. They held it all night, like they said they would."],
+["nar","The two marines who walked past are sitting on the root-shelf outside, hooks gone, hands on their knees. Oke hasn't let them leave. Oke hasn't let them do anything."],
+["nar","Ulla sees the shape on {N}'s back. She stands up. The dogs grumble and roll off her boots."],
+["nar","She doesn't say anything. She goes to Dad, and pulls off her own mittens, and takes both his hands in hers."],
+["p2_ulla","In Kell, you hold their hands. So they're not cold on the way. Long way. Cold."],
+["nar","She stands there holding Dad's scarred hands in her small bare ones while {N} holds the rest of him. Nobody tells her to stop. Oke puts her hand flat on {N}'s back, between the shoulders, and leaves it there. Her other hand talks, slowly, so {N} can follow."],
+{"R":"p2_oke"},
+["p2_oke","He said good morning to me every day. In hands. Very badly. Every day."],
+{"bg":"harbourdusk"},
+{"L":"me","R":"a3_pim"},
+["nar","Pim noses the Present in against the root-shelf so gently that the fenders barely creak."],
+["nar","The bow lamp is dark."],
+["a3_pim","Went out last night. Middle of the night. Nobody touched it. Your dad trimmed it every evening at sunset, him and nobody else. He made up rules about it. I'm not allowed to breathe near it."],
+["nar","Something bumps against the hull."],
+["nar","It's one of the seeds. One of the ones that let go of the wall in the night and sank away down the stem. It's come up again, out of the gold water, and it's floating against the Present's side, open, like a cupped hand. In the middle of it sits a flame. Small. Steady. Nothing under it. No wick, no oil, no plate. Nobody took it. Nobody stole it. It was just given."],
+["nar","The Deepling is just below the surface beside it, lights slow, nudging it toward him."],
+["nar","{N} leans over the rail and cups his hands round the flame. There's a wind off the sea. The flame leans. He holds it still, feet set, breath steady, until the wind gives up."],
+["nar","Then he opens the bow lamp's little glass door, sets the flame inside on the cold wick, and latches it. The brass warms against his palms."],
+{"if":"p2_dad_sent","then":[["nar","At dusk, the relay brings one more line from home. Mom's, in Hanne's code."],["me","THE SEA. HE ROWED OUT TO FIND WHERE IT ALL WENT. LET HIM STAY WHERE HE FOUND IT."]],"else":[["nar","At dusk, he has to decide alone. Home is a long way, and he never told Mom by lamp, so he can't ask her by lamp either. He thinks about what Dad would say. Dad would say it's a lot of fuss to carry a man across a whole sea just to put him in the ground."]]},
+["nar","Pim gives up the storm jib, the one he never uses. They sew Dad into it on the deck. Ulla's dogs lie down along the rail and don't make a sound."],
+["nar","Dad's flint is in {N}'s pocket. Steel and stone in a little tin box. It's gone back and forth between Mom and Dad for as long as {N} has been alive, and lately through his hands too."],
+{"choice":[{"t":"Put the flint in Dad's hand. Mom wanted it there once.","note":"You sent Dad into the sea with his flint in his hand, the way Mom once asked.","set":{"p2_flint_sea":1},"steps":[["nar","Before the last stitch, he opens the jib, and folds Dad's scarred fingers round the tin box."],["think","She said it was a loan. She said she wanted it back, in his hand. It's in his hand."]]},{"t":"Keep the flint for Mom. She'll want to hold it.","note":"You kept Dad's flint, to bring home to Mom.","set":{"p2_flint_home":1},"steps":[["nar","He keeps it in his pocket, and puts his hand over it, and leaves it there."],["think","She lent it to him twice. She can decide what happens to it the third time. Not me."]]}]},
+["nar","They lower Dad over the bow, under the lamp. The jib goes into the gold water without a splash and turns once and sinks, slowly, and the lamp's light follows it down a long way."],
+["nar","There's a word the lamp-men shout down the Saltgate when the last lamp of the night is lit, so the next tower knows. Dad shouted it every evening for nine years."],
+["me","Lit!"],
+["nar","Nobody shouts back. It's still the right word."],
+{"gain":{"gold":5840,"xp":19520}},
+{"music":"story"},
+["log","Carried Dad down the stem. Crane's last men wanted to take him south as payment. They didn't."],
+["log","A seed came up with a flame in it. Nobody took it. I lit Dad's bow lamp with it."],
+["log","Dad went into the sea under his own lamp. We're going home."]
+]},
+{"id":"c197","act":28,"title":"The Compact","req":100,"blurb":"Three lines anyone can read, and one more.",
+"steps":[
+{"title":"The Compact"},
+{"bg":"harbourdusk"},
+{"music":"story"},
+{"L":"me","R":"a3_pim"},
+["nar","Pim drops his lead line over the side every hour on the way home and chalks the depth on the mast. By the fourth day the mast looks like a sum on a school slate, and every number is smaller than the one above it."],
+["a3_pim","Two fathom less than yesterday. Either the sea's leaving, or my rope's growing."],
+["me","Which is it?"],
+["a3_pim","I measured the rope. Rope's fine. Sea's going home."],
+["nar","The Flower is behind them on the edge of the world, smaller every morning. Not just because they're further away. It's folding in, a petal a day, slow as the hour hand on the Registry clock."],
+["nar","They come into the Saltgate on the seventh evening. There's a dark wet band all along the wall, taller than a man, where the water stood and doesn't any more. Every lamp in the city is lit."],
+["nar","The Row is on the quay. All of it. Nobody's cheering."],
+{"L":"me","R":"maren"},
+{"if":"p2_dad_sent","then":[["nar","Mom is at the front, in her good dark coat, the one for funerals and the Registry. She knew. She's known for a week. She's had a week of the Row bringing soup to the door and not saying anything, which on Lantern Row is the loudest thing people can do."],["nar","{N} comes up the green steps and stops in front of her. She takes his face in both hands, hard, the way she checks a sheet for scorch marks."],["maren","Was he scared?"],["me","No. Annoyed. He told me which pocket the flint was in. That was all."],["maren","That's him. Directions, to the end. I'll kill him."],["nar","Then she folds. Just folds, from the middle, the way a sheet does when you let go of both corners. {N} catches her. Behind them, without a word, the Row turns its backs and stands shoulder to shoulder across the quay so nobody from the boats can see."]],"else":[["nar","Mom is at the front. She's been watching the boat come in through Hanne's glass for an hour. She's counted the people on deck. She's counted them more than once."],["nar","{N} comes up the green steps and stops in front of her, and she looks at his face, and he doesn't have to say anything at all."],["maren","You could have sent it."],["me","I wanted you to hear it from me. Not off a tower."],["nar","She hits him in the chest. Once. Not hard. Then she grabs his coat with both fists and holds on, and folds, from the middle, the way a sheet does when you let go of both corners. Behind them, without a word, the Row turns its backs and stands shoulder to shoulder across the quay so nobody from the boats can see."]]},
+{"if":"p2_flint_home","then":[["nar","Later, in the kitchen, he puts the little tin box in her hand. She turns it over. She doesn't open it."],["maren","I lent it to him twice. Third time, it stays here."],["nar","She puts it on the shelf above the stove. Right where Bran's onion sat all year, before Dad carried it off to sea in his sock."]],"else":[["nar","Later, in the kitchen, he tells her where the flint is."],["me","It's in his hand. Like you said."],["maren","I said that in a temper. Years ago."],["me","He kept it anyway. He kept everything you ever said to him. Even the rude ones. Especially the rude ones."]]},
+{"bg":"charter"},
+{"music":"story"},
+{"L":"me","R":"p2_tamsin"},
+["nar","The next morning the Old Court is full. Nobody called a meeting. People just came, the way they came up the hill the night the Charter burned."],
+["nar","Tamsin Hale sits at the long table with her splinted leg up on a stool and her right arm in a sling, grey in the face and very upright. Teo is beside her with two pencils behind each ear. Quill sits at the end. Calloway stands at the back with her good pen in her pocket, in case anyone needs to borrow it."],
+["nar","And in the front row, in a shawl, sits Comptroller Sallow, who came north on the ship with the dented bow, and lost a bet, and looks oddly cheerful about it."],
+{"R":"p2_sallow"},
+["nar","On the table in front of Sallow is a book. White leather, brass corners, as long as {N}'s arm. The Tithe's Book. Every page in two columns. Shown, and Kept."],
+["p2_sallow","Every white ship on every sea obeys one book, Mr Vey. This one. If your promise isn't in here, every captain on every sea will smile at it and sail straight past."],
+["me","Then we'll write it in there."],
+["p2_sallow","On the next clean page. After the last Kept column. In front of everyone."],
+{"if":"p2_ask_clean","then":[["p2_sallow","You asked my people without saying a word about what they'd done. Half of them cried. The other half went and found something to give, and then cried. I'm told it's catching."]],"else":[["p2_sallow","You told my people exactly what their taking cost, and then you asked. Nobody had ever told them the price. Some gave in spite of it. More gave because of it. I'm still working out what that means."]]},
+{"L":"maren","R":"p2_sallow"},
+["nar","Mom is in the second row, behind Sallow. She hasn't taken her eyes off the back of the old head in front of her since she sat down."],
+["maren","You wrote my daughter down."],
+["nar","The whole Court goes quiet. Sallow doesn't turn round straight away. When she does, it's slowly, all the way, so they're face to face."],
+["p2_sallow","I did. Deposit: lost. In my own hand. It was a Tuesday. I write a great many things on Tuesdays."],
+["maren","Then you can write this one properly. Every word. And you can read it back to me after."],
+["p2_sallow","Yes, Mrs Vey. I'd like that very much."],
+{"L":"me","R":"p2_tamsin"},
+["nar","{N} stands up. He has three lines. He got them at the foot of the stem the afternoon before they sailed, sitting on the root-shelf with one hand on the Deepling's cold side, asking and waiting, asking and waiting. Slow work. The Root doesn't hurry, and that day he couldn't either."],
+["nar","He says them out loud, one at a time, and Tamsin writes them in the Book with her left hand, the burned one, slowly, in plain words anyone on the Row can read."],
+["p2_tamsin","One. The Root seeds slowly. One at a time. Only when it's asked."],
+["p2_tamsin","Two. Nothing is taken. No plate that keeps. No post in a wall. No hook. Only what's given."],
+["p2_tamsin","Three. Every gift is counted. Out loud. The same for everyone."],
+{"R":"teo"},
+["teo","That's me. Three's me."],
+["p2_tamsin","That's you."],
+["teo","Good. I was worried they'd give it to somebody who rounds."],
+{"R":"p2_tamsin"},
+["nar","Tamsin waits with the pen over the page. Everyone in the Court is looking at {N}. They know there's one more. The Root gave three. The fourth has to come from people."],
+{"choice":[{"t":"Add a fourth: nobody gets written off.","note":"The Compact's fourth line, yours: nobody is ever written off.","set":{"p2_compact_off":1},"steps":[["me","Four. Nobody gets written off. No shore, no street, no single name, ever. Whatever any sum says."],["nar","The Comptroller is quiet for a while. Then nods, once."],["p2_sallow","Write it, Miss Hale. I wrote off Saltmere. I'd like my name under the line that says it doesn't happen again."]]},{"t":"Add a fourth: anybody can say no.","note":"The Compact's fourth line, yours: anybody can say no, and nobody can punish them for it.","set":{"p2_compact_no":1},"steps":[["me","Four. Anybody can say no. Any shore, any day, any person. And nobody can punish them for it. If you can't say no, you weren't asked. You were told."],["nar","The Comptroller is quiet for a while."],["p2_sallow","Write it, Miss Hale. It will cost us. Asking always costs more than taking. That's why nobody did it."]]}]},
+["nar","Tamsin writes the fourth line. She turns the Book round. Sallow takes the pen, the Comptroller's pen, and signs at the bottom in a small neat hand."],
+["nar","And the Book wakes up."],
+{"music":"tense"},
+["nar","It starts in the Kept columns. Every page before the clean one. Eleven hundred years of light the Tithe kept and never showed, pressed flat into the paper like flowers. The Comptroller's name has just closed that column for good. There's nowhere left to keep it. And all of it comes loose at once."],
+["nar","The pages tear themselves out. They fold into shapes with brass corners and too many edges, scuttling, flapping, snapping like hungry birds. Black drinkers crawl out of the gutters of the binding. And every one of them goes for the same thing. The clean page. The one that isn't witnessed yet."],
+["p2_tamsin","If it tears before I sign as witness, it isn't law. Not to them. Not to any ship."],
+["me","Then sign."],
+["p2_tamsin","One hand, {N}. Give me a minute."],
+["me","You've got it."],
+{"music":"battle"},
+{"battle":{"id":"c197b1","name":"The Kept Column","area":"charter","tier":99,"mission":"protect","style":"given","ally":"p2_tamsin","protect":"p2_tamsin","waves":[[["ledgerling",20]],[["ledgerling",18],["unlit",8]],[["ledgerling",26]]],"tip":"Eleven hundred years of kept light has torn out of the Tithe's Book. Keep it off Tamsin until she signs as witness, or the Compact isn't law."}},
+{"music":"story"},
+["nar","The last one is the size of a door, a whole year of the Book folded into one brass-cornered thing on six legs of paper. It gets its front edge onto the table. {N} puts an Undertow knot inside its spine and lets the knot burst, and the thing goes off like a pillow in a dog fight. Pages everywhere. A blizzard of old sums."],
+["nar","And out of the torn pages, the kept light comes. Not attacking any more. Just loose. Thin gold threads, thousands of them, drifting up off the paper like steam off washing."],
+["nar","Quill opens the big doors without being asked. The threads go out through them, down the steps, down Tide Street, over the wall, out across the sea in every direction at once. Home. To wherever they were taken from."],
+{"R":"quill"},
+["quill","I've stamped papers for over thirty years. That's the first thing I've ever seen leave a building and go back where it belongs."],
+{"R":"p2_tamsin"},
+["nar","Tamsin writes the last word. Witnessed. Tamsin Hale. She blots it with her sleeve and turns the Book round so the whole Court can see the page."],
+["nar","Then Teo climbs onto his chair and reads the whole page out loud. All four lines. To the Court, and the open doors, and the street outside, and anyone on Tide Street who happens to be passing with a basket. Because line three says so. And because it's his job now, and Teo has never once in his life done a job quietly."],
+["nar","Down the hill, Pim chalks one more number on the mast. Smaller again."],
+{"gain":{"gold":5880,"xp":19640}},
+{"music":"sad"},
+["log","Home. The sea's going down. Mom on the quay."],
+["log","Wrote the Compact into the Tithe's own Book. Three lines from the Root, one from us. Sallow signed. Tamsin witnessed."],
+["log","The Kept column woke up and tried to tear the page. It lost. All that kept light went home."]
+]},
+{"id":"c198","act":28,"title":"The Lowest Tide","req":100,"blurb":"The lowest tide anyone has ever seen, and a sum that has to come out right.",
+"steps":[
+{"title":"The Lowest Tide"},
+{"bg":"wall"},
+{"music":"story"},
+{"L":"me","R":"hanne"},
+["nar","Hanne has been in the east tower for two days with four pencils and a cocoa tin full of sums, and she won't come down."],
+["hanne","Nine nights after the Compact. That's the low. The Root's breathing in, and the sea's going with it. Lower than the Long Ebb. Lower than anything on Calloway's charts. We'll see the foot of the wall."],
+["me","Nobody's seen the foot of the wall."],
+["hanne","Nobody living."],
+["nar","She taps the window. Below them, along the black mile of the Saltgate, the old stone glows faintly in the dusk, the way it has since the night the living stood on it and said two thousand and eleven names. The Saltmere dead are in there. They chose it. They held it through the flood, side by side with the living."],
+["nar","And since the Compact, every night, the glow has been restless. Flickering. Like people shifting from foot to foot in a long queue."],
+["hanne","They want to go home. Hester's been up on the walk three dusks running, staring at the sea. I don't blame her. But if they leave the wall, I don't know if it stands."],
+["me","Then let's find out before the tide does."],
+["nar","It's the kind of sum Hanne hates, because half the numbers belong to other people. {N} goes and gets them."],
+["nar","Mom's Table book, every Tuesday for a year, in her small square hand. Pim's mast, chalked with the depth every hour since the Flower. Hanne's own gauge on the warm joint, logged nightly since before any of this started."],
+["nar","They spread it all out on the tower floor."],
+["hanne","The wall needs what it needs. Giving has to beat it every week. That's what the dead have been covering."],
+["me","The wall needed that when the sea was pushing up under it. When there was a Tithe line in it, pulling. Look at Pim's numbers. The sea's down more than a man's height and still going. And the line's gone. Nothing's drawing on it any more."],
+["nar","He does it in pencil, slowly, the long way, with Hanne reading every figure over his shoulder and breathing through her nose."],
+["me","Half. The wall needs about half what it did. And Mom's Tuesdays already give more than that. Most weeks a lot more. The Row's been over the line all year without knowing."],
+["nar","Hanne checks it. Then she checks it again, upside down, the way she does when she's annoyed she didn't see it first."],
+["hanne","So they can go."],
+["me","So they can go."],
+{"bg":"harbourdusk"},
+{"music":"deep"},
+["nar","On the ninth night after the Compact, there isn't a room to be had on the Saltgate walk. People bring stools. Odile rents out her yard steps at a penny a head and gives the pennies to the Table."],
+["nar","The sea pulls back off the wall a step at a time, and keeps pulling. The weedy quay stairs come up dripping. Under them, more stairs, narrower, worn into dips by feet that walked them before the city had a name. Then black rock. Then sand, ribbed like a washboard, crabs scattering across it sideways and offended."],
+["nar","And then, a long way out, the sea lets go of Saltmere."],
+["nar","{N} has walked those streets once before, at the Long Ebb, with a candle stub and three hours. This is different. This time the water goes out past them and keeps going. Roofs with holes in them. A chimney. A street running downhill, cobbled. A pump on a corner with the handle rusted solid. Doorways, one after another, all with their doors gone."],
+["nar","At midnight the dead come out of the wall."],
+["nar","Quietly. One here, one there along the black mile, then dozens, then too many to follow, lifting out of the stone like steam off a pavement after rain. Grey, and soft at the edges, in clothes two hundred years out of fashion. Boots. Aprons. A girl about Pia's height. A man still carrying a lobster pot. All two thousand and eleven, coming down the worn stairs onto the sand."],
+{"L":"me","R":"p2_hester"},
+["nar","Hester comes down last. She always comes last. She stops on the bottom step beside {N} and looks out at the roofs."],
+["p2_hester","See the pump? Top of the street? My mother clipped my ear for hanging off that handle about once a week. I'd do it again tonight if it wasn't rusted."],
+["me","You can go home."],
+["p2_hester","Can we? I've been stood in that wall two hundred years, love. It's got used to me. I've got used to it. We'll stay, if you need us. You only have to say."],
+["me","I'm not saying. We did the sum. Hanne and me. Mom's Tuesdays. The wall stands without you now."],
+["nar","Hester looks at him a long time. Then up at the tower, where Hanne is leaning out of the window with her pencil in her teeth."],
+["p2_hester","You asked a wall what it needed and then went and asked the street. That's very Vey of you. We always did ask the wrong people first."],
+["me","Do you want to go home?"],
+["p2_hester","Since the first morning, love. Since the very first morning."],
+{"music":"tense"},
+["nar","She starts down onto the sand. And the foot of the wall cracks."],
+["nar","All along the bottom of the Saltgate, where the stones go down into the sand, there are pipes. Green brass, wrist-thick, the old feed-pipes {N} found inside the blocks years ago, running out to sea. Their ends have been under water for two hundred years. Things have lived in them. Fed on the trickle that ran down them to the Tithe. Now the trickle's gone, and the sea's gone, and two thousand lights are walking across the sand in front of them."],
+["nar","The pipe-ends split. Pale blind crawlers come out of them in knots. Black drinkers, flat as spilled oil. Long eels that have never seen anything brighter than a dead man's glow and want nothing else."],
+["nar","The dead don't stop. They held a wall against the whole sea. They aren't stopping for eels. {N} jumps down off the worn stairs and gets in front of them."],
+{"music":"battle"},
+{"battle":{"id":"c198b1","name":"The Foot of the Wall","area":"harbourdusk","tier":99,"mission":"clear","style":"given","waves":[[["rootspawn",16],["unlit",10]],[["unlit",16],["rooteel",8]],[["rootspawn",14],["unlit",14]]],"tip":"Things that lived in the old feed-pipes are coming out for the dead. Clear the sand so Saltmere can walk home."}},
+{"music":"story"},
+["nar","One eel wraps itself round a pipe-end and won't let go. {N} puts a mote down the pipe behind it and holds it there until it's hot, and the eel comes out of the pipe like a cork and splits along its whole length on the sand. The drinkers behind it shrivel up in the lamplight from the wall, and the wind takes them across the beach like burnt paper."],
+["nar","The dead walk past the mess without looking at it. Out across the sand toward their own streets, in a long grey line. Nobody on the wall makes a sound."],
+{"L":"maren","R":"p2_hester"},
+["nar","Before she leaves, Hester climbs back to the quay, to Mom, who's at the front of the crowd with her sleeves pushed up as if there might be washing."],
+["nar","The two of them look at each other. A laundress two hundred years dead, with her hair in a cloth. A living one, with soap in the cracks of her knuckles and her husband not three weeks in the sea."],
+["p2_hester","You're the one married the lamp-man."],
+["maren","I am."],
+["p2_hester","They're all the same, Vey men. They stand at the end of a quay looking out like the sea owes them money. My father did. My brothers did."],
+["maren","Mine went and collected."],
+["p2_hester","Did he get it?"],
+["maren","Most of it. He sent the rest home with our boy."],
+["nar","Hester laughs. It sounds like a door in the wind. She takes Mom's hand in both her grey ones, and Mom lets her."],
+{"L":"me","R":"p2_hester"},
+["nar","{N} has Hester's washing book in his coat. The little one Maud gave him in the Press, full of two-hundred-year-old notes on holding still, written between lists of collars and sheets."],
+{"choice":[{"t":"Give Hester back her washing book.","note":"You gave Hester back her own washing book, to take home with her.","set":{"p2_washbook_back":1},"steps":[["nar","He holds it out. Hester takes it and turns the pages and shakes her head."],["p2_hester","My washing book. Maud had it all this time? Course she did. Little thief. She wanted to be me so badly."],["p2_hester","I'll take it home. You've got it all in your hands now anyway. I can see it in how you stand."]]},{"t":"Keep it. Ask if you can teach from it.","note":"You kept Hester's washing book, and asked if you could teach from it. She said yes.","set":{"p2_washbook_kept":1},"steps":[["nar","He holds it out. Then he asks."],["me","Can I keep it? Teach from it? There's people who'll need to learn to hold still. A lot of them."],["p2_hester","Keep it. Teach a lot of someones. That's what notes are for. Nobody ever wrote anything down so it could lie in the sea."]]}]},
+["nar","Then Hester walks away across the wet sand toward her pump, and never once looks round. At the house beside it she sits on the step. After a while she curls up on it, cheek on her arm, the way kids nap on doorsteps in August."],
+["nar","Then she isn't there."],
+["nar","Out across Saltmere, the others are doing the same. On steps, in doorways, against the warm side of a chimney. Each one settles, and then there's a little less grey out there, and then a little less, the way a street goes dark at bedtime, one window after another."],
+["nar","At four the sea remembers itself and starts back in, slow and careful, filling the street, then the doorways, then the roofs. When the sun comes up, Saltmere is under the water again, asleep, and nobody is standing guard over it."],
+{"L":"me","R":"teo"},
+["nar","Teo goes along the black mile at first light with his palm flat on the stone, the way he reads old things. {N} walks beside him."],
+["nar","Halfway along, Teo stops."],
+["teo","Cold."],
+["me","Cold how?"],
+["teo","Cold like a wall. Just a wall. First time in two hundred years."],
+["nar","He presses harder. Listens with his hand."],
+["teo","Standing, though. Standing fine."],
+{"gain":{"gold":5920,"xp":19760}},
+{"music":"sad"},
+["log","Lowest tide in two hundred years. Did the wall's sum with Hanne, Mom's Table book and Pim's mast. The dead could go."],
+["log","Things in the old feed-pipes came out after them. Cleared the sand. Saltmere walked home."],
+["log","Hester lay down on her own doorstep. The wall's cold now. It's standing."]
+]},
+{"id":"c199","act":28,"title":"Accounts","req":100,"blurb":"A tin lamp, a whaler full of dogs, a letter from the hill, and a black rock.",
+"steps":[
+{"title":"Accounts"},
+{"bg":"hub"},
+{"music":"story"},
+{"L":"me","R":"bran"},
+["nar","In the spring, Bran makes a lamp."],
+["nar","He makes it in Mom's yard, on an upturned washtub, out of a biscuit tin and the glass from a broken barometer. He hasn't got tools for tin. He doesn't need them. He just pushes the seams shut with his stone thumb, the way he once pushed nails into a table."],
+["bran","It's for Hush. Their first one. The first one out in the open, anyway."],
+["me","It's a biscuit tin."],
+["bran","It's a lamp now. Don't be rude to it. It can hear you."],
+["nar","He paints a label on the bottom in big careful letters. HUSH. LAMP ONE. MIND THE GLASS. Then he holds it up to the light and turns it round, and for a second his big face does something complicated."],
+["bran","Pia would have wanted to paint it. She'd have done it with stripes. I said no stripes, so she'd have done stripes."],
+["me","Do stripes."],
+["bran","I haven't got her hand for it."],
+["nar","He paints one stripe anyway. It's wobbly. He leaves it."],
+{"bg":"docks"},
+{"L":"me","R":"p2_ulla"},
+["nar","Ulla goes home on the first Kell whaler of the year, a fat grey thing that smells of oil and wet wool. She takes all the dogs. The dogs take up most of the deck. The whaler's crew look like men who regret something."],
+["p2_ulla","Kell way. No goodbye. Goodbye is bad luck. You say: see you on the ice."],
+["me","See you on the ice."],
+["p2_ulla","Bad. Too sad. Say it like you have a fish."],
+["me","See you on the ice!"],
+["p2_ulla","Better. Still bad."],
+["nar","At the last minute she shoves a wrapped package into his arms. Frozen fish. A lot of frozen fish. It's what Kell gives when it likes you and refuses to say so. Mom cooks it for a week. The whole Row smells like Kell until midsummer."],
+["nar","Letters come all spring. Calder writes in Lio's careful hand, from Sabe, who won't hold a pen: Iron Row lit a lamp at the top of Shaft Forty for the lamp-man. It stays lit. Nobody pays for the oil. Everybody pays for the oil."],
+["nar","Tuesdays are louder now, too. Line three of the Compact. Teo stands on a crate beside Mom's Table and reads out every gift as it's given, name and all, and people who used to give quietly at the back now push to the front so they can hear themselves said. Mrs Fenn says it's vulgar. Mrs Fenn gives every week, and stands very close to the crate."],
+{"bg":"hub"},
+{"L":"me","R":"ka_haddow"},
+["nar","Then, in late spring, Davy Haddow comes down the four hundred and twelve steps with a letter, and sits on the Veys' front step, and won't hand it over until Mom has given him tea."],
+["ka_haddow","It's from Ashe. I read it. Obviously I read it. It's the most exciting thing that's happened on the hill since the Charter burned and you know I count that."],
+["nar","It's short. Ashe has never wasted ink on anyone."],
+["nar","A desk. A real one. Not the Bursary Seat. The Senate burned that seat's papers in the winter and voted never to have it again. Lessons from the autumn bell. Sums, letters, the history of the shores. And one hour a week, in the yard, if he'd be willing, teaching the first-years to hold still."],
+{"if":"p2_washbook_kept","then":[["nar","Hester's washing book is on the shelf above his bed, between his own notebook and Dad's signal book. Two hundred years of notes on holding still, written between lists of collars. He'd know where to start."]],"else":[["nar","Hester's washing book is out under the sea with her, on a doorstep by a pump. He'll have to write it all down again from scratch. In his own words. Which might be better. Or terrible. Probably both."]]},
+{"if":"p2_seat_yes","then":[["nar","Under Ashe's lines there's one more, in Kestrel's tidy hand. Your name has been in the register since the morning the Charter burned. VEY, and a space after it. We have kept the space. E. K."],["ka_haddow","Well? You said yes, on the steps. Everyone heard."],["me","I said yes before. Before the stem. Before Dad."]],"else":[["nar","Under Ashe's lines there's one more, in Kestrel's tidy hand. You asked us to ask you again, after. This is after. I am asking. E. K."],["ka_haddow","Well? You told them to ask again. They're asking. That's very you."],["me","I didn't think there'd be an after."]]},
+["ka_haddow","You've decided. You've got the face. You just haven't said it out loud, because you're still pretending you're the sort of person who doesn't go back to school."],
+["me","I left the last time with nothing."],
+["ka_haddow","You left with a receipt. I was there. It's the best thing anyone's ever left the hill with."],
+{"bg":"hush"},
+{"music":"tense"},
+{"L":"me","R":"a10_seren"},
+["nar","In the summer, the Present goes south. To Hush."],
+["nar","Seren is waiting on the black shingle with a torch in her fist and a new scar on her jaw that she won't explain. Oke is beside her. Fen is beside Oke, and the moment the boat touches, Fen is in the water up to the knees, reaching for the tin."],
+{"R":"p2_fen"},
+["p2_fen","Is that it? Is that the lamp? Can I hold it? I won't drop it. I've never dropped anything. Ask Oke."],
+{"R":"p2_oke"},
+["p2_oke","Fen has dropped everything. Including me, once."],
+{"R":"a10_seren"},
+["nar","Hush has light now. It's had it since the Press opened. But it keeps its fires the old way, in caves, behind walls, under hides. Never in the open."],
+["a10_seren","Because of what's in the black water. Any light out in the open, they come up the rocks for it. Like moths, if moths had teeth and no faces. Hush has been keeping its light indoors for a year, like a secret."],
+["me","Then why light one on the rock?"],
+["a10_seren","Ask Fen."],
+["p2_fen","Because if we never do, the dark owns the outside. And it doesn't. It just thinks it does."],
+["nar","Oke's hands agree, slowly, so {N} can follow. Then they add one more thing, very fast, that {N} only half catches and Seren pretends not to have seen at all."],
+{"bg":"hush"},
+["nar","In the centre of the camp there's a slab of black stone, flat as a table, and that's where they put it. Hush gathers round in a wide circle and goes quiet. Old people at the front, sitting. Kids on shoulders. Fen climbs up and sets Bran's tin dead in the middle, lifts off the glass, and stops."],
+["p2_fen","Whose light is it? When it's lit?"],
+["me","Bran made the tin. The oil came from Kell, on Ulla's whaler. The wick's Mom's laundry string. The light's whatever you put in it."],
+["p2_fen","So it's mine."],
+["me","It's yours until you give it to someone. Then it's theirs. That's the only rule."],
+["nar","Fen thinks about that very seriously, and takes out a match."],
+["nar","Out at the edge of the shingle, the black water starts to move."],
+{"music":"battle"},
+{"battle":{"id":"c199b1","name":"The First Lamp","area":"hush","tier":100,"mission":"protect","style":"given","ally":"a10_seren","protect":"p2_fen","waves":[[["unlit",18],["rootspawn",8]],[["unlit",20],["rootspawn",10]],[["unlit",26]]],"tip":"The dark is coming up the rocks for Hush's first lamp in the open. Keep it off Fen until the wick catches."}},
+{"music":"story"},
+["nar","The biggest of them gets right to the foot of the rock, a shape like spilled ink with arms, reaching for Fen's ankle. {N} catches it by an arm and drags it back across the shingle, and it splits open on the stones and there's nothing inside but cold smoke, and the sea wind takes it."],
+["nar","Fen strikes the match. It goes out. Fen strikes another. It goes out."],
+["nar","{N} doesn't help. He doesn't take the match. He doesn't even say anything clever. He just crouches by the rock so Fen can see him, and sets his feet, and breathes slow, and lets Fen copy him."],
+["nar","The third match catches. Fen cups it, shaking, and holds it to the wick."],
+["nar","The wick takes."],
+["nar","One small flame in a biscuit tin with a wobbly stripe. That's all it is. Hush looks at it like it's the sun come to visit. Nobody cheers. An old woman at the front reaches out and touches the tin, and burns her finger, and laughs out loud, and sucks it. Oke's hands don't say anything at all. They just stay open, palms up, toward the light."],
+{"L":"me","R":"a10_seren"},
+["nar","Late that night, when most of Hush has gone to sleep around the lamp instead of in the caves, Seren and {N} sit on the edge of the rock with their boots hanging over the shingle."],
+["a10_seren","I'm staying. Hush needs someone to teach them to fight. And someone to teach them when to stop. I'm good at one of those."],
+["me","Which one?"],
+["a10_seren","Shut up. I'm working on the other one."],
+["nar","She watches the tin lamp for a while."],
+["a10_seren","Davy's letter. The hill. When?"],
+{"choice":[{"t":"Go up the hill at the autumn bell.","note":"You went back up the hill in the autumn, to a desk and a class to teach.","set":{"p2_hill_autumn":1},"steps":[["me","Autumn. The bell. I'll be there for the first one. Somebody has to teach the first-years where their feet go."],["a10_seren","You'll hate it."],["me","I'll hate the sums. I'll like the rest."],["a10_seren","Come back next summer. Bring lamps. Bring the stone man who makes them."],["me","Bran."],["a10_seren","Bring Bran."]]},{"t":"Stay the winter in Hush. Start in spring.","note":"You stayed the winter in Hush with Seren and Oke, and put the hill off until spring.","set":{"p2_hill_spring":1},"steps":[["me","Spring. The hill's waited this long. Hush needs more lamps than one, and I know where the rocks are now."],["a10_seren","You'll be under my feet all winter."],["me","Yes."],["a10_seren","Fine. You can carry things."]]}]},
+["a10_seren","Either way, I'm coming north at New Year for your mother's roll. I want to see Teo read for three hours."],
+["nar","Down on the rock, the tin lamp burns. Out on the black water, for the first time anybody can remember, nothing comes up to see."],
+{"gain":{"gold":5960,"xp":19880}},
+{"music":"story"},
+["log","Bran made Hush a lamp out of a biscuit tin. One stripe. Ulla went home with the dogs. See you on the ice."],
+["log","Ashe wrote. A desk on the hill, and an hour a week teaching first-years to hold still."],
+["log","Fen lit Hush's first lamp in the open. Third match. The dark came for it and lost."]
+]},
+{"id":"c200","act":28,"title":"Balance Owing","req":100,"blurb":"A New Year's roll, a ship coming in too fast, and the oldest page there is.",
+"steps":[
+{"title":"Balance Owing"},
+{"bg":"hub"},
+{"music":"story"},
+{"L":"me","R":"teo"},
+["nar","New Year's morning, Mom's Table stands in the middle of Lantern Row instead of on the corner, because the corner isn't big enough any more."],
+["nar","It's the first New Year under the Compact. Line three says every gift is counted out loud, so this year the Row's roll isn't read in an office. It's read in the street. Teo has a new book, plain brown, with nothing printed in it, and he's sitting on a crate with it open on his knees like it might fly off."],
+{"if":"p2_hill_autumn","then":[["nar","{N} has one term on the hill behind him and ink on two fingers that won't come off. He failed a sums test in his second week and taught forty first-years where to put their feet. Davy has come down the steps for this, and is standing on the Veys' front step to see over the crowd."],["nar","Seren came north on the Hush boat last week, as threatened, and has complained about the cold ever since."]],"else":[["nar","{N} got off the Present yesterday with Seren, both of them still smelling of Hush smoke. The hill is waiting for spring. Ashe has written twice to make sure he knows it's waiting."]]},
+["teo","Odile Marsh."],
+{"R":"odile"},
+["odile","Here. And it's the first of the month, so some of you know what that means."],
+{"R":"teo"},
+["teo","Bran, of the drains."],
+{"R":"bran"},
+["bran","Here. Brought toffee. Nobody touch the green ones. They're not toffee."],
+{"R":"teo"},
+["teo","Hanne, of the tower."],
+{"R":"hanne"},
+["hanne","Here. Under protest. It's freezing and you could have done this indoors."],
+{"R":"teo"},
+["teo","Line three says out loud."],
+{"R":"hanne"},
+["hanne","Line three didn't say outdoors."],
+{"R":"quill"},
+["nar","Quill is in the front row with his hands folded. For thirty-odd years he's been the one with the book. Teo reads his name, and he stands up."],
+["quill","Here. I'd like to say, for the record, that I've never been on the other side of one of these before. It's very nerve-racking. I don't know how any of you stood it."],
+{"R":"teo"},
+["nar","Teo reads on. The Row answers. Wex says here and also tries to sell Teo a better pencil. Calloway says here and offers to lend anyone her good pen. Then Teo stops, and turns a page, and the page is already turned in his head. Everyone can see that."],
+["teo","Pia Vey."],
+["nar","Quiet."],
+["nar","The wind comes down Lantern Row off the canal. A shutter knocks somewhere. Wex looks at his boots. {N} opens his mouth."],
+{"L":"me","R":"maren"},
+["nar","Mom gets there first."],
+["maren","Present."],
+["nar","She says it plainly, the way you'd answer for someone who's just stepped out to the yard. Pia's lamp stub went into the bowl the week of the Sum, by Mom's own hand. Pia's light is in the wall, and in the count. She's present. Teo writes it down without looking up."],
+{"R":"teo"},
+["teo","Aran Vey, lamp-man."],
+{"R":"maren"},
+["maren","Home."],
+{"if":"p2_flint_home","then":[["nar","One hand goes to her apron pocket, where a little tin box sits. It stays there."]],"else":[["nar","She doesn't look at anyone. She looks down Lantern Row, to where it meets the canal, and past that to where you'd see the sea if the houses weren't in the way."]]},
+{"R":"teo"},
+["teo","{N} Vey, of Lantern Row."],
+["me","Here."],
+["nar","His hands are cold in his pockets. They've been cold all year. It's still strange."],
+{"bg":"harbourdusk"},
+{"music":"tense"},
+{"L":"me","R":"hanne"},
+["nar","Teo's barely written it when Hanne, who slipped off after her own name to get back to her tower, shouts down from the top of it loud enough to stop the whole Row."],
+["hanne","Ship! Tamsin's colours! Coming in far too fast! There's three boats behind her with no lamps lit!"],
+["nar","Tamsin went south in the autumn, still on a crutch, to open the deepest vault on the white island. She said she'd be home for New Year. She is. She's just bringing company."],
+["nar","From the quay you can see it all. The white ship leaning hard into the harbour mouth, sails cracking. Behind her, three long boats, oars going like they're chasing something they lost. Grey hoods. No lamps. Old Tithe. The ones who heard the Compact read out on their decks, and sharpened their hooks instead."],
+{"R":"a10_seren"},
+["a10_seren","Whatever she's carrying, they want it at the bottom of the harbour."],
+["me","Then they'll have to come through the quay."],
+["a10_seren","That's the spirit. That's almost a plan."],
+{"music":"battle"},
+{"battle":{"id":"c200b1","name":"The Last Chase","area":"harbourdusk","tier":100,"mission":"hold","style":"given","ally":"a10_seren","time":60,"waves":[[["whitemarine",18],["pruner",8]],[["whitemarine",20],["pruner",10]],[["whitemarine",26]]],"tip":"Old Tithe boats are chasing Tamsin's ship into the harbour. Hold the quay until she's tied up. Nobody gets aboard her."}},
+{"music":"story"},
+["nar","The last boat comes in under the quay steps with its leader standing in the bow, a hook in each hand and their chains locked to his belt so nobody can ever take them off him. He's shouting something about the order of things."],
+["nar","{N} doesn't let him finish. He drops an Undertow knot into the water under the boat's keel and lets it burst."],
+["nar","The boat goes over like a turned cup. The oarsmen come up, coughing, and grab the quay rings. The leader doesn't. His hooks are heavy, and they're chained to him, and white iron goes down fast. There's a swirl in the harbour water, a few bubbles, and then just the ripples, spreading out, getting smaller."],
+["nar","Tamsin's ship bumps against the quay. Seren catches the rope one-handed."],
+{"bg":"hall"},
+{"music":"deep"},
+{"L":"me","R":"p2_tamsin"},
+["nar","Tamsin carries the box up to the Hall herself. Lead, grey, the size of a loaf. One arm still doesn't work properly, so she carries it against her chest like a baby nobody else is allowed to hold."],
+["nar","Inside are the people who need to be: Quill, Teo, Hanne, Mom, Seren. And Sallow, who never did go home, and lives in Odile's old sail loft now, and comes to the Table every Tuesday with exactly what was promised."],
+["p2_tamsin","The deepest vault has a stone floor, and the first Ledger sits on it. I moved the Ledger. I took up the stone. Nobody had done either since the day the Tithe began."],
+{"R":"p2_sallow"},
+["p2_sallow","The Comptroller before me told me about that floor. I thought it was a story for frightening new clerks."],
+{"R":"p2_tamsin"},
+["nar","On the lid is a seal, pressed in black wax. It isn't the sail mark. It's a circle. Just a circle, with nothing inside it."],
+["nar","{N} stares at it. He's seen the sail mark every day of his life without seeing it. On the plates at sixteen. On the ledger. On the scales in Calder. On the white sails. A small sail, inside a circle."],
+["think","The sail was never their whole mark. They put their sail inside somebody else's circle."],
+["nar","Tamsin opens the box. Inside is one sheet, brown and stiff, older than paper, folded once. She hands it to Teo, because line three says out loud, and Teo reads better than anyone in the city."],
+{"R":"teo"},
+["teo","It's a bill of sale."],
+["teo","Sold, to the first of the white ships. The Root, to hold down. And the craft of plate and lamp, to keep with."],
+["teo","Price. One part in ten of all light kept, every year."],
+["teo","Then there's a column. Marks. One for each year. It goes on for... a long time. It stops last spring."],
+["teo","And at the bottom it says: Balance owing."],
+["nar","The Hall is so quiet they can hear the canal."],
+{"R":"p2_tamsin"},
+["p2_tamsin","A tenth. The Tithe took a tenth from every shore because it owed a tenth, every year, since the first. That's where the Kept column went. Not to the Root. Out. Past the edge."],
+{"R":"p2_sallow"},
+["p2_sallow","And this year the Compact said nothing is taken. So for the first time in eleven hundred years, nobody paid."],
+{"R":"maren"},
+["maren","So somebody, somewhere, has just noticed they've been stood up."],
+{"if":"p2_compact_off","then":[["me","Line four. Nobody gets written off. That's us too. Whoever they are, they don't get to write us off either."]],"else":[["me","Line four. Anybody can say no. That's us too. Whoever they are, we get to say no to them."]]},
+{"if":"p2_sliver_paid","then":[["think","I paid mine. No list, no thanks. That's how you settle a debt. This isn't a debt. It's a bill somebody else ran up and signed our names to."]],"else":[["think","Seren put my sliver on the tally with everyone else's. Counted, out loud. Nobody ever counted this. They just paid it in the dark."]]},
+{"bg":"epilogue"},
+{"music":"tense"},
+{"L":"me","R":"hanne"},
+["nar","Hanne's already gone. They hear her boots on the tower stairs, and then her voice from the top, not shouting this time. Quiet. Which is worse."],
+["hanne","{N}. Come and look."],
+["nar","From the top of the harbour tower you can see the whole sea. Past the harbour mouth. Past the place where Saltmere sleeps. Past the end of Orrel's map, where it goes to pencil and then to nothing."],
+["nar","And there, right on the edge of the world, where no shore has ever been, there's a light."],
+["nar","One. Steady. Not a ship's lamp. Not a star. It wasn't there last night."],
+["nar","Hanne's signal lamp is beside him on its bracket. He puts his hand on the shutter."],
+{"choice":[{"t":"Ask it who it is.","note":"At the edge of the world, you asked the far light who it was.","set":{"p2_far_who":1},"steps":[["me","WE HAVE READ YOUR PAGE. WHO ARE YOU."]]},{"t":"Tell it the Root isn't for sale.","note":"At the edge of the world, you told the far light the Root wasn't for sale.","set":{"p2_far_notsale":1},"steps":[["me","WE HAVE READ YOUR PAGE. THE ROOT IS NOT FOR SALE."]]}]},
+["nar","For a long time, nothing."],
+["nar","Then the far light blinks. Slowly. Carefully. Perfect fleet code, every letter right, but stiff, the way someone writes a language they learned out of a book and have never once heard spoken."],
+["hanne","B. A. L. A. N. C. E."],
+["nar","She stops reading. She doesn't need to. {N} has already read the rest."],
+["me","BALANCE OWING."],
+["nar","Then the light goes out."],
+["nar","Below the tower, the Deepling has been dozing at the foot of the quay steps, the way it has every day since it followed them home. Now its blue lights go out, all of them, together. It sinks without a ripple and doesn't come back up."],
+["nar","{N} has seen fish do that, in the canals, when a heron's shadow crosses the water."],
+{"gain":{"gold":6000,"xp":20000}},
+{"if":"p2_far_who","then":[["log","New Year. Mom answered Present for Pia and Home for Dad. Tamsin brought the oldest page. A bill of sale. Balance owing."],["log","There's a light past every map. I asked it who it was. It didn't say. It said what it was owed."]],"else":[["log","New Year. Mom answered Present for Pia and Home for Dad. Tamsin brought the oldest page. A bill of sale. Balance owing."],["log","There's a light past every map. I told it the Root isn't for sale. It didn't argue. It said what it was owed."]]},
+{"panel":[{"bg":"epilogue","cap":"Past the end of every map, a light where no shore has ever been.","fx":"sea"},{"bg":"epilogue","who":"hanne","side":"r","say":"It knows our code. Every letter.","fx":"white"},{"bg":"epilogue","who":"me","side":"l","cap":"Somebody sold the Root. And somebody is still waiting to be paid."}]},
+{"title":"End of Part Two"},
+["nar","MEASURED continues in Part Three."]
+]}
+],
+"jobs":[{"id":"j_a27_lamps","name":"The Bow Lamps","giver":"a3_pim","tip":"Pim is lighting the bow lamps on every boat in the harbour, one by one, and eels keep coming up the mooring ropes after the light. Keep them off him until the last lamp is lit.","req":74,"area":"harbourdusk","tier":97,"mission":"survive","time":50,"style":"given","waves":[[["rooteel",18]],[["rooteel",14],["rootspawn",10]],[["rooteel",22]]],"boss":null,"reward":{"gold":5720,"xp":11700},"bg":"harbourdusk","intro":[{"L":"me","R":"a3_pim"},["a3_pim","Forty boats. Forty lamps. I said I'd do it, so I'm doing it."],["me","In the dark? With eels?"],["a3_pim","Especially with eels. They hate a lit boat. That's how you know you're doing it right."]],"outro":[{"L":"me","R":"a3_pim"},["nar","The last eel gets halfway up Pim's rope with its jaws open. {N} pulls it off by the tail and swings it into the iron mooring ring, hard, and it hangs there limp, and then slides off into the water in a slow curl and sinks."],["a3_pim","Forty. All lit. Look at that. Like a street on the water."]]},{"id":"j_a27_wall","name":"The Wet Band","giver":"corin","tip":"The sea has gone down and left a wet band along the wall, and things have nested in the cracks. Corin wants them out before the masons start. Clear the wall.","req":75,"area":"charter","tier":97,"mission":"clear","style":"given","waves":[[["rootspawn",20]],[["rootspawn",16],["unlit",10]],[["rootspawn",26]]],"boss":null,"reward":{"gold":5760,"xp":11800},"bg":"charter","intro":[{"L":"me","R":"corin"},["corin","The masons won't touch it. They say the cracks are looking at them."],["me","Are they?"],["corin","Probably. Go and look back. Harder than they are."]],"outro":[{"L":"me","R":"corin"},["nar","The last pale thing tries to squeeze back into its crack. {N} gets it by the middle and drags it out and slams it against the wet stone until it splits open and stops moving, and the crack is just a crack."],["corin","Good. Now the masons can complain about something else."]]}],
+"pits":[]
 });})();

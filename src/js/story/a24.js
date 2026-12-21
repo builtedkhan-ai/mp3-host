@@ -1,3554 +1,663 @@
 /* MEASURED - Part Two, act XXV: Homeward, chapters 169-176. */
 (function(){var A=window.ASC=window.ASC||{};A.parts=A.parts||[];A.parts.push({
- "id": "a24",
- "cast": {},
- "bosses": {
-  "a25_cutter": {
-   "name": "Captain Holt",
-   "title": "Crane's war-cutter, and the hook that swings from it",
-   "draw": "ogre",
-   "bid": "a25_cutter",
-   "hp": 175500,
-   "dmg": 419,
-   "spd": 110,
-   "r": 58,
-   "s": 4.0,
-   "col": "#cfd6dc",
-   "bul": "#f4f7ff",
-   "pat": [
-    "lunge",
-    "fan",
-    "chase",
-    "summon:pruner",
-    "rain",
-    "ring",
-    "teleport"
-   ]
-  },
-  "a25_keepers": {
-   "name": "The Keeper Engine",
-   "title": "The first lamp, built again, and still thirsty",
-   "draw": "golem",
-   "bid": "a25_keepers",
-   "hp": 141142,
-   "dmg": 435,
-   "spd": 60,
-   "r": 64,
-   "s": 4.4,
-   "col": "#e8dcb8",
-   "bul": "#ffe9a8",
-   "pat": [
-    "beam",
-    "ring",
-    "summon:keeper",
-    "spiral",
-    "slam",
-    "rain",
-    "summon:ledgerling",
-    "fan"
-   ]
-  }
- },
- "chapters": [
-  {
-   "id": "c169",
-   "act": 25,
-   "title": "Out of Tithe",
-   "req": 100,
-   "blurb": "Thirty days, a slow ship, and three white sails that sing.",
-   "steps": [
-    {
-     "title": "Out of Tithe"
-    },
-    {
-     "bg": "rootway"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "nar",
-     "The white island is a smudge behind them. Then a dot. Then nothing. For one whole hour, the Present runs north on a black sea with the Root glowing green under her keel, and nobody chases her."
-    ],
-    [
-     "nar",
-     "Pim has the wheel. He's had it since the dock. He says the ship pulls left when he's nervous, and he says it like the ship is a person who should know better."
-    ],
-    [
-     "nar",
-     "Hask is down in the galley, banging pans, because Hask cooks when he's scared. Under the wheel, still wrapped in its strip of sailcloth, is Mercer's sword. Nobody has unwrapped it. Tithe said no weapons, and Tithe is still close enough to see."
-    ],
-    [
-     "a3_pim",
-     "Thirty days. That's what the old lady said. Thirty days to show her people are kind on a Tuesday."
-    ],
-    [
-     "me",
-     "Twenty-nine now. It's past midnight."
-    ],
-    [
-     "a3_pim",
-     "Don't. I'm not counting yet. I'll start counting when we're home."
-    ],
-    [
-     "nar",
-     "Teo is counting. Of course he is. He's sitting on a coil of rope with his book on his knees, writing a number at the top of a clean page. Thirty. Crossed out. Twenty-nine. He underlines it twice, the way Marrow used to."
-    ],
-    [
-     "nar",
-     "Tamsin stands at the stern rail with her grey cloak pulled tight. Her white weight isn't on its chain any more. She took it off on the dock at Tithe and left it on a bollard, very neatly, like a library book on the right shelf. Her neck looks bare without it."
-    ],
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "me",
-     "You can sit down. You're allowed to sit, now you're on our side."
-    ],
-    [
-     "p2_tamsin",
-     "I'm not on a side. I'm on a boat. It's a different thing."
-    ],
-    [
-     "me",
-     "Is it?"
-    ],
-    [
-     "p2_tamsin",
-     "Unfortunately, no. It isn't."
-    ],
-    [
-     "nar",
-     "She almost smiles. Then she stops, and turns her head, and listens. {N} listens too. There's a sound under the wind. A thin, high hum, like a finger round the rim of a glass."
-    ],
-    [
-     "p2_tamsin",
-     "Crane's cutters. They have a song in their sails. Light-sails. They go twice as fast as anything with cloth. I told the Comptroller he'd follow. She said he wouldn't dare."
-    ],
-    [
-     "me",
-     "Was she right?"
-    ],
-    [
-     "p2_tamsin",
-     "She's usually right. Not tonight."
-    ],
-    [
-     "nar",
-     "Behind them, on the black water, three white sails come up out of nothing. Thin as knives. Lit from inside, so they glow like paper lanterns. They're not sailing. They're cutting."
-    ],
-    [
-     "nar",
-     "Ulla is up the mast before anyone tells her. Biscuit barks at the sails like they owe her money."
-    ],
-    [
-     "p2_ulla",
-     "Three. Long, thin ones. Hooks on the front. Lots of men on deck. Fire-boy, they're going to catch us. They're going really fast."
-    ],
-    [
-     "a8_aran",
-     "Pim. Can we outrun them?"
-    ],
-    [
-     "a3_pim",
-     "No. But she'll try. She's stubborn. She gets it from you lot."
-    ],
-    [
-     "nar",
-     "Dad is already at the forward rail, unhooking the old harpoon mounts Orrel had bolted on in Calder. Three of them, black iron, with brass grips worn smooth by Orrel's hands. Nobody's touched them since the sluice. Dad stops for a second with his hand on the first grip. Then he pulls the cover off."
-    ],
-    [
-     "a8_aran",
-     "She'd want them used. She'd want them used well. She'd say something rude about how slow we were."
-    ],
-    [
-     "nar",
-     "The first cutter comes alongside with a long white boom swinging out over the gap. Marines in white plate drop down it on hooks, three at a time, onto the Present's deck. They don't shout. Of course they don't. They land, and stand up, and come."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c169b1",
-      "name": "The Knife Sails",
-      "area": "rootway",
-      "tier": 85,
-      "mission": "clear",
-      "style": "chase",
-      "harpoon": 0.18,
-      "ally": "a8_aran",
-      "waves": [
-       [
-        [
-         "whitemarine",
-         12
-        ],
-        [
-         "pruner",
-         10
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         14
-        ],
-        [
-         "pruner",
-         8
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         16
-        ],
-        [
-         "pruner",
-         10
-        ]
-       ]
-      ],
-      "tip": "A white cutter is alongside. Light the harpoon mounts to hit her hull, and throw the boarders back into the sea."
-     }
-    },
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "The third harpoon goes into the cutter's belly with a noise like a bell dropped down a well. Her glowing sail goes dark at once. She tips. The marines still on her boom fall into the gap between the ships, and the Present's hull comes back the other way and closes the gap on them. Nobody comes up."
-    ],
-    [
-     "nar",
-     "The marines on the Present's deck turn to run. There's nowhere to run. {N} throws the last of them over the rail, white plate and all, and white plate does not float."
-    ],
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "p2_tamsin",
-     "That was one. There are two more. And the next one has him."
-    ],
-    [
-     "me",
-     "Crane?"
-    ],
-    [
-     "p2_tamsin",
-     "No. Crane doesn't chase. Crane sends. His war-cutter has a captain called Holt, who has never once come home without what he went for. He's the one who carries the hooks."
-    ],
-    [
-     "nar",
-     "The second cutter isn't a cutter. It's bigger. A white war-boat with a tall iron frame on the front, like a crane on a dock, and a man standing on a platform at the top of it, forty feet up, swinging a hook on a chain."
-    ],
-    [
-     "nar",
-     "The chain comes down across the Present like a whip. It takes off the top of the foremast. Ulla grabs a rope and swings out of the way, with Biscuit in her arms, and lands on the roof of the galley, swearing in the old tongue."
-    ],
-    [
-     "nar",
-     "Then the platform tips. It swings out over the Present's deck, and the man on it drops down into the middle of the ship with his hook in one hand and a short white blade in the other. Holt. Big. Calm. A face like a closed door."
-    ],
-    [
-     "nar",
-     "He doesn't look at {N}. He looks past him. At Tamsin."
-    ],
-    [
-     "p2_pruner",
-     "Envoy Hale. The Auditor has written you off. I'm here to collect."
-    ],
-    {
-     "music": "boss"
-    },
-    {
-     "battle": {
-      "id": "c169b2",
-      "name": "Holt's Hook",
-      "area": "rootway",
-      "tier": 85,
-      "mission": "boss",
-      "style": "chase",
-      "harpoon": 0.16,
-      "boss": "a25_cutter",
-      "protect": "p2_tamsin",
-      "waves": [
-       [
-        [
-         "whitemarine",
-         10
-        ],
-        [
-         "pruner",
-         8
-        ]
-       ],
-       [
-        [
-         "whitemarine",
-         12
-        ],
-        [
-         "pruner",
-         8
-        ]
-       ]
-      ],
-      "tip": "Holt swings his hook from the war-cutter's frame. Light the harpoons to hurt the war-boat, and keep him off Tamsin."
-     }
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "It happens in one second, and {N} will see it for a week."
-    ],
-    [
-     "nar",
-     "Holt is down. Beaten, bleeding, on one knee by the mainmast. Then he lifts the short white blade and throws it. Not at {N}. Past him. Low and fast and flat."
-    ],
-    [
-     "nar",
-     "Tamsin turns. Too slow. The blade goes into her left arm, high up, by the shoulder, and pins her to the rail."
-    ],
-    [
-     "nar",
-     "{N} doesn't think. He just moves. Holt is still on one knee when {N} reaches him. There's a lot of light. Holt goes backwards off the deck, through the rail, into the open sea between the two ships, and the war-cutter's own hook comes swinging back down on its chain and catches him on the way. It takes him under with it. The chain runs out and out, rattling, and then it pulls tight, and the war-cutter heels over hard, and her own weight rolls her. She goes down in the dark with her lit sail still glowing under the water, smaller and smaller, like a lamp dropped down a well."
-    ],
-    [
-     "nar",
-     "The third cutter turns away. It doesn't run. It just turns, very neatly, and goes back the way it came, to tell someone."
-    ],
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "nar",
-     "Dad is already with Tamsin. Hanne is pulling bandages out of her coat. There's a lot of blood on the rail and on the grey cloak and on Dad's hands."
-    ],
-    [
-     "p2_tamsin",
-     "Don't pull it out. Not yet. Hanne. Don't let him pull it out."
-    ],
-    [
-     "hanne",
-     "Nobody's pulling anything. Sit. Down. Now."
-    ],
-    [
-     "nar",
-     "Tamsin sits, because Hanne has a voice for that. She's white as her old weight. She looks at her arm like it's someone else's paperwork."
-    ],
-    [
-     "p2_tamsin",
-     "He was aiming at the heart. He missed. I moved. I've never moved fast in my life. I was always the one who stood still."
-    ],
-    [
-     "me",
-     "You're going to be fine."
-    ],
-    [
-     "p2_tamsin",
-     "You don't know that. You're guessing."
-    ],
-    [
-     "me",
-     "Yeah. I am. I'm guessing out loud. It's a thing we do here. You'll get used to it."
-    ],
-    [
-     "nar",
-     "It takes Hanne and Dad an hour. The blade comes out. The bleeding stops, mostly. Tamsin doesn't scream. She just holds {N}'s wrist so hard he gets four small bruises in a row, and says \"unfortunately\" twice, very quietly, at the worst bits."
-    ],
-    {
-     "L": "me",
-     "R": "hanne"
-    },
-    [
-     "hanne",
-     "She'll live. Don't look at me like that, I'm not being nice. She'll live because the blade went in high. But that arm's not going to work right again. Not all the way. She won't lift much over her head."
-    ],
-    [
-     "me",
-     "Does she know?"
-    ],
-    [
-     "hanne",
-     "She knew before I did. She's a clerk. She read it off the wound."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Sit with Tamsin till she sleeps.",
-       "note": "You stayed with Tamsin.",
-       "set": {
-        "p2_tamsin_sat": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} sits down on the deck next to her with his back on the rail. She doesn't say thank you. She says the ship is leaking slightly, starboard side, low down, and he should tell Pim. He tells Pim. He comes back and sits down again."
-        ],
-        [
-         "p2_tamsin",
-         "When I was eleven, they measured me and wrote: steady. Not strong. Not bright. Steady. I liked it. It meant I'd never have to run."
-        ],
-        [
-         "me",
-         "You ran tonight."
-        ],
-        [
-         "p2_tamsin",
-         "I did. It was horrible. I'd like to never do it again."
-        ],
-        [
-         "nar",
-         "She falls asleep in the middle of a sentence, still holding his wrist."
-        ]
-       ]
-      },
-      {
-       "t": "Go and help Pim fix the mast.",
-       "note": "You helped fix the mast.",
-       "set": {
-        "p2_tamsin_mast": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} climbs up with Ulla and a hammer and a mouthful of nails. The foremast is a stump. They lash a spar to it, badly, then again, better. Pim shouts directions up from the wheel that are mostly wrong."
-        ],
-        [
-         "p2_ulla",
-         "She's crying down there. Tamsin. Not loud. Just a bit."
-        ],
-        [
-         "me",
-         "Yeah."
-        ],
-        [
-         "p2_ulla",
-         "You should go down."
-        ],
-        [
-         "me",
-         "She'd hate that. She'd hate that we saw."
-        ],
-        [
-         "nar",
-         "Ulla thinks about this for a whole minute with the hammer in her teeth. Then she nods, because in Kell that's how you love people. You fix their mast and you don't look."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "nar",
-     "At dawn, Teo shows {N} the book. A new page. A list in his small neat hand."
-    ],
-    [
-     "teo",
-     "Ships after us: three. Ships sunk: two. Crew lost: none. Tamsin's arm: counted as hurt, not lost. Days left: twenty-nine."
-    ],
-    [
-     "teo",
-     "I've written Holt down as well. In the sunk column. I wasn't sure if I should. Marrow always said write everything, even the bad men. Especially them. Otherwise you forget what it cost."
-    ],
-    [
-     "log",
-     "Out of Tithe. Crane sent three light-cutters after us. We sank two. His captain Holt went down with his own war-boat."
-    ],
-    [
-     "log",
-     "Holt threw for Tamsin's heart and hit her arm. She'll live. Hanne says it won't lift high again. Twenty-nine days left."
-    ],
-    {
-     "gain": {
-      "gold": 4760,
-      "xp": 16280
-     }
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "nar",
-     "At noon, a lamp flashes from the north. Not from a ship. From the sky. Far away, at the very edge of seeing, white light on a cloud, long and short and short, the way Assessor ships talk to each other across a whole sea."
-    ],
-    [
-     "nar",
-     "Tamsin is awake. She reads it from her bed of sailcloth, eyes half shut, her bad arm strapped across her chest."
-    ],
-    [
-     "p2_tamsin",
-     "It's from Crane. To every white ship at sea. Not to us. He doesn't talk to us."
-    ],
-    [
-     "me",
-     "What does it say?"
-    ],
-    [
-     "p2_tamsin",
-     "It says: The Comptroller has made a bet. Let her keep it. I have made a knife."
-    ]
-   ]
-  },
-  {
-   "id": "c170",
-   "act": 25,
-   "title": "The Asking Ledger",
-   "req": 100,
-   "blurb": "A question flashed at the whole world, and forty-one empty boxes.",
-   "steps": [
-    {
-     "title": "The Asking Ledger"
-    },
-    {
-     "bg": "rootway"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a8_lio"
-    },
-    [
-     "nar",
-     "Lio has taken over the chart table. Nobody gave it to him. He just put his elbow on it one morning and never took it off."
-    ],
-    [
-     "nar",
-     "Orrel's map is pinned flat under four mugs. It's her big sea chart, the one she drew herself over thirty years, with every shore she ever sailed to inked in brown and every shore she only heard about inked in pencil. There are a lot of pencil ones."
-    ],
-    [
-     "a8_lio",
-     "Here's the idea. Your dad's idea, really, from the war. Light goes faster than boats."
-    ],
-    [
-     "a8_lio",
-     "We don't sail to every shore and ask. We'd be dead before we got to the fourth. We flash. From the masthead. Long and short. Whoever sees it flashes it on. Ship to ship, cliff to cliff, lamp to lamp, all the way round the world."
-    ],
-    [
-     "me",
-     "Saying what?"
-    ],
-    [
-     "a8_lio",
-     "That's your bit. You're the one who asks."
-    ],
-    [
-     "nar",
-     "{N} looks at the chart for a long time. Then he gets a pencil, and a scrap of sailcloth, and writes it out. Crosses it out. Writes it again. Teo reads over his shoulder and doesn't say anything, which is how Teo says it's good."
-    ],
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "me",
-     "The white ships say the Flower is coming in twenty-eight days. They say the only way to stop the sea is to take your light. We think there's another way. We don't know if it works. If you want to help, give one spark on the night the Flower opens. Only if you want to. Then flash back how many of you said yes. We'll count you. Every one."
-    ],
-    [
-     "teo",
-     "\"We'll count you.\" Good. Put that bit last. People listen to the last bit."
-    ],
-    [
-     "teo",
-     "And I'll make a page. One line for each shore. A box for yes, a box for how many. If they don't answer, the box stays empty. We don't fill it in for them. Ever."
-    ],
-    [
-     "me",
-     "The Asking Ledger."
-    ],
-    [
-     "teo",
-     "Don't call it that. It sounds like a book that lends you money."
-    ],
-    [
-     "nar",
-     "It goes into the Ledger as THE ASKING LEDGER anyway, in Teo's capitals, because Lio writes the title while Teo's asleep."
-    ],
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "That night, Dad goes up the mainmast with the big lamp. Nobody argues. He's the lamp-man. His hands are still white at the very tips from Kell, and he's slower on the ladder than he was, and he doesn't let anyone help."
-    ],
-    [
-     "nar",
-     "He hooks his good leg round the top yard, lifts the lamp, and starts. Long. Short. Short. Long. The old boat code. The whole message, letter by letter, out into the dark. Then again. Then again."
-    ],
-    [
-     "nar",
-     "It takes him forty minutes each time. He does it six times. Nobody answers."
-    ],
-    [
-     "a8_aran",
-     "That's fine. That's normal. The sea's big. Light's slow, at the far end."
-    ],
-    [
-     "nar",
-     "He does it again the next night. Nobody answers. The next night, still nothing. Teo's page has forty-one lines on it, and forty-one empty boxes."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "On the third night the light brings something. Not an answer. Things. Long pale shapes come up out of the green glow under the keel, drawn by the lamp the way moths come to a window. Root-eels. Hundreds of them. And riding the backs of the biggest ones, slow and white, shapes in robes, holding on."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c170b1",
-      "name": "Moths to the Lamp",
-      "area": "rootway",
-      "tier": 85,
-      "mission": "hold",
-      "style": "chase",
-      "harpoon": 0.2,
-      "time": 60,
-      "protect": "a8_aran",
-      "waves": [
-       [
-        [
-         "rooteel",
-         22
-        ],
-        [
-         "keeper",
-         3
-        ]
-       ],
-       [
-        [
-         "rooteel",
-         18
-        ],
-        [
-         "whitemarine",
-         6
-        ]
-       ],
-       [
-        [
-         "rooteel",
-         24
-        ],
-        [
-         "keeper",
-         4
-        ]
-       ]
-      ],
-      "tip": "The lamp draws everything up from the Root. Hold the deck so the signal never stops. Keep the eels off Dad's mast."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The eels burst when they hit the lamp-light, and the Keepers on their backs go into the sea with them. One Keeper gets as far as the deck. A pale man in white with grey hands. He grabs the mast, right under Dad's feet, and starts to hold it still, and the light in Dad's lamp starts to go dim."
-    ],
-    [
-     "nar",
-     "{N} pulls him off by the robe. The man looks at him once with his milk-white eyes. Then he lets go of the mast and holds {N} instead, and it's like being hugged by winter."
-    ],
-    [
-     "nar",
-     "{N} burns. Not much. Just enough. The Keeper falls back off the rail, smoking, already grey, and the sea closes over him like a door. Dad's lamp comes back up bright."
-    ],
-    [
-     "a8_aran",
-     "Thanks. Don't stop me again. I'm on letter forty."
-    ],
-    {
-     "L": "me",
-     "R": "p2_ulla"
-    },
-    [
-     "nar",
-     "At dawn on the fourth day, Ulla screams. She's up the mast with Biscuit and the telescope, and she screams so loud the dog falls off, and Pim has to catch him."
-    ],
-    [
-     "p2_ulla",
-     "KELL! That's Kell! That's OUR code! Long-long, short-short-short, that's the hunters' call, that's ours!"
-    ],
-    {
-     "if": "p2_thaw",
-     "then": [
-      [
-       "nar",
-       "Far to the north, so far it's just a pinprick on a cloud, a light is flashing. Ulla reads it out, slowly, with her lips moving."
-      ],
-      [
-       "p2_ulla",
-       "Brannoch. It says Brannoch. Elder of Kell. Both halves. Three hundred and six. That's everyone. That's everyone in Kell. He said he would. He said if you asked."
-      ],
-      [
-       "nar",
-       "She sits down on the yard and cries into Biscuit's fur, very angrily, so nobody can say anything about it."
-      ]
-     ],
-     "else": [
-      [
-       "nar",
-       "Far to the north, a light is flashing. Ulla reads it out, slowly, with her lips moving."
-      ],
-      [
-       "p2_ulla",
-       "Bera. Not Grandad. Bera, for the hunters. One hundred and fifty-three. That's the standing half. The ones who stood in the hall."
-      ],
-      [
-       "p2_ulla",
-       "Grandad didn't send anything. He wouldn't. He's sitting by the fire. I know exactly how he's sitting."
-      ],
-      [
-       "nar",
-       "She doesn't cry. She makes a mark on the mast with her knife. A hundred and fifty-three. Then she sits next to it for an hour, guarding it."
-      ]
-     ]
-    },
-    {
-     "L": "me",
-     "R": "teo"
-    },
-    [
-     "nar",
-     "Teo fills in the first box. His hand shakes. He fills it in anyway, in ink, because ink means you mean it."
-    ],
-    [
-     "nar",
-     "The next night, Hush. A tiny light, black-and-white flashes from the bottom of the world. Oke's people don't speak, so they don't use words. They flash hand-shapes, the signs, one at a time, and it takes Lio a whole hour with a lamp and a book to read it."
-    ],
-    {
-     "if": "p2_blame_share",
-     "then": [
-      [
-       "a8_lio",
-       "It says... \"Thief.\" Then \"Friend.\" Then a number. Two hundred and twelve. Then \"Thief\" again. I think that last one's a joke? I really hope that last one's a joke."
-      ],
-      [
-       "me",
-       "It's a joke. That's Oke. That's how she says it."
-      ]
-     ],
-     "else": [
-      [
-       "a8_lio",
-       "It says \"Child.\" Then a number. Two hundred and twelve. Then nothing else."
-      ],
-      [
-       "me",
-       "That's Oke."
-      ],
-      [
-       "a8_lio",
-       "Is \"child\" bad?"
-      ],
-      [
-       "me",
-       "It's what she called me after. When I said it was all on me. I think it means she's still angry. I think it means she's answering anyway."
-      ]
-     ]
-    },
-    [
-     "nar",
-     "Then three lights that nobody knows. Far to the west, past the brown ink, out in the pencil. Three different lamps, flashing a code that isn't the boat code and isn't the Assessor code. Just a slow, careful copy of Ren's message, back at them, word for word, and then a number at the end. Forty. Nine hundred. Six."
-    ],
-    [
-     "nar",
-     "Lio stares at the chart like it's lying to him."
-    ],
-    [
-     "a8_lio",
-     "There's nothing there. Orrel's got nothing there. Just a note in pencil: \"Sailors say lights. Never seen.\""
-    ],
-    [
-     "teo",
-     "Well. Now we've seen them. I'm writing them down as \"unknown shore one, two, three\". I'm not making up names. They can tell us their names when they want to."
-    ],
-    [
-     "nar",
-     "Then, on the seventh night: Calder."
-    ],
-    {
-     "if": "a11_promise_row",
-     "then": [
-      [
-       "nar",
-       "It isn't one light. It's a whole cliff. Iron Row lights up from top to bottom like someone poured a bucket of stars down it, and every lamp on it flashes the same thing, over and over."
-      ],
-      [
-       "a8_lio",
-       "Iron Row says: Two thousand and forty. You promised us. We promised back."
-      ]
-     ],
-     "else": [
-      [
-       "nar",
-       "It isn't the whole cliff. Just a scatter of lamps along the bottom of Iron Row, low down, near the water."
-      ],
-      [
-       "a8_lio",
-       "Iron Row says: Three hundred. Some of us. The rest are scared of the white ships. Sorry. Next time, more."
-      ]
-     ]
-    },
-    {
-     "if": "rhee_trust",
-     "then": [
-      [
-       "a8_lio",
-       "And the harbour. That's the envoy's seal. Rhee. \"Calder's council will give on the night. Ships to follow, if we can.\" He signed it with his whole name. He never signs with his whole name."
-      ]
-     ]
-    },
-    {
-     "if": "iron_trust",
-     "then": [
-      [
-       "a8_lio",
-       "And the mine crews. Shaft Forty. Just a number. Six hundred. No words. They never were big on words."
-      ]
-     ]
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "By the end of the week, Teo's page has eleven full boxes and thirty empty ones. Teo adds the full ones up, twice, then a third time, and says the number very quietly, and nobody claps, because it's a lot, and it isn't enough yet, and everyone on the deck can feel both at once."
-    ],
-    [
-     "nar",
-     "{N} sits on the bowsprit with his legs hanging over the sea. Dad comes and sits next to him, slowly, with his cane across his lap."
-    ],
-    [
-     "a8_aran",
-     "You asked, and they answered. That's not nothing."
-    ],
-    [
-     "me",
-     "The Saltgate hasn't answered."
-    ],
-    [
-     "a8_aran",
-     "The Saltgate's under a Charter. Pruners on every lamp. You can't flash back if somebody's standing on your lamp."
-    ],
-    [
-     "me",
-     "Mom would find a way."
-    ],
-    [
-     "a8_aran",
-     "Your mother would find a way out of a locked box underwater. Give her a minute. She's busy."
-    ],
-    [
-     "log",
-     "We flashed the question to every shore on Orrel's map. Kell answered. Hush answered. Calder answered. Three shores that aren't on any map answered too."
-    ],
-    [
-     "log",
-     "Teo has eleven full boxes. Thirty empty ones. The Saltgate hasn't answered at all."
-    ],
-    {
-     "gain": {
-      "gold": 4800,
-      "xp": 16400
-     }
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "nar",
-     "On the night of the ninth day, they come round the headland into home water."
-    ],
-    [
-     "nar",
-     "The Saltgate is dark. Not asleep-dark. Dark like a room after a funeral. No lights on the Row. No lights on Canal Street. No lights on the wall, just the grey line of it, and the pale shapes of Pruner hoods on top, every fifty paces, like gulls."
-    ],
-    [
-     "a3_pim",
-     "There's nobody. Where is everybody? Where's all the lamps?"
-    ],
-    [
-     "nar",
-     "{N} doesn't answer. He's looking up."
-    ],
-    [
-     "nar",
-     "Because the city isn't all dark. Above the roofs, up the four hundred and twelve steps, at his old school, every window is lit. Every single one. Bright white, cold and even, like the inside of a fridge."
-    ],
-    [
-     "nar",
-     "The Collegium is the only light in the Saltgate. And it's pointing at the sea."
-    ]
-   ]
-  },
-  {
-   "id": "c171",
-   "act": 25,
-   "title": "Under Charter",
-   "req": 100,
-   "blurb": "Home, under white chalk. Somebody kept a letter in a drawer.",
-   "steps": [
-    {
-     "title": "Under Charter"
-    },
-    {
-     "bg": "charter"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "They come in without lights, the way smugglers do. Pim brings the Present round the back of the breakwater by memory and swearing, and ties her up at the old fish quay, where nobody has fished for two years."
-    ],
-    [
-     "nar",
-     "The Saltgate smells the same. Salt and tar and wet stone and somebody's onions. It smells exactly like home, and it doesn't look like it at all."
-    ],
-    [
-     "nar",
-     "Every lamp on the quay has a white chalk mark on it. A circle with a line through. The same mark on every door. On every bollard. On the fish boxes. On the side of the harbour-master's hut, big as a cartwheel."
-    ],
-    [
-     "a8_aran",
-     "Counted. That's what it means. Counted and paid for. Every lamp in the city."
-    ],
-    [
-     "me",
-     "Who paid?"
-    ],
-    [
-     "a8_aran",
-     "Everyone. Every week. That's the Charter."
-    ],
-    [
-     "nar",
-     "Notices are pasted on every wall, white paper, black type, very neat. {N} reads one by the light of the moon. THE CHARTER OF THE SALTGATE. Signed for the city by A. Grell, Warden. Then a long list of rules. Lamps lit by licence. Light given by measure. Curfew at ten. Gatherings of more than six, by permit only."
-    ],
-    [
-     "nar",
-     "Under it, in pencil, someone has written very small: \"six and a half is fine then\"."
-    ],
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "p2_tamsin",
-     "Before you do anything. Anything at all. You need to know the terms."
-    ],
-    [
-     "nar",
-     "She's leaning on Hanne, grey in the face, her arm strapped up. She shouldn't be off the boat. She came anyway."
-    ],
-    [
-     "p2_tamsin",
-     "The bet has rules. I was in the room. Thirty days. Every shore that wants to gives light, on purpose. Nobody made to. Teo counts it out loud, and Sallow's clerks count it too, and the two counts have to match. If it isn't enough, the Keepers take every shore. And you."
-    ],
-    [
-     "p2_tamsin",
-     "And while you're here, the Charter adds its own. No Assessor may lay a hand on you. And you may not use force on Charter ground. Not one broken door. Not one burned notice. Break it by force, and the bet is void, and every Keeper in the world is sent out the same night."
-    ],
-    [
-     "me",
-     "So I can't fight them."
-    ],
-    [
-     "p2_tamsin",
-     "You can fight anything that attacks you first. You can't start. You can't break in. You have to be... let in."
-    ],
-    [
-     "me",
-     "Let in where?"
-    ],
-    [
-     "nar",
-     "She doesn't answer. She looks up at the hill. At the white windows."
-    ],
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "Mom's house is dark. The door has a chalk circle on it. {N} knocks the old knock, three and one, and nothing happens, and then the door to the cellar steps opens under his feet with a bang, and Mom's head comes up out of the ground like a mole's."
-    ],
-    [
-     "maren",
-     "Get down here. All of you. Now. Before the twelve o'clock hood comes round."
-    ],
-    [
-     "nar",
-     "Then she sees who it is."
-    ],
-    [
-     "nar",
-     "She doesn't hug him. Not straight away. She holds the cellar candle up to his face and just studies it. She looks at his face, then his hands, then the white paper tag still tied round his wrist, then his face again, the way she used to check him for cuts after a shift in the sewers. Then she looks past him at Dad, and at the gap next to Dad where nobody is standing."
-    ],
-    [
-     "nar",
-     "Then she pulls them both down the steps by their collars and shuts the cellar door and hugs them so hard {N} hears his own back crack."
-    ],
-    [
-     "maren",
-     "You're thin. You're both thin. What have you been eating, rope?"
-    ],
-    [
-     "nar",
-     "The cellar is full. There's a table in the middle, the old kitchen table from upstairs, and a bowl on it with a pinch of light in it, softly glowing. The Giving Table. People are sitting round it on boxes and buckets. Bran. Quill. Mrs Fenn with her reading glasses on a string. Mosse in the corner with a blanket. Twenty people, maybe. All talking in whispers."
-    ],
-    [
-     "maren",
-     "Six and a half at a time, legally. We count Bran as three, so we're always breaking the law. It keeps us cheerful."
-    ],
-    [
-     "bran",
-     "Hello, short stuff. You got taller. Stop that."
-    ],
-    {
-     "L": "me",
-     "R": "quill"
-    },
-    [
-     "nar",
-     "Quill tells it. Slowly, in his Hall voice, the one he uses for reading names. When the white ships went south after Hush, others came. Not to fight. To help. That's what they said. The Saltgate was broke and frightened and the sea was a hand higher than last year. So the council signed the Charter. Grell signed it for them."
-    ],
-    [
-     "quill",
-     "And it works. That's the thing nobody wants to say in this cellar. It works. The wall holds. Nobody's drowned. The Assessor Keepers sit up there on the wall in their white robes, holding the sea still, and the sea stays still."
-    ],
-    [
-     "me",
-     "And the dead? The Saltmere dead in the wall?"
-    ],
-    [
-     "nar",
-     "Mom and Quill look at each other."
-    ],
-    [
-     "maren",
-     "The wall used to hum. At night. You remember. Like someone singing in another room. That's them. Two thousand of them, all humming."
-    ],
-    [
-     "maren",
-     "It's stopped. About a month after the Charter. It doesn't hum any more."
-    ],
-    {
-     "L": "me",
-     "R": "a8_aran"
-    },
-    [
-     "nar",
-     "Then the Collegium. Quill doesn't want to say it, so Bran does. The Assessors opened your old school up again. They call it the Charter Academy now. Every young person in the Saltgate gets measured on a brass plate, and the ones who can hold get a place. Free. Room, food, books, money home for the family. Kids queue round the hill for it."
-    ],
-    [
-     "bran",
-     "And the first lamp under it. The one you broke, under the kitchens. They built it back. Bigger. Brass and glass. It burns all night. Only students go down to it. They call it being \"called down\". It's an honour."
-    ],
-    [
-     "me",
-     "Do they come back up?"
-    ],
-    [
-     "bran",
-     "Mostly. Mostly they do. A bit grey round the fingers."
-    ],
-    [
-     "nar",
-     "Mrs Fenn takes her glasses off and puts them in her lap and looks at {N}."
-    ],
-    [
-     "a1_clerk",
-     "They kept Professor Ashe on. To teach. Your old tutor too, Kestrel, for the books. And Coyle, the drill man, on his bad leg. Everyone else went."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "There's a bang on the cellar door. Three bangs. Then a voice, very calm."
-    ],
-    [
-     "p2_pruner",
-     "Gathering of more than six. Open, please. This is the twelve o'clock round."
-    ],
-    [
-     "nar",
-     "Mom blows out the candle. In the dark, {N} hears her pick up the frying pan."
-    ],
-    [
-     "p2_tamsin",
-     "Don't. Remember the terms. They have to start it. You can't."
-    ],
-    [
-     "nar",
-     "The door opens anyway. They don't wait to be let in. Hooded Pruners come down the cellar steps with white lanterns, and the first one's hook is already out, already swinging, already looping for Bran's neck."
-    ],
-    [
-     "me",
-     "Okay. That counts as starting."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c171b1",
-      "name": "The Twelve O'Clock Round",
-      "area": "charter",
-      "tier": 86,
-      "mission": "protect",
-      "protect": "maren",
-      "waves": [
-       [
-        [
-         "pruner",
-         18
-        ],
-        [
-         "whitemarine",
-         4
-        ]
-       ],
-       [
-        [
-         "pruner",
-         16
-        ],
-        [
-         "keeper",
-         3
-        ]
-       ],
-       [
-        [
-         "pruner",
-         20
-        ],
-        [
-         "whitemarine",
-         6
-        ]
-       ]
-      ],
-      "tip": "The night round came down the cellar steps with hooks out. They started it. Keep the Giving Table and the people round it safe."
-     }
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "They fight up the steps and out into the street, because Mom will not have blood on her table. It's quick. Pruners are good with hooks and bad at surprises, and nobody in the white ships ever told them about Bran."
-    ],
-    [
-     "nar",
-     "The last two run. One gets as far as the canal. Bran picks up a fish box and throws it, and the Pruner goes into the black water with the box on top of him and doesn't come up. The other tries to blow a whistle. {N} burns the whistle, and the hand with it, and the man goes down screaming on the chalked cobbles, and stops screaming, and stays down."
-    ],
-    [
-     "maren",
-     "Well. That'll be the whole Row knowing you're home by breakfast."
-    ],
-    [
-     "me",
-     "Sorry."
-    ],
-    [
-     "maren",
-     "Don't be. I've been waiting two years for somebody to hit one."
-    ],
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "Upstairs, in the kitchen, Mom lights one candle. Just for them. Dad sits down in his chair like his legs have been cut."
-    ],
-    [
-     "nar",
-     "By the door, on the hook where it's always been, is a green scarf. Pia's. Nobody's moved it. There's dust on the top fold."
-    ],
-    [
-     "nar",
-     "{N} looks at it. Mom sees him look. She doesn't say anything about it. She goes to the dresser instead and gets out an envelope. Good thick paper. A white seal with a circle and a line."
-    ],
-    [
-     "maren",
-     "This came. Three weeks after. Addressed to her. I couldn't open it. I couldn't throw it in the stove. I've been moving it from drawer to drawer for a year and a half."
-    ],
-    [
-     "nar",
-     "{N} opens it."
-    ],
-    [
-     "nar",
-     "The Charter Academy of the Saltgate is pleased to offer Miss Pia Vey a place for the coming term, as a Keeper candidate of the first rank. Room, board, books, and a family stipend. Please present yourself at the Collegium gate."
-    ],
-    [
-     "nar",
-     "Signed, in brown ink, in small careful letters: L. Ashe."
-    ],
-    [
-     "maren",
-     "She'd have gone. You know she would. She'd have walked up that hill with her chin out, and hated every minute, and been top of the class."
-    ],
-    [
-     "nar",
-     "In the drawer, under where it was, there's one more envelope. His. Four winters old. THE BURSARY SEAT IS WITHDRAWN, and under the printed name, in pencil, very small: I'm sorry. E.K."
-    ],
-    [
-     "maren",
-     "I kept yours too."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Put the letter back in the drawer.",
-       "note": "You gave Mom the letter back.",
-       "set": {
-        "p2_letter_mom": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} folds the letter up along its old lines and puts it back in the envelope and gives it to Mom. She puts it back in the drawer. Then, after a minute, she takes it out again and puts it on the dresser, on top, where she can see it."
-        ],
-        [
-         "maren",
-         "There. It's out now. I'm not moving it any more."
-        ]
-       ]
-      },
-      {
-       "t": "Keep the letter.",
-       "note": "You kept the letter.",
-       "set": {
-        "p2_letter_kept": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} folds it up and puts it in his coat, in the inside pocket, next to the other paper he carries. Mom watches him do it."
-        ],
-        [
-         "maren",
-         "Good. I couldn't hold it any more. You hold it for a bit."
-        ],
-        [
-         "nar",
-         "He doesn't tell her it already feels heavy. She knows. She held it for a year and a half."
-        ]
-       ]
-      }
-     ]
-    },
-    [
-     "log",
-     "Home. The Saltgate signed a Charter. White chalk on every lamp. Mom runs the Giving Table in the cellar. The wall has stopped humming."
-    ],
-    [
-     "log",
-     "My old school is the Charter Academy now. Kids get measured, and the ones who can hold get taken. Ashe, Kestrel and Coyle are still up there. Ashe signed Pia's place letter."
-    ],
-    {
-     "gain": {
-      "gold": 4840,
-      "xp": 16520
-     }
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "nar",
-     "At dawn, {N} walks to the top of Canal Street, where you can see the hill."
-    ],
-    [
-     "nar",
-     "There's a crowd at the bottom of the Collegium steps. Kids, mostly. Sixteen, seventeen. Some with their parents. A clerk in a white coat is pasting a fresh notice on the gate. Big black letters. Still wet."
-    ],
-    [
-     "nar",
-     "Tamsin comes up beside him. She reads it faster than he does. She always will."
-    ],
-    [
-     "p2_tamsin",
-     "Entrance Examination. Tomorrow. Open to every young person of the Saltgate, sixteen to nineteen, of any rank. Twelve places."
-    ],
-    [
-     "p2_tamsin",
-     "And look at the bottom. One place held."
-    ],
-    [
-     "nar",
-     "{N} looks up the four hundred and twelve steps. He climbed them every morning for a term. Then a letter came, and he stopped."
-    ],
-    [
-     "nar",
-     "She looks at him sideways."
-    ],
-    [
-     "p2_tamsin",
-     "How old are you, exactly?"
-    ]
-   ]
-  },
-  {
-   "id": "c172",
-   "act": 25,
-   "title": "Sitting Again",
-   "req": 100,
-   "blurb": "Two hours, nine questions, one brass plate, and a held place.",
-   "steps": [
-    {
-     "title": "Sitting Again"
-    },
-    {
-     "bg": "kagate"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "ka_kestrel"
-    },
-    [
-     "nar",
-     "Four hundred and twelve steps. {N} counted them every morning for a whole term, four winters ago, half asleep, with Pia's good pencil in his pocket. They're scrubbed white now. White silk banners hang down the front of the old school, each with a black circle and a line. Over the iron gate, someone has painted out KNOW YOUR MEASURE."
-    ],
-    [
-     "nar",
-     "There are two hundred kids on the steps. {N} is the oldest by a year and the tallest by a head and the only one with a burn scar on his neck. Everyone looks at him. A girl with a pink nose and a clipboard of her own whispers \"that's him\" to her mother, and her mother pulls her two steps away."
-    ],
-    [
-     "nar",
-     "At the gate, behind a table with a big book open on it, sits a woman in a grey coat with ink on two fingers. She looks up. Her pen stops."
-    ],
-    [
-     "ka_kestrel",
-     "Mr. Vey. You've grown."
-    ],
-    [
-     "me",
-     "Hi, Tutor Kestrel."
-    ],
-    [
-     "ka_kestrel",
-     "Registrar, now. They kept the ones who could count. I signed your letter, you know. The one that took the seat. They gave me a printed one."
-    ],
-    [
-     "me",
-     "You wrote sorry on it. In pencil."
-    ],
-    [
-     "ka_kestrel",
-     "I meant it. Then I put your file in my drawer and never sent it down to be burned. Withdrawn isn't struck off. A withdrawn boy may sit again. If he's under nineteen."
-    ],
-    [
-     "me",
-     "I checked."
-    ],
-    [
-     "nar",
-     "She writes very slowly, so he can see. Name: Vey. Then, in the next column: RETURNING. She spins the book round."
-    ],
-    [
-     "ka_kestrel",
-     "Under your own name, then. Everyone'll know."
-    ],
-    [
-     "me",
-     "Yeah. You walk into a hook, not away from it. Someone taught me that."
-    ],
-    {
-     "bg": "examhall"
-    },
-    {
-     "L": "me",
-     "R": "p2_keeper"
-    },
-    [
-     "nar",
-     "The exam hall is new. The Charter knocked three old rooms into one to make it, and it's long and cold and very white. A hundred desks in rows, each with a pencil and a paper face down. At the far end, up on a little stage, a brass plate on a stand. Not Quill's old felt-and-brass. This one's new. It's very shiny and it hums."
-    ],
-    [
-     "nar",
-     "There's an examiner on the stage. A tall woman in a white robe, with pale eyes like a Keeper's and a silver pencil behind her ear. Her name is on a card: Examiner Voss. She doesn't look at anyone. She looks at a clock."
-    ],
-    [
-     "p2_keeper",
-     "You may turn over your papers. Two hours. No talking. Anyone talking will be asked to leave and will not be asked back."
-    ],
-    [
-     "nar",
-     "{N} turns over his paper."
-    ],
-    [
-     "nar",
-     "Question one: Give the year the first Ledger was written."
-    ],
-    [
-     "nar",
-     "He doesn't know. He writes: \"A long time ago. Before my mom.\""
-    ],
-    [
-     "nar",
-     "Question two: Explain, in no more than fifty words, why the light of a shore must be measured."
-    ],
-    [
-     "nar",
-     "He writes: \"So you know how much there is.\" He looks at it. It's not a bad answer. He hates that it's not a bad answer."
-    ],
-    [
-     "nar",
-     "Question three is a sum. A long one. About light per head per week. {N} does it four times and gets four different answers. He writes down the third answer, because it's the one he likes best."
-    ],
-    [
-     "nar",
-     "Three desks over, a boy with sticky-up hair is eating his pencil. When he sees {N} looking, he stops, and grins, and does a tiny wave with the pencil. It's Wex. Wex who used to sell rumours on the Row for a penny. Wex who's sixteen now, and has a jaw."
-    ],
-    [
-     "nar",
-     "Wex mouths something. It looks like: \"Two for a penny?\""
-    ],
-    [
-     "nar",
-     "{N} nearly laughs out loud. Examiner Voss looks up. He turns it into a cough. It's a very bad cough. Wex goes red in the face from not laughing, and has to put his head on the desk."
-    ],
-    [
-     "nar",
-     "Then the last question. On its own, at the bottom, with a whole half page of space under it."
-    ],
-    [
-     "nar",
-     "Question nine: A Keeper holds still what would otherwise be lost. Describe, in your own words, what you would hold, and why."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Write the honest answer.",
-       "note": "You told the truth on the paper.",
-       "set": {
-        "p2_exam_honest": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} looks at the half page for a long time. Then he writes, slowly, in his worst handwriting."
-        ],
-        [
-         "nar",
-         "\"I can't hold. I'm a Door. Things go through me. I want to learn how to hold, so that the next time someone has to stand still and hold the sea, it doesn't have to be a sixteen-year-old girl on her own in the dark.\""
-        ],
-        [
-         "nar",
-         "He reads it back. Then he adds one more line, smaller."
-        ],
-        [
-         "nar",
-         "\"Her name was Pia. She'd have got every question right.\""
-        ],
-        [
-         "nar",
-         "He puts the pencil down. His hand doesn't shake. He's surprised by that."
-        ]
-       ]
-      },
-      {
-       "t": "Write the bold answer.",
-       "note": "You wrote what you really think of the Charter.",
-       "set": {
-        "p2_exam_bold": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} picks up the pencil and writes, big, across the whole half page."
-        ],
-        [
-         "nar",
-         "\"I'd hold the door open. So people can choose. Nobody should be held still for somebody else's sum. Not the sea. Not the dead in the wall. Not kids on a hill.\""
-        ],
-        [
-         "nar",
-         "He underlines \"kids\". Twice. Then he signs it, the way he signs things now: {N} Vey, Saltgate. Ask him."
-        ],
-        [
-         "nar",
-         "Across the room, Examiner Voss looks up from her clock, right at him, as if she could hear the pencil."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "L": "me",
-     "R": "p2_keeper"
-    },
-    [
-     "nar",
-     "Then the measuring. One at a time, up the steps, palm on the plate."
-    ],
-    [
-     "nar",
-     "The plate is quick. It hums, and then a little brass window slides open in the stand, and a card comes out with a word printed on it. Most kids get \"Light\". Some get \"Spark\". The girl with the pink nose gets \"Hold\" and bursts into tears, and nobody can tell if she's happy."
-    ],
-    [
-     "nar",
-     "Wex gets \"Fire\". He looks delighted. Then confused. Then he holds the card up to {N} at the back and mouths \"FIRE\" like he's won a pie."
-    ],
-    [
-     "nar",
-     "{N} goes up last. The hall goes very quiet. He puts his palm on the cold brass."
-    ],
-    [
-     "nar",
-     "It doesn't hum. It sings. One clear high note, and every pencil on every desk in the room rolls a little bit toward him. The brass window slides open. The card comes out. It just has one word on it."
-    ],
-    [
-     "nar",
-     "Door."
-    ],
-    [
-     "nar",
-     "Examiner Voss takes the card out of the slot before he can. She reads it. Then she lifts her eyes and really sees him for the first time, with her milk-pale eyes, the way a doctor looks at a rash."
-    ],
-    [
-     "p2_keeper",
-     "You are on the Ledger. You are marked \"do not allow\". Why are you in my hall?"
-    ],
-    [
-     "me",
-     "Your notice says any rank."
-    ],
-    [
-     "p2_keeper",
-     "It says any young person of the Saltgate. You are a breach."
-    ],
-    {
-     "L": "me",
-     "R": "a4_ashe"
-    },
-    [
-     "a4_ashe",
-     "He's both. That's the trouble with people, Examiner. They're always more than one thing."
-    ],
-    [
-     "nar",
-     "Professor Linnet Ashe is standing in the side door. Older. Thinner. Her hair is grey now, all of it. She has the same sharp eyes and the same ink on her fingers and a cup of tea in her hand that she's clearly forgotten about."
-    ],
-    [
-     "a4_ashe",
-     "I wrote that notice. \"Any rank.\" I meant it. And the Academy's own charter says a candidate who sits the paper sits the practical. Let's see the practical."
-    ],
-    [
-     "nar",
-     "Voss looks at Ashe for a long, cold second. Then she taps the brass plate twice with her silver pencil."
-    ],
-    [
-     "nar",
-     "The floor under the stage opens. Out of it, unfolding like a paper toy, come the exam constructs. Paper and brass and old ledger pages, all hinged together into shapes of men, with plate faces and pens for fingers. The kids at the front scream and run for the walls."
-    ],
-    [
-     "p2_keeper",
-     "Quietly, Mr Vey. This is an examination hall."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c172b1",
-      "name": "The Practical",
-      "area": "examhall",
-      "tier": 86,
-      "mission": "clear",
-      "style": "vault",
-      "rule": "quiet",
-      "noise": 25,
-      "guards": [
-       [
-        "ledgerling",
-        6
-       ]
-      ],
-      "waves": [
-       [
-        [
-         "ledgerling",
-         18
-        ],
-        [
-         "keeper",
-         2
-        ]
-       ],
-       [
-        [
-         "ledgerling",
-         20
-        ],
-        [
-         "keeper",
-         3
-        ]
-       ],
-       [
-        [
-         "ledgerling",
-         22
-        ],
-        [
-         "keeper",
-         4
-        ]
-       ]
-      ],
-      "tip": "The exam constructs are loose in the hall. Smash them all, but keep it quiet: loud skills bring more of them out of the floor."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The last construct comes apart in the air over the front row of desks. Its brass face hits the stage with a noise like a dropped dinner tray. Its ledger pages come down over the whole hall like snow, every one of them blank, and its pen-fingers stick in the floorboards, quivering, in a neat little row."
-    ],
-    [
-     "nar",
-     "The kids at the walls are staring. Not at the mess. At {N}. One of the younger ones starts to clap. Then stops, scared, and looks at Voss."
-    ],
-    [
-     "nar",
-     "Voss looks at the clock."
-    ],
-    [
-     "p2_keeper",
-     "Four minutes. The average is eleven. Twelve of you will be offered places. The rest of you, thank you for your time."
-    ],
-    [
-     "nar",
-     "She reads names off a list. Kids gasp and cry and hug their parents. Wex is the eighth name. He punches the air so hard he falls over a chair. The pink-nosed girl is the eleventh, and she doesn't cry this time, she just goes very white."
-    ],
-    [
-     "nar",
-     "Eleven names. Voss puts the list down."
-    ],
-    {
-     "L": "me",
-     "R": "a4_ashe"
-    },
-    [
-     "a4_ashe",
-     "And the twelfth place. The held place."
-    ],
-    [
-     "p2_keeper",
-     "The held place is held. For a candidate already on the Keeper list."
-    ],
-    [
-     "a4_ashe",
-     "That candidate is dead, Examiner. She died holding the sea up Canal Street so that a hundred people could walk out of it. I'd say she passed."
-    ],
-    [
-     "a4_ashe",
-     "I've been asked every week for a year and a half to cross her name out. I haven't. I'm going to give the place to her brother, and you can write to the Auditor about it."
-    ],
-    [
-     "nar",
-     "Ashe comes down the hall. She stops in front of {N}, and takes something out of her coat pocket. A small white badge, enamel on brass. A circle and a line, and a number underneath, and the number is not new. The edges are a bit dull. Someone's been keeping it in a pocket for a long time."
-    ],
-    [
-     "a4_ashe",
-     "Candidate one-one-seven. It was hers. Now it's yours. Don't lose it, I've only got the one."
-    ],
-    [
-     "me",
-     "Why?"
-    ],
-    [
-     "a4_ashe",
-     "Because I had her name on a list once, before any of this, and I never got to meet her. I thought I'd like to meet whoever turned up instead."
-    ],
-    {
-     "if": "p2_exam_honest",
-     "then": [
-      [
-       "a4_ashe",
-       "And I read your question nine. Quickly. I read everything quickly. \"I want to learn how to hold.\" Good. That's the only good answer anyone gave. You'll have it. Tomorrow. Eight sharp."
-      ]
-     ],
-     "else": [
-      [
-       "a4_ashe",
-       "I read your question nine, too. You underlined \"kids\". Twice. Voss read it as well. You've made a friend for life there. Tomorrow, eight sharp. Don't underline anything else for a week."
-      ]
-     ]
-    },
-    [
-     "log",
-     "Sat for the Collegium again, under my own name. Kestrel kept my file in a drawer. The written paper went badly. The plate said Door. The constructs went to pieces in four minutes."
-    ],
-    [
-     "log",
-     "Ashe gave me the held place. Candidate one-one-seven. It was Pia's badge."
-    ],
-    {
-     "gain": {
-      "gold": 4880,
-      "xp": 16640
-     }
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a4_tuck"
-    },
-    [
-     "nar",
-     "On the way out, Tuck stops him at the gate and hands him a ring with one key on it. Locker one-one-seven, he says. Then he looks left and right, and leans in, and talks out of the side of his mouth like a man in a play."
-    ],
-    [
-     "a4_tuck",
-     "I carry the trays downstairs. Still do. Twelve trays, same as before. Only it's not researchers any more."
-    ],
-    [
-     "a4_tuck",
-     "And it's not twelve trays now. It's thirty. And they don't eat much. They don't eat much at all."
-    ],
-    [
-     "nar",
-     "Behind them, in the white hall, Examiner Voss is writing on a fresh sheet of paper. {N} can read upside down. He learned it in the Registry, years ago, in a cupboard."
-    ],
-    [
-     "nar",
-     "Candidate 117. Door. Recommend: call down early."
-    ]
-   ]
-  },
-  {
-   "id": "c173",
-   "act": 25,
-   "title": "Second Term",
-   "req": 100,
-   "blurb": "Real bread, the same room full of steps, and a desk with a new number on it.",
-   "steps": [
-    {
-     "title": "Second Term"
-    },
-    {
-     "bg": "kaclass"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "wex"
-    },
-    [
-     "nar",
-     "It's the same room. Benches rising up in steps toward the back, like seats at a fight. Tall windows down one side, so clean you can see every boat in the harbour. Four winters ago Kestrel stood at the bottom of it and taught Measuring. Now the chalkboard says LEDGER, in white, with a line under it."
-    ],
-    [
-     "nar",
-     "{N}'s desk is at the very back, top row, next to the window. Thorne's row, once. Someone has scratched the number 117 into the corner of it with a pin. He doesn't know who. He runs his thumb over it, once."
-    ],
-    [
-     "nar",
-     "Wex drops into the desk next to his like a sack of potatoes."
-    ],
-    [
-     "wex",
-     "I've got a robe. Have you got a robe? It's got buttons. Real ones. Look. Bone."
-    ],
-    [
-     "me",
-     "Wex. Why are you here?"
-    ],
-    [
-     "wex",
-     "Free dinner. Free bed. Money home for my gran. And my mum cried when I got in. My mum's never cried. Not even when I set fire to the shed."
-    ],
-    [
-     "wex",
-     "Also, rumours. You would not believe the rumours in a place like this. I'm going to be rich by Easter."
-    ],
-    [
-     "nar",
-     "The pink-nosed girl sits on {N}'s other side. Her name is Nell Ammery. She's sixteen and she got \"Hold\" on her card, and she sits very still, with her hands flat on the desk, like she's practising already. She doesn't talk. She just keeps looking at the door at the bottom of the room. The one marked DOWNSTAIRS."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "The first lesson is Ledger History."
-    ],
-    [
-     "nar",
-     "The teacher is an Assessor clerk called Master Corby. Grey robe, soft voice, chalk on his sleeves. He's very good. That's the worst part. He makes it all sound so sensible."
-    ],
-    [
-     "nar",
-     "He draws the world on the board. All the shores, in a ring. Then a dot in the middle: the Root. Then a line from every shore to the dot."
-    ],
-    [
-     "nar",
-     "\"Light flows out of the Root,\" he says. \"Light flows back in, when people give. When they stop giving, the Root grows hungry. When it's hungry, it grows. When it grows, the sea comes up. So: we measure. So nobody can stop giving by accident. It's very simple. It's kind, really.\""
-    ],
-    [
-     "nar",
-     "Then he draws a little circle at the edge, and rubs it out with his thumb."
-    ],
-    [
-     "nar",
-     "\"Saltmere,\" he says. \"Saltmere stopped giving. Saltmere chose to drown.\""
-    ],
-    [
-     "nar",
-     "Nobody in the room moves. Nell's hands are white on the desk. Wex has stopped fidgeting."
-    ],
-    [
-     "nar",
-     "{N} knows what happened at Saltmere. He's sailed over its roofs at low tide. He's seen its lights stand up out of the Saltgate and hold. He's met a woman who's been dead for two hundred years and still folds her arms like his mother."
-    ],
-    [
-     "nar",
-     "The other kids are writing it down. Saltmere chose. A boy in the front row underlines it twice."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Stand up and say what really happened.",
-       "note": "You stood up in class.",
-       "set": {
-        "p2_class_stood": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} stands up. The chair scrapes. Thirty heads turn."
-        ],
-        [
-         "me",
-         "Saltmere didn't choose. Saltmere got written off. Somebody did a sum, and Saltmere came out too small, and they closed the book on it. I've met the people it drowned. They didn't choose anything. They were in bed."
-        ],
-        [
-         "nar",
-         "Master Corby looks up at him with his soft clerk's face. He doesn't get angry. He just nods slowly, and writes something in a little book."
-        ],
-        [
-         "nar",
-         "\"Thank you, Candidate one-one-seven. Sit down, please.\""
-        ],
-        [
-         "nar",
-         "He sits down. Nell is staring at him like he's set fire to the room. Wex is staring at him like he wants to sell tickets."
-        ],
-        [
-         "wex",
-         "That was amazing. You're going to die. That was amazing."
-        ]
-       ]
-      },
-      {
-       "t": "Stay quiet. Keep your head down for now.",
-       "note": "You stayed quiet in class.",
-       "set": {
-        "p2_class_quiet": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} doesn't stand. It's the hardest thing he's done all year. He sits with his hands under the desk, gripping the seat, and he lets Master Corby rub Saltmere out with his thumb, and he says nothing."
-        ],
-        [
-         "nar",
-         "He didn't come here to win an argument. He came here to get downstairs."
-        ],
-        [
-         "nar",
-         "Next to him, Nell's hands are shaking. Under the desk, without looking, {N} puts out one finger and taps hers. Once. She looks at him. He doesn't look back. But her hands stop shaking."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "bg": "kaboard"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "wex"
-    },
-    [
-     "nar",
-     "Lunch is in the great hall, under the rank board. Benches. Soup. Real bread, still warm, and butter in a dish you can take as much as you want of, which nobody on the Row has seen for two years. Half the class eats like they're about to be caught."
-    ],
-    {
-     "R": "ka_haddow"
-    },
-    [
-     "nar",
-     "Halfway through the soup, a skinny boy with red hair going in four directions comes down the hall at a run and skids to a stop at the end of the bench. Davy Haddow. Taller. Same hair. Same mouth, already open."
-    ],
-    [
-     "ka_haddow",
-     "You're BACK. They said you went to sea. They said the BOTTOM of the sea. Is that true? Don't answer. Yes. You smell like it."
-    ],
-    [
-     "me",
-     "Hi, Davy."
-    ],
-    [
-     "ka_haddow",
-     "They read my Glass as a Hold. Nobody's called me down yet. I'm being extremely boring on purpose. You should try it. You won't. You never do."
-    ],
-    [
-     "nar",
-     "He sits down without asking, the same as the first day, because nobody else will and that's just math. {N} looks at his fingers. Pink. Not grey. He's ashamed of checking. He checks anyway."
-    ],
-    {
-     "R": "wex"
-    },
-    [
-     "nar",
-     "Wex tells a story about the time he sold Mrs Tull's window back to Mrs Tull. He does all the voices. He does Mrs Tull. He does the window. Somehow, he does the window. And {N} laughs. Properly, with his head back, so loud the whole long hall turns round."
-    ],
-    [
-     "nar",
-     "He can't remember the last time he laughed like that. Since before Pia. He stops, surprised at himself. Wex looks very pleased."
-    ],
-    [
-     "wex",
-     "Still got it. Two for a penny."
-    ],
-    {
-     "bg": "kayard"
-    },
-    [
-     "nar",
-     "In the afternoon there's the Ladder, out on the drill yard. Every candidate fights the drill constructs in turn, one round each, and your name goes up the chalk board by the yard gate by how long you last. Voss runs it with a stopwatch and a face like a frozen pond."
-    ],
-    {
-     "R": "ka_coyle"
-    },
-    [
-     "nar",
-     "Master Coyle stands at the yard gate, leaning on a cane. The leg never set right."
-    ],
-    [
-     "ka_coyle",
-     "Vey. I said I'd watch very carefully next time. When I could."
-    ],
-    [
-     "me",
-     "Can you?"
-    ],
-    [
-     "ka_coyle",
-     "I can."
-    ],
-    [
-     "nar",
-     "The others go first. Wex lasts two minutes and sets one construct's pen-hand on fire, and himself, a bit. Nell lasts forty seconds and doesn't hit anything; she just stands very still, and somehow nothing hits her either, and Voss writes something down."
-    ],
-    [
-     "nar",
-     "Then Voss calls one-one-seven. Then she opens all the cages at once."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c173b1",
-      "name": "The Ladder",
-      "area": "kayard",
-      "tier": 87,
-      "mission": "survive",
-      "time": 60,
-      "waves": [
-       [
-        [
-         "ledgerling",
-         22
-        ]
-       ],
-       [
-        [
-         "ledgerling",
-         18
-        ],
-        [
-         "keeper",
-         3
-        ]
-       ],
-       [
-        [
-         "ledgerling",
-         24
-        ],
-        [
-         "keeper",
-         4
-        ]
-       ]
-      ],
-      "tip": "Voss opened every cage at once. Last as long as you can in the yard and break every drill construct that comes for you."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The last drill construct runs at him on its pen-feet and he puts it through the yard wall. It goes to pieces against the old stone, brass face first, and the pieces don't get up. When the dust settles, the board has his name at the top, so far above the second name that Wex has to stand on a bench to see it."
-    ],
-    {
-     "R": "ka_thorne"
-    },
-    [
-     "nar",
-     "Ansel Thorne is at the yard rail with a white monitor's band on his arm. Still first on his year's board. He looks at the chalk for a long time."
-    ],
-    [
-     "ka_thorne",
-     "You stopped missing, Vey."
-    ],
-    [
-     "me",
-     "You noticed."
-    ],
-    [
-     "ka_thorne",
-     "I always notice. I told you I would."
-    ],
-    [
-     "nar",
-     "Voss writes a time on her paper. She doesn't put it on the board. She folds the paper and puts it in her robe."
-    ],
-    {
-     "bg": "kaclass"
-    },
-    {
-     "L": "me",
-     "R": "a4_ashe"
-    },
-    [
-     "nar",
-     "In the evening, Ashe sends for him."
-    ],
-    [
-     "nar",
-     "Her room is up at the very top of the old tower, under the roof. It's tiny. Books on every surface. Books on the bed. A kettle on a little burner, and a cup of tea, cold, with a skin on it."
-    ],
-    [
-     "nar",
-     "She doesn't sit down. She hands him a candle."
-    ],
-    [
-     "a4_ashe",
-     "Your sister could hold. You can't. The Assessors think that's because you're broken. You're not. You're the other thing. A Door. Things want to go through you. That's not wrong. It's just one half."
-    ],
-    [
-     "a4_ashe",
-     "So. Hold that flame still. Not with your hand. With your feet. Doors swing, walls stand. Feet first."
-    ],
-    [
-     "nar",
-     "{N} tries. The flame shivers. Bends. Goes out."
-    ],
-    [
-     "me",
-     "My dad taught me this. On the ice. Four seconds."
-    ],
-    [
-     "a4_ashe",
-     "Your dad was holding it for you. Again."
-    ],
-    [
-     "nar",
-     "He gets out the notebook. Maud's. The Keeper's notebook, with its soft grey cover, that he's carried every day since Hush. He's read it fifty times and never understood a line. \"Hold low. Breathe out, not in. Count, so you know you're still here.\""
-    ],
-    [
-     "a4_ashe",
-     "Where did you get that?"
-    ],
-    [
-     "me",
-     "From someone who held a wave."
-    ],
-    [
-     "nar",
-     "Ashe reads three pages without blinking. Then she puts it back in his hands very carefully, like it might burn."
-    ],
-    [
-     "a4_ashe",
-     "Then you've had a better teacher than me already. Read it with your feet. Again."
-    ],
-    [
-     "nar",
-     "He tries again. Low. Out. Count. One. Two. The flame stands up straight, like it's listening. Three. It goes out."
-    ],
-    [
-     "a4_ashe",
-     "Three. Better than your sister's first time, I'd bet. Come back tomorrow."
-    ],
-    {
-     "L": "me",
-     "R": "wex"
-    },
-    [
-     "nar",
-     "That night, the dormitory is long and dark, and thirty kids breathe in it. {N} lies on his back with the badge in his fist."
-    ],
-    [
-     "nar",
-     "Before bed, he took out his pencil-knife, and lifted the lid of his desk, and on the underside, where nobody would ever see it, he wrote her name. Small. In capitals. PIA VEY. Then: Present. Then he closed the lid."
-    ],
-    [
-     "log",
-     "First day back on the hill. Davy's a Hold now. Coyle's on a cane, watching. Master Corby teaches that Saltmere chose to drown. Lunch was real bread. I laughed in the hall, out loud. Wex can do a window."
-    ],
-    [
-     "log",
-     "Topped the Ladder. Ashe is teaching me to hold, with Maud's notebook. Three seconds."
-    ],
-    {
-     "gain": {
-      "gold": 4920,
-      "xp": 16760
-     }
-    },
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "Someone shakes him awake. It's Nell. It's still dark. She has her robe on over her nightdress and her face is grey in the moonlight from the window."
-    ],
-    [
-     "nar",
-     "{N} looks past her, down the long room. Wex's bed is empty. The covers are thrown back. His bone-button robe is still hanging on the end of it."
-    ],
-    [
-     "nar",
-     "Nell holds out a slip of white paper. It was on Wex's pillow, folded once, the way a clerk folds things. Four words, typed, very neat."
-    ],
-    [
-     "nar",
-     "Candidate 108. Called down."
-    ],
-    [
-     "me",
-     "When?"
-    ],
-    [
-     "nar",
-     "Nell shakes her head. She didn't hear anything. Nobody did. Thirty kids in one long room, and nobody heard a boy get out of bed and walk away without his robe."
-    ],
-    [
-     "nar",
-     "{N} goes to the end of the dormitory. The door at the far end has no handle on the inside. He never noticed that before. He puts his hand flat on the wood. It's cold. Not winter cold. Cellar cold. The cold of a wall that's been drinking."
-    ]
-   ]
-  },
-  {
-   "id": "c174",
-   "act": 25,
-   "title": "Grell",
-   "req": 100,
-   "blurb": "A spiral stair, a brass plate, and a column full of empty boxes.",
-   "steps": [
-    {
-     "title": "Grell"
-    },
-    {
-     "bg": "kaboard"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a4_ashe"
-    },
-    [
-     "nar",
-     "By breakfast, three more beds are empty. Two from the girls' dormitory. One from the boys', a quiet lad called Ossie Brine who got \"Hold\" on his card and cried about it in the washroom."
-    ],
-    [
-     "nar",
-     "Nobody says anything at breakfast. The soup comes. The warm bread comes. The butter is in its dish. Everyone eats, and everyone looks at the empty places, and nobody says a word, because that's what you do here. {N} can feel it in the room, like a tide. Don't look. Don't ask. Eat your bread."
-    ],
-    [
-     "nar",
-     "He finds Ashe on the stairs of the old tower, with a pile of marking under one arm."
-    ],
-    [
-     "me",
-     "Where's Wex?"
-    ],
-    [
-     "a4_ashe",
-     "Downstairs. You know that."
-    ],
-    [
-     "me",
-     "Where is downstairs?"
-    ],
-    [
-     "a4_ashe",
-     "Under the hall. Where the old lamp was. They rebuilt it. I've never been down. Staff don't go down. Only Keepers and the ones who are called."
-    ],
-    [
-     "me",
-     "And they come back?"
-    ],
-    [
-     "a4_ashe",
-     "They come back in a week. Tired. Quiet. Grey at the fingertips, like they've been handling ash. They say they slept. They say it was warm. Then they go home with a purse of silver for their mothers, and they're very proud."
-    ],
-    [
-     "a4_ashe",
-     "That's what I tell myself, {N}. Every term. I've been telling myself it for two years. It gets harder to say."
-    ],
-    [
-     "me",
-     "How many have come back?"
-    ],
-    [
-     "nar",
-     "She opens her mouth. She closes it. She looks at the marking under her arm like the answer might be on top of the pile."
-    ],
-    [
-     "a4_ashe",
-     "Ask the bursar. He keeps the money. Money always knows where people went."
-    ],
-    {
-     "L": "me",
-     "R": "a6_grell"
-    },
-    [
-     "nar",
-     "The bursar's office is in the east wing, up a little spiral stair, behind a door with a brass plate. The plate says BURSAR in tall thin letters. Under it, smaller, someone has screwed on a second plate, newer, brighter. A. GRELL."
-    ],
-    [
-     "nar",
-     "{N} doesn't knock. Then he remembers. No force. Not one broken door. He stands there with his fist up, feeling stupid, and then he knocks, three times, polite as a lodger."
-    ],
-    [
-     "a6_grell",
-     "It's open."
-    ],
-    [
-     "nar",
-     "Grell is at his desk, in a soft grey robe now instead of a councillor's coat. The office is lovely. A fire. A window over the harbour. A white ledger open in front of him, and three more stacked by his elbow, and a pen in a little brass stand shaped like a hand."
-    ],
-    [
-     "nar",
-     "He looks older than at the Hall. He looks like a man who's been very sure for a long time and is starting to get tired of it."
-    ],
-    [
-     "a6_grell",
-     "Candidate one-one-seven. I wondered how long. I signed your place, you know. Ashe wanted it held. Voss wanted it given away. I'm the one who said yes."
-    ],
-    [
-     "me",
-     "Why?"
-    ],
-    [
-     "a6_grell",
-     "Because I wanted you to see it. The hall. The bread. The warm beds. Children from the Row learning to read the Ledger instead of being afraid of it. This is what I gave the book for, {N}. Look at it. It's good."
-    ],
-    [
-     "me",
-     "Where's Wex?"
-    ],
-    [
-     "a6_grell",
-     "Candidate one-oh-eight was called down last night. Standard service. Seven days. His family receives four silver on his return."
-    ],
-    [
-     "nar",
-     "He says it without looking. He knows it by heart. Then {N} asks the question that Ashe couldn't answer."
-    ],
-    [
-     "me",
-     "How many came back?"
-    ],
-    [
-     "nar",
-     "Grell turns the white ledger round, so {N} can read it. He's proud of his columns. They're beautiful. Name. Card. Date called. Date returned. Purse paid."
-    ],
-    [
-     "nar",
-     "And the last column is mostly empty."
-    ],
-    [
-     "nar",
-     "{N} counts. He's not Teo, but he can count. Forty-one names since the Academy opened. Nine with a date in the returned column."
-    ],
-    [
-     "a6_grell",
-     "That's... the rest are in service. Extended service. It's in the Charter. Paragraph twelve. Families are paid monthly."
-    ],
-    {
-     "if": "a6_ask",
-     "then": [
-      [
-       "me",
-       "You told me you kept my rule. Ask, don't take. Did anyone ask them? Did anyone ask Wex?"
-      ],
-      [
-       "nar",
-       "Grell opens his mouth to say yes. Then he looks at the column of empty boxes, and he doesn't say it."
-      ]
-     ],
-     "else": [
-      {
-       "if": "a6_time",
-       "then": [
-        [
-         "me",
-         "You said you couldn't run a city on hope. What's this, then? Thirty-two empty boxes. Is that a sum, or is that hope?"
-        ],
-        [
-         "nar",
-         "Grell's pen-hand, on the desk, curls up slowly into a fist."
-        ]
-       ],
-       "else": [
-        {
-         "if": "a6_threat",
-         "then": [
-          [
-           "me",
-           "I said I'd break any lamp you built. I meant it. You built a new one anyway, and you put children in it."
-          ],
-          [
-           "nar",
-           "Grell goes white. Not angry white. Sick white."
-          ]
-         ],
-         "else": [
-          [
-           "me",
-           "You smashed your own lamp once, in front of everyone. I remember. Would you smash this one?"
-          ],
-          [
-           "nar",
-           "Grell doesn't answer. He's reading his own columns, very slowly, like they're in a language he used to know."
-          ]
-         ]
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "music": "sad"
-    },
-    [
-     "nar",
-     "{N} goes to the wall behind the desk. There's an old pipe there, painted over, running down from the ceiling into the floor. Every old building in the Saltgate has them. They carried the light, back when there were lamps."
-    ],
-    [
-     "nar",
-     "He puts his ear to it. He holds his breath, like Ashe taught him. Low. Out. Count."
-    ],
-    [
-     "nar",
-     "And he hears it. Very faint, a long way down, through the iron. Voices. Hundreds. Not talking. Counting. Slowly. One. Two. Three. The way you count when you're keeping yourself awake."
-    ],
-    [
-     "nar",
-     "And under them, closer, a boy's voice, not counting. Saying the same thing, over and over, like a lesson he's trying to learn."
-    ],
-    [
-     "nar",
-     "\"Two for a penny. Two for a penny. Two for a penny.\""
-    ],
-    [
-     "nar",
-     "{N} steps back from the pipe. His hands are shaking."
-    ],
-    [
-     "me",
-     "Put your ear on it."
-    ],
-    [
-     "nar",
-     "Grell gets up. He's slow. He puts his ear to the pipe, and his face changes, a piece at a time, like a house falling down."
-    ],
-    [
-     "me",
-     "That's the Saltmere dead. The ones who went into the wall to hold it. Two thousand and eleven. You said nobody counted them properly. Somebody's counting them now. They're counting themselves, so they don't forget they're people. And your Keepers are drinking them to keep the wall up. Them and the kids."
-    ],
-    [
-     "a6_grell",
-     "No. No, the lamp runs on giving. On the Ledger. The Assessors told me, the giving goes down and..."
-    ],
-    [
-     "me",
-     "Nobody gives to a Ledger, Abel. People only give when you ask. So they needed something that doesn't say no."
-    ],
-    [
-     "nar",
-     "Grell slides down the wall. He sits on his lovely carpet in his soft grey robe with his back to the pipe, and he puts both hands over his face."
-    ],
-    [
-     "nar",
-     "When he takes them away, he isn't sure any more. He just looks old."
-    ],
-    [
-     "a6_grell",
-     "I did the sums. I did every sum. I never asked where the number came from."
-    ],
-    [
-     "a6_grell",
-     "Tell me what to do. I'm done telling."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "Before {N} can answer, the office door opens. It doesn't swing. It's lifted off its hinges from outside."
-    ],
-    [
-     "nar",
-     "There are Pruners on the spiral stair, and more behind them, and their white lanterns fill the stairwell like milk. The first one looks past {N} at Grell on the floor, and pulls out a hook, and doesn't say anything at all."
-    ],
-    [
-     "nar",
-     "They heard him. Of course they heard him. Pipes carry both ways."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c174b1",
-      "name": "The Bursar's Stair",
-      "area": "kagate",
-      "tier": 87,
-      "mission": "protect",
-      "protect": "a6_grell",
-      "ally": "a6_grell",
-      "waves": [
-       [
-        [
-         "pruner",
-         14
-        ]
-       ],
-       [
-        [
-         "pruner",
-         10
-        ],
-        [
-         "ledgerling",
-         10
-        ]
-       ],
-       [
-        [
-         "pruner",
-         16
-        ],
-        [
-         "keeper",
-         3
-        ]
-       ]
-      ],
-      "tip": "The Pruners came for the bursar. They attacked first, so you can answer. Keep Grell alive on the stair."
-     }
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a6_grell"
-    },
-    [
-     "nar",
-     "The last Pruner tries to run back up the spiral stair, and {N} catches it by the hood and throws it at the window. The glass goes. The Pruner goes with it, out over the harbour, a long way down onto the rocks. Its white lantern falls after it and goes out on the stones."
-    ],
-    [
-     "nar",
-     "The stairwell is full of hooks and smashed lanterns. Grell is still on his carpet. He has a cut on his cheek. He hasn't wiped it."
-    ],
-    [
-     "a6_grell",
-     "They attacked first. You didn't start it. I'll swear to it. I'll write it down."
-    ],
-    [
-     "me",
-     "Write down the forty-one. All the names. Who came back, and who didn't."
-    ],
-    [
-     "nar",
-     "Grell is already doing it. On a clean page, in his neat hand, as fast as he can write."
-    ],
-    [
-     "me",
-     "Who runs downstairs? Not Voss. Voss just reads the cards."
-    ],
-    [
-     "a6_grell",
-     "The Keepers. Six of them. They came on the white ship with the books. They don't eat in the hall. They don't sleep in the beds. I sign for their coal every month and I've never seen them burn any."
-    ],
-    [
-     "a6_grell",
-     "There's a door under the great hall. One key. It's not mine. I asked for it once, in my first week, for the inventory. They wrote me a very kind letter saying no."
-    ],
-    [
-     "me",
-     "Then we don't need the key."
-    ],
-    [
-     "nar",
-     "Grell looks up from his page. For the first time since the Hall, he almost smiles. It's a bad smile, a frightened one, but it's real."
-    ],
-    [
-     "a6_grell",
-     "You're going to wait to be asked."
-    ],
-    [
-     "log",
-     "Three more beds empty by breakfast. Wex has been called down. Forty-one called since the Academy opened. Nine came back."
-    ],
-    [
-     "log",
-     "Grell heard them through the pipe. He didn't know. He wants to help."
-    ],
-    {
-     "gain": {
-      "gold": 4960,
-      "xp": 16880
-     }
-    },
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "That evening, at supper, Voss comes into the long hall. She doesn't sit. She walks between the benches with a slip of white paper in her hand, and every child in the hall goes very still, and looks at their soup, and prays it isn't them."
-    ],
-    [
-     "nar",
-     "She stops behind {N}. She puts the paper down next to his bread."
-    ],
-    [
-     "nar",
-     "Candidate 117. Called down. Tonight."
-    ],
-    [
-     "nar",
-     "Across the hall, by the door, Grell is watching. Very slightly, so that only {N} can see it, he nods."
-    ],
-    [
-     "nar",
-     "Called down means invited. Invited means let in."
-    ]
-   ]
-  },
-  {
-   "id": "c175",
-   "act": 25,
-   "title": "The Dead Speak",
-   "req": 100,
-   "blurb": "Four hundred stairs down, and a column that needs filling in.",
-   "steps": [
-    {
-     "title": "The Dead Speak"
-    },
-    {
-     "bg": "kaboard"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "p2_keeper"
-    },
-    [
-     "nar",
-     "They come for him at midnight. Not Voss. A Keeper."
-    ],
-    [
-     "nar",
-     "{N} has never seen one this close in a corridor before. It's a woman, maybe. Tall, in white, with a white hood, and her eyes are the colour of milk in a saucer. She doesn't walk like a person. She walks like someone being carried very smoothly by something underneath her robe."
-    ],
-    [
-     "p2_keeper",
-     "Candidate one-one-seven. You are called. Please come."
-    ],
-    [
-     "nar",
-     "Please. She says please. {N} gets out of bed in his socks and follows her, and thirty kids lie in the dark with their eyes open and don't move."
-    ],
-    [
-     "nar",
-     "Down the main stair. Across the great hall, where the benches are stacked and the bread smell is still in the walls. To a door under the stage that he's walked past fifty times and thought was a cupboard."
-    ],
-    [
-     "nar",
-     "Grell is waiting by it. He's in his robe, holding a bursar's lantern and a clipboard, like a man doing a stock count at midnight."
-    ],
-    [
-     "p2_keeper",
-     "Bursar. You are not called."
-    ],
-    [
-     "a6_grell",
-     "Inventory. Coal and candles. I sign for it every month. I've decided I'd like to see it."
-    ],
-    [
-     "nar",
-     "The Keeper looks at him a long time with her milk eyes. Then she opens the door, and stands aside for both of them, and they go down."
-    ],
-    {
-     "bg": "lampzero"
-    },
-    {
-     "music": "deep"
-    },
-    [
-     "nar",
-     "The stairs go down further than the hill is tall. {N} counts them out of habit, the way Teo would. He loses count at four hundred. It gets warm. Then hot. Then the air is thick and sweet, like a bakery, like the inside of a loaf."
-    ],
-    [
-     "nar",
-     "The last time {N} was under the Collegium, he broke a lamp the size of a house, and the whole city went dark."
-    ],
-    [
-     "nar",
-     "They've built it again. Bigger."
-    ],
-    [
-     "nar",
-     "It isn't a lamp now. It's an engine. Brass and glass and pipe, filling a cave as big as a church. Pipes come into it from every wall, hundreds of them, out of the rock, old iron and new brass, and every pipe is glowing, pale gold, pulsing slowly like a vein."
-    ],
-    [
-     "nar",
-     "He knows that gold. He watched it stand up out of the Saltgate wall, two years ago, and hold back the sea. The Saltmere dead."
-    ],
-    [
-     "nar",
-     "And around the bottom of the engine, in a ring, there are trays. Long glass trays, like bread trays, on iron legs. Thirty of them. Children in them, asleep, in their nightclothes, with brass cuffs on their wrists and thin pipes running from the cuffs up into the dark."
-    ],
-    [
-     "nar",
-     "Their fingertips are grey. Their lips are moving."
-    ],
-    [
-     "nar",
-     "Wex is in the fourth one. His bone-button robe is gone. He's thin already, after one night. He's saying it. Two for a penny. Two for a penny."
-    ],
-    [
-     "nar",
-     "Up above the trays, set into the engine like faces in a clock, there are six glass windows. And in every window, a Keeper. Pale. Eyes open. Wired in at the neck and wrists. Breathing slowly all together."
-    ],
-    [
-     "nar",
-     "The Keeper who brought them walks up the iron steps and climbs into a seventh window, an empty one, and the brass closes around her like a hand."
-    ],
-    {
-     "L": "me",
-     "R": "a6_grell"
-    },
-    [
-     "nar",
-     "Voss is at a desk at the foot of the engine, with her stopwatch."
-    ],
-    [
-     "nar",
-     "She doesn't look surprised. She looks pleased. Like a teacher whose worst pupil has finally turned up for detention."
-    ],
-    [
-     "p2_keeper",
-     "Lie down, one-one-seven. You're a Door. Things go through you. We've never had a Door before. One of you would hold the Saltgate wall for a hundred years. No more children. Think of that. Think how kind."
-    ],
-    [
-     "nar",
-     "Grell's lantern is shaking. He's looking at the trays."
-    ],
-    [
-     "a6_grell",
-     "I signed for those. Thirty trays. Glass, iron legs. I thought they were for bread."
-    ],
-    [
-     "nar",
-     "{N} doesn't lie down. He doesn't run at the engine either. He stands where he is, feet apart, the way Ashe told him. Low. Breathe out. Count."
-    ],
-    [
-     "me",
-     "No."
-    ],
-    [
-     "nar",
-     "That's all. One word. A polite one. He was called down. He came. He's not breaking anything."
-    ],
-    [
-     "nar",
-     "The engine doesn't like the word. The pipes over his head creak and swing down at him like arms, brass cuffs open, reaching for his wrists. The faces in the windows all turn at once."
-    ],
-    [
-     "nar",
-     "It came at him first."
-    ],
-    {
-     "music": "boss"
-    },
-    {
-     "battle": {
-      "id": "c175b1",
-      "name": "The First Lamp",
-      "area": "lampzero",
-      "tier": 88,
-      "mission": "boss",
-      "boss": "a25_keepers",
-      "ally": "a6_grell",
-      "waves": [
-       [
-        [
-         "keeper",
-         4
-        ],
-        [
-         "ledgerling",
-         10
-        ]
-       ],
-       [
-        [
-         "keeper",
-         5
-        ],
-        [
-         "ledgerling",
-         14
-        ]
-       ],
-       [
-        [
-         "keeper",
-         6
-        ]
-       ]
-      ],
-      "tip": "The Keeper engine reached for you first. Smash it apart. Don't stand still under the cuff-arms."
-     }
-    },
-    {
-     "music": "boss"
-    },
-    [
-     "nar",
-     "The engine is coming apart. Glass windows cracking, one by one. Keepers sliding out of them onto the iron steps, gasping, pale, alive, tugging wires out of their own necks."
-    ],
-    [
-     "nar",
-     "Voss doesn't run. She grabs a cuff-pipe with both hands and shouts at it to hold, hold, keep drinking, and the broken engine does the only thing it still knows how to do. It drinks her. The cuff snaps shut on her wrists. She goes grey to the elbows in a breath, then to the shoulders, then all of her, and the pipe drags what's left up into the machine with a sound like a wet sack going through a mangle. The stopwatch drops on the desk. It keeps ticking."
-    ],
-    [
-     "nar",
-     "But the main pipe isn't broken."
-    ],
-    [
-     "nar",
-     "It's huge, as thick as a tree, coming out of the far wall where the old Saltgate stone is. Gold light still pours down it into the wreck. The dead are still being drunk. The engine is dying and it's drinking harder, like a man drowning."
-    ],
-    [
-     "nar",
-     "{N} goes for it. Grell gets there first."
-    ],
-    {
-     "music": "sad"
-    },
-    [
-     "nar",
-     "He drops his clipboard. He puts both bare hands on the great hot pipe where it joins the engine, and he pulls."
-    ],
-    [
-     "nar",
-     "It isn't something a man can do. He does it anyway. His feet slide on the iron. The skin on his palms goes white, then black. The gold light runs up into his arms, the wrong way, filling him up. He screams, once, and he doesn't let go. The joint gives with a crack like a ship's mast, and the pipe swings free of the engine, and all that light that was pouring in just stops."
-    ],
-    [
-     "nar",
-     "Grell goes down on the iron with his hands still shaped round the pipe."
-    ],
-    [
-     "nar",
-     "{N} gets to him. Grell's arms are grey to the shoulder, hard as pottery. His eyes are open. He's trying to say something. {N} puts his ear down."
-    ],
-    [
-     "a6_grell",
-     "Put me in the column. Returned. In my own hand. Don't let anyone else write it."
-    ],
-    [
-     "nar",
-     "Then he stops. He doesn't say anything else. He was a councillor and then a bursar, and he did every sum, and the last one was right."
-    ],
-    [
-     "nar",
-     "The engine settles into its own glass with a long sigh, and goes dark."
-    ],
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "wex"
-    },
-    [
-     "nar",
-     "One by one, the children wake up in their trays."
-    ],
-    [
-     "nar",
-     "Wex sits up first. He looks at his grey fingers. He looks at {N}. He looks at the wreck of the engine, and at the dead bursar, and at the steam coming off the broken pipe."
-    ],
-    [
-     "wex",
-     "Did I miss lunch?"
-    ],
-    [
-     "nar",
-     "{N} laughs. It comes out wrong, like a cough, and then it's crying, and Wex doesn't say anything, just leans over the edge of the tray and puts his head against {N}'s shoulder."
-    ],
-    [
-     "nar",
-     "The Keepers are sitting on the iron steps, all seven, in their white robes. Without the engine, they look like what they are. Tired people. One is a boy, younger than Ren. One is an old woman holding her own wrists, rubbing them, like she's been tied up a long time."
-    ],
-    {
-     "L": "me",
-     "R": "p2_hester"
-    },
-    [
-     "nar",
-     "Then the pipes speak."
-    ],
-    [
-     "nar",
-     "Not counting any more. One voice, coming down the broken main pipe from the wall, loud and dry and cross, like a woman calling over a garden fence."
-    ],
-    [
-     "p2_hester",
-     "Vey. Is that you making all that noise down there?"
-    ],
-    [
-     "me",
-     "Hester."
-    ],
-    [
-     "p2_hester",
-     "Something let go of us. All at once. Two thousand of us felt it. We stopped counting. First time in two years. Was that you?"
-    ],
-    [
-     "me",
-     "It was a man called Grell. He's dead."
-    ],
-    [
-     "p2_hester",
-     "Then we'll say his name. We're good at names. What else? You sound like you've got something else."
-    ],
-    [
-     "nar",
-     "{N} closes his eyes. He tells her. The Keeper-Mother in the white robes. Hush. The wave coming over the roofs. How Maud stood in front of it and held it with her bare hands while the people ran, and held it until there was nothing left of her to hold with."
-    ],
-    [
-     "nar",
-     "The pipe is quiet for a long time."
-    ],
-    [
-     "p2_hester",
-     "My little sister. Taken off the beach with a paper in her pocket. Two hundred years."
-    ],
-    [
-     "p2_hester",
-     "Then she held the wave. Good girl."
-    ],
-    [
-     "log",
-     "Called down. The first lamp under the hall was built again, as an engine. It drank the Saltmere dead, and the children. It's smashed."
-    ],
-    [
-     "log",
-     "Grell pulled the main pipe out by hand. He died. Returned, in his own hand. Wex is alive."
-    ],
-    [
-     "log",
-     "Told Hester about Maud."
-    ],
-    {
-     "gain": {
-      "gold": 5000,
-      "xp": 17000
-     }
-    },
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "They carry Grell up the four hundred stairs on the bursar's own door, which the Pruners took off its hinges. It takes an hour. Nobody complains."
-    ],
-    [
-     "nar",
-     "At the top, the great hall is full of grey light. Dawn. {N} walks out onto the Collegium steps with Grell's clipboard under his arm."
-    ],
-    [
-     "nar",
-     "The whole Saltgate is standing at the bottom of the hill."
-    ],
-    [
-     "nar",
-     "Thousands of them. In nightclothes, in coats, in fishing boots. They saw the light under the hill go out, in the middle of the night, and they came. Every one of them is holding a lamp."
-    ],
-    [
-     "nar",
-     "Not white ones."
-    ]
-   ]
-  },
-  {
-   "id": "c176",
-   "act": 25,
-   "title": "Charter Burned",
-   "req": 100,
-   "blurb": "A key, a bell, a glass case, and a boy with a card that says Fire.",
-   "steps": [
-    {
-     "title": "Charter Burned"
-    },
-    {
-     "bg": "kagate"
-    },
-    {
-     "music": "story"
-    },
-    {
-     "L": "me",
-     "R": "a4_ashe"
-    },
-    [
-     "nar",
-     "The Collegium gates are shut. Pruners stand behind them, a line of grey hoods, hooks hanging at their belts. On the other side of the bars, the whole Saltgate holds up its lamps and waits."
-    ],
-    [
-     "nar",
-     "{N} stands at the top of the steps with a dead man's clipboard and doesn't move. Not one broken door. If he opens those gates by force, the bet is gone, and every Keeper in the world sails the same night."
-    ],
-    [
-     "nar",
-     "Ashe comes out of the great hall behind him. She still has chalk on her sleeves. She looks at the crowd, and at the Pruners, and at the gates."
-    ],
-    [
-     "a4_ashe",
-     "I'm staff. I have a key. I've had a key for nineteen years and I've never once used it after dark."
-    ],
-    [
-     "a4_ashe",
-     "It's an Academy. It's meant to have visitors. Parents' day is in spring, but I think we can bring it forward."
-    ],
-    [
-     "nar",
-     "She walks down the steps, through the line of Pruners, like they're furniture. She puts her key in the lock and turns it."
-    ],
-    [
-     "nar",
-     "The gate swings open. The Saltgate comes in."
-    ],
-    {
-     "music": "tense"
-    },
-    [
-     "nar",
-     "The Pruners don't wait for orders. A father in fishing boots runs up the steps toward the children coming out of the hall, and the nearest Pruner swings its hook at the back of his neck."
-    ],
-    [
-     "nar",
-     "They struck first. Everybody saw."
-    ],
-    {
-     "music": "battle"
-    },
-    {
-     "battle": {
-      "id": "c176b1",
-      "name": "Parents' Day",
-      "area": "kagate",
-      "tier": 88,
-      "mission": "hold",
-      "time": 60,
-      "waves": [
-       [
-        [
-         "pruner",
-         18
-        ]
-       ],
-       [
-        [
-         "pruner",
-         14
-        ],
-        [
-         "keeper",
-         3
-        ]
-       ],
-       [
-        [
-         "pruner",
-         20
-        ],
-        [
-         "ledgerling",
-         10
-        ]
-       ]
-      ],
-      "tip": "The Pruners struck at the parents first. Hold the Collegium steps until every child is through."
-     }
-    },
-    {
-     "music": "story"
-    },
-    [
-     "nar",
-     "The last Pruner tries to climb the ivy on the old tower to get away from the crowd. It's halfway up when the ivy pulls out of the stone. It comes down head first onto the Collegium steps, and the steps are very old and very hard. It doesn't move after that. Nobody goes to check."
-    ],
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "Then the children come out."
-    ],
-    [
-     "nar",
-     "Thirty of them, in their nightclothes, blinking, grey to the knuckles. Thirty families push forward to meet them. There's a sound {N} will never forget. Not cheering. Names. Thirty families shouting thirty names at once, and the children shouting back."
-    ],
-    [
-     "nar",
-     "Wex's gran gets to him first. She's four foot tall and she hits him round the ear and then she won't let go of him."
-    ],
-    [
-     "nar",
-     "Mom comes up the steps through all of it. She doesn't run. She walks, the way she walks to the Giving Table on a Friday. When she gets to {N}, she looks at the clipboard, and at his face, and doesn't ask anything."
-    ],
-    [
-     "maren",
-     "Who's this for?"
-    ],
-    [
-     "me",
-     "Grell. He's downstairs. On a door. He pulled the pipe."
-    ],
-    [
-     "nar",
-     "Mom closes her eyes for a second."
-    ],
-    [
-     "maren",
-     "Then he'll have a proper funeral. With soup. He liked my soup. He said it was too salty, every single time, and every single time he had seconds."
-    ],
-    [
-     "nar",
-     "Behind her, Teo is standing on the base of a statue, with Counting the dog leaning against his legs like a sack of flour the size of a pony. He's not watching the children. He's counting the lamps in the crowd, one at a time, lips moving, the way he always does when there's too much feeling and he needs a number to hold."
-    ],
-    [
-     "teo",
-     "Four thousand and twelve. That's more than the wall ever needed. Nobody asked them. They just came."
-    ],
-    {
-     "L": "me",
-     "R": "calloway"
-    },
-    [
-     "nar",
-     "The council meets on the Collegium steps, because the Hall is too far and nobody wants to leave."
-    ],
-    [
-     "nar",
-     "Calloway has brought her little bell. Of course she has. She rings it, and the crowd hushes down from the top step to the gates."
-    ],
-    [
-     "calloway",
-     "Emergency session. The question is the Charter. All those in favour of tearing it up, hands, please. All against."
-    ],
-    [
-     "nar",
-     "Five hands for. Five hands against. Some councillors are still frightened. The white ships are still in the harbour. The Comptroller is still across the sea, with her bet."
-    ],
-    [
-     "nar",
-     "Five and five. It always comes down to one."
-    ],
-    [
-     "nar",
-     "Councillor Abernathy is sitting on the step below Calloway with her hands in her lap and her eyes shut. She's very old now. She's been thinking with her eyes shut for longer than anyone here has been alive."
-    ],
-    [
-     "nar",
-     "{N} goes down three steps and kneels next to her, so she can hear him without anyone else hearing."
-    ],
-    {
-     "choice": [
-      {
-       "t": "Read her the names on Grell's list.",
-       "note": "You read Abernathy the forty-one names.",
-       "set": {
-        "p2_read_names": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} doesn't argue. He opens Grell's clipboard and reads."
-        ],
-        [
-         "nar",
-         "Every name. All forty-one, in Grell's neat hand. Where they were from. Their cards. The day they were called. Thirty with today's date, returned, in pencil, because Grell never got to write it. Nine from before."
-        ],
-        [
-         "nar",
-         "And two with nothing. Two names with no tray. Hal Crabb, from Tannery Lane. Bessie Marsh, from the fish market. He reads those twice."
-        ],
-        [
-         "nar",
-         "Councillor Abernathy opens her eyes at Hal Crabb. She knew him. Of course she did. She knows everyone on Tannery Lane."
-        ]
-       ]
-      },
-      {
-       "t": "Ask her. The way Mom asks.",
-       "note": "You asked Abernathy, the way Mom asks.",
-       "set": {
-        "p2_asked_city": 1
-       },
-       "steps": [
-        [
-         "nar",
-         "{N} doesn't argue. Mom never argues at the Giving Table. She asks, and then she waits, and that's all."
-        ],
-        [
-         "me",
-         "Councillor. Will you help us? You don't have to. I'm asking."
-        ],
-        [
-         "nar",
-         "Abernathy keeps her eyes shut. A minute passes. The whole crowd waits with her. It's very quiet. A gull goes over."
-        ],
-        [
-         "me",
-         "Two kids didn't come back at all. One of them was Hal Crabb, from Tannery Lane."
-        ],
-        [
-         "nar",
-         "Councillor Abernathy opens her eyes."
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "if": "city_trust",
-     "then": [
-      [
-       "nar",
-       "Abernathy looks out at the crowd. At the shopkeepers from Lamp Street, the ones who stood with {N} when everyone called his family spies. She's counting them. She does that."
-      ],
-      [
-       "nar",
-       "She puts up her hand. \"For,\" she says. \"Without a deadline. This time I don't need one.\""
-      ]
-     ],
-     "else": [
-      [
-       "nar",
-       "Abernathy looks at {N} a long time. Like she's weighing him. Like she's not sure."
-      ],
-      [
-       "nar",
-       "Then she looks at the thirty grey-fingered children on the steps, and she puts up her hand. \"For,\" she says. \"But I'm watching you, Mr Vey. I've been watching your family for eighty years.\""
-      ]
-     ]
-    },
-    {
-     "music": "triumph"
-    },
-    [
-     "nar",
-     "Six to five. It's always six to five."
-    ],
-    {
-     "L": "me",
-     "R": "wex"
-    },
-    [
-     "nar",
-     "The Charter lives in a glass case in the great hall. A long white sheet, signed at the bottom in brown ink. Two men carry the whole case out onto the steps, and someone breaks the glass, and someone else holds up the sheet so the crowd can see it."
-    ],
-    [
-     "nar",
-     "{N} doesn't touch it. He can't. He keeps both hands clasped at his back like a boy waiting to be told off."
-    ],
-    [
-     "nar",
-     "Wex looks at the Charter. Then at {N}. Then at his own card, still in the pocket of his nightshirt. FIRE, it says. The one word they gave him."
-    ],
-    [
-     "wex",
-     "Can I? I've been practising."
-    ],
-    [
-     "nar",
-     "Somebody laughs. Then a lot of people do. Wex holds out one grey finger and the corner of the Charter catches, and burns, slow and yellow, and then all at once, and the ash goes up over the Collegium in the morning wind and blows away out over the harbour where the white ships sit and watch."
-    ],
-    {
-     "L": "me",
-     "R": "p2_tamsin"
-    },
-    [
-     "nar",
-     "Tamsin is at the bottom of the steps, her bad arm in a sling. She's watching the ash, very carefully, like a clerk checking a sum."
-    ],
-    [
-     "p2_tamsin",
-     "You didn't break it. You were called down. Your teacher let them in. A boy with a \"Fire\" card burned it, after a vote. The bet stands. She'll hate that. She'll also respect it."
-    ],
-    {
-     "bg": "kaclass"
-    },
-    {
-     "L": "me",
-     "R": "a4_ashe"
-    },
-    [
-     "nar",
-     "That afternoon, Ashe calls him up to the room full of steps. It's empty. The sun comes in the tall clean windows."
-    ],
-    [
-     "nar",
-     "She has the big register open on the front desk. The book of every student who ever studied at the Collegium. She turns it round to show him."
-    ],
-    [
-     "nar",
-     "On one line, in Ashe's handwriting, from long ago: VEY, PIA. And the space next to it, where you'd mark if someone came to class, is empty."
-    ],
-    [
-     "nar",
-     "Ashe takes a pen. She marks it. Present."
-    ],
-    [
-     "nar",
-     "On the line under it is VEY, {N}. BURSARY. Across it, in a clerk's red stamp: WITHDRAWN. Ashe draws one neat line through the stamp, and marks that one Present too."
-    ],
-    [
-     "a4_ashe",
-     "Your card says Door. I'm signing it anyway. You're a student here again, whether they like it or not. Lessons at nine. Don't be late. Bring the notebook."
-    ],
-    {
-     "L": "me",
-     "R": "a6_grell"
-    },
-    [
-     "nar",
-     "The last thing he does that day is go back to the bursar's office. The door is gone. The window is gone. The fire is out."
-    ],
-    [
-     "nar",
-     "On the desk, Grell's white ledger is still open at his list. And at the very bottom, under all the children's names, in his neat hand, there's one more line. He must have written it before he went downstairs. Before the lantern. Before the clipboard."
-    ],
-    [
-     "nar",
-     "A. Grell, Bursar. Called down (self). Returned."
-    ],
-    [
-     "log",
-     "The city came up the hill. Ashe opened the gate. The council voted six to five. Wex burned the Charter. The bet stands."
-    ],
-    [
-     "log",
-     "My name is back in the register. Under Pia's. Both Present."
-    ],
-    [
-     "log",
-     "Grell wrote his own line. I didn't have to."
-    ],
-    {
-     "gain": {
-      "gold": 5040,
-      "xp": 17120
-     }
-    },
-    {
-     "bg": "kagate"
-    },
-    {
-     "music": "tense"
-    },
-    {
-     "L": "me",
-     "R": "a8_lio"
-    },
-    [
-     "nar",
-     "At sunset, Lio comes running up the Collegium steps with a sheet of paper. He's been on the lamp-code tower all afternoon, reading the lights from every shore. He's out of breath. His hands are shaking."
-    ],
-    [
-     "a8_lio",
-     "They're all saying the same thing. Calder. Kell. The far shores. The ones that never answer. All of them. At the same time."
-    ],
-    [
-     "me",
-     "Saying what?"
-    ],
-    [
-     "nar",
-     "Lio holds out the paper. Three words, over and over, down the whole page."
-    ],
-    [
-     "nar",
-     "THE WATER STOPPED."
-    ],
-    [
-     "nar",
-     "{N} turns round and looks out at the harbour. The tide was going out. Now it isn't going anywhere. There's no wind on it. No wave. Not a ripple, as far as he can see, all the way to the edge of the world."
-    ],
-    [
-     "nar",
-     "Every sea on the map has gone flat and still. Like something very big has stopped breathing out."
-    ],
-    [
-     "nar",
-     "Like it's about to breathe in."
-    ]
-   ]
-  }
- ],
- "jobs": [
-  {
-   "id": "j_a24_hooks",
-   "name": "Loose Hooks",
-   "giver": "maren",
-   "tip": "Pruners have been creeping round the Row at night with their hooks out. Clear the lanes before the Friday table.",
-   "req": 55,
-   "area": "charter",
-   "tier": 85,
-   "mission": "clear",
-   "waves": [
-    [
-     [
-      "pruner",
-      18
-     ]
-    ],
-    [
-     [
-      "pruner",
-      16
-     ],
-     [
-      "ledgerling",
-      8
-     ]
-    ],
-    [
-     [
-      "pruner",
-      22
-     ],
-     [
-      "keeper",
-      3
-     ]
-    ]
-   ],
-   "boss": null,
-   "reward": {
-    "gold": 4800,
-    "xp": 10200
-   },
-   "bg": "charter",
-   "intro": [
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "maren",
-     "Mrs Fenn saw grey hoods in Rope Lane last night. Three of them. They were looking at doors."
-    ],
-    [
-     "me",
-     "Looking for what?"
-    ],
-    [
-     "maren",
-     "Whose door opens on a Friday. I want them gone before the soup's hot."
-    ]
-   ],
-   "outro": [
-    {
-     "L": "me",
-     "R": "maren"
-    },
-    [
-     "nar",
-     "The last Pruner tries to hide in a water butt. {N} drives his heel into the barrel and the staves burst, and the Pruner goes down with the water into the gutter, hook first, and stays there."
-    ],
-    [
-     "maren",
-     "Good. Now carry the table up. My back isn't what it was, and neither is yours, whatever you think."
-    ]
-   ]
-  },
-  {
-   "id": "j_a24_eels",
-   "name": "Wreck Water",
-   "giver": "a3_pim",
-   "tip": "Root-eels are nesting in the wrecks along the Rootway and fouling the Present's hull. Clear them out while Pim scrapes.",
-   "req": 58,
-   "area": "rootway",
-   "tier": 86,
-   "mission": "survive",
-   "time": 50,
-   "style": "chase",
-   "harpoon": 0.15,
-   "waves": [
-    [
-     [
-      "rooteel",
-      14
-     ]
-    ],
-    [
-     [
-      "rooteel",
-      18
-     ],
-     [
-      "unlit",
-      4
-     ]
-    ],
-    [
-     [
-      "rooteel",
-      22
-     ]
-    ]
-   ],
-   "boss": null,
-   "reward": {
-    "gold": 4900,
-    "xp": 10400
-   },
-   "bg": "rootway",
-   "intro": [
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "a3_pim",
-     "There's a nest in the old wreck off our bow. Eels as long as the mast. They keep chewing my rudder."
-    ],
-    [
-     "me",
-     "How long do you need?"
-    ],
-    [
-     "a3_pim",
-     "Long enough to scrape her clean. Don't let them on deck. I just mopped."
-    ]
-   ],
-   "outro": [
-    {
-     "L": "me",
-     "R": "a3_pim"
-    },
-    [
-     "nar",
-     "The biggest eel gets its head caught in the wreck's broken hatch. {N} brings the hatch down on it. Its body thrashes for a long minute in the black water, then sinks in pieces."
-    ],
-    [
-     "a3_pim",
-     "Rudder's clean. Deck's a mess. I'm counting that as a draw."
-    ]
-   ]
-  }
- ],
- "pits": []
+"id":"a24",
+"cast":{
+
+},
+"bosses":{
+"a25_cutter":{"name":"Captain Holt","title":"Crane's war-cutter, and the hook that swings from it","draw":"ogre","bid":"a25_cutter","hp":175500,"dmg":419,"spd":110,"r":58,"s":4,"col":"#cfd6dc","bul":"#f4f7ff","pat":["lunge","fan","chase","summon:pruner","rain","ring","teleport"]},
+"a25_keepers":{"name":"The Keeper Engine","title":"The first lamp, built again, and still thirsty","draw":"golem","bid":"a25_keepers","hp":141142,"dmg":435,"spd":60,"r":64,"s":4.4,"col":"#e8dcb8","bul":"#ffe9a8","pat":["beam","ring","summon:keeper","spiral","slam","rain","summon:ledgerling","fan"]}
+},
+"chapters":[
+{"id":"c169","act":25,"title":"Out of Tithe","req":100,"blurb":"Thirty days on the clock, a slow ship, and something behind them that sings.",
+"steps":[
+{"title":"The first night out"},
+{"bg":"rootway"},
+{"music":"tense"},
+{"L":"me","R":"a3_pim"},
+["nar","The white island shrinks behind them until it's a chip of chalk on the sea, and then it's nothing. The Present runs north up the Rootway in the dark, with the Root lying under her keel like a green road nobody paved."],
+["nar","Pim has the wheel. He talks to the ship under his breath, the way other people talk to horses."],
+["a3_pim","Easy. Easy, girl. Nobody's cross with you. That was a very nice island and we're never going back to it."],
+["me","Does she answer?"],
+["a3_pim","She leans. Left means she's nervous. Right means I am. Don't tell her I told you."],
+["nar","{N} sits on the hatch with Marrow's little book open on his knee. He's written one line on a clean page at the back. THIRTY. Then he crossed it out, because it's after midnight, and wrote TWENTY-NINE."],
+["think","Thirty days to ask the whole world for something. I've never even asked Bran for a hand with a ladder."],
+{"L":"me","R":"a8_aran"},
+["nar","Up at the bow, Dad is trimming the masthead lamp. It doesn't need it. A lamp-man on a dark sea can't sit still."],
+{"L":"me","R":"p2_tamsin"},
+["nar","Tamsin Hale is at the stern rail in a borrowed coat, very straight, with her old passes still tied at her belt."],
+["nar","She lifts her head. Then {N} hears it too. Under the wind, thin and high, like someone far off running a wet thumb round a wine glass."],
+["p2_tamsin","That's singing. Light-sails. Crane's cutters. They don't need wind. They burn what they're fed."],
+["me","The Bet's not a day old."],
+["p2_tamsin","The Bet binds the Comptroller's people. Crane walked out of her Hall at noon. He doesn't use her orders now. He uses his own."],
+{"L":"me","R":"p2_ulla"},
+["nar","Ulla is already halfway up the mast with her knife in her teeth. In Kell, if you hear something you go up and look. Nobody tells you to."],
+["p2_ulla","Three! Thin and white, lit up inside like lanterns. Two little ones. One big one at the back with a tall frame on the front, like a dock crane. They're coming really fast."],
+["a3_pim","We can't outrun that. I'll try. She'll try. But we can't."],
+{"L":"me","R":"a3_pim"},
+["nar","{N} doesn't answer. He's looking over the side. The Root's glow isn't even. It comes in patches, dull green, then bright, then dull, like light through leaves."],
+["think","Bright where it's close to the top. Dim where it's deep. Everything the Tithe makes runs on loose light. And the Root's been starved for a thousand years."],
+["nar","He holds his hand out over a bright patch and lets one mote drop. It should hang there and glow. It doesn't. It bends down into the water like a bit of thread being sucked into a straw, and it's gone."],
+["me","Pim. The bright patches. How much water's over them?"],
+["a3_pim","Not much. That's where it's shallow. The Root comes up there like a reef. You don't sail over that unless you want to scrape your bottom off."],
+["me","How much does the Present need?"],
+["a3_pim","Not much either. I built her for the Saltmere shallows. She floats on a puddle."],
+["me","Then put her over the brightest green you can find. Those sails eat light. Let's see what happens when the Root eats it first."],
+["nar","Pim looks at him for one second. Then he spins the wheel, and the Present leans right, which means Pim is nervous, and runs straight for the brightest water on the sea."],
+{"music":"battle"},
+["nar","The first cutter is too fast to stop. It comes up alongside before the green takes it, and a white boom swings over the gap, and men in white armour slide down it on hooks and land on the deck."],
+["a8_aran","Harpoon mounts are loaded. Light them and they go. I'll do the aiming. You do the rest."],
+{"battle":{"id":"c169b1","name":"Boarders off the Knife Sail","area":"rootway","tier":85,"mission":"clear","style":"chase","harpoon":0.18,"ally":"a8_aran","waves":[[["whitemarine",12],["pruner",10]],[["whitemarine",14],["pruner",8]],[["whitemarine",16],["pruner",10]]],"tip":"The first cutter is alongside. Light the harpoon mounts to hit her hull, and throw her boarders back over the rail before she gets clear."}},
+{"music":"tense"},
+["nar","The cutter tries to pull away and can't. Her sail flickers, flickers, then goes out like a pinched wick. Over the bright patch, the Root drinks it to the last drop."],
+["nar","With no song in her sail she's just a thin hull on a reef. The swell drops her on the Root and her keel splits end to end. The marines on her deck go into the water in their plate, and don't come up."],
+["nar","The second small cutter sees it and turns away hard, back to the dark water, and stays there, singing, following, not coming any closer."],
+["p2_ulla","It worked! {N}, it worked! The green ate it!"],
+["me","It ate that one. Look at the big one."],
+["nar","The war-cutter doesn't care about the green. It has a cloth sail as well as a lit one, and forty oars a side, and when its song goes quiet over the bright water the oars come out and it just keeps coming. On the frame at the front, high above the water, a man on a little platform is whirling a hook on a long chain."],
+{"L":"me","R":"p2_tamsin"},
+["p2_tamsin","Holt. Crane's captain. He collects people who've been written off. He likes being good at it."],
+["me","Who's he collecting?"],
+["p2_tamsin","Me. I signed myself off the books on the dock. He'll have the paper in his pocket."],
+["nar","The hook comes down. It takes the top off the foremast in a shower of splinters. Then it comes again, lower, and Tamsin is too slow, because she has never in her life had to be quick. It goes through her right arm, under the elbow, and lifts her off her feet."],
+["nar","{N} grabs the chain. It's cold and greasy and it pulls like a horse. Holt lets the swing carry him down off his platform and lands on the Present's deck right in front of them, a big calm man with a face like a locked door, still holding the other end."],
+["nar","He glances at {N} like something in his way. Then he looks past him, at Tamsin, and says one thing, politely. That she's been written off, and he's come for her."],
+{"music":"boss"},
+{"battle":{"id":"c169b2","name":"Holt's Hook","area":"rootway","tier":85,"mission":"boss","style":"chase","harpoon":0.16,"boss":"a25_cutter","protect":"p2_tamsin","waves":[[["whitemarine",10],["pruner",8]],[["whitemarine",12],["pruner",8]]],"tip":"Holt has Tamsin on his chain and his war-cutter is right behind him. Light the harpoons to hurt the war-boat, and keep his hook off Tamsin."}},
+{"music":"tense"},
+["nar","Holt goes back along the deck, step by step, bleeding from the shoulder, still holding his chain. He's not finished. He's backing up to the rail so his own ship can take him off."],
+["nar","{N} cuts the chain at Tamsin's end with a Lancet. Holt is on the rail when it goes slack. He staggers, and the war-cutter's boom swings in to catch him, and he grabs it, and for one second he hangs there in the gap between the two ships with his boots over the water."],
+["nar","Then the swell rolls the Present in against the war-cutter's side. Two hulls meet, wood on wood, with a sound like a door slammed on a whole house. Holt is between them. When the ships roll apart again there's nothing on the boom but his hand, and then not that."],
+["nar","With nobody on the frame to give orders, the war-cutter's oars lose their rhythm, and it drifts onto the bright water, and the Root takes its lit sail too. It slides away into the dark, crooked and quiet, and doesn't come back."],
+{"music":"sad"},
+{"L":"me","R":"a8_aran"},
+["nar","Tamsin is sitting against the rail with the hook still in her arm. She hasn't made a sound. Her face is the colour of her old passes."],
+["a8_aran","Hold the lamp, Pim. Lower. There. Don't look if you don't want to."],
+["a3_pim","I don't want to. I'm looking anyway."],
+["nar","Dad works the hook out the way it went in, slowly, with lamp-man hands that have pulled hot glass out of worse. {N} holds Tamsin's good hand. She squeezes so hard his knuckles crack."],
+{"L":"me","R":"p2_tamsin"},
+["p2_tamsin","Talk. About anything. I need something to count that isn't this."],
+["me","There are eleven rivets on that hatch. One's missing. Pim says it fell off in Calder and he's still upset."],
+["p2_tamsin","Eleven. Good. Keep going."],
+["nar","He keeps going. Ropes. The number of times Pim has said sorry to the ship. By the last knot, it's a lot."],
+["nar","After, she tries to close her right hand. The fingers move a little and stop, like a door on a bad hinge. She looks at them for a long time."],
+["p2_tamsin","That's my writing hand. I've been writing since I was six. My father used to say I was born holding a pen and they had to cut it off me."],
+["nar","{N} goes very still. Her father. Captain Orrin Hale, on the causeway, under the lamp post, with a hole in his breastplate. {N} has never once said it to her out loud."],
+["me","Tamsin. Your dad. I've never said I'm sorry. I'm sorry."],
+["p2_tamsin","I know you are. You've had the face since the white ship. I'm not going to make it easier for you. I just haven't got the strength to make it worse tonight."],
+["p2_tamsin","Here's something useful instead. Sallow's clerks will count every spark you're given. Every shore has a Tithe-post. The posts report south. I know which ones lie, and how. I don't need a hand for that. I need eyes."],
+["me","So you can still check their sums."],
+["p2_tamsin","I can still check everyone's sums. Especially yours. Now let me sleep, before I say something kind and we both have to live with it."],
+{"bg":"rootway"},
+{"L":"me","R":"p2_ulla"},
+["nar","Dawn comes up gold. The singing is gone. The last little cutter has turned south to tell somebody, and the sea is empty and wide and theirs."],
+["p2_ulla","Free water. That's what the hunters say, when the ice opens. Free water, and you can go anywhere."],
+["me","Then we go home."],
+["nar","He opens Marrow's book. Under TWENTY-NINE he writes: Cutters three. Sunk one. One wrecked. One ran. Holt dead. Tamsin's arm hurt, not lost. Then he looks at the last line Marrow ever wrote, a few pages back. BRINGING TWO UP."],
+["think","She counted the bad parts too. So you'd know what it cost."],
+["log","Tamsin's right hand won't close. She says she can still check anyone's sums. Twenty-nine days."],
+{"gain":{"gold":4760,"xp":16280}},
+{"L":"me","R":"a8_aran"},
+["nar","Dad sits on the hatch beside him with his bad leg stuck out, turning his flint over in his fist."],
+["a8_aran","Fourteen years I flashed VEY at a wall that wouldn't answer. It answered in the end. Light's slow at the far end, that's all."],
+["a8_aran","You want to ask the whole world something. The world's got lamps. Work out what you're going to say."]
+]},
+{"id":"c170","act":25,"title":"The Asking Ledger","req":100,"blurb":"One question, sent as far as light can go, and a lot of empty boxes.",
+"steps":[
+{"title":"Twenty-eight days"},
+{"bg":"rootway"},
+{"music":"story"},
+{"L":"me","R":"a8_aran"},
+["nar","The question takes all morning, and it isn't even long. That's the trouble."],
+["nar","{N} writes it out on the back pages of Marrow's book. It's half a page. Dad reads it over his shoulder and shakes his head before he gets to the end."],
+["a8_aran","Too long. Every letter's a flash. Every flash is a chance for the next lamp to get it wrong. Send that through twenty towers and it comes out the other end asking for soup."],
+["me","How long can it be?"],
+["a8_aran","On the wall we had a rule. If it doesn't fit on your thumbnail, it isn't an order, it's a letter. Nobody reads letters in a storm."],
+["nar","So {N} cuts. Out goes the Flower, because half the world has never heard of it. Out goes the Tithe, because the other half is scared of the word. Out goes the Root, and the Bet, and Sallow, and why."],
+["think","It's like packing for a long walk. You keep taking things out until all that's left is what you'd die without."],
+["nar","What's left is one question, a promise to call, and a way to answer."],
+["me","Will you give one spark, if asked. Not yet. When we call. Nobody has to. Answer with a number."],
+["a8_aran","Better. Now sign it. Names go tail first, or the far end thinks it's the start of the next word."],
+["me","Yev."],
+["a8_aran","Yev. Your grandfather spent his whole life being called Yev by lamps. He liked it. He said it sounded like a sneeze."],
+{"L":"me","R":"p2_tamsin"},
+["nar","Tamsin has been listening from her bed of sailcloth with her bad arm strapped across her chest. She doesn't sit up. She doesn't need to."],
+["p2_tamsin","One problem. The world is big and you have one lamp. Who sees it first? A fish?"],
+["me","There's nothing between here and home but the Tithe's post-buoys."],
+["p2_tamsin","Yes. And what do the buoys do?"],
+["nar","{N} thinks about the buoy that brought her letter to the ship, months ago. A white float with a lamp in a cage. It took a message in, and somewhere far off another one flashed it out again."],
+["me","They repeat. Anything they see in the right code, they flash on to the next buoy. That's how the Tithe talks to every shore at once."],
+["p2_tamsin","Every shore that ever paid. Which is all of them."],
+["me","Then the Tithe can carry it for us. Their own lines. Their own lamps."],
+["p2_tamsin","Crane will hate that more than anything you've done so far. I want to be awake when he finds out."],
+["nar","Then the last thing. Not how to say it. What to put in it."],
+["think","If I tell them what happens to us if it fails, some will give because they're sorry for us. If I don't, they're giving blind."],
+{"choice":[{"t":"Tell them what it costs if too few give.","note":"The world will know the price you're carrying.","set":{"p2_ask_whole":1},"steps":[["nar","He adds one line. It costs forty flashes. Dad doesn't argue."],["me","If too few, they take my city and me."],["a8_aran","That'll make people sad."],["me","It should make them sure. If they give, they know what for. I'm not hiding the bill. That's their trick, not mine."]]},{"t":"Just ask. Leave the price out.","note":"Nobody gives out of pity for you.","set":{"p2_ask_plain":1},"steps":[["nar","He leaves it as it is. One question, a call to wait for, a way to answer."],["me","If I tell them about me, they'll give for me. I want them giving for the Root. For their own sea. Not because they feel sorry for a boy on a boat."],["a8_aran","That's a hard way to ask."],["me","It's an honest way. It's the only one that counts."]]}]},
+{"music":"tense"},
+{"L":"me","R":"a8_aran"},
+["nar","At dusk Dad goes up the mast with the big lamp hooked to his belt. Nobody offers to help. He's the lamp-man. His bad leg is stiff on the ladder and he takes it anyway, one rung at a time."],
+["nar","He hooks his good knee over the yard, raises the lamp and begins. Long, short, short. Every letter twice, the way the iron chains did it. A mile off, the first white buoy blinks, and blinks, and sends it on."],
+["nar","It goes on all night. And all night, the light falls into the water and runs down into the green."],
+["nar","At three in the morning the green starts moving. Root-eels, hundreds of them, pulled up toward the light like moths to a porch. And behind them, out of the dark, the last little cutter, the one that ran, with its sail lit and its deck full of white."],
+["p2_ulla","Marines! And men in robes. Keepers. They're going for the mast!"],
+["me","They want the lamp out. Crane doesn't want anybody asked."],
+["a8_aran","Then they'll have to come up and get it. I'm on letter thirty-one. Don't stop me."],
+{"music":"battle"},
+{"battle":{"id":"c170b1","name":"Moths to the Lamp","area":"rootway","tier":85,"mission":"hold","style":"chase","harpoon":0.2,"time":60,"protect":"a8_aran","waves":[[["rooteel",22],["keeper",3]],[["rooteel",18],["whitemarine",6]],[["rooteel",24],["keeper",4]]],"tip":"The lamp draws the eels up and Crane's last cutter is sending boarders. Hold the deck so the question keeps going, and keep everything off Dad's mast."}},
+{"music":"tense"},
+["nar","The eels go mad in the lamplight and turn on whatever's nearest. A marine goes over the rail with three of them on his legs, and the water boils, and then it's flat. A Keeper gets as high as the yard, grey hands reaching for the lamp. {N} puts a mote through his wrist. He falls, and lands across the rail on his back, and folds the wrong way, and slides off into the dark."],
+["nar","The cutter takes its last two men off and runs south again. This time it doesn't follow. Up on the yard, the lamp never stopped."],
+["a8_aran","Letter forty. You owe me a new knee."],
+{"music":"story"},
+{"L":"me","R":"p2_ulla"},
+["nar","Nobody answers that night. Or the next. On a clean page of Marrow's book, {N} rules lines. One line for every shore on Orrel's old map. One box for yes. One for the number. If a shore doesn't answer, the box stays empty. He doesn't fill anything in for anybody."],
+["nar","On the fourth morning Ulla screams from the mast so loud the lookout bell rings by itself."],
+["p2_ulla","Kell! That's our call! Long, long, short, short, short! That's the hunters!"],
+{"if":"p2_thaw_feed","then":[["p2_ulla","It says: Brannoch. All of Kell. You fed the post for us, so we give for you. Three hundred and forty. That's everybody. That's every single person."],["nar","She cries up there, furiously, and threatens to throw her knife at anybody who mentions it."]],"else":[["p2_ulla","It says: Brannoch. One hundred and ninety. The rest are still cold, and still cross. He says ask them again in spring."],["nar","She cuts a mark in the mast for every ten, and sits by it all morning like it might get stolen."]]},
+{"L":"me","R":"a8_aran"},
+["nar","Two nights later, Hush. It doesn't come in letters. It comes in shapes. Somebody on the black sea has learned to flash hand-talk with a lamp, one sign at a time, and only {N} on the whole ship can read it."],
+["nar","Children. Not you. A number: two hundred and twelve. After it, a sign he knows is Oke's, because nobody else makes it with that little twist at the end. Thief."],
+["a8_aran","Is that bad?"],
+["me","It's Oke. It means she's still angry. And she answered anyway."],
+["nar","Then Calder, all at once, as if the whole cliff had been waiting with its finger on the lamp. Iron Row: eleven thousand. Then a short one, rude, underneath: Sabe. Also me."],
+["nar","And then three lights nobody has a name for. Far west, past the last brown ink on Orrel's map, out where she only wrote in pencil: sailors say lights, never seen. Three lamps, flashing his question back to him word for word, slow and careful, like people copying a language they've only just learned. Then three numbers. Sixty-one. One thousand three hundred. Nine."],
+["think","Nine. Somewhere out there, nine people. And all nine said yes."],
+["nar","He writes them in as Unknown, one, two and three. He doesn't make up names for them. They can say their names when they want to."],
+["nar","By the seventh night there are six full boxes and a lot of empty ones. He adds them up three times. It's a big number. It isn't big enough. He can feel both of those at once, like cold and hot water in the same bath."],
+{"L":"me","R":"p2_tamsin"},
+["nar","Tamsin reads his page lying down, holding it in her good hand, checking every number against the flashes she counted herself from her sailcloth bed."],
+["p2_tamsin","They're right. All of them. The buoys lie about light. They never lie about words. Words are cheap to pass on."],
+["me","There's no box for home yet."],
+["p2_tamsin","Home's under a Charter. Under a Charter, the lamps belong to somebody else. You can't answer a question if somebody's sitting on your lamp."],
+["think","Mom would find a way. Mom would answer with a candle in a bucket."],
+["log","Sent one question round the world on the Tithe's own buoys. Kell, Hush, Calder, and three shores nobody's ever named have answered."],
+["log","Six boxes full. Home hasn't answered. Twenty-three days."],
+{"gain":{"gold":4800,"xp":16400}},
+{"music":"tense"},
+{"L":"me","R":"a3_pim"},
+["nar","On the eighth night they round the headland, and there's home."],
+["nar","The Saltgate tower is dark. Hanne's window, the one that's been lit every night since the siege, is dark. The wall is dark. Lantern Row, Canal Street, the docks. Dark. Not sleeping-dark. Dark like a house where somebody has drawn every curtain on purpose."],
+["a3_pim","Where's everybody? There's always somebody. Even at three in the morning there's a baker."],
+["nar","{N} doesn't answer. He's looking up the hill."],
+["nar","Above the roofs, at the top of four hundred and twelve steps, there's one window lit. Just one. Small and white and steady, low down in the old Collegium, where the cellars start."],
+["nar","It doesn't flicker. It doesn't send. It just burns, in the middle of a dark city, like something with its mouth open."]
+]},
+{"id":"c171","act":25,"title":"Under Charter","req":100,"blurb":"Home again, and every lamp in the city has a chalk mark on it.",
+"steps":[
+{"title":"Home, after dark"},
+{"bg":"charter"},
+{"music":"tense"},
+{"L":"me","R":"a8_aran"},
+["nar","Pim brings the Present in without a single light, behind the breakwater on memory and bad language. They tie up at the old fish quay at two in the morning."],
+["nar","It smells right. Salt, tar, wet rope, somebody's onions. It looks wrong. Every lamp post on the quay has a white chalk circle on it with a line through. So does every door. So does every bollard, every crate, the side of the harbour hut."],
+["nar","There's a notice pasted on the hut, very neat. THE CHARTER OF THE CITY. Lamps lit by licence only. Light given at the Hill and nowhere else. Private giving is theft from the Charter. Curfew at ten. Signed for the council, A. Grell. Under that, a grey seal: the Auditors' office."],
+["a8_aran","Crane's office. Grell made his deal with Crane."],
+["me","He said in his letter. Paying privately. Buying time."],
+{"L":"me","R":"p2_tamsin"},
+["nar","Tamsin is leaning on the hut, grey in the face. She should be lying down. She refused."],
+["p2_tamsin","Before you touch anything. The Bet has a line Sallow wrote in herself, in the margin. Nothing taken by force by either side for thirty days. Not a door broken. Not a notice torn. If you take, she says, you've answered the question for her."],
+["me","And the Charter's theirs."],
+["p2_tamsin","The Charter's theirs. Everything with that chalk on it is theirs. You can defend. You can't take."],
+["think","So I can't go up that hill and smash it. I have to be let in. Somebody has to open the door."],
+{"bg":"hub"},
+{"L":"me","R":"maren"},
+{"music":"story"},
+["nar","The laundry is dark. Chalk on the door. {N} knocks the old way, three and one. Nothing. Then the cellar hatch in the yard lifts a hand's width, and a candle comes up through the gap, and Mom's face behind it."],
+["nar","She doesn't hug him first. She holds the candle up and checks him, the way she used to after a night in the drains. Face. Hands. Face again. Then Dad. Then the place beside Dad where nobody is standing, where nobody has stood for a year."],
+["nar","Then she drags them both down into the cellar by their sleeves and holds on so hard {N} hears his own back click."],
+["maren","Did they feed you rope out there? Both of you?"],
+["nar","The cellar under the laundry is full of people on buckets and crates, all talking in whispers. In the middle, the old kitchen table with blue felt nailed on top, and a bowl with a little light in it, glowing low. The Giving Table, in a hole in the ground."],
+{"L":"me","R":"bran"},
+["bran","Hello, short stuff. You got taller. Stop it, it's rude."],
+["nar","Teo is at the end of the table with his book, writing every name that comes down the steps. He looks up at {N} and doesn't say hello. He holds up the book instead. Four pages of names."],
+{"L":"me","R":"teo"},
+["teo","Six hundred and two this week. Under a floor, with a candle, after curfew, with a fine if they catch you. Six hundred and two."],
+["me","I've got a page for every shore that answered. Home hasn't got a box yet."],
+["teo","Then give me a pencil. Home's been answering for six months. Nobody upstairs was asking."],
+["nar","He writes it in Marrow's book himself, in the first empty box, very small and very neat. Then he goes back to his names."],
+{"L":"me","R":"quill"},
+["nar","Quill tells it, slowly, in his reading voice. After the white ships wrote the city off, the sea came up a hand a month. People were frightened. Grell went to the Auditors' office in the harbour and came back with a Charter. The council passed it six to five."],
+["quill","They built a lamp under the hill. Not like the old one. Bigger. The city's light goes up to it, and the Auditors take their share from it, and in return they don't come collecting early. That was the deal. It's kept the sea where it is."],
+["me","And the Saltmere dead? In the wall?"],
+["nar","Quill and Mom look at each other."],
+["maren","You know how the Saltgate used to hum at night. Like someone singing in the next room. It stopped. Two weeks after the lamp was lit."],
+["quill","And the Hill has Charter places now. Free school for Row children. Bed, food, money home. The ones with a holding knack get a letter. Wex went. For his gran. Four silver a month."],
+["maren","I told him not to. I couldn't argue with four silver. Nobody on this street can."],
+{"music":"tense"},
+["nar","Feet on the cobbles above. Then three bangs on the hatch, and a calm voice through the boards. The night round. Private giving is theft from the Charter. Open, please."],
+["nar","They don't wait for it to be opened. The hatch lifts off its hinges, and white lanterns come down the steps, and the first hook is already swinging for Teo's book."],
+["p2_tamsin","They started it. Everyone saw. Go."],
+{"music":"battle"},
+{"battle":{"id":"c171b1","name":"The Night Round","area":"charter","tier":86,"mission":"protect","protect":"maren","waves":[[["pruner",18],["whitemarine",4]],[["pruner",16],["keeper",3]],[["pruner",20],["whitemarine",6]]],"tip":"The night round came down the steps with hooks out to take the Table. They struck first. Keep Mom and the people round the Table safe."}},
+{"music":"story"},
+["nar","It ends in the yard, because Mom won't have it on the felt. Bran puts one Pruner into the laundry's big rinse tub and holds the lid down with his stone hand until the kicking stops. The last one tries for the street, and trips on his own chain on the cellar stair, and the hook goes in under his chin. He doesn't get up."],
+["maren","Well. The whole Row will know you're home by breakfast."],
+["me","Sorry."],
+["maren","Don't be. I've been wanting someone to do that for six months."],
+{"bg":"room"},
+{"L":"me","R":"maren"},
+["nar","Upstairs, in the room, Mom lights one candle. Dad sits down in his chair like somebody cut his strings. Pia's green scarf is still on the hook by the door. Nobody has moved it. There's dust along the top fold."],
+{"if":"p2_ask_plain","then":[["maren","Hanne read your question off a buoy in the harbour. Every letter. From her window, with her own lamp out. It didn't say what it costs if they don't."],["maren","So tell me. Here. What does it cost?"],["nar","He tells her. His light, collected. The city, written off. Every Keeper in the world sent out the same night."],["maren","You didn't put that on the lamp."],["me","I didn't want them giving because they're sorry for me."],["maren","Then I'll be sorry for you here, where it's private. That's what kitchens are for."]],"else":[["maren","Hanne read your question off a buoy in the harbour. Every letter. From her window, with her own lamp out. She brought it here on a bit of paper."],["maren","If too few, they take my city and me. You put that on a lamp for the whole world before you told your own mother."],["me","I didn't know how to say it to you."],["maren","You say it. Like that. Like you said it to them. I'm not the whole world. I'm the one who has to hear it."]]},
+["nar","She goes to the dresser and takes out an envelope. Thick paper, white, with the chalk circle pressed in the wax."],
+["maren","This came for her. Eight weeks after. Addressed to Miss Pia Vey. I couldn't open it, and I couldn't burn it."],
+["nar","{N} opens it. A Charter place. A holding knack, noted. Bed, board, books, and four silver a month to the family. Present yourself at the Hill gate. Signed, in neat brown ink: A. Grell, Bursar."],
+["me","He signed it."],
+["maren","He signs them all. He told Quill he doesn't read the names. He says it's fairer that way."],
+["nar","{N} sits with the letter for a long time. Then he asks for the tin, Mom's tin, the one where the rent goes. Under the coins, under the pawn tickets, there's a folded paper with a Collegium crest. His own withdrawal form, from the end of his first term. Mom kept it."],
+["nar","He turns it over. On the back, in tiny print, are the Bursary Seat's rules. He read them three times by this stove once, to make sure he could walk out owing nothing. He reads them again now, to see if there's a way back in."],
+["nar","There is. Rule nine. A student who withdraws in good standing may return at the start of any term, on the signature of one member of the teaching staff."],
+["think","Not broken in. Let in. Signed in. On their own paper."],
+["me","Term starts on Monday."],
+["a8_aran","You're going back to school."],
+["me","I'm going back to school."],
+["maren","Then eat first. And take a scarf. It's cold up there."],
+["nar","She doesn't say which scarf. She doesn't look at the hook. He doesn't take it. Not yet."],
+["log","Home. Grell's Charter runs the city. The Table's in the cellar. The wall stopped humming. Wex went up the hill for four silver."],
+["log","Rule nine. One teacher's signature. Monday."],
+{"gain":{"gold":4840,"xp":16520}},
+{"bg":"charter"},
+{"music":"tense"},
+{"L":"me","R":"p2_tamsin"},
+["nar","Before dawn, {N} climbs onto the laundry roof. The city is dark from end to end. But it isn't all dark, if you know how to look."],
+["nar","Down in the canals, under the black water, there's a line. Very faint. Gold, the gold of the Saltmere dead. It runs out of the old Saltgate, under the streets, along the route of the Hall lines he ripped open two years ago. Somebody has mended them."],
+["nar","It runs all the way up the hill. Into the one lit window. Slow and steady, the way a drink goes down a throat."]
+]},
+{"id":"c172","act":25,"title":"The Hill","req":100,"blurb":"Back up four hundred and twelve steps, on a rule nobody ever reads.",
+"steps":[
+{"title":"Monday, seven o'clock"},
+{"bg":"kagate"},
+{"music":"story"},
+{"L":"me","R":null},
+["nar","Four hundred and twelve steps. The two broken ones have been mended. Every step has been scrubbed white, and every tenth one has a chalk circle on it, like a mark on a sheep."],
+["nar","The brass letters over the iron gate are gone. Somebody prised off KNOW YOUR MEASURE and screwed up a white board instead. THE CHARTER HILL. Two Pruners stand under it with their hooks hung at their belts like keys."],
+["nar","There's a queue of Row kids on the top steps, holding letters. {N} knows some of them. The baker's boy from Tide Street. A girl from the fish end who used to sell Pia ribbons. They look at him and then quickly at their shoes, like he's a funeral going past."],
+{"R":"ka_kestrel"},
+["nar","At a table inside the gate, with the big register open in front of her and ink on two fingers, sits Edda Kestrel. Greyer. Thinner. Exactly as tidy."],
+["ka_kestrel","Mr Vey. You've come back up the steps. Nobody ever comes back up the steps."],
+["me","Rule nine. Withdrawn in good standing. I've brought the form."],
+["nar","She reads it. She reads it again. Then, for the first time he's ever seen, she laughs. Once, through her nose."],
+["ka_kestrel","You read the back of a form. Nobody reads the back of a form. I've been waiting twenty years for someone to read the back of a form."],
+["ka_kestrel","It needs a teacher. Not me. They've made me Registrar of the Hill, which means I write things down and I'm not allowed to sign anything that matters."],
+["me","And you'll have to tell them I'm here."],
+["ka_kestrel","By noon. Every returning student is reported to the Charter office. I always report, Mr Vey. You know that about me."],
+["nar","She dips her pen. She writes, slowly, so he can see. VEY. RETURNING. STATUTE NINE. Then, in the next column, where the Charter wants a reading: NOT READ. RETURNING STUDENTS ARE NEVER READ. STATUTE FOUR."],
+["ka_kestrel","Statute four is older than the Registry and older than the Charter. I found it on Saturday. I had a feeling I'd want it."],
+["ka_kestrel","I report. But I choose the words."],
+{"bg":"kaclass"},
+{"L":"me","R":"a4_ashe"},
+["nar","Professor Linnet Ashe lives at the top of the old tower now, in a room the size of a cupboard, with books on the bed and a cup of tea gone cold on the sill. She's been on probation for two years. Every letter she writes is read by somebody else first."],
+["nar","She looks at the form. She looks at him. The last time they were in a room together, he broke the thing she'd spent her life building."],
+["a4_ashe","They built it again, you know. Under the hall. They didn't ask me. They didn't need my notebooks. A lamp like that only has one shape, and I drew it, and now the shape's loose in the world without me."],
+["me","Can you hear it?"],
+["a4_ashe","At night. Through the floor. Children, mostly. Counting."],
+["nar","She picks up a pen. Her hand isn't quite steady."],
+["a4_ashe","If I sign this, they'll know it was me. I'll lose my rooms and my probation and probably my teeth."],
+["me","I can't break in. If I take anything by force, the Bet's gone and the Keepers sail for every shore. I need someone to let me in."],
+["a4_ashe","Then I'm the one who lets you in. How funny. I've been a lock for most of my life."],
+["nar","She signs. L. Ashe, Readings, on probation. She blots it like a woman blotting her own name off a list."],
+["a4_ashe","Here's a free lesson. They call down anyone with an odd light. They'll want you more than anything they've ever wanted. Don't hide. Be seen. And be ready to be invited."],
+{"bg":"kaboard"},
+{"music":"story"},
+{"L":"me","R":"ka_haddow"},
+["nar","In the corridor outside the great hall, somebody runs into him on purpose. Red hair going in four directions. A final-year's blue cord on his collar, slightly crooked."],
+["ka_haddow","You're BACK. Don't speak. I heard the gate went quiet and I thought, someone's either died or it's {N}. You look like someone who's been to the bottom of the sea and argued with it."],
+["me","Hi, Davy."],
+["ka_haddow","I'm still here. Final year. Still owe the Canal Board. Still four seconds. Except now they've put a note on my file. Holding knack, noted. I don't sleep much."],
+["nar","He drops his voice. He's never once in his life dropped his voice, and he's bad at it."],
+["ka_haddow","And my sisters made the glass. For the thing downstairs. Forty curved panes. The Charter paid in advance. My mom cried when she found out what it was for. She still took the money, because the Board."],
+["think","If I tell him why I'm here, he's in it. He's already on their list. One wrong step and they call him down for being my friend."],
+{"choice":[{"t":"Tell Davy why you're back.","note":"Davy will be in it with you, list or no list.","set":{"p2_davy_told":1},"steps":[["me","I'm here for what's under the hall. I can't break in. I need to know where the stairs are."],["ka_haddow","You said that to me once on a doorstep. That somebody should know where the stairs are. It was me. I said it."],["ka_haddow","Fine. I'm in. I'm terrified, but I'm in. Those are both true and I've stopped trying to pick one."]]},{"t":"Keep Davy out of it.","note":"Davy stays safe, and doesn't know.","set":{"p2_davy_safe":1},"steps":[["me","Davy. This term, don't sit near me. Don't wave. Keep your head down and get your papers and go home."],["ka_haddow","That's the worst thing you've ever said to me, and once you told me my glass looked like a bad egg."],["nar","But he goes. He looks back once from the end of the corridor, and doesn't wave."]]}]},
+{"bg":"kagate"},
+{"music":"tense"},
+{"L":"me","R":"a4_tuck"},
+["nar","Eleven at night. Tuck Marley, porter, finds {N} by the kitchen door with a tray already in his hands. Tuck's beard is grey at the edges now. He still keeps his mother in the porter's room, and he still carries the trays."],
+["a4_tuck","A porter may take a student to help carry. Duties, page two. I looked it up. I've never had a student want to."],
+["nar","Thirty trays go down the service stair from the kitchens every night. Bread, soup, a cup of milk on each. Tuck carries six at a time, five trips. {N} carries the rest."],
+["me","Who eats them?"],
+["a4_tuck","Nobody. That's the thing. I leave them at a door, and in the morning I bring them back up. Full. Soup gone cold with a skin on it. Six months ago it was four trays. Then nine. Now it's thirty."],
+["think","Thirty trays. Thirty people down there, and more every month. Nobody goes six months without eating unless they're dead or they don't need to."],
+["think","Not dead. Nobody sends soup to the dead. Somebody down there wants them kept. Asleep, then. Thirty people asleep under the hill."],
+{"bg":"examhall"},
+["nar","The stair comes out at the back of the Charter Hall. Three old classrooms knocked into one, long and cold and white. Desks in rows. On every desk, a thick ledger. And at every desk, a clerk made of brass and paper, writing."],
+["nar","They write all night. The city's light, house by house, Lantern Row and Canal Street and Dyer's Walk, copied out in columns. They don't look up. Their pens go scratch, scratch, scratch, like mice in a wall."],
+["a4_tuck","Don't stop. Don't talk. I walk past them every night. They don't mind me. I'm on their list."],
+["nar","{N} isn't on their list. Halfway down the hall, the nearest clerk stops writing. Then the next. Then a whole row, pens up, heads turning, the same way all at once."],
+["nar","They don't ask who he is. They just put their pens down and stand up."],
+["a4_tuck","Quiet. For pity's sake, quiet. If it gets loud up here, it gets loud down there."],
+{"music":"battle"},
+{"battle":{"id":"c172b1","name":"The Night Clerks","area":"examhall","tier":86,"mission":"clear","style":"vault","rule":"quiet","noise":25,"guards":[["ledgerling",6]],"waves":[[["ledgerling",18],["keeper",2]],[["ledgerling",20],["keeper",3]],[["ledgerling",22],["keeper",4]]],"tip":"The Charter's clerks have stopped writing and come for you. Break them all, but keep it quiet: loud skills bring more out of the floor, and wake whatever is downstairs."}},
+{"music":"tense"},
+["nar","The last clerk comes apart against a desk with a dry crunch, like stepping on a beetle. Its pages float down over the rows, blank. Its pen stays standing in the floorboard, shivering."],
+["nar","Nobody came up from below. Tuck lets out a breath he's been holding since the kitchen."],
+["nar","At the very back of the hall there's a door. Iron. New. A round lock, and on the lock a little sail inside a circle, stamped deep. Tuck stacks his thirty trays beside it, neatly, the way he does every night."],
+["a4_tuck","That's as far as I go. Nobody opens it. In the morning the trays are still there."],
+["nar","{N} doesn't touch the lock. He can't. He crouches down and lets one mote float off his fingertip, small and slow, and holds it near the keyhole."],
+["nar","It bends. Like smoke over a chimney. It leans toward the keyhole, stretches thin as a hair, and slides inside, and it's gone. He didn't let it go. It was taken."],
+["nar","He puts his palm flat on the floor. It's warm. Not stove-warm. The warm of something big breathing slowly, a long way down."],
+["log","Back on the hill. Kestrel wrote me in as not read, statute four. Ashe signed. Tuck carries thirty trays down every night and thirty back full."],
+["log","Something under the hall took my mote out of my hand. It's drinking."],
+{"gain":{"gold":4880,"xp":16640}},
+{"L":"me","R":"a4_tuck"},
+["a4_tuck","What is it? Down there? You can tell me. I carry its soup."],
+["me","I don't know yet. But it's hungry, and it isn't for soup."]
+]},
+{"id":"c173","act":25,"title":"Second Term","req":100,"blurb":"A week of real bread, old faces, and one empty bed.",
+"steps":[
+{"title":"A week of school"},
+{"bg":"kaclass"},
+{"music":"story"},
+{"L":"me","R":null},
+["nar","The room full of steps is the same. Benches rising to the back. Tall windows with the whole harbour in them. The chalkboard says THE CHARTER, with a line under it, in somebody's very straight hand."],
+["nar","The teacher is a clerk from the Auditors' office. Grey coat, soft voice, chalk on his cuffs. He's very good at it, which is the worst thing about him. It all sounds like common sense."],
+["nar","He says a city that is asked will sometimes say no. He says that's cruel, to make people choose, when they're tired and frightened and the sea is coming up. He says the Charter is kind because nobody has to decide. It's just taken, fairly, a little from everybody, like rain."],
+["nar","Thirty Row kids write it down. Fairly. Like rain."],
+["think","Six hundred and two people went down a cellar step with a candle last week, after curfew, to give. Nobody made them. Nobody even asked."],
+["nar","He doesn't say it. He didn't come up four hundred and twelve steps to win an argument with a clerk. He came to get downstairs. He sits on his hands and lets the lesson run off him like water off oilcloth."],
+{"bg":"kaboard"},
+{"L":"me","R":"wex"},
+["nar","Lunch is in the great hall. Real bread. Butter you can take as much of as you like. Half the Row kids eat like somebody might take the plate."],
+["nar","Wex drops onto the bench opposite with a Charter-blue robe on and a bread roll in each fist."],
+["wex","Look at me. Buttons. Bone ones. And four silver a month to my gran. She bought a chair. A whole chair. She sits in it and looks at it."],
+["me","Wex. They read you at the gate?"],
+["wex","Fire. Long-lasting. Same as Quill said. Except here they said it like it was good news. The man with the plate wrote holding knack and smiled at me. Nobody's ever smiled at my flame before."],
+["think","A flame that won't go out. Of course they want it."],
+["nar","Wex sells a rumour to the boy next to him for half a roll, and does the voice of the soup lady, and does the voice of the soup, and {N} laughs out loud in the middle of the great hall. Properly. Head back."],
+["nar","He can't remember the last time. Before the stairs on Lantern Row, probably. He stops, startled, like he's dropped something."],
+["wex","Still got it."],
+{"if":"p2_davy_told","then":[["nar","Every night that week, Davy finds him in the library after supper with a map of the old Collegium drains he's drawn from memory. He has the stairs right. He has every stair right."]],"else":[["nar","All week, Davy sits on the far side of the hall and doesn't wave. Once, passing in the corridor, he leaves a little pane of glass hanging in the air at {N}'s elbow. Four seconds. Then it cracks."]]},
+{"bg":"kagate"},
+{"L":"me","R":"ka_thorne"},
+["nar","On Sunday a black carriage stops at the gate with a family crest on the door and a velvet box on the seat. {N} knows that box. Brass plate, inside. The Thornes have had their son read every Sunday since he was six, to keep him steady."],
+["nar","Ansel Thorne walks down to the carriage. Pale gold hair. Older now, and not quite so tired. He speaks through the window for one minute. Then he steps back, and the carriage goes away with the box still on the seat."],
+["ka_thorne","Vey. I've stopped."],
+["me","Stopped what?"],
+["ka_thorne","Sundays. Two years ago, the week the big lamp broke, my reading came out higher than it's been since I was twelve. I sat in my room and worked out why. Then I said no. Today was the hundredth time I said it."],
+["ka_thorne","It feels like jumping off something. Every week. You'd think you'd get used to it."],
+{"bg":"kaboard"},
+{"L":"me","R":null},
+["nar","On Monday, Wex's bed is empty."],
+["nar","His robe is still on the end of it, buttons and all. On his pillow, a white slip, folded once. Called down. Nobody heard him go. A whole dormitory, and not one of them woke."],
+{"bg":"examhall"},
+{"L":"me","R":"a4_tuck"},
+["nar","That night Tuck carries thirty-one trays down the stair. {N} carries the last one himself, the extra one, and sets it down by the iron door with the sail on its lock."],
+["nar","He puts his hand flat on the iron. He could open it. One Lancet through the lock, one breath, and it would be done, and he'd be down the stairs before the trays stopped rattling."],
+["a4_tuck","You could, couldn't you. I can see it in your arm."],
+["me","And tomorrow every Keeper in the world gets on a ship. Every shore. Every kid with a holding knack."],
+["nar","He takes his hand off the door. It's the hardest thing he's done since he came home. He does it anyway."],
+{"bg":"kayard"},
+{"L":"me","R":"ka_coyle"},
+["nar","Next morning, Master Coyle leans on the drill yard gate with a cane, the leg that broke under him years ago still stiff as a post. He watches the yard like a man watching a flood come up his own street."],
+["ka_coyle","See the gallery, Vey? Up top. The white robes."],
+["nar","Three Keepers stand on the gallery over the yard, very still, hands folded in their sleeves."],
+["ka_coyle","They don't care who wins drill. They watch who can stand still. Who holds. Those ones get a slip on their pillow."],
+["me","Then I'll stand still."],
+["ka_coyle","You want to be picked? I've spent my whole life telling children not to be picked."],
+["me","I can't break in, sir. So I need to be invited."],
+["nar","Coyle stares at him. Then he spits on the sand, which is the closest he's ever come to saying yes."],
+["ka_coyle","Tomorrow. The whole yard. Every construct in the shed. Don't make me watch you die. I've got a bad leg and I'd never catch up."],
+{"bg":"kaclass"},
+{"L":"me","R":"a4_ashe"},
+["nar","That evening, in her cupboard of a room, Ashe hands him a lit candle and tells him to hold the flame still."],
+["nar","He can do it. He's done it. Dad taught him on the Rootway. He held long enough to kill a man who killed his sister. He holds it now, tight, and the flame stands up straight and shakes."],
+["a4_ashe","You hold like a fist. Fists get tired. Fists are for one blow."],
+["me","It worked for one blow."],
+["a4_ashe","Tomorrow you won't need one blow. You'll need to stand in the middle of a yard for a full minute and not move, while things try to make you. Hold like a floor. Floors don't get tired. Floors don't even know they're doing it."],
+["a4_ashe","Feet first. Feel the stone. Let it come up through you. The light sits on top, like a cup on a table."],
+["nar","He tries. He gets out of his hands and into his feet. Stone. Cold. Steady. The flame stops shaking. It stands there, still as a painted one, for a long breath, and then a longer one."],
+["nar","He opens his eyes. Ashe is looking at the candle like it insulted her."],
+["a4_ashe","Your sister could have done that at twelve. I had her on a list once. I never met her."],
+["me","She'd have hated you."],
+["a4_ashe","I know. I'd have deserved it. Go to bed."],
+{"bg":"kayard"},
+{"L":"me","R":"ka_coyle"},
+{"music":"battle"},
+["nar","Wednesday. The whole first year on the yard rail. Davy. Thorne with a monitor's band on his arm. The Keepers on the gallery, white and still."],
+["nar","{N} walks into the white circle in the middle of the sand. Coyle lifts his cane, and the shed doors open, all of them at once."],
+{"battle":{"id":"c173b1","name":"The Whole Shed","area":"kayard","tier":87,"mission":"survive","time":60,"waves":[[["ledgerling",22]],[["ledgerling",18],["keeper",3]],[["ledgerling",24],["keeper",4]]],"tip":"Every drill construct is loose at once, and the Keepers are watching who stands still. Stay alive in the yard and break whatever comes for you."}},
+{"music":"story"},
+["nar","He doesn't run. That's the thing everybody will talk about later. He stands in the circle with his feet on the stone and his light sitting quiet in him like a cup on a table, and every time something reaches him, it breaks."],
+["nar","The last construct comes for him on its brass legs, and he doesn't step, and it hits a shot it never saw leave his hand. It goes backwards into the shed wall and folds up like a deckchair and stays folded."],
+{"L":"me","R":"ka_thorne"},
+["ka_thorne","You didn't move. Your feet didn't move once."],
+["me","Feet are the point, apparently."],
+["nar","Up on the gallery, one of the Keepers unfolds a hand from her sleeve and writes something on a slip of white paper."],
+["log","A week on the hill. The Charter clerk says asking is cruel. Thorne said no to his Sunday plate a hundred times. Wex got called down. Thirty-one trays."],
+["log","Ashe: hold like a floor. I stood in the circle a whole minute. The gallery wrote it down. Eleven days."],
+{"gain":{"gold":4920,"xp":16760}},
+{"music":"tense"},
+{"bg":"kaboard"},
+{"L":"me","R":null},
+["nar","After supper, there's a slip of white paper on his bread plate. Folded once. The hall goes quiet around him. Nobody looks."],
+["nar","Vey. Called down. Tomorrow, at the night bell. You are invited. And at the bottom, in neat brown ink he's seen once before, on a letter for a girl who never came."],
+["nar","With the Bursar's compliments. A. Grell."]
+]},
+{"id":"c174","act":25,"title":"Grell","req":100,"blurb":"A spiral stair, a ledger with a column nobody reads, and a man who keeps to the paper.",
+"steps":[
+{"title":"Thursday"},
+{"bg":"office"},
+{"music":"tense"},
+{"L":"me","R":"a6_grell"},
+["nar","The bursar's office is up a little spiral stair in the east wing. BURSAR on the door in thin brass letters, and under it a newer plate, very shiny. A. GRELL."],
+["nar","{N} knocks. Three times, polite as a lodger. He's never knocked on anything so carefully in his life."],
+["nar","Grell is at his desk with a white ledger open and a fire going. A window full of harbour. His coat is on the hook, and the hem of it is still damp, the way it always was. Some things don't change."],
+["a6_grell","Vey. Good. I hoped you'd come before tonight. Sit. You'll want to shout. Shout sitting down, it's better for the stairs."],
+["me","You built a lamp under the hill and fed it the city."],
+["a6_grell","I built a lamp under the hill and it fed the Auditors, so the Auditors didn't feed on the city. There's a difference. I'm the one who has to know the difference, so nobody else does."],
+["nar","He turns the ledger round. He's proud of it. Neat columns. Light drawn per week. Auditors' share. Wall held. Every line adds up."],
+["a6_grell","Six months. The sea hasn't come up a finger since we lit it. Nobody's been collected. Nobody's drowned. You were away. You didn't see the winter before it, when the water came over Tide Street every spring tide and people slept on their roofs."],
+["me","And the Saltmere dead in the wall? It stopped humming."],
+["a6_grell","They chose the wall. You were there. I'm drawing a little off the top. They've got two thousand souls of light and a wall that only needs half."],
+["me","And the children?"],
+["a6_grell","They sleep. Warm. A month of service, then home, a bit grey at the fingers, four silver a month to their families. Nobody cries. I check. I go down every Friday and nobody is crying."],
+["nar","{N} takes an envelope out of his coat and puts it on the desk. Thick white paper. The chalk circle in the wax. Addressed to Miss Pia Vey."],
+["me","You signed this. Eight weeks after she died."],
+["a6_grell","I sign them all. I don't read the names. It's fairer that way. Nobody can say I picked."],
+["me","Read this one."],
+["nar","Grell reads it. His face doesn't fall. It goes very careful, like a man walking on ice who's just heard it crack somewhere behind him."],
+["a6_grell","I'm sorry. I am. But if I stop signing, the Auditors stop waiting, and then it isn't one letter to a dead girl, it's every house on your street with a hook through the door. You've seen collecting. I've read about it. I didn't need to see it."],
+["a6_grell","My mother drowned in the Low Ward when I was nine. The wall was short that year. Not by much. A few hundred people's worth of light. Nobody was asked to give it. Nobody gave it. I was on the roof. She wasn't."],
+["a6_grell","So don't tell me about asking. I've seen what happens when you wait for people to want to."],
+["me","There's a Bet. Ten days left. If the world gives when it's asked, the Tithe stands down. Your lamp's not needed."],
+["a6_grell","If. I can't run a city on an if, Vey. I said that to you once at a council table and I was right then too."],
+{"music":"sad"},
+["nar","{N} doesn't argue. He looks at the ledger instead. Not at the totals. At the narrow column on the far right, the one Grell hasn't decorated. Called down. Returned."],
+["nar","Thirty-one names in the first column. The first ones are six months old. In the second column, nothing. Not a single date."],
+["me","A month of service. You wrote that. Who's come back?"],
+["a6_grell","They're on extended service. It's in the terms. The families are paid."],
+["me","Have you seen one? Walking around? Grey at the fingers?"],
+["nar","Grell opens his mouth. Then he looks at his own column, very slowly, as if he's only just learned to read it."],
+["a6_grell","I go down on Fridays. They're asleep. They're always asleep."],
+{"if":"p2_davy_told","then":[{"bg":"kaboard"},{"L":"me","R":"ka_haddow"},["nar","At noon, Davy catches him on the stairs with flour on his sleeve from the kitchens and his heart going so fast {N} can see it in his neck."],["ka_haddow","My sisters' panes. I asked Mom, by note, in the bread basket. She says she couldn't help herself. Every pane she's ever made has a soft seam, low on the left, so if it breaks it breaks safe and doesn't burst in somebody's face. She put one in all forty."],["ka_haddow","Low on the left. You'll know it. It looks like a hair."],["me","Davy. Thank you."],["ka_haddow","Don't. If you thank me I'll realise what I've done and be sick."]],"else":[]},
+{"bg":"kagate"},
+{"music":"tense"},
+{"L":"me","R":"a6_grell"},
+["nar","In the afternoon, Grell walks him to the gate himself. He says it's to show the Keepers the invitation is proper. {N} thinks it's because Grell doesn't want to be alone with his ledger."],
+["nar","They don't get there. Six Pruners are coming up the steps from the city, fast, with a grey Auditors' seal on a paper and their hooks already out. Crane's men. Not Sallow's."],
+["nar","The one in front says, very politely, that the Auditor would prefer the boy taken down now, and not at any bell."],
+["a6_grell","No. He's invited. The slip says the night bell. I wrote the slip. I'm the Bursar, and the Charter's terms are the Charter's terms, and you'll keep to the paper."],
+["nar","The Pruner looks at him the way you'd look at a dog that's learned to talk. Then he puts a hook through Grell's sleeve and pulls him off his feet onto the steps."],
+["me","Thanks. That counts as starting."],
+{"music":"battle"},
+{"battle":{"id":"c174b1","name":"Keep to the Paper","area":"kagate","tier":87,"mission":"protect","protect":"a6_grell","ally":"a6_grell","waves":[[["pruner",14]],[["pruner",10],["ledgerling",10]],[["pruner",16],["keeper",3]]],"tip":"Crane's Pruners came to drag you down early, and hooked the Bursar for arguing. They struck first. Keep Grell alive on the steps."}},
+{"music":"tense"},
+["nar","The Pruner in front tries to run back down the hill. On the four-hundredth step he misses his footing, and the next twelve aren't kind to him. He stops at the bottom against the gatepost, with his hook still in his hand, and doesn't get up."],
+["nar","Grell sits on the top step with his sleeve torn and blood on his wrist. He looks down the hill at the man at the bottom for a long time."],
+["a6_grell","Somebody down south got frightened and sent the wrong order. That's all. The Charter's sound. The Charter has terms."],
+["me","They just tried to break them."],
+["a6_grell","And you kept them. And so did I. That's what terms are for. Somebody has to keep them, or there's nothing."],
+["think","He means it. He's bleeding on the steps and he still means it."],
+["log","Grell built it to keep the Auditors off us. He's sure. Thirty-one called down. None came back. He's never checked."],
+["log","Crane's men tried to drag me early. Grell stood in their way for the sake of the paper."],
+{"gain":{"gold":4960,"xp":16880}},
+{"bg":"archive"},
+{"music":"deep"},
+{"L":"me","R":"a6_grell"},
+["nar","The night bell. A Keeper in white opens the iron door with the sail on the lock, and stands aside, and says please. Grell goes first with a lantern. He goes down these stairs every Friday."],
+["nar","The stairs go past the old research floor, past where the hill should stop. It gets warm. Then hot. The air goes thick and sweet, like the inside of a loaf."],
+["nar","Two years ago {N} came down here and smashed the big lamp to bits. They've built it again. It isn't a lamp now."],
+["nar","It's an engine. It fills a cave as tall as a church, all brass ribs and pipes and glass. Forty curved panes of glass, each one as big as a door, round a heart of light that turns slowly like a wheel. Pipes come out of every wall into it. Old iron, new brass. Every one glowing gold."],
+["nar","He's seen that gold before. In the siege, when the Saltmere dead came up out of the Saltgate's stone and put their hands on it."],
+["nar","And round the foot of the engine, in a ring, are cradles. Long, glass-lidded, like the trays a baker cools bread on. Thirty-one. Children lie in them in their nightclothes, asleep, with brass cuffs on their wrists. The tips of their fingers have gone grey. Their mouths move, very slowly, all together."],
+["nar","The fourth cradle has Wex in it. Three days. He's already thinner."],
+["a6_grell","There. You see? Nobody's crying."],
+["nar","Behind the glass, the heart of the engine turns. And every pane of glass, all forty, turns its bright face toward {N} at once, the way flowers turn to a window."]
+]},
+{"id":"c175","act":25,"title":"The Dead Speak","req":100,"blurb":"Called down at last, and a voice in the pipes that's been waiting a long time.",
+"steps":[
+{"title":"Under the hill"},
+{"bg":"archive"},
+{"music":"deep"},
+{"L":"me","R":"p2_keeper"},
+["nar","A Keeper comes out from behind the engine. A tall woman in white, with milky eyes and grey hands folded in her sleeves. She doesn't hurry. Nobody down here hurries."],
+["p2_keeper","Mr Vey. You were invited. Thank you for coming."],
+["nar","She shows him with one open hand. At the end of the ring of cradles there's one more. Longer than the others. Empty. The cuffs inside it are open, waiting, sized for a grown man's wrists."],
+["p2_keeper","The others hold a little each. You would hold all of it. The wall, the Auditors' share, everything, for a hundred years. The children could go home tonight. Every one."],
+{"L":"me","R":"a6_grell"},
+["nar","Grell has gone very still beside him. {N} can see the sum happening behind his eyes. One for thirty-one. It's the best sum he's ever seen."],
+["a6_grell","Vey. I'm asking. I've never asked you for anything. One, instead of all of them. Think what that buys."],
+["nar","It's the first time Grell has ever asked anybody for anything. {N} can hear what it costs him. He looks at Wex in the fourth cradle, grey to the knuckles, lips moving."],
+["think","Thirty-one kids go home. The wall holds. And the Tithe gets its sliver back, inside a cradle, and every other shore keeps paying forever."],
+["think","It's a good sum. That's what makes it a trap."],
+["me","No."],
+["nar","One word. Polite. He was invited. He came. He's allowed to say no to an invitation. That's what makes it an invitation."],
+["nar","The engine doesn't like the word. Every pane of glass flares at once. The brass cuffs on the arms over his head snap open and swing down at him, reaching for his wrists, and the Keeper steps back out of the way like a waiter clearing a table."],
+["me","It reached first. Grell. Get behind something."],
+{"if":"p2_davy_told","then":[["think","Low on the left. Looks like a hair."]],"else":[["think","Forty panes. One heart. Find where it breaks."]]},
+{"music":"boss"},
+{"battle":{"id":"c175b1","name":"The Keeper Engine","area":"lampzero","tier":88,"mission":"boss","boss":"a25_keepers","ally":"a6_grell","waves":[[["keeper",4],["ledgerling",10]],[["keeper",5],["ledgerling",14]],[["keeper",6]]],"tip":"The engine reached for you first. Break it, pane by pane, and keep moving: don't let the cuff-arms close on you."}},
+{"music":"tense"},
+{"if":"p2_davy_told","then":[["nar","He finds the first soft seam on the third pane, low on the left, thin as a hair, just where Davy's mom always puts it. One mote, and the pane splits along the seam and falls out of its frame whole, like a door opening. Then the next. Then the next. Mrs Haddow's rule. Break safe. Not one splinter goes near a cradle."]],"else":[["nar","He finds the weak place the hard way, cracking pane after pane until one splits clean down a seam low on the left, thin as a hair. After that he knows where to hit. By the end his nose is pouring blood and his arms have gone numb to the elbow, and there's glass all over the floor."]]},
+["nar","The heart of the engine is open now. A wheel of light the size of a cart, turning in a cage of brass, with grips on its side worn smooth by other hands. The gold pipes from the walls are still pouring into it. The dead are still being drunk."],
+["nar","But the panes are gone and nothing's holding the light still. It starts to run backwards. Up the pipes. Out of the cradles. Back toward the walls, toward the Saltgate, toward the people it came from. The children's cuffs click open one by one."],
+{"L":"me","R":"a6_grell"},
+["a6_grell","No. No, no. If it all goes back, the Auditors get nothing. Nothing this month. They'll come. They'll come collecting. You've seen it."],
+["me","Abel. Leave it."],
+["a6_grell","Just a month. One month's worth. For the city. That's all. Somebody has to pay."],
+["nar","He drops his lantern. He takes hold of the brass grips on the side of the heart with both hands, the way you'd take the handles of a wheelbarrow, and pulls, trying to swing the light into the city line before it can get away."],
+["nar","The heart is broken. It can't hold anything any more. It can only do the one thing it was built for."],
+["nar","It drinks him."],
+["nar","It happens fast. The grey runs up from his fingers to his wrists, his elbows, his shoulders, like ink up a blotter. He tries to let go. His hands won't open. His mouth opens instead, and what comes out of it isn't a sound, it's light, a thin gold thread of him, pulled out through his teeth into the wheel."],
+["nar","{N} gets halfway there. The cage shuts. The brass bars fold in on the heart like fingers closing round a coin, and Grell is inside them, and the whole engine sags down on itself with a long iron groan, and grinds, once, and is still."],
+["nar","When the dust settles there's a lump of bent brass on the floor and a dark glass ball in the middle of it, about the size of a head. Grell's coat is caught in the bars. The hem is still damp."],
+{"music":"sad"},
+{"L":"me","R":"wex"},
+["nar","Behind him, somebody sits up in a cradle and bangs his head on the glass lid."],
+["wex","Ow. That's not my bed. Is that my bed? Why does my bed have a lid?"],
+["nar","{N} lifts the lid off. Wex looks at his own fingers, grey to the second knuckle. He looks at the wreck. He looks at {N}, who is covered in glass and blood and is shaking, very slightly, all over."],
+["wex","You look awful. I mean that kindly."],
+["nar","{N} laughs. It comes out wrong, half a cough. Wex leans over the side of the cradle and puts his forehead against {N}'s shoulder and leaves it there, and doesn't sell anybody anything for a whole minute."],
+["nar","One by one, all along the ring, the other cradles open. Thirty-one kids, waking in a cave, crying for their mothers. The two Keepers left standing go up the stairs without a word, fast, the way people leave a house that's on fire."],
+{"L":"me","R":"p2_hester"},
+["nar","Then the pipes speak."],
+["nar","Not counting. One voice, out of the biggest pipe, the one that runs from the Saltgate. A woman's voice, sharp as a clothes peg, and not at all pleased."],
+["p2_hester","Who's that down there making all that racket? That's a Vey racket. I'd know it in my sleep, and I've been asleep a while."],
+["me","Hester. It's me."],
+["p2_hester","Six months we've been pulled down a straw like lemonade. Then just now it stopped, and the whole wall felt it. Your doing?"],
+["me","Mostly. A man called Grell built it. It took him at the end."],
+["p2_hester","Then he goes on our list, whatever he did. We keep a good list down here. Two hundred years and we've never lost a name."],
+["nar","{N} takes a book out of his coat. Small. Soft grey cover. Pages full of washing lists in a tidy old hand, and in the margins, little notes. Hold low. Breathe out, not in. Feet first. He holds it up to the pipe, which is stupid, because a pipe doesn't have eyes. He does it anyway."],
+["me","I've got your washing book. Maud gave it to me."],
+["nar","The pipe goes quiet. For a long time it's so quiet that he thinks she's gone."],
+["p2_hester","Maud. Our Maud. The white ship came, and the men walked up the sand with a list and read her name off it like a grocery order. Five years old. She had my blue ribbon in her hair."],
+["me","She kept your book for two hundred years. She learned to hold from your notes in the margins. At the end, at a town called Hush, a wave came over the roofs. She put herself in front of it and kept it standing, so the people could get up the cliff. She kept it standing as long as she lasted."],
+["p2_hester","Did they get up the cliff? The people?"],
+["me","Half of them. Because of her. The other half was my fault."],
+["nar","Another long quiet. Then the voice comes back, rougher."],
+["p2_hester","Half's a lot of people, child. She was always better at holding than me. I just wrote it down."],
+["p2_hester","Keep the book. Write in it. It's a washing book, not a holy one. It's meant to get dirty."],
+["nar","Then, quieter, almost to herself."],
+["p2_hester","My blue ribbon. Two hundred years. I hope she lost it somewhere nice."],
+["log","Called down. Grell asked me to lie down for the children. I said no. The engine reached first. It's broken."],
+["log","Grell took the grips to keep a month for the city. It took him instead. Wex is alive. All thirty-one."],
+["log","Told Hester about Maud. She said keep the book."],
+{"gain":{"gold":5000,"xp":17000}},
+{"music":"tense"},
+{"bg":"kagate"},
+{"L":"me","R":"wex"},
+["nar","It takes until dawn to carry everybody up. Some of the kids can walk. Most can't. {N} carries Wex on his back the whole four hundred stairs, and Wex complains about the service for every one of them."],
+["nar","At the top, the great hall is grey with early light. {N} walks out onto the Collegium steps."],
+["nar","Below, at the bottom of the hill, behind the iron gate, the whole city is standing."],
+["nar","Thousands. In nightclothes, in coats, in boots. In the middle of the night, the one white window on the hill went out, and they all came out of their houses to see why. Every one of them is holding a light. Candles. Matches. Blue flames on fingertips. None of them has a chalk mark on it."]
+]},
+{"id":"c176","act":25,"title":"Visiting Day","req":100,"blurb":"A key, a bell, a vote on the steps, and a flame that never goes out.",
+"steps":[
+{"title":"Dawn on the steps"},
+{"bg":"kagate"},
+{"music":"tense"},
+{"L":"me","R":null},
+["nar","The iron gate is shut. Behind it, on the inside, a line of grey hoods. Crane's Pruners, twenty of them, hooks at their belts. On the outside, the whole city, holding up its lights, waiting."],
+["nar","{N} waits on the top step with thirty-one grey-fingered kids behind him, and keeps his hands still. He could take that gate off its hinges with one shot. The Pruners know it. They're watching his hands."],
+["think","Not one broken door. If I open it, I've answered for them. Every Keeper on every shore, tonight."],
+{"if":"p2_ask_whole","then":[["nar","Somebody in the crowd starts saying something. Then more people. It isn't a song. It's the end of his own question, the line he put on the lamp, said back up the hill by a few thousand people who've heard it from Hanne. If too few, they take my city and me."],["nar","Except they've changed one word. My city. They're saying our."]],"else":[["nar","Somebody in the crowd starts saying something. Then more people. It's his own question, the one Hanne copied off a buoy. Will you give one spark, if asked. Then, after it, a few thousand people answer it, out loud, on the hill. Yes."]]},
+{"L":"me","R":"a4_ashe"},
+["nar","Behind him, the great hall door opens. Professor Linnet Ashe comes out in a coat over her nightgown, with chalk on her sleeves and a big old key in her fist."],
+["a4_ashe","I'm staff. I have a key. Statute two. The gate stands open on visiting days for the families of students."],
+["me","It's not a visiting day."],
+["a4_ashe","It is now. I've just decided. I'm on probation. What are they going to do, put me on more of it?"],
+["nar","She walks down the steps and through the line of Pruners like they're coat stands. She puts the key in the lock. She turns it. The gate swings in on its own weight."],
+["nar","The city comes up the hill."],
+["nar","The Pruners don't wait for anyone to give an order. A man in fishing boots runs past them toward the kids on the steps, shouting a girl's name, and the nearest Pruner swings a hook at the back of his neck."],
+["nar","Everybody sees it. Two thousand people see it."],
+{"music":"battle"},
+{"battle":{"id":"c176b1","name":"Visiting Day","area":"kagate","tier":88,"mission":"hold","time":60,"waves":[[["pruner",18]],[["pruner",14],["keeper",3]],[["pruner",20],["ledgerling",10]]],"tip":"Crane's Pruners struck at the families first. Hold the Collegium steps until every child is through to their people."}},
+{"music":"story"},
+["nar","One Pruner runs for the gate and finds it full of people. He tries to go over it instead. The spikes along the top of the Collegium gate were put there to look grand. They are still spikes. He stays up there."],
+["nar","Then the kids go down and the families come up, and they meet halfway, in one big knot on the steps that nobody can untie for ten minutes."],
+["nar","Wex's gran comes up the hill carrying the chair she bought with his four silver, because she wasn't leaving it alone in an empty house. She puts it down on the steps, sits Wex in it, and stands in front of him with her arms folded like a bodyguard."],
+["wex","Gran. Gran, people are looking."],
+["nar","She tells the people to look somewhere else. They do."],
+{"L":"me","R":"maren"},
+["nar","Mom comes up through all of it, not running. She looks at {N}. Covered in glass dust and dried blood. She doesn't ask if he's hurt. She asks the other thing."],
+["maren","Who's missing?"],
+["me","Grell. He's under the hill. There isn't anything to carry up."],
+["nar","Mom closes her eyes for a second."],
+["maren","He gave at my Table every single Tuesday. Before the Charter. Never missed. Said my tea was stewed and drank two cups."],
+["maren","Then he'll go in Teo's book with everyone else. Name first. Whatever came after."],
+{"L":"me","R":"calloway"},
+{"music":"tense"},
+["nar","Nobody wants to go down to the Old Court. So the council sits where it is, on the Collegium steps, in a row, like people waiting for a ferry. Calloway has brought her little hand bell. She rings it, and the hill goes quiet from the top step to the gate."],
+["calloway","Emergency sitting. One question. Does the Charter stand? Those for ending it, hands up. Those against."],
+["nar","Five for. Five against. The Auditors' ships are still in the harbour. People are frightened. People have been frightened for six months, and it was working."],
+["nar","One hand hasn't gone up. The councillor for Tannery Lane. The same seat that broke the tie on the Giving Table, years ago, in the Old Court. A new councillor in it now, a young woman with dye on her hands, looking at her own lap."],
+["think","Don't argue. Mom never argues at the Table."],
+["nar","{N} goes down three steps and crouches beside her, so nobody else can hear."],
+["me","Councillor. I'm asking you to help. You don't have to. If you vote no, I'll still say thank you."],
+["nar","She doesn't answer. She looks past him at the steps, at the grey-fingered kids in nightclothes being wrapped in their parents' coats. One of them is a girl in a dyer's apron with the councillor's own red hair. Her little sister."],
+["nar","She puts up her hand. Six to five."],
+{"L":"me","R":"wex"},
+["nar","Tuck brings the Charter out of the bursar's office, in its frame, and someone breaks the glass on a step and holds the paper up. A long white sheet. A. Grell, for the council. The grey Auditors' seal."],
+["nar","{N} doesn't touch it. He can't. It's theirs until the city says it isn't, and the city just said. He keeps his hands behind his back like a boy waiting outside the head's office."],
+["wex","Can I? I've only got a bit left. But it won't go out. It never goes out. That's the whole reason they wanted me."],
+["nar","He holds up one grey finger. A blue flame, the size of a thumbnail, stubborn as a goat. The corner of the Charter catches. It curls, browns, and then the whole sheet is burning, and the wind off the hill takes the black flakes out over the roofs toward the harbour, toward the Auditors' ships at anchor."],
+{"L":"me","R":"p2_tamsin"},
+["nar","Tamsin has watched it all from a low step with her arm in a sling, reading it the way she reads everything, like a page."],
+["p2_tamsin","You didn't break it. You were invited down. A teacher let them in. They struck first. The city voted. A boy whose flame was on their own list burned it."],
+["p2_tamsin","The Bet stands. Sallow will hate that. She'll also write it down very carefully, and underline it."],
+{"if":"p2_davy_safe","then":[{"L":"me","R":"ka_haddow"},["nar","Davy finds him on the steps, at last, and stands in front of him with his arms folded."],["ka_haddow","You kept me out. On purpose. I want to be furious. But I've got all my fingers, and they're pink, and Mom's down there. So I'm saving it. I'll be furious next week."]],"else":[]},
+{"bg":"kaclass"},
+{"L":"me","R":"ka_coyle"},
+{"music":"story"},
+["nar","Afternoon. The room full of steps, empty, with the harbour in the windows. Three people are waiting at the front desk. Coyle with his cane. Kestrel with the register. Ashe with her cold tea."],
+["ka_coyle","Vey. The Senate met at lunch. What's left of it. You're offered a place. A real one. Not the seat. No reading, ever. Paid for by the hill, and the hill owes you a great deal more than that."],
+["ka_kestrel","For after. Whatever after is. It'll be in the register, waiting, when you want it."],
+["a4_ashe","We'd like you to come back and be taught something. Possibly by us. Possibly we'd learn something too. Nobody's sure."],
+["think","After. There's a Root under the sea and a Flower coming and nine days left on a Bet. After's a long way off."],
+{"choice":[{"t":"Say yes. For after.","note":"A place on the hill, waiting, once this is over.","set":{"p2_seat_yes":1},"steps":[["me","Yes. For after. Put my name down."],["nar","Kestrel writes it. VEY. Not bursary. Not returning. Just a name and a space after it."],["ka_coyle","Good. Quarter to seven on my yard. I'll be watching, and this time I don't have to pretend I'm not."]]},{"t":"Ask them to hold the offer. Decide after.","note":"The place stays open. You'll answer when you can.","set":{"p2_seat_ask":1},"steps":[["me","Ask me again. After. If there's an after. I don't want to promise something I can't come back for."],["ka_kestrel","Then I'll ask again. I'm good at waiting. I waited twenty years for someone to read the back of a form."],["a4_ashe","Don't make us wait twenty years. Coyle won't last."]]}]},
+["log","Ashe turned her key and the whole city walked in. Six to five on the steps. Wex burned the Charter with a flame they'd put on a list."],
+["log","Grell goes in Teo's book. The hill has offered me a place, for after."],
+{"gain":{"gold":5040,"xp":17120}},
+{"bg":"wall"},
+{"music":"tense"},
+{"L":"me","R":"hanne"},
+["nar","At sunset {N} climbs the Saltgate tower. Hanne is relighting her lamp with a match and a lot of language, because the Charter men took the good wick."],
+["nar","The wall under his feet is humming again. Low, like somebody singing in another room."],
+["hanne","Here. Read this. Every shore is saying it. Kell. Calder. Hush. Your three with no names. At the same time, which doesn't happen. Light's never all the same time."],
+["nar","She holds out her slate. Three words, over and over, in her quick hand."],
+["nar","THE SEA STOPPED."],
+["nar","{N} looks out. The tide was going out an hour ago. Now it isn't going anywhere. No wind on the water. No wave. Not a ripple, from the foot of the wall to the edge of the world, flat as a plate."],
+["nar","Like something very big, very far down, has just stopped breathing out."]
+]}
+],
+"jobs":[{"id":"j_a24_hooks","name":"Loose Hooks","giver":"maren","tip":"Pruners have been creeping round the Row at night with their hooks out. Clear the lanes before the Friday table.","req":55,"area":"charter","tier":85,"mission":"clear","waves":[[["pruner",18]],[["pruner",16],["ledgerling",8]],[["pruner",22],["keeper",3]]],"boss":null,"reward":{"gold":4800,"xp":10200},"bg":"charter","intro":[{"L":"me","R":"maren"},["maren","Mrs Fenn saw grey hoods in Rope Lane last night. Three of them. They were looking at doors."],["me","Looking for what?"],["maren","Whose door opens on a Friday. I want them gone before the soup's hot."]],"outro":[{"L":"me","R":"maren"},["nar","The last Pruner tries to hide in a water butt. {N} drives his heel into the barrel and the staves burst, and the Pruner goes down with the water into the gutter, hook first, and stays there."],["maren","Good. Now carry the table up. My back isn't what it was, and neither is yours, whatever you think."]]},{"id":"j_a24_eels","name":"Wreck Water","giver":"a3_pim","tip":"Root-eels are nesting in the wrecks along the Rootway and fouling the Present's hull. Clear them out while Pim scrapes.","req":58,"area":"rootway","tier":86,"mission":"survive","time":50,"style":"chase","harpoon":0.15,"waves":[[["rooteel",14]],[["rooteel",18],["unlit",4]],[["rooteel",22]]],"boss":null,"reward":{"gold":4900,"xp":10400},"bg":"rootway","intro":[{"L":"me","R":"a3_pim"},["a3_pim","There's a nest in the old wreck off our bow. Eels as long as the mast. They keep chewing my rudder."],["me","How long do you need?"],["a3_pim","Long enough to scrape her clean. Don't let them on deck. I just mopped."]],"outro":[{"L":"me","R":"a3_pim"},["nar","The biggest eel gets its head caught in the wreck's broken hatch. {N} brings the hatch down on it. Its body thrashes for a long minute in the black water, then sinks in pieces."],["a3_pim","Rudder's clean. Deck's a mess. I'm counting that as a draw."]]}],
+"pits":[]
 });})();

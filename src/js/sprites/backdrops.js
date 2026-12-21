@@ -48,22 +48,22 @@ var L={
  title:{g:['#060814','#ffd080',.25],b:.4,f:'fog'},
  rift:{b:.4,g:['#180404','#ff7040',.25],f:'embers'},
  tower:{b:.35,g:['#201030','#ffd0e0',.2],f:''},
- iceline:{b:.6,g:['#0c1428','#fff0e0',.3],f:'snow'},kell:{b:.65,g:['#0a1028','#ffd890',.35],f:'snow'},tithepost:{b:.5,g:['#101420','#ffffff',.25],f:'snow'},
- lampzero:{b:.8,g:['#0c0804','#ffc860',.45],f:'motes_gold'},rootway:{b:.8,g:['#020a10','#6fffd0',.4],f:'motes_teal'},
+ iceline:{b:.4,g:['#0c1428','#fff0e0',.3],f:'snow'},kell:{b:.4,g:['#0a1028','#ffd890',.3],f:'snow'},tithepost:{b:.4,g:['#101420','#ffffff',.25],f:'snow'},
+ lampzero:{b:.4,g:['#0c0804','#ffc860',.3],f:'motes_gold'},rootway:{b:.4,g:['#020a10','#6fffd0',.3],f:'motes_teal'},
  deep:{b:.4,g:['#021018','#7ff0ff',.25],f:'bubbles'},shaft:{b:.4,g:['#040810','#7fd8ff',.25],f:'motes_blue'},
  siegewall:{b:.4,g:['#140806','#ff8a40',.25],f:'embers'},calder:{b:.55,g:['#1a1008','#ffe0a0',.3],f:'motes_gold'},
- harbourdusk:{b:.6,g:['#180c20','#ffb870',.35],f:'motes_gold'},epilogue:{b:.35,g:['#180c20','#ffc880',.25],f:'lanterns'},
- flowerstem:{b:.75,g:['#100820','#ff9ad0',.4],f:'petals'},flowerheart:{b:.8,g:['#200818','#ffb0e0',.4],f:'petals'},
+ harbourdusk:{b:.4,g:['#180c20','#ffb870',.3],f:'motes_gold'},epilogue:{b:.35,g:['#180c20','#ffc880',.25],f:'lanterns'},
+ flowerstem:{b:.4,g:['#100820','#ff9ad0',.3],f:'petals'},flowerheart:{b:.4,g:['#200818','#ffb0e0',.3],f:'petals'},
  hush:{b:.3,g:['#04060c','#ffe0a0',.25],f:'fog'},unlitcamp:{b:.3,g:['#08080c','#ffd090',.2],f:''},
  floodcamp:{b:.3,g:['#0c0c14','#ffb860',.2],f:'fog'},ironship:{b:.35,g:['#080c14','#ffd090',.25],f:'fog'},
  blackship:{b:.35,g:['#060810','#ffd090',.25],f:'fog'},hollow:{b:.2,g:['#0c0c10','#e0e0e8',.2],f:'fog'},
  ironrow:{b:.6,g:['#0c0a08','#ffc070',.4],f:'motes'},scaletower:{b:.35,g:['#0c0818','#ffd890',.25],f:'motes_gold'},
- weighhouse:{b:.3,g:['#100c14','#fff0c0',.2],f:'motes'},countingroom:{b:.6,g:['#120c08','#ffd090',.4],f:'motes'},
- saltmerelow:{b:.45,g:['#0c1018','#e8f0ff',.3],f:'fog'},whitesails:{b:.45,g:['#101828','#fff8e8',.25],f:''},
- pressout:{b:.2,g:['#0c1018','#f0f8ff',.2],f:'fog'},pressin:{b:.6,g:['#0c1420','#bff4ff',.3],f:'motes'},
- tithe:{b:.5,g:['#0c1828','#fff4d8',.3],f:''},p2archive:{b:.6,g:['#120c08','#ffd090',.4],f:'motes'},
- charter:{b:.7,g:['#060a18','#e8f0ff',.4],f:'fog'},shoresharbour:{b:.45,g:['#14102a','#ffd8a0',.3],f:''},
- examhall:{b:.55,g:['#120c08','#ffe0a0',.4],f:'motes'}
+ weighhouse:{b:.3,g:['#100c14','#fff0c0',.2],f:'motes'},countingroom:{b:.4,g:['#120c08','#ffd090',.3],f:'motes'},
+ saltmerelow:{b:.4,g:['#0c1018','#e8f0ff',.3],f:'fog'},whitesails:{b:.4,g:['#101828','#fff8e8',.25],f:''},
+ pressout:{b:.2,g:['#0c1018','#f0f8ff',.2],f:'fog'},pressin:{b:.4,g:['#0c1420','#bff4ff',.3],f:'motes'},
+ tithe:{b:.4,g:['#0c1828','#fff4d8',.3],f:''},p2archive:{b:.4,g:['#120c08','#ffd090',.3],f:'motes'},
+ charter:{b:.4,g:['#060a18','#e8f0ff',.3],f:'fog'},shoresharbour:{b:.4,g:['#14102a','#ffd8a0',.3],f:''},
+ examhall:{b:.4,g:['#120c08','#ffe0a0',.3],f:'motes'}
 };
 function cfg(n){return L[n]||D}
 /* ---------- still-layer finish (runs once per built layer) ---------- */

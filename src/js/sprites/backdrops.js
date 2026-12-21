@@ -23,7 +23,7 @@ var L={
  kaclass:{g:['#121018','#ffe6b0',.35],b:.45,r:[[.2,.0,.45,.2,1.1,'#fff2cc',.12]],f:'motes'},
  seam:{g:['#04141a','#8ff7ff',.3],b:.45,f:'motes_teal'},
  kayard:{g:['#18120a','#ffe0a0',.3],b:.4,h:[.55,.2,'#fff0d0',.08],f:'dust'},
- market:{g:['#1a1020','#ffd090',.3],b:.4,f:'dust'},
+ market:{g:['#2a2030','#fff0d0',.2],b:.2,f:'dust'},
  kagate:{g:['#141018','#ffe0b0',.3],b:.45,h:[.6,.2,'#ffffff',.08],f:''},
  kbculvert:{g:['#0a0816','#b8a8ff',.4],b:.55,p:[[.5,.5,.35,'#c8b8ff',.12]],h:[.62,.25,'#a898e0',.10],f:'fog drips'},
  docks:{g:['#060c1a','#ffc070',.35],b:.45,f:'fog'},

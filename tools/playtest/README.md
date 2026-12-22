@@ -66,3 +66,8 @@ chapter id (the academy opening shifts Part 1 numbers).
                                                     # unknown enemies/bosses, bosses or foes with no body, body sheets that 404, bad text
     node tools/playtest/endgame.js por /tmp/pt     # save code round trip (and a broken code refused), every job, every pit,
                                                     # the Ubers, Depths floors 1-25; each fight gets the invisible-foe check
+
+## workshop.js (revamp job 4)
+`node tools/playtest/workshop.js por|lan [outDir]` loads Z's chapter 42 save (or `SAVE=<path>`), runs every old Forge action
+from the Workshop's Forge tab, then the smelter, crafting a piece, Binding, Study, Bench, Kitchen, Jeweller, a station level up,
+a reload, and screenshots every tab into `<out>/workshop-<por|lan>/`. Prints OK/FAIL lines and exits 1 on any failure or page error.

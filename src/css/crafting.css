@@ -1,1 +1,120 @@
-/* crafting.css: Workshop screen styles. Revamp job 4. Placeholder added by job 2. */
+/* crafting.css: the Workshop screen and the Recipe book (revamp job 4). Built on the Gilt Ledger style (ui-gilt.css:
+   .itl tiles, .igrid, .sec, .bc chips, .jump bars, the gold frame). Icons are masks (game-icons.net) tinted in CSS. Nothing drawn. */
+.wsic{display:block;width:58%;aspect-ratio:1;background:var(--c,#e9cf8f);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat;filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.itl .wsic{background:color-mix(in srgb,var(--c,#f3dca2) 72%,#fff)}
+.wsbi{display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-5px;background:#2a2118;-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+.wsbig{display:block;width:54px;height:54px;margin:4px auto 10px;background:#6d6658;-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+.wslocked{text-align:center;padding:18px 12px}
+.wshd{align-items:center}
+.wsbk{cursor:pointer;margin-left:auto;font:inherit;font:600 14px/1.2 "Barlow Condensed",sans-serif;min-height:30px}
+/* station tabs */
+.wstabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 2px}
+.wstab{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:8px 2px 6px;border:1px solid rgba(201,164,94,.35);border-radius:6px;background:linear-gradient(180deg,rgba(22,27,37,.95),rgba(12,15,21,.95));color:#cfc4ad;font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.wstab .wsic{width:28px;height:28px;--c:#bfae8a}
+.wstab.on{border-color:#c9a45e;background:linear-gradient(180deg,#2c2416,#14110c);color:#f3dca2;box-shadow:inset 0 -3px 0 #c9a45e,0 0 12px rgba(201,164,94,.25)}
+.wstab.on .wsic{--c:#f3dca2}
+.wstab.kl .wsic{--c:#8fe9ff}.wstab.kl{color:#9fe9f7}
+.wstab.lk{opacity:.5}
+.wstab:active{transform:scale(.96)}
+.ws .wssub{position:static;flex-wrap:wrap;overflow:visible;margin:0 0 4px;padding:6px 0}
+#sheet .panel:has(.ws){height:100%}
+.wssub button{cursor:pointer;min-height:44px}
+.wssub button.on{background:linear-gradient(180deg,rgba(243,220,162,.3),rgba(201,164,94,.14));border-color:#c9a45e;color:#fff3d6}
+.wsdim{color:#a9a294;font-size:13px;line-height:1.45;margin:6px 0 8px}
+.wsdim b{color:#e9dfc8}
+.wswhy{color:#e5a05a;font-size:13px;margin:6px 0}
+.wsok{color:#7ad66e;font-size:13px;margin:6px 0}
+/* recipe tiles with a caption */
+.wsrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px;margin:4px 0 8px}
+.wsrc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;color:#d8ccb2;font:inherit;cursor:pointer;min-width:0}
+.wsrc .itl{width:100%}
+.wsrc small{font:500 12px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.03em;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:27px}
+.wsrc.on .itl{outline:2px solid #f3dca2;outline-offset:1px;box-shadow:0 0 16px rgba(243,220,162,.5)}
+.wsrc.lk{opacity:.55}.wsrc.lk .wsic{background:#4a505c}
+.wsrc.dn small{color:#9fd994}
+.wsrc .itl .iup{color:#f3dca2;font-size:9px}
+/* detail card */
+.wscard{margin:6px 0 12px;padding:12px 13px;border:6px solid transparent;border-image:var(--ui-frame) 30/6px stretch;background:linear-gradient(180deg,#171c27,#0d1118) padding-box;font-size:14px;line-height:1.45}
+.wscard p{margin:6px 0}
+.wsch{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.wsch .itl{width:62px;flex:none}
+.wsch b{display:block;font:600 21px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f3dca2}
+.wsch small{color:#a9a294}
+@keyframes wsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wsneed{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.wsnr{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid rgba(201,164,94,.18)}
+.wsnr .wsic{width:26px;height:26px;flex:none}
+.wsnr span{flex:1;min-width:0}.wsnr span b{display:block;font-weight:600}.wsnr span small{color:#a9a294;font-size:12px}
+.wsnr em{font:600 15px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#e9dfc8}
+.wsnr.no{border-color:rgba(229,96,90,.4)}.wsnr.no em{color:#e5605a}
+.wsfee{text-align:center;font:600 17px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.05em;color:#f3dca2;margin:10px 0 8px}
+.wsfee .no{color:#e5605a}
+/* the big parchment button */
+.btn.wsgo{background:linear-gradient(180deg,#f2e8d2,#d9c9a5);color:#2a2118;border:2px solid #8a6a2e;box-shadow:0 3px 0 #7a5a22,inset 0 1px 0 #fff;font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;min-height:52px}
+.btn.wsgo:disabled{opacity:.45;filter:grayscale(.5)}
+.btn.wsgo:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #7a5a22}
+.wsamt{display:flex;flex-direction:column;gap:7px}
+.wsamt .btn.wsgo{font-size:15px;min-height:44px;letter-spacing:.1em}
+/* lists */
+.wspan{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.wspr{display:flex;align-items:center;gap:10px;padding:7px 9px;border:1px solid rgba(201,164,94,.22);border-radius:5px;background:rgba(14,17,24,.7);color:inherit;font:inherit;text-align:left;min-height:48px}
+.wspr .itl{width:44px;flex:none}.wspr>.wsic{width:30px;height:30px;flex:none}
+.wspr div{flex:1;min-width:0}.wspr b{display:block}.wspr small{color:#a9a294;font-size:12px}
+.wspr .btn{flex:none;min-width:64px;min-height:44px}
+.wspick{max-height:340px;overflow:auto;padding:4px;border:1px dashed rgba(201,164,94,.3);border-radius:6px}
+button.wspr{cursor:pointer}button.wspr:active{background:rgba(201,164,94,.12)}
+.wsrows{display:flex;flex-direction:column;gap:6px}
+.wsrow{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid rgba(201,164,94,.22);border-radius:5px;background:rgba(14,17,24,.7);color:inherit;font:inherit;text-align:left;min-height:50px;cursor:pointer}
+.wsrow .wsic{width:30px;height:30px;flex:none}
+.wsrow span{flex:1;min-width:0}.wsrow b{display:block}.wsrow small{color:#a9a294;font-size:12px}
+.wsrow em{font:600 15px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#f3dca2}
+.wsrow.on{border-color:#c9a45e;background:rgba(201,164,94,.1)}.wsrow.lk{opacity:.6}
+/* smelter queue */
+.wsq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:4px 0 12px}
+.wsqs{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px solid rgba(201,164,94,.35);border-radius:6px;background:radial-gradient(circle at 15% 50%,rgba(255,138,48,.18),rgba(12,15,21,.9) 60%);min-height:56px}
+.wsqs .wsic{width:32px;height:32px;flex:none}
+.wsqs div{flex:1;min-width:0}.wsqs b{display:block;font-size:13px}.wsqs small{color:#a9a294;font-size:12px}
+.wsqs.em{background:rgba(12,15,21,.6);border-style:dashed;justify-content:center;color:#7d786e}
+.wsbar{height:7px;margin:5px 0 3px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(201,164,94,.25)}
+.wsbar span{display:block;height:100%;background:linear-gradient(90deg,#c9a45e,#f3dca2);box-shadow:0 0 8px rgba(243,220,162,.6)}
+/* craft a piece */
+.wsslots{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:6px 0 8px}
+.wsss{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0 5px;border:1px solid rgba(201,164,94,.28);border-radius:5px;background:rgba(14,17,24,.7);color:#bfb39a;font:inherit;cursor:pointer;min-height:56px}
+.wsss small{font:600 10px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.wsss.on{border-color:#c9a45e;background:linear-gradient(180deg,#2c2416,#14110c);color:#f3dca2}
+.wsbases{display:flex;flex-direction:column;gap:6px}
+.wsbase{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(201,164,94,.25);border-radius:5px;background:rgba(14,17,24,.7);color:inherit;font:inherit;text-align:left;min-height:48px;cursor:pointer}
+.wsbase .wsic{width:30px;height:30px;flex:none}.wsbase b{display:block}.wsbase small{color:#a9a294;font-size:12px}
+.wsbase.on{border-color:#c9a45e;background:linear-gradient(180deg,rgba(243,220,162,.14),rgba(201,164,94,.05))}
+.wsbase.on b{color:#f3dca2}
+.wsms{display:flex;flex-direction:column;gap:7px}
+.wsm{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid rgba(201,164,94,.3);border-radius:7px;background:linear-gradient(180deg,rgba(22,27,37,.95),rgba(12,15,21,.95));color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:68px}
+.wsm .itl{width:54px;flex:none}
+.wsm>span:not(.itl){flex:1;min-width:0}.wsm b{display:block;font:600 18px/1.15 "Barlow Condensed",sans-serif;letter-spacing:.05em}.wsm small{color:#a9a294;font-size:13px}
+.wsm>em{font:600 15px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#c9a45e;letter-spacing:.08em}
+.wsm.on{border-color:#f3dca2;box-shadow:0 0 12px rgba(243,220,162,.25)}
+.wsprev .wspl{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(201,164,94,.12)}
+.wsprev .wspl span{color:#cfc4ad}.wsprev .wspl b{font:600 17px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-align:right;color:#f3dca2}
+.wsnew{border-image-source:var(--ui-frame);animation:wsNew .6s ease-out}
+.wsnew>b{display:block;font:600 20px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+@keyframes wsNew{0%{box-shadow:0 0 0 rgba(243,220,162,0);transform:scale(.97)}40%{box-shadow:0 0 30px rgba(243,220,162,.55)}100%{box-shadow:0 0 0 rgba(243,220,162,0);transform:none}}
+.wsfg .card{margin-bottom:8px}
+.wsres small{color:#a9a294;margin-left:4px}
+/* home screen tile (room was kept for it by the screen job: tile 13) */
+#mWork::before{content:"";flex:none;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#mWork{order:13!important}
+/* sideways: two columns, the station picker on the left */
+@media (orientation:landscape) and (max-height:500px){
+  #sheet .panel:has(.ws){width:min(980px,100%)}
+  .ws{display:grid;grid-template-columns:minmax(230px,31%) 1fr;column-gap:16px;align-items:start}
+  .wsl{position:sticky;top:0;max-height:calc(100vh - 70px);overflow:auto;padding-right:2px}
+  .wsl .wshd{gap:4px;margin-bottom:6px}.wsl .bc{font-size:12px;padding:2px 8px 2px 6px}
+  .wsl .wstabs{gap:4px}
+  .wstab{min-height:48px;padding:5px 0 4px;font-size:10px;letter-spacing:.06em}
+  .wstab .wsic{width:20px;height:20px}
+  .ws .wssub{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:2px 0}
+  .ws .wssub button{min-height:44px;padding:4px 6px;font-size:12px}
+  .ws .sec{margin:10px 0 4px;font-size:12px}
+  .wsrows,.wspan:not(.wspick){display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .wsslots{grid-template-columns:repeat(7,1fr)}
+}

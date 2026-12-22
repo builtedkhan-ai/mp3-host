@@ -115,24 +115,29 @@ function forgeHtml(it){const L=ASC.loot,r=L.RAR[it.r],ec=L.enchantCost(it),worn=
     <p class="fcost" style="margin-top:8px">Reroll stone: reroll the numbers, keep the bonuses. You have ${cm.rrl||0}.</p><button class="btn wide" data-rn="1" ${(cm.rrl||0)>0?'':'disabled'}>Reroll numbers</button>
     <p class="fcost" style="margin-top:8px">Canal water: dunk it in the canal. Could be great. Could hurt it. Can't change it after. You have ${cm.soak||0}.</p><button class="btn wide ${fgSoak===it.u?'p':''}" data-sk="1" ${(cm.soak||0)>0?'':'disabled'}>${fgSoak===it.u?'Sure? Tap again to dunk it':'Dunk it'}</button>`}
   return `${head}<div class="sec">${FG.reroll}</div>${rr}<div class="sec">${FG.aspect}</div>${asp}<div class="sec">Polish and stones</div>${cr}<div class="sec">${FG.salvage}</div>${svb}<button class="btn wide" data-bk="1" style="margin-top:12px">${FG.back}</button>`}
-function openForge(u){const L=ASC.loot;const it=P.inv.find(x=>x.u===u);if(!it){openBag();return}if(!fgPend||fgPend.u!==u)fgPend=null;if(fgArm!==u)fgArm=null;if(fgSoak!==u)fgSoak=null;
-  sheet(FG.forge,forgeHtml(it),b=>{
-    const again=s=>{gearDirty();if(s)au.sfx(s);save();refreshHub();openForge(u)};
+/* The Forge sheet now lives in the Workshop's Forge tab (crafting.js, revamp job 4). The actions below are the old ones,
+   unchanged; only where they go back to changed: re() redraws, back() leaves (the Workshop's gear list, or the Satchel). */
+function fgSync(u){if(!fgPend||fgPend.u!==u)fgPend=null;if(fgArm!==u)fgArm=null;if(fgSoak!==u)fgSoak=null}
+function openForge(u){if(ASC.craft&&ASC.craft.forge){ASC.craft.forge(u);return}const it=P.inv.find(x=>x.u===u);if(!it){openBag();return}fgSync(u);
+  sheet(FG.forge,forgeHtml(it),b=>forgeBind(b,it,u,()=>openForge(u),()=>openBag()))}
+function forgeBind(b,it,u,re,back){const L=ASC.loot;{
+    const again=s=>{gearDirty();if(s)au.sfx(s);save();refreshHub();re()};
     b.querySelectorAll('[data-rr]').forEach(x=>x.addEventListener('click',()=>{const i=+x.dataset.rr,ec=L.enchantCost(it);if(P.gold<ec.gold||(P.dust||0)<ec.dust)return;if(it.en!=null&&it.en!==i)return;if(it.q!=null&&i===0)return;
       const opts=L.rerollOpts(it,i);if(!opts.length)return;P.gold-=ec.gold;P.dust-=ec.dust;it.rr=(it.rr||0)+1;it.en=i;fgPend={u,i,opts};again('orb')}));
     b.querySelectorAll('[data-pk]').forEach(x=>x.addEventListener('click',()=>{if(!fgPend)return;const j=+x.dataset.pk;if(j>=0&&fgPend.opts[j])it.af[fgPend.i]=fgPend.opts[j];fgPend=null;again(j>=0?'unlock':'ui')}));
     b.querySelectorAll('[data-im]').forEach(x=>x.addEventListener('click',()=>{const k=x.dataset.im,ic=L.imprintCost(it);if(it.r<3||!L.ASP[k]||!(P.codex||{})[k]||P.gold<ic.gold||(P.dust||0)<ic.dust)return;P.gold-=ic.gold;P.dust-=ic.dust;it.as=k;toast(L.ASP[k].n);again('rankup')}));
-    b.querySelectorAll('[data-sv]').forEach(x=>x.addEventListener('click',()=>{if(it.lk){toast('It is locked. Unlock it in the satchel first.');return}const worn=Object.values(P.eq).includes(u);if((it.r>=3||worn)&&fgArm!==u){fgArm=u;openForge(u);return}
+    b.querySelectorAll('[data-sv]').forEach(x=>x.addEventListener('click',()=>{if(it.lk){toast('It is locked. Unlock it in the satchel first.');return}const worn=Object.values(P.eq).includes(u);if((it.r>=3||worn)&&fgArm!==u){fgArm=u;re();return}
       fgArm=null;fgPend=null;const i=P.inv.indexOf(it);if(i<0)return;for(const k in P.eq)if(P.eq[k]===u)delete P.eq[k];P.inv.splice(i,1);const d=L.salvage(it),sh=L.shine(it);P.dust=(P.dust||0)+d;P.codex=P.codex||{};if(sh){P.cm=P.cm||{};P.cm.shine=(P.cm.shine||0)+sh}
-      let msg=FG.got(d)+(sh?' + '+sh+' Shine':'');if(it.as&&L.ASP[it.as]&&!P.codex[it.as]){P.codex[it.as]=1;msg=FG.learned(L.ASP[it.as].n)+' · '+msg}toast(msg);gearDirty();au.sfx('salvage');save();refreshHub();openBag()}));
+      let msg=FG.got(d)+(sh?' + '+sh+' Shine':'');if(it.as&&L.ASP[it.as]&&!P.codex[it.as]){P.codex[it.as]=1;msg=FG.learned(L.ASP[it.as].n)+' · '+msg}for(const f of (ASC.onSalvage||[]))try{const m=f(it);if(m)msg+=' · '+m}catch(e){console.warn('onSalvage',e)}toast(msg,3200);gearDirty();au.sfx('salvage');save();refreshHub();back(1)}));
     b.querySelectorAll('[data-po]').forEach(x=>x.addEventListener('click',()=>{const pc=L.polishCost(it);P.cm=P.cm||{};if(!L.canPolish(it)||(P.dust||0)<pc.dust||(P.cm.shine||0)<pc.shine)return;P.dust-=pc.dust;P.cm.shine-=pc.shine;const k=L.polish(it);toast(k>=0?'Big polish! '+L.affText(it.af[k],it):'Polished: rank '+it.pol+'/12');again(k>=0?'dropE':'select')}));
     b.querySelectorAll('[data-up]').forEach(x=>x.addEventListener('click',()=>{P.cm=P.cm||{};if(!(P.cm.upg>0))return;const a=L.upgrade(it);if(!a)return;P.cm.upg--;toast('New bonus: '+L.affText(a,it));again('rankup')}));
     b.querySelectorAll('[data-rn]').forEach(x=>x.addEventListener('click',()=>{P.cm=P.cm||{};if(!(P.cm.rrl>0))return;if(!L.rerollNums(it))return;P.cm.rrl--;toast('New numbers!');again('orb')}));
-    b.querySelectorAll('[data-sk]').forEach(x=>x.addEventListener('click',()=>{P.cm=P.cm||{};if(!(P.cm.soak>0))return;if(fgSoak!==u){fgSoak=u;openForge(u);return}fgSoak=null;const r=L.soak(it);if(!r)return;P.cm.soak--;
+    b.querySelectorAll('[data-sk]').forEach(x=>x.addEventListener('click',()=>{P.cm=P.cm||{};if(!(P.cm.soak>0))return;if(fgSoak!==u){fgSoak=u;re();return}fgSoak=null;const r=L.soak(it);if(!r)return;P.cm.soak--;
       toast({greater:'Lucky! One bonus became ★ greater.',extra:'Nice! It got an extra bonus.',none:'Nothing happened. It\'s soaked now.',hurt:'Ouch. One bonus got weaker.'}[r]);again(r==='hurt'?'deny':r==='none'?'ui':'dropL')}));
-    b.querySelectorAll('[data-bk]').forEach(x=>x.addEventListener('click',()=>{fgPend=null;fgArm=null;fgSoak=null;openBag()}));
-  });
+    b.querySelectorAll('[data-bk]').forEach(x=>x.addEventListener('click',()=>{fgPend=null;fgArm=null;fgSoak=null;back()}));
+  }
 }
+ASC.forge={html:forgeHtml,bind:forgeBind,sync:fgSync,dirty:gearDirty,lines:itemLines};
 function openCodex(){const L=ASC.loot,cx=P.codex||{},fd=P.found||{},bs=Object.keys(P.bseen||{});const favBy={};for(const b of bs)for(const id of L.bossFav(b))(favBy[id]=favBy[id]||[]).push(b);
   const chase=L.chaseList(),nF=chase.filter(c=>fd[c.id]).length;
   const ch=`<div class="sec">Chase list · ${nF}/${chase.length} found</div><div class="note">Every unique and mythical item. Bosses each like two of them.</div>${chase.map(c=>{const h=!!fd[c.id],fb=favBy[c.id];return `<div class="card" style="border-left:3px solid ${h?c.col:'#444'};${h?'':'opacity:.6'}"><div class="tx"><b style="color:${h?c.col:'#999'}">${h?'':'? '}${esc(c.n)}</b><small>${c.kind} · ${SLOTN[c.s]||c.s}${h?'<br>'+esc(c.d):''}${fb?'<br><span class="gr">Drops more from: '+fb.map(esc).join(', ')+'</span>':''}</small></div></div>`}).join('')}<div class="sec">Aspects</div>`;

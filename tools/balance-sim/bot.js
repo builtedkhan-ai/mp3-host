@@ -29,6 +29,9 @@ function mkP(ch,gear,crew,bond,kit){
   if(crew&&window.__AG!=null&&ASC.gifts)ASC.gifts.dress(crew,+window.__AG);
   if(gear==='avg')g=mkGear(P,Math.max(1,c.req? (battles(ch)[0]||{tier:1}).tier:1),25,3);
   if(gear==='good')g=mkGear(P,(battles(ch)[0]||{tier:1}).tier+1,100,12);
+  /* avgc: avg gear plus every Workshop extra at once (revamp job 4): home upgrades, a meal, an oil and a Rare-grade inlay in both rings and the amulet */
+  if(gear==='avgc'){g=mkGear(P,Math.max(1,c.req?(battles(ch)[0]||{tier:1}).tier:1),25,3);P.ws={lv:{bench:4,forge:5,kitchen:3,jewel:3},tools:{},bag:{},home:{bed:1,lamp:1,rug:1,stove:1},meal:{id:'m_sole',n:3},oil:{id:'o_fire'}};
+    for(const s of ['ring1','ring2','amulet']){const it=P.inv.find(x=>x.u===P.eq[s]);if(it)it.inl=['c_pearl']}}
   D.gearDirty();return {P,g};
 }
 const sleep=()=>new Promise(r=>setTimeout(r,0));

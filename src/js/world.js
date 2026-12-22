@@ -293,8 +293,8 @@ function giftText(g){return g.map(([k,n])=>({coin:n+' coin',xp:'+'+n+' XP',pot:'
 function collect(){const P=E.P,w=WD();if(!giftReady(w))return;const gl=giftList();w.town.day=DAY();
   for(const [k,n] of gl){if(k==='coin')P.gold+=n;else if(k==='xp')E.gainXP(n);else if(k==='pot')P.pot=Math.min(E.POT_MAX,P.pot+1);else if(k==='nas')P.nas=Math.min(E.NAS_MAX,(P.nas||0)+1);else if(k==='bond'){const c=crewNow();if(c)w.bond[c]=(w.bond[c]||0)+1}else{P.box=P.box||{};P.box[k]=(P.box[k]||0)+1}}
   E.au.sfx('coin');E.toast('Collected: '+giftText(gl),3600);checkFeats();E.save();E.refreshHub()}
-/* the street (spots and daily gifts). home.js (job 8) puts it on the first tab of its Lantern Row sheet with the planters,
-   Requests, the boat trader and building projects beside it; without home.js it is the whole sheet. */
+/* the street (spots and daily gifts). home.js (job 8) puts it on the first tab of its Lantern Row sheet with
+   the boat trader beside it; without home.js it is the whole sheet. */
 function streetHtml(){const w=WD(),built=townBuilt(),ready=giftReady(w);
   return `<p class="wd-dim">Your street. It grows as the story goes on. ${built.length}/${TOWN.length} spots open.</p>`+
     (ready?`<button class="btn p wide" id="wdCol" style="width:100%;margin-bottom:10px">Collect today's gifts<small>${esc(giftText(giftList()))}</small></button>`:`<p class="note">Gifts collected. Come back tomorrow.</p>`)+

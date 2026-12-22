@@ -1,20 +1,17 @@
-/* crafting.js: the Workshop screen (revamp job 4, Dec 2026). No story in here.
-   One sheet with a tab per station: Bench, Forge, Kitchen, Jeweller and the Unkept Kiln (the Kiln tab is job 6's; it shows
-   ASC.kiln.tab when that exists). Plus the Recipe book (also a Journal page).
-   - Forge: the old per-item Forge actions, unchanged (the code stays in engine/03, which now exposes ASC.forge), plus the
-     smelter, crafting a gear base, Binding, Study and stones.
-   - Bench: picks (6 tiers), hatchet, rod and lantern (4 tiers each), pouches, home upgrades and lures.
-   - Kitchen: meals (3 fights or one trip), tonics, Naswar, oils (one fight) and bombs (trips only).
-   - Jeweller: cuts inlays from curios and gems and sets one into a ring or amulet.
+/* crafting.js: the Workshop screen (revamp job 4; cut down to two stations by the five cuts, Dec 22 2026). No story in here.
+   Two stations: the Forge and the Kitchen. Plus the Recipe book (also a Journal page).
+   - Forge: Your gear (the old per-item Forge actions, code in engine/03 as ASC.forge, plus one inlay set straight from the stone
+     on a ring or amulet), Make gear, Smelt (at once, no timers) with the two stones, Tools (picks, tools, pouches, home upgrades,
+     lures, bombs), Unmeasured (kiln.js) and one level up track.
+   - Kitchen: meals (3 fights or one trip), tonics and Naswar, eaten from the same screen.
+   Gone: Bench and Jeweller stations, Binding, Study, oils, smelter queue. cuts.js pays old saves back once.
    Save: P.ws (made a plain object by engine/01 cleanSave; this file adds its own checks through ASC.saveClean):
-     lv {bench,forge,kitchen,jewel}  station levels (1..max)
+     lv {forge,kitchen}  station levels (1..max; lv.kiln from before the cuts is kept as a floor for kiln.js)
      pick 0..6 (0 = starter pick; materials.js reads it)   tools {hatchet,rod,lantern} 0..4   pouch 0..3
-     sm [{b,n,end}] smelter queue (end = real time in ms)   bag {id:n} crafted things you carry (meals, oils, bombs, lures, inlays)
-     meal {id,n} meal eaten, n fights left   oil {id} oil on Ren for the next fight   home {id:1} home upgrades made
-     study {chaseKey:0..100}   rec {recipeId:1} blueprints learned (outings and the story call ASC.craft.learn)
-     open {station:1} stations the story opened early   made n   kiln: job 6
-   On gear items: cr (crafted base id), bs (bind slots, else worked out from the item id), bd (lines bound so far),
-   inl [materialId] (one inlay in a ring or amulet).
+     bag {id:n} crafted things you carry (meals, bombs, lures)   meal {id,n} meal eaten, n fights left   home {id:1} home upgrades
+     rec {recipeId:1} blueprints learned (outings call ASC.craft.learn)   open {station:1} opened early   made n
+     kiln, pat, ulb: kiln.js
+   On gear items: cr (crafted base id), inl [materialId] (one inlay in a ring or amulet).
    Costs follow the plan's cost rule: every coin fee is a share of what one chapter pays at that point (CP below).
    Icons: game-icons.net (CC BY 3.0) path data between the ICONS markers, written by tools/craft-icons.js. Nothing is drawn. */
 (function(){
@@ -50,25 +47,20 @@ const lvS=(k,lv)=>{const a=L().AFF[k];return a.int?1:1+lv*(a.to?0.35:0.04)};
 
 /* ---------- stations ---------- */
 const STN={
-  bench:{n:'Bench',ic:'hammer-nails',max:4,sub:[['tools','Tools'],['home','Home'],['lures','Lures'],['up','Level up']]},
-  forge:{n:'Forge',ic:'anvil',max:5,sub:[['gear','Your gear'],['smelt','Smelter'],['craft','Craft a piece'],['bind','Binding'],['study','Study'],['stones','Stones'],['up','Level up']]},
-  kitchen:{n:'Kitchen',ic:'cooking-pot',max:3,sub:[['cook','Cook'],['pantry','Pantry'],['up','Level up']]},
-  jewel:{n:'Jeweller',ic:'gem-pendant',max:3,sub:[['cut','Cut inlays'],['set','Set inlays'],['up','Level up']]},
-  kiln:{n:'Kiln',ic:'furnace',max:3,sub:[]}
+  forge:{n:'Forge',ic:'anvil',max:5,sub:[['gear','Your gear'],['craft','Make gear'],['smelt','Smelt'],['tools','Tools'],['kiln','Unmeasured'],['up','Level up']]},
+  kitchen:{n:'Kitchen',ic:'cooking-pot',max:3,sub:[['cook','Cook'],['up','Level up']]}
 };
-const TABS=['bench','forge','kitchen','jewel','kiln'];
+const TABS=['forge','kitchen'];
+/* old station names other files may still ask for */
+const OLD={bench:['forge','tools'],jewel:['forge','gear'],kiln:['forge','kiln']};
 /* level ups: need and the fee share of one chapter's pay */
 const UPG={
-  bench:[null,null,{need:[['g_timber',10],['b_copper',4]],sh:.5},{need:[['k_stone',10],['b_iron',6]],sh:1},{need:[['b_brass',8],['m_peat',10]],sh:1.6}],
   forge:[null,null,{need:[['b_iron',6],['c_clay',10]],sh:.5},{need:[['b_brass',8],['k_stone',10]],sh:1},{need:[['b_mythril',8],['b_ember',4]],sh:1.6},{need:[['b_adam',10],['o_heart',1]],sh:2.5}],
-  kitchen:[null,null,{need:[['t_salt',10],['g_moss',10],['b_copper',4]],sh:.5},{need:[['k_thyme',6],['m_garlic',6],['b_iron',6]],sh:1}],
-  jewel:[null,null,{need:[['o_prism',2],['b_silver',4]],sh:.6},{need:[['b_gold',6],['o_diamond',2]],sh:1.2}]
+  kitchen:[null,null,{need:[['t_salt',10],['g_moss',10],['b_copper',4]],sh:.5},{need:[['k_thyme',6],['m_garlic',6],['b_iron',6]],sh:1}]
 };
 const UPTXT={
-  bench:['','','Brass picks, better hatchets, rods and lanterns, more home upgrades and lures.','Mythril picks and level 3 tools.','Adamantium and Deepglass picks, the best tools and the map wall.'],
-  forge:['','','Smelts Rare bars. Crafts Epic pieces. Two smelter slots.','Smelts Epic bars. Reroll stones.','Smelts Legendary and Mythical bars. Crafts Legendary pieces. Three smelter slots.','Crafts Mythical pieces with Heartsteel.'],
-  kitchen:['','','Strong tonics, oils and more meals.','The best meals and oils.'],
-  jewel:['','','Cuts Rare and Epic stones.','Cuts the rarest stones.']
+  forge:['','','Brass pick and better tools. Smelts Rare bars. Makes Epic pieces. Sets Rare stones.','Mythril pick and level 3 tools. Smelts Epic bars. Makes Reroll stones. Sets the rarest stones.','Adamantium and Deepglass picks, the best tools and the map wall. Smelts Legendary and Mythical bars. Makes Legendary pieces, Wild Cores and the craft-only Unmeasured items.','Makes Mythical pieces with Heartsteel. Masterwork for Unmeasured items.'],
+  kitchen:['','','Strong tonics and more meals.','The best meals.']
 };
 
 /* ---------- the cost rule ----------
@@ -82,19 +74,18 @@ function fee(sh){if(!sh)return 0;const w=W(),d=w&&w.home.table?0.95:1;return Mat
 
 /* ---------- save state ---------- */
 function clean(w){w=obj(w);
-  w.lv=obj(w.lv);for(const s of ['bench','forge','kitchen','jewel'])w.lv[s]=int(w.lv[s]||1,1,STN[s].max);
+  w.lv=obj(w.lv);for(const s of TABS)w.lv[s]=int(w.lv[s]||1,1,STN[s].max);
   w.pick=int(w.pick||0,0,6);w.tools=obj(w.tools);for(const k of ['hatchet','rod','lantern'])w.tools[k]=int(w.tools[k]||0,0,4);w.pouch=int(w.pouch||0,0,3);
-  w.sm=Array.isArray(w.sm)?w.sm.filter(q=>q&&typeof q.b==='string'&&isFinite(+q.end)&&(q.n|0)>0).map(q=>({b:q.b,n:int(q.n,1,999),end:+q.end})).slice(0,3):[];
   w.bag=obj(w.bag);for(const k in w.bag){const n=int(w.bag[k],0,9999);if(n>0)w.bag[k]=n;else delete w.bag[k]}
-  w.home=obj(w.home);w.study=obj(w.study);for(const k in w.study)w.study[k]=int(w.study[k],0,100);
+  w.home=obj(w.home);
   w.rec=obj(w.rec);w.open=obj(w.open);w.made=int(w.made||0,0,1e7);
-  if(w.meal&&!(typeof w.meal.id==='string'&&(w.meal.n|0)>0))w.meal=null;if(w.oil&&typeof w.oil.id!=='string')w.oil=null;
+  if(w.meal&&!(typeof w.meal.id==='string'&&(w.meal.n|0)>0))w.meal=null;
   return w}
 function W(){const p=P();if(!p)return null;if(!p.ws||typeof p.ws!=='object'||!p.ws.lv||!p.ws.tools||!p.ws.bag)p.ws=clean(p.ws);return p.ws}
 (ASC.saveClean=ASC.saveClean||[]).push(p=>{p.ws=clean(p.ws);
   /* crafted fields on gear: drop anything odd */
   if(Array.isArray(p.inv))for(const it of p.inv){if(!it||typeof it!=='object')continue;if(it.cr!=null&&!CB[it.cr])delete it.cr;
-    if(it.inl&&!(Array.isArray(it.inl)&&INL[it.inl[0]]))delete it.inl;if(it.bd!=null)it.bd=int(it.bd,0,3);if(it.bs!=null)it.bs=int(it.bs,0,3)}});
+    if(it.inl&&!(Array.isArray(it.inl)&&INL[it.inl[0]]))delete it.inl}});
 
 /* ---------- materials in hand ---------- */
 const cnt=id=>{const m=M();return m?m.count(id):0};
@@ -143,26 +134,14 @@ function makeBase(bid,mats){const pl=craftPlan(bid,mats),b=pl.b,used={},lb=2+b.i
   for(let i=0;i<pl.rand&&pool.length;i++){const k=pool.splice(Math.floor(Math.random()*pool.length),1)[0],T=[1,2,2,2,3][Math.floor(Math.random()*5)];it.af.push(rollLine(k,pl.r>=4?2:1,T,pl.lv))}
   return it}
 
-/* ---------- Study and Binding ---------- */
+/* ---------- which chase item a piece is ---------- */
 function ckey(it){return it.um?'u_'+it.um:it.st?'s_'+it.st+'_'+it.sp:it.ku?'k_'+it.ku:it.rl?'r_'+it.rl:(it.q!=null&&!it.tr)?'q'+it.q:null}
-function hash(s){let h=7;s=String(s);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-const isUniq=it=>!!it&&!it.tr&&!it.um&&!it.rl&&(it.q!=null||!!it.ku||!!it.st);
-function bindSlots(it){if(!isUniq(it))return 0;if(it.bs!=null)return it.bs;return [0,1,1,2,2,3][hash(it.u)%6]}
-const slotKind=s=>s==='ring1'||s==='ring2'?'ring':s;
-const bindable=r=>!!r&&r.r>=2&&!r.tr&&!r.um&&!r.rl&&!r.ku&&!r.st&&r.q==null&&!r.soak;
-function studyCost(key){const keeps=L().BSIG?Object.keys(L().BSIG).filter(b=>L().BSIG[b].indexOf(key)>=0):[];
-  const need=[];if(keeps.length){const have=keeps.find(b=>cnt('k:'+b)>0)||keeps[0];need.push(['k:'+have,1])}
-  if(key.charAt(0)==='r')need.push(['o_heart',1]);if(!keeps.length)need.push(['l_bristle',1]);
-  return {need,sh:key.charAt(0)==='r'?1.5:.8,dust:40,keeps}}
-/* salvage at the Forge fills a Study bar (engine/03 calls every function in ASC.onSalvage) */
-(ASC.onSalvage=ASC.onSalvage||[]).push(it=>{const k=ckey(it),w=W();if(!k||!w)return '';const was=w.study[k]|0;if(was>=100)return '';w.study[k]=Math.min(100,was+25);
-  return 'Study '+w.study[k]+'%'+(w.study[k]>=100?(k.charAt(0)==='u'?': craft it at the Kiln':': you can craft it now'):'')});
 
 /* ---------- inlays ---------- */
 const INL={},INLF=.6;   /* inlay size vs a material trait: Brutal bot runs, Dec 22 */
 ['g_stone','c_glass','t_drift','k_brass','m_glass','c_pearl','o_prism','o_diamond','t_pearl','k_warm','m_wisp','o_storm'].forEach(id=>INL[id]={id});
 function inlInfo(id){const d=M().def(id);if(!d||!d.tr)return null;const lv=d.g<=1?1:d.g<=2?2:3;
-  return {id,d,g:d.g,k:d.tr[1],n:d.tr[0],lv,need:[[id,d.g>=3?1:2],d.g<=1?['o_tin',2]:d.g<=2?['b_silver',1]:['b_gold',1]],sh:.06*(d.g+1)}}
+  return {id,d,g:d.g,k:d.tr[1],n:d.tr[0],lv,need:[[id,d.g>=3?1:2],d.g<=1?['o_tin',2]:d.g<=2?['b_silver',1]:['b_gold',1]],sh:.06*(d.g+1)+.03}}
 function inlVal(it){if(!it.inl)return null;const i=inlInfo(it.inl[0]);if(!i)return null;const a=L().AFF[i.k];if(!a)return null;
   let v=a.v*TRV[i.g]*INLF*lvS(i.k,it.lv);v=a.to?Math.round(v):+v.toFixed(1);return {k:a.to||i.k,key:i.k,v,t:'+'+v+a.u+' '+a.n,n:i.n}}
 
@@ -171,8 +150,8 @@ const REC=[],RX={};
 function R(o){o.need=o.need||[];REC.push(o);RX[o.id]=o;return o}
 const PICKN=['Starter pick','Copper pick','Iron pick','Brass pick','Mythril pick','Adamantium pick','Deepglass pick'];
 [[1,[['b_copper',4],['g_timber',3]],1],[2,[['b_iron',5],['g_timber',4]],1],[3,[['b_brass',6],['k_stone',4],['l_bristle',1]],2],
- [4,[['b_mythril',6],['g_heart',1],['l_pincer',1]],3],[5,[['b_adam',8],['i_pine',4],['l_slag',1]],4],[6,[['b_deep',8],['f_birch',4],['l_saltmaw',1]],4]]
- .forEach(([t,need,lv])=>R({id:'pick'+t,st:'bench',grp:'Picks',n:PICKN[t],ic:'war-pick',lv,need,sh:.08*t,tier:t,
+ [4,[['b_mythril',6],['g_heart',1],['l_pincer',1]],3],[5,[['b_adam',8],['i_pine',4],['l_clog',2]],4],[6,[['b_deep',8],['g_heart',3],['l_pincer',3]],4]]
+ .forEach(([t,need,lv])=>R({id:'pick'+t,st:'forge',grp:'Picks',n:PICKN[t],ic:'war-pick',lv,need,sh:.08*t,tier:t,
    d:'Mines its own tier of ore and every tier below it.',done:w=>w.pick>=t,why:w=>w.pick<t-1?'Make the '+PICKN[t-1]+' first.':'',make:w=>{w.pick=Math.max(w.pick,t)}}));
 const TOOL={hatchet:{n:['','Bronze hatchet','Iron hatchet','Mythril hatchet','Adamantium hatchet'],ic:'wood-axe',d:'Cuts wood on trips. A better one cuts rarer wood and cuts faster.',
     need:[0,[['b_bronze',3],['g_timber',2]],[['b_iron',4],['g_timber',3]],[['b_mythril',4],['k_stone',4]],[['b_adam',5],['i_pine',3]]]},
@@ -180,9 +159,9 @@ const TOOL={hatchet:{n:['','Bronze hatchet','Iron hatchet','Mythril hatchet','Ad
     need:[0,[['g_timber',3],['x_thread',3]],[['t_kelp',4],['x_thread',4],['b_copper',2]],[['b_brass',3],['k_feather',4],['x_thread',4]],[['b_mythril',3],['m_reed',6],['x_thread',6]]]},
   lantern:{n:['','Tin lantern','Brass lantern','Silver lantern','Starmetal lantern'],ic:'lantern-flame',d:'Lights dark places on trips and gathers Unkept light from the glowing spots.',
     need:[0,[['b_copper',2],['x_oil',3]],[['b_brass',3],['x_oil',4]],[['b_silver',3],['m_wisp',1],['x_oil',4]],[['b_star',2],['x_oil',6]]]}};
-for(const k in TOOL)for(let t=1;t<=4;t++){const T=TOOL[k];R({id:k+t,st:'bench',grp:'Tools',n:T.n[t],ic:T.ic,lv:t,need:T.need[t],sh:.06*t,d:T.d,
+for(const k in TOOL)for(let t=1;t<=4;t++){const T=TOOL[k];R({id:k+t,st:'forge',grp:'Tools',n:T.n[t],ic:T.ic,lv:t,need:T.need[t],sh:.06*t,d:T.d,
   done:w=>w.tools[k]>=t,why:w=>w.tools[k]<t-1?'Make the '+T.n[t-1]+' first.':'',make:w=>{w.tools[k]=Math.max(w.tools[k],t)}})}
-['Belt pouch','Leather satchel','Big pack'].forEach((n,i)=>{const t=i+1;R({id:'pouch'+t,st:'bench',grp:'Tools',n,ic:'knapsack',lv:t,sh:.05*t,
+['Belt pouch','Leather satchel','Big pack'].forEach((n,i)=>{const t=i+1;R({id:'pouch'+t,st:'forge',grp:'Tools',n,ic:'knapsack',lv:t,sh:.05*t,
   need:[[['c_rat',4],['x_thread',3]],[['g_hide',6],['x_thread',5],['b_copper',2]],[['m_frog',6],['k_feather',6],['x_thread',8]]][i],
   d:'Carries '+(5*t)+' more things on each trip.',done:w=>w.pouch>=t,why:w=>w.pouch<t-1?'Make the smaller pouch first.':'',make:w=>{w.pouch=Math.max(w.pouch,t)}})});
 const HOME=[
@@ -191,12 +170,11 @@ const HOME=[
   ['lamp','Reading lamp','desk-lamp',2,[['b_brass',2],['x_oil',3]],'+3% more XP from fights.',{xp:3}],
   ['table','Work table','table',2,[['g_timber',10],['b_iron',4]],'Every coin fee in the Workshop costs 5% less.',null],
   ['stove','Iron stove','cauldron',2,[['b_iron',6],['c_clay',8]],'Meals last one more fight.',null],
-  ['barrel','Rain barrel','water-drop',3,[['g_timber',8],['b_iron',2],['t_kelp',4]],'Planter boxes grow 10% faster.',null],
   ['rug','Hide rug','red-carpet',3,[['g_hide',6],['k_feather',6]],'+0.3 health per second in fights.',{regen:.3}],
   ['maps','Map wall','treasure-map',4,[['k_stone',6],['b_gold',2],['x_thread',6]],'Each place shows more of its map when a trip starts.',null]];
-HOME.forEach(h=>R({id:'h_'+h[0],st:'bench',grp:'Home',n:h[1],ic:h[2],lv:h[3],need:h[4],sh:.25*h[3],d:h[5],buff:h[6],done:w=>!!w.home[h[0]],make:w=>{w.home[h[0]]=1;dirty()}}));
+HOME.forEach(h=>R({id:'h_'+h[0],st:'forge',grp:'Home',n:h[1],ic:h[2],lv:h[3],need:h[4],sh:.25*h[3],d:h[5],buff:h[6],done:w=>!!w.home[h[0]],make:w=>{w.home[h[0]]=1;dirty()}}));
 const LURE={bristle:'g_hide',clog:'c_rat',pincer:'t_crab',shrike:'k_feather',lurker:'m_frog',slag:'i_horn',saltmaw:'s_plume',rime:'f_fox',heron:'h_owl'};
-for(const l in LURE)R({id:'lure_'+l,st:'bench',grp:'Lures',lord:l,n:()=>{const m=M(),Ld=m&&m.LORDS[l];return (Ld?Ld.n.replace(/^The /,''):l)+' lure'},ic:'fishing-lure',lv:2,
+for(const l in LURE)R({id:'lure_'+l,st:'forge',grp:'Lures',lord:l,n:()=>{const m=M(),Ld=m&&m.LORDS[l];return (Ld?Ld.n.replace(/^The /,''):l)+' lure'},ic:'fishing-lure',lv:2,
   need:[['l_'+l,2],[LURE[l],3],['x_thread',2]],sh:.15,bag:1,d:'Take it on a trip to call this place\'s lord in its Elder form: harder, with more trophies.',
   hide:()=>{const m=M(),Ld=m&&m.LORDS[l];return !Ld||!(m.found('l_'+l))},make:w=>{w.bag['lure_'+l]=(w.bag['lure_'+l]|0)+1}});
 /* Kitchen */
@@ -220,15 +198,8 @@ R({id:'k_tonic2',st:'kitchen',grp:'Tonics',n:'Strong tonic batch',ic:'bubbling-f
   why:()=>{const e=E(),p=P();return p.pot>=(e.POT_MAX||5)?'You carry as many tonics as you can.':''},make:()=>{const e=E(),p=P();p.pot=Math.min(e.POT_MAX||5,(p.pot|0)+2)}});
 R({id:'k_nas',st:'kitchen',grp:'Tonics',n:'Naswar tin',ic:'powder',lv:1,need:[['g_moss',2],['t_salt',2]],sh:.015,d:'One tin of Naswar, mixed at home.',
   why:()=>{const e=E(),p=P();return (p.nas|0)>=(e.NAS_MAX||3)?'You carry as many tins as you can.':''},make:()=>{const e=E(),p=P();p.nas=Math.min(e.NAS_MAX||3,(p.nas|0)+1)}});
-const OILS=[['o_fire','Fire oil','flame',2,[['o_cinder',1],['x_oil',2]],{dmg:5}],['o_frost','Frost oil','snowflake-2',2,[['o_rime',1],['x_oil',2]],{cls:8}],
-  ['o_silver','Silver oil','drop',1,[['b_silver',1],['x_oil',2]],{eli:8,boss:3}],['o_storm','Storm oil','lightning-arc',3,[['o_storm',1],['x_oil',2]],{knk:8}],
-  ['o_shade','Shade oil','shadow-follower',3,[['m_wisp',1],['x_oil',2]],{crd:15}]];
-OILS.forEach(o=>R({id:o[0],st:'kitchen',grp:'Oils',n:o[1],ic:o[2],lv:o[3],need:o[4],sh:.04,bag:1,oil:o[5],d:'Coat Ren\'s attacks before a fight: '+bt(o[5])+' for that one fight.',make:w=>{w.bag[o[0]]=(w.bag[o[0]]|0)+1}}));
 [['bm_blast','Blast bomb','unlit-bomb',1,[['o_coal',3],['x_oil',1],['t_salt',1]]],['bm_zeph','Zephyr bomb','whirlwind',2,[['o_zephyr',1],['o_coal',2]]],['bm_deep','Deep charge','dynamite',3,[['o_deep',1],['o_coal',3]]]]
-  .forEach(b=>R({id:b[0],st:'kitchen',grp:'Bombs',n:b[1],ic:b[2],lv:b[3],need:b[4],sh:.03,bag:1,d:'Cracks a whole ore vein at once on a trip, but breaks a third of the ore.',make:w=>{w.bag[b[0]]=(w.bag[b[0]]|0)+1}}));
-/* Jeweller: cut inlays */
-Object.keys(INL).forEach(id=>{R({id:'in_'+id,st:'jewel',grp:'Inlays',inl:id,ic:()=>{const m=M();return m?m.icOf(id):'gems'},n:()=>mname(id)+' inlay',lv:()=>inlInfo(id).lv,need:()=>inlInfo(id).need,sh:()=>inlInfo(id).sh,bag:1,
-  d:()=>{const i=inlInfo(id),a=L().AFF[i.k];return 'Set it into a ring or amulet: '+i.n+', '+a.n+'. Bigger on higher-level gear.'},make:w=>{w.bag['in_'+id]=(w.bag['in_'+id]|0)+1}})});
+  .forEach(b=>R({id:b[0],st:'forge',grp:'Bombs',n:b[1],ic:b[2],lv:b[3],need:b[4],sh:.03,bag:1,d:'Cracks a whole ore vein at once on a trip, but breaks a third of the ore.',make:w=>{w.bag[b[0]]=(w.bag[b[0]]|0)+1}}));
 /* Forge: stones */
 R({id:'st_upg',st:'forge',grp:'Stones',n:'Upgrade stone',ic:'upgrade',lv:1,need:[['b_iron',3]],sh:.04,d:'Adds one more bonus to a piece that has room. Crafted pieces always have room for one.',make:()=>{const p=P();p.cm=p.cm||{};p.cm.upg=(p.cm.upg|0)+1}});
 R({id:'st_rrl',st:'forge',grp:'Stones',n:'Reroll stone',ic:'rolling-dices',lv:3,need:[['b_star',1]],sh:.1,d:'Rerolls the numbers on a piece and keeps its bonuses.',make:()=>{const p=P();p.cm=p.cm||{};p.cm.rrl=(p.cm.rrl|0)+1}});
@@ -236,15 +207,15 @@ const val=(f,...a)=>typeof f==='function'?f(...a):f;
 const rIc=r=>val(r.ic),rN=r=>val(r.n),rLv=r=>val(r.lv),rNeed=r=>val(r.need),rSh=r=>val(r.sh),rD=r=>val(r.d);
 
 /* ---------- stations open ---------- */
-function stOpen(st){const w=W(),m=M();if(!w)return false;if(w.open[st])return true;
-  if(st==='kiln')return !!w.kiln;if(st==='jewel')return !m||m.placeOpen('tide');return true}
+function stOpen(st){const w=W();if(!w)return false;if(w.open[st])return true;
+  if(st==='kiln')return !!w.kiln;return true}
 function known(r){const w=W();return stOpen(r.st)&&w.lv[r.st]>=rLv(r)&&(!r.bp||!!w.rec[r.id])}
 
-/* ---------- buffs: meals, oils, home upgrades and inlays go into the gear bonus total ---------- */
+/* ---------- buffs: meals, home upgrades and inlays go into the gear bonus total ---------- */
 function dirty(){try{if(ASC.forge&&ASC.forge.dirty)ASC.forge.dirty()}catch(_){}}
 function wrapLoot(){const l=L();if(!l||l._wsWrap)return;l._wsWrap=1;
   const ob=l.bonus;l.bonus=function(p){const o=ob.apply(this,arguments);try{const w=p&&p.ws;if(!w||!w.lv)return o;const add=(b,f)=>{for(const k in b)if(typeof o[k]==='number')o[k]+=b[k]*(f||1)};
-      if(w.meal&&RX[w.meal.id]&&RX[w.meal.id].meal)add(RX[w.meal.id].meal);if(w.oil&&RX[w.oil.id]&&RX[w.oil.id].oil)add(RX[w.oil.id].oil);
+      if(w.meal&&RX[w.meal.id]&&RX[w.meal.id].meal)add(RX[w.meal.id].meal);
       for(const h of HOME)if(w.home[h[0]]&&h[6])add(h[6]);
       for(const s in p.eq){const it=p.inv.find(x=>x.u===p.eq[s]);const v=it&&inlVal(it);if(v&&typeof o[v.k]==='number')o[v.k]+=v.v}
       o.crit=Math.min(o.crit,40);o.cdr=Math.min(o.cdr,45);o.armor=Math.min(o.armor,45);o.leech=Math.min(o.leech,6);o.luck=Math.min(o.luck,100);o.kcd=Math.min(o.kcd,30);o.mvs=Math.min(o.mvs,25);o.crd=Math.min(o.crd,150);o.shld=Math.min(o.shld,6);
@@ -253,28 +224,21 @@ function wrapLoot(){const l=L();if(!l||l._wsWrap)return;l._wsWrap=1;
   const oal=l.affLines;l.affLines=function(it){const out=oal.apply(this,arguments);try{const v=it&&inlVal(it);if(v)out.push({i:-1,t:'◈ Inlay: '+v.t,q:0,tier:0,g:false,rg:null,pb:0,fixed:true,lock:true,en:false})}catch(_){}return out};
   const ok=l.kuText;if(ok)l.kuText=function(it){const t=ok.apply(this,arguments);if(t||!it||!it.cr)return t;return '⚒ Crafted. Room for one more bonus from an upgrade stone.'};
 }
-/* meals and oils run down after each fight (the 'end' hook, chained like materials.js does) */
+/* meals run down after each fight (the 'end' hook, chained like materials.js does) */
 function chain(nm,f,joinStr){const old=HK[nm];HK[nm]=function(a,b,c){let r1,r2;if(typeof old==='function'){try{r1=old(a,b,c)}catch(err){console.warn('hk',nm,err)}}
   try{r2=f(a,b,c)}catch(err){console.warn('ws',nm,err)}return joinStr?(r1||'')+(r2||''):(r1!==undefined?r1:r2)}}
 chain('end',()=>{const w=W();if(!w)return '';let t='';
-  if(w.oil){t+=`<div class="mtres wsres"><b>${es(rN(RX[w.oil.id]||{n:'Oil'}))}</b> <small>wore off</small></div>`;w.oil=null;dirty()}
   if(w.meal){w.meal.n--;if(w.meal.n<=0){t+=`<div class="mtres wsres"><b>${es(rN(RX[w.meal.id]||{n:'Meal'}))}</b> <small>wore off</small></div>`;w.meal=null;dirty()}}
   return t},true);
 wrapLoot();
 
-/* ---------- smelter ---------- */
+/* ---------- smelting: ore and coal become bars at once ---------- */
 const SMG=[1,1,2,3,4,4];   /* forge level needed by bar grade */
 function bars(){const m=M();return m.BARS.map(b=>b[0]).concat(['o_heart'])}
-function smSlots(){const w=W();return w.lv.forge>=4?3:w.lv.forge>=2?2:1}
-function smTime(id,n){const d=M().def(id);return Math.round((d.min||1)*60000*(1+(n-1)*0.2))}
 function smNeed(id,n){const d=M().def(id);return d.from.map(([o,k])=>[o,k*n]).concat([['o_coal',(d.coal||1)*n]])}
 function smMax(id){const d=M().def(id);let n=999;for(const [o,k] of smNeed(id,1))n=Math.min(n,Math.floor(cnt(o)/k));return Math.min(n,50)}
-function smCollect(){const w=W(),now=Date.now(),got=[];w.sm=w.sm.filter(q=>{if(q.end<=now){M().add(q.b,q.n);got.push(q);return false}return true});
-  if(got.length){const e=E();e.save();e.toast('Smelter: '+got.map(q=>q.n+' × '+mname(q.b)).join(', ')+' ready')}return got.length}
-const tLeft=ms=>{ms=Math.max(0,ms);const s=Math.ceil(ms/1000);if(s<60)return s+'s';const m=Math.ceil(s/60);if(m<60)return m+' min';const h=Math.floor(m/60);return h+'h '+(m%60)+'m'};
-
 /* ---------- the Workshop screen ---------- */
-const S={tab:'forge',sub:{},sel:{},gear:null,cs:{slot:'coat',base:'c_bark',m:[null,null,null],pick:-1},last:null,bind:{u:null,r:null,pk:[]},inSet:null,smash:null,jset:null};
+const S={tab:'forge',sub:{},sel:{},gear:null,cs:{slot:'coat',base:'c_bark',m:[null,null,null],pick:-1},last:null,smash:null};
 function subOf(t){const s=STN[t].sub;if(!s.length)return '';if(!S.sub[t]||!s.some(x=>x[0]===S.sub[t]))S.sub[t]=s[0][0];return S.sub[t]}
 function needRows(need,mult){return `<div class="wsneed">${need.map(([id,n])=>{n*=mult||1;const h=cnt(id),ok=h>=n,d=M().def(id);
   return `<div class="wsnr${ok?'':' no'}">${matIco(id)}<span><b style="color:${M().col(id)}">${es(d?d.n:id)}</b>${traitOf(id)?`<small>${es(traitOf(id).n)}</small>`:''}</span><em>${fmt(h)} / ${fmt(n)}</em></div>`}).join('')}</div>`}
@@ -282,11 +246,11 @@ function feeLine(coin,dust){const p=P();return `<p class="wsfee"><span class="${
 function canPay(coin,dust){const p=P();return p.gold>=coin&&(p.dust|0)>=(dust||0)}
 function pay(coin,dust){const p=P();p.gold-=coin;p.dust=(p.dust|0)-(dust||0)}
 function head(){const p=P(),w=W();return `<div class="bhd wshd"><span class="bc"><i style="--ic:var(--gi-coin)"></i>${fmt(p.gold)}</span><span class="bc"><i style="--ic:var(--gi-gem)"></i>${fmt(p.dust|0)} dust</span>${(p.cm&&p.cm.upg)?`<span class="bc">${fmt(p.cm.upg)} upgrade stones</span>`:''}<button class="bc wsbk" data-wbook="1"><i style="--ic:${icon('open-book')}"></i>Recipe book</button></div>
-  <div class="wstabs">${TABS.map(t=>`<button class="wstab${S.tab===t?' on':''}${t==='kiln'?' kl':''}${stOpen(t)?'':' lk'}" data-wt="${t}">${ico(STN[t].ic)}<span>${STN[t].n}</span></button>`).join('')}</div>`}
+  <div class="wstabs">${TABS.map(t=>`<button class="wstab${S.tab===t?' on':''}${stOpen(t)?'':' lk'}" data-wt="${t}">${ico(STN[t].ic)}<span>${STN[t].n}</span></button>`).join('')}</div>`}
 function secH(t){const gem=ASC.ui&&ASC.ui.gem?ASC.ui.gem('#c9a45e'):'';return `<div class="sec">${gem}${t}</div>`}
 function subBar(t){const s=STN[t].sub,cur=subOf(t);if(!s.length)return '';return `<div class="jump wssub">${s.map(x=>`<button class="${cur===x[0]?'on':''}" data-ws="${x[0]}">${x[1]}</button>`).join('')}</div>`}
 
-/* recipe grid + detail card (Bench, Kitchen, Jeweller cut, Forge stones) */
+/* recipe grid + detail card (tools, stones, meals) */
 function recGrid(list,grp){const w=W();let h='';const groups=[];list.forEach(r=>{if(groups.indexOf(r.grp)<0)groups.push(r.grp)});
   for(const g of groups){const rs=list.filter(r=>r.grp===g&&!(r.hide&&r.hide()));if(!rs.length)continue;h+=`<div class="mtsub">${es(g)}</div><div class="wsrg">`+rs.map(r=>{
       const k=known(r),dn=r.done&&r.done(w),bagN=r.bag?w.bag[r.id]|0:0,can=k&&!dn&&hasAll(rNeed(r));
@@ -299,36 +263,25 @@ function recCard(r,book){const w=W(),k=known(r),dn=r.done&&r.done(w),why=r.why?r
 function makeRec(id){const r=RX[id],w=W();if(!r||!known(r)||(r.done&&r.done(w))||(r.why&&r.why(w)))return;const need=rNeed(r),coin=fee(rSh(r));
   if(!hasAll(need)||!canPay(coin))return;takeAll(need);pay(coin,0);r.make(w);w.made++;const e=E();e.save();e.refreshHub();e.au.sfx(r.st==='kitchen'?'heal':'rankup');e.toast('Made: '+rN(r));re()}
 
-/* Bench */
-function benchHtml(){const sub=subOf('bench'),w=W();
-  if(sub==='up')return upHtml('bench');
-  const grp=sub==='tools'?['Picks','Tools']:sub==='home'?['Home']:['Lures'];const list=REC.filter(r=>r.st==='bench'&&grp.indexOf(r.grp)>=0);
-  let h=sub==='tools'?`<p class="wsdim">Pick: <b>${es(PICKN[w.pick])}</b> · Hatchet ${w.tools.hatchet||'none'} · Rod ${w.tools.rod||'none'} · Lantern ${w.tools.lantern||'none'} · Pouch ${w.pouch||'none'}</p>`:
-    sub==='lures'?'<p class="wsdim">Lures show up once you have a lord\'s trophy.</p>':'<p class="wsdim">Home upgrades last for good.</p>';
-  h+=recGrid(list);if(sub==='lures'&&!list.some(r=>!r.hide()))h+='<div class="note">No lord trophies yet.</div>';return h}
-/* Kitchen */
-function kitchenHtml(){const sub=subOf('kitchen'),w=W();if(sub==='up')return upHtml('kitchen');
-  if(sub==='pantry'){const ids=Object.keys(w.bag).filter(id=>RX[id]&&RX[id].st==='kitchen'&&w.bag[id]>0);
-    let h=`<p class="wsdim">${w.meal?`Eaten: <b>${es(rN(RX[w.meal.id]))}</b>, ${w.meal.n} fight${w.meal.n>1?'s':''} left.`:'No meal eaten.'} ${w.oil?`Oil on: <b>${es(rN(RX[w.oil.id]))}</b> for the next fight.`:''}</p>`;
-    if(!ids.length)return h+'<div class="note">Nothing cooked yet. Meals, oils and bombs you make wait here.</div>';
-    return h+`<div class="wspan">${ids.map(id=>{const r=RX[id];return `<div class="wspr"><span class="itl" style="--c:#f3dca2">${ico(rIc(r))}<em>${w.bag[id]}</em></span><div><b>${es(rN(r))}</b><small>${es(r.meal?bt(r.meal)+', 3 fights':r.oil?bt(r.oil)+', next fight':'Taken on trips')}</small></div>${r.meal?`<button class="btn" data-weat="${id}">Eat</button>`:r.oil?`<button class="btn" data-woil="${id}">Coat</button>`:''}</div>`}).join('')}</div>`}
-  return '<p class="wsdim">Meals last 3 fights or one trip. Oils last one fight.</p>'+recGrid(REC.filter(r=>r.st==='kitchen'))}
-/* Jeweller */
-function jewelHtml(){const sub=subOf('jewel'),w=W(),p=P();if(sub==='up')return upHtml('jewel');
-  if(sub==='cut')return '<p class="wsdim">Cut a stone here, then set it into a ring or amulet. One inlay per piece. It stays until you smash it out.</p>'+recGrid(REC.filter(r=>r.st==='jewel'));
-  const items=p.inv.filter(it=>(it.s==='ring'||it.s==='amulet')&&!it.tr);const worn=new Set(Object.values(p.eq));
-  items.sort((a,b)=>(worn.has(b.u)-worn.has(a.u))||b.r-a.r||b.lv-a.lv);
-  if(!items.length)return '<div class="note">No rings or amulets in your Satchel.</div>';
-  if(S.jset&&!items.some(x=>x.u===S.jset))S.jset=null;
-  let h='<p class="wsdim">Pick a ring or amulet.</p><div class="igrid">'+items.map(it=>`<button class="itl${S.jset===it.u?' on':''}" data-wj="${it.u}" style="--c:${L().col(it)}">${ASC.gi?ASC.gi.tile(it,40):''}${it.inl?'<em>◈</em>':''}${worn.has(it.u)?'<i class="iup">✓</i>':''}</button>`).join('')+'</div>';
-  const it=S.jset&&items.find(x=>x.u===S.jset);if(!it)return h;
-  const v=inlVal(it),inls=Object.keys(w.bag).filter(id=>id.slice(0,3)==='in_'&&w.bag[id]>0&&INL[id.slice(3)]),setFee=fee(.03);
-  h+=`<div class="wscard"><b style="color:${L().col(it)}">${es(L().name(it))}</b><small class="wsdim"> · Lv ${it.lv}</small>`;
-  if(v)h+=`<p>◈ ${es(v.n)}: ${es(v.t)}</p><button class="btn wide ${S.smash===it.u?'p':''}" data-wsm="${it.u}">${S.smash===it.u?'Sure? The stone breaks. Tap again':'Smash it out'}</button>`;
-  else if(!L().canCraft(it))h+='<p class="wswhy">This piece can\'t take an inlay any more.</p>';
-  else h+=inls.length?`<p>Empty socket. Pick a stone:</p><div class="wspan">${inls.map(id=>{const i=inlInfo(id.slice(3)),a=L().AFF[i.k],lv=it.lv;let x=a.v*TRV[i.g]*INLF*lvS(i.k,lv);x=a.to?Math.round(x):+x.toFixed(1);
-      return `<div class="wspr">${matIco(i.id)}<div><b style="color:${M().col(i.id)}">${es(mname(i.id))}</b><small>+${x}${a.u} ${es(a.n)} · you have ${w.bag[id]}</small></div><button class="btn" data-wis="${id}" ${canPay(setFee)?'':'disabled'}>Set</button></div>`}).join('')}</div>${feeLine(setFee)}`:'<p class="wsdim">No cut stones. Cut one in "Cut inlays".</p>';
-  return h+'</div>'}
+/* Forge > Tools: everything you make for trips and for home */
+const TGRP=['Picks','Tools','Bombs','Lures','Home'];
+function toolsHtml(){const w=W();
+  return `<p class="wsdim">Pick: <b>${es(PICKN[w.pick])}</b> · Hatchet ${w.tools.hatchet||'none'} · Rod ${w.tools.rod||'none'} · Lantern ${w.tools.lantern||'none'} · Pouch ${w.pouch||'none'}</p>`+
+    TGRP.map(g=>recGrid(REC.filter(r=>r.st==='forge'&&r.grp===g))).join('')}
+/* Kitchen: what you can eat now, then the recipes */
+function kitchenHtml(){const w=W();if(subOf('kitchen')==='up')return upHtml('kitchen');
+  const ids=Object.keys(w.bag).filter(id=>RX[id]&&RX[id].meal&&w.bag[id]>0);
+  return `<p class="wsdim">${w.meal&&RX[w.meal.id]?`Eaten: <b>${es(rN(RX[w.meal.id]))}</b>, ${w.meal.n} fight${w.meal.n>1?'s':''} left.`:'A meal lasts 3 fights, or one trip if you pack it.'}</p>`+
+    (ids.length?`<div class="mtsub">Ready to eat</div><div class="wspan">${ids.map(id=>{const r=RX[id];return `<div class="wspr"><span class="itl" style="--c:#f3dca2">${ico(rIc(r))}<em>${w.bag[id]}</em></span><div><b>${es(rN(r))}</b><small>${es(bt(r.meal))}</small></div><button class="btn" data-weat="${id}">Eat</button></div>`}).join('')}</div>`:'')+
+    recGrid(REC.filter(r=>r.st==='kitchen'))}
+/* one inlay in a ring or amulet, set straight from the stone */
+function inlayHtml(it){if(!it||(it.s!=='ring'&&it.s!=='amulet')||it.tr)return '';const w=W(),v=inlVal(it);let h=secH('Inlay');
+  if(v)return h+`<p>◈ ${es(v.n)}: ${es(v.t)}</p><button class="btn wide ${S.smash===it.u?'p':''}" data-wsm="${it.u}">${S.smash===it.u?'Sure? The stone breaks. Tap again':'Smash it out'}</button>`;
+  if(!L().canCraft(it))return h+'<p class="wswhy">This piece can\'t take an inlay any more.</p>';
+  const ids=Object.keys(INL).filter(id=>cnt(id)>0);
+  if(!ids.length)return h+'<p class="wsdim">Empty. Curios and gems from fights and trips go in here, like Seam glass or Diamond.</p>';
+  return h+`<p class="wsdim">Empty. Pick a stone to set.</p><div class="wspan">${ids.map(id=>{const i=inlInfo(id),a=L().AFF[i.k],c=fee(i.sh),lk=w.lv.forge<i.lv,ok=!lk&&hasAll(i.need)&&canPay(c);let x=a.v*TRV[i.g]*INLF*lvS(i.k,it.lv);x=a.to?Math.round(x):+x.toFixed(1);
+    return `<div class="wspr">${matIco(id)}<div><b style="color:${M().col(id)}">${es(mname(id))}</b><small>+${x}${a.u} ${es(a.n)}<br>${lk?'Needs Forge level '+i.lv:i.need.map(([m,n])=>`<span class="${cnt(m)>=n?'':'no'}">${n} ${es(mname(m))}</span>`).join(' + ')+' · '+fmt(c)+' coin'}</small></div><button class="btn" data-wis="${id}" ${ok?'':'disabled'}>Set</button></div>`}).join('')}</div>`}
 /* level up (any station) */
 function upHtml(st){const w=W(),lv=w.lv[st],mx=STN[st].max;let h=`<p class="wsdim">${STN[st].n} level <b>${lv}</b> of ${mx}.</p>`;
   if(lv>=mx)return h+'<div class="note">Fully upgraded.</div>';const u=UPG[st][lv+1],coin=fee(u.sh),ok=hasAll(u.need)&&canPay(coin);
@@ -338,26 +291,20 @@ function doUp(st){const w=W(),lv=w.lv[st];if(lv>=STN[st].max)return;const u=UPG[
 
 /* Forge */
 function forgeHtml(){const sub=subOf('forge');if(sub==='up')return upHtml('forge');
-  if(sub==='gear')return gearHtml();if(sub==='smelt')return smeltHtml();if(sub==='craft')return craftHtml();if(sub==='bind')return bindHtml();if(sub==='study')return studyHtml();
-  return '<p class="wsdim">Stones for the Forge. You can also still find them on bosses.</p>'+recGrid(REC.filter(r=>r.st==='forge'))}
-function gearHtml(){const p=P(),l=L();if(S.gear){const it=p.inv.find(x=>x.u===S.gear);if(it&&ASC.forge)return '<div class="wsfg">'+ASC.forge.html(it)+'</div>';S.gear=null}
+  if(sub==='gear')return gearHtml();if(sub==='craft')return craftHtml();if(sub==='smelt')return smeltHtml();if(sub==='tools')return toolsHtml();return kilnHtml()}
+function gearHtml(){const p=P(),l=L();if(S.gear){const it=p.inv.find(x=>x.u===S.gear);if(it&&ASC.forge)return '<div class="wsfg">'+ASC.forge.html(it).replace('<div class="sec">Salvage</div>',m=>inlayHtml(it)+m)+'</div>';S.gear=null}
   const worn=new Set(Object.values(p.eq)),items=p.inv.filter(x=>!x.tr).slice().sort((a,b)=>(worn.has(b.u)-worn.has(a.u))||b.r-a.r||b.lv-a.lv);
   if(!items.length)return '<div class="note">No gear in your Satchel.</div>';
-  return '<p class="wsdim">Pick a piece to reroll a bonus, imprint an aspect, polish it, use stones or break it for dust. Worn gear is first.</p><div class="igrid">'+items.map(it=>`<button class="itl" data-wg="${it.u}" style="--c:${l.col(it)}" aria-label="${es(l.name(it))}">${ASC.gi?ASC.gi.tile(it,40):''}<em>${l.power(it)}</em>${worn.has(it.u)?'<i class="iup">✓</i>':''}</button>`).join('')+'</div>'}
-function smeltHtml(){smCollect();const w=W(),now=Date.now(),sl=smSlots();
-  let h=`<p class="wsdim">Ore and coal become bars. Bars cook in real time, even with the game closed. ${sl} smelter slot${sl>1?'s':''}.</p><div class="wsq">`;
-  for(let i=0;i<sl;i++){const q=w.sm[i];if(!q){h+='<div class="wsqs em"><small>Empty</small></div>';continue}
-    const d=M().def(q.b),tot=smTime(q.b,q.n),pct=Math.max(0,Math.min(100,100-(q.end-now)/tot*100));
-    h+=`<div class="wsqs">${matIco(q.b)}<div><b style="color:${M().col(q.b)}">${q.n} × ${es(d.n)}</b><div class="wsbar"><span style="width:${pct.toFixed(1)}%"></span></div><small>${tLeft(q.end-now)} left</small></div></div>`}
-  h+='</div><div class="wsrows">';
+  return '<p class="wsdim">Pick a piece to reroll a bonus, imprint an aspect, polish it, use stones, set an inlay or break it for dust. Worn gear is first.</p><div class="igrid">'+items.map(it=>`<button class="itl" data-wg="${it.u}" style="--c:${l.col(it)}" aria-label="${es(l.name(it))}">${ASC.gi?ASC.gi.tile(it,40):''}<em>${l.power(it)}</em>${worn.has(it.u)?'<i class="iup">✓</i>':''}</button>`).join('')+'</div>'}
+function smeltHtml(){const w=W();let h='<p class="wsdim">Ore and coal become bars right away.</p><div class="wsrows">',any=0;
   for(const id of bars()){const d=M().def(id),need=SMG[d.g]||4,lk=w.lv.forge<need,opened=d.from.every(([o])=>M().found(o)||cnt(o)>0),mx=smMax(id);
-    if(!opened&&!cnt(id))continue;
-    const sel=S.sel.smelt===id;h+=`<button class="wsrow${sel?' on':''}${lk?' lk':''}" data-wsl="${id}">${matIco(id)}<span><b style="color:${M().col(id)}">${es(d.n)}</b><small>${d.from.map(([o,k])=>k+' '+es(mname(o))).join(' + ')} + ${d.coal||1} coal · ${tLeft(smTime(id,1))}</small></span><em>${lk?'Lv '+need:mx?'×'+mx:'—'}</em></button>`;
-    if(sel){const full=w.sm.length>=sl;h+=`<div class="wscard">${needRows(smNeed(id,1))}${lk?`<p class="wswhy">Needs Forge level ${need}.</p>`:full?'<p class="wswhy">Every smelter slot is busy.</p>':`<div class="wsamt">${[1,5,10].filter(n=>n<=mx).concat(mx>10?[mx]:[]).map(n=>`<button class="btn wsgo" data-wsn="${n}">Smelt ${n} · ${tLeft(smTime(id,n))}</button>`).join('')||'<p class="wswhy">Not enough ore or coal.</p>'}</div>`}</div>`}}
-  h+='</div>';if(!bars().some(id=>M().def(id).from.every(([o])=>M().found(o)||cnt(o)>0)))h+='<div class="note">No ore yet. Fights in the Culverts and the Greywood drop copper, tin, iron and coal.</div>';
-  return h}
-function startSmelt(id,n){const w=W(),d=M().def(id);if(!d||w.sm.length>=smSlots()||w.lv.forge<(SMG[d.g]||4))return;n=Math.max(1,Math.min(n|0,smMax(id)));if(!n)return;
-  if(!takeAll(smNeed(id,n)))return;w.sm.push({b:id,n,end:Date.now()+smTime(id,n)});const e=E();e.save();e.au.sfx('select');e.toast('Smelting '+n+' × '+d.n);re()}
+    if(!opened&&!cnt(id))continue;any=1;
+    const sel=S.sel.smelt===id;h+=`<button class="wsrow${sel?' on':''}${lk?' lk':''}" data-wsl="${id}">${matIco(id)}<span><b style="color:${M().col(id)}">${es(d.n)}</b><small>${d.from.map(([o,k])=>k+' '+es(mname(o))).join(' + ')} + ${d.coal||1} coal${cnt(id)?' · you have '+cnt(id):''}</small></span><em>${lk?'Lv '+need:mx?'×'+mx:'—'}</em></button>`;
+    if(sel)h+=`<div class="wscard">${needRows(smNeed(id,1))}${lk?`<p class="wswhy">Needs Forge level ${need}.</p>`:`<div class="wsamt">${[1,5,10].filter(n=>n<=mx).concat(mx>1&&[5,10].indexOf(mx)<0?[mx]:[]).map(n=>`<button class="btn wsgo" data-wsn="${n}">Smelt ${n}</button>`).join('')||'<p class="wswhy">Not enough ore or coal.</p>'}</div>`}</div>`}
+  h+='</div>';if(!any)h+='<div class="note">No ore yet. Fights in the Culverts and the Greywood drop copper, tin, iron and coal, and every floor of the Depths pays ore.</div>';
+  return h+recGrid(REC.filter(r=>r.st==='forge'&&r.grp==='Stones'))}
+function startSmelt(id,n){const w=W(),d=M().def(id);if(!d||w.lv.forge<(SMG[d.g]||4))return;n=Math.max(0,Math.min(n|0,smMax(id)));if(!n)return;
+  if(!takeAll(smNeed(id,n)))return;M().add(id,n);const e=E();e.save();e.au.sfx('unlock');e.toast('Smelted '+n+' × '+d.n);re()}
 function craftHtml(){const w=W(),cs=S.cs,b=CB[cs.base],lv=gl();if(!b||b.s!==cs.slot){cs.base=Object.keys(CB).find(k=>CB[k].s===cs.slot)}
   let h=`<div class="wsslots">${SLOTS.map(s=>`<button class="wsss${cs.slot===s?' on':''}" data-wcs="${s}">${ASC.gi&&ASC.gi.slot?ASC.gi.slot(s,'#c9a45e',3,30):''}<small>${SLN[s]}</small></button>`).join('')}</div>
   <div class="wsbases">${Object.keys(CB).filter(k=>CB[k].s===cs.slot).map(k=>{const c=CB[k],a=L().AFF[c.a];return `<button class="wsbase${cs.base===k?' on':''}" data-wcb="${k}">${ico(c.ic)}<span><b>${es(c.n)}</b><small>Always has ${es(a.n)}</small></span></button>`}).join('')}</div>`;
@@ -384,58 +331,17 @@ function craftHtml(){const w=W(),cs=S.cs,b=CB[cs.base],lv=gl();if(!b||b.s!==cs.s
   return h}
 function matNeed(ms){const need={};ms.forEach(id=>{need[id]=(need[id]||0)+slotNeed(id)});return Object.keys(need).map(id=>[id,need[id]])}
 function pickerHtml(i){const p=P(),ids=Object.keys(p.ms||{}).filter(id=>canSlot(id)&&cnt(id)>=slotNeed(id)).sort((a,b)=>M().def(b).g-M().def(a).g||mname(a).localeCompare(mname(b)));
-  if(!ids.length)return '<div class="note">No bars, wood, beast parts or trophies yet. Smelt bars at the Smelter; fights drop the rest.</div>';
+  if(!ids.length)return '<div class="note">No bars, wood, beast parts or trophies yet. Make bars in Smelt; fights drop the rest.</div>';
   return `<div class="wspan wspick">${ids.map(id=>{const t=traitOf(id),d=M().def(id);return `<button class="wspr" data-wpk="${id}">${matIco(id)}<div><b style="color:${M().col(id)}">${es(d.n)}</b><small>${GN[d.g]}${t?' · '+es(t.n)+': '+es(L().AFF[t.a].n):''} · have ${cnt(id)}</small></div></button>`}).join('')}${S.cs.m[i]?`<button class="btn" data-wpk="">Empty this slot</button>`:''}</div>`}
 function doCraft(){const cs=S.cs,p=P(),w=W();if(!cs.m.every(Boolean)||p.inv.length>=INV_MAX)return;const pl=craftPlan(cs.base,cs.m),coin=fee([.04,.07,.12,.2,.35,.6][pl.r]),dust=4+pl.r*6,need=matNeed(cs.m);
   if(!hasAll(need)||!canPay(coin,dust))return;takeAll(need);pay(coin,dust);const it=makeBase(cs.base,cs.m);p.inv.push(it);w.made++;S.last=it.u;cs.pick=-1;
   const e=E();e.save();e.refreshHub();e.au.sfx(it.r>=4?'dropL':it.r>=3?'dropE':'rankup');e.toast('Made: '+L().name(it)+' ('+GN[it.r]+')');re()}
-function bindHtml(){const p=P(),bs=S.bind,l=L();const us=p.inv.filter(it=>isUniq(it)&&bindSlots(it)>0);
-  let h='<p class="wsdim">Some uniques have bind slots. Feed in a Rare or better piece of the same slot, and that many of its bonuses move onto the unique. The other piece is used up.</p>';
-  if(!us.length)return h+'<div class="note">No uniques with bind slots yet.</div>';
-  if(bs.u&&!us.some(x=>x.u===bs.u))bs.u=null;
-  h+='<div class="igrid">'+us.map(it=>{const fr=bindSlots(it)-(it.bd|0);return `<button class="itl${bs.u===it.u?' on':''}" data-wbu="${it.u}" style="--c:${l.col(it)}">${ASC.gi?ASC.gi.tile(it,40):''}<em>${fr}/${bindSlots(it)}</em></button>`}).join('')+'</div>';
-  const u=bs.u&&p.inv.find(x=>x.u===bs.u);if(!u)return h+'<p class="ihint">Tap a unique. The number is its free bind slots.</p>';
-  const free=bindSlots(u)-(u.bd|0);h+=`<div class="wscard"><b style="color:${l.col(u)}">${es(l.name(u))}</b><small> · ${free} of ${bindSlots(u)} bind slots free</small><br><small>${ASC.forge?ASC.forge.lines(u):''}</small></div>`;
-  if(!free)return h+'<div class="note">Every bind slot on this piece is used.</div>';
-  if(!l.canCraft(u))return h+'<div class="note">This piece can\'t be changed any more.</div>';
-  const worn=new Set(Object.values(p.eq)),rs=p.inv.filter(x=>x.u!==u.u&&x.s===u.s&&bindable(x)&&!worn.has(x.u)&&!x.lk);
-  if(!rs.length)return h+`<div class="note">No unlocked Rare or better ${SLN[u.s].toLowerCase()} that isn't worn.</div>`;
-  if(bs.r&&!rs.some(x=>x.u===bs.r)){bs.r=null;bs.pk=[]}
-  h+=secH('Feed in')+'<div class="igrid">'+rs.map(it=>`<button class="itl${bs.r===it.u?' on':''}" data-wbr="${it.u}" style="--c:${l.col(it)}">${ASC.gi?ASC.gi.tile(it,40):''}<em>${l.power(it)}</em></button>`).join('')+'</div>';
-  const r=bs.r&&p.inv.find(x=>x.u===bs.r);if(!r)return h;
-  const have={};u.af.forEach(a=>have[a[0]]=1);const room=7-u.af.length,maxPick=Math.min(free,room);
-  bs.pk=bs.pk.filter(i=>r.af[i]&&!have[r.af[i][0]]&&!(l.AFF[r.af[i][0]]||{}).int).slice(0,maxPick);
-  h+=`<p class="wsdim">Pick up to ${maxPick} bonus${maxPick>1?'es':''} to move.</p><div class="bcol">${r.af.map((a,i)=>{const dup=have[a[0]],bad=dup||(l.AFF[a[0]]||{}).int;return `<button class="btn fl${bs.pk.indexOf(i)>=0?' p':''}" data-wbp="${i}" ${bad?'disabled':''}>${bs.pk.indexOf(i)>=0?'✓ ':''}${es(l.affText(a,r))}${dup?' <small>(already on it)</small>':''}</button>`}).join('')}</div>`;
-  const coin=fee(.25*Math.max(1,bs.pk.length)),dust=20*Math.max(1,bs.pk.length);
-  return h+feeLine(coin,dust)+`<button class="btn wide wsgo" data-wbind="1" ${bs.pk.length&&canPay(coin,dust)&&maxPick>0?'':'disabled'}>${ico('chained-heart','#2a2118','wsbi')}Bind ${bs.pk.length||''}</button>`}
-function doBind(){const p=P(),bs=S.bind,l=L(),u=p.inv.find(x=>x.u===bs.u),r=p.inv.find(x=>x.u===bs.r);if(!u||!r||!bs.pk.length||!l.canCraft(u))return;
-  const free=bindSlots(u)-(u.bd|0),pk=bs.pk.slice(0,Math.min(free,7-u.af.length));if(!pk.length)return;const coin=fee(.25*pk.length),dust=20*pk.length;if(!canPay(coin,dust))return;
-  if(Object.values(p.eq).includes(r.u)||r.lk)return;pay(coin,dust);if(u.bs==null)u.bs=bindSlots(u);
-  for(const i of pk)u.af.push(r.af[i].slice());u.bd=(u.bd|0)+pk.length;p.inv.splice(p.inv.indexOf(r),1);bs.r=null;bs.pk=[];dirty();
-  const e=E();e.save();e.refreshHub();e.au.sfx('unlock');e.toast('Bound '+pk.length+' bonus'+(pk.length>1?'es':'')+' onto '+l.name(u));re()}
-function studyHtml(){const w=W(),l=L(),keys=Object.keys(w.study).filter(k=>w.study[k]>0);
-  let h='<p class="wsdim">Break a unique, set piece or Unmeasured item at the Forge (in "Your gear") to fill its Study bar by 25%. At 100% you can craft it here with its boss\'s keepsake.</p>';
-  if(!keys.length)return h+'<div class="note">Nothing studied yet.</div>';
-  keys.sort((a,b)=>w.study[b]-w.study[a]);
-  return h+'<div class="wsrows">'+keys.map(k=>{let nm;try{nm=l.chaseName(k)}catch(_){nm=k}const pct=w.study[k],full=pct>=100;let act='';
-    if(full){if(k.charAt(0)==='u')act='<p class="wsdim">Craft it at the Unkept Kiln.</p>';else{const c=studyCost(k),coin=fee(c.sh),ok=hasAll(c.need)&&canPay(coin,c.dust)&&P().inv.length<INV_MAX;
-      act=needRows(c.need)+(c.keeps.length?'':'<p class="wsdim">No boss carries this one, so a lord trophy stands in.</p>')+feeLine(coin,c.dust)+`<button class="btn wide wsgo" data-wst="${es(k)}" ${ok?'':'disabled'}>${ico('anvil','#2a2118','wsbi')}Craft it</button>`}}
-    return `<div class="wscard"><b>${es(nm)}</b><div class="wsbar"><span style="width:${pct}%"></span></div><small>${pct}%</small>${act}</div>`}).join('')+'</div>'}
-function doStudy(k){const w=W(),p=P(),l=L();if((w.study[k]|0)<100||k.charAt(0)==='u'||p.inv.length>=INV_MAX)return;const c=studyCost(k),coin=fee(c.sh);if(!hasAll(c.need)||!canPay(coin,c.dust))return;
-  const types=Object.keys(l.TAB);let it;try{it=l.makeItem(types[Math.floor(Math.random()*types.length)],0,k.charAt(0)==='r'?5:4,gl(),null,k)}catch(err){console.warn(err);return}
-  if(!it||ckey(it)!==k){E().toast('That one can\'t be crafted.');return}
-  takeAll(c.need);pay(coin,c.dust);p.inv.push(it);try{l.seen(p,it)}catch(_){}w.made++;S.last=null;const e=E();e.save();e.refreshHub();e.au.sfx('dropL');e.toast('Made: '+l.name(it));re()}
-/* Kiln: job 6 */
-function kilnHtml(){if(ASC.kiln&&typeof ASC.kiln.tab==='function')return ASC.kiln.tab();return '<div class="note wslocked">'+ico('furnace',null,'wsbig')+'The Unkept Kiln isn\'t open yet. It opens later, through the story.</div>'}
+/* Unmeasured crafting (kiln.js) */
+function kilnHtml(){if(stOpen('kiln')&&ASC.kiln&&typeof ASC.kiln.tab==='function')return ASC.kiln.tab();return '<div class="note wslocked">'+ico('furnace',null,'wsbig')+'You can make Unmeasured items here later, once the Unkept Kiln opens in the story.</div>'}
 
-function html(){const w=W();if(!w)return '';const t=S.tab,lvl=t!=='kiln'?' · Level '+w.lv[t]:'';
-  const sub=STN[t].sub.find(x=>x[0]===subOf(t));
-  let body;if(!stOpen(t))body=`<div class="note wslocked">${ico(STN[t].ic,null,'wsbig')}${STN[t].n} isn't open yet. It opens as the story moves.</div>`;
-  else body=t==='bench'?benchHtml():t==='forge'?forgeHtml():t==='kitchen'?kitchenHtml():t==='jewel'?jewelHtml():kilnHtml();
-  return `<div class="ws ws-${t}"><div class="wsl">${head()}${secH(STN[t].n+lvl+(sub?' · '+sub[1]:''))}${stOpen(t)?subBar(t):''}</div><div class="wsb">${body}</div></div>`}
-let reT=0;
-function re(top){const e=E(),sb=document.getElementById('shB'),sc=sb?sb.scrollTop:0;e.sheet('Workshop',html(),bind);if(!top&&sb)sb.scrollTop=sc;clearTimeout(reT);
-  if(S.tab==='forge'&&subOf('forge')==='smelt'&&W().sm.length)reT=setTimeout(()=>{if(e.isOpen()&&document.querySelector('#shB .ws-forge .wsq'))re()},Math.min(30000,Math.max(1000,Math.min(...W().sm.map(q=>q.end-Date.now()))+200)))}
+function html(){const w=W();if(!w)return '';if(!STN[S.tab])S.tab='forge';const t=S.tab,sub=STN[t].sub.find(x=>x[0]===subOf(t));
+  return `<div class="ws ws-${t}"><div class="wsl">${head()}${secH(STN[t].n+' · Level '+w.lv[t]+(sub?' · '+sub[1]:''))}${subBar(t)}</div><div class="wsb">${t==='forge'?forgeHtml():kitchenHtml()}</div></div>`}
+function re(top){const e=E(),sb=document.getElementById('shB'),sc=sb?sb.scrollTop:0;e.sheet('Workshop',html(),bind);if(!top&&sb)sb.scrollTop=sc}
 function bind(b){const e=E(),on=(sel,f)=>b.querySelectorAll(sel).forEach(x=>x.addEventListener('click',ev=>{ev.stopPropagation();f(x)}));
   on('[data-wt]',x=>{S.tab=x.dataset.wt;e.au.sfx('ui');re(1)});
   on('[data-ws]',x=>{S.sub[S.tab]=x.dataset.ws;S.gear=null;e.au.sfx('ui');re(1)});
@@ -444,7 +350,6 @@ function bind(b){const e=E(),on=(sel,f)=>b.querySelectorAll(sel).forEach(x=>x.ad
   on('[data-wm]',x=>makeRec(x.dataset.wm));
   on('[data-wup]',x=>doUp(x.dataset.wup));
   on('[data-weat]',x=>{const w=W(),id=x.dataset.weat;if(!(w.bag[id]>0))return;w.bag[id]--;if(!w.bag[id])delete w.bag[id];w.meal={id,n:3+(w.home.stove?1:0)};dirty();e.save();e.au.sfx('heal');e.toast('Ate '+rN(RX[id]));re()});
-  on('[data-woil]',x=>{const w=W(),id=x.dataset.woil;if(!(w.bag[id]>0))return;w.bag[id]--;if(!w.bag[id])delete w.bag[id];w.oil={id};dirty();e.save();e.au.sfx('select');e.toast(rN(RX[id])+' on. It lasts the next fight.');re()});
   /* forge gear: the old Forge, unchanged, inside the tab */
   on('[data-wg]',x=>{S.gear=x.dataset.wg;if(ASC.forge)ASC.forge.sync(S.gear);e.au.sfx('ui');re(1)});
   on('[data-wg2]',x=>{S.sub.forge='gear';S.gear=x.dataset.wg2;if(ASC.forge)ASC.forge.sync(S.gear);re(1)});
@@ -459,25 +364,20 @@ function bind(b){const e=E(),on=(sel,f)=>b.querySelectorAll(sel).forEach(x=>x.ad
   on('[data-wcraft]',()=>doCraft());
   on('[data-wwear]',x=>{const p=P(),it=p.inv.find(y=>y.u===x.dataset.wwear);if(!it)return;let sl=it.s;if(sl==='ring')sl=!p.eq.ring1?'ring1':!p.eq.ring2?'ring2':'ring1';
     if(sl==='amulet'||L().EQS.indexOf(sl)>=0){p.eq[sl]=it.u;dirty();e.save();e.refreshHub();e.au.sfx('unlock');e.toast('Wearing '+L().name(it))}re()});
-  on('[data-wbu]',x=>{S.bind.u=S.bind.u===x.dataset.wbu?null:x.dataset.wbu;S.bind.r=null;S.bind.pk=[];e.au.sfx('ui');re()});
-  on('[data-wbr]',x=>{S.bind.r=S.bind.r===x.dataset.wbr?null:x.dataset.wbr;S.bind.pk=[];e.au.sfx('ui');re()});
-  on('[data-wbp]',x=>{const i=+x.dataset.wbp,k=S.bind.pk.indexOf(i);if(k>=0)S.bind.pk.splice(k,1);else S.bind.pk.push(i);e.au.sfx('ui');re()});
-  on('[data-wbind]',()=>doBind());
-  on('[data-wst]',x=>doStudy(x.dataset.wst));
-  on('[data-wj]',x=>{S.jset=S.jset===x.dataset.wj?null:x.dataset.wj;S.smash=null;e.au.sfx('ui');re()});
-  if(S.tab==='kiln'&&ASC.kiln&&ASC.kiln.bind&&stOpen('kiln'))ASC.kiln.bind(b,()=>re());
-  on('[data-wis]',x=>{const p=P(),w=W(),it=p.inv.find(y=>y.u===S.jset),id=x.dataset.wis,c=fee(.03);if(!it||it.inl||!L().canCraft(it)||!(w.bag[id]>0)||!canPay(c))return;
-    pay(c);w.bag[id]--;if(!w.bag[id])delete w.bag[id];it.inl=[id.slice(3)];dirty();e.save();e.refreshHub();e.au.sfx('unlock');e.toast('Set: '+mname(id.slice(3)));re()});
+  if(S.tab==='forge'&&subOf('forge')==='kiln'&&ASC.kiln&&ASC.kiln.bind&&stOpen('kiln'))ASC.kiln.bind(b,()=>re());
+  on('[data-wis]',x=>{const p=P(),w=W(),it=p.inv.find(y=>y.u===S.gear),id=x.dataset.wis,i=INL[id]&&inlInfo(id);if(!it||!i||it.inl||(it.s!=='ring'&&it.s!=='amulet')||!L().canCraft(it)||w.lv.forge<i.lv)return;const c=fee(i.sh);
+    if(!hasAll(i.need)||!canPay(c))return;takeAll(i.need);pay(c);it.inl=[id];dirty();e.save();e.refreshHub();e.au.sfx('unlock');e.toast('Set: '+mname(id));re()});
   on('[data-wsm]',x=>{const p=P(),it=p.inv.find(y=>y.u===x.dataset.wsm);if(!it)return;if(S.smash!==it.u){S.smash=it.u;re();return}S.smash=null;delete it.inl;dirty();e.save();e.au.sfx('salvage');e.toast('Smashed out. The stone broke.');re()});
 }
-function open(tab,o){const w=W();if(!w)return;o=o||{};if(tab&&STN[tab])S.tab=tab;if(o.sub)S.sub[S.tab]=o.sub;if(o.gear!==undefined){S.gear=o.gear;S.sub.forge='gear';if(o.gear&&ASC.forge)ASC.forge.sync(o.gear)}
-  smCollect();re(1)}
+function open(tab,o){const w=W();if(!w)return;o=Object.assign({},o);if(OLD[tab]){o.sub=OLD[tab][1];tab=OLD[tab][0]}
+  if(tab&&STN[tab])S.tab=tab;if(o.sub)S.sub[S.tab]=o.sub;if(o.gear!==undefined){S.gear=o.gear;S.sub.forge='gear';if(o.gear&&ASC.forge)ASC.forge.sync(o.gear)}
+  re(1)}
 
 /* ---------- Recipe book (Workshop button and a Journal page) ---------- */
 let bSel=null;
 function bookHtml(){const w=W();if(!w)return '';const all=REC.filter(r=>!(r.hide&&r.hide()));const kn=all.filter(known).length;
   let h=`<p class="wd-dim wsdim">${kn}/${all.length} recipes known, plus ${Object.keys(CB).length} gear bases at the Forge. Station levels teach more; blueprints come from trips and the boat trader.</p>`;
-  for(const st of ['bench','forge','kitchen','jewel']){const rs=all.filter(r=>r.st===st);
+  for(const st of TABS){const rs=all.filter(r=>r.st===st);
     h+=`<div class="mtsub"><i style="--mi:${icon(STN[st].ic)}"></i>${STN[st].n}<span>${rs.filter(known).length}/${rs.length}</span></div><div class="wsrg">`+rs.map(r=>{const k=known(r);
       return `<button class="wsrc${bSel===r.id?' on':''}${k?'':' lk'}" data-wbs="${r.id}"><span class="itl" style="--c:${k?'#f3dca2':'#3a3f4a'}">${ico(rIc(r))}${k?'':'<em>?</em>'}</span><small>${k?es(rN(r)):'???'}</small></button>`}).join('')+'</div>'+(rs.some(r=>r.id===bSel)?recCard(RX[bSel],1):'');
     if(st==='forge')h+=`<div class="wsrg">${Object.keys(CB).map(k=>`<div class="wsrc"><span class="itl" style="--c:#f3dca2">${ico(CB[k].ic)}</span><small>${es(CB[k].n)}</small></div>`).join('')}</div>`}
@@ -491,13 +391,13 @@ const prevHub=HK.hub;HK.hub=function(){if(prevHub)try{prevHub()}catch(err){conso
   try{const e=E(),p=e&&e.P;if(!p)return;wrapLoot();let b=document.getElementById('mWork');const menu=document.querySelector('#hub .menu');
     if(!b&&menu){b=document.createElement('button');b.className='btn';b.id='mWork';b.style.setProperty('--ic',icon('anvil'));b.addEventListener('click',()=>{e.au.sfx('ui');open()});
       const set=document.getElementById('mSet');if(set)menu.insertBefore(b,set);else menu.appendChild(b)}
-    if(b){const w=W(),ready=w.sm.filter(q=>q.end<=Date.now()).length;b.innerHTML='Workshop'+(ready?' <span class="dot">'+ready+'</span>':'')}}catch(err){console.warn('ws hub',err)}};
+    if(b){W();b.textContent='Workshop'}}catch(err){console.warn('ws hub',err)}};
 
 /* ---------- credits (engine/08 reads ASC.credits) ---------- */
 (ASC.credits=ASC.credits||[]).push({t:'Workshop and Recipe book',d:'The station, tool, food and recipe icons are from game-icons.net by Lorc, Delapouite and others (CC BY 3.0), taken from the Iconify copy of the set (@iconify-json/game-icons). Gear tiles use the item icons credited above. Nothing is drawn.',s:'game-icons.net · npmjs.com/package/@iconify-json/game-icons'});
 
 ASC.craft={icon,open,forge:u=>open('forge',{gear:u||null}),learn:id=>{const w=W();if(w&&RX[id]){w.rec[id]=1;return true}return false},
-  REC,RX,CB,STN,INL,fee,CP,gl,known,stOpen,inlVal,bindSlots,craftPlan,makeBase,ckey,bag:id=>{const w=W();return w?w.bag[id]|0:0},
+  REC,RX,CB,STN,INL,fee,CP,gl,known,stOpen,inlVal,inlInfo,craftPlan,makeBase,ckey,bag:id=>{const w=W();return w?w.bag[id]|0:0},
   use:id=>{const w=W();if(!w||!(w.bag[id]>0))return false;w.bag[id]--;if(!w.bag[id])delete w.bag[id];return true},meal:()=>{const w=W();return w&&w.meal?Object.assign({dr:RX[w.meal.id]&&RX[w.meal.id].dr},w.meal):null},
-  smCollect,_S:S,_wrap:wrapLoot};
+  smelt:startSmelt,_S:S,_wrap:wrapLoot};
 })();

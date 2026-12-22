@@ -103,21 +103,13 @@ function dWaves(f){
     if(i===nw-1&&f>=3)g.push([pool[Math.floor(Math.random()*pool.length)],1,'elite']);ws.push(g)}
   return ws;
 }
-function openDepths(){
-  if(!dOpen()){sheet(DT.depths,`<p style="font-style:italic;color:var(--dim)">${esc(DT.dLocked)}</p>`);return}
-  const s=dState(),lands=[1];for(let f=6;f<=s.best+1;f+=5)lands.push(f);
-  sheet(DT.depths,`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">${esc(DT.dIntro)}</p>
-   <div class="card"><div class="tx"><b>${esc(fmt(DT.dBest,{n:s.best}))}</b><small>${esc(fmt(DT.dRuns,{n:s.runs}))} · ${esc(DT.dCkpt)}</small></div></div>`+
-   lands.slice().reverse().slice(0,6).map(f=>`<div class="card"><div class="tx"><b>${esc(fmt(DT.dStart,{n:f}))}</b><small>${esc(fmt(DT.dPot,{n:P.pot}))}</small></div><button class="btn p" data-df="${f}">${esc(DT.dTake)}</button></div>`).join(''),
-   b=>b.querySelectorAll('[data-df]').forEach(x=>x.addEventListener('click',()=>{sheetLock=null;closeSheet();s.runs++;save();dChoose(+x.dataset.df)})));
-}
 function dModHtml(m){if(!m.keys.length)return `<small>${esc(DT.dCalm)}</small>`;
   return m.keys.map(k=>{const t=DT['m_'+k];return `<small style="display:block;color:${DMODS[k].good?'#9be58a':'#ffb08a'}"><span style="font-weight:700">${DMODS[k].good?'▲':'▼'} ${esc(t[0])}</span> · ${esc(t[1])}</small>`}).join('')}
 function dChoose(f){
   SC=null;if(mode!=='hub'){setMode('hub');au.music('hub')}refreshHub();
   const opts=dOptions(f),boss=f%5===0;
   const leave=()=>{const s=dState();toHub(fmt(DT.dOut,{n:f-1,b:s.best}))};
-  sheet(fmt(DT.dFloor,{n:f}),`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">${esc(boss?fmt(DT.dBossFl,{n:f}):DT.dChoose)}</p>`+
+  sheet(fmt(DT.dFloor,{n:f}),`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">${esc(boss?fmt(DT.dBossFl,{n:f}):DT.dChoose)}</p><div class="rch" style="margin:0 0 10px">${bdOre(ASC.mats?ASC.mats.depthOres(f).slice().reverse().map(id=>[id]):[])}</div>`+
     opts.map((m,i)=>`<div class="card"><div class="tx">${dModHtml(m)}<small style="color:#ffd27a;margin-top:4px;display:block">${esc(fmt(DT.dReward,{n:m.r,l:Math.round(m.r/2+(m.luck||0))}))}</small></div><button class="btn p" data-o="${i}">${esc(DT.dTake)}</button></div>`).join('')+
     `<div class="bcol" style="margin-top:10px"><button class="btn" id="dLeave">${esc(DT.dLeave)}</button></div>`,
     b=>{b.querySelectorAll('[data-o]').forEach(x=>x.addEventListener('click',()=>{sheetLock=null;closeSheet();dFloor(f,opts[+x.dataset.o])}));b.querySelector('#dLeave').addEventListener('click',()=>{sheetLock=null;leave()})},leave);
@@ -132,7 +124,8 @@ function dFloor(f,m){
     const nb=f>s.best;s.best=Math.max(s.best,f);
     const g=Math.round((30+f*14)*(1+m.r/100));P.gold+=g;bty('floor');
     if(boss){P.box=P.box||{};const bx=f%25===0?'gild':f>=15?'reliq':'lock';P.box[bx]=(P.box[bx]||0)+1}
-    save();au.sfx(nb?'rankup':'coin');toast(nb?fmt(DT.dNew,{n:f}):fmt(DT.dCleared,{n:f,g}));
+    const ore=ASC.mats?ASC.mats.listText(ASC.mats.depthDrop(f)):'';
+    save();au.sfx(nb?'rankup':'coin');toast((nb?fmt(DT.dNew,{n:f}):fmt(DT.dCleared,{n:f,g}))+(ore?' · '+ore:''),3200);
     dChoose(f+1);
   },{retry:null});
 }

@@ -14,11 +14,11 @@
      lamps {pl:[0|1,..]}  rest lamps lit; start {pl:i} the lamp the next trip starts at
      map {pl:'..'}        walked map cells (base64 bits); sk {pl:1} map stone read
      hid {spotId:1}       hidden spots cleared; bp {id:1} blueprints (job 4 reads); pat {pl:1} Unkept patterns (job 6 reads)
-     meals {id:n}         packed meals (job 4's Kitchen adds to it); lunch 'yyyymmdd' (free lunch taken)
-     lure {lord:n}        lures (job 4 makes them): the next trip calls that lord's Elder form
+     lunch 'yyyymmdd'     the day the free packed lunch was taken; meals {} and lure {lord:n} are old fallbacks only
      trips n, fish {id:n}
-   Tools: P.ws.pick (0 Starter .. 6 Deepglass, job 2/4), P.ws.hatchet, P.ws.rod, P.ws.lantern (job 4; missing = starter,
-   the Lantern only once the Kiln opens). Pouch: 12 stacks + P.home.pouch (job 8) + 4 per P.kp.pouch.
+   Job 4 owns the rest: tools from P.ws (pick 0..6, tools.hatchet/rod/lantern 0..4), pouch space 12 + 5*P.ws.pouch
+   + 5 for home.shelf, home.maps shows the trail and lamps at the start, and meals, lures and bombs are taken from
+   P.ws.bag with ASC.craft.use(id). A blueprint in outings-places BP with a rec field also calls ASC.craft.learn(rec).
    For bots and helpers: ASC.out (open, start, trip, go, act, gatherNow, nodes, near, lord, leave, layout, dbg). */
 (function(){
 'use strict';
@@ -36,7 +36,7 @@ const icons=()=>OICONS_DATA;
 const now=()=>new Date();
 function dayKey(d){d=d||now();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 function isNight(){const h=now().getHours();return h>=20||h<6}
-function isRain(){return hstr('rain'+dayKey())%10<3}
+function isRain(){const h=ASC.home;if(h&&h.rain)return !!h.rain();return hstr('rain'+dayKey())%10<3} // job 8 owns the one rain calendar
 function canalTide(){return now().getMinutes()<20}
 function highTide(){return now().getMinutes()>=30}
 function tideIn(){const m=now().getMinutes();return m<20?0:60-m}
@@ -50,20 +50,24 @@ function st(){const p=P();if(!p)return null;if(!p.out||typeof p.out!=='object'||
   for(const k of ['open','lords','den','lamps','start','map','sk','hid','bp','pat','meals','lure','fish'])if(o[k]!=null&&(typeof o[k]!=='object'||Array.isArray(o[k])))o[k]={};
   for(const k in (o.meals||{}))o.meals[k]=Math.max(0,o.meals[k]|0);for(const k in (o.lure||{}))o.lure[k]=Math.max(0,o.lure[k]|0);
   for(const k in (o.lamps||{}))if(!Array.isArray(o.lamps[k]))delete o.lamps[k];o.trips=Math.max(0,o.trips|0);delete o.live});
-const tool=k=>{const w=(P()&&P().ws)||{};if(k==='lantern')return w.lantern!=null?w.lantern|0:(w.kiln?0:-1);return Math.max(0,w[k]|0)};
+/* job 4 Workshop: P.ws.pick 0..6, P.ws.tools {hatchet,rod,lantern} 0..4 (0 = starter; a lantern of 0 means none),
+   P.ws.pouch 0..3 (+5 each), P.ws.home.shelf (+5), P.ws.home.maps (more map at trip start), P.ws.bag meals/lures/bombs */
+const WS=()=>(P()&&P().ws)||null;
+const tool=k=>{const w=WS()||{};if(k==='pick')return Math.max(0,w.pick|0);const t=(w.tools&&w.tools[k])|0;if(k==='lantern')return t>0?t-1:-1;return Math.max(0,t)};
 const TOOLN={pick:['Starter pick','Copper pick','Iron pick','Brass pick','Mythril pick','Adamantium pick','Deepglass pick'],
-  hatchet:['Starter hatchet','Copper hatchet','Iron hatchet','Mythril hatchet'],rod:['Starter rod','Cane rod','Brass rod','Mythril rod'],lantern:['Lantern','Bright lantern','Deep lantern','Unkept lantern']};
+  hatchet:['Starter hatchet','Bronze hatchet','Iron hatchet','Mythril hatchet','Adamantium hatchet'],rod:['Starter rod','Willow rod','Kelp-line rod','Brass-reel rod','Mythril rod'],lantern:['Tin lantern','Brass lantern','Silver lantern','Starmetal lantern']};
 const toolName=k=>{const t=tool(k);return t<0?null:(TOOLN[k][t]||TOOLN[k][TOOLN[k].length-1])};
-function pouchMax(){const p=P()||{};return 12+((p.home&&p.home.pouch)|0)+(((p.kp&&p.kp.pouch)|0)*4)}
+function pouchMax(){const w=WS()||{};return 12+5*((w.pouch|0))+(w.home&&w.home.shelf?5:0)}
+const bagN=id=>{const w=WS();return w&&w.bag?w.bag[id]|0:0};
+const bagUse=id=>{const c=ASC.craft;if(c&&c.use)return c.use(id);const w=WS();if(!w||!w.bag||!(w.bag[id]>0))return false;w.bag[id]--;if(!w.bag[id])delete w.bag[id];return true};
 
-/* meals: slow the drain for one outing. Job 4's Kitchen fills P.out.meals; the packed lunch from home is free once a day */
-const MEALS={
-  m_lunch:{n:'Packed lunch',d:'From home, free once a day. The drain is 25% slower.',slow:{cold:.75,air:.75,chill:.75}},
-  m_stew:{n:'Boar stew',d:'Hot and heavy. Cold drains 60% slower, sea chill 40%.',slow:{cold:.4,chill:.6}},
-  m_lilytea:{n:'Lily tea',d:'Clears your chest. Bad air drains 55% slower.',slow:{air:.45}},
-  m_chowder:{n:'Rockfish chowder',d:'Warm to the bone. Sea chill drains 60% slower, cold 40%.',slow:{chill:.4,cold:.6}},
-  m_bread:{n:'Trail bread',d:'Plain and filling. Every drain is 30% slower.',slow:{cold:.7,air:.7,chill:.7}}
-};
+/* meals slow the drain for one outing. The packed lunch from home is free once a day; the rest are cooked in the
+   Workshop kitchen (job 4) and carried in P.ws.bag. A meal made for this place's drain slows it most. */
+const DRK={cold:'cold',air:'bad air',chill:'damp'};
+const LUNCH={n:'Packed lunch',d:'From home, free once a day. The drain is 25% slower.'};
+function mealInfo(id,dk){if(id==='m_lunch')return {n:LUNCH.n,d:LUNCH.d,slow:.75};const c=ASC.craft,r=c&&c.RX&&c.RX[id];if(!r||!r.meal)return null;
+  const n=typeof r.n==='function'?r.n():r.n,fit=r.dr==='any'||r.dr===DRK[dk];const slow=r.dr==='any'?.5:fit?.4:.85;
+  return {n,d:fit?'Made for this place. The drain is '+Math.round((1-slow)*100)+'% slower.':'Made for '+r.dr+'. The drain here is only 15% slower.',slow,fit,ic:r.ic}}
 const BANDN={edge:'Edge',deep:'Deep',heart:'Heart',room:''};
 
 /* ---------- art ---------- */
@@ -135,7 +139,7 @@ function layout(pid){if(LAY[pid])return LAY[pid];const D0=PL().PLACES[pid];const
     for(const [t,n] of D0.deco[b]){for(let k=0,tries=0;k<n&&tries<n*30;tries++){const x=60+r()*(w-120),y=y0+r()*(y1-y0);if(!free(x,y,10))continue;const pr=put(t,x,y,.85+r()*.3,0,b);if(t==='grate'){L.props.pop();pr.flat=1;L.flat.push(pr)}k++}}
     // gathering spots
     for(const [kind,t,n] of D0.nodes[b]){for(let k=0,tries=0;k<n&&tries<n*60;tries++){let x=80+r()*(w-160),y=y0+r()*(y1-y0);
-        if(kind==='fish'){const o=W[(r()*W.length)|0];if(!o||o.pool===99)continue;const a=r()*6.28;x=o.x+Math.cos(a)*(o.r+18);y=o.y+Math.sin(a)*(o.r*.5+18);if(y<y0||y>y1||x<100||x>w-100||inWater(x,y,4)||onPath(x,y)<40)continue}
+        if(kind==='fish'){const o=W[(r()*W.length)|0];if(!o||o.pool===99)continue;const sd=r()<.5?-1:1;x=o.x+(r()-.5)*40;y=o.y+sd*(o.r+22);/* on the bank above or below the water */if(y<y0||y>y1||x<100||x>w-100||inWater(x,y,4)||onPath(x,y)<40)continue}
         else if(!free(x,y,34))continue;
         const pr=put(t,x,y,1,kind==='ore'||kind==='curio'?Math.min(22,propW(t,0)*.25):0,b);pr.node=L.nodes.length;if(t==='grate'||t==='seal'){L.props.pop();pr.flat=1;L.flat.push(pr)}
         L.nodes.push({i:L.nodes.length,kind,t,x,y,b,pr});k++}}}
@@ -156,13 +160,13 @@ function layout(pid){if(LAY[pid])return LAY[pid];const D0=PL().PLACES[pid];const
   return LAY[pid]=L}
 
 /* ---------- ground: drawn into cached chunks ---------- */
-const CH=256,RES=1.2,CHK=new Map();
+const CH=256,RES=1.2,MG=3,CHK=new Map(); // MG: each chunk paints a little past its edges, so no seams show
 function chunk(L,cx,cy){const key=L.id+':'+cx+':'+cy;let c=CHK.get(key);if(c){CHK.delete(key);CHK.set(key,c);return c.ok?c.cv:null}
-  c={cv:document.createElement('canvas'),ok:0};c.cv.width=c.cv.height=Math.ceil(CH*RES);CHK.set(key,c);
+  c={cv:document.createElement('canvas'),ok:0};c.cv.width=c.cv.height=Math.ceil((CH+2*MG)*RES);CHK.set(key,c);
   if(CHK.size>36){const k0=CHK.keys().next().value;const o=CHK.get(k0);o.cv.width=o.cv.height=0;CHK.delete(k0)}
-  c.ok=paintChunk(L,c.cv,cx*CH,cy*CH)?1:0;if(!c.ok)CHK.delete(key);return c.ok?c.cv:null}
+  c.ok=paintChunk(L,c.cv,cx*CH-MG,cy*CH-MG,CH+2*MG)?1:0;if(!c.ok)CHK.delete(key);return c.ok?c.cv:null}
 let TMP=null;
-function paintChunk(L,cv,x0,y0){const D0=L.d,G=D0.ground,x=cv.getContext('2d');
+function paintChunk(L,cv,x0,y0,CH){const D0=L.d,G=D0.ground,x=cv.getContext('2d');
   const need=[G.edge,G.deep,G.heart,G.path,G.spot,G.bed,G.room];if(need.some(k=>!pat(x,k)))return false;
   x.save();x.scale(RES,RES);x.translate(-x0,-y0);
   if(x0>=L.RX-20){x.fillStyle='#050608';x.fillRect(x0,y0,CH,CH);
@@ -170,7 +174,7 @@ function paintChunk(L,cv,x0,y0){const D0=L.d,G=D0.ground,x=cv.getContext('2d');
       const gr=x.createRadialGradient(r.x+r.w/2,r.y+r.h/2,r.w*.2,r.x+r.w/2,r.y+r.h/2,r.w*.72);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.75)');x.fillStyle=gr;x.fillRect(r.x,r.y,r.w,r.h)}
     x.restore();return true}
   x.fillStyle=pat(x,G.edge);x.fillRect(x0,y0,CH,CH);
-  if(!TMP){TMP=document.createElement('canvas');TMP.width=TMP.height=Math.ceil(CH*RES)}
+  if(!TMP||TMP.width!==Math.ceil(CH*RES)){TMP=document.createElement('canvas');TMP.width=TMP.height=Math.ceil(CH*RES)}
   const t=TMP.getContext('2d');
   const layer=(key,mask)=>{t.setTransform(1,0,0,1,0,0);t.globalCompositeOperation='source-over';t.clearRect(0,0,TMP.width,TMP.height);t.scale(RES,RES);t.translate(-x0,-y0);
     t.fillStyle=pat(t,key);t.fillRect(x0,y0,CH,CH);t.globalCompositeOperation='destination-in';mask(t);t.globalCompositeOperation='source-over';t.setTransform(1,0,0,1,0,0);
@@ -216,12 +220,15 @@ function startTrip(pid,o){o=o||{};if(!init())return;const e=E(),L=layout(pid),S=
   const r=rng(Date.now()%1e9);S.open[pid]=1;S.trips++;
   const lamps=S.lamps[pid]=Array.isArray(S.lamps[pid])?S.lamps[pid]:[0,0,0];
   const startL=o.lamp!=null&&lamps[o.lamp]?o.lamp:-1;S.start[pid]=startL;
-  let meal=null;if(o.meal==='m_lunch'&&S.lunch!==dayKey()){S.lunch=dayKey();meal='m_lunch'}else if(o.meal&&MEALS[o.meal]&&(S.meals[o.meal]|0)>0){S.meals[o.meal]--;meal=o.meal}
-  const elder=!!(o.lure&&(S.lure[D0.lord]|0)>0);if(elder)S.lure[D0.lord]--;
+  let meal=null;if(o.meal==='m_lunch'&&S.lunch!==dayKey()){S.lunch=dayKey();meal='m_lunch'}else if(o.meal&&o.meal!=='m_lunch'&&mealInfo(o.meal,D0.drain.k)&&bagUse(o.meal))meal=o.meal
+  let elder=false;if(o.lure){if(bagUse('lure_'+D0.lord))elder=true;else if((S.lure[D0.lord]|0)>0){S.lure[D0.lord]--;elder=true}}
   const T={pid,L,D:D0,t:0,bag:{},risk:{},meal,elder,meter:100,noise:0,hurtT:0,band:'edge',room:-1,packs:[],nodes:[],act:null,gat:null,mapT:0,revT:0,lord:null,lordDone:!lordAlive(D0.lord),
     obj:'',night:isNight(),rain:isRain(),log:[],dropped:null,trophy:[],found:[],started:Date.now(),cook:0,ended:0};
   // nodes for this trip
-  for(const n of L.nodes){let m=nodeMat(L,n,r),k=null;if(n.kind==='unkept'&&(!MT().open('o_unkept')||tool('lantern')<0))continue;if(!m){m=D0.mat.curio;k='curio'}T.nodes.push({n,m,k,used:0,x:n.x,y:n.y})}
+  // a deep-touched spot (cyan, Unkept light) shows on about 1 trip in 12, once the Unkept vein is known (job 6 Kiln)
+  const touched=!!(MT().open('o_unkept')&&(o.touched||Math.random()<1/12));
+  for(const n of L.nodes){let m=nodeMat(L,n,r),k=null;if(n.kind==='unkept'&&!touched)continue;if(!m){m=D0.mat.curio;k='curio'}T.nodes.push({n,m,k,used:0,x:n.x,y:n.y})}
+  T.touched=touched;if(touched)setTimeout(()=>{if(TRIP===T&&!T.ended)E().toast('Something deep-touched glows cyan in the Heart today.',3200)},4500);
   // packs
   const bands={edge:3,deep:4,heart:3},spots=[];
   for(const b in bands){const y0=b==='edge'?L.h*.62:b==='deep'?L.h*.3:L.h*.06,y1=b==='edge'?L.h-260:b==='deep'?L.h*.62:L.h*.3;
@@ -229,6 +236,8 @@ function startTrip(pid,o){o=o||{};if(!init())return;const e=E(),L=layout(pid),S=
       if(L.water.some(w=>hyp(x-w.x,y-w.y)<w.r+20))continue;const f=D0.foes[b][(r()*D0.foes[b].length)|0];const n=f[1]+((r()*(f[2]-f[1]+1))|0);spots.push([x,y]);
       T.packs.push({x,y,b,type:f[0],n,left:n,on:0,ens:[],tier:packTier(b)});k++}}
   T.mapBits=decodeMap(S.map[pid],L);
+  // Map wall at home (job 4): the trail, the lamps and the map stone show from the start
+  {const w=WS();if(w&&w.home&&w.home.maps){for(let i=0;i<L.path.length-1;i++){const p0=L.path[i],p1=L.path[i+1];for(let q=0;q<1;q+=.2)reveal(T,p0.x+(p1.x-p0.x)*q,p0.y+(p1.y-p0.y)*q,240)}for(const l of L.lamps)reveal(T,l.x,l.y,360)}}
   // the lord's boss entry for this trip
   const LB=lordStats(D0.lord,elder);e.BOSS[LB.id]=LB;T.lordTier=LB._t;
   const q={id:'out_'+pid,name:D0.n,area:D0.area,tier:packTier('deep'),out:{w:L.AW,h:L.h},waves:[],canLose:1,dark:D0.dark[T.night?1:0]+(T.rain?.05:0),tip:''};
@@ -285,12 +294,12 @@ function tick(dt){const B=E().B,T=B&&B.out;if(!T||T!==TRIP||B.ended)return;const
   // the map fills in where Ren walks
   if((T.revT-=dt)<=0){T.revT=.25;if(T.room<0)reveal(T,p.x,p.y,300)}
   // drain
-  const dr=D0.drain,night=isNight();let rate=dr.rate[night?1:0]*(T.band==='heart'?1.25:1)*(T.band==='room'?.5:1);if(T.meal)rate*=(MEALS[T.meal].slow[dr.k]||1);if(T.cook)rate*=.85;
+  const dr=D0.drain,night=isNight();let rate=dr.rate[night?1:0]*(T.band==='heart'?1.25:1)*(T.band==='room'?.5:1);if(T.meal){const mi=mealInfo(T.meal,dr.k);if(mi)rate*=mi.slow}if(T.cook)rate*=.85;
   if(dr.k==='chill'&&wet)rate*=3;if(dr.k==='air'&&canalTide())rate*=1.2;if(T.restT>0){T.restT-=dt;rate=-30}
   T.meter=clamp(T.meter-rate*dt,0,100);
   if(T.meter<=0&&p.hp>0){p.hp-=p.max*.012*dt;if((T.hurtT-=dt)<=0){T.hurtT=6;E().banner('',dr.hurt,1.8)}if(p.hp<=0){p.hp=0;B.reason=dr.n==='Air'?'The air gave out':'Too cold to go on';D().lose()}}
   // noise (places that have it: gathering is loud; job 7's marsh)
-  if(D0.noise){T.noise=Math.max(0,T.noise-dt*(D0.noise.decay||5));if(T.noise>=100&&!T.surf)surface(T)}
+  if(D0.noise){if(T.noise>=100&&!T.surf)surface(T);T.noise=Math.max(0,T.noise-dt*(D0.noise.decay||5))}
   if(T.surf){T.surf.t-=dt;const e=T.surf.e;if(T.surf.t<=0||!e||e.hp<=0){if(e&&e.hp>0){e.hp=0;e.spawnT=0;B.en=B.en.filter(x=>x!==e)}T.surf=null;T.noise=0}}
   packsTick(T,B,dt);lordTick(T,B);roomTick(T,B);
   // what can be done here
@@ -327,7 +336,7 @@ const GV={wood:'Chop',herb:'Pick',curio:'Dig',ore:'Mine',fish:'Fish',unkept:'Dra
 const GT={wood:'hatchet',ore:'pick',fish:'rod',unkept:'lantern'};
 function actInfo(T,a){if(!a)return null;const M=MT(),S=st();
   if(a.k==='node'){const n=a.n,id=n.m,d=M.def(id);let need=null;if(kindOf(n)==='ore'&&d&&d.pick!=null&&d.pick!=='L'&&d.pick>tool('pick'))need='Needs a '+M.PICKS[d.pick];
-    if(kindOf(n)==='unkept'&&tool('lantern')<0)need='Needs the Lantern';
+    if(kindOf(n)==='unkept'&&tool('lantern')<0)need='Needs a lantern from the Workshop';
     return {t:(GV[kindOf(n)]||'Gather')+' · '+(d?d.n:''),hold:kindOf(n)!=='fish',need,col:d?M.col(id):null}}
   if(a.k==='lamp')return {t:(S.lamps[T.pid]||[])[a.i]?'Rest at the lamp':'Light the lamp'};
   if(a.k==='stone')return {t:S.sk[T.pid]?'Look at the map':'Read the map stone'};
@@ -349,6 +358,18 @@ function bank(T){for(const id in T.risk)delete T.risk[id];T.lastBank=T.t}
 function bagAdd(T,id,n){const stacks=Object.keys(T.bag).length;if(!T.bag[id]&&stacks>=pouchMax()){E().toast('Your pouch is full ('+pouchMax()+' kinds).');return 0}
   T.bag[id]=(T.bag[id]|0)+n;T.risk[id]=(T.risk[id]|0)+n;return n}
 function tag(o,id,n){const B=E().B,M=MT(),d=M.def(id);if(!B||!d)return;B.lootFx.push({x:o.x+(Math.random()*28-14),y:o.y-14,col:M.col(id),r:Math.min(3,Math.max(1,d.g)),l:2,m:2,t:d.n+(n>1?' ×'+n:'')})}
+/* bombs (job 4 kitchen, trips only): crack every unworked ore vein within reach at once, any pick, but a third of the ore breaks */
+const BOMBS=[['bm_blast',260,3],['bm_zeph',320,3],['bm_deep',380,4]];
+const bombsN=()=>BOMBS.reduce((a,b)=>a+bagN(b[0]),0);
+function bombOk(T){const a=T&&T.act;return !!(a&&a.k==='node'&&!a.n.used&&kindOf(a.n)==='ore'&&bombsN()>0)}
+function bomb(){const T=TRIP,e=E(),B=e&&e.B;if(!T||!B||B.out!==T||B.ended||B.paused||!bombOk(T))return;const a=T.act,bm=BOMBS.find(b=>bagN(b[0])>0);if(!bm||!bagUse(bm[0]))return;
+  const vs=T.nodes.filter(n=>!n.used&&kindOf(n)==='ore'&&hyp(n.x-a.n.x,n.y-a.n.y)<=bm[1]),got={};let tot=0;
+  for(const n of vs){got[n.m]=(got[n.m]|0)+bm[2];tot+=bm[2];n.used=1;e.puff(n.x,n.y-20,'#ffb070',18)}
+  let br=Math.floor(tot/3);const ids=Object.keys(got);for(let i=0;br>0&&ids.length;i++){const id=ids[i%ids.length];if(got[id]>0){got[id]--;br--}else ids.splice(i%ids.length,1)}
+  for(const id in got)if(got[id]>0&&bagAdd(T,id,got[id]))tag(a.n,id,got[id]);
+  e.ring(a.n.x,a.n.y,'#ffb070',bm[1]);e.au.sfx('explode');if(e.shake)e.shake(10);
+  e.toast(vs.length+(vs.length>1?' veins':' vein')+' cracked. A third of the ore broke.',2200);
+  if(T.D.noise)T.noise=Math.min(100,T.noise+60);lastAct=''}
 /* hold to gather; a tap released in the gold part of the ring is a clean strike (+1) */
 const SWEET=[.7,.86];
 function gatherStart(){const T=TRIP,B=E()&&E().B;if(!T||!B||B.out!==T||B.ended||B.paused)return;const a=T.act;if(!a)return;
@@ -363,18 +384,26 @@ function finishGather(T,n,clean){const e=E(),B=e.B,L=T.L;T.gat=null;if(n.used)re
   e.puff(n.x,n.y-20,kindOf(n)==='ore'?'#d9d0c0':kindOf(n)==='unkept'?'#8fe9ff':'#b8d88a',10);
   // the place's rare find: the Heart, more in the Canal Tide hour; the deep pearl only at low tide
   const rare=L.d.mat.rare;if(n.n.b==='heart'&&(kindOf(n)==='wood'||kindOf(n)==='curio')&&Math.random()<.12*(canalTide()?2:1)&&!(T.pid==='tide'&&highTide())){if(bagAdd(T,rare,1))tag({x:n.x,y:n.y-30},rare,1)}
+  // job 8's planters: herbs and reeds sometimes come with a seed (kept at once)
+  const h=ASC.home;if(kindOf(n)==='herb'&&h&&h.seedsFor&&h.addSeed&&Math.random()<.06){const sd=h.seedsFor(T.pid);if(sd.length){const id=sd[(Math.random()*sd.length)|0];h.addSeed(id,1);const nm=(h.SEED&&h.SEED[id]&&h.SEED[id].n)||'A seed';T.found.push(nm);e.addNum(n.x,n.y-96,nm,'#cfe8a0')}}
   if(T.D.noise)T.noise=Math.min(100,T.noise+(kindOf(n)==='ore'?T.D.noise.ore||30:T.D.noise.add||18))}
 function fish(T,n){const e=E(),B=e.B;if(!ASC.pz||!ASC.pz.open){return finishGather(T,n,0)}B.paused=true;hudPause(true);
   const lv=clamp(.25+refFight().tier*.012-tool('rod')*.08,.1,.9);
   ASC.pz.open('fish',{lvl:lv,seed:(Date.now()%1e9)|0,title:'Fishing',sub:T.D.n,tag:'Out of the city',
-    pay:s=>{const id=n.m,k=1+(s&&s.st&&s.st.big?1:0);if(!bagAdd(T,id,k))return [];n.used=1;const S=st();S.fish[id]=(S.fish[id]|0)+k;return [['fish',MT().col(id),'+'+k+' '+MT().name(id)+' (in your pouch)']]},
-    done:()=>{const B2=E().B;if(B2&&B2.out===T){B2.paused=false;hudPause(false)}}})}
+    pay:s=>{const id=n.m,big=!!(s&&s.st&&s.st.big),S=st(),h=ASC.home;
+      // job 8's Fish book: the catch is named, weighed and kept at once (catchFish adds the material itself)
+      if(h&&h.recordFish){const c=(s&&s.st&&s.st.sp)||h.pickFish(T.pid,big),r=h.recordFish(c)||{};n.used=1;const nm=(c.glim?'Glimmer ':'')+c.n+', '+c.kg+' kg';
+        if(r.mat)S.fish[r.mat]=(S.fish[r.mat]|0)+(r.n|0);T.found.push(nm);return [['fish',c.glim?'#8fe9ff':MT().col(r.mat||id),nm+(r.isNew?' · new in your Fish book':r.best?' · your best yet':'')],['star','#c9a7ff','+'+(r.n|0)+' '+MT().name(r.mat||id)+' (kept)']]}
+      const k=1+(big?1:0);if(!bagAdd(T,id,k))return [];n.used=1;S.fish[id]=(S.fish[id]|0)+k;return [['fish',MT().col(id),'+'+k+' '+MT().name(id)+' (in your pouch)']]},
+    done:()=>{const B2=E().B;if(B2&&B2.out===T){B2.paused=false;hudPause(false)}}});
+  // job 8's Fish book: the fish on the line comes from this place, not the canal
+  const h=ASC.home,S2=ASC.pz.state&&ASC.pz.state();if(h&&h.pickFish&&S2&&S2.kind==='fish'&&S2.st){const sp=h.pickFish(T.pid,S2.st.big);S2.st.sp=sp;S2.st.kg=sp.kg;if(h.fishArt)h.fishArt(sp.id)}}
 function enterRoom(T,H){const e=E(),B=e.B,R=H.rr;T.room=H.i;B.p.x=H.stair.x;B.p.y=H.stair.y-40;B.cam.x=B.p.x;B.cam.y=B.p.y;e.au.sfx('tele');T.roomClear=!!st().hid[H.id];
   if(!st().hid[H.id]&&!T['g'+H.i]){T['g'+H.i]=1;const O=OA();T.guards=[];let i=0;for(const g of H.guard){const n=g[1];for(let k=0;k<n;k++){const ge=O.spawn(g[0],packTier('heart')+1,R.x+120+((i*137)%320),R.y+140+((i*61)%140),.6+i*.15,!!g[3]);if(ge){if(g[3]){ge.hp*=1.8;ge.max=ge.hp}T.guards.push(ge)}i++}}
     e.banner(H.room,'Something guards this place.',2.2)}else e.banner(H.room,st().hid[H.id]?'Empty now. You took what was here.':'',1.8)}
 function roomTick(T,B){if(T.room<0||T.roomClear)return;if(T.guards&&T.guards.every(g=>g.hp<=0)){T.roomClear=1;E().au.sfx('unlock');E().banner('Cleared','The chest can be opened.',1.8)}}
 function openChest(T,H){const e=E(),S=st(),M=MT();S.hid[H.id]=1;const got=[];
-  if(H.holds.bp){S.bp[H.holds.bp]=1;const b=PL().BP[H.holds.bp];got.push(b.n);T.found.push(b.n)}
+  if(H.holds.bp){S.bp[H.holds.bp]=1;const b=PL().BP[H.holds.bp];if(b.rec&&ASC.craft&&ASC.craft.learn)ASC.craft.learn(b.rec);got.push(b.n);T.found.push(b.n)}
   if(H.holds.pat){S.pat[H.holds.pat]=1;got.push('An Unkept pattern');T.found.push('An Unkept pattern')}
   const r=rng(Date.now()%1e9);for(let i=0;i<3;i++){const id=nodeMat(T.L,{kind:['wood','herb','curio','ore'][(r()*4)|0],b:'heart'},r)||T.D.mat.curio;if(id){M.add(id,2);tag(H.chest,id,2)}}
   e.au.sfx('dropL');e.ring(H.chest.x,H.chest.y,'#ffd37a',140);e.banner('Found',got.join(' and '),2.8);e.save()}
@@ -384,7 +413,7 @@ function leave(){const B=E().B,T=TRIP;if(!B||!T||B.out!==T||B.ended)return;D().w
 HK.outGround=function(g,k){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L;art();const O=OA();
   const vw=O.W/k,vh=O.H/k,x0=B.cam.x-vw/2-120,y0=B.cam.y-vh/2-120,x1=B.cam.x+vw/2+120,y1=B.cam.y+vh/2+120;
   g.fillStyle='#07080a';g.fillRect(x0,y0,x1-x0,y1-y0);
-  for(let cy=Math.max(0,Math.floor(y0/CH));cy*CH<Math.min(L.h,y1);cy++)for(let cx=Math.max(0,Math.floor(x0/CH));cx*CH<Math.min(L.AW,x1);cx++){const c=chunk(L,cx,cy);if(c)g.drawImage(c,cx*CH,cy*CH,CH+.6,CH+.6)}
+  for(let cy=Math.max(0,Math.floor(y0/CH));cy*CH<Math.min(L.h,y1);cy++)for(let cx=Math.max(0,Math.floor(x0/CH));cx*CH<Math.min(L.AW,x1);cx++){const c=chunk(L,cx,cy);if(c)g.drawImage(c,cx*CH-MG,cy*CH-MG,CH+2*MG,CH+2*MG)}
   // water glints
   const t=E().T;for(const o of L.water){if(o.x<x0||o.x>x1||o.y<y0||o.y>y1)continue;const s=waterNow(T,o);ASC.wfx.t(g,'light_01',s==='deep'?'#6fb7d0':'#9fd8e0',o.x+Math.sin(t*.7+o.x)*o.r*.3,o.y+Math.cos(t*.5+o.y)*o.r*.15,o.r*1.1,o.r*.45,0,s==='deep'?.16:.1)}
   for(const f of L.flat)if(f.x>x0&&f.x<x1&&f.y>y0&&f.y<y1)drawProp(g,f.t,f.i,f.x,f.y,f.s,(f.node!=null&&nodeUsed(T,f.node))?.45:1);
@@ -439,18 +468,20 @@ HK.outScreen=function(g,W,H){const B=E().B,T=B&&B.out;if(!T)return;const t=E().T
 let hud=null;
 function hudEl(){if(hud)return hud;hud=document.createElement('div');hud.id='oHud';hud.className='hide';
   hud.innerHTML=`<div id="oMet"><i class="oic" id="oMetI"></i><div class="obar"><i id="oMetF"></i></div><b id="oMetN"></b></div><div id="oNoi" class="hide"><i class="oic" style="--oi:${icCss('sound-waves')}"></i><div class="obar"><i id="oNoiF"></i></div></div>
-  <canvas id="oMini" width="120" height="150" aria-label="Map"></canvas><div id="oBag"></div><button id="oAct" class="hide"><span id="oActT"></span><small id="oActS"></small></button>`;
+  <canvas id="oMini" width="120" height="150" aria-label="Map"></canvas><div id="oBag"></div><button id="oAct" class="hide"><span id="oActT"></span><small id="oActS"></small></button><button id="oBomb" class="hide"><span>Bomb</span><small id="oBombN"></small></button>`;
   document.body.appendChild(hud);
   const b=$('oAct');const down=e=>{e.preventDefault();e.stopPropagation();gatherStart()},up=e=>{e.preventDefault();gatherEnd()};
   b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);
   $('oMini').addEventListener('click',e=>{e.stopPropagation();openBig()});
-  addEventListener('keydown',e=>{if(!TRIP||e.repeat)return;if(e.key==='e'||e.key==='E'||e.key==='f'||e.key==='F'){gatherStart()}if(e.key==='m'||e.key==='M')openBig()});
+  $('oBomb').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bomb()});
+  addEventListener('keydown',e=>{if(!TRIP||e.repeat)return;if(e.key==='e'||e.key==='E'||e.key==='f'||e.key==='F'){gatherStart()}if(e.key==='m'||e.key==='M')openBig();if(e.key==='b'||e.key==='B')bomb()});
   addEventListener('keyup',e=>{if(!TRIP)return;if(e.key==='e'||e.key==='E'||e.key==='f'||e.key==='F')gatherEnd()});
   return hud}
 function hudOn(on){hudEl().classList.toggle('hide',!on);document.body.classList.toggle('outing',!!on);if(on){const T=TRIP;$('oMetI').style.setProperty('--oi',icCss(T.D.drain.ic==='gas-mask'?'gas-mask':T.D.drain.ic));$('oMetN').textContent=T.D.drain.n;$('oNoi').classList.toggle('hide',!T.D.noise)}}
 function hudPause(on){if(hud)hud.classList.toggle('paused',!!on)}
 let lastAct='';
-function actUi(T){const b=$('oAct');if(!b)return;const a=T.act,inf=actInfo(T,a);const key=inf?inf.t+'|'+(inf.need||''):'';if(key===lastAct)return;lastAct=key;
+function actUi(T){const b=$('oAct');if(!b)return;const a=T.act,inf=actInfo(T,a),bo=bombOk(T);const key=inf?inf.t+'|'+(inf.need||'')+'|'+bo+bombsN():'';
+  if(key!==lastAct){const bb=$('oBomb');bb.classList.toggle('hide',!bo);if(bo)$('oBombN').textContent=bombsN()+' left'}if(key===lastAct)return;lastAct=key;
   b.classList.toggle('hide',!inf);if(!inf)return;$('oActT').textContent=inf.t;$('oActS').textContent=inf.need||(inf.hold?'Hold':'Tap');b.classList.toggle('need',!!inf.need);b.style.setProperty('--oc',inf.col||'#f3dca2')}
 let mt=0;
 function meterUi(T){if((mt+=1)%4)return;const f=$('oMetF');if(!f)return;f.style.width=T.meter.toFixed(1)+'%';f.parentNode.parentNode.classList.toggle('low',T.meter<25);
@@ -518,7 +549,7 @@ const POS={grey:[20,30],culv:[26,80],tide:[76,78],cliff:[80,30],marsh:[50,12]};
 function mapHtml(){const L=PL(),M=MT(),S=st();const places=['grey','culv','tide','cliff','marsh'];
   let h=`<div class="ochips">${chips()}</div><div class="omap gframe"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${places.map(k=>`<line x1="50" y1="52" x2="${POS[k][0]}" y2="${POS[k][1]}"/>`).join('')}</svg><div class="ocity">The city</div>`;
   for(const k of places){const op=M.placeOpen(k),mine=L.PLACES[k];const nm={grey:'Greywood',culv:'Culverts',tide:'Tide pools',cliff:'Cliffs',marsh:'Marsh'}[k];
-    h+=`<button class="onode${sel===k?' on':''}${op&&mine?'':' lk'}" data-op="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" ${op&&mine?'':'disabled'}><i class="oic" style="--oi:${M.icon(M.PLACES[k].ic)}"></i><span>${esc(nm)}${op&&mine?'':' · later'}</span></button>`}
+    h+=`<button class="onode${sel===k?' on':''}${op&&mine?'':' lk'}" data-op="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" ${op&&mine?'':'disabled'}><i style="--oi:${M.icon(M.PLACES[k].ic)}"></i><span>${esc(nm)}${op&&mine?'':' · later'}</span></button>`}
   h+='</div>';
   const d=L.PLACES[sel];if(d){const lid=d.lord,LB=L.LORDB[lid],mats=(M.PLMATS[sel]||[]).filter(id=>id.slice(0,2)!=='x_');const al=lordAlive(lid),beaten=S.lords[lid]|0;
     h+=`<div class="oplace gframe"><h3><i class="oic" style="--oi:${M.icon(M.PLACES[sel].ic)}"></i>${esc(d.n)}</h3><p class="wd-dim">${esc(d.sub)}</p>
@@ -529,16 +560,18 @@ function mapHtml(){const L=PL(),M=MT(),S=st();const places=['grey','culv','tide'
      <div class="orow"><span>Your tools</span><b>${[toolName('hatchet'),toolName('pick'),toolName('rod'),toolName('lantern')].filter(Boolean).join(' · ')}</b></div></div>
      <div class="obtns"><button class="btn" data-ov="pack">Pack a meal</button><button class="btn p" data-ov="go">Head out</button></div>`}
   return h}
-function mealsHave(){const S=st(),out=[];out.push(['m_lunch',S.lunch===dayKey()?0:1]);for(const id in MEALS)if(id!=='m_lunch'&&(S.meals[id]|0)>0)out.push([id,S.meals[id]|0]);return out}
+function mealsHave(dk){const S=st(),out=[['m_lunch',S.lunch===dayKey()?0:1]],w=WS();if(w&&w.bag)for(const id in w.bag){const m=(w.bag[id]|0)>0&&mealInfo(id,dk);if(m)out.push([id,w.bag[id]|0,m])}
+  out.sort((a,b)=>a[0]==='m_lunch'?-1:b[0]==='m_lunch'?1:(b[2].fit?1:0)-(a[2].fit?1:0));return out}
 function packHtml(){const L=PL(),d=L.PLACES[sel],S=st(),lit=S.lamps[sel]||[];
-  let h=`<p class="wd-dim">${ic('compass')}${esc(d.n)}. ${esc(d.drain.txt)}</p><div class="osec">Meal</div>`;
-  const ms=mealsHave();h+=`<button class="ocard${!pack.meal?' on':''}" data-meal=""><b>No meal</b><small>The drain runs at its normal pace.</small></button>`;
-  for(const [id,n] of ms){const m=MEALS[id];h+=`<button class="ocard${pack.meal===id?' on':''}" data-meal="${id}" ${n?'':'disabled'}>${ic('meal')}<b>${esc(m.n)}${id!=='m_lunch'?' ×'+n:''}</b><small>${esc(m.d)}${id==='m_lunch'&&!n?' Taken today.':''}</small></button>`}
+  let h=`<p class="wd-dim">${ic('compass')}${esc(d.drain.txt)}</p><div class="osec">Meal</div>`;
+  const ms=mealsHave(d.drain.k);h+=`<button class="ocard${!pack.meal?' on':''}" data-meal=""><b>No meal</b><small>The drain runs at its normal pace.</small></button>`;
+  for(const [id,n] of ms){const m=mealInfo(id,d.drain.k);h+=`<button class="ocard${pack.meal===id?' on':''}" data-meal="${id}" ${n?'':'disabled'}>${ic('meal')}<b>${esc(m.n)}${id!=='m_lunch'?' ×'+n:''}</b><small>${esc(m.d)}${id==='m_lunch'&&!n?' Taken today.':''}</small></button>`}
   if(ms.length<2)h+='<p class="ihint">The Workshop kitchen makes more meals.</p>';
   h+=`<div class="osec">Start at</div><button class="ocard${pack.lamp<0?' on':''}" data-lamp="-1">${ic('exit-door')}<b>The way in</b><small>Near the map stone</small></button>`;
   ['Edge','Deep','Heart'].forEach((n,i)=>{if(lit[i])h+=`<button class="ocard${pack.lamp===i?' on':''}" data-lamp="${i}">${ic('lantern-flame','#ffcf7a')}<b>The ${n.toLowerCase()} lamp</b><small>You lit it before</small></button>`});
-  const lu=S.lure[d.lord]|0;if(lu)h+=`<div class="osec">Lure</div><button class="ocard${pack.lure?' on':''}" data-lure="1">${ic('boar-tusks')}<b>Use a lure (${lu})</b><small>Calls ${esc(L.LORDB[d.lord].name)}'s Elder form: harder, with better trophies.</small></button>`;
+  const lu=(S.lure[d.lord]|0)+bagN('lure_'+d.lord);if(lu)h+=`<div class="osec">Lure</div><button class="ocard${pack.lure?' on':''}" data-lure="1">${ic('boar-tusks')}<b>Use a lure (${lu})</b><small>Calls ${esc(L.LORDB[d.lord].name)}'s Elder form: harder, with better trophies.</small></button>`;
   h+=`<div class="osec">Tools</div><p class="ihint">${[['wood-axe','hatchet'],['mining','pick'],['fishing-pole','rod'],['lantern-flame','lantern']].map(([i,k])=>toolName(k)?ic(i)+esc(toolName(k)):'').filter(Boolean).join(' · ')}. Better tools come from the Workshop.</p>
+   ${bombsN()?`<p class="ihint">${ic('fire')}Bombs in your bag: ${bombsN()}. Use one at an ore vein to crack every vein near it at once.</p>`:''}
    <p class="ihint">Pouch: ${pouchMax()} kinds. If you go down out there, you drop half of what you gathered since the last lamp.</p>
    <div class="obtns"><button class="btn" data-ov="map">Back</button><button class="btn p" data-ov="go">Head out</button></div>`;return h}
 function bind(el){el.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.op;pack={meal:null,lamp:-1,lure:0};E().au.sfx('ui');render()}));
@@ -559,7 +592,7 @@ function bind(el){el.querySelectorAll('[data-op]').forEach(b=>b.addEventListener
   {t:'Out of the city: icons',d:'Icons from game-icons.net by Lorc, Delapouite and others (CC BY 3.0).',s:'game-icons.net'});
 
 /* ---------- for bots and helpers ---------- */
-ASC.out={open:openMap,start:startTrip,trip:()=>TRIP,layout,MEALS,init,leave,
+ASC.out={open:openMap,start:startTrip,trip:()=>TRIP,layout,mealInfo,init,leave,
   go(x,y){const B=E().B;if(!B)return;B.p.x=x;B.p.y=y;B.cam.x=x;B.cam.y=y-30},
   near:()=>TRIP&&TRIP.act&&actInfo(TRIP,TRIP.act),act(){if(TRIP&&TRIP.act)doAct(TRIP,TRIP.act)},
   gatherNow(clean){const T=TRIP;if(!T||!T.act||T.act.k!=='node')return false;const inf=actInfo(T,T.act);if(inf.need)return false;if(kindOf(T.act.n)==='fish'){fish(T,T.act.n);return true}finishGather(T,T.act.n,clean?1:0);return true},

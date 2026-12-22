@@ -40,7 +40,7 @@
 #oAct small{display:block;font:italic 12px Spectral,serif;letter-spacing:0;text-transform:none;opacity:.75;margin-top:2px}
 #oAct.need{filter:grayscale(.7) brightness(.75)}
 #oHud.paused #oAct,#oHud.paused #oMini{pointer-events:none}
-@media (orientation:landscape) and (max-height:500px){#oAct{bottom:calc(150px + var(--sab,0px));right:calc(200px + var(--sar,0px))}#oMini{width:80px;height:100px}#oBag{top:calc(176px + var(--sat,0px))}}
+@media (orientation:landscape) and (max-height:500px){#oAct{bottom:calc(18px + var(--sab,0px));right:calc(250px + var(--sar,0px))}#oMini{width:80px;height:100px}#oBag{top:calc(176px + var(--sat,0px))}}
 /* big map and lamp panel */
 #oMap,#oLamp{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(4,6,9,.72)}
 #oMap.hide,#oLamp.hide{display:none}
@@ -50,3 +50,8 @@
 .olp{width:min(92vw,380px);display:flex;flex-direction:column;gap:8px}.olp h3{display:flex;align-items:center;margin:0;font:600 22px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f3dca2}
 .olp .btn{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;min-height:48px}.olp .btn small{flex-basis:100%;font:italic 12px Spectral,serif;opacity:.75;text-transform:none;letter-spacing:0}
 .otres.lost span{color:#e5a09a}
+body.bintro #oHud{display:none!important}
+#oBomb{position:absolute;right:calc(18px + var(--sar,0px));bottom:calc(300px + var(--sab,0px));pointer-events:auto;min-width:96px;padding:6px 12px;border:5px solid transparent;border-image:var(--ui-frame) 30/5px stretch;background:linear-gradient(180deg,#ffd9b0,#d89a63) padding-box;color:#3a1d0c;font:600 14px Cinzel,serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#oBomb small{display:block;font:italic 11px Spectral,serif;letter-spacing:0;text-transform:none;opacity:.8}
+#oHud.paused #oBomb{pointer-events:none}
+@media (orientation:landscape) and (max-height:500px){#oBomb{bottom:calc(18px + var(--sab,0px));right:calc(420px + var(--sar,0px))}}

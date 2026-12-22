@@ -200,7 +200,7 @@ function showResult(){
   const won=B.won,q=B.q,lostOk=!won&&q.canLose;const xh=hk('end',won)||'';
   const gb=GB(),rm=1+(q.depth?dmv('r',0)/100:0),xp=Math.round((B.xp)*(won?1:.5)*(1+gb.xp/100)*rm*(P.lv<MAXLV?XP_FIGHT:1)),gold=Math.round(B.gold*(won?1:.5)*(1+gb.gold/100)*rm);
   const got=keepLoot(B.loot);
-  const before=P.lv;P.gold+=gold+got.sold;const ups=gainXP(xp);const adx=adUpdate(won,lostOk);save();
+  const before=P.lv;P.gold+=gold+got.sold;const ups=gainXP(xp);const adx=B.out?null:adUpdate(won,lostOk); // an outing is not a fight: it leaves the threat level alonesave();
   $('rH').textContent=won?'Done':(B.reason?'Caught':'Down');$('rH').style.color='';
   $('rSub').textContent=won?fillN(q.name||''):(lostOk?'That one was always going to hurt.':(B.reason||'Half the pay kept.'));
   /* round summary (Gilt Ledger): three big stat tiles, then a row of reward chips */

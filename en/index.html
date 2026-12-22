@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="measured-build" content="measured-en-e4dcfc7314">
+<meta name="measured-build" content="measured-en-5a7e00f8b4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -42509,12 +42509,12 @@ function studyCost(key){const keeps=L().BSIG?Object.keys(L().BSIG).filter(b=>L()
   return 'Study '+w.study[k]+'%'+(w.study[k]>=100?(k.charAt(0)==='u'?': craft it at the Kiln':': you can craft it now'):'')});
 
 /* ---------- inlays ---------- */
-const INL={};
+const INL={},INLF=.6;   /* inlay size vs a material trait: Brutal bot runs, Dec 22 */
 ['g_stone','c_glass','t_drift','k_brass','m_glass','c_pearl','o_prism','o_diamond','t_pearl','k_warm','m_wisp','o_storm'].forEach(id=>INL[id]={id});
 function inlInfo(id){const d=M().def(id);if(!d||!d.tr)return null;const lv=d.g<=1?1:d.g<=2?2:3;
   return {id,d,g:d.g,k:d.tr[1],n:d.tr[0],lv,need:[[id,d.g>=3?1:2],d.g<=1?['o_tin',2]:d.g<=2?['b_silver',1]:['b_gold',1]],sh:.06*(d.g+1)}}
 function inlVal(it){if(!it.inl)return null;const i=inlInfo(it.inl[0]);if(!i)return null;const a=L().AFF[i.k];if(!a)return null;
-  let v=a.v*TRV[i.g]*lvS(i.k,it.lv);v=a.to?Math.round(v):+v.toFixed(1);return {k:a.to||i.k,key:i.k,v,t:'+'+v+a.u+' '+a.n,n:i.n}}
+  let v=a.v*TRV[i.g]*INLF*lvS(i.k,it.lv);v=a.to?Math.round(v):+v.toFixed(1);return {k:a.to||i.k,key:i.k,v,t:'+'+v+a.u+' '+a.n,n:i.n}}
 
 /* ---------- recipes (Bench, Kitchen, Jeweller, Forge stones) ---------- */
 const REC=[],RX={};
@@ -42536,13 +42536,13 @@ for(const k in TOOL)for(let t=1;t<=4;t++){const T=TOOL[k];R({id:k+t,st:'bench',g
   need:[[['c_rat',4],['x_thread',3]],[['g_hide',6],['x_thread',5],['b_copper',2]],[['m_frog',6],['k_feather',6],['x_thread',8]]][i],
   d:'Carries '+(5*t)+' more things on each trip.',done:w=>w.pouch>=t,why:w=>w.pouch<t-1?'Make the smaller pouch first.':'',make:w=>{w.pouch=Math.max(w.pouch,t)}})});
 const HOME=[
-  ['bed','Proper bed','bed',1,[['g_timber',6],['x_thread',4]],'+3% max health in fights, for good.',{mhp:3}],
+  ['bed','Proper bed','bed',1,[['g_timber',6],['x_thread',4]],'+2% max health in fights, for good.',{mhp:2}],
   ['shelf','Tool shelf','bookshelf',1,[['g_timber',8],['b_copper',2]],'+5 pouch space on every trip.',null],
   ['lamp','Reading lamp','desk-lamp',2,[['b_brass',2],['x_oil',3]],'+3% more XP from fights.',{xp:3}],
   ['table','Work table','table',2,[['g_timber',10],['b_iron',4]],'Every coin fee in the Workshop costs 5% less.',null],
   ['stove','Iron stove','cauldron',2,[['b_iron',6],['c_clay',8]],'Meals last one more fight.',null],
   ['barrel','Rain barrel','water-drop',3,[['g_timber',8],['b_iron',2],['t_kelp',4]],'Planter boxes grow 10% faster.',null],
-  ['rug','Hide rug','red-carpet',3,[['g_hide',6],['k_feather',6]],'+0.5 health per second in fights.',{regen:.5}],
+  ['rug','Hide rug','red-carpet',3,[['g_hide',6],['k_feather',6]],'+0.3 health per second in fights.',{regen:.3}],
   ['maps','Map wall','treasure-map',4,[['k_stone',6],['b_gold',2],['x_thread',6]],'Each place shows more of its map when a trip starts.',null]];
 HOME.forEach(h=>R({id:'h_'+h[0],st:'bench',grp:'Home',n:h[1],ic:h[2],lv:h[3],need:h[4],sh:.25*h[3],d:h[5],buff:h[6],done:w=>!!w.home[h[0]],make:w=>{w.home[h[0]]=1;dirty()}}));
 const LURE={bristle:'g_hide',clog:'c_rat',pincer:'t_crab',shrike:'k_feather',lurker:'m_frog',slag:'i_horn',saltmaw:'s_plume',rime:'f_fox',heron:'h_owl'};
@@ -42551,16 +42551,16 @@ for(const l in LURE)R({id:'lure_'+l,st:'bench',grp:'Lures',lord:l,n:()=>{const m
   hide:()=>{const m=M(),Ld=m&&m.LORDS[l];return !Ld||!(m.found('l_'+l))},make:w=>{w.bag['lure_'+l]=(w.bag['lure_'+l]|0)+1}});
 /* Kitchen */
 const MEALS=[
-  ['m_trout','Brook trout supper','fried-fish',1,[['g_trout',2],['g_moss',1]],{mhp:6},'cold'],
-  ['m_eel','Eel pie','pie-slice',1,[['c_eel',2],['c_lily',1]],{dmg:5},'bad air'],
-  ['m_rock','Rockfish stew','bowl-of-rice',1,[['t_rock',2],['t_salt',1]],{armor:4},'damp'],
-  ['m_broth','Cooling moss broth','teapot',1,[['g_moss',3],['c_lily',2]],{cdr:4},'heat'],
-  ['m_mud','Garlic mudfish','fish-cooked',2,[['m_fish',2],['m_garlic',1]],{regen:1.5},'damp'],
-  ['m_skewer','Cliff eel skewers','meat',2,[['k_eel',2],['k_thyme',1]],{mvs:5,crit:2},'cold'],
-  ['m_carp','Slag carp roast','steak',3,[['i_carp',2],['i_lichen',1]],{crd:15},'heat'],
-  ['m_sole','Salted sole','fishbone',3,[['s_sole',2],['s_wort',1]],{mhp:8,armor:3},'damp'],
-  ['m_char','Ice char soup','cauldron',3,[['f_char',2],['f_lichen',1]],{armor:6},'cold'],
-  ['m_ghost','Ghost carp with poppy','fried-fish',3,[['h_carp',2],['h_poppy',1]],{eli:12,crit:3},'any',1]];
+  ['m_trout','Brook trout supper','fried-fish',1,[['g_trout',2],['g_moss',1]],{mhp:3},'cold'],
+  ['m_eel','Eel pie','pie-slice',1,[['c_eel',2],['c_lily',1]],{dmg:3},'bad air'],
+  ['m_rock','Rockfish stew','bowl-of-rice',1,[['t_rock',2],['t_salt',1]],{armor:2},'damp'],
+  ['m_broth','Cooling moss broth','teapot',1,[['g_moss',3],['c_lily',2]],{cdr:2},'heat'],
+  ['m_mud','Garlic mudfish','fish-cooked',2,[['m_fish',2],['m_garlic',1]],{regen:.8},'damp'],
+  ['m_skewer','Cliff eel skewers','meat',2,[['k_eel',2],['k_thyme',1]],{mvs:3,crit:1},'cold'],
+  ['m_carp','Slag carp roast','steak',3,[['i_carp',2],['i_lichen',1]],{crd:8},'heat'],
+  ['m_sole','Salted sole','fishbone',3,[['s_sole',2],['s_wort',1]],{mhp:4,armor:1.5},'damp'],
+  ['m_char','Ice char soup','cauldron',3,[['f_char',2],['f_lichen',1]],{armor:3},'cold'],
+  ['m_ghost','Ghost carp with poppy','fried-fish',3,[['h_carp',2],['h_poppy',1]],{eli:6,crit:1.5},'any',1]];
 MEALS.forEach(m=>R({id:m[0],st:'kitchen',grp:'Meals',n:m[1],ic:m[2],lv:m[3],need:m[4],sh:.02,bag:1,meal:m[5],dr:m[6],bp:m[7]||0,
   d:'Eat it for '+bt(m[5])+' for 3 fights, or pack it for a trip: it slows the '+(m[6]==='any'?'drain of any place':m[6]+' drain')+'.',make:w=>{w.bag[m[0]]=(w.bag[m[0]]|0)+1}}));
 function bt(b){const A=L()&&L().AFF;return Object.keys(b).map(k=>{const a=A&&A[k]||{u:'%',n:k};return '+'+b[k]+a.u+' '+a.n}).join(', ')}
@@ -42570,9 +42570,9 @@ R({id:'k_tonic2',st:'kitchen',grp:'Tonics',n:'Strong tonic batch',ic:'bubbling-f
   why:()=>{const e=E(),p=P();return p.pot>=(e.POT_MAX||5)?'You carry as many tonics as you can.':''},make:()=>{const e=E(),p=P();p.pot=Math.min(e.POT_MAX||5,(p.pot|0)+2)}});
 R({id:'k_nas',st:'kitchen',grp:'Tonics',n:'Naswar tin',ic:'powder',lv:1,need:[['g_moss',2],['t_salt',2]],sh:.015,d:'One tin of Naswar, mixed at home.',
   why:()=>{const e=E(),p=P();return (p.nas|0)>=(e.NAS_MAX||3)?'You carry as many tins as you can.':''},make:()=>{const e=E(),p=P();p.nas=Math.min(e.NAS_MAX||3,(p.nas|0)+1)}});
-const OILS=[['o_fire','Fire oil','flame',2,[['o_cinder',1],['x_oil',2]],{dmg:10}],['o_frost','Frost oil','snowflake-2',2,[['o_rime',1],['x_oil',2]],{cls:15}],
-  ['o_silver','Silver oil','drop',1,[['b_silver',1],['x_oil',2]],{eli:15,boss:6}],['o_storm','Storm oil','lightning-arc',3,[['o_storm',1],['x_oil',2]],{knk:15}],
-  ['o_shade','Shade oil','shadow-follower',3,[['m_wisp',1],['x_oil',2]],{crd:30}]];
+const OILS=[['o_fire','Fire oil','flame',2,[['o_cinder',1],['x_oil',2]],{dmg:5}],['o_frost','Frost oil','snowflake-2',2,[['o_rime',1],['x_oil',2]],{cls:8}],
+  ['o_silver','Silver oil','drop',1,[['b_silver',1],['x_oil',2]],{eli:8,boss:3}],['o_storm','Storm oil','lightning-arc',3,[['o_storm',1],['x_oil',2]],{knk:8}],
+  ['o_shade','Shade oil','shadow-follower',3,[['m_wisp',1],['x_oil',2]],{crd:15}]];
 OILS.forEach(o=>R({id:o[0],st:'kitchen',grp:'Oils',n:o[1],ic:o[2],lv:o[3],need:o[4],sh:.04,bag:1,oil:o[5],d:'Coat Ren\'s attacks before a fight: '+bt(o[5])+' for that one fight.',make:w=>{w.bag[o[0]]=(w.bag[o[0]]|0)+1}}));
 [['bm_blast','Blast bomb','unlit-bomb',1,[['o_coal',3],['x_oil',1],['t_salt',1]]],['bm_zeph','Zephyr bomb','whirlwind',2,[['o_zephyr',1],['o_coal',2]]],['bm_deep','Deep charge','dynamite',3,[['o_deep',1],['o_coal',3]]]]
   .forEach(b=>R({id:b[0],st:'kitchen',grp:'Bombs',n:b[1],ic:b[2],lv:b[3],need:b[4],sh:.03,bag:1,d:'Cracks a whole ore vein at once on a trip, but breaks a third of the ore.',make:w=>{w.bag[b[0]]=(w.bag[b[0]]|0)+1}}));
@@ -42676,7 +42676,7 @@ function jewelHtml(){const sub=subOf('jewel'),w=W(),p=P();if(sub==='up')return u
   h+=`<div class="wscard"><b style="color:${L().col(it)}">${es(L().name(it))}</b><small class="wsdim"> · Lv ${it.lv}</small>`;
   if(v)h+=`<p>◈ ${es(v.n)}: ${es(v.t)}</p><button class="btn wide ${S.smash===it.u?'p':''}" data-wsm="${it.u}">${S.smash===it.u?'Sure? The stone breaks. Tap again':'Smash it out'}</button>`;
   else if(!L().canCraft(it))h+='<p class="wswhy">This piece can\'t take an inlay any more.</p>';
-  else h+=inls.length?`<p>Empty socket. Pick a stone:</p><div class="wspan">${inls.map(id=>{const i=inlInfo(id.slice(3)),a=L().AFF[i.k],lv=it.lv;let x=a.v*TRV[i.g]*lvS(i.k,lv);x=a.to?Math.round(x):+x.toFixed(1);
+  else h+=inls.length?`<p>Empty socket. Pick a stone:</p><div class="wspan">${inls.map(id=>{const i=inlInfo(id.slice(3)),a=L().AFF[i.k],lv=it.lv;let x=a.v*TRV[i.g]*INLF*lvS(i.k,lv);x=a.to?Math.round(x):+x.toFixed(1);
       return `<div class="wspr">${matIco(i.id)}<div><b style="color:${M().col(i.id)}">${es(mname(i.id))}</b><small>+${x}${a.u} ${es(a.n)} · you have ${w.bag[id]}</small></div><button class="btn" data-wis="${id}" ${canPay(setFee)?'':'disabled'}>Set</button></div>`}).join('')}</div>${feeLine(setFee)}`:'<p class="wsdim">No cut stones. Cut one in "Cut inlays".</p>';
   return h+'</div>'}
 /* level up (any station) */

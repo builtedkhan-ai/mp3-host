@@ -66,11 +66,11 @@ const log=[];const L=s=>{log.push(s);console.log(s)};let bad=0;const ok=(c,m)=>{
  /* ---- D. Bench ---- */
  await ev(()=>ASC.craft.open('bench',{sub:'tools'}));await sleep(150);await click('#shB [data-wr="pick1"]');await shot('07-bench');ok(await click('#shB [data-wm="pick1"]')&&await ev(()=>ASC.dbg.P.ws.pick)===1,'Copper pick made');
  const hb=await ev(()=>{const P=ASC.dbg.P;return ASC.loot.bonus(P).mhp});await ev(()=>ASC.craft.open('bench',{sub:'home'}));await click('#shB [data-wr="h_bed"]');ok(await click('#shB [data-wm="h_bed"]'),'Proper bed made');
- ok(Math.abs(await ev(()=>ASC.loot.bonus(ASC.dbg.P).mhp)-hb-3)<.01,'bed adds 3% max health to the gear total');await shot('08-home');
+ ok(Math.abs(await ev(()=>ASC.loot.bonus(ASC.dbg.P).mhp)-hb-2)<.01,'bed adds 2% max health to the gear total');await shot('08-home');
  /* ---- E. Kitchen ---- */
  await ev(()=>ASC.craft.open('kitchen',{sub:'cook'}));await click('#shB [data-wr="m_trout"]');await shot('09-kitchen');ok(await click('#shB [data-wm="m_trout"]'),'cook a meal');
  await ev(()=>ASC.craft.open('kitchen',{sub:'pantry'}));await shot('10-pantry');const m0=await ev(()=>ASC.loot.bonus(ASC.dbg.P).mhp);ok(await click('#shB [data-weat="m_trout"]'),'eat it');
- ok(Math.abs(await ev(()=>ASC.loot.bonus(ASC.dbg.P).mhp)-m0-6)<.01,'meal adds its buff');
+ ok(Math.abs(await ev(()=>ASC.loot.bonus(ASC.dbg.P).mhp)-m0-3)<.01,'meal adds its buff');
  const tn=await ev(()=>{const P=ASC.dbg.P;P.pot=0;return 0});await ev(()=>ASC.craft.open('kitchen',{sub:'cook'}));await click('#shB [data-wr="k_tonic"]');ok(await click('#shB [data-wm="k_tonic"]')&&await ev(()=>ASC.dbg.P.pot)===1,'herb tonic adds a Clinic tonic');
  const mn=await ev(()=>{const r=[];for(let i=0;i<3;i++){ASC.hk.end(true);r.push(ASC.dbg.P.ws.meal?ASC.dbg.P.ws.meal.n:0)}return r});ok(mn.join()==='2,1,0','meal runs down over 3 fights ('+mn+')');
  /* ---- F. Jeweller ---- */

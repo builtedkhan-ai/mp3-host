@@ -624,7 +624,33 @@
 {"R":"ka_coyle"},
 ["ka_coyle","Forty-five seconds. Whoever's standing at the bell has done his job. Hurt nobody on purpose. Go."],
 {"R":"ka_thorne"},
-{"battle":{"id":"ka7b1","name":"First Against Last","area":"kayard","tier":2,"mission":"survive","time":45,"boss":"ka_thorne_b","witness":"crowd","tip":"Thorne fights at full storm. Stay on your feet for forty-five seconds, and make him earn every one."}},
+{"battle":{"id":"ka7b1","name":"First Against Last","area":"kayard","tier":2,"mission":"survive","time":45,"boss":"ka_thorne_b","witness":"crowd","tip":"Thorne fights at full storm. Stay on your feet for forty-five seconds, or put him down."}},
+{"if":"downed_ka7b1","then":[
+["nar","Thorne doesn't get up."],
+["nar","He's flat on his back in the sand with two small burnt holes in his coat, blinking at the sky. The last of his lightning crawls off into the ground."],
+["nar","{N} is down on one knee a few steps away. Smoke curls off his shoulder. His mouth tastes of pennies. No bell goes. Coyle has forgotten to ring it."],
+["nar","Sixty people. Not one of them is laughing now."],
+["nar","Somebody at the back says 'Sixtieth?' in a very small voice. Somebody else says it louder. Then the whole line is shouting."],
+{"R":"ka_langley"},
+["ka_langley","He beat Ansel. He BEAT him. Did you all see that? Tell me that wasn't just me."],
+{"R":"ka_coyle"},
+["ka_coyle","QUIET."],
+["nar","They shut up. Coyle looks at Thorne on the sand. He looks at {N}. He looks at sixty open mouths, and then up at the school windows, where faces are pressed to the glass."],
+["ka_coyle","A drill doesn't move the board. The board moves in bout week, and only then. So Vey is still sixtieth."],
+["ka_coyle","And sixtieth just put First on his back. Write that home if you like. Somebody will."],
+["nar","{N} holds out his hand. Thorne looks at it for a long moment. Then he takes it, and {N} pulls him to his feet."],
+["nar","The class drifts back to the shed, half of them walking backwards so they can keep staring. Coyle stops next to {N}."],
+["ka_coyle","I said nine seconds."],
+["me","Yes, sir."],
+["ka_coyle","You didn't lose slow. You didn't lose at all. By supper they'll know your name downstairs. I hope you can afford it."],
+{"R":"ka_haddow"},
+["nar","Davy catches him behind the construct shed, pressing a wet rag to his burnt shoulder. Davy can't stand still. His voice has gone very high."],
+["ka_haddow","You won. You WON. Against Thorne. I've been practising what to say at your funeral since breakfast, and now I've got nothing."],
+["ka_haddow","Everyone saw. Langley asked me if you'd been practising. I said you practise on slimes. He didn't even laugh. He wrote it down."],
+["ka_haddow","Is that... is that because of the room? Because of what the needle did?"],
+["me","It's because of what the other needle did."],
+["nar","Davy goes quiet for once. Then he nods, slowly, like he's putting something away on a high shelf."]
+],"else":[
 ["nar","The bell goes."],
 ["nar","{N} is kneeling in the sand. Smoke curls off his shoulder. The hair on his arms stands up like a brush. His mouth tastes of pennies."],
 ["nar","But he's up. Forty-five seconds, and still up."],
@@ -644,14 +670,22 @@
 ["ka_haddow","Everyone saw the holes. Langley asked me if you'd been practising. I said you practise on slimes. He laughed. Then he stopped laughing, because I wasn't joking."],
 ["ka_haddow","Is that... is that because of the room? Because of what the needle did?"],
 ["me","It's because of what the other needle did."],
-["nar","Davy goes quiet for once. Then he nods, slowly, like he's putting something away on a high shelf."],
+["nar","Davy goes quiet for once. Then he nods, slowly, like he's putting something away on a high shelf."]
+]},
 {"bg":"kagate"},
 {"L":"me","R":"ka_thorne"},
 {"music":"story"},
+{"if":"downed_ka7b1","then":[
+["nar","All afternoon people stare. A second year points him out to another second year. He isn't used to it, and he doesn't like it."]
+]},
 ["nar","Three o'clock. {N} is halfway through the gate when somebody says his name. Not 'Vey'. His name."],
 ["nar","Thorne is leaning on the ivy wall with his scorched coat over one arm. Without the coat he looks thinner. Without the board behind him he looks sixteen."],
 {"if":"ka4_gave","then":[["ka_thorne","You let me have your ogre. I've been trying to work out what a person wants back for something like that."]],"else":[["ka_thorne","You took a mark for a dead ogre rather than let me keep her. Nobody on this hill takes a mark for something they could have given away."]]},
-["ka_thorne","And today you hit me. Twice. Nobody's touched me in a bout since I was fourteen."],
+{"if":"downed_ka7b1","then":[
+["ka_thorne","And today you put me on my back in front of sixty people. Nobody's beaten me in a bout since I was fourteen."]
+],"else":[
+["ka_thorne","And today you hit me. Twice. Nobody's touched me in a bout since I was fourteen."]
+]},
 ["me","Sorry."],
 ["ka_thorne","Don't be. I want to know how."],
 ["me","How what?"],
@@ -673,8 +707,15 @@
 ["ka_thorne","And the part you're not telling me?"],
 ["me","Is the part I'm not telling you."],
 ["nar","Thorne studies him. Then a laugh gets out of him, one short bark, like it escaped."],
-["ka_thorne","Fine. I won't tell anyone about the Pens, or about today. Not because I'm nice. I'm not nice. Because if they drag you off to the sea wall, I'll never hear the rest."],
+{"if":"downed_ka7b1","then":[
+["ka_thorne","Fine. I won't tell anyone about the Pens. Today doesn't need me. Sixty people are telling it already. And not because I'm nice. I'm not nice. Because if they drag you off to the sea wall, I'll never hear the rest."]
+],"else":[
+["ka_thorne","Fine. I won't tell anyone about the Pens, or about today. Not because I'm nice. I'm not nice. Because if they drag you off to the sea wall, I'll never hear the rest."]
+]},
 ["ka_thorne","And Vey. Stop missing the same distance to the left every time you miss on purpose. It's like signing your name."],
+{"if":"downed_ka7b1","then":[
+["ka_thorne","And I want a rematch. Not this week. My back hurts."]
+]},
 ["nar","He puts the coat back on, holes and all, and goes down the hill with his hands in his pockets."],
 ["think","He isn't my enemy. He's a rich boy with my problem, in a nicer house."],
 ["think","And on Sunday he'll put his hand on that plate again. I could have told him not to. I didn't."],
@@ -683,6 +724,9 @@
 {"L":"me","R":"a1_tobbin"},
 {"music":"tense"},
 ["nar","Past midnight. Tobbin sends him deeper than usual, to Culvert Four. The empty slime skins have come further up the pipe this week. Tobbin counted twenty-two. They lie in rows on the walkway, like washing laid out to dry."],
+{"if":"downed_ka7b1","then":[
+["a1_tobbin","Before we start. I heard some bursary boy put a rich lad on his back today. If it's got as far as me, Vey, it's got everywhere."]
+]},
 ["a1_tobbin","The office has seen them now. They're talking about pairs. From next week, maybe. No low ranks alone below Culvert Three."],
 ["me","Paired with who?"],
 ["a1_tobbin","Whoever they hand me. I'm the last to hear anything, Vey. My job's counting heads coming back up."],
@@ -699,8 +743,19 @@
 ["nar","Home. Pia is awake. He gives her the page he wrote at lunch. The east tower. The telescope (really broken; he checked). The gravy (every day)."],
 ["pia","Every day?"],
 ["me","Every day."],
+{"if":"downed_ka7b1","then":[
+["pia","Davy's sisters say you knocked down the best one. Did you?"],
+["me","Who says Davy's sisters know anything?"],
+["pia","They're very loud. The whole Row knows."],
+["nar","She looks at the burn on his shoulder for a long time. Then she looks pleased, and tries to hide it."]
+]},
 ["nar","She folds the page into a tiny square and tucks it in her pillowcase. Then she rolls to face the wall. He lets her."],
-["log","Coyle told me to lose fast. Didn't. Lost slow. Hit Thorne twice."],
+{"if":"downed_ka7b1","then":[
+["log","Coyle told me to lose fast. I won instead. Thorne on his back, and sixty witnesses."],
+["log","Everyone is looking at me now. Be careful."]
+],"else":[
+["log","Coyle told me to lose fast. Didn't. Lost slow. Hit Thorne twice."]
+]},
 ["log","Thorne's family reads him every Sunday on their own plate. The sail stamp is pressed into his palm. He hasn't grown in a year."],
 ["log","Told him one true thing. Didn't tell him to stop touching the plate. Scared, probably. Not proud of it."],
 ["log","The empty skins are coming up the pipe. Pairs in the sewers soon."]
@@ -712,6 +767,9 @@
 {"L":"me","R":"ka_haddow"},
 {"music":"story"},
 ["nar","Week five. {N} has started falling asleep in places. In the library. On the stairs. Once, standing up in the lunch queue. He woke up holding a tray of stew with no memory of choosing stew."],
+{"if":"downed_ka7b1","then":[
+["nar","People haven't stopped staring since Thorne went down. First years point. He'd give a lot to be boring again."]
+]},
 {"R":"ka_kestrel"},
 ["nar","On Monday it happens in Kestrel's class. The room is warm, her voice is even, and the bench is the most comfortable thing he's sat on in a month."],
 ["ka_kestrel","...so the plate reads you, and the Registry returns your papers. The reading is a record. Nothing is taken. Mr. Vey?"],
@@ -745,9 +803,15 @@
 ["nar","Friday. Bout one. VEY against FARROW."],
 ["nar","Tessa Farrow: tall, quiet, and anything she touches gets heavier. Across the sand she gives him a small polite nod, as if they're about to play cards."],
 ["think","Win. But close. The middle of the board, not the top of it."],
+{"if":"downed_ka7b1","then":[
+["think","Everybody at the rail is waiting for the boy who put Thorne down. Don't give them him."]
+]},
 ["ka_coyle","Rings. Begin."],
 {"battle":{"id":"ka8b1","name":"Bout One","area":"kayard","tier":2,"mission":"hold","time":50,"witness":"crowd","waves":[[["kadrill",4]],[["kadrill",5]],[["kadrill",6]]],"tip":"Outlast Farrow's ring, but not by much. The whole year is watching the clock."}},
 ["nar","Farrow's ring goes with six seconds left. {N}'s holds, with two constructs hanging off the brass like tired men on a fence. Close. Ordinary. Easy to forget."],
+{"if":"downed_ka7b1","then":[
+["nar","At the rail somebody says, 'That's the one who beat Thorne?' They sound let down. Good."]
+]},
 ["nar","Up on his ladder, the man with the pot of gold paint dips his brush."],
 {"R":"ka_langley"},
 ["nar","Then it's Davy and Langley."],
@@ -775,6 +839,9 @@
 {"R":"ka_thorne"},
 ["nar","Thorne stops at the board. Top name first, his own, as always. Then his gaze drops, line by line, until it reaches forty-four."],
 ["nar","He doesn't say a word. He promised. He just taps the slate once, next to {N}'s name, on his way past."],
+{"if":"downed_ka7b1","then":[
+["nar","Then he rubs his own shoulder, so only {N} can see, and lifts one eyebrow. Rematch."]
+]},
 {"R":"ka_kestrel"},
 ["nar","Kestrel is by the door with her leather case. Her eyes find {N} across the hall. For the first time since she knocked on their door, she's the one who looks away first."],
 ["think","That's not good. That's not good at all."],

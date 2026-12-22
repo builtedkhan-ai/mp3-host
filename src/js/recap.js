@@ -47,6 +47,7 @@ ka4:"In beast drill, Mother Scrape broke her chain and went for Davy. One small 
 ka5:"Kestrel is a Listener who hears casting, even through walls. A bursary boy called Oswin 'went to sea'. {N} decided to find out what he is before anyone else does.",
 ka6:"{N} and Davy snuck to an old reader under the west tower. It showed the Hall's plate had kept a piece of {N}. Davy called it a receipt.",
 ka7:"{N} fought Ansel Thorne, first on the board, lost slowly and hit him twice. Thorne's family reads him every Sunday on their own plate, and he hasn't grown in a year.",
+ka7w:"{N} put Ansel Thorne, first on the board, on his back in front of the whole first year. Thorne's family reads him every Sunday on their own plate, and he hasn't grown in a year.",
 ka8:"Bout week: {N} climbed from sixtieth to forty-fourth. Then a slip in his pigeonhole: Professor Ashe, research floor, last day of term.",
 c2:"Pair work with Bran. {N} learned to fire two motes on purpose, then pushed past two into a ball of light that pulls and bursts. He called it Undertow.",
 c3:"Mom tore a lung and lost her laundry work. {N} guarded Ama's medicine boat from the Pells and their dog Deacon. Ama owes him one lie.",
@@ -306,7 +307,7 @@ function html(s){const{P,C,done,mid,next,act}=s;let out='';
     doneActs.forEach((a,i)=>{const ap=actParts(a),old=i<doneActs.length-1;out+=`<div class="rcAct${old?' rcOld hide':''}"><div class="rcAh"><span>Act ${esc(ap.num)}</span>${esc(ap.name)}</div><p>${esc(fill(ACT[a]))}</p></div>`});
     if(doneActs.length>1)out+=`<button class="rcMore">The whole story · ${doneActs.length} acts</button>`}
   if(done){out+='<div class="rcSec">Last time</div><ol class="rcLine">';
-    for(let i=first;i<done;i++){const c=C[i],t=CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
+    for(let i=first;i<done;i++){const c=C[i],t=(c.id==='ka7'&&s.P.flags&&s.P.flags.downed_ka7b1&&CH.ka7w)||CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
       out+=`<li class="rcCh${i===done-1?' rcNew':''}"><div class="rcCt"><b>Chapter ${chNum(c)}</b>${esc(fill(c.title))}</div><p>${esc(fill(t||c.blurb||''))}</p>${nb?`<div class="rcNb">${esc(fill(nb))}</div>`:''}</li>`}
     out+='</ol>'}
   if(next&&!mid&&C.indexOf(next)===p2i())out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 1, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;

@@ -210,9 +210,9 @@ function showResult(){
   const retry=!won&&!lostOk&&B.opt&&B.opt.retry;
   $('rOk').textContent=won||lostOk?'Continue':'Back to Lantern Row';show('rRetry',!!retry);
   show('res',true);
-  const cb=B.onEnd,w=won,S=B.S;
+  const cb=B.onEnd,w=won,S=B.S,bd=B.cont&&q.boss?!!B.bossDone:null; // bd: did the boss go down in a timed bout (the story reads it)
   let used=0;const end=()=>{show('res',false);try{S&&S.destroy()}catch(e){}B=null};
-  $('rOk').onclick=()=>{if(used++)return;au.sfx('ui');end();if(won||lostOk)cb&&cb(w,lostOk);else toHub('Patched up. The story picks up from this fight.')};
+  $('rOk').onclick=()=>{if(used++)return;au.sfx('ui');end();if(won||lostOk)cb&&cb(w,lostOk,bd);else toHub('Patched up. The story picks up from this fight.')};
   $('rRetry').onclick=()=>{if(used++)return;au.sfx('select');end();retry()};
 }
 

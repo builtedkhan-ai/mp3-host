@@ -400,3 +400,10 @@ Built from the revamp plan (project file `measured-revamp/plan.md`, "More conten
 - **Balance (job 9):** nothing here adds fight power. Economy to check: Requests pay about 500 to 1,200 coin each at Z's level; street lamps add 5% XP.
 - **Art:** crops from josehzz "Farming crops 16x16" (CC0), fish, rocks and soil from Kenney "Fish Pack 2.0" (CC0), in `src/assets/img/home/`; icons from game-icons.net via `node tools/home-icons.js <icons.json>`. Credits card "Planters, Fish book and Lantern Row". Nothing drawn.
 - **Checks:** `node tools/playtest/home.js por|lan [out]` (Z's save: every tab, planting, closing the game and coming back 9 hours later, harvest, requests, trader, projects, shops, gathering, fishing, Fish book, reload). `puzzles.js` now runs the gather kind and all 4 quiet jobs.
+
+## 24. Timed bouts that end early, and a second story outcome (Dec 22)
+
+- **Stall fix:** a `survive` fight that has a boss and no `waves` now ends when the boss goes down (finisher included), not when the clock runs out (`kill`, `engine/11`). Only `ka7b1` is like that today.
+- **Outcome flag:** after a won timed fight with a boss, `P.flags['downed_<battle id>']` is set if the boss went down and cleared if the player only lasted the clock (`showResult` passes it to `sceneBattle`, `engine/10`). Scripts read it with `{"if":"downed_ka7b1",...}`. The recap has a matching line (`CH.ka7w`).
+- **Old checkpoints:** a save stopped inside `ka7` after that fight, from before this change, goes back to the fight once (`P.flags.ka7v2`, `startChapter2`). Adding or removing script steps shifts every later checkpoint in that chapter, so do the same kind of thing if you edit a chapter that players may be in the middle of.
+- Story lines were changed in `ka7`, `ka8`, `kb13` and `kb14`. Details (spoilers) are in the project file `measured-revamp/ch7-SPOILERS-note.md`.

@@ -162,6 +162,10 @@ function startChapter(i,resume){
   startChapter2(i,c,cur,cp);
 }
 function startChapter2(i,c,cur,cp){
+  // ka7's bout got a second outcome (Dec 22): a checkpoint saved before that, past the fight, goes back to the fight
+  if(c.id==='ka7'&&!P.flags.ka7v2){if(cp){const at=compile(c.steps).findIndex(s=>s.op==='battle'&&s.cfg.id==='ka7b1');
+      if(cp.pc>at)cp=P.cp={ch:i,pc:at,bg:'kayard',L:'me',R:'ka_coyle',music:'tense'}}
+    P.flags.ka7v2=1;save()}
   cbWarm(cbFights(c.steps));
   playScript(c.steps,{kind:'story',chap:i,start:cp?cp.pc:0,bg:cp?cp.bg:'room',L:cp?cp.L:null,R:cp?cp.R:null,music:cp&&cp.music||'story',done:()=>{
     const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chLbl(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
@@ -170,10 +174,11 @@ function startChapter2(i,c,cur,cp){
 function sceneBattle(cfg){
   const sc=SC;const story=sc.kind==='story'&&sc.chap===P.ch;
   if(story){P.cp={ch:sc.chap,pc:sc.pc,bg:sc.bg,L:sc.L,R:sc.R,music:sc.music};save()}
-  const go=()=>startBattle(cfg,(won,lostOk)=>{
+  const go=()=>startBattle(cfg,(won,lostOk,bossDown)=>{
     if(!won&&!lostOk){return 'retry'}
     if(!won&&lostOk&&cfg.id){P.flags['lost_'+cfg.id]=1}
     if(won&&cfg.id)P.flags['won_'+cfg.id]=1;
+    if(won&&cfg.id&&bossDown!=null){if(bossDown)P.flags['downed_'+cfg.id]=1;else delete P.flags['downed_'+cfg.id]}
     SC=sc;if(story){P.cp={ch:sc.chap,pc:sc.pc+1,bg:sc.bg,L:sc.L,R:sc.R,music:sc.music}}save();
     setMode('scene');au.music(sc.music);if(won&&hk('pzPost',sc,cfg,()=>{if(SC===sc)run()}))return;run(); // pzPost: puzzles.js may show a place search
   },{retry:go,story:true});

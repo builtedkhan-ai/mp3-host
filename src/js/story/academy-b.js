@@ -416,7 +416,13 @@
 ["nar","A clerk pulls names from a brass pot. Davy, arm in a sling, gets a tall girl who looks ready to carry him. Langley gets a boy who is already praying. Then:"],
 ["ka_coyle","Thorne. And Vey."],
 ["nar","The striped tent makes a noise like someone found a hair in the good jam."],
+{"if":"downed_ka7b1","then":[
+["nar","The students make a different noise. They remember week four."]
+]},
 {"R":"ka_thorne"},
+{"if":"downed_ka7b1","then":[
+["ka_thorne","Don't look so pleased. Week four was one bout."]
+]},
 ["ka_thorne","I lead. You stay behind me. If it goes wrong, don't be interesting. My mother is in that tent."],
 ["me","And mine's on the bench with a sign."],
 ["ka_thorne","I know. My mother has been glaring at it since yesterday. It's the most fun she's had in years."],
@@ -495,7 +501,11 @@
 ["nar","The third trial was called off after the beast. So the rule is read out before the paint comes: any pair that entered the square gets the pair's mark. And a new line in fresh ink: courage marks, at the Drill Master's word, for anyone brave in the emergency. The Drill Master sent his list from his bed. The handwriting looks furious."],
 ["ka_haddow","I'm not looking. I'm looking at the ceiling. Tell me when it's over, like a dentist."],
 ["nar","Thorne stays first. Langley slides to eleventh and says the steam was unfair. The steam doesn't reply."],
-["nar","Then {N}. Thorne's pair mark lifts him out of the forties, past people who've stepped round him in the corridor like a puddle for three months, and the clerk stops at thirty-eighth."],
+{"if":"downed_ka7b1","then":[
+["nar","Then {N}. Thorne's pair mark lifts him out of the forties, past people who've been watching him sideways ever since he put Thorne on the sand, and the clerk stops at thirty-eighth."]
+],"else":[
+["nar","Then {N}. Thorne's pair mark lifts him out of the forties, past people who've stepped round him in the corridor like a puddle for three months, and the clerk stops at thirty-eighth."]
+]},
 ["nar","Then Davy. Coyle's courage mark. The brush goes up from fiftieth, and keeps going, and stops at forty-ninth."],
 ["me","Forty-ninth, Davy. That's yours. You threw glass at boiling water with one arm."],
 ["nar","Davy's knees give up. He sits on the cold hall floor in the middle of the crowd, and the crowd flows round him like water round a rock."],

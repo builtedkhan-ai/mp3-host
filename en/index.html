@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="measured-build" content="measured-en-2c3a90e7b7">
+<meta name="measured-build" content="measured-en-b6291bbe16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15577,7 +15577,33 @@ A.bgHQ={L:L,install:install};
 {"R":"ka_coyle"},
 ["ka_coyle","Forty-five seconds. Whoever's standing at the bell has done his job. Hurt nobody on purpose. Go."],
 {"R":"ka_thorne"},
-{"battle":{"id":"ka7b1","name":"First Against Last","area":"kayard","tier":2,"mission":"survive","time":45,"boss":"ka_thorne_b","witness":"crowd","tip":"Thorne fights at full storm. Stay on your feet for forty-five seconds, and make him earn every one."}},
+{"battle":{"id":"ka7b1","name":"First Against Last","area":"kayard","tier":2,"mission":"survive","time":45,"boss":"ka_thorne_b","witness":"crowd","tip":"Thorne fights at full storm. Stay on your feet for forty-five seconds, or put him down."}},
+{"if":"downed_ka7b1","then":[
+["nar","Thorne doesn't get up."],
+["nar","He's flat on his back in the sand with two small burnt holes in his coat, blinking at the sky. The last of his lightning crawls off into the ground."],
+["nar","{N} is down on one knee a few steps away. Smoke curls off his shoulder. His mouth tastes of pennies. No bell goes. Coyle has forgotten to ring it."],
+["nar","Sixty people. Not one of them is laughing now."],
+["nar","Somebody at the back says 'Sixtieth?' in a very small voice. Somebody else says it louder. Then the whole line is shouting."],
+{"R":"ka_langley"},
+["ka_langley","He beat Ansel. He BEAT him. Did you all see that? Tell me that wasn't just me."],
+{"R":"ka_coyle"},
+["ka_coyle","QUIET."],
+["nar","They shut up. Coyle looks at Thorne on the sand. He looks at {N}. He looks at sixty open mouths, and then up at the school windows, where faces are pressed to the glass."],
+["ka_coyle","A drill doesn't move the board. The board moves in bout week, and only then. So Vey is still sixtieth."],
+["ka_coyle","And sixtieth just put First on his back. Write that home if you like. Somebody will."],
+["nar","{N} holds out his hand. Thorne looks at it for a long moment. Then he takes it, and {N} pulls him to his feet."],
+["nar","The class drifts back to the shed, half of them walking backwards so they can keep staring. Coyle stops next to {N}."],
+["ka_coyle","I said nine seconds."],
+["me","Yes, sir."],
+["ka_coyle","You didn't lose slow. You didn't lose at all. By supper they'll know your name downstairs. I hope you can afford it."],
+{"R":"ka_haddow"},
+["nar","Davy catches him behind the construct shed, pressing a wet rag to his burnt shoulder. Davy can't stand still. His voice has gone very high."],
+["ka_haddow","You won. You WON. Against Thorne. I've been practising what to say at your funeral since breakfast, and now I've got nothing."],
+["ka_haddow","Everyone saw. Langley asked me if you'd been practising. I said you practise on slimes. He didn't even laugh. He wrote it down."],
+["ka_haddow","Is that... is that because of the room? Because of what the needle did?"],
+["me","It's because of what the other needle did."],
+["nar","Davy goes quiet for once. Then he nods, slowly, like he's putting something away on a high shelf."]
+],"else":[
 ["nar","The bell goes."],
 ["nar","{N} is kneeling in the sand. Smoke curls off his shoulder. The hair on his arms stands up like a brush. His mouth tastes of pennies."],
 ["nar","But he's up. Forty-five seconds, and still up."],
@@ -15597,14 +15623,22 @@ A.bgHQ={L:L,install:install};
 ["ka_haddow","Everyone saw the holes. Langley asked me if you'd been practising. I said you practise on slimes. He laughed. Then he stopped laughing, because I wasn't joking."],
 ["ka_haddow","Is that... is that because of the room? Because of what the needle did?"],
 ["me","It's because of what the other needle did."],
-["nar","Davy goes quiet for once. Then he nods, slowly, like he's putting something away on a high shelf."],
+["nar","Davy goes quiet for once. Then he nods, slowly, like he's putting something away on a high shelf."]
+]},
 {"bg":"kagate"},
 {"L":"me","R":"ka_thorne"},
 {"music":"story"},
+{"if":"downed_ka7b1","then":[
+["nar","All afternoon people stare. A second year points him out to another second year. He isn't used to it, and he doesn't like it."]
+]},
 ["nar","Three o'clock. {N} is halfway through the gate when somebody says his name. Not 'Vey'. His name."],
 ["nar","Thorne is leaning on the ivy wall with his scorched coat over one arm. Without the coat he looks thinner. Without the board behind him he looks sixteen."],
 {"if":"ka4_gave","then":[["ka_thorne","You let me have your ogre. I've been trying to work out what a person wants back for something like that."]],"else":[["ka_thorne","You took a mark for a dead ogre rather than let me keep her. Nobody on this hill takes a mark for something they could have given away."]]},
-["ka_thorne","And today you hit me. Twice. Nobody's touched me in a bout since I was fourteen."],
+{"if":"downed_ka7b1","then":[
+["ka_thorne","And today you put me on my back in front of sixty people. Nobody's beaten me in a bout since I was fourteen."]
+],"else":[
+["ka_thorne","And today you hit me. Twice. Nobody's touched me in a bout since I was fourteen."]
+]},
 ["me","Sorry."],
 ["ka_thorne","Don't be. I want to know how."],
 ["me","How what?"],
@@ -15626,8 +15660,15 @@ A.bgHQ={L:L,install:install};
 ["ka_thorne","And the part you're not telling me?"],
 ["me","Is the part I'm not telling you."],
 ["nar","Thorne studies him. Then a laugh gets out of him, one short bark, like it escaped."],
-["ka_thorne","Fine. I won't tell anyone about the Pens, or about today. Not because I'm nice. I'm not nice. Because if they drag you off to the sea wall, I'll never hear the rest."],
+{"if":"downed_ka7b1","then":[
+["ka_thorne","Fine. I won't tell anyone about the Pens. Today doesn't need me. Sixty people are telling it already. And not because I'm nice. I'm not nice. Because if they drag you off to the sea wall, I'll never hear the rest."]
+],"else":[
+["ka_thorne","Fine. I won't tell anyone about the Pens, or about today. Not because I'm nice. I'm not nice. Because if they drag you off to the sea wall, I'll never hear the rest."]
+]},
 ["ka_thorne","And Vey. Stop missing the same distance to the left every time you miss on purpose. It's like signing your name."],
+{"if":"downed_ka7b1","then":[
+["ka_thorne","And I want a rematch. Not this week. My back hurts."]
+]},
 ["nar","He puts the coat back on, holes and all, and goes down the hill with his hands in his pockets."],
 ["think","He isn't my enemy. He's a rich boy with my problem, in a nicer house."],
 ["think","And on Sunday he'll put his hand on that plate again. I could have told him not to. I didn't."],
@@ -15636,6 +15677,9 @@ A.bgHQ={L:L,install:install};
 {"L":"me","R":"a1_tobbin"},
 {"music":"tense"},
 ["nar","Past midnight. Tobbin sends him deeper than usual, to Culvert Four. The empty slime skins have come further up the pipe this week. Tobbin counted twenty-two. They lie in rows on the walkway, like washing laid out to dry."],
+{"if":"downed_ka7b1","then":[
+["a1_tobbin","Before we start. I heard some bursary boy put a rich lad on his back today. If it's got as far as me, Vey, it's got everywhere."]
+]},
 ["a1_tobbin","The office has seen them now. They're talking about pairs. From next week, maybe. No low ranks alone below Culvert Three."],
 ["me","Paired with who?"],
 ["a1_tobbin","Whoever they hand me. I'm the last to hear anything, Vey. My job's counting heads coming back up."],
@@ -15652,8 +15696,19 @@ A.bgHQ={L:L,install:install};
 ["nar","Home. Pia is awake. He gives her the page he wrote at lunch. The east tower. The telescope (really broken; he checked). The gravy (every day)."],
 ["pia","Every day?"],
 ["me","Every day."],
+{"if":"downed_ka7b1","then":[
+["pia","Davy's sisters say you knocked down the best one. Did you?"],
+["me","Who says Davy's sisters know anything?"],
+["pia","They're very loud. The whole Row knows."],
+["nar","She looks at the burn on his shoulder for a long time. Then she looks pleased, and tries to hide it."]
+]},
 ["nar","She folds the page into a tiny square and tucks it in her pillowcase. Then she rolls to face the wall. He lets her."],
-["log","Coyle told me to lose fast. Didn't. Lost slow. Hit Thorne twice."],
+{"if":"downed_ka7b1","then":[
+["log","Coyle told me to lose fast. I won instead. Thorne on his back, and sixty witnesses."],
+["log","Everyone is looking at me now. Be careful."]
+],"else":[
+["log","Coyle told me to lose fast. Didn't. Lost slow. Hit Thorne twice."]
+]},
 ["log","Thorne's family reads him every Sunday on their own plate. The sail stamp is pressed into his palm. He hasn't grown in a year."],
 ["log","Told him one true thing. Didn't tell him to stop touching the plate. Scared, probably. Not proud of it."],
 ["log","The empty skins are coming up the pipe. Pairs in the sewers soon."]
@@ -15665,6 +15720,9 @@ A.bgHQ={L:L,install:install};
 {"L":"me","R":"ka_haddow"},
 {"music":"story"},
 ["nar","Week five. {N} has started falling asleep in places. In the library. On the stairs. Once, standing up in the lunch queue. He woke up holding a tray of stew with no memory of choosing stew."],
+{"if":"downed_ka7b1","then":[
+["nar","People haven't stopped staring since Thorne went down. First years point. He'd give a lot to be boring again."]
+]},
 {"R":"ka_kestrel"},
 ["nar","On Monday it happens in Kestrel's class. The room is warm, her voice is even, and the bench is the most comfortable thing he's sat on in a month."],
 ["ka_kestrel","...so the plate reads you, and the Registry returns your papers. The reading is a record. Nothing is taken. Mr. Vey?"],
@@ -15698,9 +15756,15 @@ A.bgHQ={L:L,install:install};
 ["nar","Friday. Bout one. VEY against FARROW."],
 ["nar","Tessa Farrow: tall, quiet, and anything she touches gets heavier. Across the sand she gives him a small polite nod, as if they're about to play cards."],
 ["think","Win. But close. The middle of the board, not the top of it."],
+{"if":"downed_ka7b1","then":[
+["think","Everybody at the rail is waiting for the boy who put Thorne down. Don't give them him."]
+]},
 ["ka_coyle","Rings. Begin."],
 {"battle":{"id":"ka8b1","name":"Bout One","area":"kayard","tier":2,"mission":"hold","time":50,"witness":"crowd","waves":[[["kadrill",4]],[["kadrill",5]],[["kadrill",6]]],"tip":"Outlast Farrow's ring, but not by much. The whole year is watching the clock."}},
 ["nar","Farrow's ring goes with six seconds left. {N}'s holds, with two constructs hanging off the brass like tired men on a fence. Close. Ordinary. Easy to forget."],
+{"if":"downed_ka7b1","then":[
+["nar","At the rail somebody says, 'That's the one who beat Thorne?' They sound let down. Good."]
+]},
 ["nar","Up on his ladder, the man with the pot of gold paint dips his brush."],
 {"R":"ka_langley"},
 ["nar","Then it's Davy and Langley."],
@@ -15728,6 +15792,9 @@ A.bgHQ={L:L,install:install};
 {"R":"ka_thorne"},
 ["nar","Thorne stops at the board. Top name first, his own, as always. Then his gaze drops, line by line, until it reaches forty-four."],
 ["nar","He doesn't say a word. He promised. He just taps the slate once, next to {N}'s name, on his way past."],
+{"if":"downed_ka7b1","then":[
+["nar","Then he rubs his own shoulder, so only {N} can see, and lifts one eyebrow. Rematch."]
+]},
 {"R":"ka_kestrel"},
 ["nar","Kestrel is by the door with her leather case. Her eyes find {N} across the hall. For the first time since she knocked on their door, she's the one who looks away first."],
 ["think","That's not good. That's not good at all."],
@@ -16180,7 +16247,13 @@ A.bgHQ={L:L,install:install};
 ["nar","A clerk pulls names from a brass pot. Davy, arm in a sling, gets a tall girl who looks ready to carry him. Langley gets a boy who is already praying. Then:"],
 ["ka_coyle","Thorne. And Vey."],
 ["nar","The striped tent makes a noise like someone found a hair in the good jam."],
+{"if":"downed_ka7b1","then":[
+["nar","The students make a different noise. They remember week four."]
+]},
 {"R":"ka_thorne"},
+{"if":"downed_ka7b1","then":[
+["ka_thorne","Don't look so pleased. Week four was one bout."]
+]},
 ["ka_thorne","I lead. You stay behind me. If it goes wrong, don't be interesting. My mother is in that tent."],
 ["me","And mine's on the bench with a sign."],
 ["ka_thorne","I know. My mother has been glaring at it since yesterday. It's the most fun she's had in years."],
@@ -16259,7 +16332,11 @@ A.bgHQ={L:L,install:install};
 ["nar","The third trial was called off after the beast. So the rule is read out before the paint comes: any pair that entered the square gets the pair's mark. And a new line in fresh ink: courage marks, at the Drill Master's word, for anyone brave in the emergency. The Drill Master sent his list from his bed. The handwriting looks furious."],
 ["ka_haddow","I'm not looking. I'm looking at the ceiling. Tell me when it's over, like a dentist."],
 ["nar","Thorne stays first. Langley slides to eleventh and says the steam was unfair. The steam doesn't reply."],
-["nar","Then {N}. Thorne's pair mark lifts him out of the forties, past people who've stepped round him in the corridor like a puddle for three months, and the clerk stops at thirty-eighth."],
+{"if":"downed_ka7b1","then":[
+["nar","Then {N}. Thorne's pair mark lifts him out of the forties, past people who've been watching him sideways ever since he put Thorne on the sand, and the clerk stops at thirty-eighth."]
+],"else":[
+["nar","Then {N}. Thorne's pair mark lifts him out of the forties, past people who've stepped round him in the corridor like a puddle for three months, and the clerk stops at thirty-eighth."]
+]},
 ["nar","Then Davy. Coyle's courage mark. The brush goes up from fiftieth, and keeps going, and stops at forty-ninth."],
 ["me","Forty-ninth, Davy. That's yours. You threw glass at boiling water with one arm."],
 ["nar","Davy's knees give up. He sits on the cold hall floor in the middle of the crowd, and the crowd flows round him like water round a rock."],
@@ -37748,6 +37825,10 @@ function startChapter(i,resume){
   startChapter2(i,c,cur,cp);
 }
 function startChapter2(i,c,cur,cp){
+  // ka7's bout got a second outcome (Dec 22): a checkpoint saved before that, past the fight, goes back to the fight
+  if(c.id==='ka7'&&!P.flags.ka7v2){if(cp){const at=compile(c.steps).findIndex(s=>s.op==='battle'&&s.cfg.id==='ka7b1');
+      if(cp.pc>at)cp=P.cp={ch:i,pc:at,bg:'kayard',L:'me',R:'ka_coyle',music:'tense'}}
+    P.flags.ka7v2=1;save()}
   cbWarm(cbFights(c.steps));
   playScript(c.steps,{kind:'story',chap:i,start:cp?cp.pc:0,bg:cp?cp.bg:'room',L:cp?cp.L:null,R:cp?cp.R:null,music:cp&&cp.music||'story',done:()=>{
     const xs=hk('chDone',i,cur)||'';if(cur){P.ch=i+1;P.cp=null;save();toHub('Chapter '+chLbl(c)+' done'+xs)}else toHub('Chapter replayed'+xs)}});
@@ -37756,10 +37837,11 @@ function startChapter2(i,c,cur,cp){
 function sceneBattle(cfg){
   const sc=SC;const story=sc.kind==='story'&&sc.chap===P.ch;
   if(story){P.cp={ch:sc.chap,pc:sc.pc,bg:sc.bg,L:sc.L,R:sc.R,music:sc.music};save()}
-  const go=()=>startBattle(cfg,(won,lostOk)=>{
+  const go=()=>startBattle(cfg,(won,lostOk,bossDown)=>{
     if(!won&&!lostOk){return 'retry'}
     if(!won&&lostOk&&cfg.id){P.flags['lost_'+cfg.id]=1}
     if(won&&cfg.id)P.flags['won_'+cfg.id]=1;
+    if(won&&cfg.id&&bossDown!=null){if(bossDown)P.flags['downed_'+cfg.id]=1;else delete P.flags['downed_'+cfg.id]}
     SC=sc;if(story){P.cp={ch:sc.chap,pc:sc.pc+1,bg:sc.bg,L:sc.L,R:sc.R,music:sc.music}}save();
     setMode('scene');au.music(sc.music);if(won&&hk('pzPost',sc,cfg,()=>{if(SC===sc)run()}))return;run(); // pzPost: puzzles.js may show a place search
   },{retry:go,story:true});
@@ -38048,7 +38130,9 @@ function hitFeel(e,dmg,a,crit){if(B._dot)return;const x=e.x,y=e.y-e.r*.9,heavy=d
   if(crit){B.hitstop=Math.max(B.hitstop,.045);B.shake=Math.max(B.shake,.16);B.flashS=Math.max(B.flashS||0,.07);B.flashC='#fff2d0'}
   else if(heavy){B.hitstop=Math.max(B.hitstop,.022);B.shake=Math.max(B.shake,.09)}}
 function kill(e){
-  if(e.boss&&!B.cont&&!B.ended&&cxOn())cxFinish(e);
+  // a timed bout against one boss and nothing else (no waves) is over the moment that boss goes down
+  const solo=!!e.boss&&B.mission==='survive'&&!waveList().length;
+  if(e.boss&&(!B.cont||solo)&&!B.ended&&cxOn())cxFinish(e);
   if(e.aff&&e.aff.includes('volatile'))tele({k:'circle',x:e.x,y:e.y,r:80+e.r,max:.9,dmg:e.dmg*2.2,col:'#ffb14a',ren:1});
   if(e.aff&&e.aff.includes('splitter')&&!B.ended)for(let i=0;i<2;i++){const m=spawnPlain(e.type,e.tier,e.x+(i?30:-30),e.y+rnd(-10,10),.05);if(m){m.hp*=.8;m.max=m.hp;m.xp*=.4;m.gold*=.3;m.s*=.85;m.r*=.85}}
   if(e.aff&&e.aff.includes('spiteful')&&!B.ended){shoot(e.x,e.y-e.r,Math.atan2(B.p.y-20-e.y,B.p.x-e.x),115,e.dmg*1.3,'#c9a8ff',{r:12,home:2.4,l:5,ghost:1,ren:1});puff(e.x,e.y-e.r,'#c9a8ff',14)}
@@ -38065,7 +38149,7 @@ function kill(e){
    if(asOn().quick){B.qk=Math.min(5,(B.qk||0)+1);B.qkT=3}
    if(ab.midas){fxT(e.x+rnd(-10,10),e.y-e.r*1.5,'star_06','#ffd86a',30,10,.35,.9,0,3);B.gold+=Math.round((e.gold||0)*.5);if(Math.random()<(e.boss?0:e.elite?.18:.02))B.loot.push({box:'plain'})}
    if(ab.nova&&(B._nova||0)<3&&Math.random()<.3){B._nova=(B._nova||0)+1;czProc('nova');ring(e.x,e.y,'#ffd27a',120);puff(e.x,e.y-e.r,'#ffd27a',14);fxT(e.x,e.y-e.r,'scorch_01','#ffb04a',40,220,.45,.75);fxT(e.x,e.y-e.r,'star_09','#fff0c0',140,60,.22,1,0);fxT(e.x,e.y-e.r,'fire_01','#ff7a2a',60,180,.55,.6);fxS('boom',e.x,e.y-e.r,{l:.5,sc:1.15,f0:3,a:.75});fxS('sigG',e.x,e.y,{l:.5,sc:.9,sy:.55,f0:1,vr:2,a:.4});try{for(const o of B.live.slice())if(o!==e&&o.hp>0&&dist(e,o)<120)hitEnemy(o,atk()*1.2,Math.atan2(o.y-e.y,o.x-e.x),90,false)}finally{B._nova--}}}
-  if(e.boss){B.slow=.25;B.shake=.8;B.bossDone=1;buzz([90,50,180]);au.sfx('explode');{const go=()=>{if(B&&!B.ended){if(ASC.cx&&ASC.cx.busy())return setTimeout(go,150);B.boss=null;$('boss').classList.add('hide');if(!B.cont)win()}};setTimeout(go,900)}}
+  if(e.boss){B.slow=.25;B.shake=.8;B.bossDone=1;buzz([90,50,180]);au.sfx('explode');{const go=()=>{if(B&&!B.ended){if(ASC.cx&&ASC.cx.busy())return setTimeout(go,150);B.boss=null;$('boss').classList.add('hide');if(!B.cont||solo)win()}};setTimeout(go,900)}}
 }
 function puff(x,y,col,n){for(let i=0;i<n&&B.fx.length<300;i++){const a=rnd(0,6.28),s=rnd(40,220);B.fx.push({k:'p',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.3,.7),m:.7,col,s:rnd(2,4.5)})}}
 function ring(x,y,col,r){B.fx.push({k:'ring',x,y,r:10,R:r,l:.4,m:.4,col})}
@@ -38495,9 +38579,9 @@ function showResult(){
   const retry=!won&&!lostOk&&B.opt&&B.opt.retry;
   $('rOk').textContent=won||lostOk?'Continue':'Back to Lantern Row';show('rRetry',!!retry);
   show('res',true);
-  const cb=B.onEnd,w=won,S=B.S;
+  const cb=B.onEnd,w=won,S=B.S,bd=B.cont&&q.boss?!!B.bossDone:null; // bd: did the boss go down in a timed bout (the story reads it)
   let used=0;const end=()=>{show('res',false);try{S&&S.destroy()}catch(e){}B=null};
-  $('rOk').onclick=()=>{if(used++)return;au.sfx('ui');end();if(won||lostOk)cb&&cb(w,lostOk);else toHub('Patched up. The story picks up from this fight.')};
+  $('rOk').onclick=()=>{if(used++)return;au.sfx('ui');end();if(won||lostOk)cb&&cb(w,lostOk,bd);else toHub('Patched up. The story picks up from this fight.')};
   $('rRetry').onclick=()=>{if(used++)return;au.sfx('select');end();retry()};
 }
 
@@ -43675,6 +43759,7 @@ ka4:"In beast drill, Mother Scrape broke her chain and went for Davy. One small 
 ka5:"Kestrel is a Listener who hears casting, even through walls. A bursary boy called Oswin 'went to sea'. {N} decided to find out what he is before anyone else does.",
 ka6:"{N} and Davy snuck to an old reader under the west tower. It showed the Hall's plate had kept a piece of {N}. Davy called it a receipt.",
 ka7:"{N} fought Ansel Thorne, first on the board, lost slowly and hit him twice. Thorne's family reads him every Sunday on their own plate, and he hasn't grown in a year.",
+ka7w:"{N} put Ansel Thorne, first on the board, on his back in front of the whole first year. Thorne's family reads him every Sunday on their own plate, and he hasn't grown in a year.",
 ka8:"Bout week: {N} climbed from sixtieth to forty-fourth. Then a slip in his pigeonhole: Professor Ashe, research floor, last day of term.",
 c2:"Pair work with Bran. {N} learned to fire two motes on purpose, then pushed past two into a ball of light that pulls and bursts. He called it Undertow.",
 c3:"Mom tore a lung and lost her laundry work. {N} guarded Ama's medicine boat from the Pells and their dog Deacon. Ama owes him one lie.",
@@ -43934,7 +44019,7 @@ function html(s){const{P,C,done,mid,next,act}=s;let out='';
     doneActs.forEach((a,i)=>{const ap=actParts(a),old=i<doneActs.length-1;out+=`<div class="rcAct${old?' rcOld hide':''}"><div class="rcAh"><span>Act ${esc(ap.num)}</span>${esc(ap.name)}</div><p>${esc(fill(ACT[a]))}</p></div>`});
     if(doneActs.length>1)out+=`<button class="rcMore">The whole story · ${doneActs.length} acts</button>`}
   if(done){out+='<div class="rcSec">Last time</div><ol class="rcLine">';
-    for(let i=first;i<done;i++){const c=C[i],t=CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
+    for(let i=first;i<done;i++){const c=C[i],t=(c.id==='ka7'&&s.P.flags&&s.P.flags.downed_ka7b1&&CH.ka7w)||CH[c.id];const nb=i===done-1&&P.logs&&P.logs.length?P.logs[P.logs.length-1]:'';
       out+=`<li class="rcCh${i===done-1?' rcNew':''}"><div class="rcCt"><b>Chapter ${chNum(c)}</b>${esc(fill(c.title))}</div><p>${esc(fill(t||c.blurb||''))}</p>${nb?`<div class="rcNb">${esc(fill(nb))}</div>`:''}</li>`}
     out+='</ol>'}
   if(next&&!mid&&C.indexOf(next)===p2i())out+=`<div class="rcSec">Up next</div><div class="rcNext"><div class="rcCt"><b>Part Two</b>is here</div><p>Balance Owing. Chapter 1, ${esc(fill(next.title))}. ${esc(fill(next.blurb||''))}</p></div>`;

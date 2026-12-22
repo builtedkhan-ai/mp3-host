@@ -87,7 +87,7 @@ Object.assign(EN,{
 const AREA_DECOR={sewer:['puddle','crate','bones','lamp','pipe'],forest:['tree','grass','mushroom','rock'],court:['pillar','banner','grass','crate'],city:['lamp','crate','crack','barrel'],arena:['banner','torch','pillar'],mine:['rock','lamp','crate','puddle'],rift:['crack','rock','bones'],void:['crack','rock'],swamp:['lily','tree','mushroom','puddle'],tower:['pillar','chimney'],hall:['pillar','banner','torch'],
  docks:['barrel','rope','crate','lamp'],pit:['torch','cage','barrel'],office:['desk','ledger','pillar'],archive:['ledger','desk','pillar'],wall:['sandbag','torch','crack'],seam:['crack','rock','puddle'],market:['stall','crate','barrel','lamp'],basin:['puddle','crack','rock','barrel'],rooftop:['chimney','pipe','crate'],room:['crate','barrel'],clinic:['cot','crate']};
   Object.assign(AREA_DECOR,{ironship:['chains','barrel','rope','cagelamp'],calder:['weight','lamp','banner','pillar'],ironrow:['chains','crate','torch','barrel'],weighhouse:['pillar','weight','banner'],scaletower:['weight','pillar','cagelamp'],shaft:['cagelamp','rock','crack'],deep:['glass','puddle','glass'],siegewall:['sandbag','torch','crack','chains'],blackship:['chains','cage','cagelamp','rope'],hollow:['ash','crack','rock','ash'],epilogue:['lamp','sandbag','cagelamp']});
-const AW=1000,AH=1300;
+let AW=1000,AH=1300; // let: an outing makes the arena bigger for its trip (outings.js, startBattle q.out)
 
 /* ---------- save / settings ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};

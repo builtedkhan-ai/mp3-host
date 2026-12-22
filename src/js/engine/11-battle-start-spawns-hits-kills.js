@@ -10,7 +10,7 @@ const AREA_MUS={docks:'streets',market:'streets',city:'streets',rooftop:'streets
 function areaTrack(a){return AREA_MUS[a]||'battle'}
 const MISSION_TXT={survive:'Survive',hold:'Hold the circle',escape:'Get out',protect:'Keep them alive',clear:'',boss:'',duel:''};
 function startBattle(q,onEnd,opt){
-  opt=opt||{};
+  opt=opt||{};if(q&&q.out){AW=q.out.w;AH=q.out.h}else{AW=1000;AH=1300} // outings.js: a walking area is bigger
   const mh=maxHp();
   const mission=q.mission||(q.boss&&!(q.waves&&q.waves.length)?'boss':'clear');
   const cont=mission==='survive'||mission==='hold'||mission==='escape';
@@ -26,7 +26,7 @@ function startBattle(q,onEnd,opt){
   cbPreQ(q);
   B.cam.x=B.p.x;B.cam.y=B.p.y;
   const rr=seeded((q.area||'x').length*977+(q.tier||1)*131);const types=AREA_DECOR[q.area]||['rock'];
-  for(let i=0;i<34;i++){const x=60+rr()*(AW-120),y=60+rr()*(AH-120);if(Math.hypot(x-AW/2,y-AH/2)<200||(B.exit&&Math.hypot(x-B.exit.x,y-B.exit.y)<140))continue;B.decor.push({x,y,t:types[Math.floor(rr()*types.length)],s:.8+rr()*.6})}
+  if(!q.out)for(let i=0;i<34;i++){const x=60+rr()*(AW-120),y=60+rr()*(AH-120);if(Math.hypot(x-AW/2,y-AH/2)<200||(B.exit&&Math.hypot(x-B.exit.x,y-B.exit.y)<140))continue;B.decor.push({x,y,t:types[Math.floor(rr()*types.length)],s:.8+rr()*.6})}
   B.decor.sort((a,b)=>a.y-b.y);
   setMode('battle');au.music(mission==='boss'||mission==='duel'?'bossEpic':areaTrack(q.area));
   $('boss').classList.add('hide');
@@ -48,7 +48,7 @@ function startBattle(q,onEnd,opt){
   if(mission==='escape')tips.push('Hold out until the way opens, then reach the exit.');
   if(mission==='protect'&&B.prot)tips.push('Keep '+fillN(CAST[B.prot.id].name)+' alive.');
   B.tips=tips;
-  setTimeout(()=>{if(B&&B.q===q)nextWave()},300);
+  if(!q.out)setTimeout(()=>{if(B&&B.q===q)nextWave()},300);
   banner(fillN(q.name||'Fight'),fillN(q.tip||tips[0]||''),2.4);
   B.tipI=q.tip?-1:0;try{memTrim(120000)}catch(e){}hk('battle',q,opt);
 }
@@ -225,9 +225,9 @@ function hitFeel(e,dmg,a,crit){if(B._dot)return;const x=e.x,y=e.y-e.r*.9,heavy=d
   if(crit){B.hitstop=Math.max(B.hitstop,.045);B.shake=Math.max(B.shake,.16);B.flashS=Math.max(B.flashS||0,.07);B.flashC='#fff2d0'}
   else if(heavy){B.hitstop=Math.max(B.hitstop,.022);B.shake=Math.max(B.shake,.09)}}
 function kill(e){
-  // a timed bout against one boss and nothing else (no waves) is over the moment that boss goes down
-  const solo=!!e.boss&&B.mission==='survive'&&!waveList().length;
-  if(e.boss&&(!B.cont||solo)&&!B.ended&&cxOn())cxFinish(e);
+  // a timed bout against one boss and nothing else (no waves) is over the moment that boss goes down (never on an outing)
+  const solo=!!e.boss&&!B.out&&B.mission==='survive'&&!waveList().length;
+  if(e.boss&&(!B.cont||solo)&&!B.ended&&cxOn())cxFinish(e); // an outing's lord too (B.out: no win after it, see below)
   if(e.aff&&e.aff.includes('volatile'))tele({k:'circle',x:e.x,y:e.y,r:80+e.r,max:.9,dmg:e.dmg*2.2,col:'#ffb14a',ren:1});
   if(e.aff&&e.aff.includes('splitter')&&!B.ended)for(let i=0;i<2;i++){const m=spawnPlain(e.type,e.tier,e.x+(i?30:-30),e.y+rnd(-10,10),.05);if(m){m.hp*=.8;m.max=m.hp;m.xp*=.4;m.gold*=.3;m.s*=.85;m.r*=.85}}
   if(e.aff&&e.aff.includes('spiteful')&&!B.ended){shoot(e.x,e.y-e.r,Math.atan2(B.p.y-20-e.y,B.p.x-e.x),115,e.dmg*1.3,'#c9a8ff',{r:12,home:2.4,l:5,ghost:1,ren:1});puff(e.x,e.y-e.r,'#c9a8ff',14)}
@@ -235,7 +235,7 @@ function kill(e){
   e.hp=0;puff(e.x,e.y-e.r,e.boss?'#ffffff':'#d8f6ff',e.boss?24:4);gib(e);tryDraw(()=>deathFx(e));onKillFeel(e);au.sfx('enemyDie');
   B.kills++;hk('kill',e);rlOnKill(e);asxOnKill(e);guOnKill(e);kitKill(e);bkKill();if(B.witness&&!B.seen){const q=B.t-(B._lk||-9)<1;B._lk=B.t;suspAdd(q?6:3)}if(adOn()&&!e.boss&&e.born!=null)B.ad.tt.push(B.t-e.born);B.xp+=e.xp;const eg=Math.round(e.gold*dmv('goldM',1));B.gold+=eg;bty('kill');bty('coin',eg);if(e.elite)bty('elite');if(e.boss)bty('boss');
   if(dmv('volatile',0)&&!e.boss)tele({k:'circle',x:e.x,y:e.y,r:62+e.r,max:.85,dmg:e.dmg*1.1,col:'#ff9a3a',ren:1});
-  if(ASC.loot)try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):(!ASC.loot.TAB[e.type]&&EN[e.type]&&EN[e.type].draw)||e.type;
+  if(ASC.loot&&!(e.boss&&B.out))try{const ty=e.boss?(e.d.draw==='person'?'knight':e.d.draw):(!ASC.loot.TAB[e.type]&&EN[e.type]&&EN[e.type].draw)||e.type;
     P.pity=P.pity||{l:0,m:0};ASC.loot.ctx={pity:P.pity,tide:tideOn()};const dr=(ASC.loot.luckB=GB().luck+dmv('luck',0)+(B.q.depth?dmv('r',0)/2:0),ASC.loot.drops)(ty,e.boss?(B.q.tier||1):(e.tier||1),e.boss?'boss':(e.elite?'elite':'n'),e.boss?fillN(e.d.name||'Boss'):'');
     for(const x of dr){B.loot.push(x);if(x.box){const bx=ASC.loot.BOX[x.box]||{};B.lootFx.push({x:e.x,y:e.y-10,col:bx.col||'#ffffff',r:x.box==='reliq'?4:2,l:2.4,m:2.4,t:bx.name||'Cache',it:{box:x.box}});au.sfx('loot');continue}if(x.cm){const c=ASC.loot.CM[x.cm];B.lootFx.push({x:e.x+rnd(-14,14),y:e.y-6,col:c.col,r:1,l:1.8,m:1.8,t:c.n+(x.n>1?' ×'+x.n:'')});continue}if(!x.mat){if(x.r>=3)hk('loot',x);dropFx(e,x)}}}catch(err){console.warn('loot',err)}
   {const ab=GB().ab||{};
@@ -244,7 +244,7 @@ function kill(e){
    if(asOn().quick){B.qk=Math.min(5,(B.qk||0)+1);B.qkT=3}
    if(ab.midas){fxT(e.x+rnd(-10,10),e.y-e.r*1.5,'star_06','#ffd86a',30,10,.35,.9,0,3);B.gold+=Math.round((e.gold||0)*.5);if(Math.random()<(e.boss?0:e.elite?.18:.02))B.loot.push({box:'plain'})}
    if(ab.nova&&(B._nova||0)<3&&Math.random()<.3){B._nova=(B._nova||0)+1;czProc('nova');ring(e.x,e.y,'#ffd27a',120);puff(e.x,e.y-e.r,'#ffd27a',14);fxT(e.x,e.y-e.r,'scorch_01','#ffb04a',40,220,.45,.75);fxT(e.x,e.y-e.r,'star_09','#fff0c0',140,60,.22,1,0);fxT(e.x,e.y-e.r,'fire_01','#ff7a2a',60,180,.55,.6);fxS('boom',e.x,e.y-e.r,{l:.5,sc:1.15,f0:3,a:.75});fxS('sigG',e.x,e.y,{l:.5,sc:.9,sy:.55,f0:1,vr:2,a:.4});try{for(const o of B.live.slice())if(o!==e&&o.hp>0&&dist(e,o)<120)hitEnemy(o,atk()*1.2,Math.atan2(o.y-e.y,o.x-e.x),90,false)}finally{B._nova--}}}
-  if(e.boss){B.slow=.25;B.shake=.8;B.bossDone=1;buzz([90,50,180]);au.sfx('explode');{const go=()=>{if(B&&!B.ended){if(ASC.cx&&ASC.cx.busy())return setTimeout(go,150);B.boss=null;$('boss').classList.add('hide');if(!B.cont||solo)win()}};setTimeout(go,900)}}
+  if(e.boss){B.slow=.25;B.shake=.8;B.bossDone=1;buzz([90,50,180]);au.sfx('explode');{const go=()=>{if(B&&!B.ended){if(ASC.cx&&ASC.cx.busy())return setTimeout(go,150);B.boss=null;$('boss').classList.add('hide');if((!B.cont||solo)&&!B.out)win()}};setTimeout(go,900)}}
 }
 function puff(x,y,col,n){for(let i=0;i<n&&B.fx.length<300;i++){const a=rnd(0,6.28),s=rnd(40,220);B.fx.push({k:'p',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.3,.7),m:.7,col,s:rnd(2,4.5)})}}
 function ring(x,y,col,r){B.fx.push({k:'ring',x,y,r:10,R:r,l:.4,m:.4,col})}
@@ -268,3 +268,5 @@ function tele(o){B.tele.push(Object.assign({t:0},o))}
 function shoot(x,y,a,spd,dmg,col,o){if(B.eb.length>260)return;if(brutal())spd*=1+.08*brF();B.eb.push(Object.assign({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:7,dmg,col:col||'#ff5a7a',l:4},o||{}))}
 function nearest(from,maxD,exclude){let best=null,bd=maxD||1e9;for(const e of B.live){if(e.hp<=0||e===exclude)continue;const d=dist(from,e);if(d<bd){bd=d;best=e}}return best}
 
+/* outings.js (revamp job 5) reaches these through ASC.outApi */
+ASC.outApi={spawn:(...a)=>spawn(...a),spawnBoss:id=>spawnBoss(id),camK:()=>camK(),brutal:()=>brutal(),get W(){return W},get H(){return H}};

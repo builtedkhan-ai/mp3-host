@@ -7,13 +7,14 @@ function glowDot(c,x,y,r,a){const gr=c.createRadialGradient(x,y,0,x,y,r);gr.addC
 function lightPass(k,sx,sy){
   const D=3,w=Math.max(1,Math.ceil(W/D)),h=Math.max(1,Math.ceil(H/D));
   if(!LC||LC.width!==w||LC.height!==h){if(LC){LC.width=LC.height=0}LC=document.createElement('canvas');LC.width=w;LC.height=h;LG=LC.getContext('2d')}
-  const dark=Math.min(.93,(DARK[B.q.area]!=null?DARK[B.q.area]:.68)+(B.boss?.05:0)+dmv('dark',0));
+  const dark=Math.min(.93,(B.q.dark!=null?B.q.dark:DARK[B.q.area]!=null?DARK[B.q.area]:.68)+(B.boss?.05:0)+dmv('dark',0));
   const toS=(x,y)=>[((x-B.cam.x)*k+W/2+sx)/D,((y-B.cam.y)*k+H/2+sy)/D],kk=k/D;
   const L=[];// [x,y,r,strength,color]
   const fl=1+.05*Math.sin(T*11)+.04*Math.sin(T*23.7);
   L.push([B.p.x,B.p.y-30,260*fl,1,'#ffe2b0']);
   try{B.S.lights&&B.S.lights((x,y)=>L.push([x,y,70,.85,'#9ff3ff']))}catch(err){}
   for(const b of B.eb)if(L.length<150)L.push([b.x,b.y,46,.7,b.col]);
+  if(B.out)hk('outLights',L);
   for(const d of B.decor)if(d.t==='lamp'||d.t==='torch')L.push([d.x,d.y-50*d.s,190*d.s*(1+.06*Math.sin(T*9+d.x)),.95,d.t==='torch'?'#ff9a4a':'#ffd98a']);
   for(const f of B.fx)if(f.k==='ring'&&L.length<190)L.push([f.x,f.y,f.r*1.4+30,.8,f.col]);else if(f.k==='beam')L.push([f.x+Math.cos(f.a)*f.len/2,f.y+Math.sin(f.a)*f.len/2,f.len*.6,.8,f.col]);
   for(const f of B.lootFx)L.push([f.x,f.y-30,90+f.r*20,.9,f.col]);
@@ -151,7 +152,7 @@ function drawBattle(){
   g.save();
   const tr=SET.shakeOff?0:Math.min(1,B.shake),tq=tr*tr*(2-tr),ts=T*38,sx=tq*(Math.sin(ts*1.13)+Math.sin(ts*2.71+1.3)*.6)*11+(B.kx||0),sy=tq*(Math.sin(ts*1.37+2.1)+Math.sin(ts*2.29+.7)*.6)*11+(B.ky||0);
   g.translate(W/2+sx,H/2+sy);g.scale(k,k);g.translate(-B.cam.x,-B.cam.y);
-  tryDraw(()=>art.ground(g,B.q.area,0,0,AW,AH,T));
+  tryDraw(()=>B.out?hk('outGround',g,k):art.ground(g,B.q.area,0,0,AW,AH,T));
   g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=24;g.strokeRect(-12,-12,AW+24,AH+24);
   g.strokeStyle='rgba(220,200,160,.18)';g.lineWidth=2;g.strokeRect(0,0,AW,AH);
   const vx0=B.cam.x-W/2/k-80,vx1=B.cam.x+W/2/k+80,vy0=B.cam.y-H/2/k-80,vy1=B.cam.y+H/2/k+120;
@@ -172,7 +173,7 @@ function drawBattle(){
   // blood on the ground, then the dead, under everyone still standing
   tryDraw(drawSplats);tryDraw(()=>drawDead(inView));
   // entities sorted by y
-  const ents=B.en.filter(e=>e.hp>0&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);if(B.p2)p2Ents(ents,inView);ents.sort((a,b)=>a.y-b.y);
+  const ents=B.en.filter(e=>e.hp>0&&inView(e));ents.push(B.p);if(B.helper)ents.push(B.helper);if(B.prot)ents.push(B.prot);if(B.p2)p2Ents(ents,inView);if(B.out)hk('outEnts',ents,inView,g);ents.sort((a,b)=>a.y-b.y);
   for(const e of ents){
     if(e.p2d){tryDraw(()=>e.p2d(e));continue}
     if(e===B.p){drawPlayer();continue}
@@ -212,6 +213,7 @@ function drawBattle(){
     else if(f.k==='arc'){g.globalAlpha=1;g.save();g.translate(f.x,f.y);g.rotate(f.a+Math.PI/2);wT('twirl_02',f.col,0,0,f.r*2.6,f.r*2.6,0,a);g.restore()}
     else if(f.k==='beam'){g.globalAlpha=1;const x2=f.x+Math.cos(f.a)*f.len,y2=f.y+Math.sin(f.a)*f.len;wB('trace_06',f.col,f.x,f.y,x2,y2,f.w*2.2,a);wB('trace_07','#ffffff',f.x,f.y,x2,y2,f.w*.9,a)}}
   g.globalAlpha=1;
+  if(B.out)hk('outTop',g);
   drawFeelWorld();tryDraw(guDraw);
   if(!SET.smooth)tryDraw(()=>atmosDraw(k,0));
   if(SET.light!==false&&!lowFx())tryDraw(()=>lightPass(k,sx,sy));
@@ -238,6 +240,7 @@ function drawBattle(){
   g.globalAlpha=1;
   g.restore();
   try{B.S.drawScreen(g,W,H)}catch(e){if(warned++<5)console.warn(e)}
+  if(B.out)hk('outScreen',g,W,H);
   drawStreak();
   if(B.intro)biDraw();
   if(ASC.cx&&ASC.cx.low&&!TR){if(!B.ended)try{ASC.cx.low(g,W,H,B.p.hp/B.p.max)}catch(e){}}

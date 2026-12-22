@@ -148,8 +148,9 @@ function updateBattle(rdt){
   if(B.fzT>0){B.fzT-=dt;if(B.fzT<=0)B.fz=0}if(B.wardCd>0)B.wardCd-=dt;if(B.nasT>0){B.nasT-=dt;if(B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+B.nasH*dt);if(Math.random()<dt*4)puff(B.p.x+rnd(-14,14),B.p.y-30,'#8fbf5a',2)}if(B.qkT>0){B.qkT-=dt;if(B.qkT<=0)B.qk=0}if(B.awT>0)B.awT-=dt;if(B.potCd>0)B.potCd-=dt;if(B.lchB!=null){const lr=brutal()?.02:.03;B.lchB=Math.min(B.p.max*lr,B.lchB+B.p.max*lr*dt)}if(B.tonT>0){B.tonT-=dt;if(B.p.hp>0)B.p.hp=Math.min(B.p.max,B.p.hp+B.tonH*dt)}
   if(GB().regen&&B.p.hp>0&&!B.ended)B.p.hp=Math.min(B.p.max,B.p.hp+GB().regen*dt);
   if(B.witness&&!B.seen&&B.susp>0)B.susp=Math.max(0,B.susp-dt*2.2);
-  // mission logic
-  if(B.cont){
+  // mission logic (an outing ends only when Ren heads home or goes down: outings.js)
+  if(B.out){}
+  else if(B.cont){
     contSpawn(dt);
     let run=true;
     if(B.mission==='hold'){run=Math.hypot(p.x-B.zone.x,p.y-B.zone.y)<B.zone.r}
@@ -180,7 +181,8 @@ function setT(id,v){if(_dc[id]!==v){_dc[id]=v;$(id).textContent=v}}
 function hudUpdate(){
   const p=B.p;const hp=p.hp/p.max*100;setW('hpF',hp);setW('hpG',hp);setT('hpT',Math.ceil(p.hp)+' / '+p.max);
   const ws=waveList();let obj='';
-  if(B.cont){if(B.mission==='escape')obj=B.open?'Get to the exit':'Hold out '+fmtT(Math.max(0,B.timer));else obj=(MISSION_TXT[B.mission]||'')+' '+fmtT(Math.max(0,B.timer))+(B.mission==='hold'&&!B.holding?' · get back in':'')}
+  if(B.out)obj=B.out.obj||'';
+  else if(B.cont){if(B.mission==='escape')obj=B.open?'Get to the exit':'Hold out '+fmtT(Math.max(0,B.timer));else obj=(MISSION_TXT[B.mission]||'')+' '+fmtT(Math.max(0,B.timer))+(B.mission==='hold'&&!B.holding?' · get back in':'')}
   else if(B.boss)obj=B.prot?'Keep them alive':(B.q.uber&&B.boss.hp>0?(B.boss.enr2?UB.enrNow:fmt(UB.enrIn,{t:fmtT(Math.max(0,B.q.uber.enrage-(B.ubT||0)))})):'');
   else if(ws.length)obj='Wave '+Math.min(ws.length,B.wave+1)+' of '+ws.length;
   setT('wav',obj);

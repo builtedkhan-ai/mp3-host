@@ -4,7 +4,7 @@
 .ochips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
 .ochip{display:inline-flex;align-items:center;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#f3dca2;padding:6px 10px;border:1px solid rgba(201,164,94,.45);border-radius:999px;background:rgba(14,17,24,.7)}
 .ochip.cy{color:#8fe9ff;border-color:rgba(143,233,255,.45)}.ochip.cy .oic{--oc:#8fe9ff}
-.omap{position:relative;height:250px;margin-bottom:12px;background:radial-gradient(ellipse at 50% 55%,#1a2a26,#0b1014 75%) padding-box!important;overflow:hidden}
+.omap{position:relative;height:290px;margin-bottom:12px;background:radial-gradient(ellipse at 50% 55%,#1a2a26,#0b1014 75%) padding-box!important;overflow:hidden}
 .omap svg{position:absolute;inset:0;width:100%;height:100%}
 .omap line{stroke:rgba(201,164,94,.5);stroke-width:.6;stroke-dasharray:1.6 1.6;vector-effect:non-scaling-stroke}
 .ocity{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:1px solid rgba(201,164,94,.5);display:grid;place-items:center;font:600 12px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,220,162,.7);background:rgba(10,13,18,.7)}

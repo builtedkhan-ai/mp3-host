@@ -543,14 +543,15 @@ let sel=null,view='map',pack={meal:null,lamp:-1,lure:0};
 function chips(){const out=[];out.push(isNight()?`<span class="ochip">${ic('night-sky')}Night</span>`:`<span class="ochip">${ic('sun')}Day</span>`);if(isRain())out.push(`<span class="ochip">${ic('raining')}Rain today</span>`);
   out.push(canalTide()?`<span class="ochip cy">${ic('big-wave')}Canal Tide now</span>`:`<span class="ochip cy">${ic('big-wave')}Canal Tide in ${tideIn()} min</span>`);
   out.push(`<span class="ochip">${ic('wave-crest')}${highTide()?'High tide':'Low tide'}</span>`);return out.join('')}
-function openMap(){if(!init())return;const e=E(),L=PL(),M=MT();if(!sel||!M.placeOpen(sel))sel=L.ORDER.find(k=>M.placeOpen(k))||L.ORDER[0];view='map';render()}
+function openMap(want){if(!init())return;const e=E(),L=PL(),M=MT();if(typeof want==='string')sel=want;const mine=ASC.mine&&/^mine:/.test(sel||'');if(!mine&&(!sel||!M.placeOpen(sel)))sel=L.ORDER.find(k=>M.placeOpen(k))||L.ORDER[0];view='map';render()}
 function render(){const e=E();e.sheet('Out of the city',view==='pack'?packHtml():mapHtml(),bind)}
 const POS={grey:[20,30],culv:[26,80],tide:[76,78],cliff:[80,30],marsh:[50,12]};
 function mapHtml(){const L=PL(),M=MT(),S=st();const places=['grey','culv','tide','cliff','marsh'];
   let h=`<div class="ochips">${chips()}</div><div class="omap gframe"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${places.map(k=>`<line x1="50" y1="52" x2="${POS[k][0]}" y2="${POS[k][1]}"/>`).join('')}</svg><div class="ocity">The city</div>`;
   for(const k of places){const op=M.placeOpen(k),mine=L.PLACES[k];const nm={grey:'Greywood',culv:'Culverts',tide:'Tide pools',cliff:'Cliffs',marsh:'Marsh'}[k];
     h+=`<button class="onode${sel===k?' on':''}${op&&mine?'':' lk'}" data-op="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" ${op&&mine?'':'disabled'}><i style="--oi:${M.icon(M.PLACES[k].ic)}"></i><span>${esc(nm)}${op&&mine?'':' · later'}</span></button>`}
-  h+='</div>';
+  if(ASC.mine)h+=ASC.mine.node(sel);h+='</div>';
+  if(ASC.mine)h+=ASC.mine.card(sel);
   const d=L.PLACES[sel];if(d){const lid=d.lord,LB=L.LORDB[lid],mats=(M.PLMATS[sel]||[]).filter(id=>id.slice(0,2)!=='x_');const al=lordAlive(lid),beaten=S.lords[lid]|0;
     h+=`<div class="oplace gframe"><h3><i class="oic" style="--oi:${M.icon(M.PLACES[sel].ic)}"></i>${esc(d.n)}</h3><p class="wd-dim">${esc(d.sub)}</p>
      <div class="igrid mtg">${mats.map(id=>{const f=M.found(id),df=M.def(id);return `<span class="itl mtl${f?'':' lk2'}" style="--c:${f?M.gcol(df.g):'#3a3f4a'}" title="${f?esc(df.n):'Not found yet'}"><i class="mtic" style="--mi:${M.icon(M.icOf(id))}"></i>${f?'':'<em>?</em>'}</span>`}).join('')}</div>
@@ -574,7 +575,7 @@ function packHtml(){const L=PL(),d=L.PLACES[sel],S=st(),lit=S.lamps[sel]||[];
    ${bombsN()?`<p class="ihint">${ic('fire')}Bombs in your bag: ${bombsN()}. Use one at an ore vein to crack every vein near it at once.</p>`:''}
    <p class="ihint">Pouch: ${pouchMax()} kinds. If you go down out there, you drop half of what you gathered since the last lamp.</p>
    <div class="obtns"><button class="btn" data-ov="map">Back</button><button class="btn p" data-ov="go">Head out</button></div>`;return h}
-function bind(el){el.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.op;pack={meal:null,lamp:-1,lure:0};E().au.sfx('ui');render()}));
+function bind(el){if(ASC.mine)ASC.mine.bind(el,render);el.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.op;pack={meal:null,lamp:-1,lure:0};E().au.sfx('ui');render()}));
   el.querySelectorAll('[data-ov]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.ov;E().au.sfx('ui');if(v==='go'){E().closeSheet();startTrip(sel,pack);return}view=v;render()}));
   el.querySelectorAll('[data-meal]').forEach(b=>b.addEventListener('click',()=>{pack.meal=b.dataset.meal||null;render()}));
   el.querySelectorAll('[data-lamp]').forEach(b=>b.addEventListener('click',()=>{pack.lamp=+b.dataset.lamp;render()}));
@@ -592,7 +593,7 @@ function bind(el){el.querySelectorAll('[data-op]').forEach(b=>b.addEventListener
   {t:'Out of the city: icons',d:'Icons from game-icons.net by Lorc, Delapouite and others (CC BY 3.0).',s:'game-icons.net'});
 
 /* ---------- for bots and helpers ---------- */
-ASC.out={open:openMap,start:startTrip,trip:()=>TRIP,layout,mealInfo,init,leave,
+ASC.out={open:openMap,ref:refFight,start:startTrip,trip:()=>TRIP,layout,mealInfo,init,leave,
   go(x,y){const B=E().B;if(!B)return;B.p.x=x;B.p.y=y;B.cam.x=x;B.cam.y=y-30},
   near:()=>TRIP&&TRIP.act&&actInfo(TRIP,TRIP.act),act(){if(TRIP&&TRIP.act)doAct(TRIP,TRIP.act)},
   gatherNow(clean){const T=TRIP;if(!T||!T.act||T.act.k!=='node')return false;const inf=actInfo(T,T.act);if(inf.need)return false;if(kindOf(T.act.n)==='fish'){fish(T,T.act.n);return true}finishGather(T,T.act.n,clean?1:0);return true},

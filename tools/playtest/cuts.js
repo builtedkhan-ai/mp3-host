@@ -36,7 +36,7 @@ const FULL=Object.assign({},Z,{cm:Object.assign({},Z.cm,{shine:12}),ms:{'k:a1_de
    const cl=await p.evaluate(()=>{const P=ASC.dbg.P;P.bt.l[0].n=P.bt.l[0].g;P.bt.l[0].c=0;const g=P.gold,x=P.box.lock|0;ASC.board.open('now');document.querySelector('#shB [data-b="0"]').click();return P.gold>g&&(P.box.lock|0)===x+1&&P.bt.l[0].c===1});ok(cl,'a finished notice pays coin and a cache');
    /* each kind of fight starts, and winning pays */
    const start=async(tab,sel,nm,after)=>{await p.evaluate(t=>ASC.board.open(t),tab);await sleep(150);const r=await click(p,'#shB '+sel);await sleep(500);if(after)await after();let on=0;
-     for(let k=0;k<40&&!on;k++){on=await p.evaluate(()=>ASC.dbg.mode==='battle'&&!!ASC.dbg.B);if(!on){await p.evaluate(()=>{const c=document.querySelector('#choice:not(.hide) button');if(c)c.click();else document.getElementById('dlg').click()});await sleep(120)}}
+     for(let k=0;k<120&&!on;k++){on=await p.evaluate(()=>ASC.dbg.mode==='battle'&&!!ASC.dbg.B);if(!on){await p.evaluate(()=>{const k=document.getElementById('bkGo'),c=document.querySelector('#choice:not(.hide) button');if(k&&ASC.eng.isOpen())k.click();else if(c)c.click();else document.getElementById('dlg').click()});await sleep(120)}}
      ok(r&&on,nm+' starts from the board')};
    const home=async()=>{await p.evaluate(()=>{const D=ASC.dbg;D.toHub()});await sleep(400)};
    await start('depth','[data-df]','the Depths',async()=>{ok(await p.evaluate(()=>/Go down/.test(document.getElementById('shB').textContent)&&!!document.querySelector('#shB .bdo')),'the floor choice shows its ore');await shot(p,'2-floor');await click(p,'#shB [data-o="0"]');await sleep(400)});

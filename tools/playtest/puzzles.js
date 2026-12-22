@@ -1,7 +1,7 @@
 /* Puzzle check: every puzzle kind at five sizes and several seeds, portrait or landscape.
    For each: the panel and its buttons fit the screen, a real tap on the board counts as a move, Hint rings something,
    Reset works, the auto-solver finishes it (so it is solvable), the reward card shows and closes, Skip (two taps) works.
-   Then the hub "Quiet work" board: all four jobs done through the real buttons, paid once, board says done.
+   Then the hub "Quiet work" board: all three jobs done through the real buttons, paid once, board says done.
    usage: node tools/playtest/puzzles.js por|lan [outDir] [seedsPerSize]   (serve the repo on :8765 first) */
 let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}
 const fs=require('fs');const [,,VN='por',OUTD,NS='3']=process.argv;const VP=VN==='lan'?{width:844,height:390}:{width:390,height:844};

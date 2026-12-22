@@ -281,7 +281,7 @@ function inlayHtml(it){if(!it||(it.s!=='ring'&&it.s!=='amulet')||it.tr)return ''
   const ids=Object.keys(INL).filter(id=>cnt(id)>0);
   if(!ids.length)return h+'<p class="wsdim">Empty. Curios and gems from fights and trips go in here, like Seam glass or Diamond.</p>';
   return h+`<p class="wsdim">Empty. Pick a stone to set.</p><div class="wspan">${ids.map(id=>{const i=inlInfo(id),a=L().AFF[i.k],c=fee(i.sh),lk=w.lv.forge<i.lv,ok=!lk&&hasAll(i.need)&&canPay(c);let x=a.v*TRV[i.g]*INLF*lvS(i.k,it.lv);x=a.to?Math.round(x):+x.toFixed(1);
-    return `<div class="wspr">${matIco(id)}<div><b style="color:${M().col(id)}">${es(mname(id))}</b><small>+${x}${a.u} ${es(a.n)}</small><small>${lk?'Needs Forge level '+i.lv:i.need.map(([m,n])=>`<span class="${cnt(m)>=n?'':'no'}">${n} ${es(mname(m))}</span>`).join(' + ')+' · '+fmt(c)+' coin'}</small></div><button class="btn" data-wis="${id}" ${ok?'':'disabled'}>Set</button></div>`}).join('')}</div>`}
+    return `<div class="wspr">${matIco(id)}<div><b style="color:${M().col(id)}">${es(mname(id))}</b><small>+${x}${a.u} ${es(a.n)}<br>${lk?'Needs Forge level '+i.lv:i.need.map(([m,n])=>`<span class="${cnt(m)>=n?'':'no'}">${n} ${es(mname(m))}</span>`).join(' + ')+' · '+fmt(c)+' coin'}</small></div><button class="btn" data-wis="${id}" ${ok?'':'disabled'}>Set</button></div>`}).join('')}</div>`}
 /* level up (any station) */
 function upHtml(st){const w=W(),lv=w.lv[st],mx=STN[st].max;let h=`<p class="wsdim">${STN[st].n} level <b>${lv}</b> of ${mx}.</p>`;
   if(lv>=mx)return h+'<div class="note">Fully upgraded.</div>';const u=UPG[st][lv+1],coin=fee(u.sh),ok=hasAll(u.need)&&canPay(coin);
@@ -292,7 +292,7 @@ function doUp(st){const w=W(),lv=w.lv[st];if(lv>=STN[st].max)return;const u=UPG[
 /* Forge */
 function forgeHtml(){const sub=subOf('forge');if(sub==='up')return upHtml('forge');
   if(sub==='gear')return gearHtml();if(sub==='craft')return craftHtml();if(sub==='smelt')return smeltHtml();if(sub==='tools')return toolsHtml();return kilnHtml()}
-function gearHtml(){const p=P(),l=L();if(S.gear){const it=p.inv.find(x=>x.u===S.gear);if(it&&ASC.forge)return '<div class="wsfg">'+ASC.forge.html(it)+inlayHtml(it)+'</div>';S.gear=null}
+function gearHtml(){const p=P(),l=L();if(S.gear){const it=p.inv.find(x=>x.u===S.gear);if(it&&ASC.forge)return '<div class="wsfg">'+ASC.forge.html(it).replace('<div class="sec">Salvage</div>',m=>inlayHtml(it)+m)+'</div>';S.gear=null}
   const worn=new Set(Object.values(p.eq)),items=p.inv.filter(x=>!x.tr).slice().sort((a,b)=>(worn.has(b.u)-worn.has(a.u))||b.r-a.r||b.lv-a.lv);
   if(!items.length)return '<div class="note">No gear in your Satchel.</div>';
   return '<p class="wsdim">Pick a piece to reroll a bonus, imprint an aspect, polish it, use stones, set an inlay or break it for dust. Worn gear is first.</p><div class="igrid">'+items.map(it=>`<button class="itl" data-wg="${it.u}" style="--c:${l.col(it)}" aria-label="${es(l.name(it))}">${ASC.gi?ASC.gi.tile(it,40):''}<em>${l.power(it)}</em>${worn.has(it.u)?'<i class="iup">✓</i>':''}</button>`).join('')+'</div>'}

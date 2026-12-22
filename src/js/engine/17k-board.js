@@ -12,15 +12,17 @@ const bdOre=l=>ASC.mats?l.map(([id,n])=>`<span class="rc bdo"><i class="wsic" st
 const bdDim=t=>`<p class="bdp">${t}</p>`;
 /* --- jobs --- */
 function bdJob(j){const lock=jobLock(j),n=P.jd[j.id]||0,giver=j.giver&&CAST[j.giver]?CAST[j.giver].name:'';
-  return `<div class="card gc ${lock?'lock':''}">${lock?uiIco('lock'):bdG('--ic-jobs')}<div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?lock:esc(fillN(j.desc||j.blurb||''))}</small><span class="rch">${uiChip('coins',((j.reward&&j.reward.gold)||0)+' coin')}${uiChip('xp',((j.reward&&j.reward.xp)||0)+' XP')}</span></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}
-function bdJobs(){const list=JOBS.filter(jobOpen);
+  return `<div class="card gc ${lock?'lock':''}">${lock?uiIco('lock'):bdG('--ic-jobs')}<div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${[giver?esc(giver):'',lock?lock:esc(fillN(j.desc||j.blurb||''))].filter(Boolean).join(' · ')}</small><span class="rch">${uiChip('coins',((j.reward&&j.reward.gold)||0)+' coin')}${uiChip('xp',((j.reward&&j.reward.xp)||0)+' XP')}</span></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}
+/* the best paid first, new ones before ones already done, locked ones last */
+const bdPay=j=>(j.reward&&j.reward.gold)||0,bdSort=l=>l.slice().sort((a,b)=>(!!jobLock(a)-!!jobLock(b))||(!!P.jd[a.id]-!!P.jd[b.id])||bdPay(b)-bdPay(a));
+function bdJobs(){const list=bdSort(JOBS.filter(jobOpen));
   return bdDim('<i>Odile pins work up by the door. Repeatable. The pay is what it is.</i>')+(adR()>=1.4?bdDim(ADX.board):'')+(list.map(bdJob).join('')||'<p>Nothing on the board yet.</p>')+(LGC(P.ch)<14?bdDim('<i>More work goes up as the story moves on.</i>'):'')}
 /* --- the Depths --- */
 function bdLand(f){const o=ASC.mats?ASC.mats.depthOres(f).slice().reverse().map(id=>[id]):[];
-  return `<div class="card gc">${bdG('--ic-depth')}<div class="tx"><b>${esc(fmt(DT.dStart,{n:f}))}</b><small>${esc(fmt(DT.dPot,{n:P.pot}))}</small><span class="rch">${bdOre(o)}</span></div><button class="btn p" data-df="${f}">${esc(DT.dTake)}</button></div>`}
+  return `<div class="card gc">${bdG('--ic-depth')}<div class="tx"><b>${esc(fmt(DT.dStart,{n:f}))}</b><span class="rch">${bdOre(o)}</span></div><button class="btn p" data-df="${f}">${esc(DT.dTake)}</button></div>`}
 function bdLands(){const s=dState(),l=[1];for(let f=6;f<=s.best+1;f+=5)l.push(f);return l.reverse()}
 function bdDepth(){if(!dOpen())return bdDim('<i>'+esc(DT.dLocked)+'</i>');const s=dState(),m=ASC.mats,nx=m&&m.DORE.find(x=>x[1]>s.best&&!m.found(x[0])&&(x[0]!=='o_unkept'||(P.ws&&P.ws.kiln)));
-  return bdDim('<i>'+esc(DT.dIntro)+'</i>')+`<div class="card"><div class="tx"><b>${esc(fmt(DT.dBest,{n:s.best}))}</b><small>${esc(fmt(DT.dRuns,{n:s.runs}))} · ${esc(DT.dCkpt)} Every floor pays ore, and a warden floor pays double.${nx?`<br>Next new ore: <b style="color:${m.col(nx[0])}">${esc(m.name(nx[0]))}</b> on floor ${nx[1]}.`:''}</small></div></div>`+bdLands().slice(0,8).map(bdLand).join('')}
+  return bdDim('<i>'+esc(DT.dIntro)+'</i>')+`<div class="card"><div class="tx"><b>${esc(fmt(DT.dBest,{n:s.best}))}</b><small>${esc(fmt(DT.dRuns,{n:s.runs}))} · ${esc(DT.dCkpt)} Every floor pays ore, and a warden floor pays double.${nx?`<br>Next new ore: <span style="color:${m.col(nx[0])}">${esc(m.name(nx[0]))}</span> on floor ${nx[1]}.`:''}<br>${esc(fmt(DT.dPot,{n:P.pot}))}</small></div></div>`+bdLands().slice(0,8).map(bdLand).join('')}
 /* --- the Pit and the Open Tally --- */
 function bdTally(){if(LGC(P.ch)<8||P.lv<10)return '';const t=weeklyTally(),wins=P.pw[t.id]||0;
   return `<div class="card gc bdw">${bdG('--ic-pit')}<div class="tx"><b>${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${esc(t.blurb)}<br>${t.rounds.map(r=>esc(fillN(BOSS[r.boss].name))).join(' · ')}</small></div><button class="btn p" data-wk="1">${esc(DT.tEnter)}</button></div>`}
@@ -37,7 +39,7 @@ function bdUber(){if(P.lv<30)return bdDim('<i>'+esc(UB.locked)+'</i>');return bd
 function bdNotices(){const s=bState(),hrs=Math.ceil(((s.day+1)*864e5+new Date().getTimezoneOffset()*6e4-Date.now())/36e5);
   return `<div class="sec">Notices · new in ${hrs}h</div><div class="bdn">`+s.l.map((b,i)=>{const p=Math.min(1,b.n/b.g);
     return `<div class="card ${b.c?'did':''}"><div class="tx"><b>${esc(fmt(DT['bk_'+b.k],{g:b.g}))}</b><small>${b.n} / ${b.g} · ${esc(fmt(DT.bGot,{g:120+P.lv*25}))}</small><div class="xpb" style="margin-top:6px"><i style="width:${p*100}%"></i></div></div>${b.c?`<span class="tagp">${esc(DT.bDone)}</span>`:p<1?'':`<button class="btn p" data-b="${i}">${esc(DT.bClaim)}</button>`}</div>`}).join('')+`</div>${bdDim(esc(s.all?DT.bAll.replace(/:.*/,'.'):DT.bAll))}`}
-function bdNow(){const open=JOBS.filter(j=>jobOpen(j)&&!jobLock(j)),nw=open.filter(j=>!P.jd[j.id]),job=nw.length?nw[0]:open[open.length-1];
+function bdNow(){const job=bdSort(JOBS.filter(j=>jobOpen(j)&&!jobLock(j)))[0];
   const ub=P.lv>=30?UBL.map((u,i)=>[u,i]).filter(([u])=>ubSeen(u.id)&&P.lv>=u.lv):[],u=ub.find(([x])=>!(P.ub&&P.ub[x.id]&&P.ub[x.id].k))||ub[ub.length-1];
   const wk=LGC(P.ch)>=8&&P.lv>=10&&!P.pw[weeklyTally().id]?bdTally():'';
   const l=[job?bdJob(job):'',dOpen()?bdLand(bdLands()[0]):'',wk,u?bdUb(u[0],u[1]):''].filter(Boolean);

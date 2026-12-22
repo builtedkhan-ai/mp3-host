@@ -307,6 +307,8 @@ No plot here on purpose (Z: no spoilers). Writers' story bible: project file `me
 
 ## 17. Puzzles, place searches and quiet work (Dec 21)
 
+> The gathering run is gone from Quiet work (section 27): three jobs again.
+
 Z asked for things to do that are not fights ("where's the puzzles"). All in `src/js/puzzles.js` + `src/css/puzzles.css`; icons in `src/js/pz-icons.js` (`ASC.PZI`, game-icons.net, CC BY 3.0, downloaded from github.com/game-icons/icons; no drawn sprites). No story text was changed.
 - **One puzzle per chapter**, just before the chapter's first fight (hook `hk('pzPre')` in `engine/09` run(), case `battle`). Every odd chapter index also gets a **place search** right after that first fight is won (`hk('pzPost')` in `engine/10` sceneBattle). Shown the first time (and on replays); the reward is paid once per chapter (`P.pz.d`, `P.pz.s`).
 - **Six kinds**, all using Ren's mote or the "measured" theme: `lamps` (lights-out), `memory` (stones light in order), `scale` (weigh it level; from mid game weights can go on either pan), `lock` (wheel lock, later wheels joined by gears), `drain` (turn pipes, valve to drain), `mirror` (bounce the mote into a crystal). Chapters 1-14 teach each kind (`OPEN`), then the kind follows the place (`SETS`: the background at the fight picks water/dark/street/vault/weigh) without repeating the last two. Size grows with the chapter and Ren's growth tier (`lvlFor`).
@@ -333,6 +335,8 @@ Z found the Satchel and home screens ugly, so the main screens were redesigned. 
 - Pass 2 (Dec 21, Z: "Redo the rest now"): story dialogue box (name plaque with gem, tap hint), choices, chapter title cards (swirls), title screen, puzzles and quiet work panels (`.pqc`, reward card `.pqwc`), story recap card, skip/tap chips. Puzzle board tiles draw the same gold frame on canvas through `ASC.ui.frame(g,x,y,w,h,border)` (`tileBg` in puzzles.js). Every sheet (Market, Notebook, Journal, Crew, Lantern Row, Forge, Codex, Settings, Credits, Depths, Bounties, Ubers, Pit, Job board, Quiet work, Gifts) uses the gilt panel, header and section style from pass 1.
 
 ## 20. Materials, ores and drops (revamp job 2, Dec 21)
+
+> Keepsakes are gone and every ore now has a Depths floor (section 27).
 
 The first build job of the revamp (plan: project file `measured-revamp/plan.md`, "Crafting and materials" and "Build order"). No story in here.
 - **`src/js/materials.js`** (`ASC.mats`): every material in one table `M`. 57 gathered materials (6 per early place, 6 per later place, plus thread and lamp oil), the 21-ore ladder (`ORES`, with pick tier, what opens it, what it makes), 15 bars for the smelter (`BARS`, ore counts, coal, real minutes), 9 lord trophies (`LORDS`) plus the Lord's heart, Unkept light (id `ul`), and boss keepsakes (id `k:<bossId>`, built on the fly from `BOSS`). Grades 0 Common to 5 Mythical (gear colours), 6 Unkept (cyan). Uncommon and up carry one trait, which is a normal gear bonus key from `loot.js` `AFF` (so crafting can add it as a bonus line); its size is `AFF[key].v x TRV[grade]` (`trait(id)`). Each kind has one job (`KINDS[k].job`), as the plan's cleanup section says.
@@ -364,6 +368,8 @@ The rest of the screens now use the Gilt Ledger style (`measured-revamp/ui-style
 
 ## 22. Crafting: the Workshop (revamp job 4, Dec 22)
 
+> Partly out of date: the Workshop has two stations now, with no Binding, Study, oils or smelting timers. Read section 27 first.
+
 Built from the revamp plan (project file `measured-revamp/plan.md`, "Crafting and materials" and "Cleanup pass"). No story in here.
 - **`src/js/crafting.js`** (`ASC.craft`) and **`src/css/crafting.css`**. Home tile `#mWork` "Workshop" (tile 13, added from the `hub` hook like Quiet work; a dot counts finished smelter batches). One sheet with 5 station tabs (Bench, Forge, Kitchen, Jeweller, Kiln), a sub bar per station, a Recipe book button (also a Journal page through `ASC.jx`). Gilt style; sideways it is two columns (stations and sub bar on the left, sticky).
 - **Forge, "Your gear":** the old per-item Forge (reroll a bonus, aspects, Polish, stones, canal water, salvage) is unchanged. Its code stays in `engine/03` because it uses engine locals; `openForge` was split into `forgeBind(b,it,u,re,back)` and the sheet now opens inside the Workshop. `ASC.forge = {html, bind, sync, dirty, lines}`; `openForge(u)` (the Satchel's Forge button) calls `ASC.craft.forge(u)`. Salvage also runs every function in `ASC.onSalvage` (Study uses it; the Kiln job can add Unkept light there). Temper stays on the Satchel card.
@@ -385,6 +391,8 @@ Built from the revamp plan (project file `measured-revamp/plan.md`, "Crafting an
 - **Brutal check (Dec 22, CH=2 bossall, 4 runs per boss):** chapters 8-60: `avg` 18% bot wins, `avgc` (every Workshop extra at once) 24%; chapters 90-150: 25% and 30%. No hit over 45% of health in any run. The first numbers were much higher (35% and 38%), so meals and oils were halved, inlays set to 0.6 of a material trait (`INLF`), the bed to +2% and the rug to +0.3. One at a time (chapters 8-60, before the cut): home 26%, meal 26%, inlays 23%, oil 22%. Job 9 should fold `avgc` into its mixed kit when it tunes BRK.
 
 ## 23. Home extras (revamp job 8, Dec 22)
+
+> Partly out of date: planters, Requests, building projects and the gathering job are gone. Read section 27 first.
 
 Built from the revamp plan (project file `measured-revamp/plan.md`, "More content around the hub" and "Planter boxes"). No story in here.
 - **`src/js/home.js`** (`ASC.home`) and **`src/css/home.css`**. Lantern Row is now one sheet with 5 tabs: Street (the old spots and daily gifts, now `ASC.world.street.{html,bind}` in world.js, plus 5 shopfronts), Planters, Requests, Trader, Build. Each tab has a painted banner (`E.art.bg`). The home button's dot also counts ripe boxes and requests you can deliver (`#hmDot`).
@@ -427,6 +435,8 @@ Built from the revamp plan (project file `measured-revamp/plan.md`, "Going out")
 
 ## 26. The Unkept Kiln (revamp job 6, Dec 22)
 
+> The Kiln is now the Forge's Unmeasured tab, its levels come from the Forge level, and trophies come only from the three lords that exist. Read section 27.
+
 Built from the revamp plan (project file `measured-revamp/plan.md`, "Unmeasured crafting at the Unkept Kiln"). No story in here.
 - **`src/js/kiln.js`** (`ASC.kiln`), styles at the end of `css/crafting.css`. It fills the Workshop's Kiln tab (`ASC.craft.STN.kiln.sub`: Craft, Wild Core, Fire again, Masterwork, Level up; `crafting.js` bind() now calls `ASC.kiln.bind`).
 - **Opens** once chapter `c28` is finished (the story plan puts its Kiln scene there; no story flag needed), or with `P.ws.open.kiln=1`. Sets `P.ws.kiln`, which also unlocks the Unkept vein and outings' cyan seal nodes.
@@ -439,3 +449,19 @@ Built from the revamp plan (project file `measured-revamp/plan.md`, "Unmeasured 
 - **Checks:** `node tools/playtest/kiln.js por|lan [out]` (serve on :8765; 14 items, crafting, one-worn, coffer, drops, light sources, reload, each new power in a fight).
 - **For job 9 (balance):** Brutal bot, chapters 31-45, `CH=2 node tools/balance-sim/sim.js bossall 30 45 um_<key> 3` (`um_plain` = an Unmeasured item with no power). See the numbers below; wearing any Unmeasured item already lifts the bot well over 20%.
   Brutal bot wins (3 runs x 11 bosses each, noisy): plain 52%, root 67%, thorn 64%, rime 52%, culvert 45%, mist 39%, echo 33%, night 30%. No hit over 45% of health. Root and thorn add the most.
+
+## 27. The five cuts (Dec 22)
+
+Z asked for less clutter: "cut the other five", "Keep all 21" ores, and "MAKE SURE that there's tons of content". No fight, reward or progress was removed.
+- **Workshop: Forge and Kitchen only** (`crafting.js`). Forge tabs: Your gear, Make gear, Smelt (at once, with the two stones), Tools (picks, tools, pouches, bombs, lures, home upgrades), Unmeasured (`kiln.js`), Level up. Kitchen: Cook (what is ready to eat is on top) and Level up. Gone: Bench and Jeweller as stations, Binding, Study, oils, the smelter queue, the Rain barrel. An inlay is set straight from the stone on a ring or amulet's card in Your gear (`inlayHtml`). `ASC.craft.open('bench'|'jewel'|'kiln')` still works and lands on the right Forge tab. `ASC.craft.smelt(id,n)` is new; `bindSlots`, `smCollect` and `ASC.home.SEED/addSeed/seedsFor/has` are gone.
+- **Kiln:** `lvl()` = 2 at Forge level 4, 3 at Forge level 5 (an old `P.ws.lv.kiln` stays as a floor). Patterns: found once, or the lord beaten, or the hidden pattern. `LORD` now names only Bristleback, The Clog and Old Pincer, because the other lords' places were never built. Same for picks 5 and 6.
+- **Quiet work:** no gathering run; `K.gather` is deleted.
+- **Expedition board** (`engine/17k-board.js`, `ASC.board.open('now'|'jobs'|'depth'|'pit'|'uber')`): one hub tile `#mBoard` ("Expeditions") in place of Job board, Pit, Depths, Bounties and Ubers. Today = the three notices plus the best next thing of each kind. Same saves as before (`P.jd`, `P.pw`, `P.dp`, `P.ub`, `P.bt`). `openDepths`, `openUbers`, `openBounties` open the right tab. A new kind of trip can join by adding a tab to `BDT`.
+- **Lantern Row:** Street (with the five shopfronts) and Boat trader. The trader always has 4 offers, one of them ore. Hanne sells herbs in place of seeds. Thread and lamp oil are in the Market (`SUPM`, engine/02).
+- **One dust:** Shine is gone. Breaking Epic or better gear gives 15 dust per old Shine on top of its normal dust; each polish costs 50 dust per old Shine on top.
+- **Where every ore comes from** (`DORE` and `depthDrop` in `materials.js`, `UBORE` in 17k): every cleared Depths floor pays one of the three deepest ores reached, double on warden floors, no pick needed. First floors: copper, tin, coal 1; iron 2; silver 5; gold 7; brassvein 9; sea prism 11; diamond 13; cinder 15; mythril 17; zephyr 19; rimesilver 21; bloomroot 23; starmetal 25; stormglass 27; adamantium 29; drownstone 32; deepglass 35; Unkept vein 40 (pays Unkept light once the Kiln is open). Heartsteel is smelted from 3 Deepglass and a Lord's heart. Also: Ubers (starmetal, stormglass, adamantium and drownstone, deepglass, in order), trips for the ones their place has, the trader, Teo's swap, and common ores in fights. Before this, 9 of the 21 had no reachable source at all, because they belonged to places that were never built. An ore found once anywhere counts as open for trips (the pick is still needed).
+- **Old saves** (`cuts.js`): converted once in `ASC.saveClean`, before the other files clean the save, then marked `P.cut5`. Bars in the smelter are finished; oils, cut inlays, project materials, planted boxes and the barrel come back as materials (plus their fees); seeds, Study bars and keepsakes become coin; a full Study of an Unmeasured item becomes its pattern; the best of the Forge, Bench and Jeweller levels becomes the Forge level and the other two are paid back; Shine becomes 50 dust each. Bonuses already bound stay on the item. A "Tidied up" card shows what was given, once, only if something was. **Don't remove `cuts.js`:** save codes and spare copies from before Dec 22 still need it.
+- **For the story job, chapters that mention a removed or changed feature:** no chapter mentions Binding, Study, oils, planters, Requests, building projects, keepsakes, Shine, the Workshop or the gathering run. Odile's job board is in c1, c9, c19, c22, c24, c32, c37, c70, c84, c110 and c117: still true (it is the board's Jobs tab, and her notices are on Today), so nothing has to change. The Pit and the Depths are places and are still there. If the rewrite adds the Kiln scene, it is "at the Forge" now.
+- **For job 9 (balance), what changed:** oils are gone (one less buff, bot kit `avgcO` removed). Polish needs only dust, so a player with a lot of dust can polish at once: a full 12 ranks on a Legendary costs 1,866 dust, and Z's save holds 10,990. Inlays need the Forge level (1, 2, 3) in place of the Jeweller's. High ores are reachable from the Depths and Ubers, so Legendary crafting can come earlier. Street lamps' +5% XP and Requests' coin are gone. No numbers in BRK were touched.
+- **Known gap, older than this:** the three trip blueprints (Woodsman's, Drain-runner's, Tide-coat) still have no recipe behind them, because the crafted-only sets were never built.
+- **Checks:** `node tools/playtest/cuts.js por|lan [out]` (Z's save as it is, and a copy with something in every removed part; the board starting each kind of fight; a source for all 21 ores and for every recipe). `workshop.js`, `home.js`, `kiln.js` and `puzzles.js` were updated to match.

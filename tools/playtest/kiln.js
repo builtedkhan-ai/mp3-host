@@ -31,16 +31,16 @@ let bad=0;const L=s=>console.log(s);const ok=(c,m)=>{if(!c)bad++;L((c?'OK   ':'F
  ok(await ev(()=>/Beat/.test(document.querySelector('#shB .klcard .note')?.textContent||'')),'a craft-only pattern is locked until its lord is beaten');
  /* give what two crafts need */
  await ev(()=>{const P=ASC.dbg.P,m=ASC.mats,Lo=ASC.loot;P.out.lords={bristle:1,clog:1,pincer:1,shrike:1,lurker:1,slag:1,rime:1};P.found.u_sky=1;P.gold+=3e6;
-   m.add('ul',40);m.add('l_bristle',10);m.add('l_shrike',6);for(const l of m.EARLY5)for(const id of m.PLMATS[m.LORDS[l].pl])if(m.M[id].rare)m.add(id,3);
+   m.add('ul',40);m.add('l_bristle',10);m.add('l_pincer',6);for(const l of m.EARLY5)for(const id of m.PLMATS[m.LORDS[l].pl])if(m.M[id].rare)m.add(id,3);
    m.add('b_brass',8);m.add('b_mythril',4);m.add('b_adam',6);m.add('o_heart',2);
    for(const s of ['focus','focus','gloves']){const it=Lo.makeItem('slime',0,4,40);it.s=s;P.inv.push(it)}P.inv.push(Lo.makeItem('slime',0,4,40,null,'k_coat'))});
  /* dropped kind: the Open Sky */
  await ev(()=>ASC.craft.open('kiln'));await sleep(200);if(!await ev(()=>!!document.querySelector('#shB .klcard')))await click('#shB [data-klk="sky"]');else{await click('#shB [data-klk="sky"]')}
  await click('#shB [data-klp]');await shot('02-sky-ready');
- let n0=await ev(()=>({inv:ASC.dbg.P.inv.length,ul:ASC.mats.count('ul'),tr:ASC.mats.count('l_shrike'),g:ASC.dbg.P.gold}));
+ let n0=await ev(()=>({inv:ASC.dbg.P.inv.length,ul:ASC.mats.count('ul'),tr:ASC.mats.count('l_pincer'),g:ASC.dbg.P.gold}));
  ok(await click('#shB [data-klc="sky"]'),'first tap arms');ok(await click('#shB [data-klc="sky"]'),'second tap fires');await sleep(300);
- let n1=await ev(()=>{const P=ASC.dbg.P;const it=P.inv.find(i=>i.um==='sky'&&i.kc);return {inv:P.inv.length,ul:ASC.mats.count('ul'),tr:ASC.mats.count('l_shrike'),g:P.gold,it:it&&{r:it.r,s:it.s,lv:it.lv}}});
- ok(n1.it&&n1.it.r===6&&n1.it.s==='focus'&&n1.inv===n0.inv&&n1.ul===n0.ul-5&&n1.tr===n0.tr-3&&n1.g<n0.g,'made The Open Sky: piece used up, 5 light, 3 talons, coin '+JSON.stringify(n1.it));
+ let n1=await ev(()=>{const P=ASC.dbg.P;const it=P.inv.find(i=>i.um==='sky'&&i.kc);return {inv:P.inv.length,ul:ASC.mats.count('ul'),tr:ASC.mats.count('l_pincer'),g:P.gold,it:it&&{r:it.r,s:it.s,lv:it.lv}}});
+ ok(n1.it&&n1.it.r===6&&n1.it.s==='focus'&&n1.inv===n0.inv&&n1.ul===n0.ul-5&&n1.tr===n0.tr-3&&n1.g<n0.g,'made The Open Sky: piece used up, 5 light, 3 claws, coin '+JSON.stringify(n1.it));
  /* craft-only needs Kiln 2 and a Wild Core */
  await click('#shB [data-klk="root"]');ok(await ev(()=>/Forge level 4/.test(document.querySelector('#shB [data-klc="root"]').textContent)),'craft-only needs Forge level 4');
  await ev(()=>{ASC.dbg.P.ws.lv.forge=4});ok(await ev(()=>ASC.kiln.level())===2,'Forge level 4 opens it');
@@ -57,7 +57,7 @@ let bad=0;const L=s=>console.log(s);const ok=(c,m)=>{if(!c)bad++;L((c?'OK   ':'F
  ok(await ev(()=>Object.values(ASC.dbg.P.eq).filter(u=>{const i=ASC.dbg.P.inv.find(x=>x.u===u);return i&&i.um}).length===1&&Object.keys(ASC.loot.bonus(ASC.dbg.P).um).join()==='root'),'only one Unmeasured item stays worn');
  await shot('05-satchel');
  /* Fire again and Masterwork */
- await ev(()=>{ASC.eng.closeSheet();ASC.craft.open('kiln',{sub:'again'})});await sleep(200);const sky=await ev(()=>window.__ids.sky);
+ await ev(()=>{ASC.eng.closeSheet();ASC.kiln._S.tab='again';ASC.craft.open('kiln')});await sleep(200);const sky=await ev(()=>window.__ids.sky);
  const af0=await ev(u=>JSON.stringify(ASC.dbg.P.inv.find(i=>i.u===u).af),sky);const u0=await ev(()=>ASC.mats.count('ul'));await click(`#shB [data-klr="${sky}"]`);await shot('06-again');await click(`#shB [data-klr="${sky}"]`);
  ok(await ev(u=>JSON.stringify(ASC.dbg.P.inv.find(i=>i.u===u).af),sky)!==af0&&await ev(()=>ASC.mats.count('ul'))===u0-2,'Fire again rerolls for 2 light');
  await ev(()=>{ASC.dbg.P.ws.lv.forge=5});ok(await ev(()=>ASC.kiln.level())===3,'Forge level 5 opens Masterwork');

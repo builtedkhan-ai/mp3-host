@@ -150,7 +150,9 @@ button.wspr{cursor:pointer}button.wspr:active{background:rgba(201,164,94,.12)}
 .cutgot span{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:2px 11px 2px 8px;border:1px solid rgba(201,164,94,.35);border-radius:16px;background:rgba(201,164,94,.09);font:500 15px "Barlow Condensed",sans-serif;color:#efe6cf}
 .cutgot .wsic{width:18px;height:18px}
 .bdp{color:var(--dim);margin:0 0 10px;font-size:14.5px}
-.bdo .wsic,.rch .bdo i{width:15px;height:15px;flex:none}
+.rch .rc.bdo i.wsic{display:block;width:16px;height:16px;flex:none;border-radius:0;background:var(--c)!important;-webkit-mask:var(--mi) center/contain no-repeat!important;mask:var(--mi) center/contain no-repeat!important}
+#sheet .rch .rc.bdo{text-transform:none;letter-spacing:.02em;font-size:13px;padding:2px 9px 2px 6px}
+#hub .menu #mBoard{letter-spacing:0!important}
 .bdb .rch .rc{text-transform:none;letter-spacing:.02em;font-size:13px;padding:2px 9px 2px 6px}
 .bdn .card.did{opacity:.6}
 .bdw{border-color:#ffd27a!important}.bdw b{color:#ffd27a}

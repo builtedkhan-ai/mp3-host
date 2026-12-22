@@ -66,7 +66,7 @@ function rarePool(){const m=M();const ok=id=>{const d=m.M[id];return (d.k==='cur
   let l=Object.keys(m.M).filter(id=>ok(id)&&m.M[id].g>=2);if(l.length<3)l=Object.keys(m.M).filter(id=>ok(id)&&m.M[id].g>=1);return l}
 const RP=[0,.25,.5,1,2,3];
 /* ore for sale: any ore you can mine or have found, a few of the common ones or one of the rarest */
-function orePool(){const m=M();return m.ORES.filter(id=>id!=='o_unkept'&&id!=='o_heart'&&(m.found(id)||m.open(id)))}
+function orePool(){const m=M();return m.ORES.filter(id=>id!=='o_unkept'&&id!=='o_heart'&&id!=='o_coal'&&(m.found(id)||m.open(id)))}
 const ORN=[8,6,4,3,2,1];
 function newOffers(){const m=M(),list=[],rares=shuffle(rarePool()),ores=shuffle(orePool()).sort((a,b)=>m.M[b].g-m.M[a].g).slice(0,6),bps=shuffle(bpPool());
   const rare=()=>{const id=rares.pop();if(id)list.push({t:'rare',id,n:1,price:cp(RP[m.M[id].g]||.5),sold:0})};

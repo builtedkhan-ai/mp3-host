@@ -67,6 +67,7 @@ function spellApi(){
     enemies:()=>B?B.live:[],
     hit:(e,dmg,o)=>{if(!B||!e||e.hp<=0)return false;o=o||{};const kx=o.kx||0,ky=o.ky||0;const a=(kx||ky)?Math.atan2(ky,kx):angTo(B.p,e);hitEnemy(e,dmg,a,((kx||ky)?Math.min(260,Math.hypot(kx,ky)):8),o.crit);if(o.stun)e.stun=Math.max(e.stun||0,o.stun*(e.boss?.3:1));return e.hp<=0},
     bullets:()=>B?B.eb:[],
+    mote:e=>{if(B&&e)umMote(e)},
     shake:a=>{if(B)B.shake=Math.max(B.shake,Math.min(1,a||0))},
     hitstop:s=>{if(B)B.hitstop=Math.max(B.hitstop,Math.min(.08,s||0))},
     slow:(f,s)=>{if(B){B.slowF=Math.min(B.slowT>0?B.slowF:1,f);B.slowT=Math.max(B.slowT,s||0)}},
@@ -264,7 +265,7 @@ ASC.fxR=fxR;ASC.fxS=fxS;ASC.RCP=RCP;
 function fxBolt(x1,y1,x2,y2,col,l){const d=Math.hypot(x2-x1,y2-y1),a=Math.atan2(y2-y1,x2-x1)-1.5708;fxT((x1+x2)/2,(y1+y2)/2,Math.random()<.5?'spark_05':'spark_06',col||'#e8fbff',90,90,l||.2,1,a,0,d/90*1.15)}
 function addNum(x,y,t,col,big){if(typeof t==='number'&&!big){for(let i=B.num.length-1;i>=Math.max(0,B.num.length-14);i--){const q=B.num[i];if(q.n!=null&&!q.big&&q.col===col&&q.l>.45&&Math.abs(q.x-x)<38&&Math.abs(q.y-y)<38){q.n+=t;q.t=String(Math.round(q.n));q.l=Math.max(q.l,.7);return}}}
   if(B.num.length>50)B.num.shift();B.num.push({x,y,t:String(typeof t==='number'?Math.round(t):t),n:typeof t==='number'&&!big?t:null,col,l:.8,big})}
-function tele(o){B.tele.push(Object.assign({t:0},o))}
+function tele(o){const q=Object.assign({t:0},o);const nm=umOn().night;if(nm&&q.max&&q.dmg)q.max+=.4*nm;B.tele.push(q)}
 function shoot(x,y,a,spd,dmg,col,o){if(B.eb.length>260)return;if(brutal())spd*=1+.08*brF();B.eb.push(Object.assign({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:7,dmg,col:col||'#ff5a7a',l:4},o||{}))}
 function nearest(from,maxD,exclude){let best=null,bd=maxD||1e9;for(const e of B.live){if(e.hp<=0||e===exclude)continue;const d=dist(from,e);if(d<bd){bd=d;best=e}}return best}
 

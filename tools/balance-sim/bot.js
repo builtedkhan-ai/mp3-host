@@ -34,6 +34,9 @@ function mkP(ch,gear,crew,bond,kit){
   if(/^avgc[HMOI]?$/.test(gear)){const only=gear.slice(4),on=k=>!only||only===k;g=mkGear(P,Math.max(1,c.req?(battles(ch)[0]||{tier:1}).tier:1),25,3);
     P.ws={lv:{bench:4,forge:5,kitchen:3,jewel:3},tools:{},bag:{},home:on('H')?{bed:1,lamp:1,rug:1,stove:1}:{},meal:on('M')?{id:'m_sole',n:3}:null,oil:on('O')?{id:'o_fire'}:null};
     if(on('I'))for(const s of ['ring1','ring2','amulet']){const it=P.inv.find(x=>x.u===P.eq[s]);if(it)it.inl=['c_pearl']}}
+  /* um_<key>: avg gear with that Unmeasured item (revamp job 6); um_plain wears the same kind of item with no power, to compare against */
+  const um=/^um_(\w+)$/.exec(gear);if(um){g=mkGear(P,Math.max(1,c.req?(battles(ch)[0]||{tier:1}).tier:1),25,3);const Lo=ASC.loot,k=um[1];
+    const it=Lo.makeItem('slime',0,6,Math.max(1,(P.inv[0]||{lv:1}).lv),null,'u_'+(k==='plain'?'root':k));if(k==='plain')delete it.um;P.inv.push(it);P.eq[it.s==='ring'?'ring1':it.s]=it.u}
   D.gearDirty();return {P,g};
 }
 const sleep=()=>new Promise(r=>setTimeout(r,0));

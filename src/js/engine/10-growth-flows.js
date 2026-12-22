@@ -221,7 +221,7 @@ function bracket(t,ri){
       const fight=()=>startBattle({name:(ri===rs.length-1?'Main bout':'Bout '+(ri+1)),area:'pit',tier:t.tier||Math.max(3,Math.round((t.req||8)*.38)),mission:'duel',boss:r.boss,duel:1},won=>{
         if(!won){toHub('Out on the '+(ri===rs.length-1?'main bout':'bout '+(ri+1))+'. Ice and a long walk home.');return}
         playScript(r.win,{kind:'pit',bg:'pit',music:'tourney',L:'me',R:r.opp||null,done:()=>{if(ri+1<rs.length)bracket(t,ri+1);else playScript(t.outro,{kind:'pit',bg:'pit',music:'victory',done:()=>{
-          const pz=t.prize||{};const first=!P.pw[t.id];P.gold+=Math.round((pz.gold||0)*(first?1:.6));const ups=gainXP(Math.round((pz.xp||0)*(first?1:.6)));P.pw[t.id]=(P.pw[t.id]||0)+1;if(pz.title&&!P.titles.includes(pz.title))P.titles.push(pz.title);if(pz.box&&first){P.box=P.box||{};P.box[pz.box]=(P.box[pz.box]||0)+1}save();
+          const pz=t.prize||{};const first=!P.pw[t.id];P.gold+=Math.round((pz.gold||0)*(first?1:.6));const ups=gainXP(Math.round((pz.xp||0)*(first?1:.6)));P.pw[t.id]=(P.pw[t.id]||0)+1;if(first&&/^wk/.test(t.id)&&ASC.kiln)ASC.kiln.tally();if(pz.title&&!P.titles.includes(pz.title))P.titles.push(pz.title);if(pz.box&&first){P.box=P.box||{};P.box[pz.box]=(P.box[pz.box]||0)+1}save();
           toHub(t.name+': won. Purse '+Math.round((pz.gold||0)*(first?1:.6))+(ups.length?' · Level '+P.lv:''));au.sfx('victory')}})}});
       },{retry:null});fight()}});
   })},quit);

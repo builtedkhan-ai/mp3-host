@@ -169,7 +169,7 @@ function drawBattle(){
     else{const x2=t.x+Math.cos(t.a)*t.len,y2=t.y+Math.sin(t.a)*t.len;wB('trace_06',tc,t.x,t.y,x2,y2,t.w*2.6,t.beam?.35+.45*f:.5);if(t.beam)wB('trace_06',tc,t.x,t.y,x2,y2,t.w*1.5*f,.7)}
     g.restore()}
   try{B.S.drawUnder(g)}catch(e){if(warned++<5)console.warn(e)}
-  tryDraw(rlDrawUnder);tryDraw(asxDrawUnder);
+  tryDraw(rlDrawUnder);tryDraw(asxDrawUnder);tryDraw(umUnder);
   // blood on the ground, then the dead, under everyone still standing
   tryDraw(drawSplats);tryDraw(()=>drawDead(inView));
   // entities sorted by y

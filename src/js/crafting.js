@@ -465,6 +465,7 @@ function bind(b){const e=E(),on=(sel,f)=>b.querySelectorAll(sel).forEach(x=>x.ad
   on('[data-wbind]',()=>doBind());
   on('[data-wst]',x=>doStudy(x.dataset.wst));
   on('[data-wj]',x=>{S.jset=S.jset===x.dataset.wj?null:x.dataset.wj;S.smash=null;e.au.sfx('ui');re()});
+  if(S.tab==='kiln'&&ASC.kiln&&ASC.kiln.bind&&stOpen('kiln'))ASC.kiln.bind(b,()=>re());
   on('[data-wis]',x=>{const p=P(),w=W(),it=p.inv.find(y=>y.u===S.jset),id=x.dataset.wis,c=fee(.03);if(!it||it.inl||!L().canCraft(it)||!(w.bag[id]>0)||!canPay(c))return;
     pay(c);w.bag[id]--;if(!w.bag[id])delete w.bag[id];it.inl=[id.slice(3)];dirty();e.save();e.refreshHub();e.au.sfx('unlock');e.toast('Set: '+mname(id.slice(3)));re()});
   on('[data-wsm]',x=>{const p=P(),it=p.inv.find(y=>y.u===x.dataset.wsm);if(!it)return;if(S.smash!==it.u){S.smash=it.u;re();return}S.smash=null;delete it.inl;dirty();e.save();e.au.sfx('salvage');e.toast('Smashed out. The stone broke.');re()});

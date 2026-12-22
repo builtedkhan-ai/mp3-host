@@ -1,0 +1,111 @@
+/* home extras (revamp job 8): Lantern Row tabs, planter boxes, Requests, the boat trader, projects, shopfronts, Fish book.
+   Loaded before ui-gilt.css, which gives the sheet its gold frame and cards. */
+.hmic{display:inline-block;width:18px;height:18px;flex:none;background:var(--c,#c9a45e);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat;vertical-align:-3px}
+.hmic.big{width:34px;height:34px}
+.hmw{width:100%}
+.hmtabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0 0 8px}
+.hmtabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;padding:6px 2px 4px;border:1px solid rgba(201,164,94,.28);border-radius:4px;background:linear-gradient(180deg,rgba(28,33,45,.9),rgba(12,15,21,.95));color:#bfb49c;font:600 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.hmtabs button.on{border-color:#f3dca2;color:#fff2cf;box-shadow:inset 0 -2px 0 #f3dca2,0 0 12px rgba(201,164,94,.25)}
+.hmtabs button.on .hmic{background:#f3dca2}
+.hmtabs em{position:absolute;top:-5px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#c0453c;color:#fff;font:700 12px/18px "Barlow Condensed",sans-serif;font-style:normal}
+.hmban{margin:0 0 10px;border:1px solid rgba(201,164,94,.45);box-shadow:0 0 0 3px rgba(8,10,14,.9),0 0 0 4px rgba(201,164,94,.22);line-height:0}
+.hmban canvas{width:100%;height:104px;object-fit:cover;display:block}
+.hmsub{margin-top:14px}
+.hmrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hmchip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border:1px solid rgba(201,164,94,.3);border-radius:13px;background:rgba(201,164,94,.08);font:500 14px/1.2 "Barlow Condensed",sans-serif;color:#e6dcc4}
+.hmchip.no{opacity:.65;border-style:dashed}
+.hmchip.ok{border-color:#7ad66e;color:#c8f0bc}
+.hmchip .hmic{width:15px;height:15px}
+button.hmchip{min-height:44px;cursor:pointer}
+button.hmchip.on{border-color:#f3dca2;background:rgba(243,220,162,.22)}
+.hmboost{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.hmboost span{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:12px;border:1px solid rgba(143,233,255,.45);background:rgba(143,233,255,.1);color:#bff3ff;font:600 13px/1.4 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+
+/* ---------- planter boxes ---------- */
+.hmcrop{display:inline-block;background-image:var(--hm-crops);background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated;flex:none}
+.hmbeds{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+.hmbed{display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 7px 9px;border:1px solid rgba(201,164,94,.35);border-radius:4px;background:linear-gradient(180deg,rgba(30,35,46,.85),rgba(10,12,18,.95));color:#e6dcc4;min-height:128px;text-align:center}
+.hmbed b{font:600 14px/1.15 "Spectral",serif}
+.hmbed small{font:500 13px "Barlow Condensed",sans-serif;color:#cfc4ad;letter-spacing:.04em}
+.hmbed .gbar{width:100%;margin-top:0}
+.hmbed .btn{min-height:44px;width:100%}
+.hmbed.ready{border-color:#f3dca2;box-shadow:0 0 14px rgba(243,220,162,.3)}
+.hmbed.on{border-color:#f3dca2;box-shadow:inset 0 0 0 1px #f3dca2}
+/* the box: a wooden rim around Kenney's soil tile */
+.hmsoil{display:flex;align-items:flex-end;justify-content:center;gap:0;width:100%;height:64px;padding-bottom:6px;box-sizing:border-box;background:linear-gradient(180deg,rgba(30,16,6,.35),rgba(30,16,6,.62)),var(--hm-soil) repeat;background-size:auto,48px 48px;border:5px solid #5b3d22;border-image:linear-gradient(180deg,#8a6236,#3e2814) 5;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
+.hmbed.empty .hmsoil::after{content:"+";align-self:center;font:300 34px "Barlow Condensed",sans-serif;color:rgba(255,236,190,.6)}
+.hmbed.ready .hmcrop{animation:hmbob 1.8s ease-in-out infinite}
+.hmbed.ready .hmcrop:nth-child(2){animation-delay:.3s}
+.hmbed.ready .hmcrop:nth-child(3){animation-delay:.6s}
+@keyframes hmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hmpick{margin-top:12px}
+.hmthumb{display:flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border:1px solid rgba(201,164,94,.45);border-radius:4px;background:radial-gradient(circle,rgba(110,80,40,.55),rgba(10,12,18,.95) 80%)}
+.hmseeds{margin-top:12px}
+.hmrow .hmchip .hmcrop{margin-right:2px}
+
+/* ---------- requests ---------- */
+.hmreq{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:11px;row-gap:8px;padding:11px;margin-bottom:10px;border:1px solid rgba(201,164,94,.35);border-radius:4px;background:linear-gradient(180deg,rgba(30,35,46,.85),rgba(10,12,18,.95))}
+.hmreq.done{opacity:.62}
+.hmport{display:block;width:62px;height:62px;flex:none;overflow:hidden;border:2px solid #b89555;border-radius:50%;background:radial-gradient(circle,#2a3140,#0c0f15);box-shadow:0 0 0 2px #0b0e14,0 0 10px rgba(201,164,94,.3);text-align:center}
+.hmport img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.18);transform-origin:50% 25%}
+.hmport .hmic{margin-top:13px}
+.hmreqt{align-self:center;min-width:0}
+.hmreqt b{display:block;font:700 18px/1.1 "Barlow Condensed",sans-serif;color:#f3dca2;letter-spacing:.04em;text-transform:uppercase}
+.hmreqt q{font:italic 400 14.5px/1.35 "Spectral",serif;color:#ddd3bd}
+.hmwant{grid-column:1/-1;display:flex;align-items:center;gap:11px;padding:8px 10px;background:rgba(0,0,0,.28);border-left:2px solid #c9a45e}
+.hmwant b{display:block;font:600 15px/1.2 "Spectral",serif}
+.hmwant small,.hmline small,.hmprh small,.hmshh small{display:block;font:500 13px/1.3 "Barlow Condensed",sans-serif;color:#b9ae96;letter-spacing:.02em}
+.hmwant small.no{color:#d98a7c}
+.hmpay{grid-column:1/-1;margin:0}
+.hmreq .hmw{grid-column:1/-1;min-height:44px}
+.hmstamp{position:absolute;right:10px;top:10px;padding:2px 10px;border:2px solid #7ad66e;border-radius:3px;color:#9fe494;font:800 15px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-8deg)}
+
+/* ---------- boat trader ---------- */
+.hmoffers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}
+.hmoffer{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 9px 10px;text-align:center;border:1px solid rgba(201,164,94,.4);border-radius:4px;background:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--c) 26%,transparent),rgba(10,12,18,.96) 70%)}
+.hmofi{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:1px solid rgba(201,164,94,.55);border-radius:4px;background:rgba(0,0,0,.35)}
+.hmoffer b{font:600 15px/1.2 "Spectral",serif;color:var(--c)}
+.hmoffer small{flex:1;font:500 13px/1.3 "Barlow Condensed",sans-serif;color:#c6bba2}
+.hmprice{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px}
+.hmoffer.sold{opacity:.55}
+.hmsold{font:800 16px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d98a7c;min-height:44px;line-height:44px}
+
+/* ---------- building projects and shopfronts ---------- */
+.hmproj,.hmshop{margin-bottom:10px;border:1px solid rgba(201,164,94,.35);border-radius:4px;background:linear-gradient(180deg,rgba(30,35,46,.85),rgba(10,12,18,.95))}
+.hmproj{padding:11px}
+.hmproj.built{border-color:#f3dca2;box-shadow:0 0 12px rgba(243,220,162,.18)}
+.hmprh{display:flex;align-items:center;gap:11px}
+.hmprh>div{flex:1;min-width:0}
+.hmprh b,.hmshh b{display:block;font:600 15.5px/1.2 "Spectral",serif}
+.hmproj .hmw{min-height:44px}
+.hmshh{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;background:none;border:0;color:inherit;text-align:left;min-height:60px;cursor:pointer}
+.hmshh>div{flex:1;min-width:0}
+.hmshh .hmport{width:48px;height:48px}
+.hmshop.on{border-color:#f3dca2}
+.hmshb{padding:2px 11px 11px;border-top:1px solid rgba(201,164,94,.2)}
+.hmline{display:flex;align-items:center;gap:11px;padding:6px 0;border-bottom:1px solid rgba(201,164,94,.14)}
+.hmline>div{flex:1;min-width:0}
+.hmline b{font:600 14px "Spectral",serif}
+.hmline .btn{min-height:44px;min-width:76px}
+
+/* ---------- Fish book ---------- */
+.hmfish{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hmf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:72px;padding:6px 2px;border:1px solid rgba(201,164,94,.3);border-radius:4px;background:radial-gradient(circle at 50% 40%,rgba(52,110,140,.42),rgba(8,14,20,.97) 76%);color:#e6dcc4;cursor:pointer}
+.hmf small{font:500 12px/1.1 "Barlow Condensed",sans-serif;text-align:center}
+.hmfimg{height:32px;max-width:92%;object-fit:contain}
+.hmf.un .hmfimg{filter:brightness(0);opacity:.55}
+.hmf.gl{border-color:#8fe9ff;box-shadow:inset 0 0 12px rgba(143,233,255,.35)}
+.hmf.on{outline:2px solid #f3dca2}
+.hmfcard{display:flex;align-items:center;gap:14px;margin-top:7px;padding:10px 12px;border:1px solid rgba(201,164,94,.4);background:rgba(0,0,0,.3)}
+.hmfbig{height:56px;max-width:110px;object-fit:contain}
+.hmfcard b{display:block;font:600 15.5px "Spectral",serif}
+.hmfcard small{display:block;font:500 13.5px/1.35 "Barlow Condensed",sans-serif;color:#c6bba2}
+.hmfpl{margin-bottom:8px}
+
+@media (orientation:landscape) and (max-height:520px){
+  .hmbeds{grid-template-columns:1fr 1fr 1fr}
+  .hmban canvas{height:80px}
+  .hm-req,.hm-build{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:start}
+  .hm-req>.wd-dim,.hm-build>.wd-dim,.hm-req>.card,.hm-build>.card{grid-column:1/-1}
+  .hm-req>.hmreq,.hm-build>.hmproj{margin:0}
+}

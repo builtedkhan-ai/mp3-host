@@ -67,7 +67,8 @@ const TX={
     h:'Tap mirrors to turn them. Bounce your mote into the crystal.'},
   search:{t:'Search the place',d:{water:'Things wash up down here.',dark:'Something glints in the dark.',street:'People drop things here.',vault:'Someone left things behind.',weigh:'There may be something left here.'},
     h:'Tap to look around with your light. Tap a glint to pick it up.'},
-  fish:{t:'Fishing',d:{water:'',dark:'',street:'',vault:'',weigh:''},h:'Hold to lift the net. Keep the fish inside it until the bar is full.'}};
+  fish:{t:'Fishing',d:{water:'',dark:'',street:'',vault:'',weigh:''},h:'Hold to lift the net. Keep the fish inside it until the bar is full.'},
+  gather:{t:'Gathering',d:{water:'',dark:'',street:'',vault:'',weigh:''},h:'Tap when the light is in the green. The bright middle gets more. Five strikes.'}};
 
 /* ---------- the kinds ---------- */
 const K={};
@@ -231,7 +232,8 @@ K.search={make(r,l){const n=3+Math.round(l*2);const kinds=['coins','pearl','dust
     icon(g,'glass',lx+R*.55,ly+R*.55,sz*.5,'rgba(236,230,218,.5)')}};
 
 /* FISH (quiet work only): hold to lift the net, keep the fish inside it. */
-K.fish={make(r,l){return{y:.6,v:0,fy:.5,ft:.5,fv:0,next:0,p:.3,big:r()<.25+l*.25,hold:0,catch:0,kg:(1+r()*4+l*3).toFixed(1),agil:.7+l*.9,r}},
+K.fish={make(r,l){const big=r()<.25+l*.25,H2=A.home,sp=H2?H2.pickFish(null,big):null;if(sp)H2.fishArt(sp.id);
+    return{y:.6,v:0,fy:.5,ft:.5,fv:0,next:0,p:.3,big,hold:0,catch:0,sp,kg:sp?sp.kg:(1+r()*4+l*3).toFixed(1),agil:.7+l*.9,r}},
   geo:S=>{const h=S.h*.86,w=Math.min(S.w*.22,70);return{x:S.w/2-w*.6,top:S.h*.07,h,w}},
   press(st,v){st.hold=v},tap(){return false},
   step(st,dt,t){if(st.catch)return;const zone=st.big?.2:.26;st.v+=(st.hold?-2.6:2.2)*dt;st.v=clamp(st.v,-1.4,1.6);st.y+=st.v*dt;if(st.y<zone/2){st.y=zone/2;st.v=0}if(st.y>1-zone/2){st.y=1-zone/2;st.v*=-.3}
@@ -246,7 +248,26 @@ K.fish={make(r,l){return{y:.6,v:0,fy:.5,ft:.5,fv:0,next:0,p:.3,big:r()<.25+l*.25
     const bx=q.x+q.w+18,bw=12;rr(g,bx,q.top,bw,q.h,6);g.fillStyle='rgba(255,255,255,.08)';g.fill();rr(g,bx,q.top+q.h*(1-st.p),bw,q.h*st.p,6);g.fillStyle=st.p>.6?'#7fe8a0':st.p>.3?'#ffd37a':'#e5605a';g.fill();
     icon(g,'rod',q.x-q.w*.55,q.top+q.w*.4,q.w*.9,'#b9a07a',{rot:-.3});
     if(st.lost&&t-st.lost<1)txt(g,'It slipped. Keep going.',S.w/2,S.h*.96,14,'#e5605a',{sh:1});
-    if(st.catch){const a=t-st.catch;icon(g,st.big?'bigfish':'fish',S.w/2,S.h*.45,Math.min(S.w,S.h)*.45*eb(a/.5),st.big?'#ffb37a':'#8fe9ff',{glow:'#ffd37a'});txt(g,st.kg+' kg',S.w/2,S.h*.72,22,'#ffd37a',{sh:1})}}};
+    if(st.catch){const a=t-st.catch,art=st.sp&&A.home.fishArt(st.sp.id),sz=Math.min(S.w,S.h)*.45*eb(a/.5);
+      if(art&&art.ready){const w=sz*art.c.width/64;g.save();g.shadowColor=st.sp.glim?'#8fe9ff':'#ffd37a';g.shadowBlur=st.sp.glim?32:18;g.imageSmoothingQuality='high';g.drawImage(art.c,S.w/2-w/2,S.h*.45-sz/2,w,sz);g.restore()}
+      else icon(g,st.big?'bigfish':'fish',S.w/2,S.h*.45,sz,st.big?'#ffb37a':'#8fe9ff',{glow:'#ffd37a'});
+      txt(g,(st.sp?(st.sp.glim?'Glimmer ':'')+st.sp.n+' · ':'')+st.kg+' kg',S.w/2,S.h*.72,22,st.sp&&st.sp.glim?'#8fe9ff':'#ffd37a',{sh:1})}}};
+/* GATHER (quiet work): the light swings along the bar; tap while it is in the green. Five strikes, no failing. home.js picks the spot. */
+K.gather={make(r,l){const spot=A.home.gatherSpot(ri(r,1e6));return{spot,i:0,n:5,pos:0,dir:1,sp:.62+l*.45,zc:.3+r()*.4,zw:.26,hits:0,perf:0,fx:[],sh:-9,r}},
+  tap(st){if(st.i>=st.n)return false;const d=Math.abs(st.pos-st.zc),k=d<=st.zw*.17?2:d<=st.zw/2?1:0;const t=now();
+    if(k){st.hits++;if(k===2)st.perf++;st.sh=t;A.eng.au.sfx(k===2?'unlock':'ui')}else A.eng.au.sfx('deny');st.fx.push({t,k,x:st.pos});st.i++;
+    st.zc=.18+st.r()*.64;st.sp*=1.07;return true},
+  done:st=>st.i>=st.n,hint:()=>null,reset(st){st.i=0;st.hits=0;st.perf=0;st.fx=[]},
+  auto(st){return Array.from({length:st.n-st.i},()=>({fn:()=>{st.pos=st.zc;K.gather.tap(st)}}))},
+  draw(st,g,S,t,dt){if(st.i<st.n){st.pos+=st.dir*st.sp*(dt||0);if(st.pos>1){st.pos=1;st.dir=-1}if(st.pos<0){st.pos=0;st.dir=1}}
+    const cx=S.w/2,bw=Math.min(S.w*.86,420),bx=cx-bw/2,by=S.h*.82,bh=22,sz=Math.min(S.w*.55,S.h*.46);const sh=t-st.sh<.3?Math.sin(t*70)*5*(1-(t-st.sh)/.3):0;
+    try{st.spot.draw(g,cx+sh,S.h*.4,sz,t)}catch(_){}
+    txt(g,st.spot.name,cx,S.h*.69,19,st.spot.col,{sh:1});
+    for(let i=0;i<st.n;i++){const f=st.fx[i],px=cx+(i-(st.n-1)/2)*24;g.beginPath();g.arc(px,S.h*.06,8,0,7);g.fillStyle=f?f.k===2?'#ffd37a':f.k?'#7fe8a0':'#e5605a':'rgba(255,255,255,.1)';g.fill();g.strokeStyle='rgba(210,190,150,.45)';g.lineWidth=1.5;g.stroke()}
+    rr(g,bx,by,bw,bh,11);g.fillStyle='rgba(8,10,14,.9)';g.fill();g.strokeStyle='rgba(201,164,94,.6)';g.lineWidth=2;g.stroke();
+    if(st.i<st.n){const zx=bx+(st.zc-st.zw/2)*bw;rr(g,zx,by+3,st.zw*bw,bh-6,7);g.fillStyle='rgba(127,232,160,.4)';g.fill();rr(g,bx+(st.zc-st.zw*.17)*bw,by+3,st.zw*.34*bw,bh-6,5);g.fillStyle='rgba(255,226,140,.7)';g.fill()}
+    const mx=bx+st.pos*bw;g.save();g.shadowColor='#fff1c0';g.shadowBlur=14;g.fillStyle='#fff6da';rr(g,mx-3,by-6,6,bh+12,3);g.fill();g.restore();
+    for(const f of st.fx){const a=t-f.t;if(a<.8){g.save();g.globalAlpha=1-a/.8;txt(g,f.k===2?'Perfect!':f.k?'Good':'Missed',bx+f.x*bw,by-18-a*30,18,f.k===2?'#ffd37a':f.k?'#7fe8a0':'#e5605a',{sh:1});g.restore()}}}};
 
 /* ---------- the overlay ---------- */
 let S=null;
@@ -269,13 +290,13 @@ function dom(){let o=document.getElementById('pq');if(o)return o;o=document.crea
   return o}
 function size(){const cv=document.getElementById('pqc');const box=cv.parentElement.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);S.w=Math.max(120,box.width);S.h=Math.max(120,box.height);cv.width=Math.round(S.w*d);cv.height=Math.round(S.h*d);cv.style.width=S.w+'px';cv.style.height=S.h+'px';S.dpr=d}
 function headIcon(n,col){const c=document.querySelector('#pq .pqi');const g=c.getContext('2d');g.clearRect(0,0,96,96);icon(g,n,48,48,86,col,{glow:col,gb:10})}
-const HEAD={lamps:['lamp','#ffd37a'],memory:['rune','#8fe9ff'],scale:['scales','#ffd37a'],lock:['lock','#d9dde6'],drain:['valve','#8fe9ff'],mirror:['mote','#bff3ff'],search:['glass','#ece6da'],fish:['rod','#d9a86a']};
+const HEAD={lamps:['lamp','#ffd37a'],memory:['rune','#8fe9ff'],scale:['scales','#ffd37a'],lock:['lock','#d9dde6'],drain:['valve','#8fe9ff'],mirror:['mote','#bff3ff'],search:['glass','#ece6da'],fish:['rod','#d9a86a'],gather:['sparkle','#9adf7a']};
 function open(kind,o){o=o||{};const e=A.eng;dom();const lv=o.lvl!=null?o.lvl:.2;const r=rng(o.seed||Date.now());
   S={kind,o,st:K[kind].make(r,lv),lvl:lv,moves:0,hints:0,t0:now(),last:now(),hl:null,over:0,auto:null,w:300,h:300};
   const tx=TX[kind];document.getElementById('pqT').textContent=o.title||tx.t;document.getElementById('pqS').textContent=(o.sub!=null?o.sub:tx.d[o.set||'street'])||'';
   msg(tx.h+(tx.h2&&((kind==='scale'&&S.st.two)||(kind==='lock'&&S.st.ln.some(a=>a.length)))?' '+tx.h2:''));
   document.getElementById('pqN').textContent=o.tag||'';const kb=document.getElementById('pqK');kb.textContent=kind==='search'?'Move on':'Skip';delete kb.dataset.arm;
-  document.getElementById('pqR').classList.toggle('hide',kind==='search'||kind==='fish'||kind==='memory');document.getElementById('pqH').classList.toggle('hide',kind==='fish');
+  document.getElementById('pqR').classList.toggle('hide',kind==='search'||kind==='fish'||kind==='memory'||kind==='gather');document.getElementById('pqH').classList.toggle('hide',kind==='fish'||kind==='gather');
   headIcon(...HEAD[kind]);const el=document.getElementById('pq');el.className='k-'+kind;document.getElementById('pqW').classList.add('hide');document.documentElement.dataset.pz=kind;
   requestAnimationFrame(()=>{if(!S)return;size();loop()});e.au.sfx('page');return S}
 function msg(t){const m=document.getElementById('pqM');if(m)m.textContent=t}
@@ -283,9 +304,9 @@ function loop(){if(!S)return;const cv=document.getElementById('pqc');const g=cv.
   g.setTransform(S.dpr,0,0,S.dpr,0,0);g.clearRect(0,0,S.w,S.h);try{K[S.kind].draw(S.st,g,S,t,dt)}catch(err){console.warn('pq draw',err)}
   if(S.kind==='search')document.getElementById('pqN').textContent=K.search.found(S.st)+' / '+S.st.gl.filter(o=>!o.hid||o.got).length+' found';
   if(S.auto&&t>=S.auto.next){const a=S.auto.list.shift();if(a){if(a.fn)a.fn();else if(a.cell!=null)K[S.kind].tapCell(S.st,S,a.cell);S.moves++;S.auto.next=t+(S.auto.fast?.04:.16)}else S.auto=null;check()}
-  if((S.kind==='fish'||S.kind==='memory'||S.kind==='scale')&&!S.over)check();
+  if((S.kind==='fish'||S.kind==='memory'||S.kind==='scale'||S.kind==='gather')&&!S.over)check();
   S.raf=requestAnimationFrame(loop)}
-function check(){if(!S||S.over)return;if(K[S.kind].done(S.st)){S.over=now();S.auto=null;A.eng.au.sfx(S.kind==='search'?'loot':'unlock');setTimeout(()=>finish(false),S.kind==='search'?900:S.kind==='fish'?1300:750)}}
+function check(){if(!S||S.over)return;if(K[S.kind].done(S.st)){S.over=now();S.auto=null;A.eng.au.sfx(S.kind==='search'?'loot':'unlock');setTimeout(()=>finish(false),S.kind==='search'?900:S.kind==='fish'?1500:750)}}
 function hint(){if(!S||S.over)return;const h=K[S.kind].hint(S.st);S.hints++;A.eng.au.sfx('ui');if(h==null){msg(TX[S.kind].h);return}S.hl=h;
   const extra={lamps:'Try the lamp in the ring.',memory:'The ring shows the next stone.',scale:'Move the weight in the ring.',lock:'Turn the wheel in the ring.',drain:'Turn the pipe in the ring.',mirror:'Turn the mirror in the ring.',search:'Look near the ring.'}[S.kind];msg(extra+(S.kind!=='search'?' A hint costs the clean bonus.':''))}
 function skip(){if(!S||S.over)return;S.over=now();S.skipped=1;finish(true)}
@@ -301,7 +322,7 @@ function give(rw){const P=A.eng.P;if(!P)return[];const out=[];P.cm=P.cm||{};P.bo
 function finish(skipped){if(!S)return;const s=S;s.over=s.over||now();const o=s.o||{};let got=[];
   if(!skipped||s.kind==='search'){if(o.pay)got=o.pay(s)||[]}
   if(!got.length&&!o.quietDone){close();return}
-  const w=document.getElementById('pqW');document.getElementById('pqWT').textContent=skipped&&s.kind!=='search'?'Skipped':s.kind==='search'?'Found':s.kind==='fish'?'Caught!':'Solved';
+  const w=document.getElementById('pqW');document.getElementById('pqWT').textContent=skipped&&s.kind!=='search'?'Skipped':s.kind==='search'?'Found':s.kind==='fish'?'Caught!':s.kind==='gather'?'Gathered':'Solved';
   document.getElementById('pqWR').innerHTML=got.length?got.map(([n,c,t2],i)=>`<div class="pqr" style="animation-delay:${.15+i*.12}s"><i style="--c:${c}" data-i="${n}"></i>${t2}</div>`).join(''):'<div class="pqr">Nothing new this time.</div>';
   w.querySelectorAll('i[data-i]').forEach(el=>{const c=document.createElement('canvas');c.width=c.height=48;icon(c.getContext('2d'),el.dataset.i,24,24,40,el.style.getPropertyValue('--c'),{glow:el.style.getPropertyValue('--c'),gb:8});el.appendChild(c)});
   const wi=document.getElementById('pqWi').getContext('2d');wi.clearRect(0,0,160,160);const hd=HEAD[s.kind];icon(wi,hd[0],80,80,120,'#ffd37a',{glow:'#ffb347',gb:24});
@@ -327,17 +348,22 @@ HK.pzPost=(SC,cfg,go)=>{if(off()||!SC||SC.kind!=='story'||SC.chap==null)return f
 /* ---------- quiet work: three calm jobs a day from the hub ---------- */
 const QK=['lamps','memory','scale','lock','drain','mirror'];
 function day(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
-function quiet(){const P=A.eng.P,pz=P_();const dk=day();if(!pz.q||pz.q.day!==dk){const r=rng(Date.now()%1e9);const ks=shuf(r,QK.filter(k=>UNLOCK[k]<=(P.ch||0)));pz.q={day:dk,list:[{k:'fish',seed:ri(r,1e9)},{k:ks[0]||'lamps',seed:ri(r,1e9)},{k:ks[1]||'memory',seed:ri(r,1e9)}],done:[]};A.eng.save()}return pz.q}
-const QN={fish:['Fishing on the canal','A cook on Canal Street wants fresh fish.'],lamps:['Lamp round','Light the street lamps on Lantern Row.'],memory:['Seal check','Check the old marks on the canal gates.'],scale:['Market weighing','Weigh goods true at the market.'],lock:['Lock mending','Fix a stuck wheel lock for a neighbour.'],drain:['Drain clearing','Clear a blocked drain on Canal Street.'],mirror:['Lens work','Line up the lenses in the lamp tower.']};
+function quiet(){const P=A.eng.P,pz=P_();const dk=day();if(!pz.q||pz.q.day!==dk){const r=rng(Date.now()%1e9);const ks=shuf(r,QK.filter(k=>UNLOCK[k]<=(P.ch||0)));pz.q={day:dk,list:[{k:'fish',seed:ri(r,1e9)},{k:ks[0]||'lamps',seed:ri(r,1e9)},{k:ks[1]||'memory',seed:ri(r,1e9)}],done:[]};A.eng.save()}
+  /* the gathering job (revamp job 8), also added to a list made earlier today */
+  if(A.home&&!pz.q.list.some(it=>it.k==='gather')){pz.q.list.push({k:'gather',seed:(Math.random()*1e9)|0});A.eng.save()}return pz.q}
+const QN={fish:['Fishing on the canal','A cook on Canal Street wants fresh fish.'],lamps:['Lamp round','Light the street lamps on Lantern Row.'],memory:['Seal check','Check the old marks on the canal gates.'],scale:['Market weighing','Weigh goods true at the market.'],lock:['Lock mending','Fix a stuck wheel lock for a neighbour.'],drain:['Drain clearing','Clear a blocked drain on Canal Street.'],mirror:['Lens work','Line up the lenses in the lamp tower.'],gather:['Gathering run','Herbs, timber and stone from around the city.']};
 /* icon for each quiet job (ASC.PZI names, job 3) */
-const QI={fish:'rod',lamps:'lamp',memory:'rune',scale:'scales',lock:'lock',drain:'pipes',mirror:'mirror'};
-function qPay(k){const P=A.eng.P;const i=Math.min(P.ch||0,A.eng.CHAP.length-1);return{coin:Math.round(20+i*10),pearl:k==='fish'?2+Math.floor(i/50):1+Math.floor(i/60),dust:k==='fish'?0:Math.round(4+i)}}
+const QI={fish:'rod',lamps:'lamp',memory:'rune',scale:'scales',lock:'lock',drain:'pipes',mirror:'mirror',gather:'sparkle'};
+function qPay(k){const P=A.eng.P;const i=Math.min(P.ch||0,A.eng.CHAP.length-1);if(k==='gather')return{coin:Math.round(10+i*4),pearl:0,dust:0};return{coin:Math.round(20+i*10),pearl:k==='fish'?2+Math.floor(i/50):1+Math.floor(i/60),dust:k==='fish'?0:Math.round(4+i)}}
 function openQuiet(){const e=A.eng,q=quiet();const left=q.list.length-q.done.length;
-  const card=(it,i)=>{const [t,d]=QN[it.k],did=q.done.includes(i),pay=qPay(it.k);const U=A.ui||{},ch=(n,t)=>U.chip?U.chip(n,t):' · '+t;return `<div class="card gc ${did?'did':''}">${U.gi?U.gi(QI[it.k]||'star'):''}<div class="tx"><b>${t}</b><small>${d}</small><span class="rch" style="color:#ffd37a">${ch('coins',pay.coin+' coin')}${ch('pearl',pay.pearl+' pearl'+(pay.pearl>1?'s':''))}${pay.dust?ch('dust',pay.dust+' dust'):''}</span></div><button class="btn ${did?'':'p'}" data-q="${i}" ${did?'disabled':''}>${did?'Done':'Go'}</button></div>`};
+  const card=(it,i)=>{const [t,d]=QN[it.k],did=q.done.includes(i),pay=qPay(it.k);const U=A.ui||{},ch=(n,t)=>U.chip?U.chip(n,t):' · '+t;return `<div class="card gc ${did?'did':''}">${U.gi?U.gi(QI[it.k]||'star'):''}<div class="tx"><b>${t}</b><small>${d}</small><span class="rch" style="color:#ffd37a">${ch('coins',pay.coin+' coin')}${pay.pearl?ch('pearl',pay.pearl+' pearl'+(pay.pearl>1?'s':'')):''}${it.k==='gather'?ch('sparkle','materials, seeds'):''}${pay.dust?ch('dust',pay.dust+' dust'):''}</span></div><button class="btn ${did?'':'p'}" data-q="${i}" ${did?'disabled':''}>${did?'Done':'Go'}</button></div>`};
   e.sheet('Quiet work',`<p style="margin:0 0 8px;color:var(--dim)">Calm jobs with no fighting. New ones each day.${left?'':' All done for today.'}</p>`+q.list.map(card).join(''),b=>{
     b.querySelectorAll('[data-q]').forEach(x=>x.addEventListener('click',()=>{const i=+x.dataset.q,it=q.list[i];if(q.done.includes(i))return;e.au.sfx('ui');e.closeSheet();
       const lv=lvlFor(Math.min(e.P.ch||0,e.CHAP.length-1));open(it.k,{lvl:it.k==='fish'?lv:Math.max(.1,lv*.85),seed:it.seed,title:QN[it.k][0],sub:QN[it.k][1],tag:'Quiet work',
-        pay:()=>{if(q.done.includes(i))return[];q.done.push(i);P_().qn=(P_().qn||0)+1;return give(qPay(it.k))},done:()=>{if(e.mode==='hub')e.refreshHub()}})}))})}
+        pay:s=>{if(q.done.includes(i))return[];q.done.push(i);P_().qn=(P_().qn||0)+1;const out=give(qPay(it.k)),H2=A.home;
+          if(H2&&it.k==='gather'&&s&&s.st)out.push(...H2.gatherPay(s.st.spot,s.st.hits,s.st.perf));
+          if(H2&&it.k==='fish'&&s&&s.st&&s.st.sp){const c=s.st.sp,r=H2.recordFish(c);if(r){out.push(['fish',c.glim?'#8fe9ff':'#d9a86a',(c.glim?'Glimmer ':'')+c.n+' '+c.kg+' kg'+(r.isNew?' · new in your Fish book':r.best?' · your best yet':'')]);out.push(['star','#c9a7ff','+'+r.n+' '+A.mats.name(r.mat)])}}
+          A.eng.save();return out},done:()=>{if(e.mode==='hub')e.refreshHub()}})}))})}
 const prevHub=HK.hub;HK.hub=function(){if(prevHub)try{prevHub()}catch(err){console.warn(err)}try{const e=A.eng,P=e.P;if(!P)return;let b=document.getElementById('mQuiet');const menu=document.querySelector('#hub .menu');
   if(!b&&menu){b=document.createElement('button');b.className='btn';b.id='mQuiet';b.addEventListener('click',()=>{e.au.sfx('ui');openQuiet()});const j=document.getElementById('mJobs');if(j)j.after(b);else menu.appendChild(b)}
   if(b){const q=quiet(),left=q.list.length-q.done.length;b.innerHTML='Quiet work'+(left?' <span class="dot">'+left+'</span>':'')}}catch(err){console.warn('pq hub',err)}};

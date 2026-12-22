@@ -293,13 +293,17 @@ function giftText(g){return g.map(([k,n])=>({coin:n+' coin',xp:'+'+n+' XP',pot:'
 function collect(){const P=E.P,w=WD();if(!giftReady(w))return;const gl=giftList();w.town.day=DAY();
   for(const [k,n] of gl){if(k==='coin')P.gold+=n;else if(k==='xp')E.gainXP(n);else if(k==='pot')P.pot=Math.min(E.POT_MAX,P.pot+1);else if(k==='nas')P.nas=Math.min(E.NAS_MAX,(P.nas||0)+1);else if(k==='bond'){const c=crewNow();if(c)w.bond[c]=(w.bond[c]||0)+1}else{P.box=P.box||{};P.box[k]=(P.box[k]||0)+1}}
   E.au.sfx('coin');E.toast('Collected: '+giftText(gl),3600);checkFeats();E.save();E.refreshHub()}
-function openTown(){const w=WD(),built=townBuilt(),ready=giftReady(w);
-  E.sheet('Lantern Row',`<p class="wd-dim">Your street. It grows as the story goes on. ${built.length}/${TOWN.length} spots open.</p>`+
+/* the street (spots and daily gifts). home.js (job 8) puts it on the first tab of its Lantern Row sheet with the planters,
+   Requests, the boat trader and building projects beside it; without home.js it is the whole sheet. */
+function streetHtml(){const w=WD(),built=townBuilt(),ready=giftReady(w);
+  return `<p class="wd-dim">Your street. It grows as the story goes on. ${built.length}/${TOWN.length} spots open.</p>`+
     (ready?`<button class="btn p wide" id="wdCol" style="width:100%;margin-bottom:10px">Collect today's gifts<small>${esc(giftText(giftList()))}</small></button>`:`<p class="note">Gifts collected. Come back tomorrow.</p>`)+
     TOWN.map((s,ix)=>{const c=E.LGC(E.P.ch),on=c>=s.ch,nx=!on&&(ix===0||c>=TOWN[ix-1].ch),from=ix?TOWN[ix-1].ch:0,pc=on?100:nx?Math.max(4,Math.min(96,Math.round((c-from)/Math.max(1,s.ch-from)*100))):0;
       /* building projects as cards with a progress bar (job 3): built spots are full, the next one fills as the story goes on */
-      return `<div class="card gc tw ${on?'':nx?'build':'lock'}">${ASC.ui&&ASC.ui.gi?ASC.ui.gi(on?'house':nx?'work':'lock',on?'':nx?'cur':''):''}<div class="tx"><b>${on?esc(s.n):nx?'Being built':'???'}</b><small>${on?esc(s.d):'Opens after chapter '+E.lgLbl(s.ch)+'.'}</small>${on||nx?`<span class="gbar"><i style="width:${pc}%"></i></span>`:''}</div>${on?'<span class="tagp">Open</span>':nx?`<span class="tagp tw">${pc}%</span>`:''}</div>`}).join(''),
-    el=>{const b=el.querySelector('#wdCol');if(b)b.addEventListener('click',()=>{collect();openTown()})})}
+      return `<div class="card gc tw ${on?'':nx?'build':'lock'}">${ASC.ui&&ASC.ui.gi?ASC.ui.gi(on?'house':nx?'work':'lock',on?'':nx?'cur':''):''}<div class="tx"><b>${on?esc(s.n):nx?'Being built':'???'}</b><small>${on?esc(s.d):'Opens after chapter '+E.lgLbl(s.ch)+'.'}</small>${on||nx?`<span class="gbar"><i style="width:${pc}%"></i></span>`:''}</div>${on?'<span class="tagp">Open</span>':nx?`<span class="tagp tw">${pc}%</span>`:''}</div>`}).join('')}
+function streetBind(el,re){const b=el.querySelector('#wdCol');if(b)b.addEventListener('click',()=>{collect();re()})}
+function openTown(){if(ASC.home&&ASC.home.open){ASC.home.open('street');return}
+  E.sheet('Lantern Row',streetHtml(),el=>streetBind(el,openTown))}
 function townPerk(){let xp=0,gold=0;if(townHas('lamps'))xp+=.05;if(townHas('stall'))gold+=.05;if(townHas('hall')){xp+=.05;gold+=.05}return {xp,gold}}
 
 /* hub street: lanterns strung across the top. More spots open = more lanterns, then bunting. */
@@ -444,5 +448,5 @@ HK.hub=()=>{const P=E.P,w=WD();if(!P||!w)return;hubButtons();
 HK.toHub=()=>{if(!E.P||!E.P.wd&&!WD())return;checkFeats();setTimeout(flushFeats,900);const w=WD();if(w&&w.ev.pend)setTimeout(evShow,3200)};
 
 /* expose for testing */
-ASC.world={crewOpen,bondLv,castName,openCrew,openTown,openJournal,openRematch,evShow,starDef,starTotal,CREW,FEATS,TOWN,EV,checkFeats};
+ASC.world={street:{html:streetHtml,bind:streetBind},crewOpen,bondLv,castName,openCrew,openTown,openJournal,openRematch,evShow,starDef,starTotal,CREW,FEATS,TOWN,EV,checkFeats};
 })();

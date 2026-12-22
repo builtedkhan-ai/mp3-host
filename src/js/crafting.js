@@ -293,7 +293,7 @@ function recGrid(list,grp){const w=W();let h='';const groups=[];list.forEach(r=>
       return `<button class="wsrc${S.sel[S.tab]===r.id?' on':''}${k?'':' lk'}${dn?' dn':''}" data-wr="${r.id}"><span class="itl" style="--c:${dn?'#7ad66e':can?'#f3dca2':k?'#8d7a55':'#3a3f4a'}">${ico(rIc(r))}${dn?'<em>✓</em>':bagN?`<em>${bagN}</em>`:''}${can?'<i class="iup">●</i>':''}</span><small>${k?es(rN(r)):'Level '+rLv(r)}</small></button>`}).join('')+'</div>'+(rs.some(r=>r.id===S.sel[S.tab])?recCard(RX[S.sel[S.tab]]):'')}
   return h}
 function recCard(r,book){const w=W(),k=known(r),dn=r.done&&r.done(w),why=r.why?r.why(w):'',need=rNeed(r),coin=fee(rSh(r)),ok=k&&!dn&&!why&&hasAll(need)&&canPay(coin);
-  const lock=!stOpen(r.st)?STN[r.st].n+' isn\'t open yet.':w.lv[r.st]<rLv(r)?'Needs '+STN[r.st].n+' level '+rLv(r)+'.':r.bp&&!w.rec[r.id]?'Needs its blueprint, found on a trip.':'';
+  const lock=!stOpen(r.st)?STN[r.st].n+' isn\'t open yet.':w.lv[r.st]<rLv(r)?'Needs '+STN[r.st].n+' level '+rLv(r)+'.':r.bp&&!w.rec[r.id]?'Needs its blueprint, from a trip or the boat trader.':'';
   return `<div class="wscard"><div class="wsch"><span class="itl" style="--c:${dn?'#7ad66e':'#f3dca2'}">${ico(rIc(r))}</span><div><b>${es(rN(r))}</b><small>${STN[r.st].n} · level ${rLv(r)}${r.bag&&w.bag[r.id]?' · you have '+w.bag[r.id]:''}</small></div></div>
   <p>${es(rD(r))}</p>${lock?`<p class="wswhy">${es(lock)}</p>`:''}${book?'':needRows(need)+(dn?'<p class="wsok">Made. You have it.</p>':why?`<p class="wswhy">${es(why)}</p>`:feeLine(coin)+`<button class="btn wide wsgo" data-wm="${r.id}" ${ok?'':'disabled'}>${ico('hammer-nails','#2a2118','wsbi')}Make it</button>`)}</div>`}
 function makeRec(id){const r=RX[id],w=W();if(!r||!known(r)||(r.done&&r.done(w))||(r.why&&r.why(w)))return;const need=rNeed(r),coin=fee(rSh(r));
@@ -475,7 +475,7 @@ function open(tab,o){const w=W();if(!w)return;o=o||{};if(tab&&STN[tab])S.tab=tab
 /* ---------- Recipe book (Workshop button and a Journal page) ---------- */
 let bSel=null;
 function bookHtml(){const w=W();if(!w)return '';const all=REC.filter(r=>!(r.hide&&r.hide()));const kn=all.filter(known).length;
-  let h=`<p class="wd-dim wsdim">${kn}/${all.length} recipes known, plus ${Object.keys(CB).length} gear bases at the Forge. Station levels teach more; blueprints come from trips.</p>`;
+  let h=`<p class="wd-dim wsdim">${kn}/${all.length} recipes known, plus ${Object.keys(CB).length} gear bases at the Forge. Station levels teach more; blueprints come from trips and the boat trader.</p>`;
   for(const st of ['bench','forge','kitchen','jewel']){const rs=all.filter(r=>r.st===st);
     h+=`<div class="mtsub"><i style="--mi:${icon(STN[st].ic)}"></i>${STN[st].n}<span>${rs.filter(known).length}/${rs.length}</span></div><div class="wsrg">`+rs.map(r=>{const k=known(r);
       return `<button class="wsrc${bSel===r.id?' on':''}${k?'':' lk'}" data-wbs="${r.id}"><span class="itl" style="--c:${k?'#f3dca2':'#3a3f4a'}">${ico(rIc(r))}${k?'':'<em>?</em>'}</span><small>${k?es(rN(r)):'???'}</small></button>`}).join('')+'</div>'+(rs.some(r=>r.id===bSel)?recCard(RX[bSel],1):'');
@@ -495,7 +495,7 @@ const prevHub=HK.hub;HK.hub=function(){if(prevHub)try{prevHub()}catch(err){conso
 /* ---------- credits (engine/08 reads ASC.credits) ---------- */
 (ASC.credits=ASC.credits||[]).push({t:'Workshop and Recipe book',d:'The station, tool, food and recipe icons are from game-icons.net by Lorc, Delapouite and others (CC BY 3.0), taken from the Iconify copy of the set (@iconify-json/game-icons). Gear tiles use the item icons credited above. Nothing is drawn.',s:'game-icons.net · npmjs.com/package/@iconify-json/game-icons'});
 
-ASC.craft={open,forge:u=>open('forge',{gear:u||null}),learn:id=>{const w=W();if(w&&RX[id]){w.rec[id]=1;return true}return false},
+ASC.craft={icon,open,forge:u=>open('forge',{gear:u||null}),learn:id=>{const w=W();if(w&&RX[id]){w.rec[id]=1;return true}return false},
   REC,RX,CB,STN,INL,fee,CP,gl,known,stOpen,inlVal,bindSlots,craftPlan,makeBase,ckey,bag:id=>{const w=W();return w?w.bag[id]|0:0},
   use:id=>{const w=W();if(!w||!(w.bag[id]>0))return false;w.bag[id]--;if(!w.bag[id])delete w.bag[id];return true},meal:()=>{const w=W();return w&&w.meal?Object.assign({dr:RX[w.meal.id]&&RX[w.meal.id].dr},w.meal):null},
   smCollect,_S:S,_wrap:wrapLoot};

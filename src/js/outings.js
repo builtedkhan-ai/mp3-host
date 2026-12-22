@@ -235,7 +235,7 @@ function startTrip(pid,o){o=o||{};if(!init())return;const e=E(),L=layout(pid),S=
   // packs
   const bands={edge:3,deep:4,heart:3},spots=[];
   for(const b in bands){const y0=b==='edge'?L.h*.62:b==='deep'?L.h*.3:L.h*.06,y1=b==='edge'?L.h-260:b==='deep'?L.h*.62:L.h*.3;
-    for(let k=0,tries=0;k<bands[b]&&tries<200;tries++){const x=120+r()*(L.w-240),y=y0+r()*(y1-y0);if(hyp(x-L.ent.x,y-L.ent.y)<450||L.lamps.some(l=>hyp(x-l.x,y-l.y)<300)||spots.some(s=>hyp(x-s[0],y-s[1])<380)||hyp(x-L.den.x,y-L.den.y)<420)continue;
+    for(let k=0,tries=0;k<bands[b]&&tries<200;tries++){const x=120+r()*(L.w-240),y=y0+r()*(y1-y0);if(hyp(x-L.ent.x,y-L.ent.y)<450||(L.mine&&hyp(x-L.mine.x,y-L.mine.y)<520)||L.lamps.some(l=>hyp(x-l.x,y-l.y)<300)||spots.some(s=>hyp(x-s[0],y-s[1])<380)||hyp(x-L.den.x,y-L.den.y)<420)continue;
       if(L.water.some(w=>hyp(x-w.x,y-w.y)<w.r+20))continue;const f=D0.foes[b][(r()*D0.foes[b].length)|0];const n=f[1]+((r()*(f[2]-f[1]+1))|0);spots.push([x,y]);
       T.packs.push({x,y,b,type:f[0],n,left:n,on:0,ens:[],tier:packTier(b)});k++}}
   T.mapBits=decodeMap(S.map[pid],L);

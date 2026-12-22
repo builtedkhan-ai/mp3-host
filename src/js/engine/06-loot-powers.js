@@ -31,27 +31,76 @@ function guDraw(){xuDraw();const S=B&&B.gu,p=B&&B.p;if(!S||!p)return;
   if(B.fmT>0){g.save();g.globalAlpha=.5+.3*Math.sin(T*10);g.fillStyle='#ffd86a';g.font='700 16px "Barlow Condensed",sans-serif';g.textAlign='center';g.fillText('x2.5',p.x,p.y-82);g.restore()}}
 /* ---- Unmeasured: the rarity above Mythical (text in loot.js UM). One power per item. State in B.um. ---- */
 function umOn(){return (B&&B.witness&&!B.seen)?{}:(GB().um||{})}
-function umS(){if(!B)return null;return B.um||(B.um={n:0,stk:0,tide:7,bl:6,blR:0,pil:[],cap:0})}
+function umS(){if(!B)return null;return B.um||(B.um={n:0,stk:0,tide:7,bl:6,blR:0,pil:[],cap:0,tn:0,roots:[],th:[],trail:[],tt:0,wet:0,mist:0,mcd:0,ecd:0,pend:0})}
+/* a Masterwork item's power value is 1.2 (loot.bonus), else 1: every power below scales by it */
 const umHue=(o)=>`hsl(${Math.round((T*140+(o||0))%360)},100%,78%)`;
 function umSay(x,y,t){addNum(x,y,t,umHue(),1)}
 function umHitMul(e){const U=umS();if(!U)return 1;const u=umOn(),real=!B._gu&&!B._dot&&!B._arc;let m=1;
-  if(u.beyond&&U.stk)m*=1+.02*U.stk;
-  if(u.blank&&U.blR&&real){U.blR=0;U.bl=6;m*=6;B.lcr=1;umSay(e.x,e.y-e.r*2-30,'UNWRITTEN ×6');fxT(e.x,e.y-e.r,'star_09','#ffffff',160,40,.35,1,0);ring(e.x,e.y-e.r,'#9ef3ff',110);B.flashS=Math.max(B.flashS||0,.12);B.flashC='#9ef3ff';B.hitstop=Math.max(B.hitstop,.08);au.sfx('crit')}
+  if(u.beyond&&U.stk)m*=1+.02*u.beyond*U.stk;
+  if(u.root&&e._rt)m*=1+.35*u.root;
+  if(u.culvert&&e._wet)m*=1+.25*u.culvert;
+  if(u.rime&&e.rimeC&&real){e.rimeC=0;m*=4*u.rime;B.lcr=1;umSay(e.x,e.y-e.r*2-30,'Shatter ×'+(+(4*u.rime).toFixed(1)));puff(e.x,e.y-e.r,'#dff6ff',14);fxT(e.x,e.y-e.r,'star_09','#cfefff',130,40,.3,1,0);au.sfx('crit')}
+  if(u.blank&&U.blR&&real){U.blR=0;U.bl=6;m*=6*u.blank;B.lcr=1;umSay(e.x,e.y-e.r*2-30,'UNWRITTEN ×'+(+(6*u.blank).toFixed(1)));fxT(e.x,e.y-e.r,'star_09','#ffffff',160,40,.35,1,0);ring(e.x,e.y-e.r,'#9ef3ff',110);B.flashS=Math.max(B.flashS||0,.12);B.flashC='#9ef3ff';B.hitstop=Math.max(B.hitstop,.08);au.sfx('crit')}
   return m}
 function umOnHit(e,dmg){const U=umS();if(!U)return;const u=umOn(),p=B.p;U.n++;
-  if(u.sky&&U.n%6===0){U.pil.push({x:e.x,y:e.y,t:0,l:.7});xuBurst(e.x,e.y,150,atk()*2.6,'#9ef3ff',.4,80);B.shake=Math.max(B.shake,.3);B.hitstop=Math.max(B.hitstop,.05);umSay(e.x,e.y-e.r*2-30,'Open Sky');au.sfx('halo')}
-  if(u.hands&&e.hp>0&&Math.random()<.25){xuHit(e,dmg*.7,null,30);fxT(e.x,e.y-e.r,'scratch_01','#cfffff',70,90,.25,1);}}
+  if(u.thorn&&++U.tn%5===0){const a0=angTo(p,e);for(let i=0;i<3&&U.th.length<12;i++)U.th.push({x:p.x,y:p.y-34,a:a0+(i-1)*.9,tg:e,t:0,m:u.thorn});au.sfx('orb')}
+  if(u.rime&&e.hp>0&&!(e.rimeT>B.t)){e.rs=(e.rs||0)+1;if(e.rs>=10){e.rs=0;const d=(e.boss?.75:1.5)*u.rime;e.stun=Math.max(e.stun||0,d);e.rimeT=B.t+d;e.rimeC=1;puff(e.x,e.y-e.r,'#dff8ff',12);ring(e.x,e.y-e.r,'#aee4ff',e.r*2.4);umSay(e.x,e.y-e.r*2-30,'Frozen');au.sfx('halo')}}
+  if(u.sky&&U.n%6===0){U.pil.push({x:e.x,y:e.y,t:0,l:.7});xuBurst(e.x,e.y,150,atk()*2.6*u.sky,'#9ef3ff',.4,80);B.shake=Math.max(B.shake,.3);B.hitstop=Math.max(B.hitstop,.05);umSay(e.x,e.y-e.r*2-30,'Open Sky');au.sfx('halo')}
+  if(u.hands&&e.hp>0&&Math.random()<.25*u.hands){xuHit(e,dmg*.7,null,30);fxT(e.x,e.y-e.r,'scratch_01','#cfffff',70,90,.25,1);}}
 function umOnKill(e){const U=umS();if(!U)return;const u=umOn(),p=B.p;
   if(u.beyond&&U.stk<25){U.stk++;if(U.stk%5===0)umSay(p.x,p.y-100,'Beyond '+U.stk+'/25');}
-  if(u.beyond&&p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*.01);
-  if(u.clear&&B.kc&&B.kc.cd>0)B.kc.cd=Math.max(0,B.kc.cd-.6)}
+  if(u.beyond&&p.hp>0)p.hp=Math.min(p.max,p.hp+p.max*.01*u.beyond);
+  if(u.clear&&B.kc&&B.kc.cd>0)B.kc.cd=Math.max(0,B.kc.cd-.6*u.clear);
+  if(u.echo&&!(U.ecd>0)&&B.skId)U.pend=1}
+/* Ren's mote landed (spells.js api.mote and the Tether beam) */
+function umMote(e){const U=umS();if(!U||!e)return;const u=umOn();if(!u.root)return;
+  for(const z of U.roots)if(Math.hypot(e.x-z.x,(e.y-z.y)*1.6)<60){z.t=Math.min(z.t,.4);return}
+  U.roots.push({x:e.x,y:e.y,t:0,l:3,r:78,m:u.root});if(U.roots.length>5)U.roots.shift();puff(e.x,e.y,'#8aa84a',5)}
+/* movement: 20% faster on your own canal water (engine/13 reads it) */
+function umSpd(){const U=B&&B.um;return U&&U.wet?1+.2*U.wet:1}
+/* the craft-only powers that live over time: roots, the water trail, mist, thorns, echoes and Night Shift dodges */
+function umTickCraft(dt){const U=umS(),u=umOn(),p=B.p;
+  for(let i=U.roots.length-1;i>=0;i--){const z=U.roots[i];z.t+=dt;if(z.t>z.l)U.roots.splice(i,1)}
+  if(u.culvert){U.tt-=dt;if(B.mvIn>.3&&U.tt<=0){U.tt=.1;U.trail.push({x:p.x,y:p.y+4,t:0});if(U.trail.length>40)U.trail.shift()}}
+  for(let i=U.trail.length-1;i>=0;i--){U.trail[i].t+=dt;if(U.trail[i].t>3.2)U.trail.splice(i,1)}
+  U.wet=u.culvert&&U.trail.some(q=>q.t>.45&&Math.hypot(p.x-q.x,(p.y-q.y)*1.4)<40)?u.culvert:0;
+  if(u.root||u.culvert)for(const e of B.live){e._rt=0;e._wet=0;if(e.hp<=0)continue;
+    for(const z of U.roots)if(Math.hypot(e.x-z.x,(e.y-z.y)*1.6)<z.r+e.r*.5){e._rt=1;e.rt=.12;break}
+    for(const q of U.trail)if(Math.hypot(e.x-q.x,(e.y-q.y)*1.4)<30+e.r){e._wet=1;break}}
+  if(U.mcd>0)U.mcd-=dt;if(U.mist>0)U.mist-=dt;
+  if(u.mist&&p.hp>0&&p.hp<p.max*.4&&!(U.mcd>0)){U.mcd=20;U.mist=2;p.inv=Math.max(p.inv||0,2);xuBurst(p.x,p.y,180,atk()*3*u.mist,'#d8e6f0',0,220);umSay(p.x,p.y-100,'Mist');puff(p.x,p.y-30,'#cfdde8',24);au.sfx('blink')}
+  for(let i=U.th.length-1;i>=0;i--){const q=U.th[i];q.t+=dt;if(!q.tg||q.tg.hp<=0)q.tg=nearest(q,420);
+    if(q.tg){const want=Math.atan2(q.tg.y-q.tg.r*.6-q.y,q.tg.x-q.x);let df=want-q.a;while(df>Math.PI)df-=6.283;while(df<-Math.PI)df+=6.283;q.a+=clamp(df,-(9+q.t*30)*dt,(9+q.t*30)*dt)}
+    q.x+=Math.cos(q.a)*560*dt;q.y+=Math.sin(q.a)*560*dt;
+    if(q.tg&&Math.hypot(q.tg.x-q.x,q.tg.y-q.tg.r*.6-q.y)<q.tg.r+22){xuHit(q.tg,atk()*.9*q.m,q.a,30);puff(q.x,q.y,'#a8c060',5);U.th.splice(i,1)}else if(q.t>1.6)U.th.splice(i,1)}
+  if(u.night){
+    for(const e of B.live){if(e.st==='wind'){if(!e._nw){e._nw=1;e.t+=.4*u.night}}else e._nw=0}
+    for(const t of B.tele){if(!t.dmg||t._dg)continue;const inT=t.k==='circle'?Math.hypot(p.x-t.x,p.y-t.y)<t.r+8:segDist(p.x,p.y-10,t.x,t.y,t.x+Math.cos(t.a)*t.len,t.y+Math.sin(t.a)*t.len)<t.w/2+8;
+      if(!t.fired){if(inT)t._in=1}else{t._dg=1;if(t._in&&!inT&&B.kc&&B.kc.cd>0){B.kc.cd=Math.max(0,B.kc.cd-u.night);addNum(p.x,p.y-90,'Dodged','#bfa8ff',1)}}}}
+  if(U.ecd>0)U.ecd-=dt;
+  if(U.pend){U.pend=0;if(u.echo&&!(U.ecd>0)&&B.S&&B.S.echoId&&B.skId){let ok=false;try{ok=B.S.echoId(B.skId,.6*u.echo)}catch(err){console.warn(err)}
+    if(ok){U.ecd=3;umSay(p.x,p.y-100,'Echo');ring(p.x,p.y-30,'#9ef3ff',90);ring(p.x,p.y-30,'#ffd6fb',130)}}}}
+/* ground layer, under everyone: roots and canal water (engine/14 calls it before the entities) */
+const UMI={bramble:new Image(),thorn:new Image()};UMI.bramble.src="@asset:img/kiln/bramble.webp";UMI.thorn.src="@asset:img/kiln/thorn.webp";
+function umUnder(){const U=B&&B.um;if(!U)return;
+  for(const q of U.trail){const a=Math.min(1,q.t*6)*Math.min(1,(3.2-q.t)*1.4);wT('scorch_03','#1f7d86',q.x,q.y,74,40,(q.x*.07)%6.28,.55*a,null);wT('circle_05','#6fd8d0',q.x,q.y,60,32,0,.22*a)}
+  for(const q of U.trail)if((q.t*1.3+q.x*.01)%1<.3){const k=((q.t*1.3+q.x*.01)%1)/.3;wR(q.x,q.y,8+k*26,4+k*13,'#bff6ee',.4*(1-k))}
+  for(const z of U.roots){const a=Math.min(1,z.t*5)*Math.min(1,(z.l-z.t)*2.5),grow=.6+.4*Math.min(1,z.t*5);
+    wT('light_01','#7aa040',z.x,z.y,z.r*2.4,z.r*1.3,0,.28*a);
+    if(UMI.bramble.complete&&UMI.bramble.naturalWidth){const w=z.r*2.15*grow,h=w*.4;g.save();g.globalAlpha=.95*a;g.drawImage(UMI.bramble,z.x-w/2,z.y-h*.6,w,h);g.restore()}}}
+function umDrawCraft(){const U=B.um,p=B.p,u=umOn();
+  for(const q of U.th){if(!(UMI.thorn.complete&&UMI.thorn.naturalWidth))break;g.save();g.translate(q.x,q.y);g.rotate(q.a+.66);g.drawImage(UMI.thorn,-16,-6,32,12);g.restore();
+    wB('trace_06','#9fc04a',q.x-Math.cos(q.a)*30,q.y-Math.sin(q.a)*30,q.x,q.y,7,.5)}
+  if(u.rime)for(const e of B.live)if(e.hp>0){if(e.rimeT>B.t){const a=Math.min(1,(e.rimeT-B.t)*3);wS('wFlIce',((e.ph||0)*7|0)%3,e.x,e.y-e.r*.55,e.r*2.6,{al:.8*a,blend:null})}else if(e.rs>0)wArc(e.x,e.y,e.r*1.25,e.r*.5,-1.57,-1.57+6.283*e.rs/10,'#aee4ff',.75)}
+  if(U.mist>0){const a=Math.min(1,U.mist*2,(2-U.mist)*5+.3);for(let i=0;i<5;i++){const an=T*1.6+i*1.256;wT(i%2?'smoke_07':'smoke_04','#dfeaf4',p.x+Math.cos(an)*24,p.y-32+Math.sin(an*1.3)*18,96,96,an,.55*a,null)}wT('light_01','#cfe4ff',p.x,p.y-30,150,160,0,.3*a)}}
 function umTick(dt){const U=umS();if(!U)return;const u=umOn(),p=B.p;
+  umTickCraft(dt);
   for(let i=U.pil.length-1;i>=0;i--){U.pil[i].t+=dt;if(U.pil[i].t>U.pil[i].l)U.pil.splice(i,1)}
   if(U.cap>0)U.cap-=dt;
   if(u.blank&&!U.blR&&(U.bl-=dt)<=0){U.blR=1;ring(p.x,p.y-30,'#9ef3ff',60)}
-  if(u.tide&&p.hp>0&&(U.tide-=dt)<=0){U.tide=7;xuBurst(p.x,p.y,230,atk()*2.2,'#9ef3ff',.3,320);U.pil.push({x:p.x,y:p.y,t:0,l:.8,w:1});B.shake=Math.max(B.shake,.3);umSay(p.x,p.y-100,'Free Tide');au.sfx('slam')}}
-function umCap(dmg){const u=umOn(),p=B.p;if(!u.tithe)return dmg;const c=Math.max(1,Math.round(p.max*.18));if(dmg<=c)return dmg;const U=umS();if(U&&!(U.cap>0)){U.cap=.6;umSay(p.x,p.y-100,'Tithe refused');ring(p.x,p.y-30,'#9ef3ff',80)}return c}
-function umDraw(){const U=B&&B.um,p=B&&B.p;if(!U||!p)return;const u=umOn(),H=ASC.wfx.hue;g.save();
+  if(u.tide&&p.hp>0&&(U.tide-=dt)<=0){U.tide=7;xuBurst(p.x,p.y,230,atk()*2.2*u.tide,'#9ef3ff',.3,320);U.pil.push({x:p.x,y:p.y,t:0,l:.8,w:1});B.shake=Math.max(B.shake,.3);umSay(p.x,p.y-100,'Free Tide');au.sfx('slam')}}
+function umCap(dmg){const u=umOn(),p=B.p;if(!u.tithe)return dmg;const c=Math.max(1,Math.round(p.max*.18/u.tithe));if(dmg<=c)return dmg;const U=umS();if(U&&!(U.cap>0)){U.cap=.6;umSay(p.x,p.y-100,'Tithe refused');ring(p.x,p.y-30,'#9ef3ff',80)}return c}
+function umDraw(){const U=B&&B.um,p=B&&B.p;if(!U||!p)return;const u=umOn(),H=ASC.wfx.hue;umDrawCraft();g.save();
   // pillars of light in every colour: Kenney light and streak textures, Cethiel's shock ring for the wave
   for(const q of U.pil){const k=q.t/q.l,a=1-k;
     if(q.w){wS('shock',2+k*8,q.x,q.y,(40+230*k)*2.3,{sy:.55,al:a*.9,tint:H(T,0)});wS('shock',2+k*8,q.x,q.y,(20+200*k)*2.3,{sy:.55,al:a*.6,tint:H(T,120)});continue}

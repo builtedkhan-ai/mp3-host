@@ -170,7 +170,7 @@ function drawBattle(){
     g.restore()}
   const noMo=B.out&&(B.out.noMotes||B.p.mine); // mine.js: nothing to fight, or both hands on the pick
   if(!noMo)try{B.S.drawUnder(g)}catch(e){if(warned++<5)console.warn(e)}
-  tryDraw(rlDrawUnder);tryDraw(asxDrawUnder);
+  tryDraw(rlDrawUnder);tryDraw(asxDrawUnder);tryDraw(umUnder);
   // blood on the ground, then the dead, under everyone still standing
   tryDraw(drawSplats);tryDraw(()=>drawDead(inView));
   // entities sorted by y

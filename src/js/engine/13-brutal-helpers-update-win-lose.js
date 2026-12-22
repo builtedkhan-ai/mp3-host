@@ -97,7 +97,7 @@ function updateBattle(rdt){
   if(keys.ArrowLeft||keys.a)mx-=1;if(keys.ArrowRight||keys.d)mx+=1;if(keys.ArrowUp||keys.w)my-=1;if(keys.ArrowDown||keys.s)my+=1;
   const mm=Math.hypot(mx,my);if(mm>1){mx/=mm;my/=mm}B.mvIn=Math.min(1,mm);B.mvX=mx;B.mvY=my;
   let busy=false;try{busy=B.S.busy()}catch(e){}
-  const spd=235*(1+(GB().mvs||0)/100)*(p.slowT>0?.55:1)*(busy?.35:1);
+  const spd=235*(1+(GB().mvs||0)/100)*(p.slowT>0?.55:1)*(busy?.35:1)*umSpd();
   p.vx+=(mx*spd-p.vx)*Math.min(1,dt*12);p.vy+=(my*spd-p.vy)*Math.min(1,dt*12);
   if(mm>.1){p.lastMove=Math.atan2(my,mx);p.walk+=dt*12;if(Math.abs(mx)>.15)p.dir=mx>0?1:-1}else p.walk=0;
   p.x=clamp(p.x+p.vx*dt,30,AW-30);p.y=clamp(p.y+p.vy*dt,40,AH-20);
@@ -119,7 +119,7 @@ function updateBattle(rdt){
     if(e.stun>0){e.stun-=dt;e.vx*=.85;e.vy*=.85}
     else if(e.boss)bossAI(e,dt);else enemyAI(e,dt);
     if(B.out)hk('outFoe',e,dt); // mine.js: foes walk round walls
-    let sf=1;if(e.slw>0){e.slw-=dt;sf=e.boss?.75:.45}if(e.rlT>0){e.rlT-=dt;sf*=1.35}
+    let sf=1;if(e.slw>0){e.slw-=dt;sf=e.boss?.75:.45}if(e.rt>0){e.rt-=dt;sf*=.7}if(e.rlT>0){e.rlT-=dt;sf*=1.35}
     e.x=clamp(e.x+e.vx*dt*sf,30,AW-30);e.y=clamp(e.y+e.vy*dt*sf,40,AH-20);
   }
   // separation

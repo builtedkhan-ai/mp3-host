@@ -430,6 +430,7 @@
       var ang = Math.atan2(o.vy, o.vx), cr = roll(o.dmg * (o.src === 4 ? (e.boss ? 0.5 : e.elite ? 0.6 : 1) : 1)), // Unmeasured Sky bolts do half to bosses: it should not delete one by itself
           kb = o.fx >= 2 ? 22 : o.fx === 0 ? 4 : 12;
       hitE(e, cr[0], cr[1], Math.cos(ang) * kb, Math.sin(ang) * kb);
+      if (o.src === 1 && api.mote) try { api.mote(e); } catch (er) { } // Rootbound Lamp
       var hx = o.x, hy = o.y, lf = fxSeen.get(e);
       if (lf !== undefined && clock - lf < 0.09) { glow(hx, hy, 20, 0.1, 1, 0.5, 10); sparks(hx, hy, 2, ang, 1.2, 150, 380, 0.25, 1.4, 400); }
       else { fxSeen.set(e, clock); impactFx(hx, hy, ang, o.src === 4 ? 3 : o.fx, true); }
@@ -894,6 +895,25 @@
     /* ================================================================ inst */
     var inst = {};
     inst.echo = echoRing;
+    // Echo Charm: a smaller copy of the last skill at mul x damage. No cooldown is used, nothing locks Ren in place,
+    // and his facing stays where the player left it. Returns false if that skill is still running.
+    inst.echoId = function (id, mul) {
+      if (dead || !BYID[id] || (id === 'halo' && halo) || (id === 'starfall' && star) || (id === 'thousand' && star)) return false;
+      if ((id === 'needle' && needle) || (id === 'skip' && tow)) return false;
+      V = api.view() || V; var p = P(), face = p.face, dir = p.dir, ct = p.castT, atk0 = api.atk;
+      var base = atk0(); api.atk = function () { return base * mul; };
+      try {
+        if (id === 'skip') { // the knot bursts at once on the nearest foe, with fewer darts
+          var tg = nearest(p.x, p.y, 520, null); if (!tg) return false;
+          tow = { x: tg.x, y: tg.y, t: 0, burst: base * mul * 2.3 * lvMul('skip'), darts: 4 }; towBurst();
+        }
+        else if (id === 'volley') doVolley();
+        else if (id === 'needle') { if (!nearest(p.x, p.y, 900, null)) return false; needle = { t: 0, dur: 0.45, a: needleAim(), fired: false }; fireNeedle(needle); }
+        else if (id === 'halo') { doHalo(); halo.dur = 3; }
+        else { doStarfall(); star.total = 8; star.dur = 1.3; } // Starfall, and Unmeasured Sky's echo is a short starfall
+      } finally { api.atk = atk0; p.face = face; p.dir = dir; p.castT = ct; }
+      return true;
+    };
     inst.update = function (dt, casting) {
       if (dead) return;
       if (!(dt > 0)) return;

@@ -92,7 +92,7 @@ function rlTick(dt){const R=B&&B.rl;if(!R)return;const on=rlOn(),p=B.p;
   if(pulse&&R.wake.length)for(const e of B.live.slice()){if(e.hp<=0)continue;for(const w of R.wake)if(Math.hypot(e.x-w.x,e.y-w.y)<34+e.r){e.slw=.7;rlC('wake');hitEnemy(e,D*.3,0,.01,false);break}}
   // Lamplighter's Tether: the basic attack is a beam
   if(on.teth&&atkHeld){let t=R.tg;if(!t||t.hp<=0||dist(p,t)>440){const n=nearest(p,400);if(n!==t)R.tr=0;t=R.tg=n}
-    if(t){R.tr+=dt;R.th-=dt;if(R.th<=0){R.th=.15;rlC('teth');const m=1+Math.min(1.5,R.tr*.45),d=D*.15*m;hitEnemy(t,d,angTo(p,t),10);let t2=null,bd=230;for(const o of B.live){if(o===t||o.hp<=0)continue;const dd=dist(t,o);if(dd<bd){bd=dd;t2=o}}R.tg2=t2;if(t2&&t2.hp>0)hitEnemy(t2,d*.5,angTo(t,t2),6,false);if(Math.random()<.12)au.sfx('bolt')}}}
+    if(t){R.tr+=dt;R.th-=dt;if(R.th<=0){R.th=.15;rlC('teth');const m=1+Math.min(1.5,R.tr*.45),d=D*.15*m;hitEnemy(t,d,angTo(p,t),10);umMote(t);let t2=null,bd=230;for(const o of B.live){if(o===t||o.hp<=0)continue;const dd=dist(t,o);if(dd<bd){bd=dd;t2=o}}R.tg2=t2;if(t2&&t2.hp>0)hitEnemy(t2,d*.5,angTo(t,t2),6,false);if(Math.random()<.12)au.sfx('bolt')}}}
   else if(on.teth){R.tg=null;R.tg2=null;R.tr=Math.max(0,R.tr-dt*2)}
   // Breakwater Plate
   if(on.brk){R.bw+=dt;if(R.bw>=6){let n=0;for(const e of B.live)if(e.hp>0&&dist(p,e)<170)n++;if(n){R.bw=0;rlC('brk');rlHitAll(p.x,p.y,180,D*2,260,1);R.waves.push({x:p.x,y:p.y,t:0,l:.6,r:190,col:'#d8ecff',k:'slam'});fxS('shock',p.x,p.y,{l:.55,sc:1.9,sy:.6,f0:3,a:.5});fxS('crack',p.x,p.y+6,{l:.6,sc:1.4,sy:.6,a:.6});B.shake=Math.max(B.shake,.5);B.hitstop=Math.max(B.hitstop,.06);puff(p.x,p.y,'#cfd8e0',22);au.sfx('slam')}}}

@@ -351,10 +351,18 @@
     clear: { n: 'Clear Head', s: 'hood', d: 'Your knack is ready 30% sooner. Every kill takes 0.6 seconds off its wait.', l: 'No lamp ever sat in this head. The thoughts are all your own.' },
     tide: { n: 'Free Tide', s: 'boots', d: 'Every 7 seconds a wave rolls out from you. It hits for 220% attack and pushes enemies back.', l: 'The sea does not ask the wall for leave.' },
     beyond: { n: 'Beyond Measure', s: 'amulet', d: 'Each kill gives +2% damage and heals 1% health. Stacks 25 times. Lasts the whole fight.', l: 'Senn wrote the first number. Nobody can write the last one.' },
-    blank: { n: 'The Blank Page', s: 'ring', d: 'Every 6 seconds your next hit is a sure crit for 6 times the damage.', l: 'A Registry page with no name on it. Whoever wears it is not on the books.' }
+    blank: { n: 'The Blank Page', s: 'ring', d: 'Every 6 seconds your next hit is a sure crit for 6 times the damage.', l: 'A Registry page with no name on it. Whoever wears it is not on the books.' },
+    // co: craft-only, made at the Unkept Kiln (kiln.js, revamp job 6). They never drop.
+    root: { co: 1, n: 'Rootbound Lamp', s: 'focus', d: 'Your mote leaves roots for 3 seconds. Foes in roots are 30% slower and take 35% more damage from you.', l: 'The wick grew roots. Nobody fed it.' },
+    thorn: { co: 1, n: 'Ironbark Knuckles', s: 'gloves', d: 'Every 5th hit throws 3 seeking thorns for 90% attack each.', l: 'The bark hardened round a fist and stayed that way.' },
+    mist: { co: 1, n: 'Mistcloak', s: 'coat', d: 'Below 40% health you turn to mist for 2 seconds, take no damage and burst for 300% attack around you. Once every 20 seconds.', l: 'Woven on a foggy night. It never quite dried.' },
+    night: { co: 1, n: 'Night Shift', s: 'hood', d: 'Enemy attack warnings show 0.4 seconds longer, and each dodge takes 1 second off your knack\u2019s wait.', l: 'Whoever wears it has worked a lot of late nights.' },
+    culvert: { co: 1, n: 'Culvert Runners', s: 'boots', d: 'You leave a trail of canal water. You move 20% faster on it, and foes in it take 25% more damage.', l: 'They still smell faintly of the drains.' },
+    rime: { co: 1, n: 'Rime Band', s: 'ring', d: 'Hits build frost. At 10 stacks a foe freezes for 1.5 seconds (bosses half that), and your next hit on it is a sure crit for 4 times the damage.', l: 'Cold on the finger, colder for everyone else.' },
+    echo: { co: 1, n: 'Echo Charm', s: 'amulet', d: 'Each kill fires a smaller echo of your last skill at 60% damage, once every 3 seconds.', l: 'It remembers the last thing you shouted.' }
   };
-  var UMK = Object.keys(UM), UMC = '#9ef3ff';
-  function umText(it) { var u = it.um && UM[it.um]; return u ? '✦ Unmeasured: ' + u.d + ' (You can wear only one Unmeasured item.)' : ''; }
+  var UMC = '#9ef3ff', UMK = Object.keys(UM).filter(function (k) { return !UM[k].co; }), UMKC = Object.keys(UM).filter(function (k) { return UM[k].co; });
+  function umText(it) { var u = it.um && UM[it.um]; return u ? '✦ Unmeasured: ' + u.d + (it.mw ? ' ★ Masterwork: this power is 20% stronger.' : '') + ' (You can wear only one Unmeasured item.)' : ''; }
   function fmtName(pre, base) { return pre + ' ' + base; }
   /*NM_END*/
   var uid = 0;
@@ -422,7 +430,7 @@
     for (k in KU) out.push({ id: 'k_' + k, n: KU[k].n, s: KU[k].s, d: KU[k].d, col: UCOL, kind: 'Knack unique' });
     for (var i = 0; i < UNIQ.length; i++) out.push({ id: 'q' + i, n: UNIQ[i][0], s: UNIQ[i][1], d: '+big ' + AFF[UNIQ[i][2]].n, col: UCOL, kind: 'Unique' });
     for (k in RELIC) out.push({ id: 'r_' + k, n: RELIC[k].n, s: RELIC[k].s, d: RELIC[k].d, col: RAR[5].col, kind: 'Mythical' });
-    for (k in UM) out.push({ id: 'u_' + k, n: UM[k].n, s: UM[k].s, d: UM[k].d, col: UMC, kind: 'Unmeasured' });
+    for (k in UM) out.push({ id: 'u_' + k, n: UM[k].n, s: UM[k].s, d: UM[k].d, col: UMC, kind: UM[k].co ? 'Unmeasured (Kiln only)' : 'Unmeasured' });
     for (k in SETS) for (var j = 0; j < 4; j++) out.push({ id: 's_' + k + '_' + j, n: SETS[k].p[j].n, s: SETS[k].p[j].s, d: SETS[k].n + '. 2 pieces: ' + SETS[k].d2 + '. 4 pieces: ' + SETS[k].d4, col: SETCOL, kind: 'Set: ' + SETS[k].n });
     return out;
   }
@@ -659,7 +667,7 @@
     var o = { atk: 0, hp: 0, crit: 0, cdr: 0, gold: 0, xp: 0, regen: 0, boss: 0, dmg: 0, armor: 0, mhp: 0, leech: 0, luck: 0, knk: 0, kcd: 0, crd: 0, mvs: 0, cls: 0, eli: 0, shld: 0, ovr: 0, kl: 0, ab: {}, as: {}, rl: {}, ku: {}, set: {}, um: {} };
     A.loot._P = P;
     if (!P || !P.eq || !P.inv) return o;
-    for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var it = P.inv.find(function (x) { return x.u === P.eq[s]; }); if (!it) continue; if (it.ab) o.ab[it.ab] = 1; if (it.um && UM[it.um] && !Object.keys(o.um).length) o.um[it.um] = 1; if (it.ku && KU[it.ku]) o.ku[it.ku] = 1; if (it.rl && RELIC[it.rl]) o.rl[it.rl] = 1; if (it.as && ASP[it.as]) o.as[it.as] = 1; if (it.st && SETS[it.st]) o.set[it.st] = (o.set[it.st] || 0) + 1; var st = stats(it); for (var k in st) o[k] = (o[k] || 0) + st[k]; }
+    for (var s in P.eq) { if (EQS.indexOf(s) < 0) continue; var it = P.inv.find(function (x) { return x.u === P.eq[s]; }); if (!it) continue; if (it.ab) o.ab[it.ab] = 1; if (it.um && UM[it.um] && !Object.keys(o.um).length) o.um[it.um] = it.mw ? 1.2 : 1; if (it.ku && KU[it.ku]) o.ku[it.ku] = 1; if (it.rl && RELIC[it.rl]) o.rl[it.rl] = 1; if (it.as && ASP[it.as]) o.as[it.as] = 1; if (it.st && SETS[it.st]) o.set[it.st] = (o.set[it.st] || 0) + 1; var st = stats(it); for (var k in st) o[k] = (o[k] || 0) + st[k]; }
     for (var sid in o.set) if (o.set[sid] >= 2) { var b2 = SETS[sid].b2; for (var bk in b2) o[bk] += b2[bk]; }
     o.crit = Math.min(o.crit, 40); o.cdr = Math.min(o.cdr, 45); o.armor = Math.min(o.armor, 45); o.leech = Math.min(o.leech, 6); o.luck = Math.min(o.luck, 100); o.kcd = Math.min(o.kcd, 30); o.mvs = Math.min(o.mvs, 25); o.crd = Math.min(o.crd, 150); o.shld = Math.min(o.shld, 6); o.kl = Math.min(o.kl, 4);
     if (o.ku.hollow) o.mhp -= 50;
@@ -694,7 +702,7 @@
     return out;
   }
   function price(it) { return Math.round(sell(it) * 4); }
-  A.loot = { UM: UM, UMK: UMK, UMC: UMC, umText: umText, KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, maxItem: maxItem, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
+  A.loot = { UM: UM, UMK: UMK, UMKC: UMKC, UMC: UMC, umText: umText, KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, maxItem: maxItem, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
     SETS: SETS, SETK: SETK, SETCOL: SETCOL, LBASE: LBASE, imText: imText, BSIG: BSIG, bossSig: bossSig, makeItem: makeItem,
     col: function (it) { return it.st && SETS[it.st] ? SETCOL : it.ku || (it.q != null && !it.tr) ? UCOL : RAR[it.r].col; }, rname: function (it) { return it.st && SETS[it.st] ? 'Set' : it.ku || (it.q != null && !it.tr) ? 'Unique' : RAR[it.r].name; },
     RELIC: RELIC, RLK: RLK, ASP: ASP, ASK: ASK, TXT: TXT, affLines: affLines, affText: affText, rerollOpts: rerollOpts, enchantCost: enchantCost, salvage: salvage, imprintCost: imprintCost, asText: asText, migrate: migrate, ABIL: ABIL, abText: abText, lore: lore, UNIQ: UNIQ, PRE: PRE, BASE: BASE, SUFFIX: SUFFIX, SLOT: SLOT, EQS: EQS, slotOf: slotOf, BOX: BOX, boxValue: boxValue, openBox: openBox, shopStock: shopStock, price: price, RAR: RAR, AFF: AFF, TAB: TAB, drops: drops, bonus: bonus, stats: stats, statText: statText, name: name, sell: sell, temperCost: temperCost, matInfo: matInfo };

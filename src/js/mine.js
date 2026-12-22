@@ -164,7 +164,10 @@ function ref(){return ASC.out&&ASC.out.ref?ASC.out.ref():{tier:1,boss:null,btier
 function tierAt(l){return Math.max(1,ref().tier-BR(2,0)+Math.floor((l-1)/3))}
 /* Brutal numbers for the boss, set with tools/balance-sim (mode `mine`): the bot should win about 20% */
 const BR=(a,b)=>{const s=E().SET;return s&&s.ch===2?b:a};
-function bossStats(k){const R=ref(),b=R.boss,L=PL().LORDB[k];return Object.assign({},L,{pats:L.pat.slice(),hp:Math.round((b?b.hp:520)*BR(1,1.3)),dmg:+((b?b.dmg:13)*BR(.9,1.06)).toFixed(1),bid:L.id,_t:R.btier})}
+/* the story bosses it copies are weak for their chapter in a few stretches: [from chapter, health, damage] */
+const BM=[[0,1.2,1],[9,2.3,1.15],[14,1.2,.95],[26,1.8,1],[36,1.55,1],[50,1.25,1]];
+const bm=k=>{const c=(P()&&P().ch)|0;let v=BM[0];for(const b of BM)if(c>=b[0])v=b;return v[1+k]};
+function bossStats(k){const R=ref(),b=R.boss,L=PL().LORDB[k];return Object.assign({},L,{pats:L.pat.slice(),hp:Math.round((b?b.hp:520)*BR(1,bm(0))),dmg:+((b?b.dmg:13)*BR(.9,1.05*bm(1))).toFixed(1),bid:L.id,_t:R.btier})}
 function load(T,l,first){const e=E(),B=e.B,S=st(T.mid);T.l=l;T.L=gen(T.mid,l,T.seed);const L=T.L,p=B.p;B.en=[];B.live=[];B.eb=[];B.tele=[];B.haz=[];B.dead=[];B.boss=null;T.pk=[];T.ch=[];T.fall=[];T.sw=null;p.mine=null;T.wind=[];T.windT=5;
   B.q.dark=L.th.dark;B.q.tier=tierAt(l);p.x=L.ent.x;p.y=L.ent.y;p.vx=p.vy=0;p.lastMove=-1.5708;T.face=-1.5708;B.cam.x=p.x;B.cam.y=p.y-30;T.ok=[p.x,p.y];T.boss=null;T.bossDone=S.day===dayKey();
   const nw=l>S.best;if(nw)S.best=l;let line=l===1?'Hold Dig to swing. Every wall can be broken.':nw?'New: the deepest you have been.':'';

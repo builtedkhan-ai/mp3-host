@@ -483,3 +483,13 @@ Z asked for a real mine: Ren walks in, explores, and physically swings a pickaxe
 - **Bots:** `node tools/playtest/mine.js por|lan <out>` (22 checks with real taps); `node tools/playtest/mine-look.js por|lan <level> <out>` (pictures); `CH=2 node tools/balance-sim/sim.js mine 5,41,80 avg 10` (boss; add a level number for that level's caves); `CH=0 node tools/balance-sim/sim.js minewalk 41 avg 1 1 12` (walks and digs the levels like a thumb would).
 - **Balance (Brutal, avg gear, 10 fights each at chapters 7, 11, 13, 16, 23, 29, 34, 42, 46, 66, 91):** the bot beats the Groaner 18 of 110 times (about 16%, 1 to 3 wins of 10 everywhere), no hit over 45% of health. `BM` in mine.js corrects chapters where the copied story boss is weak; the borders (13, 20, 26) are steep, so resample both sides when BRK changes. Caves on the way are lighter: the bot clears a level's caves most times.
 - **Left alone on purpose:** the Workshop's own pick recipes, and mining in the outings.
+
+## 29. The light kit for Part 3: first trial, not open to players (Dec 22)
+
+- **Files:** `src/js/spark.js` (`ASC.spark`), check `tools/playtest/spark.js`. Off unless the address has `?spark=1`; then nothing is saved. No story in here.
+- **Plan:** `/mnt/project-files/measured-world/plan.md`, sections 3, 8, 12 and 13. This is the start of build job 1.
+- **Works:** marks that stay 12 seconds (4 at most), a glow bar filled by hits (double in a mark), swing, finish, dodge (a last-moment one leaves a mark), Blink to the mark the stick points at, Daybreak, Sunlance bouncing from mark to mark, and foes that are cloaked, run at light or eat it.
+- **Stand-ins to replace:** the Greywood, its foes, Ren's body and the motes' numbers. All art here was already in the game.
+- **Try it:** serve the repo, open `en/?spark=1`, Continue, then run `ASC.spark.start()` in the console.
+- **Frame time (computer slowed 4x, no graphics chip):** the light adds little; a crowd of 12 foes is what costs, with or without it. Not tested on a phone.
+- **Not built:** the lead, weapon kinds, the opening, colour wave, Lowmeadow, cards, the door on the title screen (waits on Z).

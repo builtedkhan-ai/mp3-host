@@ -42,11 +42,11 @@ let bad=0;const L=s=>console.log(s);const ok=(c,m)=>{if(!c)bad++;L((c?'OK   ':'F
  let n1=await ev(()=>{const P=ASC.dbg.P;const it=P.inv.find(i=>i.um==='sky'&&i.kc);return {inv:P.inv.length,ul:ASC.mats.count('ul'),tr:ASC.mats.count('l_shrike'),g:P.gold,it:it&&{r:it.r,s:it.s,lv:it.lv}}});
  ok(n1.it&&n1.it.r===6&&n1.it.s==='focus'&&n1.inv===n0.inv&&n1.ul===n0.ul-5&&n1.tr===n0.tr-3&&n1.g<n0.g,'made The Open Sky: piece used up, 5 light, 3 talons, coin '+JSON.stringify(n1.it));
  /* craft-only needs Kiln 2 and a Wild Core */
- await click('#shB [data-klk="root"]');ok(await ev(()=>/Kiln level 2/.test(document.querySelector('#shB [data-klc="root"]').textContent)),'craft-only needs Kiln level 2');
- await ev(()=>{ASC.craft.open('kiln',{sub:'up'})});await sleep(150);ok(await click('#shB [data-klup]'),'level up to 2');
- await ev(()=>{ASC.craft.open('kiln',{sub:'core'})});await sleep(150);await shot('03-wildcore');ok(await click('#shB [data-klcore]'),'make a Wild Core');await click('#shB [data-klcore]');
+ await click('#shB [data-klk="root"]');ok(await ev(()=>/Forge level 4/.test(document.querySelector('#shB [data-klc="root"]').textContent)),'craft-only needs Forge level 4');
+ await ev(()=>{ASC.dbg.P.ws.lv.forge=4});ok(await ev(()=>ASC.kiln.level())===2,'Forge level 4 opens it');
+ await ev(()=>{ASC.kiln._S.tab='core';ASC.craft.open('kiln')});await sleep(150);await shot('03-wildcore');ok(await click('#shB [data-klcore]'),'make a Wild Core');await click('#shB [data-klcore]');
  ok(await ev(()=>ASC.mats.count('wild_core'))===2,'two Wild Cores in hand');
- await ev(()=>{ASC.craft.open('kiln',{sub:'make'})});await sleep(150);if(!await ev(()=>/Rootbound/.test(document.querySelector('#shB .klcard h3')?.textContent||'')))await click('#shB [data-klk="root"]');
+ await ev(()=>{ASC.kiln._S.tab='make';ASC.craft.open('kiln')});await sleep(150);if(!await ev(()=>/Rootbound/.test(document.querySelector('#shB .klcard h3')?.textContent||'')))await click('#shB [data-klk="root"]');
  await click('#shB [data-klp]');await shot('04-root-ready');await click('#shB [data-klc="root"]');await click('#shB [data-klc="root"]');await sleep(300);
  ok(await ev(()=>ASC.dbg.P.inv.some(i=>i.um==='root'&&i.kc&&i.s==='focus')&&ASC.mats.count('wild_core')===1),'made the Rootbound Lamp with a Wild Core');
  /* one-worn rule, through the Satchel */
@@ -60,8 +60,8 @@ let bad=0;const L=s=>console.log(s);const ok=(c,m)=>{if(!c)bad++;L((c?'OK   ':'F
  await ev(()=>{ASC.eng.closeSheet();ASC.craft.open('kiln',{sub:'again'})});await sleep(200);const sky=await ev(()=>window.__ids.sky);
  const af0=await ev(u=>JSON.stringify(ASC.dbg.P.inv.find(i=>i.u===u).af),sky);const u0=await ev(()=>ASC.mats.count('ul'));await click(`#shB [data-klr="${sky}"]`);await shot('06-again');await click(`#shB [data-klr="${sky}"]`);
  ok(await ev(u=>JSON.stringify(ASC.dbg.P.inv.find(i=>i.u===u).af),sky)!==af0&&await ev(()=>ASC.mats.count('ul'))===u0-2,'Fire again rerolls for 2 light');
- await ev(()=>{ASC.craft.open('kiln',{sub:'up'})});await sleep(150);ok(await click('#shB [data-klup]'),'level up to 3');
- await ev(()=>{ASC.craft.open('kiln',{sub:'master'})});await sleep(150);ok(!await ev(()=>!!document.querySelector(`#shB [data-klm="${window.__ids.th}"]`)),'a dropped item cannot be a Masterwork');
+ await ev(()=>{ASC.dbg.P.ws.lv.forge=5});ok(await ev(()=>ASC.kiln.level())===3,'Forge level 5 opens Masterwork');
+ await ev(()=>{ASC.kiln._S.tab='master';ASC.craft.open('kiln')});await sleep(150);ok(!await ev(()=>!!document.querySelector(`#shB [data-klm="${window.__ids.th}"]`)),'a dropped item cannot be a Masterwork');
  await click(`#shB [data-klm="${sky}"]`);await shot('07-master');await click(`#shB [data-klm="${sky}"]`);
  ok(await ev(u=>{const it=ASC.dbg.P.inv.find(i=>i.u===u);const e=Object.assign({},ASC.dbg.P.eq);ASC.dbg.P.eq={focus:u};const v=ASC.loot.bonus(ASC.dbg.P).um.sky;ASC.dbg.P.eq=e;return it.mw===1&&v===1.2&&/Masterwork/.test(ASC.loot.umText(it))},sky),'Masterwork: the power counts 1.2 times');
  /* Unkept light: salvage +3, lord on hardest, Open Tally */
@@ -75,9 +75,9 @@ let bad=0;const L=s=>console.log(s);const ok=(c,m)=>{if(!c)bad++;L((c?'OK   ':'F
  /* drops never give a craft-only item */
  ok(await ev(()=>{const Lo=ASC.loot;for(let i=0;i<400;i++){const it=Lo.makeItem('slime',0,6,40);if(Lo.UM[it.um].co)return false}return true}),'random Unmeasured drops never pick a craft-only one');
  /* reload keeps it all */
- await ev(()=>ASC.dbg.save());await sleep(300);const keep=await ev(()=>JSON.stringify({pat:ASC.dbg.P.ws.lv.kiln,mw:ASC.dbg.P.inv.filter(i=>i.mw).length,kc:ASC.dbg.P.inv.filter(i=>i.kc).map(i=>i.um).sort(),wc:ASC.mats.count('wild_core'),ul:ASC.mats.count('ul'),open:ASC.dbg.P.ws.kiln}));
+ await ev(()=>ASC.dbg.save());await sleep(300);const keep=await ev(()=>JSON.stringify({pat:ASC.dbg.P.ws.lv.forge,mw:ASC.dbg.P.inv.filter(i=>i.mw).length,kc:ASC.dbg.P.inv.filter(i=>i.kc).map(i=>i.um).sort(),wc:ASC.mats.count('wild_core'),ul:ASC.mats.count('ul'),open:ASC.dbg.P.ws.kiln}));
  await p.reload();await p.waitForFunction(()=>window.ASC&&ASC.dbg&&ASC.kiln,null,{timeout:120000});await sleep(1200);await click('#tCont');await sleep(1200);
- const after=await ev(()=>JSON.stringify({pat:ASC.dbg.P.ws.lv.kiln,mw:ASC.dbg.P.inv.filter(i=>i.mw).length,kc:ASC.dbg.P.inv.filter(i=>i.kc).map(i=>i.um).sort(),wc:ASC.mats.count('wild_core'),ul:ASC.mats.count('ul'),open:ASC.dbg.P.ws.kiln}));
+ const after=await ev(()=>JSON.stringify({pat:ASC.dbg.P.ws.lv.forge,mw:ASC.dbg.P.inv.filter(i=>i.mw).length,kc:ASC.dbg.P.inv.filter(i=>i.kc).map(i=>i.um).sort(),wc:ASC.mats.count('wild_core'),ul:ASC.mats.count('ul'),open:ASC.dbg.P.ws.kiln}));
  ok(keep===after,'reload keeps the Kiln, the items and the light: '+after);
  /* ---- the craft-only powers in a real fight: each one does its thing ---- */
  if(!process.env.FAST){const BOT=fs.readFileSync(__dirname+'/../balance-sim/bot.js','utf8');await ev(BOT);

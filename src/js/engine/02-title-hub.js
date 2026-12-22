@@ -24,7 +24,7 @@ function refreshHub(){bagDot();
   $('hRk').textContent=rmOff();rmBtn();
   $('hName').textContent=P.name+' Vey';
   $('hTitle').textContent=(P.rn?fmt(DT.rn,{n:P.rn})+' · ':'')+(P.rk?rkWord(P.rk)+' on file · Projectile · '+RKD[rkIdx(P.rk)]+(P.titles.length?' · Ring-name "'+P.titles[P.titles.length-1]+'"':''):P.titles.length?'E-minus on paper · Ring-name "'+P.titles[P.titles.length-1]+'"':'E-minus · Projectile · Negligible');
-  {const n=bReady();$('btDot').innerHTML=n?'<span class="dot">'+n+'</span>':'';$('mDepth').classList.toggle('lock',!dOpen());$('mUber').classList.toggle('lock',!P||P.lv<30)}
+  {const n=bReady();$('btDot').innerHTML=n?'<span class="dot">'+n+'</span>':'';}
   $('hLv').textContent=P.lv;$('hHp').textContent=maxHp();$('hAtk').textContent=atk();$('hGold').textContent=P.gold;
   $('hXp').style.width=Math.min(100,P.xp/(P.lv>=MAXLV?rnNeed():need(P.lv))*100)+'%';$('hXp').classList.toggle('rn',P.lv>=MAXLV);
   {const n=P.sp+rnFree();$('spDot').innerHTML=n>0?'<span class="dot">'+n+'</span>':''}
@@ -32,7 +32,7 @@ function refreshHub(){bagDot();
   const c=CHAP[P.ch];
   if(c){const cp=P.cp&&P.cp.ch===P.ch&&P.cp.pc>0;
     $('msT').textContent=(cp?'Continue · ':'')+'Chapter '+chLbl(c)+': '+c.title;
-    $('msS').textContent=chOK(c)?(cp?'Picks up where you left off.':(c.blurb||'')):chLockTxt(c)+'. Take work from the job board.'}
+    $('msS').textContent=chOK(c)?(cp?'Picks up where you left off.':(c.blurb||'')):chLockTxt(c)+'. Take work from the expedition board.'}
   else{$('msT').textContent=CHAP.length?'The end, for now':'No story loaded';$('msS').textContent='Replay chapters, take jobs, or fight in the Pit.'}
   hk('hub');
 }
@@ -51,18 +51,6 @@ function openChapters(){
     return p2PartHead(i)+head+`<div class="card gc ${lock&&!done?'lock':''} ${cur?'cur':''}">${uiIco(done?'book':lock?'lock':'scroll',done?'':cur?'cur':'')}<div class="tx"><b>${chLbl(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${done&&P.flags&&P.flags.ka_new&&/^k[ab]\d/.test(c.id)?'<span class="tagp">New</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
   sheet('Chapters',(hk('chHead')||'')+(rows||'<p>No story found.</p>'),b=>{b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startChapter(+x.dataset.c,true)}));hk('chBind',b)});
 }
-$('mJobs').addEventListener('click',()=>{au.sfx('ui');
-  const list=JOBS.filter(jobOpen);
-  sheet('Job board',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Odile pins work up by the door. Repeatable. The pay is what it is.</p>`+(adR()>=1.4?`<p style="color:var(--dim);margin:0 0 10px">${ADX.board}</p>`:'')+(list.map(j=>{const lock=jobLock(j),n=P.jd[j.id]||0;const giver=j.giver&&CAST[j.giver]?CAST[j.giver].name:'';
-    return `<div class="card gc ${lock?'lock':''}">${uiIco(lock?'lock':'scroll')}<div class="tx"><b>${esc(j.name)}</b><small>${n?`<span class="tagp">Done ×${n}</span>`:''}${giver?esc(giver)+' · ':''}${lock?lock:esc(fillN(j.desc||j.blurb||''))}</small><span class="rch">${uiChip('coins',((j.reward&&j.reward.gold)||0)+' coin')}${uiChip('xp',((j.reward&&j.reward.xp)||0)+' XP')}</span></div>${lock?'':`<button class="btn p" data-j="${esc(j.id)}">Take it</button>`}</div>`}).join('')||'<p>Nothing on the board yet.</p>')+
-    (LGC(P.ch)<14?'<p style="color:var(--dim);font-size:14px;font-style:italic">More work goes up as the story moves on.</p>':''),
-  b=>b.querySelectorAll('[data-j]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startJob(JOBS.find(j=>j.id===x.dataset.j))})));
-});
-$('mPit').addEventListener('click',()=>{au.sfx('ui');
-  if(LGC(P.ch)<6){sheet('The Pit','<p style="font-style:italic;color:var(--dim)">Wex keeps mentioning a place under the old tannery. You haven\'t gone. Yet.</p>');return}
-  sheet('The Pit',`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">Under the old tannery. Masks on, no papers, no witnesses that matter. You can fight properly here.</p>`+PITS.map((t,i)=>{const lock=LGC(P.ch)<pitMinCh(t)||P.lv<(t.req||1),wins=P.pw[t.id]||0;return `<div class="card ${lock?'lock':''}"><div class="tx"><b>${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${lock?(LGC(P.ch)<pitMinCh(t)?'Not yet.':'Needs level '+t.req):esc(fillN(t.blurb||''))}<br>${(t.rounds||[]).length} bouts · Entry ${t.entry||0} · Purse ${(t.prize&&t.prize.gold)||0}</small></div>${lock?'':`<button class="btn g" data-t="${i}" ${P.gold<(t.entry||0)?'disabled':''}>Enter</button>`}</div>`}).join('')+(()=>{if(LGC(P.ch)<8||P.lv<10)return '';const t=weeklyTally(),wins=P.pw[t.id]||0;return `<div class="card" style="border-color:#ffd27a"><div class="tx"><b style="color:#ffd27a">${esc(t.name)}</b><small>${wins?`<span class="tagp">Won ×${wins}</span>`:''}${esc(t.blurb)}<br>${t.rounds.map(r=>esc(fillN(BOSS[r.boss].name))).join(' · ')}</small></div><button class="btn p" id="wkGo">${esc(DT.tEnter)}</button></div>`})()||'<p>No cards tonight.</p>',
-  b=>{b.querySelectorAll('[data-t]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startPit(+x.dataset.t)}));const wb=b.querySelector('#wkGo');if(wb)wb.addEventListener('click',()=>{closeSheet();const t=weeklyTally();playScript(t.intro,{kind:'pit',bg:'pit',music:'tourney',done:()=>bracket(t,0)})})});
-});
 function shopHtml(){
   /* Market as tiles (job 3): each thing is a framed tile with its price on a gold plate; the data-k buttons are the same as before */
   const gs=(sl,i)=>ASC.gi?ASC.gi.slot(sl,'#c9a45e',Math.min(5,i>>1),44):'';
@@ -70,7 +58,8 @@ function shopHtml(){
   return `<p class="gold mkhd">${uiChip('coins',P.gold+' coin','mkcoin')}</p>
   <div class="sec">Supplies</div><div class="mkg2">
   <div class="mk wide">${uiIco('potion')}<div class="mkt"><b>Clinic tonic</b><small>Sister Ama's. Restores 35% health over a moment in a fight. Carrying ${P.pot}/${POT_MAX}.</small></div><button class="btn mkp" data-k="pot" ${P.gold<POT_COST||P.pot>=POT_MAX?'disabled':''}>${POT_COST}</button></div>
-  <div class="mk wide">${uiIco('bag')}<div class="mkt"><b>${STX.nsT}</b><small>${STX.nsD} ${STX.nsCarry(P.nas||0,NAS_MAX)}</small></div><button class="btn mkp" data-k="nas" ${P.gold<NAS_COST||(P.nas||0)>=NAS_MAX?'disabled':''}>${NAS_COST}</button></div></div>
+  <div class="mk wide">${uiIco('bag')}<div class="mkt"><b>${STX.nsT}</b><small>${STX.nsD} ${STX.nsCarry(P.nas||0,NAS_MAX)}</small></div><button class="btn mkp" data-k="nas" ${P.gold<NAS_COST||(P.nas||0)>=NAS_MAX?'disabled':''}>${NAS_COST}</button></div>
+  ${SUPM.map(([id,n])=>`<div class="mk wide"><i class="gico"><b class="gim" style="--ic:${ASC.mats?ASC.mats.icon(ASC.mats.icOf(id)):''}"></b></i><div class="mkt"><b>${n} ×5</b><small>${esc(ASC.mats?ASC.mats.def(id).jb:'')} You have ${ASC.mats?ASC.mats.count(id):0}.</small></div><button class="btn mkp" data-k="sup" data-id="${id}" ${P.gold<supCost()?'disabled':''}>${supCost()}</button></div>`).join('')}</div>
   ${stallHtml()}
   <div class="sec">Base gear (attack)</div>${row(WEAP,'w',P.w,it=>'+'+it.a+' attack')}
   <div class="sec">Base gear (health)</div>${row(ARM,'a',P.a,it=>'+'+it.h+' health')}`;
@@ -79,10 +68,13 @@ function fsOK(){const d=document.documentElement;return !!(d.requestFullscreen||
 function fsOn(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
 function fsToggle(){const d=document.documentElement;try{if(fsOn())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(r&&r.catch)r.catch(()=>toast('Fullscreen was blocked here.'))}}catch(e){toast('Fullscreen was blocked here.')}}
 document.addEventListener('fullscreenchange',()=>setTimeout(()=>window.dispatchEvent(new Event('resize')),100));
+/* thread and lamp oil: the Forge needs them, and nothing else sells them early on */
+const SUPM=[['x_thread','Thread'],['x_oil','Lamp oil']],supCost=()=>ASC.craft?ASC.craft.fee(.04):100;
 function openShop(){sheet('Market',shopHtml(),b=>b.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('click',()=>{
   const k=x.dataset.k;
   if(k==='pot'){if(P.gold>=POT_COST&&P.pot<POT_MAX){P.gold-=POT_COST;P.pot++}}
   else if(k==='nas'){if(P.gold>=NAS_COST&&(P.nas||0)<NAS_MAX){P.gold-=NAS_COST;P.nas=(P.nas||0)+1}}
+  else if(k==='sup'){const c=supCost();if(P.gold<c||!ASC.mats)return;P.gold-=c;ASC.mats.add(x.dataset.id,5)}
   else if(k==='buy'){const st=stall(),i=+x.dataset.i,it=st.items[i];if(!it)return;const c=ASC.loot.price(it);if(P.gold<c)return;if(P.inv.length>=INV_MAX){toast('Your satchel is full.');return}P.gold-=c;st.items.splice(i,1);P.inv.push(it);ASC.loot.seen(P,it);gearDirty();toast('Bought: '+ASC.loot.name(it))}
   else if(k==='box'){const b=ASC.loot.BOX[x.dataset.b],c=boxPrice(x.dataset.b);if(P.gold<c)return;P.gold-=c;P.box[x.dataset.b]=(P.box[x.dataset.b]||0)+1;toast(b.name+' added to your satchel')}
   else if(k==='restock'){const c=restockCost();if(P.gold<c)return;P.gold-=c;P.stall=null;stall()}

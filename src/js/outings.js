@@ -384,8 +384,6 @@ function finishGather(T,n,clean){const e=E(),B=e.B,L=T.L;T.gat=null;if(n.used)re
   e.puff(n.x,n.y-20,kindOf(n)==='ore'?'#d9d0c0':kindOf(n)==='unkept'?'#8fe9ff':'#b8d88a',10);
   // the place's rare find: the Heart, more in the Canal Tide hour; the deep pearl only at low tide
   const rare=L.d.mat.rare;if(n.n.b==='heart'&&(kindOf(n)==='wood'||kindOf(n)==='curio')&&Math.random()<.12*(canalTide()?2:1)&&!(T.pid==='tide'&&highTide())){if(bagAdd(T,rare,1))tag({x:n.x,y:n.y-30},rare,1)}
-  // job 8's planters: herbs and reeds sometimes come with a seed (kept at once)
-  const h=ASC.home;if(kindOf(n)==='herb'&&h&&h.seedsFor&&h.addSeed&&Math.random()<.06){const sd=h.seedsFor(T.pid);if(sd.length){const id=sd[(Math.random()*sd.length)|0];h.addSeed(id,1);const nm=(h.SEED&&h.SEED[id]&&h.SEED[id].n)||'A seed';T.found.push(nm);e.addNum(n.x,n.y-96,nm,'#cfe8a0')}}
   if(T.D.noise)T.noise=Math.min(100,T.noise+(kindOf(n)==='ore'?T.D.noise.ore||30:T.D.noise.add||18))}
 function fish(T,n){const e=E(),B=e.B;if(!ASC.pz||!ASC.pz.open){return finishGather(T,n,0)}B.paused=true;hudPause(true);
   const lv=clamp(.25+refFight().tier*.012-tool('rod')*.08,.1,.9);
@@ -566,7 +564,7 @@ function packHtml(){const L=PL(),d=L.PLACES[sel],S=st(),lit=S.lamps[sel]||[];
   let h=`<p class="wd-dim">${ic('compass')}${esc(d.drain.txt)}</p><div class="osec">Meal</div>`;
   const ms=mealsHave(d.drain.k);h+=`<button class="ocard${!pack.meal?' on':''}" data-meal=""><b>No meal</b><small>The drain runs at its normal pace.</small></button>`;
   for(const [id,n] of ms){const m=mealInfo(id,d.drain.k);h+=`<button class="ocard${pack.meal===id?' on':''}" data-meal="${id}" ${n?'':'disabled'}>${ic('meal')}<b>${esc(m.n)}${id!=='m_lunch'?' ×'+n:''}</b><small>${esc(m.d)}${id==='m_lunch'&&!n?' Taken today.':''}</small></button>`}
-  if(ms.length<2)h+='<p class="ihint">The Workshop kitchen makes more meals.</p>';
+  if(ms.length<2)h+='<p class="ihint">The Kitchen in the Workshop makes more meals.</p>';
   h+=`<div class="osec">Start at</div><button class="ocard${pack.lamp<0?' on':''}" data-lamp="-1">${ic('exit-door')}<b>The way in</b><small>Near the map stone</small></button>`;
   ['Edge','Deep','Heart'].forEach((n,i)=>{if(lit[i])h+=`<button class="ocard${pack.lamp===i?' on':''}" data-lamp="${i}">${ic('lantern-flame','#ffcf7a')}<b>The ${n.toLowerCase()} lamp</b><small>You lit it before</small></button>`});
   const lu=(S.lure[d.lord]|0)+bagN('lure_'+d.lord);if(lu)h+=`<div class="osec">Lure</div><button class="ocard${pack.lure?' on':''}" data-lure="1">${ic('boar-tusks')}<b>Use a lure (${lu})</b><small>Calls ${esc(L.LORDB[d.lord].name)}'s Elder form: harder, with better trophies.</small></button>`;

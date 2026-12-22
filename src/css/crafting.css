@@ -8,13 +8,11 @@
 .wshd{align-items:center}
 .wsbk{cursor:pointer;margin-left:auto;font:inherit;font:600 14px/1.2 "Barlow Condensed",sans-serif;min-height:30px}
 /* station tabs */
-.wstabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 2px}
+.wstabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:4px 0 2px}
 .wstab{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;padding:8px 2px 6px;border:1px solid rgba(201,164,94,.35);border-radius:6px;background:linear-gradient(180deg,rgba(22,27,37,.95),rgba(12,15,21,.95));color:#cfc4ad;font:600 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .wstab .wsic{width:28px;height:28px;--c:#bfae8a}
 .wstab.on{border-color:#c9a45e;background:linear-gradient(180deg,#2c2416,#14110c);color:#f3dca2;box-shadow:inset 0 -3px 0 #c9a45e,0 0 12px rgba(201,164,94,.25)}
 .wstab.on .wsic{--c:#f3dca2}
-.wstab.kl .wsic{--c:#8fe9ff}.wstab.kl{color:#9fe9f7}
-.wstab.lk{opacity:.5}
 .wstab:active{transform:scale(.96)}
 .ws .wssub{position:static;flex-wrap:wrap;overflow:visible;margin:0 0 4px;padding:6px 0}
 #sheet .panel:has(.ws){height:100%}
@@ -70,11 +68,6 @@ button.wspr{cursor:pointer}button.wspr:active{background:rgba(201,164,94,.12)}
 .wsrow em{font:600 15px/1 "Barlow Condensed",sans-serif;font-style:normal;color:#f3dca2}
 .wsrow.on{border-color:#c9a45e;background:rgba(201,164,94,.1)}.wsrow.lk{opacity:.6}
 /* smelter queue */
-.wsq{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:4px 0 12px}
-.wsqs{display:flex;gap:9px;align-items:center;padding:8px 10px;border:1px solid rgba(201,164,94,.35);border-radius:6px;background:radial-gradient(circle at 15% 50%,rgba(255,138,48,.18),rgba(12,15,21,.9) 60%);min-height:56px}
-.wsqs .wsic{width:32px;height:32px;flex:none}
-.wsqs div{flex:1;min-width:0}.wsqs b{display:block;font-size:13px}.wsqs small{color:#a9a294;font-size:12px}
-.wsqs.em{background:rgba(12,15,21,.6);border-style:dashed;justify-content:center;color:#7d786e}
 .wsbar{height:7px;margin:5px 0 3px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(201,164,94,.25)}
 .wsbar span{display:block;height:100%;background:linear-gradient(90deg,#c9a45e,#f3dca2);box-shadow:0 0 8px rgba(243,220,162,.6)}
 /* craft a piece */
@@ -119,7 +112,9 @@ button.wspr{cursor:pointer}button.wspr:active{background:rgba(201,164,94,.12)}
   .wsslots{grid-template-columns:repeat(7,1fr)}
 }
 
-/* Unkept Kiln (kiln.js) */
+/* Unmeasured crafting (kiln.js) */
+.klmode{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.klmode .btn{min-height:44px;padding:4px 2px;font-size:13px}
 .kl{display:flex;flex-direction:column;gap:10px}
 .klchips{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#cfc4ad}
 .klchips span{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:2px 10px;border:1px solid rgba(201,164,94,.35);border-radius:15px;background:rgba(12,15,21,.9)}
@@ -149,3 +144,17 @@ button.wspr{cursor:pointer}button.wspr:active{background:rgba(201,164,94,.12)}
 .klit small{color:#a99f8a}
 .klit.on{border-color:#9ef3ff;box-shadow:inset 0 0 0 1px #9ef3ff}
 .klgo{align-self:stretch;min-height:52px}
+
+/* one-time "what you got" card (cuts.js) and the expedition board (engine/17k) */
+.cutgot{display:flex;flex-wrap:wrap;gap:6px;max-height:46vh;overflow:auto}
+.cutgot span{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:2px 11px 2px 8px;border:1px solid rgba(201,164,94,.35);border-radius:16px;background:rgba(201,164,94,.09);font:500 15px "Barlow Condensed",sans-serif;color:#efe6cf}
+.cutgot .wsic{width:18px;height:18px}
+.bdp{color:var(--dim);margin:0 0 10px;font-size:14.5px}
+.bdo .wsic,.rch .bdo i{width:15px;height:15px;flex:none}
+.bdb .rch .rc{text-transform:none;letter-spacing:.02em;font-size:13px;padding:2px 9px 2px 6px}
+.bdn .card.did{opacity:.6}
+.bdw{border-color:#ffd27a!important}.bdw b{color:#ffd27a}
+@media (orientation:landscape) and (max-height:520px){
+  .bdn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bdn .card{margin:0;flex-direction:column;align-items:stretch}
+}

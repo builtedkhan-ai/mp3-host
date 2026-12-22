@@ -405,8 +405,8 @@
   }
   function affText(a, it) { var d = AFF[a[0]], i = it ? it.af.indexOf(a) : -1, v = d.int ? a[1] : a[1] * (it ? affMul(it, i) : 1); return (a[4] ? '★ ' : '') + '+' + fmtV(d, v) + d.u + ' ' + d.n; }
   function enchantCost(it) { var n = it.rr || 0; return { gold: Math.round((50 + it.lv * 14) * (it.r + 1) * (1 + n * 0.3)), dust: 2 + it.r * 2 + n }; }
-  function salvage(it) { return Math.round([1, 2, 4, 8, 15, 28, 50][it.r] * (1 + it.lv / 25) + it.t * (it.r + 1)); }
-  function shine(it) { return [0, 0, 0, 1, 2, 4, 8][it.r] || 0; }
+  // Shine is gone (five cuts, Dec 22 2026): breaking Epic or better gear gives more dust instead, and polishing costs dust only
+  function salvage(it) { return ([0, 0, 0, 1, 2, 4, 8][it.r] || 0) * 15 + Math.round([1, 2, 4, 8, 15, 28, 50][it.r] * (1 + it.lv / 25) + it.t * (it.r + 1)); }
   function imprintCost(it) { return { gold: Math.round((120 + it.lv * 25) * (it.r - 1)), dust: 12 + it.r * 4 }; }
   function asText(it) { var a = it.as && ASP[it.as]; return a ? '◆ ' + a.n + ': ' + a.d : ''; }
   // old saves: legendary gear made before aspects existed gets one now. Loot 2.0: old bonuses become tier 2, no greater. Never deletes items.
@@ -580,7 +580,6 @@
   }
   /* ---- Crafting 2.0: Polish (D4 masterwork), Upgrade stone, Reroll stone, Canal Water gamble ---- */
   var CM = {
-    shine: { n: 'Shine', d: 'From breaking Epic or better gear. Used to polish.', col: '#ffd86a' },
     upg: { n: 'Upgrade stone', d: 'Adds one more bonus to an item.', col: '#7ad66e' },
     rrl: { n: 'Reroll stone', d: 'Rerolls the numbers. Keeps the bonuses.', col: '#5aa8ff' },
     soak: { n: 'Canal water', d: 'A gamble. Could be great. Could hurt the item.', col: '#4fd2c2' },
@@ -588,7 +587,7 @@
   };
   function canCraft(it) { return !it.soak && !it.tr; }
   function canPolish(it) { return canCraft(it) && (it.t >= 10 || it.r >= 4) && (it.pol || 0) < 12; }
-  function polishCost(it) { var n = it.pol || 0; return { dust: 6 + n * 3 + it.r * 2, shine: 1 + Math.floor(n / 3) }; }
+  function polishCost(it) { var n = it.pol || 0; return { dust: 6 + n * 3 + it.r * 2 + 50 * (1 + Math.floor(n / 3)) }; }
   // returns the index of the boosted bonus on ranks 4, 8 and 12, else -1
   function polish(it) {
     it.pol = (it.pol || 0) + 1;
@@ -702,7 +701,7 @@
     return out;
   }
   function price(it) { return Math.round(sell(it) * 4); }
-  A.loot = { UM: UM, UMK: UMK, UMKC: UMKC, UMC: UMC, umText: umText, KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, maxItem: maxItem, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, shine: shine, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
+  A.loot = { UM: UM, UMK: UMK, UMKC: UMKC, UMC: UMC, umText: umText, KU: KU, KUK: KUK, UCOL: UCOL, kuText: kuText, CM: CM, canCraft: canCraft, canPolish: canPolish, polishCost: polishCost, polish: polish, room: room, upgrade: upgrade, rerollNums: rerollNums, soak: soak, maxItem: maxItem, TIDE_COST: TIDE_COST, tideItem: tideItem, power: power, compare: compare, seen: seen, chaseList: chaseList, chaseName: chaseName, bossFav: bossFav, TM: TM,
     SETS: SETS, SETK: SETK, SETCOL: SETCOL, LBASE: LBASE, imText: imText, BSIG: BSIG, bossSig: bossSig, makeItem: makeItem,
     col: function (it) { return it.st && SETS[it.st] ? SETCOL : it.ku || (it.q != null && !it.tr) ? UCOL : RAR[it.r].col; }, rname: function (it) { return it.st && SETS[it.st] ? 'Set' : it.ku || (it.q != null && !it.tr) ? 'Unique' : RAR[it.r].name; },
     RELIC: RELIC, RLK: RLK, ASP: ASP, ASK: ASK, TXT: TXT, affLines: affLines, affText: affText, rerollOpts: rerollOpts, enchantCost: enchantCost, salvage: salvage, imprintCost: imprintCost, asText: asText, migrate: migrate, ABIL: ABIL, abText: abText, lore: lore, UNIQ: UNIQ, PRE: PRE, BASE: BASE, SUFFIX: SUFFIX, SLOT: SLOT, EQS: EQS, slotOf: slotOf, BOX: BOX, boxValue: boxValue, openBox: openBox, shopStock: shopStock, price: price, RAR: RAR, AFF: AFF, TAB: TAB, drops: drops, bonus: bonus, stats: stats, statText: statText, name: name, sell: sell, temperCost: temperCost, matInfo: matInfo };

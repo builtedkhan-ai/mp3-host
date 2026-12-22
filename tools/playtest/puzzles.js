@@ -31,7 +31,7 @@ const OUT=(OUTD||'/tmp/playtest')+'/puzzles-'+VN;fs.mkdirSync(OUT,{recursive:tru
        cv.dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y,bubbles:true,pointerId:1}));cv.dispatchEvent(new PointerEvent('pointerup',{clientX:x,clientY:y,bubbles:true,pointerId:1}));await w(30)}
      return S.moves>m0||S.over?'ok':'no move'},k);
    if(tapR==='no move'){bad++;L(`TAP ${tag} 40 taps on the board did nothing`)}
-   const h=await p.evaluate(k=>{const S=ASC.pz.state();if(S.over||k==='fish'||k==='gather')return 'skip';document.querySelector('#pqH').click();return S.hl!=null?'ok':'none:'+document.querySelector('#pqM').textContent.slice(0,50)},k);
+   const h=await p.evaluate(k=>{const S=ASC.pz.state();if(S.over||k==='fish')return 'skip';document.querySelector('#pqH').click();return S.hl!=null?'ok':'none:'+document.querySelector('#pqM').textContent.slice(0,50)},k);
    if(h.startsWith('none')&&k!=='memory'){L(`HINT ${tag} no ring (${h})`)}
    if(!['search','fish','memory'].includes(k))await p.evaluate(()=>{const S=ASC.pz.state();if(!S.over)document.querySelector('#pqR').click()});
    await p.evaluate(()=>ASC.pz.solve(true));const t0=Date.now();let st;
@@ -51,7 +51,7 @@ const OUT=(OUTD||'/tmp/playtest')+'/puzzles-'+VN;fs.mkdirSync(OUT,{recursive:tru
  await p.evaluate(()=>{ASC.dbg.toHub()});await sleep(800);
  const has=await p.evaluate(()=>!!document.querySelector('#mQuiet'));if(!has)L('QUIET no hub button');else{
   const g0=await p.evaluate(()=>{const P=ASC.dbg.P;return {gold:P.gold,pearl:(P.cm&&P.cm.pearl)||0,dust:P.dust||0}});
-  for(let i=0;i<4;i++){await p.evaluate(()=>document.querySelector('#mQuiet').click());await sleep(700);if(i===0)await shot('quiet-board');
+  for(let i=0;i<3;i++){await p.evaluate(()=>document.querySelector('#mQuiet').click());await sleep(700);if(i===0)await shot('quiet-board');
     const ok=await p.evaluate(()=>{const b=[...document.querySelectorAll('#sheet [data-q]')].find(x=>!x.disabled&&!/done/i.test(x.textContent));if(!b)return false;b.click();return true});
     if(!ok){L(`QUIET job ${i} no open job button`);break}await sleep(600);await shot(`quiet-job${i}`);
     const k=await p.evaluate(()=>document.documentElement.dataset.pz);await p.evaluate(()=>ASC.pz.solve(true));

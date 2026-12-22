@@ -1,12 +1,12 @@
-/* materials.js: crafting materials, the 21-ore ladder, lord trophies, boss keepsakes and the Field guide (revamp job 2, Dec 2026).
+/* materials.js: crafting materials, the 21-ore ladder, lord trophies and the Field guide (revamp job 2, Dec 2026).
    Everything here talks to the engine through ASC.eng and ASC.hk hooks, so no fight code had to change.
    Save fields (made safe for old saves in cleanSave, engine/01):
-     P.ms  {id: count}   materials held (also boss keepsakes as 'k:<bossId>' and Unkept light as 'ul')
+     P.ms  {id: count}   materials held (Unkept light is 'ul')
      P.msf {id: n}       first time each one was found (Field guide). n = chapter index then
    Grades use the gear colours: 0 Common .. 5 Mythical, 6 Unkept (the Unmeasured cyan).
    One job per kind (see the revamp plan's cleanup section): KINDS[k].job says it.
    API for later jobs: ASC.mats = {M, KINDS, PLACES, ORES, BARS, LORDS, PICKS, GN, def, name, col, count, add, take, has, found,
-     trait, traitText, keepId, keepFor, lordDrop, placeOpen, open, openText, bagHtml, bagBind, guideHtml, guideBind, icon}
+     trait, traitText, lordDrop, depthOres, depthDrop, placeOpen, open, openText, bagHtml, bagBind, guideHtml, guideBind, icon}
    Icons: game-icons.net (CC BY 3.0) path data, written into ICON below by tools/mat-icons.js. Nothing is drawn. */
 (function(){
 'use strict';
@@ -24,16 +24,15 @@ const gcol=g=>g>=6?UKC:((ASC.loot&&ASC.loot.RAR&&ASC.loot.RAR[g])?ASC.loot.RAR[g
 const KINDS={
   ore:{n:'Ore',ic:'ore',job:'Smelt it into bars at the Forge. Bars make picks, gear bases and stones.'},
   bar:{n:'Bars',ic:'metal-bar',job:'Gear bases, picks and stones at the Forge.'},
-  wood:{n:'Wood, fibre and stone',ic:'wood-pile',job:'Tools, home upgrades and building projects at the Bench.'},
-  herb:{n:'Herbs and plants',ic:'herbs-bundle',job:'Cooking at the Kitchen: meals, tonics and oils.'},
+  wood:{n:'Wood, fibre and stone',ic:'wood-pile',job:'Tools and home upgrades at the Forge.'},
+  herb:{n:'Herbs and plants',ic:'herbs-bundle',job:'Cooking at the Kitchen: meals and tonics.'},
   fish:{n:'Fish',ic:'flatfish',job:'Cooking at the Kitchen.'},
   beast:{n:'Beast parts',ic:'animal-hide',job:'Gives its trait to Epic and better crafted gear. Also lures.'},
-  curio:{n:'Curios and gems',ic:'gems',job:'Inlays at the Jeweller.'},
-  trophy:{n:'Lord trophies',ic:'trophy',job:'Opens the next ore and makes its pick. Also lures.'},
-  keep:{n:'Boss keepsakes',ic:'trophy-cup',job:'Study: with a full Study bar, it lets you craft that boss\'s own item.'},
-  light:{n:'Unkept light',ic:'crystal-shine',job:'The Unkept Kiln only.'}
+  curio:{n:'Curios and gems',ic:'gems',job:'Set one into a ring or amulet at the Forge.'},
+  trophy:{n:'Lord trophies',ic:'trophy',job:'Picks, lures and Unmeasured items at the Forge.'},
+  light:{n:'Unkept light',ic:'crystal-shine',job:'Unmeasured items at the Forge.'}
 };
-const KORD=['ore','bar','wood','herb','fish','beast','curio','trophy','keep','light'];
+const KORD=['ore','bar','wood','herb','fish','beast','curio','trophy','light'];
 
 /* ---------- places (the 9 outing places). o = default opening chapter id until the story job sets it ---------- */
 const PLACES={
@@ -125,26 +124,26 @@ const RAW=[
    op = what opens it: s start, lord:<id>, place:<id>, all5 (all 5 early lords), pick:<tier>, deep (Deepglass found), kiln, later (a later lord) */
 const PICKS=['Starter pick','Copper pick','Iron pick','Brass pick','Mythril pick','Adamantium pick','Deepglass pick'];
 const ORE=[
-  ['o_copper','Copper ore',0,['grey','culv'],0,'s','Greywood edge and the Culverts','Copper tools, lamp fittings, Common bases',null],
-  ['o_tin','Tin ore',0,['culv'],0,'s','The Culverts','Bronze (with copper), solder for inlay settings',null],
+  ['o_copper','Copper ore',0,['grey','culv'],0,'s','Greywood edge and the Culverts','Copper bars: your first pick, and plain gear',null],
+  ['o_tin','Tin ore',0,['culv'],0,'s','The Culverts','Bronze bars (with copper), and setting stones into rings and amulets',null],
   ['o_coal','Coal',0,['culv','grey'],0,'s','Coal chutes in the Culverts, the Greywood quarry','Fuel for the smelter. Every bar needs some',null,'coal-pile'],
-  ['o_iron','Iron ore',0,['culv','cliff'],1,'s','The Culverts, the Breakwater cliffs','Iron tools, Uncommon bases, upgrade stones',null],
-  ['o_silver','Silver ore',1,['grey'],2,'lord:bristle','Greywood Deep, at night only','Rings, amulets, silver oil',['Moonbright','eli']],
-  ['o_gold','Gold ore',1,['culv'],2,'lord:clog','Old coin vaults deep in the Culverts','Inlay settings, luck and coin bonuses',['Glitter','gold'],'gold-nuggets'],
-  ['o_brass','Brassvein',1,['cliff'],2,'place:cliff','The Breakwater cliffs','Brass pick, Forge level 3, gear frames',['Steady frame','armor']],
-  ['o_prism','Sea prism',2,['tide'],3,'lord:pincer','Tide pool caves. Grows back each day','Water inlays, Jeweller level 2',['Tide-soaked','dmg'],'crystal-growth',1],
-  ['o_diamond','Diamond',2,['culv'],3,'lord:clog','Pressure pockets in the Culverts','Crit inlays, Rare bases',['Hard light','crit'],'cut-diamond',1],
-  ['o_cinder','Cinder ore',2,['culv'],3,'lord:clog','Hot vents in the Culverts\' Heart (bring a cooling meal)','Embersteel (with iron), fire oil',['Ember','crd']],
-  ['o_mythril','Mythril ore',3,['cliff','tide'],3,'lord:pincer','The cliffs\' Heart, deep tide caves','Mythril pick, Epic bases, the Mythril set',['Lightweight','mvs']],
-  ['o_zephyr','Zephyr ore',3,['cliff'],4,'lord:shrike','Cliff tops on windy days only. It floats up out of the rock','Speed and dodge pieces, zephyr bombs',['Updraft','kcd']],
-  ['o_rime','Rimesilver',3,['marsh'],4,'lord:lurker','Frozen pools in the marsh on cold nights','Frost oil, frost inlays',['Frostbite','cls']],
-  ['o_bloom','Bloomroot ore',3,['grey'],4,'all5','The Greywood\'s Heart, once all 5 early lords are beaten','Healing pieces, faster planters',['Bloom','regen'],'plant-roots'],
-  ['o_star','Starmetal',4,['grey','cliff','marsh','tide'],4,'lord:shrike','Falls as a shooting star on some nights, somewhere open','Reroll stones, the Starmetal set',['Star-forged','dmg'],'falling-star'],
-  ['o_storm','Stormglass',4,['cliff'],5,'pick:5','Where lightning hits the cliffs in a storm','Storm inlays, chain-lightning oil',['Charged','knk'],'lightning-tree',1],
-  ['o_adam','Adamantium ore',4,['iron'],4,'lord:slag','The first of the later places','Adamantium pick, Legendary bases, Forge level 5',['Unbending','armor']],
-  ['o_drown','Drownstone',4,['salt'],5,'lord:saltmaw','Deep water in a later place','Water-themed Legendary pieces',['Deep-weighted','mhp'],'stone-sphere'],
-  ['o_deep','Deepglass',5,['iron','salt','ice','hush'],5,'later','The Hearts of the later places. The weekly storm moves it','Deepglass pick, the Deepglass set, Heartsteel',['Deepsight','crit'],'crystal-shine'],
-  ['o_heart','Heartsteel',5,[],null,'deep','Not mined: smelted from Deepglass and a lord\'s heart','Mythical bases and recipes, the last Forge upgrade',['Living metal','leech'],'metal-bar'],
+  ['o_iron','Iron ore',0,['culv','cliff'],1,'s','The Culverts, the Breakwater cliffs','Iron bars: the Iron pick, stoves, and upgrade stones',null],
+  ['o_silver','Silver ore',1,['grey'],2,'lord:bristle','Greywood Deep, at night only','Silver bars: more damage to champions, and setting Rare stones',['Moonbright','eli']],
+  ['o_gold','Gold ore',1,['culv'],2,'lord:clog','Old coin vaults deep in the Culverts','Gold bars: more coin from fights, and setting the rarest stones',['Glitter','gold'],'gold-nuggets'],
+  ['o_brass','Brassvein',1,['cliff'],2,'place:cliff','The Breakwater cliffs','Brass bars: the Brass pick, Forge level 3, and armor',['Steady frame','armor']],
+  ['o_prism','Sea prism',2,['tide'],3,'lord:pincer','Tide pool caves. Grows back each day','Set it into a ring or amulet for damage',['Tide-soaked','dmg'],'crystal-growth',1],
+  ['o_diamond','Diamond',2,['culv'],3,'lord:clog','Pressure pockets in the Culverts','Set it into a ring or amulet for crit chance',['Hard light','crit'],'cut-diamond',1],
+  ['o_cinder','Cinder ore',2,['culv'],3,'lord:clog','Hot vents in the Culverts\' Heart (bring a cooling meal)','Embersteel bars (with iron): Forge level 4, and crit damage',['Ember','crd']],
+  ['o_mythril','Mythril ore',3,['cliff','tide'],3,'lord:pincer','The cliffs\' Heart, deep tide caves','Mythril bars: the Mythril pick, Forge level 4, and move speed',['Lightweight','mvs']],
+  ['o_zephyr','Zephyr ore',3,['cliff'],4,'lord:shrike','Cliff tops on windy days only. It floats up out of the rock','Zephyr bars: your knack comes back faster. Also Zephyr bombs',['Updraft','kcd']],
+  ['o_rime','Rimesilver',3,['marsh'],4,'lord:lurker','Frozen pools in the marsh on cold nights','Rimesilver bars: more damage up close',['Frostbite','cls']],
+  ['o_bloom','Bloomroot ore',3,['grey'],4,'all5','The Greywood\'s Heart, once all 5 early lords are beaten','Bloomroot bars: gear that heals you over time',['Bloom','regen'],'plant-roots'],
+  ['o_star','Starmetal',4,['grey','cliff','marsh','tide'],4,'lord:shrike','Falls as a shooting star on some nights, somewhere open','Starmetal bars: Reroll stones, the best lantern, and damage',['Star-forged','dmg'],'falling-star'],
+  ['o_storm','Stormglass',4,['cliff'],5,'pick:5','Where lightning hits the cliffs in a storm','Set it into a ring or amulet for knack damage',['Charged','knk'],'lightning-tree',1],
+  ['o_adam','Adamantium ore',4,['iron'],4,'lord:slag','The first of the later places','Adamantium bars: the Adamantium pick, Forge level 5, and armor',['Unbending','armor']],
+  ['o_drown','Drownstone',4,['salt'],5,'lord:saltmaw','Deep water in a later place','Drownstone bars: more max health',['Deep-weighted','mhp'],'stone-sphere'],
+  ['o_deep','Deepglass',5,['iron','salt','ice','hush'],5,'later','The Hearts of the later places. The weekly storm moves it','Deepglass bars: the Deepglass pick. Also Heartsteel',['Deepsight','crit'],'crystal-shine'],
+  ['o_heart','Heartsteel',5,[],null,'deep','Not mined: smelted from Deepglass and a lord\'s heart','Mythical gear, the last Forge level, and Masterwork',['Living metal','leech'],'metal-bar'],
   ['o_unkept','Unkept vein',6,PORD.slice(),'L','kiln','Deep-touched spots in any place, glowing cyan. Gather it with the Lantern','Unkept light for Unmeasured crafting',null,'crystal-shine']
 ];
 /* bars, for the smelter (job 4). from = [ore id, count] pairs; coal per bar; min = real minutes to smelt */
@@ -177,19 +176,17 @@ const PRICE=[2,5,12,30,80,200,0];
 function addDef(d){M[d.id]=d;return d}
 RAW.forEach(r=>addDef({id:r[0],n:r[1],k:r[2],g:r[3],pl:r[4],wh:r[5],tr:r[6]||null,ic:r[7]||null,rare:!!r[8],pr:PRICE[r[3]]}));
 ORE.forEach(r=>addDef({id:r[0],n:r[1],k:'ore',g:r[2],pl:r[3],pick:r[4],op:r[5],wh:r[6],mk:r[7],tr:r[8]||null,ic:r[9]||'ore',gem:!!r[10],pr:PRICE[r[2]],mined:r[4]!=null}));
-BARS.forEach(r=>addDef({id:r[0],n:r[1],k:'bar',g:r[2],from:r[3],coal:r[4],min:SMELT_MIN[r[2]],pl:[],wh:'Made at the Forge\'s smelter',tr:null,ic:'metal-bar',pr:PRICE[r[2]]*4,made:1}));
+BARS.forEach(r=>addDef({id:r[0],n:r[1],k:'bar',g:r[2],from:r[3],coal:r[4],min:SMELT_MIN[r[2]],pl:[],wh:'Smelted at the Forge',tr:null,ic:'metal-bar',pr:PRICE[r[2]]*4,made:1}));
 for(const id in LORDS){const L=LORDS[id],t=L.tr;addDef({id:t[0],n:t[1],k:'trophy',g:t[2],pl:[L.pl],lord:id,wh:'Dropped by '+L.n+', the lord of this place',tr:t[3],ic:t[4],pr:0})}
 addDef({id:'lord_heart',n:'Lord\'s heart',k:'trophy',g:5,pl:[],wh:'A rare drop from any lord',tr:null,ic:'heart-beats',pr:0});
-addDef({id:'ul',n:'Unkept light',k:'light',g:6,pl:[],wh:'Deep-touched spots, Unmeasured items you break, and a few big wins',tr:null,ic:'crystal-shine',pr:0});
-M.x_oil.jb='Oils at the Kitchen, and fuel for the Lantern.';M.x_thread.jb='Pouches, lures and cloth at the Bench.';
+addDef({id:'ul',n:'Unkept light',k:'light',g:6,pl:[],wh:'Glowing spots on trips, floor 40 and below in the Depths, Unmeasured items you break, and a few big wins',tr:null,ic:'crystal-shine',pr:0});
+M.x_oil.jb='Lanterns, bombs and the reading lamp at the Forge.';M.x_thread.jb='Pouches, rods and lures at the Forge.';
 Object.assign(M.o_heart,{from:[['o_deep',3],['lord_heart',1]],coal:4,min:SMELT_MIN[5],made:1});
 const ORES=ORE.map(r=>r[0]),PLMATS={};PORD.forEach(p=>PLMATS[p]=RAW.filter(r=>r[4].indexOf(p)>=0).map(r=>r[0]));
 
 /* ---------- helpers ---------- */
 const P=()=>{const e=E();return e&&e.P};
-function keepId(bossId){return 'k:'+bossId}
-function def(id){if(M[id])return M[id];if(typeof id==='string'&&id.slice(0,2)==='k:'){const e=E(),b=e&&e.BOSS&&e.BOSS[id.slice(2)];
-  const nm=b?(e.fillN?e.fillN(b.name||'Boss'):b.name):'Boss';return {id,n:nm+' keepsake',k:'keep',g:3,pl:[],boss:id.slice(2),wh:'Dropped by '+nm,tr:null,ic:'trophy-cup',pr:0}}return null}
+function def(id){return Object.prototype.hasOwnProperty.call(M,id)?M[id]:null}
 function name(id){const d=def(id);return d?d.n:id}
 function col(id){const d=def(id);return gcol(d?d.g:0)}
 function st(){const p=P();if(!p)return null;if(!p.ms||typeof p.ms!=='object')p.ms={};if(!p.msf||typeof p.msf!=='object')p.msf={};return p}
@@ -202,14 +199,13 @@ function take(id,n){const p=st();n=n==null?1:n;if(!p||(p.ms[id]|0)<n)return fals
 function trait(id){const d=def(id);if(!d||!d.tr||d.g<1)return null;const A=ASC.loot&&ASC.loot.AFF,a=A&&A[d.tr[1]];if(!a)return null;
   const v=+(a.v*TRV[d.g]).toFixed(a.v<1?2:1);return {n:d.tr[0],a:d.tr[1],v,u:a.u,text:d.tr[0]+': +'+v+a.u+' '+a.n}}
 function traitText(id){const t=trait(id);return t?t.text:''}
-/* which boss keepsakes can Study a chase item (BSIG maps boss id -> items) */
-function keepFor(itemKey){const S=ASC.loot&&ASC.loot.BSIG||{};return Object.keys(S).filter(b=>S[b].indexOf(itemKey)>=0)}
 /* place open: set by the outing or story jobs in P.out.open[id], else the default chapter */
 function chIx(id){const e=E();return e&&e.CHAP?e.CHAP.findIndex(c=>c.id===id):-1}
 function placeOpen(pl){const p=P(),d=PLACES[pl];if(!p||!d)return false;if(p.out&&p.out.open&&p.out.open[pl])return true;if(!d.o)return true;const i=chIx(d.o);return i>=0&&(p.ch|0)>i}
 function placeSeen(pl){if(!PLACES[pl].later)return true;const p=st();if(!p)return false;if(placeOpen(pl)&&p.out&&p.out.open&&p.out.open[pl])return true;return (PLMATS[pl]||[]).some(id=>p.msf[id])||!!p.msf[LORDS[Object.keys(LORDS).find(k=>LORDS[k].pl===pl)].tr[0]]}
 function lordBeaten(id){const p=P();return !!(p&&p.out&&p.out.lords&&p.out.lords[id])}
-function open(id){const d=def(id);if(!d||d.k!=='ore')return true;const o=d.op||'s',p=P();if(!p)return false;
+/* an ore you have already found somewhere (the Depths, an Uber, the trader) can be mined too, if the pick is good enough */
+function open(id){const d=def(id);if(!d||d.k!=='ore')return true;const o=d.op||'s',p=P();if(!p)return false;if(id!=='o_unkept'&&found(id))return true;
   if(o==='s')return true;if(o.slice(0,5)==='lord:')return lordBeaten(o.slice(5));if(o.slice(0,6)==='place:')return placeOpen(o.slice(6));
   if(o==='all5')return EARLY5.every(lordBeaten);if(o.slice(0,5)==='pick:')return !!(p.ws&&p.ws.pick>=+o.slice(5));if(o==='deep')return found('o_deep');
   if(o==='kiln')return !!(p.ws&&p.ws.kiln);if(o==='later')return ['slag','saltmaw','rime','heron'].some(lordBeaten);return false}
@@ -236,8 +232,7 @@ function rollKill(e,B){const q=B.q||{};let pl=placeOf(q.area||q.bg),city=false;i
   else if(kind==='elite'){if(Math.random()<.6){const k=1+(Math.random()<.35?1:0);for(let i=0;i<k;i++){const id=pickMat(pl,city);if(id)out.push([id,1])}}if(!city&&Math.random()<.04*(tide?2:1)){const r=rareOf(pl);if(r)out.push([r,1])}}
   else{const k=2+(Math.random()<.5?1:0);for(let i=0;i<k;i++){const id=pickMat(pl,city);if(id)out.push([id,1+(Math.random()<.3?1:0)])}
     const r=rareOf(pl);if(r&&Math.random()<.25*(tide?2:1))out.push([r,1]);
-    /* the boss's keepsake: story bosses with a chase item (BSIG). First kill always, then half the time */
-    const S=ASC.loot&&ASC.loot.BSIG||{},bid=e.id;if(bid&&S[bid]){const kid=keepId(bid);if(!found(kid)||Math.random()<.5)out.push([kid,1])}}
+    }
   return out}
 function tag(e,B,id,n){try{const d=def(id);B.lootFx.push({x:e.x+(Math.random()*28-14),y:e.y-8,col:gcol(d.g),r:Math.min(3,Math.max(1,d.g)),l:1.9,m:1.9,t:d.n+(n>1?' ×'+n:'')})}catch(_){}}
 /* chain onto the hooks world.js set (one function per hook name) */
@@ -254,6 +249,19 @@ function lordDrop(lordId,o){o=o||{};const L=LORDS[lordId];if(!L)return [];const 
   if(Math.random()<(o.hard?.15:.08))out.push(['lord_heart',1]);const r=rareOf(L.pl);if(r&&Math.random()<.5)out.push([r,1]);
   for(let i=0;i<3;i++){const id=pickMat(L.pl,false);if(id)out.push([id,1+(Math.random()<.4?1:0)])}return out}
 
+/* ---------- ore from the expedition board: every ore has a depth, so all 21 can be found without a pick ----------
+   DORE = the first Depths floor that pays each ore. A floor pays one of the three deepest ores it has reached (sometimes a common one);
+   a warden floor (every fifth) pays double. Heartsteel is smelted from Deepglass; the Unkept vein pays Unkept light once the Kiln is open. */
+const DORE=[['o_copper',1],['o_tin',1],['o_coal',1],['o_iron',2],['o_silver',5],['o_gold',7],['o_brass',9],['o_prism',11],['o_diamond',13],['o_cinder',15],['o_mythril',17],['o_zephyr',19],['o_rime',21],['o_bloom',23],['o_star',25],['o_storm',27],['o_adam',29],['o_drown',32],['o_deep',35],['o_unkept',40]];
+function kilnOn(){const p=P();return !!(p&&p.ws&&p.ws.kiln)}
+function depthOres(f){return DORE.filter(x=>x[1]<=f&&(x[0]!=='o_unkept'||kilnOn())).slice(-3).map(x=>x[0])}
+function depthDrop(f){const top=depthOres(f),out=[];const id=top[Math.floor(Math.random()*top.length)],g=M[id].g,two=f%5===0?2:1;
+  out.push(id==='o_unkept'?['ul',1]:[id,Math.max(1,(g<=1?4:g===2?3:2)+(Math.random()<.5?1:0))*two]);
+  if(Math.random()<.6||f<5){const c=['o_coal','o_iron','o_coal','o_tin'][Math.floor(Math.random()*4)];out.push([c,3+Math.floor(Math.random()*3)])}
+  if(two>1&&f>=20&&Math.random()<.12)out.push(['lord_heart',1]);
+  out.forEach(([i,n])=>add(i,n));return out}
+const listText=l=>l.map(([i,n])=>n+' '+name(i)).join(', ');
+
 /* ---------- icons (mask images from game-icons.net path data) ---------- */
 const icCache={};
 function icon(ic){ic=ICON[ic]?ic:'gems';if(icCache[ic])return icCache[ic];const d=ICON[ic]||'';
@@ -263,12 +271,15 @@ function icOf(id){const d=def(id);return d?(d.ic&&ICON[d.ic]?d.ic:KINDS[d.k].ic)
 
 /* ---------- Satchel: Materials section ---------- */
 let sel=null;
-function whereText(d){if(d.k==='keep')return d.wh;if(d.made)return d.wh;if(!d.pl.length)return d.wh;
-  const pls=d.pl.filter(placeSeen).map(p=>PLACES[p].n);return (pls.length?pls.join(', ')+'. ':'A place you haven\'t found yet. ')+d.wh}
+function whereText(d){if(d.made)return d.wh;if(!d.pl.length)return d.wh;
+  const pls=d.pl.filter(placeSeen).map(p=>PLACES[p].n);const dp=d.k==='ore'&&DORE.find(x=>x[0]===d.id);
+  if(dp&&!pls.length)return depthText(dp);
+  return (pls.length?pls.join(', ')+'. ':'A place you haven\'t found yet. ')+d.wh+(dp?'. '+depthText(dp):'')}
+const depthText=dp=>'The Depths, floor '+dp[1]+' and below';
 function card(id,inGuide){const d=def(id),es=E().esc,t=trait(id),n=count(id),c=gcol(d.g);
   return `<div class="mtcard" style="--c:${c}"><div class="mthd"><i class="mtic" style="--mi:${icon(icOf(id))}"></i><div><b style="color:${c}">${es(d.n)}</b><small>${GN[d.g]} · ${es(KINDS[d.k].n)}${n?` · You have ${n}`:''}</small></div></div>
   ${t?`<p class="mttr">◆ ${es(t.text)}</p>`:''}<p><b>Used for:</b> ${es(d.jb||(d.k==='ore'&&d.mk?d.mk+'.':KINDS[d.k].job))}</p><p><b>Found:</b> ${es(whereText(d))}</p>
-  ${d.k==='ore'&&d.pick!=null?`<p><b>Needs:</b> ${d.pick==='L'?'the Lantern':PICKS[d.pick]} · ${es(openText(id))}</p>`:''}
+  ${d.k==='ore'&&d.pick!=null?`<p><b>To mine it on a trip:</b> ${d.pick==='L'?'the Lantern':PICKS[d.pick]}${open(id)?'':' · '+es(openText(id))}</p>`:''}
   ${!inGuide&&d.pr&&n?`<div class="mtbtn"><button class="btn" data-mts="${es(id)}">Sell 1 · ${d.pr} coin</button></div>`:''}</div>`}
 function bagHtml(){const p=st();if(!p)return '';const es=E().esc,ids=Object.keys(p.ms).filter(id=>p.ms[id]>0&&def(id));
   if(sel&&!(p.ms[sel]>0))sel=null;
@@ -286,14 +297,12 @@ function guideHtml(){const p=st();if(!p)return '';const es=E().esc;
   const tile=id=>{const d=def(id),f=found(id);return `<button class="itl mtl${f?'':' lk2'}${gSel===id?' on':''}" data-gm="${es(id)}" style="--c:${f?gcol(d.g):'#3a3f4a'}" aria-label="${f?es(d.n):'Not found yet'}"><i class="mtic" style="--mi:${icon(icOf(id))}"></i>${f?'':'<em>?</em>'}</button>`};
   const det=list=>gSel&&list.indexOf(gSel)>=0?(found(gSel)?card(gSel,1):`<div class="mtcard"><b>Not found yet</b><p>${es(GN[def(gSel).g])} · ${es(KINDS[def(gSel).k].n)}. ${PLACES[def(gSel).pl[0]]&&!placeSeen(def(gSel).pl[0])?'Somewhere you haven\'t been.':es(whereText(def(gSel)))}</p></div>`):'';
   const tot=Object.keys(M).filter(id=>M[id].k!=='bar'),fn=tot.filter(found).length;
-  let h=`<p class="wd-dim">${fn}/${tot.length} found. Fights drop the materials of the place you fight in.</p><div class="wd-tabs mtt">${[['places','Places'],['ores','Ores'],['keep','Keepsakes']].map(t=>`<button class="btn ${gTab===t[0]?'p':''}" data-gt="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+  let h=`<p class="wd-dim">${fn}/${tot.length} found. Fights drop the materials of the place you fight in.</p><div class="wd-tabs mtt">${[['places','Places'],['ores','Ores']].map(t=>`<button class="btn ${gTab===t[0]?'p':''}" data-gt="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   if(gTab==='places'){h+='<div class="mtpls">';for(const pl of PORD){const P2=PLACES[pl],seen=placeSeen(pl),L=LORDS[Object.keys(LORDS).find(k=>LORDS[k].pl===pl)],list=(PLMATS[pl]||[]).filter(id=>id.slice(0,2)!=='x_').concat([L.tr[0]]);
       h+=`<div class="mtpl"><div class="mtsub"><i style="--mi:${icon(seen?P2.ic:'compass')}"></i>${seen?es(P2.n):'A place you haven\'t found'}<span>${list.filter(found).length}/${list.length}</span></div>${seen?`<p class="wd-dim mtln">Lord: ${es(L.n)}, ${es(L.d)}.</p>`:''}<div class="igrid mtg">${list.map(tile).join('')}</div>${det(list)}</div>`}
     const ev=['x_thread','x_oil','lord_heart','ul'];h+=`<div class="mtpl"><div class="mtsub"><i style="--mi:${icon('compass')}"></i>Everywhere<span>${ev.filter(found).length}/${ev.length}</span></div><div class="igrid mtg">${ev.map(tile).join('')}</div>${det(ev)}</div></div>`}
-  else if(gTab==='ores'){h+=`<p class="wd-dim">${ORES.length} ores, from copper to the Unkept vein. A pick mines its own tier and every tier below it.</p><div class="mtore">`+ORES.map((id,i)=>{const d=M[id],f=found(id)||(id==='o_unkept'&&found('ul'));
+  else if(gTab==='ores'){h+=`<p class="wd-dim">${ORES.length} ores, from copper to the Unkept vein. Trips need the right pick. The Depths pay ore with no pick, and rarer the deeper you go.</p><div class="mtore">`+ORES.map((id,i)=>{const d=M[id],f=found(id)||(id==='o_unkept'&&found('ul'));
       return `<button class="mtrow${gSel===id?' on':''}" data-gm="${id}" style="--c:${gcol(d.g)}"><span class="mtn">${i+1}</span><i class="mtic" style="--mi:${icon(icOf(id))}"></i><b>${es(d.n)}</b><small>${GN[d.g]} · ${d.pick==null?'smelted':d.pick==='L'?'Lantern':PICKS[d.pick]}${f?' · found':''}</small></button>${gSel===id?card(id,1):''}`}).join('')+'</div>'}
-  else{const S=ASC.loot&&ASC.loot.BSIG||{},all=Object.keys(S),got=all.filter(b=>found(keepId(b)));
-    h+=`<p class="wd-dim">${got.length}/${all.length} keepsakes found. Bosses with their own item drop one. Study uses them to craft that item.</p>${got.length?`<div class="igrid mtg">${got.map(b=>tile(keepId(b))).join('')}</div>${det(got.map(keepId))}`:'<div class="note">None yet.</div>'}`}
   return h}
 function guideBind(el,re){el.querySelectorAll('[data-gm]').forEach(x=>x.addEventListener('click',()=>{gSel=gSel===x.dataset.gm?null:x.dataset.gm;E().au.sfx('ui');re()}));
   el.querySelectorAll('[data-gt]').forEach(x=>x.addEventListener('click',()=>{gTab=x.dataset.gt;gSel=null;E().au.sfx('ui');re()}))}
@@ -302,6 +311,6 @@ function guideBind(el,re){el.querySelectorAll('[data-gm]').forEach(x=>x.addEvent
 /* Credits (engine/08 reads ASC.credits) */
 (ASC.credits=ASC.credits||[]).push({t:'Materials and the Field guide',d:'The material, ore and place icons are from game-icons.net by Lorc, Delapouite and others (CC BY 3.0), taken from the Iconify copy of the set (@iconify-json/game-icons).',s:'game-icons.net · npmjs.com/package/@iconify-json/game-icons'});
 
-ASC.mats={M,KINDS,KORD,PLACES,PORD,PLMATS,ORES,BARS,LORDS,EARLY5,PICKS,GN,UKC,def,name,col:col,gcol,count,add,take,has,found,trait,traitText,keepId,keepFor,lordDrop,placeOf,placeOpen,placeSeen,open,openText,
+ASC.mats={M,KINDS,KORD,PLACES,PORD,PLMATS,ORES,BARS,LORDS,EARLY5,PICKS,GN,UKC,def,name,col:col,gcol,count,add,take,has,found,trait,traitText,lordDrop,DORE,depthOres,depthDrop,listText,placeOf,placeOpen,placeSeen,open,openText,
   bagHtml,bagBind,guideHtml,guideBind,icon,icOf,card,_roll:rollKill};
 })();

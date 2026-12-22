@@ -50,10 +50,7 @@
 #mQuiet::before,#mCrew::before,#mTown::before,#mJrn::before{content:"";flex:none;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 #mQuiet{--ic:var(--gi-quiet)}#mCrew{--ic:var(--gi-crew)}#mTown{--ic:var(--gi-town)}#mJrn{--ic:var(--gi-jrn)}
 #mBag{order:1!important}#mShop{order:2!important}#mNote{order:3!important}#mJrn{order:4!important}
-#mJobs{order:5!important}#mQuiet{order:6!important}#mPit{order:7!important}#mDepth{order:8!important}
-#mBty{order:9!important}#mUber{order:10!important}#mCrew{order:11!important}#mTown{order:12!important}
-#mPit,#mDepth,#mUber{color:#efe3c6!important}
-#mPit::before{background:linear-gradient(180deg,#ffe2a0,#e08a3a)!important}#mDepth::before{background:linear-gradient(180deg,#d6f6ff,#5fb8e0)!important}#mUber::before{background:linear-gradient(180deg,#ffc6c0,#d8443e)!important}
+#mBoard{order:5!important}#mQuiet{order:6!important}#mCrew{order:11!important}#mTown{order:12!important}
 #hub .menu .btn:not(.wide) small{font:italic 400 10.5px/1.1 Spectral,serif!important;letter-spacing:0;text-transform:none;opacity:.75;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #hub .menu .btn .dot,#hub .menu .btn>span>.dot{position:absolute;top:-4px;right:-4px}
 #hub .menu .btn:not(.wide)>span:empty{display:none}

@@ -173,10 +173,6 @@ input.nm{width:100%;height:54px;border-radius:5px;border:1px solid var(--line);b
 #tTrl{margin-top:12px;background:transparent;border:1px solid rgba(143,233,255,.45);color:#bfefff;font-size:14px;padding:8px 16px}
 #trSkip{position:fixed;right:calc(14px + var(--sar,0px));top:calc(14px + env(safe-area-inset-top));z-index:60;background:rgba(0,0,0,.55);color:#e8e0d0;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 14px;font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.08em}
 body.trailer #hud,body.trailer #banner,body.trailer #combo,body.trailer #toast{display:none!important}
-#mDepth{background:linear-gradient(180deg,#1b2a3a,#0f1822);border-color:#3f6c8f;color:#bfe9ff}
-#mDepth.lock{opacity:.5}
-#mUber{background:linear-gradient(180deg,#3a1414,#200b0b);border-color:#8f3f3f;color:#ffc9b8}
-#mUber.lock{opacity:.5}
 
 /* ===== HUD and menus, second pass: metal rims, real icons (game-icons.net), framed bars ===== */
 .ic{display:block;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
@@ -215,8 +211,8 @@ body.trailer #hud,body.trailer #banner,body.trailer #combo,body.trailer #toast{d
 .slot[data-sl=focus] .si{--ic:var(--ic-focus)}.slot[data-sl=gloves] .si{--ic:var(--ic-gloves)}.slot[data-sl=coat] .si{--ic:var(--ic-coat)}.slot[data-sl=hood] .si{--ic:var(--ic-hood)}.slot[data-sl=boots] .si{--ic:var(--ic-boots)}.slot[data-sl=ring1] .si,.slot[data-sl=ring2] .si{--ic:var(--ic-ring)}.slot[data-sl=amulet] .si{--ic:var(--ic-amulet)}
 #sheet .slot .si{width:24px;height:24px}
 .menu .btn:not(.p):not(.g):not(.wide){background:linear-gradient(180deg,rgba(54,50,46,.95),rgba(26,24,22,.95));border:1px solid rgba(201,164,98,.4);box-shadow:inset 0 1px 0 rgba(255,240,210,.12),inset 0 -2px 0 rgba(0,0,0,.4),0 3px 8px rgba(0,0,0,.45)}
-#mJobs::before,#mPit::before,#mDepth::before,#mBty::before,#mNote::before,#mShop::before,#mBag::before,#mUber::before,#mSet::before,#mMeas::before{content:"";width:20px;height:20px;flex:none;background:currentColor;opacity:.9;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-#mJobs{--ic:var(--ic-jobs)}#mPit{--ic:var(--ic-pit)}#mDepth{--ic:var(--ic-depth)}#mBty{--ic:var(--ic-bty)}#mNote{--ic:var(--ic-note)}#mShop{--ic:var(--ic-shop)}#mBag{--ic:var(--ic-bag)}#mUber{--ic:var(--ic-uber)}#mSet{--ic:var(--ic-set)}#mMeas{--ic:var(--ic-meas)}
+#mBoard::before,#mNote::before,#mShop::before,#mBag::before,#mSet::before,#mMeas::before{content:"";width:20px;height:20px;flex:none;background:currentColor;opacity:.9;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#mBoard{--ic:var(--ic-bty)}#mNote{--ic:var(--ic-note)}#mShop{--ic:var(--ic-shop)}#mBag{--ic:var(--ic-bag)}#mSet{--ic:var(--ic-set)}#mMeas{--ic:var(--ic-meas)}
 /* Loot 2.0 */
 .up{color:#7dff8a;font-weight:600}.dn{color:#ff7a6a}.dim{color:var(--dim)}
 .tt{font-size:11px;padding:0 4px;border-radius:3px;border:1px solid currentColor;opacity:.85}.tt.t1{color:#9a968e}.tt.t2{color:#cfd6dc}.tt.t3{color:#7ab8ff}.tt.t4{color:#ffb14a}

@@ -171,7 +171,7 @@ setInterval(()=>{if(CO&&E.mode!=='battle')coachOff()},1000);
 addEventListener('resize',()=>{if(CO&&CO.s!=null)coachStep(CO.s)});
 
 /* Lantern Row tour: four stops, tap to go on */
-const TOUR=[['mStory','<b>Story</b><br>Tap here to play the next chapter.'],['mJobs','<b>Job board</b><br>Need levels? Jobs give XP, coin and gear.'],['mBag','<b>Satchel</b><br>Your gear. Put on the best stuff you find.'],['mSet','<b>Settings</b><br>Back up your save here, so you never lose it.']];
+const TOUR=[['mStory','<b>Story</b><br>Tap here to play the next chapter.'],['mBoard','<b>Expedition board</b><br>Need levels? Jobs give XP, coin and gear.'],['mBag','<b>Satchel</b><br>Your gear. Put on the best stuff you find.'],['mSet','<b>Settings</b><br>Back up your save here, so you never lose it.']];
 let TO=null,tourN=0;
 function tourShow(){const L=layer();L.className='tour';const s=TOUR[TO.i],el=$(s[0]);
   if(!el||el.offsetParent===null||el.classList.contains('hide')){TO.i++;if(TO.i>=TOUR.length)return tourEnd();return tourShow()}

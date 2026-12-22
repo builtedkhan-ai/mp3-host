@@ -99,15 +99,6 @@ function uberTick(dt){const b=B.boss;if(!b||b.hp<=0||!b.uber)return;B.ubT=(B.ubT
   if(b.uph<2&&f<(b.uph?.33:.66)){b.uph++;banner(fmt(UB.ph,{n:b.uph+1}),UB.phS,1.8);au.sfx('bossRoar');B.shake=.5;
     for(let k=0;k<2;k++)spawnPack(UBADD[Math.floor(Math.random()*UBADD.length)],B.q.tier,.4+k*.6)}
   if(!b.enr2&&B.ubT>B.q.uber.enrage){b.enr2=1;b.dmg*=2.2;b.spd*=1.3;banner(UB.enr,UB.enrS,2);au.sfx('bossRoar');B.shake=.6}}
-function openUbers(){
-  if(P.lv<30){sheet(UB.title,`<p style="font-style:italic;color:var(--dim)">${esc(UB.locked)}</p>`);return}
-  P.ub=P.ub||{};
-  sheet(UB.title,`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">${esc(UB.intro)}</p>`+UBL.map((u,i)=>{const d=BOSS[u.id];if(!d)return '';
-    if(!ubSeen(u.id))return `<div class="card"><div class="tx"><b>???</b><small>${esc(UB.hidden)}</small></div></div>`;
-    const r=P.ub[u.id]||{k:0,best:0},ok=P.lv>=u.lv;
-    return `<div class="card"><div class="tx"><b>${esc(fillN(d.name||'?'))}</b><small>${esc(fmt(UB.tier,{n:ubTier(u)}))} · ${r.k?esc(fmt(UB.kills,{n:r.k}))+' · '+esc(fmt(UB.best,{t:fmtT(r.best)})):esc(UB.never)}</small></div>${ok?`<button class="btn p" data-ub="${i}">${esc(UB.fight)}</button>`:`<span class="tagp">${esc(fmt(UB.need,{n:u.lv}))}</span>`}</div>`}).join(''),
-    b=>b.querySelectorAll('[data-ub]').forEach(x=>x.addEventListener('click',()=>{sheetLock=null;closeSheet();ubFight(UBL[+x.dataset.ub])})));
-}
 function ubFight(u){const d=BOSS[u.id];if(!d)return;
   SC=null;if(mode!=='hub'){setMode('hub');au.music('hub')}
   const q={name:fillN(d.name||'Uber'),area:D_AREAS[(UBL.indexOf(u)*2+4)%D_AREAS.length],tier:ubTier(u),mission:'boss',canLose:1,waves:[],boss:u.id,
@@ -117,11 +108,10 @@ function ubFight(u){const d=BOSS[u.id];if(!d)return;
     if(!won){save();toHub(UB.lost);return}
     const tm=Math.round(q.ubT||0),first=!r.k;r.k++;r.best=r.best?Math.min(r.best,tm):tm;
     const g=800+P.lv*60+UBL.indexOf(u)*400,dd=60+UBL.indexOf(u)*30,bx=first?2:1;
-    P.gold+=g;P.dust=(P.dust||0)+dd;P.box=P.box||{};P.box.gild=(P.box.gild||0)+bx;bty('boss');
-    save();au.sfx('rankup');toHub(fmt(UB.won,{g,d:dd,b:bx>1?UB.gild2:UB.gild}));if(first)setTimeout(()=>toast(UB.first),2600)
+    P.gold+=g;P.dust=(P.dust||0)+dd;P.box=P.box||{};P.box.gild=(P.box.gild||0)+bx;bty('boss');const ore=UBORE[UBL.indexOf(u)]||[];if(ASC.mats)ore.forEach(([id,n])=>ASC.mats.add(id,n));
+    save();au.sfx('rankup');toHub(fmt(UB.won,{g,d:dd,b:bx>1?UB.gild2:UB.gild})+(ASC.mats?' · '+ASC.mats.listText(ore):''));if(first)setTimeout(()=>toast(UB.first),2600)
   },{retry:null});
 }
-$('mUber').addEventListener('click',()=>{au.sfx('ui');openUbers()});
 
 /* ---- bounties ---- */
 const BK=[['kill',l=>120+l*5,1],['elite',l=>5+Math.round(l/6),1],['boss',()=>2,1],['streak',l=>l<15?15:30,1],['floor',()=>5,0],['job',()=>3,1],['cache',()=>2,1],['coin',l=>300+l*40,1],['crit',l=>60+l*2,1],['skill',()=>25,1]];
@@ -130,17 +120,6 @@ function bState(){const d=dayKey();/* only a later day brings new notices: turni
   while(l.length<3){const b=av[Math.floor(r()*av.length)];if(!l.find(x=>x.k===b[0]))l.push({k:b[0],g:Math.round(b[1](P.lv)),n:0,c:0})}P.bt={day:d,l,all:0}}return P.bt}
 function bty(k,n,isMax){if(!P||TR)return;const s=bState();for(const b of s.l)if(b.k===k&&b.n<b.g){b.n=isMax?Math.max(b.n,n||0):b.n+(n||1);if(b.n>=b.g){b.n=b.g;toast(fmt(DT.bToast,{t:fmt(DT['bk_'+k],{g:b.g})}));au.sfx('streak')}}}
 const bReady=()=>{if(!P)return 0;const s=bState();return s.l.filter(b=>b.n>=b.g&&!b.c).length};
-function openBounties(){
-  const s=bState(),hrs=Math.ceil(((s.day+1)*864e5+new Date().getTimezoneOffset()*6e4-Date.now())/36e5);
-  sheet(DT.bounties,`<p style="color:var(--dim);margin:0 0 10px;font-style:italic">${esc(DT.bIntro)}</p>`+s.l.map((b,i)=>{const p=Math.min(1,b.n/b.g);
-    return `<div class="card"><div class="tx"><b>${esc(fmt(DT['bk_'+b.k],{g:b.g}))}</b><small>${b.n} / ${b.g} · ${esc(fmt(DT.bGot,{g:120+P.lv*25}))}</small><div class="xpb" style="margin-top:6px"><i style="width:${p*100}%"></i></div></div>${b.c?`<span class="tagp">${esc(DT.bDone)}</span>`:`<button class="btn p" data-b="${i}" ${p<1?'disabled':''}>${esc(DT.bClaim)}</button>`}</div>`}).join('')+
-    `<p style="color:var(--dim);font-size:14px">${esc(DT.bAll)}<br>${esc(fmt(DT.bNew,{h:hrs}))}</p>`,
-    b=>b.querySelectorAll('[data-b]').forEach(x=>x.addEventListener('click',()=>{const it=s.l[+x.dataset.b];if(!it||it.c||it.n<it.g)return;it.c=1;
-      P.gold+=120+P.lv*25;P.box=P.box||{};P.box.lock=(P.box.lock||0)+1;
-      if(!s.all&&s.l.every(z=>z.c)){s.all=1;P.box.reliq=(P.box.reliq||0)+1;au.sfx('rankup')}else au.sfx('loot');
-      save();refreshHub();openBounties()})));
-}
-
 /* ---- the Open Tally: a weekly gauntlet ---- */
 function weekKey(){return Math.floor((dayKey()+3)/7)}
 function weeklyTally(){
@@ -166,6 +145,4 @@ function rnHtml(){if(!P||(P.lv<MAXLV&&!P.rn))return '';const b=P.rb||{},f=rnFree
   `<div style="height:6px;border-radius:3px;background:#0006;margin:0 0 8px;overflow:hidden"><div style="height:100%;width:${pc}%;background:linear-gradient(90deg,#c9a25a,#ffe7a0)"></div></div>`+
   RNT.map(t=>{const n=b[t.k]||0;return `<div class="card"><div class="tx"><b>${t.n} <span class="tagp">${n}/${rnMaxT()}</span></b><small>${t.d} per point${n?' · now '+(+(n*t.v).toFixed(1))+(t.st==='crit'?'%':'%'):''}</small></div>${n<rnMaxT()?`<button class="btn p" data-rn="${t.k}" ${f<1?'disabled':''}>+1</button>`:''}</div>`}).join('')}
 function rnBind(b,re){b.querySelectorAll('[data-rn]').forEach(x=>x.addEventListener('click',()=>{if(rnFree()<1)return;P.rb=P.rb||{};const k=x.dataset.rn;if((P.rb[k]||0)>=rnMaxT())return;P.rb[k]=(P.rb[k]||0)+1;gearDirty();au.sfx('select');save();refreshHub();re()}))}
-$('mDepth').addEventListener('click',()=>{au.sfx('ui');openDepths()});
-$('mBty').addEventListener('click',()=>{au.sfx('ui');openBounties()});
 

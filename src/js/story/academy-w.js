@@ -8,10 +8,10 @@
 "ka_quietman":{"name":"The Quiet Man","title":"Grey coat, iron ring","look":{"hair":"#4a4a4a","hairStyle":"short","skin":"#d0b098","top":"#5a5a60","top2":"#3a3a40","pants":"#2a2a2e","eye":"#6a6a6a","beard":false,"horns":false,"crown":false,"glowEyes":false,"weapon":"none","weaponCol":"#d8d0c0"}}
 },
 "bosses":{
-"kw_rimestag":{"name":"The Rime Stag","title":"Something has been eating the deer","draw":"wolf","hp":3000,"dmg":38,"spd":150,"r":36,"s":2.6,"col":"#c8d8e0","bul":"#e8f4ff","pat":["lunge","chase","fan","lunge","ring","chase","summon:wolf"]},
-"kw_quietman":{"name":"The Quiet Man","title":"Grey coat, iron ring","draw":"person","cast":"ka_quietman","hp":3050,"dmg":40,"spd":160,"r":20,"s":1.2,"col":"#6a6a70","bul":"#d8d0c0","pat":["chase","fan","teleport","lunge","rain","chase","summon:knight"]},
-"kw_sexton":{"name":"The Sexton","title":"Rings the bell for the taken","draw":"wraith","hp":3300,"dmg":42,"spd":90,"r":38,"s":2.6,"col":"#4a4458","bul":"#c8b8ff","pat":["chase","slam","beam","summon:wraith","spiral","lunge","ring"]},
-"kw_examiner":{"name":"The Examiner","title":"Brass, keys and a stopwatch","draw":"golem","hp":3400,"dmg":40,"spd":60,"r":40,"s":2.6,"col":"#a88a48","bul":"#ffe7a0","pat":["slam","fan","ring","chase","rain","summon:golem","beam"]}
+"kw_rimestag":{"name":"The Rime Stag","title":"Something has been eating the deer","draw":"wolf","hp":2900,"dmg":37,"spd":150,"r":36,"s":2.6,"col":"#c8d8e0","bul":"#e8f4ff","pat":["lunge","chase","fan","lunge","ring","chase","summon:wolf"]},
+"kw_quietman":{"name":"The Quiet Man","title":"Grey coat, iron ring","draw":"person","cast":"ka_quietman","hp":5300,"dmg":47,"spd":160,"r":20,"s":1.2,"col":"#6a6a70","bul":"#d8d0c0","pat":["chase","fan","teleport","lunge","rain","chase","summon:knight"]},
+"kw_sexton":{"name":"The Sexton","title":"Rings the bell for the taken","draw":"wraith","hp":5000,"dmg":48,"spd":105,"r":38,"s":2.6,"col":"#4a4458","bul":"#c8b8ff","pat":["chase","slam","beam","summon:wraith","spiral","lunge","ring"]},
+"kw_examiner":{"name":"The Examiner","title":"Brass, keys and a stopwatch","draw":"golem","hp":5800,"dmg":47,"spd":100,"r":40,"s":2.6,"col":"#a88a48","bul":"#ffe7a0","pat":["slam","fan","ring","chase","rain","summon:golem","beam"]}
 },
 "chapters":[
 {"id":"kw1","act":2,"ord":6.8,"title":"Snow on the Steps","req":10,"blurb":"New term, fresh snow, and a name on a sign-up sheet that nobody asked to put there.",

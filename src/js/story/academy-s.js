@@ -5,8 +5,8 @@
 
 },
 "bosses":{
-"ks_charcoal":{"name":"The Charcoal Dog","title":"Kept by quiet men","draw":"wolf","hp":3800,"dmg":45,"spd":150,"r":34,"s":2.5,"col":"#2a2420","bul":"#ff9a50","pat":["lunge","chase","fan","lunge","summon:wolf","ring","chase"]},
-"ks_cass":{"name":"Cass Holloway","title":"Full, and no more","draw":"person","cast":"ka_cass","hp":4100,"dmg":46,"spd":170,"r":20,"s":1.2,"col":"#c8b070","bul":"#fff0c0","pat":["chase","fan","teleport","spiral","lunge","rain","beam","summon:wraith"]}
+"ks_charcoal":{"name":"The Charcoal Dog","title":"Kept by quiet men","draw":"wolf","hp":3800,"dmg":43,"spd":150,"r":34,"s":2.5,"col":"#2a2420","bul":"#ff9a50","pat":["lunge","chase","fan","lunge","summon:wolf","ring","chase"]},
+"ks_cass":{"name":"Cass Holloway","title":"Full, and no more","draw":"person","cast":"ka_cass","hp":3500,"dmg":38,"spd":170,"r":20,"s":1.2,"col":"#c8b070","bul":"#fff0c0","pat":["chase","fan","teleport","spiral","lunge","rain","beam","summon:wraith"]}
 },
 "chapters":[
 {"id":"ks1","act":3,"title":"Spring Term","req":17,"ord":12.2,"blurb":"The ice is letting go of the hill, and everybody has something to say about the bursary boy.",

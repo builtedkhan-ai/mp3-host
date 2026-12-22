@@ -294,7 +294,7 @@
 ["nar","On Seren's raider, chained to the foot of the mast, there's a Keeper in white. Fished out of the sea after some sinking or other. The eels found him before anybody found the key."],
 ["nar","He's open from the hip to the ribs. The deck under him is red and getting redder. And he's still holding his empty hands up in front of him, cupped, as if there's a lamp in them."],
 ["nar","{N} climbs over the rail to cut the chain. There's no point. The Keeper's pale eyes find him anyway, and go wide, the way Keepers' eyes never go."],
-["p2_keeper","You. A light with no rim doesn't go down easy."],
+["p2_keeper","You. A light with no rim. Somebody will come for that. It won't be us."],
 ["nar","Then the cupped hands drop into the red, and he's gone, still looking."],
 ["a10_seren","I was saving him for a trade. The eels didn't ask."],
 {"L":"me","R":"p2_oke"},

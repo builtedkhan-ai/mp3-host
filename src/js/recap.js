@@ -37,7 +37,7 @@ const ACT={
 25:"Home through Crane's cutters, {N} sent one question round the world. The city was dark under Grell's Charter, and children were being called down the hill. {N} went back to the Collegium, never read, and learned to hold like a floor. Under the hill an engine drank children and the Saltmere dead. Grell grabbed it and it took him. Wex burned the Charter, and the sea stopped.",
 26:"The sea went flat and warm and kept rising. A hurt Deepling hid in the harbour. Quill turned a plate inside out so it only counts what you give. Six shores came north, Hush on rafts. Crane sailed to cut the Root, Tamsin turned ten white ships with one sentence, and on Pia's stairs {N} finally held with room. On the eve, a stem of light rose out of the sea.",
 27:"The Flower opened and the sea came over the wall. The living and the dead held the black mile together. On the Present, Dad held the bow lamp lit through every stroke of Crane's saw, and Sallow sank the saw. Inside the stem, Crane killed Dad and {N} killed Crane. The heart shut tighter when {N} pushed, so he knelt and asked what it wanted. Something answered.",
-28:"The heart gives one seed at a time, and only when asked. Every shore asked and gave. The Root asked {N} for a share of his own light, and it grew back by morning. The Tithe stood down, Dad went into the sea under his own lamp, and the city swore its promise out loud. At New Year, Tamsin brought a bill of sale signed with the cup. That night the Brim came, and their oldest killed {N}. His light didn't go down with the tide.",
+28:"The heart gives one seed at a time, and only when asked. Every shore asked and gave. The Root asked {N} for a share of his own light, and it grew back by morning. The Tithe stood down, Dad went into the sea under his own lamp, and the city swore its promise out loud. At New Year, Tamsin brought a bill of sale signed with the cup. That night the Brim came, and their oldest killed {N} at the top of the Row, with Mom watching.",
 };
 const CH={
 c1:"On Measuring Day the plates went cold under {N}'s hands, and Quill stamped the lowest mark there is: E-minus, Negligible. The only job going was the sewers, forty a night, and the rent was late.",
@@ -46,7 +46,8 @@ ka3:"First day on the hill: sixtieth of sixty. Davy Haddow decided they're frien
 ka4:"In beast drill, Mother Scrape broke her chain and went for Davy. One small shot under the jaw killed her. Only Davy and Thorne saw whose shot it was.",
 ka5:"Kestrel is a Listener who hears casting, even through walls. Coyle said a bursary boy called Oswin grew too fast for a D, then 'went to sea'. {N} decided to find out what he is first.",
 ka6:"Under the west tower, after the Coal Wife, Davy looked at {N} through his Glass. Everyone has a line where they'll stop. {N} has none, and one bite from the plates, closing up.",
-ka7:"{N} fought Ansel Thorne, first on the board, lost slowly and hit him twice. Thorne's family reads him every Sunday on their own plate. In the Glass, his line sits right on top of him.",
+ka7:"{N} lasted forty-five seconds against Ansel Thorne, first on the board, and lost slowly; at the gate Thorne said his family's Sunday plate has kept him from growing for a year.",
+ka7w:"{N} put Ansel Thorne, first on the board, on his back in front of the whole year; at the gate Thorne asked for a rematch and said his family's Sunday plate has kept him from growing for a year.",
 ka8:"Bout week: {N} climbed from sixtieth to forty-fourth. Then a slip in his pigeonhole, with a tick on it: Professor Ashe, research floor, last day of term.",
 c2:"Pair work with Bran. {N} learned to fire two motes on purpose, then pushed past two into a ball of light that pulls and bursts. He called it Undertow.",
 c3:"Mom tore a lung and lost her laundry work. {N} guarded Ama's medicine boat from the Pells and their dog Deacon. Ama owes him one lie.",
@@ -271,7 +272,7 @@ c196:"{N} carried Dad down the stem. A seed with a flame in it lit Dad's bow lam
 c197:"Home, and Mom on the quay. No book this time: the whole city swore the promise out loud. Tamsin tore up the Tithe's Book, and the kept light fought, lost, and went home.",
 c198:"The lowest tide in two hundred years. The sums said the dead could go. Saltmere walked home, and Hester lay down on her own step.",
 c199:"Bran made Hush a lamp out of a biscuit tin. Ulla went home, and Ashe offered a desk on the hill. Davy looked through his ring: {N} still has no line, and it scared him.",
-c200:"Tamsin brought the oldest page, a bill of sale signed with the cup: balance owing. That night the Brim came up the Row, and their oldest killed {N}. His light didn't go down with the tide.",
+c200:"Tamsin brought the oldest page, a bill of sale signed with the cup: balance owing. That night the Brim came up the Row, and their oldest killed {N} at the top of the Row, with Mom watching.",
 };
 
 /* ---------- helpers ---------- */

@@ -750,7 +750,7 @@
 ["nar","\"Full,\" the old man says, close to his ear. \"And no more.\""],
 ["nar","Up on the stair, Mom has seen every second of it. The last time, on the stairs at home, she didn't make a sound. This time she does. Odile drops the boathook and holds her with both arms, and still nearly can't."],
 {"if":"c200_behind","then":[["nar","Right behind you, he said."]]},
-["think","I'm coming back. For every one of them."],
+["think","Up the stairs, Mom. Don't look. Please don't look."],
 ["nar","The old man lays him down on the cobbles at the top of Lantern Row, under the last lamp, and straightens his collar."],
 {"if":"c200_kept","then":[["nar","He finds the folded page inside the coat, and reads it by the lamp, and tucks it into his own pocket like a ticket."]],"else":[["nar","He pats the coat, finds nothing, and smiles as if that's all right. They have other pages."]]},
 ["nar","Then he pulls the needle out. It comes out white with frost. He puts his mittens back on and walks down the Row, not hurrying, and at the bottom the grey coats turn and go back down the Chain Steps into the canal, quiet as they came. Seren swings at him from the step. He steps round the blade the way you'd step round a puddle."],
@@ -760,7 +760,7 @@
 ["nar","It's cold. For the first time in his life, his hands are as cold as everybody else's."],
 {"bg":"harbourdusk"},
 ["nar","At dawn the tide goes out, the way it does every morning, and takes the night with it. Every light that ever went out goes down with it in the end, back to the Deep, the way lights do. Nell's, on the hill. Hester's whole street. Pia's. Dad's, far south, under his own lamp."],
-["nar","His doesn't."],
+["nar","His goes last, and slowest, and brighter than any of them, the way he did everything. Then the water closes over it, and the sea is just the sea."],
 {"title":"End of Part Two"},
 {"set":{"ren_dead":1}}
 ]}

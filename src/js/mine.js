@@ -99,7 +99,8 @@ function gen(mid,l,seed){const M=PL().MINES[mid],th=theme(M,l),r=rng(seed+l*7919
   {let lx=ent.x-1,ly=ent.y,bn=99;for(const c of [-1,1,-2,2,-3,3]){const x=ent.x+c;if(x<2||x>GW-3||L.t[ix(x,ent.y)]===1)continue;let y=ent.y;while(y>3&&L.t[ix(x,y-1)]!==1)y--;if(ent.y-y<bn){bn=ent.y-y;lx=x;ly=y}}for(const y of [ly,ly+1]){const i=ix(lx,y);if(L.t[i]===2){L.t[i]=0;L.ob[i]=null}}if(L.t[ix(lx,ly-1)]===1)L.t[ix(lx,ly-1)]=3;L.up={x:(lx+.5)*C,y:(ly+.45)*C};L.ladder={x:L.up.x,y:ly*C+10}}
   if(isCamp(M,l)){L.camp=1;const y=ent.y+.35;L.fire={x:(ent.x-1.7)*C,y:(y+.3)*C};L.anvil={x:(ent.x+2.3)*C,y:(y+.2)*C};L.deco.push({n:'fire',x:L.fire.x,y:L.fire.y},{n:'anvil',x:L.anvil.x,y:L.anvil.y},{n:'bedroll',x:(ent.x-2.4)*C,y:(y+1.3)*C,s:.9},{n:'bucket',x:(ent.x+1.5)*C,y:(y+1.5)*C});
     for(let a=-3;a<=3;a++)for(let b=0;b<=1;b++){const i=ix(clamp(ent.x+a,2,GW-3),clamp(ent.y+b,2,GH-3));if(L.t[i]===1||L.t[i]===2){L.t[i]=0;L.ob[i]=null;L.ore[i]=null}}}
-  for(const q of R){if(q===ent||r()<.25){L.deco.push({n:q===ent?'frame':'frame2',x:(q.x+.5)*C,y:(q.y+(q===ent?-1:-.3))*C,big:1});if(q===ent)L.lights.push([L.ent.x-70,L.up.y-70,150,.8,'#ffcf8a'],[L.ent.x+70,L.up.y-70,150,.8,'#ffcf8a'])}}
+  if(boss)for(const [a,b] of [[-5.6,-3],[5.6,-3],[-5.2,3.2],[5.2,3.2]]){const x=(far.x+.5+a)*C,y=(far.y+.5+b)*C;L.deco.push({n:'post',x,y,big:1,lamp:1});L.lights.push([x,y-60,230,.95,'#ffb45a'])}
+  for(const q of R){if(q.k==='boss')continue;if(q===ent||r()<.25){L.deco.push({n:q===ent?'frame':'frame2',x:(q.x+.5)*C,y:(q.y+(q===ent?-1:-.3))*C,big:1});if(q===ent)L.lights.push([L.ent.x-70,L.up.y-70,150,.8,'#ffcf8a'],[L.ent.x+70,L.up.y-70,150,.8,'#ffcf8a'])}}
   flood(L,ent.x,ent.y);dist(L);return L}
 const solid=(L,x,y)=>!inG(x,y)||L.t[ix(x,y)]!==0;
 const wall=(L,x,y)=>{if(!inG(x,y))return true;const i=ix(x,y);return L.t[i]===1||L.t[i]===3||!L.seen[i]};
@@ -154,7 +155,7 @@ let TR=null,CARRY='';
 const camp=l=>PL().MINES[TR.mid]&&isCamp(TR.M,l);
 function start(mid,o){o=o||{};if(!init())return;const e=E(),M=PL().MINES[mid],S=st(mid);if(!M||!S)return;
   const lvl=clamp(o.lvl|0||1,1,M.levels);S.trips++;
-  const T={mine:1,mid,M,seed:o.seed!=null?o.seed|0:(Date.now()%1e9)|0,l:0,t:0,bag:{},risk:{},oil:100,L:null,sw:null,pow:0,face:-1.5708,pk:[],ch:[],fall:[],wind:[],act:null,tgt:null,obj:'',o,from:lvl,kills:0,dug:0,found:[],ended:0,fade:0,picks:0,push:0,hl:0,made:[]};
+  const T={mine:1,mid,M,seed:o.seed!=null?o.seed|0:ASC.mine.seed||(Date.now()%1e9)|0,l:0,t:0,bag:{},risk:{},oil:100,L:null,sw:null,pow:0,face:-1.5708,pk:[],ch:[],fall:[],wind:[],act:null,tgt:null,obj:'',o,from:lvl,kills:0,dug:0,found:[],ended:0,fade:0,picks:0,push:0,hl:0,made:[]};
   const LB=M.boss&&bossStats(M.boss);if(LB){e.BOSS[LB.id]=LB;T.LB=LB}
   const q={id:'mine_'+mid,name:M.n,area:'mine',tier:tierAt(lvl),out:{w:GW*C,h:GH*C},waves:[],canLose:1,dark:.88,tip:''};
   TR=T;e.startBattle(q,won=>done(won));const B=e.B;if(!B)return;B.out=T;B.zm=1.12;load(T,lvl,1);hudOn(true);try{e.save()}catch(_){}}
@@ -320,8 +321,8 @@ function doAct(T,a){const e=E(),B=e.B,L=T.L;if(B.ended)return;
 function goDown(T){const B=E().B;B.p.inv=1.2;load(T,Math.min(T.M.levels,T.l+1));hudTick(T,1)}
 function home(){const T=TR,B=E().B;if(!T||!B||B.out!==T||B.ended)return;if(B.boss&&B.boss.hp>0){E().toast('Not while it is on you!');return}T.risk={};D().win()}
 function askHome(T){const e=E(),B=e.B;if(B.boss&&B.boss.hp>0){e.toast('Not while it is on you!');return}B.paused=true;hudPause(1);release();if(!ov){ov=document.createElement('div');ov.id='mnAnv';document.body.appendChild(ov)}
-  const ids=Object.keys(T.bag);ov.innerHTML=`<div class="olp gframe"><h3>Climb out?</h3>${ids.length?`<div class="mhaul">${ids.map(id=>`<span><img class="mic" src="${oreIc(id)}" alt="">${e.esc(MT().name(id))} ×${T.bag[id]}</span>`).join(' ')}</div>`:''}<p class="ihint">${ids.length?'You keep everything you carry.':'Your bag is still empty.'}</p><button class="btn p" id="mGoH">Go home</button><button class="btn" id="mStay">Keep digging</button></div>`;ov.className='';
-  $('mGoH').onclick=()=>{shut();home()};$('mStay').onclick=()=>{e.au.sfx('ui');shut()}}
+  const ids=Object.keys(T.bag);ov.innerHTML=`<div class="olp gframe"><h3>Climb out?</h3>${ids.length?`<div class="mhaul">${ids.map(id=>`<span><img class="mic" src="${oreIc(id)}" alt="">${e.esc(MT().name(id))} ×${T.bag[id]}</span>`).join(' ')}</div>`:''}<p class="ihint">${ids.length?'You keep everything you carry.':'Your bag is still empty.'}</p><button class="btn p" id="mnGoH">Go home</button><button class="btn" id="mnStay">Keep digging</button></div>`;ov.className='';
+  $('mnGoH').onclick=()=>{shut();home()};$('mnStay').onclick=()=>{e.au.sfx('ui');shut()}}
 /* the anvil: one ore, one pick. Uses what is in the bag first, then what is at home */
 function have(T,id){return (T.bag[id]|0)+MT().count(id)}
 function spend(T,id,n){const a=Math.min(n,T.bag[id]|0);if(a){T.bag[id]-=a;if(!T.bag[id])delete T.bag[id];if(T.risk[id]){T.risk[id]=Math.max(0,T.risk[id]-a);if(!T.risk[id])delete T.risk[id]}}if(n-a>0)MT().take(id,n-a)}
@@ -349,7 +350,7 @@ chain('outEnts',(ents,inView,g)=>{const B=E().B,T=B.out,L=T.L,v=T.v||view(1,20),
   const r0=Math.max(0,Math.floor(v[1]/C)),r1=Math.min(GH-1,Math.floor((v[3]+H)/C)),c0=Math.max(0,Math.floor(v[0]/(CK*C))),c1=Math.min(Math.ceil(GW/CK)-1,Math.floor(v[2]/(CK*C)));
   for(let r=r0;r<=r1;r++)ents.push({x:0,y:(r+1)*C-1,p2d:()=>{for(let c=c0;c<=c1;c++){const s=strip(L,r,c);if(s)g.drawImage(s,c*CK*C-MG,r*C-H-MG,CK*C+2*MG,C+H+2*MG)}marks(g,T,r)}});
   for(let y=r0;y<=r1;y++)for(let x=Math.max(0,Math.floor(v[0]/C));x<=Math.min(GW-1,Math.floor(v[2]/C));x++){const o=L.ob[ix(x,y)];if(o&&L.seen[o.i])ents.push(o.e||(o.e={x:(x+.5)*C,y:(y+.8)*C,p2d:()=>drawOb(g,T,o)}))}
-  for(const d of L.deco){const i=ix(clamp(Math.floor(d.x/C),0,GW-1),clamp(Math.floor(d.y/C),0,GH-1));if(!L.seen[i])continue;ents.push(d.e||(d.e={x:d.x,y:d.y+(d.big?0:6),p2d:()=>{const al=d.big&&p.y<d.y&&p.y>d.y-130&&Math.abs(p.x-d.x)<80?.4:1;spr(g,d.n,d.x,d.y,d.s,al);if(d.n==='fire'){const t=E().T,W=ASC.wfx;W.s(g,'wIcFlame1',W.at('wIcFlame1',t,1),d.x,d.y-24,38,{h:52})}if(d.n==='frame'){spr(g,'lamp',d.x-56,d.y-62,1);spr(g,'lamp',d.x+56,d.y-62,1)}}}))}
+  for(const d of L.deco){const i=ix(clamp(Math.floor(d.x/C),0,GW-1),clamp(Math.floor(d.y/C),0,GH-1));if(!L.seen[i])continue;ents.push(d.e||(d.e={x:d.x,y:d.y+(d.big?0:6),p2d:()=>{const al=d.big&&p.y<d.y&&p.y>d.y-130&&Math.abs(p.x-d.x)<80?.4:1;spr(g,d.n,d.x,d.y,d.s,al);if(d.n==='fire'){const t=E().T,W=ASC.wfx;W.s(g,'wIcFlame1',W.at('wIcFlame1',t,1),d.x,d.y-24,38,{h:52})}if(d.lamp){spr(g,'lamp',d.x-26,d.y-64,1);spr(g,'lamp',d.x+26,d.y-64,1)}if(d.n==='frame'){spr(g,'lamp',d.x-56,d.y-62,1);spr(g,'lamp',d.x+56,d.y-62,1)}}}))}
   for(const c of L.chests||[]){const i=ix(clamp(Math.floor(c.x/C),0,GW-1),clamp(Math.floor(c.y/C),0,GH-1));if(L.seen[i])ents.push({x:c.x,y:c.y,p2d:()=>spr(g,c.open?'chesto':'chest',c.x,c.y,c.big?1.4:1)})}
   // the ladder up stands against the wall behind the way in
   ents.push({x:L.ladder.x,y:L.ladder.y-4,p2d:()=>spr(g,'railv',L.ladder.x,L.ladder.y-26,.95)});
@@ -366,7 +367,7 @@ function drawOb(g,T,o){const L=T.L,X=(o.x+.5)*C,Y=(o.y+.8)*C,k=L.th.k,h=L.hl&&L.
   const c=T.tgt;if(c&&c.i===o.i&&!T.sw)ASC.wfx.ring(g,X,Y-2,30,12,'#ffd682',.5+.2*Math.sin(E().T*6))}
 chain('outLights',Ls=>{const B=E().B,T=B.out,L=T.L,t=E().T,p=B.p,o=T.oil/100;if(Ls[0]){Ls[0][2]*=(.62+.5*Math.min(1,o*1.6))*(1+(o<.2?.05*Math.sin(t*17):0));Ls[0][3]=o<=0?.75:1}
   const see=(x,y)=>L.seen[ix(clamp(Math.floor(x/C),0,GW-1),clamp(Math.floor(y/C),0,GH-1))];
-  for(const l of L.lights)Ls.push([l[0],l[1],l[2]*(1+.04*Math.sin(t*9+l[0])),l[3],l[4]]);if(L.l===1)Ls.push([L.ladder.x,L.ladder.y-50,170,.9,'#fff0d0']);if(L.fire)Ls.push([L.fire.x,L.fire.y-20,230*(1+.06*Math.sin(t*11)),1,'#ff9a4a']);
+  for(const l of L.lights)Ls.push([l[0],l[1],l[2]*(1+.04*Math.sin(t*9+l[0])),l[3],l[4]]);if(L.l===1)Ls.push([L.ladder.x,L.ladder.y-50,170,.9,'#fff0d0']);if(T.boss&&T.boss.hp>0)Ls.push([T.boss.x,T.boss.y-50,250,.95,'#ffc890']);if(L.fire)Ls.push([L.fire.x,L.fire.y-20,230*(1+.06*Math.sin(t*11)),1,'#ff9a4a']);
   if(L.shaft&&(L.shaft.open||see(L.shaft.x,L.shaft.y)))Ls.push([L.shaft.x,L.shaft.y,L.shaft.open?120:80,.5,'#cfe0ff']);for(const c of L.chests||[])if(!c.open&&see(c.x,c.y))Ls.push([c.x,c.y-12,80,.5,'#ffd37a']);
   // ore glints from the dark: close by, and through a little rock
   const gx=Math.floor(p.x/C),gy=Math.floor(p.y/C);let n=0;for(let y=Math.max(0,gy-8);y<=Math.min(GH-1,gy+8)&&n<46;y++)for(let x=Math.max(0,gx-7);x<=Math.min(GW-1,gx+7);x++){const i=ix(x,y),ob=L.ob[i];const id=ob?(L.seen[i]?ob.ore:null):L.ore[i];if(id&&(ob||L.d[i]<=2)){n++;Ls.push([(x+.5)*C,(y+.4)*C-(ob?14:H*.6),ob&&ob.big?80:PL().CRYSTAL[id]?56:40,PL().CRYSTAL[id]?.6:.34,MT().M[id]&&GL[id]||'#ffffff'])}
@@ -391,11 +392,13 @@ function hudEl(){if(hud)return hud;hud=document.createElement('div');hud.id='mnH
   document.body.appendChild(hud);const b=$('mnAct');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('dn');press()});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,e=>{e.preventDefault();b.classList.remove('dn');release()}));b.addEventListener('contextmenu',e=>e.preventDefault());
   $('mnHome').addEventListener('click',e=>{e.stopPropagation();if(TR)askHome(TR)});$('mnMap').addEventListener('click',e=>{e.stopPropagation();$('mnMap').classList.toggle('big')});
   addEventListener('keydown',e=>{if(!TR||e.repeat)return;if(/^[eEfF]$/.test(e.key))press()});addEventListener('keyup',e=>{if(TR&&/^[eEfF]$/.test(e.key))release()});return hud}
-function hudOn(on){hudEl().classList.toggle('hide',!on);document.body.classList.toggle('outing',!!on);document.body.classList.toggle('mining',!!on);if(!on){document.body.classList.remove('mcalm');if(ov)ov.className='hide'}$('mnMap').classList.remove('big');if(on){lastA='';lastB='';$('mnActI').style.cssText=pickCss(pickT());hudBag(TR)}}
+function hudOn(on){hudEl().classList.toggle('hide',!on);document.body.classList.toggle('outing',!!on);document.body.classList.toggle('mining',!!on);if(!on){document.documentElement.style.setProperty('--bossh','0px');document.body.classList.remove('mcalm');if(ov)ov.className='hide'}$('mnMap').classList.remove('big');if(on){lastA='';lastB='';$('mnActI').style.cssText=pickCss(pickT());hudBag(TR)}}
 function hudPause(on){if(hud)hud.classList.toggle('paused',!!on)}
 let lastA='',lastB='',ht=0;
 function hudBag(T){if(!hud||!T)return;const ids=Object.keys(T.bag).sort((a,b)=>(b===T.last)-(a===T.last)||PL().ORE[b].hp-PL().ORE[a].hp),k=ids.map(i=>i+T.bag[i]).join();if(k===lastB)return;lastB=k;$('mnBag').innerHTML=ids.slice(0,6).map(id=>`<span class="${id===T.last?'on':''}"><img src="${oreIc(id)}" alt="${E().esc(MT().name(id))}">${T.bag[id]}</span>`).join('')+(ids.length>6?`<span>+${ids.length-6}</span>`:'')}
 function hudTick(T,dt){const a=T.act,k=a?a.k:'none',L=T.L;if(k!==lastA){lastA=k;const b=$('mnAct');b.className=k==='none'?'off':k;const A=ACT[k]||['Dig','Stand by a wall'];$('mnActT').textContent=A[0];$('mnActS').textContent=A[1];$('mnActI').style.cssText=pickCss(pickT());$('mnHome').classList.toggle('hide',k!=='down')}
+  // the boss's bar pushes the lamp and the bag down
+  {const v=E().B.boss?1:0;if(v!==T.bh){T.bh=v;document.documentElement.style.setProperty('--bossh',v*(innerWidth>innerHeight?52:64)+'px')}}
   // nothing awake near him: the spell buttons step aside and Dig takes the thumb's place
   const B=E().B,p=B.p,calm=!B.boss&&!B.live.some(e=>hyp(e.x-p.x,e.y-p.y)<520)&&!B.en.some(e=>e.spawnT>0);T.calmT=calm?(T.calmT||0)+dt:0;const c=T.calmT>.9||(calm&&T.t<1);if(c!==T.calm){T.calm=c;T.noMotes=c;document.body.classList.toggle('mcalm',c)}
   if((ht++)%5)return;const f=$('mnOilF');f.style.width=T.oil.toFixed(1)+'%';$('mnOil').classList.toggle('low',T.oil<20);drawMap(T)}
@@ -415,7 +418,9 @@ function bind(el,again){el.querySelectorAll('[data-mfrom]').forEach(b=>b.addEven
 /* materials.js's detail card: where the mines have this ore */
 function where(id){const o=[];for(const k in PL().MINES){const M=PL().MINES[k],l=M.ores.findIndex(w=>w.some(a=>a[0]===id));if(l>=0)o.push(M.n+', from level '+(l+1))}return o.join(' · ')}
 
-ASC.mine={start,trip:()=>TR,S:id=>st(id||'deepcut'),init,ready,node,card,bind,where,carry(h){CARRY=h||''},home,down(){if(TR)goDown(TR)},press,release,gen,C,GW,GH,
+/* the pit head, drawn in the Greywood (outings.js) */
+function mouth(g,x,y){if(!art())return;for(const [n,a,b,s] of [['boulder_a0',-96,-34,1.1],['boulder_a2',92,-40,1.05]])spr(g,n,x+a,y+b,s);spr(g,'shaft',x,y,1.12);spr(g,'frame',x,y+6,1);spr(g,'lamp',x-56,y-56,1);spr(g,'lamp',x+56,y-56,1);spr(g,'cart',x+118,y+34,.8);spr(g,'boulder_a1',x-112,y+22,.9);const t=E().T;ASC.wfx.t(g,'light_01','#ffb34a',x-56,y-62,80,80,0,.4);ASC.wfx.t(g,'light_01','#ffb34a',x+56,y-62,80,80,0,.4+.05*Math.sin(t*9))}
+ASC.mine={mouth,start,trip:()=>TR,S:id=>st(id||'deepcut'),init,ready,node,card,bind,where,carry(h){CARRY=h||''},home,down(){if(TR)goDown(TR)},press,release,gen,C,GW,GH,
   go(x,y){const B=E().B;if(!B)return;B.p.x=x;B.p.y=y;B.cam.x=x;B.cam.y=y-30},dig(){const T=TR;if(!T||T.sw)return false;const c=aimCell(T,null,1);if(c){swing(T,c);return true}return false},hitCell:(i,p)=>TR&&hitCell(TR,i,p||99),act(){if(TR&&TR.act&&TR.act.k!=='dig')doAct(TR,TR.act)},
   ores:()=>{const L=TR&&TR.L;if(!L)return [];const o=[];for(let i=0;i<GW*GH;i++)if(L.ore[i])o.push([L.ore[i],i%GW,(i/GW)|0,L.d[i]]);return o},dbg:{flow,los,collide,solid,wall,blast:(x,y)=>blast(TR,E().B,{x,y}),rockfall:()=>rockfall(TR,E().B),load:l=>load(TR,l),anvil:()=>anvil(TR),shut}};
 })();

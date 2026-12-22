@@ -149,6 +149,9 @@ function layout(pid){if(LAY[pid])return LAY[pid];const D0=PL().PLACES[pid];const
     const room={x:L.RX+60,y:120+i*760,w:560,h:600};L.rooms.push(room);
     const off=(at.col||16)*(at.s||1)+34,sd=at.x>w/2?-1:1;
     L.hidden.push(Object.assign({},hd,{i,x:at.x+sd*off,y:at.y+18,prop:at,rr:room,stair:{x:room.x+room.w/2,y:room.y+room.h-60},chest:{x:room.x+room.w/2,y:room.y+150}}))});
+  // a mine you can walk into (mine.js): the clearest ground near the way in; only loose scenery moves for it
+  if(D0.mine&&ASC.mine){let b=null,bs=1e9;for(let y=ent.y-520;y<=ent.y-170;y+=50)for(let x=200;x<=w-200;x+=50){if(inWater(x,y,150)||onPath(x,y)<120||onPath(x,y)>380)continue;const keep=L.props.filter(p=>hyp(p.x-x,p.y-y)<170&&(p.node!=null||p.lamp!=null||p.land)).length+L.flat.filter(p=>p.node!=null&&hyp(p.x-x,p.y-y)<150).length;if(keep||hyp(x-L.stone.x,y-L.stone.y)<190||L.lamps.some(l=>hyp(x-l.x,y-l.y)<220)||L.hidden.some(q=>hyp(x-q.x,y-q.y)<200))continue;const s=L.props.filter(p=>hyp(p.x-x,p.y-y)<135).length*60+onPath(x,y);if(s<bs){bs=s;b={x,y,id:D0.mine}}}
+    if(b){L.mine=b;L.props=L.props.filter(p=>hyp(p.x-b.x,p.y-b.y)>=135)}}
   L.props.sort((a,b)=>a.y-b.y);
   // colliders (circles) in a grid
   L.grid={};const cell=200,addC=(o)=>{const gx=Math.floor(o.x/cell),gy=Math.floor(o.y/cell);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)(L.grid[(gx+i)+','+(gy+j)]=L.grid[(gx+i)+','+(gy+j)]||[]).push(o)};
@@ -303,7 +306,7 @@ function tick(dt){const B=E().B,T=B&&B.out;if(!T||T!==TRIP||B.ended)return;const
   if(T.surf){T.surf.t-=dt;const e=T.surf.e;if(T.surf.t<=0||!e||e.hp<=0){if(e&&e.hp>0){e.hp=0;e.spawnT=0;B.en=B.en.filter(x=>x!==e)}T.surf=null;T.noise=0}}
   packsTick(T,B,dt);lordTick(T,B);roomTick(T,B);
   // what can be done here
-  T.act=nearest(T,p);actUi(T);gatherTick(T,B,dt);
+  if(L.mine){const dx=p.x-L.mine.x,dy=(p.y-L.mine.y+8)*1.5,d=hyp(dx,dy)||1;if(d<46){p.x=L.mine.x+dx/d*46;p.y=L.mine.y-8+dy/d*46/1.5}}T.act=nearest(T,p);actUi(T);gatherTick(T,B,dt);
   T.obj=D0.n+(T.band&&BANDN[T.band]?' · '+BANDN[T.band]:T.room>=0?' · '+L.hidden[T.room].room:'');
   meterUi(T);}
 (function chainTick(){const old=HK.tick;HK.tick=function(a,b,c){if(old)try{old(a,b,c)}catch(err){console.warn('hk tick',err)}try{tick(a)}catch(err){console.warn('out tick',err)}}})();
@@ -328,7 +331,7 @@ function nearest(T,p){const L=T.L;let best=null,bd=NEAR;const ck=(o,d,a)=>{if(d<
   for(const n of T.nodes){if(n.used)continue;const d=hyp(p.x-n.x,p.y-n.y);if(d<bd){const wet=kindOf(n)!=='fish'&&L.water.some(o=>waterNow(T,o)==='deep'&&hyp(n.x-o.x,n.y-o.y)<o.r);if(!wet)ck(0,d,{k:'node',n})}}
   L.lamps.forEach((l,i)=>ck(0,hyp(p.x-l.x,p.y-l.y)-60,{k:'lamp',i}));
   ck(0,hyp(p.x-L.stone.x,p.y-L.stone.y)-10,{k:'stone'});
-  ck(0,hyp(p.x-L.ent.x,p.y-L.ent.y)-30,{k:'home'});
+  ck(0,hyp(p.x-L.ent.x,p.y-L.ent.y)-30,{k:'home'});if(L.mine)ck(0,hyp(p.x-L.mine.x,p.y-L.mine.y)-10,{k:'mine'});
   for(const H of L.hidden)ck(0,hyp(p.x-H.x,p.y-H.y),{k:st().hid[H.id]||H.open?'down':'clue',H});
   return best}
 const kindOf=n=>n.k||n.n.kind;
@@ -340,7 +343,7 @@ function actInfo(T,a){if(!a)return null;const M=MT(),S=st();
     return {t:(GV[kindOf(n)]||'Gather')+' · '+(d?d.n:''),hold:kindOf(n)!=='fish',need,col:d?M.col(id):null}}
   if(a.k==='lamp')return {t:(S.lamps[T.pid]||[])[a.i]?'Rest at the lamp':'Light the lamp'};
   if(a.k==='stone')return {t:S.sk[T.pid]?'Look at the map':'Read the map stone'};
-  if(a.k==='home')return {t:'Head home'};
+  if(a.k==='home')return {t:'Head home'};if(a.k==='mine')return {t:'Go into the mine'};
   if(a.k==='clue')return {t:a.H.act};if(a.k==='down')return {t:'Go down: '+a.H.room};
   if(a.k==='climb')return {t:'Climb back out'};if(a.k==='chest')return {t:'Open the chest'};return null}
 function doAct(T,a){const B=E().B,S=st(),L=T.L,e=E();if(!a||!B||B.ended)return;
@@ -350,6 +353,9 @@ function doAct(T,a){const B=E().B,S=st(),L=T.L,e=E();if(!a||!B||B.ended)return;
     return lampPanel(T,a.i)}
   if(a.k==='stone'){if(!S.sk[T.pid]){S.sk[T.pid]=1;e.au.sfx('unlock');e.toast('The map stone shows a rough sketch of this place.')}return openBig()}
   if(a.k==='home'){if(B.live.some(x=>x.hp>0&&hyp(x.x-B.p.x,x.y-B.p.y)<520))return e.toast('Not with foes this close.');return leave()}
+  if(a.k==='mine'){if(B.live.some(x=>x.hp>0&&hyp(x.x-B.p.x,x.y-B.p.y)<520))return e.toast('Not with foes this close.');
+    // what he gathered goes home with him; the mine is its own trip
+    const id=L.mine.id;bank(T);const h=commit(true,'mine');B.ended=1;try{B.S&&B.S.destroy&&B.S.destroy()}catch(_){}e.au.sfx('tele');ASC.mine.carry(h);ASC.mine.start(id,{});return}
   if(a.k==='clue'){a.H.open=1;e.au.sfx('unlock');e.puff(a.H.x,a.H.y-10,'#e9dfc8',20);e.banner(a.H.room,a.H.found,2.4);return}
   if(a.k==='down')return enterRoom(T,a.H);
   if(a.k==='climb'){B.p.x=a.H.x;B.p.y=a.H.y+50;B.cam.x=B.p.x;B.cam.y=B.p.y;T.room=-1;e.au.sfx('ui');return}
@@ -420,7 +426,7 @@ HK.outGround=function(g,k){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L;art
   // the den's ground and dead lords
   if(T.lordDone&&!T.lord){drawProp(g,'bones2',1,L.den.x-30,L.den.y,1.4);drawProp(g,'bones2',3,L.den.x+40,L.den.y+20,1.2)}};
 function nodeUsed(T,i){const n=T.nodes.find(x=>x.n.i===i);return !n||n.used}
-HK.outEnts=function(ents,inView,g){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,p=B.p;
+HK.outEnts=function(ents,inView,g){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,p=B.p;if(L.mine&&ASC.mine&&Math.abs(L.mine.x-B.cam.x)<900&&Math.abs(L.mine.y-B.cam.y)<900)ents.push({x:L.mine.x,y:L.mine.y-20,p2d:()=>ASC.mine.mouth(g,L.mine.x,L.mine.y)});
   for(const pr of L.props){if(!inView(pr)&&!(pr.y>B.cam.y&&Math.abs(pr.x-B.cam.x)<900&&pr.y-B.cam.y<900))continue;
     if(pr.d)ents.push(pr.d);else ents.push(pr.d={x:pr.x,y:pr.y,p2d:()=>drawPr(T,g,pr)})}
   if(T.rain&&T.pid==='grey'){for(const s of L.spots){const o=s._m||(s._m={x:s.x+20,y:s.y+10,p2d:()=>drawProp(g,'glowshroom',(s.x|0)%2,s.x+20,s.y+10,.9)});if(inView(o))ents.push(o)}}};
@@ -429,7 +435,7 @@ function drawPr(T,g,pr){const B=E().B,p=B.p;let al=1;
   const H=propH(pr.t,pr.i,pr.s);if(H>90&&p.y<pr.y&&p.y>pr.y-H*.95&&Math.abs(p.x-pr.x)<propW(pr.t,pr.i,pr.s)*.42)al=Math.min(al,.42);
   if(pr.lamp!=null&&!(st().lamps[T.pid]||[])[pr.lamp])al=Math.min(al,.85);
   drawProp(g,pr.t,pr.i,pr.x,pr.y,pr.s,al)}
-HK.outLights=function(Ls){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,t=E().T,lit=st().lamps[T.pid]||[];
+HK.outLights=function(Ls){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,t=E().T,lit=st().lamps[T.pid]||[];if(L.mine)Ls.push([L.mine.x,L.mine.y-60,230,.85,'#ffcf8a']);
   L.lamps.forEach((l,i)=>{if(lit[i])Ls.push([l.x,l.y-110,300*(1+.05*Math.sin(t*9+i)),1,'#ffcf7a']);else Ls.push([l.x,l.y-60,90,.45,'#c9a45e'])});
   if(T.pid==='grey')Ls.push([L.land.x,L.land.y-300,420,.9,'#ffd27a']);
   for(const n of T.nodes)if(!n.used&&(kindOf(n)==='unkept'||kindOf(n)==='ore'))Ls.push([n.x,n.y-14,kindOf(n)==='unkept'?140:48,kindOf(n)==='unkept'?.9:.35,kindOf(n)==='unkept'?'#8fe9ff':MT().col(n.m)]);

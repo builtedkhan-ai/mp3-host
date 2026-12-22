@@ -32,9 +32,10 @@ def pick(d):
     at, pos = shelf(items, 2048, 1); at.save(IMG + '/pick.webp', quality=84, method=6); print('pick', at.size, os.path.getsize(IMG + '/pick.webp') // 1024, 'KB')
     sz = {k: im.size for k, im in items}; T = sorted({k.split('_')[0] for k in S})
     return [[[[*pos['%s_%d_%d' % (t, f, dr)], *sz['%s_%d_%d' % (t, f, dr)], *S['%s_%d_%d' % (t, f, dr)]] for dr in range(8)] for f in range(6)] for t in T]
-def flare(name, src, cell, foot, h, mv):
+def flare(name, src, cell, foot, h, mv, lift=1):
     """A Flare-format sheet (8 rows: W NW N NE E SE S SW) -> the game's body format; foot: the ground point in a cell."""
     im = Image.open(os.path.join(ART, src)).convert('RGBA'); items, off = [], {}
+    if lift != 1: a = im.getchannel('A'); im = ImageEnhance.Brightness(im.convert('RGB')).enhance(lift); im.putalpha(a)  # dark sheets: lift them for a lamp-lit mine
     # the sheets carry a flat black ground shadow: the game draws its own, so faint pixels go
     for r in range(8):
         for c in sorted({c for L in mv.values() for c in L}):
@@ -51,8 +52,8 @@ ANT = {'stance': [0, 1, 2, 3], 'run': list(range(4, 12)), 'swing': [12, 13, 14, 
 GOL = {'stance': [0, 1, 2, 3], 'run': list(range(4, 12)), 'swing': [12, 13, 14, 15], 'cast': [18, 19, 13, 14]}
 A = {'at': '@asset:img/mine/props.webp', 'S': props(sys.argv[1]), 'pk': '@asset:img/mine/pick.webp', 'P': pick(sys.argv[2]), 'pr': 1.8, 'ck': '@asset:img/mine/cracks.webp',
      'g': {os.path.basename(f)[2:-5]: '@asset:img/mine/' + os.path.basename(f) for f in sorted(glob.glob(IMG + '/t_*.webp'))},
-     'b': {'m_ant': flare('m_ant', 'antlion.png', 128, (64, 86), 40, ANT), 'm_frost': flare('m_frost', 'ice_ant.png', 128, (64, 86), 44, ANT), 'm_ember': flare('m_ember', 'fire_ant.png', 128, (64, 86), 48, ANT),
-           'm_golem': flare('m_golem', 'golem6.png', 128, (64, 96), 76, GOL), 'm_groaner': None}}
+     'b': {'m_ant': flare('m_ant', 'antlion.png', 128, (64, 86), 40, ANT, 2.1), 'm_frost': flare('m_frost', 'ice_ant.png', 128, (64, 86), 44, ANT), 'm_ember': flare('m_ember', 'fire_ant.png', 128, (64, 86), 48, ANT),
+           'm_golem': flare('m_golem', 'golem6.png', 128, (64, 96), 76, GOL, 1.75), 'm_groaner': None}}
 A['b']['m_groaner'] = {**A['b']['m_golem'], 'k': round(A['b']['m_golem']['k'] * 2.0, 3)}
 open(ROOT + '/src/js/mine-art.js', 'w').write('/* mine-art.js: written by tools/mine-art/pack.py, never edit by hand. Sources, authors and licences: tools/mine-art/README.md\n   and Settings > Credits. S: prop -> [x,y,w,h,anchorX,anchorY,pixels per battle unit]; P[tier][swing frame][turn] -> [x,y,w,h,dx,dy] from Ren\'s hands. */\n(window.ASC=window.ASC||{}).mineArt=' + json.dumps(A, separators=(',', ':')) + ';\n')
 print('mine-art.js', os.path.getsize(ROOT + '/src/js/mine-art.js') // 1024, 'KB')

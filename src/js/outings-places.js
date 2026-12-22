@@ -41,7 +41,7 @@ const LORDB={
 };
 
 const PLACES={
-  grey:{n:'The Greywood',sub:'Forest. At night the glow-moths come out. Rain means mushrooms.',area:'forest',w:1900,h:2700,
+  grey:{mine:'deepcut',n:'The Greywood',sub:'Forest. At night the glow-moths come out. Rain means mushrooms.',area:'forest',w:1900,h:2700,
     ground:{edge:'grey_edge',deep:'grey_deep',heart:'grey_heart',path:'grey_path',spot:'grey_glade',bed:'water',room:'grey_room'},
     shade:{edge:0,deep:.1,heart:.22},dark:[.4,.68],water:'brook',waterCol:'#3a7088',
     solid:{edge:[['pine',22,16],['pale',20,6]],deep:[['pine',22,14],['pale',20,10],['menhir',24,3]],heart:[['dead',18,14],['pine',22,8],['menhir',24,2]]},

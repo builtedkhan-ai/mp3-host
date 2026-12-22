@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="measured-build" content="measured-en-4ac2b964df">
+<meta name="measured-build" content="measured-en-11e758a46c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -43322,6 +43322,9 @@ function layout(pid){if(LAY[pid])return LAY[pid];const D0=PL().PLACES[pid];const
     const room={x:L.RX+60,y:120+i*760,w:560,h:600};L.rooms.push(room);
     const off=(at.col||16)*(at.s||1)+34,sd=at.x>w/2?-1:1;
     L.hidden.push(Object.assign({},hd,{i,x:at.x+sd*off,y:at.y+18,prop:at,rr:room,stair:{x:room.x+room.w/2,y:room.y+room.h-60},chest:{x:room.x+room.w/2,y:room.y+150}}))});
+  // a mine you can walk into (mine.js): the clearest ground near the way in; only loose scenery moves for it
+  if(D0.mine&&ASC.mine){let b=null,bs=1e9;for(let y=ent.y-520;y<=ent.y-170;y+=50)for(let x=200;x<=w-200;x+=50){if(inWater(x,y,150)||onPath(x,y)<120||onPath(x,y)>380)continue;const keep=L.props.filter(p=>hyp(p.x-x,p.y-y)<170&&(p.node!=null||p.lamp!=null||p.land)).length+L.flat.filter(p=>p.node!=null&&hyp(p.x-x,p.y-y)<150).length;if(keep||hyp(x-L.stone.x,y-L.stone.y)<190||L.lamps.some(l=>hyp(x-l.x,y-l.y)<220)||L.hidden.some(q=>hyp(x-q.x,y-q.y)<200))continue;const s=L.props.filter(p=>hyp(p.x-x,p.y-y)<135).length*60+onPath(x,y);if(s<bs){bs=s;b={x,y,id:D0.mine}}}
+    if(b){L.mine=b;L.props=L.props.filter(p=>hyp(p.x-b.x,p.y-b.y)>=135)}}
   L.props.sort((a,b)=>a.y-b.y);
   // colliders (circles) in a grid
   L.grid={};const cell=200,addC=(o)=>{const gx=Math.floor(o.x/cell),gy=Math.floor(o.y/cell);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)(L.grid[(gx+i)+','+(gy+j)]=L.grid[(gx+i)+','+(gy+j)]||[]).push(o)};
@@ -43476,7 +43479,7 @@ function tick(dt){const B=E().B,T=B&&B.out;if(!T||T!==TRIP||B.ended)return;const
   if(T.surf){T.surf.t-=dt;const e=T.surf.e;if(T.surf.t<=0||!e||e.hp<=0){if(e&&e.hp>0){e.hp=0;e.spawnT=0;B.en=B.en.filter(x=>x!==e)}T.surf=null;T.noise=0}}
   packsTick(T,B,dt);lordTick(T,B);roomTick(T,B);
   // what can be done here
-  T.act=nearest(T,p);actUi(T);gatherTick(T,B,dt);
+  if(L.mine){const dx=p.x-L.mine.x,dy=(p.y-L.mine.y+8)*1.5,d=hyp(dx,dy)||1;if(d<46){p.x=L.mine.x+dx/d*46;p.y=L.mine.y-8+dy/d*46/1.5}}T.act=nearest(T,p);actUi(T);gatherTick(T,B,dt);
   T.obj=D0.n+(T.band&&BANDN[T.band]?' · '+BANDN[T.band]:T.room>=0?' · '+L.hidden[T.room].room:'');
   meterUi(T);}
 (function chainTick(){const old=HK.tick;HK.tick=function(a,b,c){if(old)try{old(a,b,c)}catch(err){console.warn('hk tick',err)}try{tick(a)}catch(err){console.warn('out tick',err)}}})();
@@ -43501,7 +43504,7 @@ function nearest(T,p){const L=T.L;let best=null,bd=NEAR;const ck=(o,d,a)=>{if(d<
   for(const n of T.nodes){if(n.used)continue;const d=hyp(p.x-n.x,p.y-n.y);if(d<bd){const wet=kindOf(n)!=='fish'&&L.water.some(o=>waterNow(T,o)==='deep'&&hyp(n.x-o.x,n.y-o.y)<o.r);if(!wet)ck(0,d,{k:'node',n})}}
   L.lamps.forEach((l,i)=>ck(0,hyp(p.x-l.x,p.y-l.y)-60,{k:'lamp',i}));
   ck(0,hyp(p.x-L.stone.x,p.y-L.stone.y)-10,{k:'stone'});
-  ck(0,hyp(p.x-L.ent.x,p.y-L.ent.y)-30,{k:'home'});
+  ck(0,hyp(p.x-L.ent.x,p.y-L.ent.y)-30,{k:'home'});if(L.mine)ck(0,hyp(p.x-L.mine.x,p.y-L.mine.y)-10,{k:'mine'});
   for(const H of L.hidden)ck(0,hyp(p.x-H.x,p.y-H.y),{k:st().hid[H.id]||H.open?'down':'clue',H});
   return best}
 const kindOf=n=>n.k||n.n.kind;
@@ -43513,7 +43516,7 @@ function actInfo(T,a){if(!a)return null;const M=MT(),S=st();
     return {t:(GV[kindOf(n)]||'Gather')+' · '+(d?d.n:''),hold:kindOf(n)!=='fish',need,col:d?M.col(id):null}}
   if(a.k==='lamp')return {t:(S.lamps[T.pid]||[])[a.i]?'Rest at the lamp':'Light the lamp'};
   if(a.k==='stone')return {t:S.sk[T.pid]?'Look at the map':'Read the map stone'};
-  if(a.k==='home')return {t:'Head home'};
+  if(a.k==='home')return {t:'Head home'};if(a.k==='mine')return {t:'Go into the mine'};
   if(a.k==='clue')return {t:a.H.act};if(a.k==='down')return {t:'Go down: '+a.H.room};
   if(a.k==='climb')return {t:'Climb back out'};if(a.k==='chest')return {t:'Open the chest'};return null}
 function doAct(T,a){const B=E().B,S=st(),L=T.L,e=E();if(!a||!B||B.ended)return;
@@ -43523,6 +43526,9 @@ function doAct(T,a){const B=E().B,S=st(),L=T.L,e=E();if(!a||!B||B.ended)return;
     return lampPanel(T,a.i)}
   if(a.k==='stone'){if(!S.sk[T.pid]){S.sk[T.pid]=1;e.au.sfx('unlock');e.toast('The map stone shows a rough sketch of this place.')}return openBig()}
   if(a.k==='home'){if(B.live.some(x=>x.hp>0&&hyp(x.x-B.p.x,x.y-B.p.y)<520))return e.toast('Not with foes this close.');return leave()}
+  if(a.k==='mine'){if(B.live.some(x=>x.hp>0&&hyp(x.x-B.p.x,x.y-B.p.y)<520))return e.toast('Not with foes this close.');
+    // what he gathered goes home with him; the mine is its own trip
+    const id=L.mine.id;bank(T);const h=commit(true,'mine');B.ended=1;try{B.S&&B.S.destroy&&B.S.destroy()}catch(_){}e.au.sfx('tele');ASC.mine.carry(h);ASC.mine.start(id,{});return}
   if(a.k==='clue'){a.H.open=1;e.au.sfx('unlock');e.puff(a.H.x,a.H.y-10,'#e9dfc8',20);e.banner(a.H.room,a.H.found,2.4);return}
   if(a.k==='down')return enterRoom(T,a.H);
   if(a.k==='climb'){B.p.x=a.H.x;B.p.y=a.H.y+50;B.cam.x=B.p.x;B.cam.y=B.p.y;T.room=-1;e.au.sfx('ui');return}
@@ -43593,7 +43599,7 @@ HK.outGround=function(g,k){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L;art
   // the den's ground and dead lords
   if(T.lordDone&&!T.lord){drawProp(g,'bones2',1,L.den.x-30,L.den.y,1.4);drawProp(g,'bones2',3,L.den.x+40,L.den.y+20,1.2)}};
 function nodeUsed(T,i){const n=T.nodes.find(x=>x.n.i===i);return !n||n.used}
-HK.outEnts=function(ents,inView,g){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,p=B.p;
+HK.outEnts=function(ents,inView,g){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,p=B.p;if(L.mine&&ASC.mine&&Math.abs(L.mine.x-B.cam.x)<900&&Math.abs(L.mine.y-B.cam.y)<900)ents.push({x:L.mine.x,y:L.mine.y-20,p2d:()=>ASC.mine.mouth(g,L.mine.x,L.mine.y)});
   for(const pr of L.props){if(!inView(pr)&&!(pr.y>B.cam.y&&Math.abs(pr.x-B.cam.x)<900&&pr.y-B.cam.y<900))continue;
     if(pr.d)ents.push(pr.d);else ents.push(pr.d={x:pr.x,y:pr.y,p2d:()=>drawPr(T,g,pr)})}
   if(T.rain&&T.pid==='grey'){for(const s of L.spots){const o=s._m||(s._m={x:s.x+20,y:s.y+10,p2d:()=>drawProp(g,'glowshroom',(s.x|0)%2,s.x+20,s.y+10,.9)});if(inView(o))ents.push(o)}}};
@@ -43602,7 +43608,7 @@ function drawPr(T,g,pr){const B=E().B,p=B.p;let al=1;
   const H=propH(pr.t,pr.i,pr.s);if(H>90&&p.y<pr.y&&p.y>pr.y-H*.95&&Math.abs(p.x-pr.x)<propW(pr.t,pr.i,pr.s)*.42)al=Math.min(al,.42);
   if(pr.lamp!=null&&!(st().lamps[T.pid]||[])[pr.lamp])al=Math.min(al,.85);
   drawProp(g,pr.t,pr.i,pr.x,pr.y,pr.s,al)}
-HK.outLights=function(Ls){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,t=E().T,lit=st().lamps[T.pid]||[];
+HK.outLights=function(Ls){const B=E().B,T=B&&B.out;if(!T)return;const L=T.L,t=E().T,lit=st().lamps[T.pid]||[];if(L.mine)Ls.push([L.mine.x,L.mine.y-60,230,.85,'#ffcf8a']);
   L.lamps.forEach((l,i)=>{if(lit[i])Ls.push([l.x,l.y-110,300*(1+.05*Math.sin(t*9+i)),1,'#ffcf7a']);else Ls.push([l.x,l.y-60,90,.45,'#c9a45e'])});
   if(T.pid==='grey')Ls.push([L.land.x,L.land.y-300,420,.9,'#ffd27a']);
   for(const n of T.nodes)if(!n.used&&(kindOf(n)==='unkept'||kindOf(n)==='ore'))Ls.push([n.x,n.y-14,kindOf(n)==='unkept'?140:48,kindOf(n)==='unkept'?.9:.35,kindOf(n)==='unkept'?'#8fe9ff':MT().col(n.m)]);
@@ -43818,7 +43824,7 @@ const LORDB={
 };
 
 const PLACES={
-  grey:{n:'The Greywood',sub:'Forest. At night the glow-moths come out. Rain means mushrooms.',area:'forest',w:1900,h:2700,
+  grey:{mine:'deepcut',n:'The Greywood',sub:'Forest. At night the glow-moths come out. Rain means mushrooms.',area:'forest',w:1900,h:2700,
     ground:{edge:'grey_edge',deep:'grey_deep',heart:'grey_heart',path:'grey_path',spot:'grey_glade',bed:'water',room:'grey_room'},
     shade:{edge:0,deep:.1,heart:.22},dark:[.4,.68],water:'brook',waterCol:'#3a7088',
     solid:{edge:[['pine',22,16],['pale',20,6]],deep:[['pine',22,14],['pale',20,10],['menhir',24,3]],heart:[['dead',18,14],['pine',22,8],['menhir',24,2]]},
@@ -44054,7 +44060,8 @@ function gen(mid,l,seed){const M=PL().MINES[mid],th=theme(M,l),r=rng(seed+l*7919
   {let lx=ent.x-1,ly=ent.y,bn=99;for(const c of [-1,1,-2,2,-3,3]){const x=ent.x+c;if(x<2||x>GW-3||L.t[ix(x,ent.y)]===1)continue;let y=ent.y;while(y>3&&L.t[ix(x,y-1)]!==1)y--;if(ent.y-y<bn){bn=ent.y-y;lx=x;ly=y}}for(const y of [ly,ly+1]){const i=ix(lx,y);if(L.t[i]===2){L.t[i]=0;L.ob[i]=null}}if(L.t[ix(lx,ly-1)]===1)L.t[ix(lx,ly-1)]=3;L.up={x:(lx+.5)*C,y:(ly+.45)*C};L.ladder={x:L.up.x,y:ly*C+10}}
   if(isCamp(M,l)){L.camp=1;const y=ent.y+.35;L.fire={x:(ent.x-1.7)*C,y:(y+.3)*C};L.anvil={x:(ent.x+2.3)*C,y:(y+.2)*C};L.deco.push({n:'fire',x:L.fire.x,y:L.fire.y},{n:'anvil',x:L.anvil.x,y:L.anvil.y},{n:'bedroll',x:(ent.x-2.4)*C,y:(y+1.3)*C,s:.9},{n:'bucket',x:(ent.x+1.5)*C,y:(y+1.5)*C});
     for(let a=-3;a<=3;a++)for(let b=0;b<=1;b++){const i=ix(clamp(ent.x+a,2,GW-3),clamp(ent.y+b,2,GH-3));if(L.t[i]===1||L.t[i]===2){L.t[i]=0;L.ob[i]=null;L.ore[i]=null}}}
-  for(const q of R){if(q===ent||r()<.25){L.deco.push({n:q===ent?'frame':'frame2',x:(q.x+.5)*C,y:(q.y+(q===ent?-1:-.3))*C,big:1});if(q===ent)L.lights.push([L.ent.x-70,L.up.y-70,150,.8,'#ffcf8a'],[L.ent.x+70,L.up.y-70,150,.8,'#ffcf8a'])}}
+  if(boss)for(const [a,b] of [[-5.6,-3],[5.6,-3],[-5.2,3.2],[5.2,3.2]]){const x=(far.x+.5+a)*C,y=(far.y+.5+b)*C;L.deco.push({n:'post',x,y,big:1,lamp:1});L.lights.push([x,y-60,230,.95,'#ffb45a'])}
+  for(const q of R){if(q.k==='boss')continue;if(q===ent||r()<.25){L.deco.push({n:q===ent?'frame':'frame2',x:(q.x+.5)*C,y:(q.y+(q===ent?-1:-.3))*C,big:1});if(q===ent)L.lights.push([L.ent.x-70,L.up.y-70,150,.8,'#ffcf8a'],[L.ent.x+70,L.up.y-70,150,.8,'#ffcf8a'])}}
   flood(L,ent.x,ent.y);dist(L);return L}
 const solid=(L,x,y)=>!inG(x,y)||L.t[ix(x,y)]!==0;
 const wall=(L,x,y)=>{if(!inG(x,y))return true;const i=ix(x,y);return L.t[i]===1||L.t[i]===3||!L.seen[i]};
@@ -44109,7 +44116,7 @@ let TR=null,CARRY='';
 const camp=l=>PL().MINES[TR.mid]&&isCamp(TR.M,l);
 function start(mid,o){o=o||{};if(!init())return;const e=E(),M=PL().MINES[mid],S=st(mid);if(!M||!S)return;
   const lvl=clamp(o.lvl|0||1,1,M.levels);S.trips++;
-  const T={mine:1,mid,M,seed:o.seed!=null?o.seed|0:(Date.now()%1e9)|0,l:0,t:0,bag:{},risk:{},oil:100,L:null,sw:null,pow:0,face:-1.5708,pk:[],ch:[],fall:[],wind:[],act:null,tgt:null,obj:'',o,from:lvl,kills:0,dug:0,found:[],ended:0,fade:0,picks:0,push:0,hl:0,made:[]};
+  const T={mine:1,mid,M,seed:o.seed!=null?o.seed|0:ASC.mine.seed||(Date.now()%1e9)|0,l:0,t:0,bag:{},risk:{},oil:100,L:null,sw:null,pow:0,face:-1.5708,pk:[],ch:[],fall:[],wind:[],act:null,tgt:null,obj:'',o,from:lvl,kills:0,dug:0,found:[],ended:0,fade:0,picks:0,push:0,hl:0,made:[]};
   const LB=M.boss&&bossStats(M.boss);if(LB){e.BOSS[LB.id]=LB;T.LB=LB}
   const q={id:'mine_'+mid,name:M.n,area:'mine',tier:tierAt(lvl),out:{w:GW*C,h:GH*C},waves:[],canLose:1,dark:.88,tip:''};
   TR=T;e.startBattle(q,won=>done(won));const B=e.B;if(!B)return;B.out=T;B.zm=1.12;load(T,lvl,1);hudOn(true);try{e.save()}catch(_){}}
@@ -44275,8 +44282,8 @@ function doAct(T,a){const e=E(),B=e.B,L=T.L;if(B.ended)return;
 function goDown(T){const B=E().B;B.p.inv=1.2;load(T,Math.min(T.M.levels,T.l+1));hudTick(T,1)}
 function home(){const T=TR,B=E().B;if(!T||!B||B.out!==T||B.ended)return;if(B.boss&&B.boss.hp>0){E().toast('Not while it is on you!');return}T.risk={};D().win()}
 function askHome(T){const e=E(),B=e.B;if(B.boss&&B.boss.hp>0){e.toast('Not while it is on you!');return}B.paused=true;hudPause(1);release();if(!ov){ov=document.createElement('div');ov.id='mnAnv';document.body.appendChild(ov)}
-  const ids=Object.keys(T.bag);ov.innerHTML=`<div class="olp gframe"><h3>Climb out?</h3>${ids.length?`<div class="mhaul">${ids.map(id=>`<span><img class="mic" src="${oreIc(id)}" alt="">${e.esc(MT().name(id))} ×${T.bag[id]}</span>`).join(' ')}</div>`:''}<p class="ihint">${ids.length?'You keep everything you carry.':'Your bag is still empty.'}</p><button class="btn p" id="mGoH">Go home</button><button class="btn" id="mStay">Keep digging</button></div>`;ov.className='';
-  $('mGoH').onclick=()=>{shut();home()};$('mStay').onclick=()=>{e.au.sfx('ui');shut()}}
+  const ids=Object.keys(T.bag);ov.innerHTML=`<div class="olp gframe"><h3>Climb out?</h3>${ids.length?`<div class="mhaul">${ids.map(id=>`<span><img class="mic" src="${oreIc(id)}" alt="">${e.esc(MT().name(id))} ×${T.bag[id]}</span>`).join(' ')}</div>`:''}<p class="ihint">${ids.length?'You keep everything you carry.':'Your bag is still empty.'}</p><button class="btn p" id="mnGoH">Go home</button><button class="btn" id="mnStay">Keep digging</button></div>`;ov.className='';
+  $('mnGoH').onclick=()=>{shut();home()};$('mnStay').onclick=()=>{e.au.sfx('ui');shut()}}
 /* the anvil: one ore, one pick. Uses what is in the bag first, then what is at home */
 function have(T,id){return (T.bag[id]|0)+MT().count(id)}
 function spend(T,id,n){const a=Math.min(n,T.bag[id]|0);if(a){T.bag[id]-=a;if(!T.bag[id])delete T.bag[id];if(T.risk[id]){T.risk[id]=Math.max(0,T.risk[id]-a);if(!T.risk[id])delete T.risk[id]}}if(n-a>0)MT().take(id,n-a)}
@@ -44304,7 +44311,7 @@ chain('outEnts',(ents,inView,g)=>{const B=E().B,T=B.out,L=T.L,v=T.v||view(1,20),
   const r0=Math.max(0,Math.floor(v[1]/C)),r1=Math.min(GH-1,Math.floor((v[3]+H)/C)),c0=Math.max(0,Math.floor(v[0]/(CK*C))),c1=Math.min(Math.ceil(GW/CK)-1,Math.floor(v[2]/(CK*C)));
   for(let r=r0;r<=r1;r++)ents.push({x:0,y:(r+1)*C-1,p2d:()=>{for(let c=c0;c<=c1;c++){const s=strip(L,r,c);if(s)g.drawImage(s,c*CK*C-MG,r*C-H-MG,CK*C+2*MG,C+H+2*MG)}marks(g,T,r)}});
   for(let y=r0;y<=r1;y++)for(let x=Math.max(0,Math.floor(v[0]/C));x<=Math.min(GW-1,Math.floor(v[2]/C));x++){const o=L.ob[ix(x,y)];if(o&&L.seen[o.i])ents.push(o.e||(o.e={x:(x+.5)*C,y:(y+.8)*C,p2d:()=>drawOb(g,T,o)}))}
-  for(const d of L.deco){const i=ix(clamp(Math.floor(d.x/C),0,GW-1),clamp(Math.floor(d.y/C),0,GH-1));if(!L.seen[i])continue;ents.push(d.e||(d.e={x:d.x,y:d.y+(d.big?0:6),p2d:()=>{const al=d.big&&p.y<d.y&&p.y>d.y-130&&Math.abs(p.x-d.x)<80?.4:1;spr(g,d.n,d.x,d.y,d.s,al);if(d.n==='fire'){const t=E().T,W=ASC.wfx;W.s(g,'wIcFlame1',W.at('wIcFlame1',t,1),d.x,d.y-24,38,{h:52})}if(d.n==='frame'){spr(g,'lamp',d.x-56,d.y-62,1);spr(g,'lamp',d.x+56,d.y-62,1)}}}))}
+  for(const d of L.deco){const i=ix(clamp(Math.floor(d.x/C),0,GW-1),clamp(Math.floor(d.y/C),0,GH-1));if(!L.seen[i])continue;ents.push(d.e||(d.e={x:d.x,y:d.y+(d.big?0:6),p2d:()=>{const al=d.big&&p.y<d.y&&p.y>d.y-130&&Math.abs(p.x-d.x)<80?.4:1;spr(g,d.n,d.x,d.y,d.s,al);if(d.n==='fire'){const t=E().T,W=ASC.wfx;W.s(g,'wIcFlame1',W.at('wIcFlame1',t,1),d.x,d.y-24,38,{h:52})}if(d.lamp){spr(g,'lamp',d.x-26,d.y-64,1);spr(g,'lamp',d.x+26,d.y-64,1)}if(d.n==='frame'){spr(g,'lamp',d.x-56,d.y-62,1);spr(g,'lamp',d.x+56,d.y-62,1)}}}))}
   for(const c of L.chests||[]){const i=ix(clamp(Math.floor(c.x/C),0,GW-1),clamp(Math.floor(c.y/C),0,GH-1));if(L.seen[i])ents.push({x:c.x,y:c.y,p2d:()=>spr(g,c.open?'chesto':'chest',c.x,c.y,c.big?1.4:1)})}
   // the ladder up stands against the wall behind the way in
   ents.push({x:L.ladder.x,y:L.ladder.y-4,p2d:()=>spr(g,'railv',L.ladder.x,L.ladder.y-26,.95)});
@@ -44321,7 +44328,7 @@ function drawOb(g,T,o){const L=T.L,X=(o.x+.5)*C,Y=(o.y+.8)*C,k=L.th.k,h=L.hl&&L.
   const c=T.tgt;if(c&&c.i===o.i&&!T.sw)ASC.wfx.ring(g,X,Y-2,30,12,'#ffd682',.5+.2*Math.sin(E().T*6))}
 chain('outLights',Ls=>{const B=E().B,T=B.out,L=T.L,t=E().T,p=B.p,o=T.oil/100;if(Ls[0]){Ls[0][2]*=(.62+.5*Math.min(1,o*1.6))*(1+(o<.2?.05*Math.sin(t*17):0));Ls[0][3]=o<=0?.75:1}
   const see=(x,y)=>L.seen[ix(clamp(Math.floor(x/C),0,GW-1),clamp(Math.floor(y/C),0,GH-1))];
-  for(const l of L.lights)Ls.push([l[0],l[1],l[2]*(1+.04*Math.sin(t*9+l[0])),l[3],l[4]]);if(L.l===1)Ls.push([L.ladder.x,L.ladder.y-50,170,.9,'#fff0d0']);if(L.fire)Ls.push([L.fire.x,L.fire.y-20,230*(1+.06*Math.sin(t*11)),1,'#ff9a4a']);
+  for(const l of L.lights)Ls.push([l[0],l[1],l[2]*(1+.04*Math.sin(t*9+l[0])),l[3],l[4]]);if(L.l===1)Ls.push([L.ladder.x,L.ladder.y-50,170,.9,'#fff0d0']);if(T.boss&&T.boss.hp>0)Ls.push([T.boss.x,T.boss.y-50,250,.95,'#ffc890']);if(L.fire)Ls.push([L.fire.x,L.fire.y-20,230*(1+.06*Math.sin(t*11)),1,'#ff9a4a']);
   if(L.shaft&&(L.shaft.open||see(L.shaft.x,L.shaft.y)))Ls.push([L.shaft.x,L.shaft.y,L.shaft.open?120:80,.5,'#cfe0ff']);for(const c of L.chests||[])if(!c.open&&see(c.x,c.y))Ls.push([c.x,c.y-12,80,.5,'#ffd37a']);
   // ore glints from the dark: close by, and through a little rock
   const gx=Math.floor(p.x/C),gy=Math.floor(p.y/C);let n=0;for(let y=Math.max(0,gy-8);y<=Math.min(GH-1,gy+8)&&n<46;y++)for(let x=Math.max(0,gx-7);x<=Math.min(GW-1,gx+7);x++){const i=ix(x,y),ob=L.ob[i];const id=ob?(L.seen[i]?ob.ore:null):L.ore[i];if(id&&(ob||L.d[i]<=2)){n++;Ls.push([(x+.5)*C,(y+.4)*C-(ob?14:H*.6),ob&&ob.big?80:PL().CRYSTAL[id]?56:40,PL().CRYSTAL[id]?.6:.34,MT().M[id]&&GL[id]||'#ffffff'])}
@@ -44346,11 +44353,13 @@ function hudEl(){if(hud)return hud;hud=document.createElement('div');hud.id='mnH
   document.body.appendChild(hud);const b=$('mnAct');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('dn');press()});['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,e=>{e.preventDefault();b.classList.remove('dn');release()}));b.addEventListener('contextmenu',e=>e.preventDefault());
   $('mnHome').addEventListener('click',e=>{e.stopPropagation();if(TR)askHome(TR)});$('mnMap').addEventListener('click',e=>{e.stopPropagation();$('mnMap').classList.toggle('big')});
   addEventListener('keydown',e=>{if(!TR||e.repeat)return;if(/^[eEfF]$/.test(e.key))press()});addEventListener('keyup',e=>{if(TR&&/^[eEfF]$/.test(e.key))release()});return hud}
-function hudOn(on){hudEl().classList.toggle('hide',!on);document.body.classList.toggle('outing',!!on);document.body.classList.toggle('mining',!!on);if(!on){document.body.classList.remove('mcalm');if(ov)ov.className='hide'}$('mnMap').classList.remove('big');if(on){lastA='';lastB='';$('mnActI').style.cssText=pickCss(pickT());hudBag(TR)}}
+function hudOn(on){hudEl().classList.toggle('hide',!on);document.body.classList.toggle('outing',!!on);document.body.classList.toggle('mining',!!on);if(!on){document.documentElement.style.setProperty('--bossh','0px');document.body.classList.remove('mcalm');if(ov)ov.className='hide'}$('mnMap').classList.remove('big');if(on){lastA='';lastB='';$('mnActI').style.cssText=pickCss(pickT());hudBag(TR)}}
 function hudPause(on){if(hud)hud.classList.toggle('paused',!!on)}
 let lastA='',lastB='',ht=0;
 function hudBag(T){if(!hud||!T)return;const ids=Object.keys(T.bag).sort((a,b)=>(b===T.last)-(a===T.last)||PL().ORE[b].hp-PL().ORE[a].hp),k=ids.map(i=>i+T.bag[i]).join();if(k===lastB)return;lastB=k;$('mnBag').innerHTML=ids.slice(0,6).map(id=>`<span class="${id===T.last?'on':''}"><img src="${oreIc(id)}" alt="${E().esc(MT().name(id))}">${T.bag[id]}</span>`).join('')+(ids.length>6?`<span>+${ids.length-6}</span>`:'')}
 function hudTick(T,dt){const a=T.act,k=a?a.k:'none',L=T.L;if(k!==lastA){lastA=k;const b=$('mnAct');b.className=k==='none'?'off':k;const A=ACT[k]||['Dig','Stand by a wall'];$('mnActT').textContent=A[0];$('mnActS').textContent=A[1];$('mnActI').style.cssText=pickCss(pickT());$('mnHome').classList.toggle('hide',k!=='down')}
+  // the boss's bar pushes the lamp and the bag down
+  {const v=E().B.boss?1:0;if(v!==T.bh){T.bh=v;document.documentElement.style.setProperty('--bossh',v*(innerWidth>innerHeight?52:64)+'px')}}
   // nothing awake near him: the spell buttons step aside and Dig takes the thumb's place
   const B=E().B,p=B.p,calm=!B.boss&&!B.live.some(e=>hyp(e.x-p.x,e.y-p.y)<520)&&!B.en.some(e=>e.spawnT>0);T.calmT=calm?(T.calmT||0)+dt:0;const c=T.calmT>.9||(calm&&T.t<1);if(c!==T.calm){T.calm=c;T.noMotes=c;document.body.classList.toggle('mcalm',c)}
   if((ht++)%5)return;const f=$('mnOilF');f.style.width=T.oil.toFixed(1)+'%';$('mnOil').classList.toggle('low',T.oil<20);drawMap(T)}
@@ -44370,7 +44379,9 @@ function bind(el,again){el.querySelectorAll('[data-mfrom]').forEach(b=>b.addEven
 /* materials.js's detail card: where the mines have this ore */
 function where(id){const o=[];for(const k in PL().MINES){const M=PL().MINES[k],l=M.ores.findIndex(w=>w.some(a=>a[0]===id));if(l>=0)o.push(M.n+', from level '+(l+1))}return o.join(' · ')}
 
-ASC.mine={start,trip:()=>TR,S:id=>st(id||'deepcut'),init,ready,node,card,bind,where,carry(h){CARRY=h||''},home,down(){if(TR)goDown(TR)},press,release,gen,C,GW,GH,
+/* the pit head, drawn in the Greywood (outings.js) */
+function mouth(g,x,y){if(!art())return;for(const [n,a,b,s] of [['boulder_a0',-96,-34,1.1],['boulder_a2',92,-40,1.05]])spr(g,n,x+a,y+b,s);spr(g,'shaft',x,y,1.12);spr(g,'frame',x,y+6,1);spr(g,'lamp',x-56,y-56,1);spr(g,'lamp',x+56,y-56,1);spr(g,'cart',x+118,y+34,.8);spr(g,'boulder_a1',x-112,y+22,.9);const t=E().T;ASC.wfx.t(g,'light_01','#ffb34a',x-56,y-62,80,80,0,.4);ASC.wfx.t(g,'light_01','#ffb34a',x+56,y-62,80,80,0,.4+.05*Math.sin(t*9))}
+ASC.mine={mouth,start,trip:()=>TR,S:id=>st(id||'deepcut'),init,ready,node,card,bind,where,carry(h){CARRY=h||''},home,down(){if(TR)goDown(TR)},press,release,gen,C,GW,GH,
   go(x,y){const B=E().B;if(!B)return;B.p.x=x;B.p.y=y;B.cam.x=x;B.cam.y=y-30},dig(){const T=TR;if(!T||T.sw)return false;const c=aimCell(T,null,1);if(c){swing(T,c);return true}return false},hitCell:(i,p)=>TR&&hitCell(TR,i,p||99),act(){if(TR&&TR.act&&TR.act.k!=='dig')doAct(TR,TR.act)},
   ores:()=>{const L=TR&&TR.L;if(!L)return [];const o=[];for(let i=0;i<GW*GH;i++)if(L.ore[i])o.push([L.ore[i],i%GW,(i/GW)|0,L.d[i]]);return o},dbg:{flow,los,collide,solid,wall,blast:(x,y)=>blast(TR,E().B,{x,y}),rockfall:()=>rockfall(TR,E().B),load:l=>load(TR,l),anvil:()=>anvil(TR),shut}};
 })();

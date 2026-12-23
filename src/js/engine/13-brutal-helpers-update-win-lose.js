@@ -118,6 +118,7 @@ function updateBattle(rdt){
     if(e.stun>0&&(e.boss||e.elite)&&brutal())brStun(e);
     if(e.stun>0){e.stun-=dt;e.vx*=.85;e.vy*=.85}
     else if(e.boss)bossAI(e,dt);else enemyAI(e,dt);
+    if(B.out)hk('outFoe',e,dt); // mine.js: foes walk round walls
     let sf=1;if(e.slw>0){e.slw-=dt;sf=e.boss?.75:.45}if(e.rt>0){e.rt-=dt;sf*=.7}if(e.rlT>0){e.rlT-=dt;sf*=1.35}
     e.x=clamp(e.x+e.vx*dt*sf,30,AW-30);e.y=clamp(e.y+e.vy*dt*sf,40,AH-20);
   }

@@ -187,8 +187,9 @@ function drawStill(id,x,feetY,s,dir,o){const sp=sprGet(id);if(!sp)return false;o
 let renImg=null,renRed=null;
 function renGet(){const R=ASC.REN;if(!R)return null;if(!renImg){renImg=new Image();renImg.src=R.d}return renImg.complete&&renImg.naturalWidth?renImg:null}
 function renDir(a){return ((4+Math.round(a/(Math.PI/4)))%8+8)%8}
-function drawRen(p,hurt){const im=renGet();if(!im)return false;const R=ASC.REN.fr,K=B.kc,S=K&&K.sw;let an,i,a=null;const mv=Math.hypot(p.vx,p.vy)>25;
-  if(S&&S.ph==='swing'){an='swing';if(S.big){a=S.ang;i=renSpinI()}else{a=S.a;i=Math.max(0,Math.min(renSwN()-1,Math.round(renSwFi(S))))}}
+function drawRen(p,hurt){const im=renGet();if(!im)return false;const R=ASC.REN.fr,K=B.kc,S=K&&K.sw;let an,i,a=null;const mv=Math.hypot(p.vx,p.vy)>25,MN=p.mine; // mine.js: a pickaxe swing
+  if(MN){an='swing';a=MN.a;i=MN.f}
+  else if(S&&S.ph==='swing'){an='swing';if(S.big){a=S.ang;i=renSpinI()}else{a=S.a;i=Math.max(0,Math.min(renSwN()-1,Math.round(renSwFi(S))))}}
   else if(S){an='swing';a=S.a;i=renHoldI(S)}
   else if((p.castT>0||atkHeld&&!mv&&p.aimA!=null)&&R.shoot){an='shoot';a=p.aimA;p.rcT=(p.rcT||0)+1/60;i=p.rcT<.06?1:2}
   else if(mv){an='run';a=Math.atan2(p.vy,p.vx);i=Math.floor(T*15)%8}
@@ -196,7 +197,7 @@ function drawRen(p,hurt){const im=renGet();if(!im)return false;const R=ASC.REN.f
   if(a!=null)p.rdir=renDir(a);const d=p.rdir!=null?p.rdir:6,f=R[an][i][d];
   if(an!=='shoot')p.rcT=0;if(an==='shoot'&&d===0){const f2=R.shoot[i][4],k=REN_K;g.save();g.translate(p.x,0);g.scale(-1,1);g.translate(-p.x,0);g.drawImage(im,f2[0],f2[1],f2[2],f2[3],p.x+f2[4]*k,p.y+f2[5]*k,f2[2]*k,f2[3]*k);if(hurt&&renRed){g.globalAlpha=.55;g.drawImage(renRed,f2[0],f2[1],f2[2],f2[3],p.x+f2[4]*k,p.y+f2[5]*k,f2[2]*k,f2[3]*k)}g.restore();return true}
   const k=REN_K,dx=p.x+f[4]*k,dy=p.y+f[5]*k,w=f[2]*k,h=f[3]*k;
-  g.drawImage(im,f[0],f[1],f[2],f[3],dx,dy,w,h);
+  if(MN)MN.pre(g);g.drawImage(im,f[0],f[1],f[2],f[3],dx,dy,w,h);if(MN)MN.post(g);
   if(hurt){if(!renRed){renRed=document.createElement('canvas');renRed.width=im.naturalWidth;renRed.height=im.naturalHeight;const c=renRed.getContext('2d');c.drawImage(im,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='#ff5a4a';c.fillRect(0,0,renRed.width,renRed.height)}g.save();g.globalAlpha=.55;g.drawImage(renRed,f[0],f[1],f[2],f[3],dx,dy,w,h);g.restore()}
   return true}
 let renDark=null;

@@ -168,7 +168,8 @@ function drawBattle(){
     const tc=t.col||'#ff5a3a';if(t.k==='circle'){wT('circle_05',tc,t.x,t.y,t.r*2.3,t.r*2.3,0,.35+.4*f,null);wR(t.x,t.y,t.r,t.r,tc,.95);wT('circle_05',tc,t.x,t.y,t.r*2.3*f,t.r*2.3*f,0,.5,null)}
     else{const x2=t.x+Math.cos(t.a)*t.len,y2=t.y+Math.sin(t.a)*t.len;wB('trace_06',tc,t.x,t.y,x2,y2,t.w*2.6,t.beam?.35+.45*f:.5);if(t.beam)wB('trace_06',tc,t.x,t.y,x2,y2,t.w*1.5*f,.7)}
     g.restore()}
-  try{B.S.drawUnder(g)}catch(e){if(warned++<5)console.warn(e)}
+  const noMo=B.out&&(B.out.noMotes||B.p.mine); // mine.js: nothing to fight, or both hands on the pick
+  if(!noMo)try{B.S.drawUnder(g)}catch(e){if(warned++<5)console.warn(e)}
   tryDraw(rlDrawUnder);tryDraw(asxDrawUnder);tryDraw(umUnder);
   // blood on the ground, then the dead, under everyone still standing
   tryDraw(drawSplats);tryDraw(()=>drawDead(inView));
@@ -193,7 +194,7 @@ function drawBattle(){
     if(e.aff)tryDraw(()=>affDraw(g,e,topY));
     if(e.shOn>0){const hw=ss?24*SPK*e.s:e.r*1.7,hh=ss?33*SPK*e.s:e.r*1.9,cy=ss?e.y-25*SPK*e.s:e.y-e.r;wS('wFlShield',wAt('wFlShield',T,1),e.x,cy,hw*2.6,{h:hh*2.6,tint:'#9fe6ff',al:.75+.25*Math.sin(T*12)})}
   }
-  try{B.S.drawWorld(g)}catch(e){if(warned++<5)console.warn(e)}
+  if(!noMo)try{B.S.drawWorld(g)}catch(e){if(warned++<5)console.warn(e)}
   tryDraw(rlDrawTop);tryDraw(asxDrawTop);tryDraw(kitDraw);
   // enemy bullets
   for(const b of B.eb){if(b.arrow){wS('wFlArrow',0,b.x,b.y,30,{rot:Math.atan2(b.vy,b.vx)+Math.PI,blend:null});continue}

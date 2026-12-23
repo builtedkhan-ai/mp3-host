@@ -279,7 +279,7 @@ const depthText=dp=>'The Depths, floor '+dp[1]+' and below';
 function card(id,inGuide){const d=def(id),es=E().esc,t=trait(id),n=count(id),c=gcol(d.g);
   return `<div class="mtcard" style="--c:${c}"><div class="mthd"><i class="mtic" style="--mi:${icon(icOf(id))}"></i><div><b style="color:${c}">${es(d.n)}</b><small>${GN[d.g]} · ${es(KINDS[d.k].n)}${n?` · You have ${n}`:''}</small></div></div>
   ${t?`<p class="mttr">◆ ${es(t.text)}</p>`:''}<p><b>Used for:</b> ${es(d.jb||(d.k==='ore'&&d.mk?d.mk+'.':KINDS[d.k].job))}</p><p><b>Found:</b> ${es(whereText(d))}</p>
-  ${d.k==='ore'&&d.pick!=null?`<p><b>To mine it on a trip:</b> ${d.pick==='L'?'the Lantern':PICKS[d.pick]}${open(id)?'':' · '+es(openText(id))}</p>`:''}
+  ${d.k==='ore'&&d.pick!=null?`<p><b>To mine it on a trip:</b> ${d.pick==='L'?'the Lantern':PICKS[d.pick]}${open(id)?'':' · '+es(openText(id))}</p>`:''}${d.k==='ore'&&ASC.mine&&ASC.mine.where(id)?`<p><b>Mines:</b> ${es(ASC.mine.where(id))}</p>`:''}
   ${!inGuide&&d.pr&&n?`<div class="mtbtn"><button class="btn" data-mts="${es(id)}">Sell 1 · ${d.pr} coin</button></div>`:''}</div>`}
 function bagHtml(){const p=st();if(!p)return '';const es=E().esc,ids=Object.keys(p.ms).filter(id=>p.ms[id]>0&&def(id));
   if(sel&&!(p.ms[sel]>0))sel=null;

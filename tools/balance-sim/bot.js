@@ -72,7 +72,7 @@ async function fight(q,opt){opt=opt||{};window.__noLoop=1;window.__fast=1;q=JSON
   while(!B.ended&&B.t<(opt.max||300)){for(let i=0;i<6&&!B.ended;i++){botStep(B,sk);if(ext)ext(B);D.ub(1/30);steps++;const h=B.p.hp;if(h<lastHp){dmg+=lastHp-h;big=Math.max(big,(lastHp-h)/B.p.max)}lastHp=h;minHp=Math.min(minHp,h/B.p.max)}await sleep()}
   for(const k of ['a','d','w','s'])D.keys[k]=false;D.setAtk(false);
   return {big:+big.toFixed(2),won:B.won?1:0,to:B.ended?0:1,t:Math.round(B.t),hp:+(B.p.hp/B.p.max).toFixed(2),min:+minHp.toFixed(2),pots:B._pots||0,dps:Math.round(dmg/Math.max(1,B.t)/B.p.max*1000)/10,kills:B.kills,why:B.reason,wit:B.witness||"",prot:B.prot?Math.round(B.prot.hp):"",pw:B.ad&&B.ad.pw,sg:B.ad&&B.ad.surge,el:B.en.filter(e=>e.elite&&e.hp>0).length,n:B.live.length}}
-window.SIM={_mk:(c,g)=>mkP(c,g,null),_fight:(q,o)=>fight(q,o),_battles:battles,
+window.SIM={_step:(B,s)=>botStep(B,s),_mk:(c,g)=>mkP(c,g,null),_fight:(q,o)=>fight(q,o),_battles:battles,
  async story(chs,gear,reps,crew,bond){chs=String(chs).split(',').map(Number);reps=+reps||3;const out=[];
   for(const ch of chs){const bs=battles(ch);for(const q of bs){let W=0,T=0,H=0,M=0,Po=0,TO=0;let g='';
     for(let r=0;r<reps;r++){const pr=mkP(ch,gear,crew&&crew!=='-'?crew:null,+bond||0);g=pr.g;const f=await fight(q);W+=f.won;T+=f.t;H+=f.hp;M+=f.min;Po+=f.pots;TO+=f.to}
@@ -94,3 +94,36 @@ window.SIM.mats=async function(chs,gear){const D=ASC.dbg,M=ASC.mats,out=[];chs=S
   for(const k in g)tot[k]=(tot[k]||0)+g[k];
   out.push(`ch${c+1} ${q.id} area:${q.area||'-'} place:${M.placeOf(q.area)||'city('+'fallback)'} won ${f.won} kills ${f.kills} mats: ${Object.keys(g).map(k=>M.name(k)+' x'+g[k]).join(', ')||'none'}`)}}
  out.push('TOTAL '+Object.keys(tot).map(k=>M.name(k)+' x'+tot[k]).join(', '));return out.join('\n')};
+/* the mine (mine.js): the boss on the last level, or every cave of one level, at the strength of the given chapters.
+   CH=2 node tools/balance-sim/sim.js mine 20,41,80 avg 10          the boss
+   CH=2 node tools/balance-sim/sim.js mine 41 avg 6 5               the caves of level 5, one after the other */
+window.SIM.mine=async function(chs,gear,reps,lvl){const D=ASC.dbg,out=[];window.__noLoop=1;window.__fast=1;const real=ASC.mine.init();if(!real)return 'no mine';for(const c of String(chs).split(',').map(Number)){let W=0,T=0,big=0,left=0,hpB=0,why='';const n=+reps||6;
+ for(let r=0;r<n;r++){window.SIM._mk(c,gear);D.P.adp={r:1,n:0};D.P.pot=3;D.P.nas=1;D.P.ws={pick:3};const S=ASC.mine.S();S.day='';const l=+lvl||12;S.camps=[1,l];ASC.mine.start('deepcut',{lvl:l,seed:r*31+7});const B=D.B,T0=B.out,L=T0.L,C=ASC.mine.C;B.sd=1;B._aw=99999;B._ah=99999;
+  const caves=lvl?L.packs.slice():[{x:L.den.x,y:L.den.y,den:1}];let last=B.p.hp,sk={t:0};
+  for(const k of caves){if(B.ended)break;if(!k.den){for(let i=0;i<L.seen.length;i++)L.seen[i]=1}ASC.mine.go(k.x,k.y+(k.den?250:120));B.p.vx=B.p.vy=0;B.zone={x:k.x,y:k.y,r:k.den?430:300};const t0=B.t;let quiet=0;
+   while(!B.ended&&B.t-t0<(k.den?240:60)){for(let i=0;i<6&&!B.ended;i++){T0.oil=100;window.SIM._step(B,sk);if(B.intro)B.intro=null;D.ub(1/30);const h=B.p.hp;if(h<last)big=Math.max(big,(last-h)/B.p.max);last=h;if(B.boss)hpB=B.boss.max}
+    if(k.den){if(T0.bossDone)break}else{const a=B.en.some(e=>e.hp>0);quiet=a||!k.on?0:quiet+1;if(quiet>4||(!k.on&&B.t-t0>6))break}await new Promise(r=>setTimeout(r,0))}}
+  B.zone=null;const w=!B.ended&&B.p.hp>0&&(lvl||T0.bossDone);W+=w?1:0;T+=B.t;left+=Math.max(0,B.p.hp/B.p.max);if(!w)why=B.reason||why;try{D.keys.a=D.keys.d=D.keys.w=D.keys.s=false;D.setAtk(false);D.toHub()}catch(e){}}
+ out.push(`ch${c+1} ${lvl?'level '+lvl:'boss hp '+Math.round(hpB)} win ${W}/${n} avgT ${Math.round(T/n)}s endHp ${(left/n).toFixed(2)} biggest hit ${(big*100).toFixed(0)}% ${why}`)}return out.join('\n')};
+/* plays the whole mine the way a thumb does: only moves (leaning on rock digs it) and presses the button; fights what wakes.
+   CH=0 node tools/balance-sim/sim.js minewalk 41 avg 3 [firstLevel] [lastLevel]    one line per level: time, blocks, ore, oil, foes, stuck */
+window.SIM.minewalk=async function(ch,gear,seeds,l0,l1){const D=ASC.dbg,M=ASC.mine,C=M.C,GW=M.GW,GH=M.GH,out=[];window.__noLoop=1;window.__fast=1;M.init();
+ for(let sd=1;sd<=(+seeds||1);sd++){window.SIM._mk(+ch,gear);D.P.ws={pick:0};D.P.ms={};const S=M.S();S.camps=[1,4,7,10];S.day='';M.start('deepcut',{lvl:+l0||1,seed:sd*101});const T=M.trip(),B=D.B;B.sd=1;B._aw=B._ah=99999;const sk={t:0};let picks=[];
+  for(;;){const L=T.L,lv=T.l,t0=B.t,d0=T.dug,p=B.p;let stuck=0,maxStuck=0,lx=p.x,ly=p.y,foes=0,low=100;const boss=lv===T.M.levels;const goal=boss?[Math.floor(L.den.x/C),Math.floor(L.den.y/C)+3]:[L.shaft.cx,L.shaft.cy];let ore=0;
+   // make the best pick the anvil allows when at a camp
+   if(L.camp){for(;;){const t=(D.P.ws.pick|0),U=ASC.minePl.PICKUP[t+1];if(!U||(T.bag[U.ore]|0)+ASC.mats.count(U.ore)<U.n||(T.bag.o_coal|0)+ASC.mats.count('o_coal')<U.coal)break;M.dbg.anvil();const b=document.getElementById('mnAnvGo');if(!b||b.disabled){M.dbg.shut();break}b.click();picks.push('L'+lv+':'+D.P.ws.pick);if((D.P.ws.pick|0)===t)break}}
+   const path=(gx,gy)=>{const n=GW*GH,g=new Float64Array(n).fill(1e9),pv=new Int32Array(n).fill(-1),sx=Math.floor(p.x/C),sy=Math.floor(p.y/C),Q=[[0,sx,sy]];g[sy*GW+sx]=0;while(Q.length){let bi=0;for(let i=1;i<Q.length;i++)if(Q[i][0]<Q[bi][0])bi=i;const [d,x,y]=Q.splice(bi,1)[0];if(x===gx&&y===gy)break;if(d>g[y*GW+x])continue;for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<1||Y<1||X>GW-2||Y>GH-2)continue;const i=Y*GW+X;if(L.t[i]===3)continue;const id=L.ob[i]?L.ob[i].ore:L.ore[i];if(id&&ASC.minePl.ORE[id].tier>(D.P.ws.pick|0))continue;const c=d+(L.t[i]?2.6:1)+(L.pool[i]?4:0);if(c<g[i]){g[i]=c;pv[i]=y*GW+x;Q.push([c,X,Y])}}}
+     let i=gy*GW+gx;if(pv[i]<0)return null;while(pv[i]!==sy*GW+sx&&pv[i]>=0)i=pv[i];return [i%GW,(i/GW)|0]};
+   // gather: visit up to 9 ore cells that can be broken, then the way down
+   const want=()=>{let b=null,bd=1e9;for(const [id,x,y,d] of M.ores()){if(d>1||ASC.minePl.ORE[id].tier>(D.P.ws.pick|0))continue;const q=Math.hypot(x*C-p.x,y*C-p.y);if(q<bd){bd=q;b=[x,y]}}return b};let tgt=null,tT=0;
+   while(!B.ended&&T.l===lv&&B.t-t0<240){const live=B.live.filter(e=>Math.hypot(e.x-p.x,e.y-p.y)<420&&M.dbg.los(L,p.x,p.y,e.x,e.y));for(let i=0;i<4&&!B.ended;i++){for(const k of ['a','d','w','s'])D.keys[k]=false;D.setAtk(false);
+      if(live.length||B.boss){foes=Math.max(foes,live.length);M.release();window.SIM._step(B,sk);if(B.intro)B.intro=null}
+      else if(!boss&&L.shaft.open&&ore>=9&&Math.hypot(p.x-L.shaft.x,p.y-L.shaft.y)<40){M.down();break}
+      else{if(!tgt||B.t-tT>14||!(L.t[tgt[1]*GW+tgt[0]]||tgt.g)){if(tgt&&!tgt.g)ore++;tgt=ore<9?want():null;tT=B.t;if(!tgt){ore=9;tgt=goal.slice();tgt.g=1}}
+        const n=path(tgt[0],tgt[1]);if(n){const wx=(n[0]+.5)*C,wy=(n[1]+.5)*C+(L.t[n[1]*GW+n[0]]?0:4);const cx=(Math.floor(p.x/C)+.5)*C,cy=(Math.floor(p.y/C)+.5)*C,hor=n[0]!==Math.floor(p.x/C);let dx=wx-p.x,dy=wy-p.y;if(hor){dy=cy-p.y;if(Math.abs(dy)<9)dy=0}else{dx=cx-p.x;if(Math.abs(dx)<9)dx=0}D.keys.a=dx<-4;D.keys.d=dx>4;D.keys.w=dy<-4;D.keys.s=dy>4}
+        else if(!n){tgt=null;ore++}}
+      D.ub(1/30);low=Math.min(low,T.oil);if(Math.hypot(p.x-lx,p.y-ly)>30||T.dug!==d0+0&&T.sw){lx=p.x;ly=p.y;stuck=0}else{stuck+=1/30;maxStuck=Math.max(maxStuck,stuck);if(stuck>5&&!T._dbg){T._dbg=1;const gx=Math.floor(p.x/C),gy=Math.floor(p.y/C);let m='';for(let y=gy-2;y<=gy+2;y++){m+=' ';for(let x=gx-2;x<=gx+2;x++)m+=L.t[y*GW+x]+(L.ob[y*GW+x]?L.ob[y*GW+x].k[0]:L.ore[y*GW+x]?'*':'.')}out.push('STUCK L'+lv+' at '+(p.x/C).toFixed(2)+','+(p.y/C).toFixed(2)+' tgt '+tgt+' path '+(tgt&&path(tgt[0],tgt[1]))+' act '+(T.act&&T.act.k)+' keys '+['a','d','w','s'].filter(k=>D.keys[k])+' v '+p.vx.toFixed(0)+','+p.vy.toFixed(0)+' live '+B.live.length+' paused '+B.paused+m)}}}
+     if(boss&&T.bossDone)break;await new Promise(r=>setTimeout(r,0))}
+   out.push(`seed ${sd} L${lv} ${Math.round(B.t-t0)}s dug ${T.dug-d0} oil ${Math.round(low)} hp ${(p.hp/p.max).toFixed(2)} foes ${foes} caves ${T.opened||0} stuck ${maxStuck.toFixed(1)} pick ${D.P.ws.pick} bag ${Object.keys(T.bag).map(k=>k.slice(2)+T.bag[k]).join(' ')}${B.ended?' DOWN '+(B.reason||''):''}`);
+   if(B.ended||T.l===lv||boss&&T.bossDone||T.l>(+l1||12))break}
+  out.push('picks made '+picks.join(' '));try{D.toHub()}catch(e){}}return out.join('\n')};

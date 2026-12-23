@@ -8,7 +8,7 @@ const OUT=process.argv[2]||'/tmp/p3bot',FROM=process.argv[3]||'open',SECS=+proce
  const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()==='warning'||m.type()==='error')/Service Worker/.test(m.text())||errs.push(m.text().slice(0,300))});
  await p.goto('http://localhost:8765/en/?cx=off&p3=1');await p.waitForFunction(()=>window.ASC&&ASC.dbg&&ASC.p3,{timeout:60000});await sleep(700);await p.click('#tCont');await sleep(900);await p.evaluate(()=>ASC.dbg.toHub());await sleep(300);
  const saved=await p.evaluate(()=>localStorage.getItem('msr.save'));
- await p.evaluate(({from,brutal,resume,state,only})=>{ASC.eng.SET.ch=brutal?2:1;if(resume)localStorage.setItem('msr.p3',resume);if(state)localStorage.setItem('msr.p3',JSON.stringify(Object.assign(ASC.p3.fresh(),state)));ASC.p3.start({fresh:!resume&&!state});if(from==='land'){const S=ASC.p3.S();Object.assign(S,{step:9,own:['sword','hammer','bow'],wpn:'sword',spells:['lance'],fin:1});ASC.p3.dbg.out()}
+ await p.evaluate(({from,brutal,resume,state,only})=>{ASC.eng.SET.ch=brutal?2:1;if(resume)localStorage.setItem('msr.p3',resume);if(state)localStorage.setItem('msr.p3',JSON.stringify(Object.assign(ASC.p3.fresh(),state)));ASC.p3.start({fresh:!resume&&!state});if(from==='land'&&!state&&!resume){const S=ASC.p3.S();Object.assign(S,{step:9,own:['sword','hammer','bow'],wpn:'sword',spells:['lance'],fin:1});ASC.p3.dbg.out()}
   const K=(k,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{key:k,bubbles:true})),held={};const key=(k,on)=>{if(!!held[k]===on)return;held[k]=on;K(k,on)};const go=(dx,dy)=>{const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;key('d',dx>.38);key('a',dx<-.38);key('s',dy>.38);key('w',dy<-.38)},stop=()=>['w','a','s','d'].forEach(k=>key(k,false));
   const R=window.BOT={log:[],t0:performance.now(),deaths:0,stuck:0,n:0,shots:[]};let last=[0,0],lt=0,way=null,detour=0,dA=0,prev='';
   const say=m=>{const s=ASC.p3.S();R.log.push(((s.t)|0)+'s '+m)};let last2={};
@@ -27,17 +27,17 @@ const OUT=process.argv[2]||'/tmp/p3bot',FROM=process.argv[3]||'open',SECS=+proce
      if(d<(bow?460:e.r+110)&&!need){if(bow)key('j',(R.n%22)<17);else key('j',R.n%6<3)}else key('j',false);return}
    key('j',false);
    // something to do right here
-   if(T.act&&!T.act.auto){if(R.n%8===0){stop();P.act()}return}
+   if(T.act&&!T.act.auto&&T.act.n!=='Rest'){if(R.n%8===0){stop();P.act()}return}
    let g=null;if(T.under){const a=T.acts.find(a=>!a.used&&!a.still&&(!a.need||a.need()));g=a?[a.x,a.y+(a.wall?26:6)]:(()=>{for(const b of T.L.block)if(!b.off)return [10000,b.y1+30];return [10000,2000]})();const b=T.L.block.find(b=>!b.off&&b.y0>g[1]&&p.y>b.y1);if(S.step===2)g=[10000,3200]}
    else{const Y=T.L.yd,q=T.glass.find(q=>q.lamp&&!q.on&&!q.off);const y=Object.keys(Y).find(k=>Y[k].shut);
-     if(y&&q&&q.lamp){stop();if(R.n%30===0)P3cast('lance');return}if(y&&S.spells.includes('blink')&&Kt.marks.some(m=>m.keep)&&p.y<Y[y].y1){stop();key('s',true);if(R.n%20===0)P3cast('blink');return}
+     if(y&&q&&q.lamp){stop();if(R.n%30===0)P3cast('lance');return}if(y&&S.spells.includes('blink')&&Kt.marks.some(m=>m.keep&&m.y>Y[y].y1)&&p.y<Y[y].y1){stop();key('s',true);if(R.n%20===0)P3cast('blink');return}
      const L=T.L.places;if(R.tgt&&(S.places[R.tgt]))R.tgt=null;if(!R.tgt){const l=Object.keys(L).filter(k=>!S.places[k]&&(!only||only.includes(k))&&!(R.skip||[]).includes(k)&&(k!=='hearth'||S.lv>=2&&S.spells.includes('blink'))).map(k=>[Math.hypot(L[k].x-p.x,L[k].y-p.y)*(k==='crater'?2:k==='hearth'&&S.lv>2?.4:1),k]).sort((a,b)=>a[0]-b[0]);if(!l.length){R.done=1;stop();return}R.tgt=l[0][1];R.tt=S.t;say('going to '+R.tgt)}
      if(S.t-R.tt>110){say('gave up on '+R.tgt);(R.skip=R.skip||[]).push(R.tgt);R.tgt=null;return}
      const k=R.tgt,q2=L[k],inY=Y[k];const near2=Math.hypot(p.x-q2.x,p.y-q2.y);
      const acts=T.acts.filter(a=>!a.used&&!a.lock&&!a.still&&!a.quiet&&Math.hypot(a.x-q2.x,a.y-q2.y)<q2.r+250&&!a.ore);
      if(inY){const m=(inY.x0+inY.x1)/2;if(p.y<inY.y0&&p.y>inY.y0-60)g=[inY.x1+90,inY.y0-40];else if(p.y>inY.y1-40)g=Math.abs(p.x-m)>24||p.y>inY.y1+130?[m,Math.max(inY.y1+110,p.y>inY.y1+130?inY.y1+110:p.y)]:[m,inY.y1-90];else g=acts.length?[acts[0].x,acts[0].y+30]:[m,inY.y0+190]}
      else if(k==='hearth')g=[q2.x,q2.y+62];
-     else if(k==='mill'){const un=T.glass.filter(q=>!q.on&&!q.off);if(un.length&&near2<520){const t=[7430,5700];if(Math.hypot(p.x-t[0],p.y-t[1])>30)g=t;else{stop();if(Kt.glow>=100&&!Kt.beam||un.length<3&&Kt.glow>=25&&!Kt.beam)P3cast('lance');return}}else g=acts.length?[acts[0].x,acts[0].y+24]:[q2.x,q2.y+130]}
+     else if(k==='mill'){const un=T.glass.filter(q=>!q.on&&!q.off&&q.y>5000&&q.x>7000);if(R.n%150===0)say('mill '+un.length+' glow '+(Kt.glow|0)+' beam '+!!Kt.beam+' near '+(near2|0));if(un.length&&near2<520){const t=[7430,5700];if(Math.hypot(p.x-t[0],p.y-t[1])>30)g=t;else{stop();if(Kt.glow>=100&&!Kt.beam||un.length<3&&Kt.glow>=25&&!Kt.beam)P3cast('lance');return}}else g=acts.length?[acts[0].x,acts[0].y+24]:[q2.x,q2.y+130]}
      else if(k==='ring'){if(T.stones&&!T.stones[0].on&&near2<560){const t=[2380,2330];if(Math.hypot(p.x-t[0],p.y-t[1])>26)g=t;else{stop();if(!Kt.marks.length){if(Kt.glow>=40)H.K.glow-=0;H.K&&P3cast('blink');return}if(Kt.glow>=25)P3cast('lance');return}}else g=acts.length?[acts[0].x,acts[0].y+20]:[q2.x,q2.y+170]}
      else if(k==='wheat'){const C=[[1750,5700],[1750,5480],[1480,5480],[1480,5200],[1700,5200],[1700,5340],[1960,5340],[1960,5050],[1620,5050],[1620,4960],[1400,4990]];if(near2>620&&!R.wi)g=C[0];else{R.wi=R.wi||0;if(Math.hypot(p.x-C[R.wi][0],p.y-C[R.wi][1])<34&&R.wi<C.length-1)R.wi++;g=C[R.wi]}}
      else if(k==='crater'){const o=T.acts.filter(a=>!a.used&&a.ore).map(a=>[Math.hypot(a.x-p.x,a.y-p.y),a]).sort((a,b)=>a[0]-b[0])[0];g=near2>520?[q2.x,q2.y+430]:o?[o[1].x,o[1].y+34]:[7560,1960]}

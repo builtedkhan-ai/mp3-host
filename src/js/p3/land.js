@@ -118,7 +118,10 @@ function paint(cv,x0,y0,S){const x=cv.getContext('2d');x.save();x.scale(RES,RES)
   layer('meadow',field((X,Y)=>(noise(X,Y,700,7)-.38)*1.6,130));
   layer('dry',field((X,Y)=>{const w=L.wheat;return X>w.x0-60&&X<w.x1+60&&Y>w.y0-60&&Y<w.y1+60?.6:(noise(X,Y,420,3)-.5)*1.9},120));
   layer('rock',field((X,Y)=>hyp(X-7300,(Y-2020)*1.4)<330?.6:(.3-noise(X,Y,900))*2.4,120));
-  if(Math.abs(x0+240-7400)<900&&Math.abs(y0+240-6050)<700)layer('farm',c=>{for(const [X,Y] of[[7000,6050],[7750,6020],[7600,6300]]){c.save();c.beginPath();c.rect(X-190,Y-130,380,260);c.filter='blur(6px)';c.fillStyle='rgba(0,0,0,.92)';c.fill();c.restore()}});
+  /* old ploughed fields: a crooked, worn edge and soft furrows, so they never look like a hole in the ground */
+  if(Math.abs(x0+240-7400)<900&&Math.abs(y0+240-6050)<700)FIELDS.forEach(([X,Y,w,h,rot],n)=>{const at=c=>{c.translate(X,Y);c.rotate(rot)};
+    layer('farm',c=>{c.save();at(c);for(let i=0;i<150;i++){const u=NV[(i*31+n*97)&1023]*2-1,v=NV[(i*57+n*41)&1023]*2-1;blob(c,u*w*.94,v*h*.9,46+NV[(i*13+n)&1023]*34,.6)}c.restore()});
+    x.save();at(x);x.filter='blur(3px)';x.lineCap='round';for(let q=-h+14;q<h;q+=25){for(const [o,col] of [[0,'rgba(20,12,4,.22)'],[9,'rgba(255,236,200,.10)']]){x.strokeStyle=col;x.lineWidth=o?6:9;x.beginPath();const e=w*(.86+.1*NV[(q*7+n*19)&1023]);for(let u=-e;u<=e;u+=40){const y=q+o+(NV[((u|0)*3+q*11)&1023]-.5)*5;u===-e?x.moveTo(u,y):x.lineTo(u,y)}x.stroke()}}x.restore()});
   layer('path',c=>{c.lineCap=c.lineJoin='round';for(const [wd,al] of [[126,.16],[104,.22],[84,.34],[62,.5]]){c.strokeStyle='rgba(0,0,0,'+al+')';c.lineWidth=wd;for(const R of ROADS){c.beginPath();R.forEach((p,i)=>{if(!i)return c.moveTo(p[0],p[1]);const q=R[i-1];c.quadraticCurveTo(q[0]+(p[0]-q[0])*.5+(NV[(i*37+q[0])&1023]-.5)*130,q[1]+(p[1]-q[1])*.5+(NV[(i*61+q[1])&1023]-.5)*130,p[0],p[1])});c.stroke()}}
     for(const k in YARD){const Y=YARD[k];if(k!=='gate')blob(c,(Y[0]+Y[2])/2,(Y[1]+Y[3])/2,230,.7)}blob(c,4500,8230,170,.8)});
   layer('yard',c=>{blob(c,4600,5130,360,1);blob(c,4600,5130,240,1);blob(c,4580,6650,230,.95);blob(c,7430,5600,250,.8);blob(c,2380,2160,290,.95)});
@@ -130,7 +133,7 @@ function river(x,layer){const path=c=>{c.beginPath();RIVER.forEach((p,i)=>{if(!i
   layer('path',c=>{c.lineJoin=c.lineCap='round';for(const [w,a] of [[RW*2+74,.3],[RW*2+44,.5],[RW*2+22,.8]]){c.strokeStyle='rgba(0,0,0,'+a+')';c.lineWidth=w;path(c);c.stroke()}});
   layer('bed',c=>{c.lineJoin=c.lineCap='round';for(const [w,a] of [[RW*2+10,.6],[RW*2-8,1]]){c.strokeStyle='rgba(0,0,0,'+a+')';c.lineWidth=w;path(c);c.stroke()}});
   x.save();x.lineJoin=x.lineCap='round';for(const [w,c] of [[RW*2,'rgba(16,44,52,.34)'],[RW*1.62,'rgba(14,48,60,.4)'],[RW*1.1,'rgba(10,40,58,.42)'],[RW*.6,'rgba(8,30,50,.4)']]){x.strokeStyle=c;x.lineWidth=w;path(x);x.stroke()}x.restore()}
-const WH=92;
+const WH=92,FIELDS=[[7000,6050,185,120,-.06],[7760,6030,190,125,.08],[7590,6320,175,110,-.03]];
 function cellar(x){x.fillStyle=pat(x,'cell');for(const r of ROOMS)x.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
   const open=(px,py)=>ROOMS.some(r=>px>r[0]&&px<r[2]&&py>r[1]&&py<r[3]);
   for(const r of ROOMS){if(r[2]-r[0]<150)continue;x.save();x.beginPath();for(let X=r[0];X<r[2];X+=10)if(!open(X+5,r[1]-6))x.rect(X,r[1]-WH,10.5,WH);x.clip();x.translate(0,r[1]);x.scale(.55,.55);x.fillStyle=pat(x,'cwall');x.fillRect(r[0]/.55,-WH/.55,(r[2]-r[0])/.55,WH/.55);x.restore();
@@ -168,11 +171,13 @@ function drawE(g,e){const S=ASC.WORLDP.S[e.k],p=L._p,hh=S[7]*e.s;let al=1,sk=0;
 
 /* the whole quarter in one picture (map, and the big view when a hearth is lit) */
 let VI=null;
-function vista(done){if(VI)return VI;const s=.1,c=document.createElement('canvas');c.width=W*s;c.height=H*s;const x=c.getContext('2d');const q=document.createElement('canvas');q.width=q.height=Math.ceil((CH+2*MG)*RES);
-  VI={cv:c,gr:null,s,n:0,done:0};const N=Math.ceil(W/CH),tot=N*N;let i=0;
+/* the picture itself is made ahead by tools/world-art/vista.js, so opening it costs nothing; painting it here is only the spare way */
+function vista(){if(VI)return VI;VI={cv:null,gr:null,s:.1,n:0,done:0};const i=new Image();i.onload=()=>{VI.cv=i;VI.gr=greyOf(i,i.naturalWidth,i.naturalHeight);VI.done=1};i.onerror=()=>{VI=null;paintVista(.1)};i.src='cast/w_vista.webp';return VI}
+function paintVista(s,done){const c=document.createElement('canvas');c.width=W*s;c.height=H*s;const x=c.getContext('2d');const q=document.createElement('canvas');q.width=q.height=Math.ceil((CH+2*MG)*RES);
+  VI={cv:c,gr:null,s:.1,n:0,done:0};const N=Math.ceil(W/CH),tot=N*N;let i=0;
   const step=()=>{const t0=performance.now();while(i<tot&&performance.now()-t0<7){const cx=i%N,cy=(i/N)|0;const cc=CHK.get(cx+':'+cy);let src=cc&&cc.cv;if(!src){paint(q,cx*CH-MG,cy*CH-MG,CH+2*MG);src=q}x.drawImage(src,(cx*CH-MG)*s,(cy*CH-MG)*s,(CH+2*MG)*s,(CH+2*MG)*s);i++}VI.n=i/tot;
-    if(i<tot)return setTimeout(step,30);x.save();x.scale(s,s);const all=[];L.grid.forEach(a=>{for(const e of a)if(!e.hide&&!(e.tall&&(e.x|0)%3))all.push(e)});all.sort((a,b)=>a.y-b.y);x.imageSmoothingQuality='high';for(const e of all)prop(x,e.k,e.x,e.y,e.s*1.15,1,false);x.restore();VI.gr=greyOf(c,c.width,c.height);VI.done=1;if(done)done()};
+    if(i<tot)return setTimeout(step,30);x.save();x.scale(s,s);const all=[];L.grid.forEach(a=>{for(const e of a)if(!e.hide&&!(e.tall&&(e.x|0)%3))all.push(e)});all.sort((a,b)=>a.y-b.y);x.imageSmoothingQuality='high';for(const e of all)prop(x,e.k,e.x,e.y,e.s*1.15,1,false);prop(x,'sail0',7420,5380,1.15,1,false);x.restore();VI.gr=greyOf(c,c.width,c.height);VI.done=1;if(done)done()};
   setTimeout(step,30);return VI}
 
-ASC.p3L={get L(){return build()},init,ready,ground,ents,near,push,free,prop,vista,riverD,roadD,inHue,noise,W,H,RX,AW,drop(){CHK.forEach(c=>{c.cv.width=c.cv.height=0;if(c.gr)c.gr.width=c.gr.height=0});CHK.clear()},chunks:()=>CHK.size};
+ASC.p3L={get L(){return build()},ROOMS,init,ready,ground,ents,near,push,free,prop,vista,paintVista,riverD,roadD,inHue,noise,W,H,RX,AW,drop(){CHK.forEach(c=>{c.cv.width=c.cv.height=0;if(c.gr)c.gr.width=c.gr.height=0});CHK.clear()},chunks:()=>CHK.size};
 })();

@@ -18,7 +18,7 @@ body.p3 .sk.atk i{background:linear-gradient(#2a1808,#4a2c0c)!important;width:50
 #p3Bar{position:absolute;right:2px;bottom:-9px;width:92px;height:6px;border:1px solid #6b5426;border-radius:3px;background:rgba(8,8,10,.75);overflow:hidden}
 #p3Glow{display:block;height:100%;background:linear-gradient(90deg,#c98a2a,#fff0c0);transform-origin:left}
 #p3Hud{position:fixed;inset:0;pointer-events:none;z-index:6}#p3Hud.hide,#p3Hud .hide{display:none}
-#p3Top{position:absolute;left:calc(14px + var(--sal,0px));top:calc(66px + var(--sat,0px) + var(--bossh,0px));display:flex;align-items:center;gap:7px;font:600 14px "Barlow Condensed",sans-serif;color:#f3dca2}
+#p3Top{position:absolute;left:calc(72px + var(--sal,0px));top:calc(78px + var(--sat,0px) + var(--bossh,0px));display:flex;align-items:center;gap:7px;font:600 14px "Barlow Condensed",sans-serif;color:#f3dca2}
 #p3Lv{display:grid;place-items:center;min-width:26px;height:26px;border:1px solid #c9a45e;border-radius:50%;background:rgba(9,11,16,.8);font-size:15px}
 .p3x{width:84px;height:6px;border:1px solid rgba(201,164,94,.5);background:rgba(9,11,16,.7);border-radius:3px;overflow:hidden}.p3x i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9a45e,#fff0c8);transition:width .3s}
 #p3Co::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#c98a2a);margin-right:4px}

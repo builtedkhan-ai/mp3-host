@@ -108,9 +108,9 @@ function segD(px,py,a,b){const vx=b.x-a.x,vy=b.y-a.y,l=vx*vx+vy*vy||1,t=clamp(((
 const bw=()=>has('lance_wide')?34:16;
 function touched(pts){const m=new Map();for(let i=1;i<pts.length;i++)for(const e of live()){const b=body(e);if(segD(b.x,b.y,pts[i-1],pts[i])<e.r*.7+bw())m.set(e,(m.get(e)||0)+1)}return m}
 function lanceAim(){const p=E().B.p;let best=p.lastMove,s0=-1;const tr=(a,k)=>{let s=k||0;touched(path(a)).forEach(n=>s+=1+.4*(n-1));if(s>s0+.01){s0=s;best=a}};
-  for(const q of P3().glass?P3().glass():[])if(hyp(q.x-p.x,q.y-p.y)<LEN)tr(Math.atan2(q.y-p.y+22,q.x-p.x),.5);const t=near(420);if(t)tr(Math.atan2(t.y-t.r*.6-p.y+22,t.x-p.x));for(const e of live())if(hyp(e.x-p.x,e.y-p.y)<LEN)tr(Math.atan2(e.y-e.r*.6-p.y+22,e.x-p.x));for(const m of K.marks)tr(Math.atan2(m.y-p.y+22,m.x-p.x));return best}
+  for(const q of P3().glass?P3().glass():[])if(!q.on&&hyp(q.x-p.x,q.y-p.y)<LEN){const a=Math.atan2(q.y-p.y+22,q.x-p.x);tr(a,.5*path(a).filter(u=>u.m&&u.m.hit&&!u.m.on).length)}const t=near(420);if(t)tr(Math.atan2(t.y-t.r*.6-p.y+22,t.x-p.x));for(const e of live())if(hyp(e.x-p.x,e.y-p.y)<LEN)tr(Math.atan2(e.y-e.r*.6-p.y+22,e.x-p.x));for(const m of K.marks)tr(Math.atan2(m.y-p.y+22,m.x-p.x));return best}
 function lance(a){if(K.glow<COST.lance||K.beam)return false;K.glow-=COST.lance;K.beam={t:0,m:.95,a:a!=null?a:lanceAim(),tk:0,pts:null,free:a==null};K.block=0;E().au.sfx('explode');return true}
-function beamTick(dt){const b=K.beam;if(!b)return;const p=E().B.p;b.t+=dt;if(b.free&&b.t-(b.re||0)>.15){b.re=b.t;b.a=lanceAim()}b.pts=path(b.a);face(b.a);K.an={n:'cast',t:.2,d:.4,a:b.a,hold:1};p.slowT=Math.max(p.slowT,.05);
+function beamTick(dt){const b=K.beam;if(!b)return;const p=E().B.p;b.t+=dt;if(b.free&&b.t-(b.re||0)>.15&&near(420)){b.re=b.t;b.a=lanceAim()}b.pts=path(b.a);face(b.a);K.an={n:'cast',t:.2,d:.4,a:b.a,hold:1};p.slowT=Math.max(p.slowT,.05);
   if((b.tk-=dt)<=0){b.tk=.12;touched(b.pts).forEach((n,e)=>{let mul=0;for(let i=0;i<n;i++)mul+=.46/(1+i);hit(e,mul*(has('lance_wide')?1.2:1),{light:1,kb:14})});if(P3().beam)P3().beam(b.pts)}
   if(b.t>=b.m){const q=b.pts[1],z=b.pts[b.pts.length-1];if(!q.m){const d=Math.min(b.reach||360,LEN);mark(p.x+Math.cos(b.a)*d*.75,p.y+Math.sin(b.a)*d*.75)}if(has('lance_wide')){E().fxT(z.x,z.y,'light_01',GOLD,60,260,.35,.9,0);for(const e of live())if(hyp(e.x-z.x,e.y-z.y)<100+e.r)hit(e,1.4,{light:1})}K.beam=null;K.an=null}}
 
@@ -120,7 +120,7 @@ function mind(e,dt){if(e.boss||e.spawnT>0||e.sleep)return;const k=e.d.lk;if(!k||
   if(k==='snuf'&&d0<46){m.t+=dt*4;e.fed=(e.fed||0)+dt;e.fat=Math.min(1,(e.fed||0)/3.2);if(e.fed>3.2){e.fed=0;e.fat=0;E().addNum(e.x,e.y-e.r*2,'Overfed',GOLD);E().fxT(e.x,e.y-10,'light_01',GOLD,40,300,.4,1,0);for(const o of live())if(o!==e&&hyp(o.x-e.x,o.y-e.y)<120)hit(o,2,{light:1});hit(e,9,{light:1})}}}
 
 /* ---------- each frame ---------- */
-function tick(dt){if(!on())return;const B=E().B,p=B.p;K.t+=dt;for(const k of ['sw','dg','comboT','open'])K[k]=Math.max(0,K[k]-dt);K.swT+=dt;gain(dt*(LD().inHue(p.x,p.y)?3.2:2));
+function tick(dt){if(!on())return;const B=E().B,p=B.p;K.t+=dt;for(const k of ['sw','dg','comboT','open'])K[k]=Math.max(0,K[k]-dt);K.swT+=dt;gain(dt*(live().length?(LD().inHue(p.x,p.y)?3.2:2):14)); // nobody awake near you: light comes back fast, so a puzzle never makes you wait
   for(const m of K.marks){m.t+=dt;if(m.burn&&(m.bt=(m.bt||0)-dt)<=0){m.bt=.4;for(const e of live())if(hyp(e.x-m.x,(e.y-m.y)*1.5)<MR+e.r*.4)hit(e,m.burn,{light:1,kb:0})}}K.marks=K.marks.filter(m=>m.keep?!m.off:m.t<m.L);
   for(const s of K.suns){s.t+=dt;if(s.t>=s.m&&!s.d){s.d=1;land(s)}}K.suns=K.suns.filter(s=>!s.d);
   const L=K.later;K.later=[];for(const q of L){q.t-=dt;if(q.t<=0)q.f();else K.later.push(q)}

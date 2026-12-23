@@ -1,0 +1,6 @@
+/* Makes src/assets/cast/w_vista.webp: the whole quarter seen from above, photographed from the game's own land. Run it again after moving anything in p3/land.js.
+   node tools/world-art/vista.js   (build first, serve the repo on :8765) then build again */
+let pw;try{pw=require('playwright')}catch(e){pw=require(require('child_process').execSync('npm root -g').toString().trim()+'/playwright')}const fs=require('fs'),path=require('path');
+(async()=>{const b=await pw.chromium.launch({args:['--no-sandbox','--disable-gpu'],executablePath:process.env.PW_CHROMIUM||'/tmp/chromium'});const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'});await p.goto('http://localhost:8765/en/?cx=off&p3=1');await p.waitForFunction(()=>window.ASC&&ASC.p3,{timeout:60000});
+ const d=await p.evaluate(()=>new Promise(r=>{const L=ASC.p3L;ASC.p3.start({fresh:1});const t=setInterval(()=>{if(!L.ready())return;clearInterval(t);ASC.p3.leave();const V=L.paintVista(1440/L.W,()=>r(V.cv.toDataURL('image/webp',.82)))},200)}));
+ const f=path.join(__dirname,'..','..','src/assets/cast/w_vista.webp');fs.writeFileSync(f,Buffer.from(d.split(',')[1],'base64'));console.log(f,(fs.statSync(f).size/1024|0)+' KB');await b.close()})();

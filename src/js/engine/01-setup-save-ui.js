@@ -53,7 +53,7 @@ const lookOf=id=>id==='me'?Object.assign({},MLOOK,(CAST.me&&CAST.me.look)||{},{w
 const SPECIAL={nar:'',think:'',log:'Notebook',crowd:'Crowd'};
 const nameOf=id=>id==='me'?P.name:(id in SPECIAL)?SPECIAL[id]:fillN((CAST[id]&&CAST[id].name)||id);
 const fillN=s=>{s=String(s).split('{N}').join(P?P.name:'Ren');return s.indexOf('{RK}')<0?s:s.split('{RK}').join(P&&P.rk?rkWord(P.rk).toUpperCase():'E-MINUS')};
-const ACTS=['','Act I · Negligible','Act II · Below the Line','Act III · Rank Fraud','Act IV · Measured','Act V · Second Papers','Act VI · Walk-ins','Act VII · The Black Stone','Act VIII · Given','Act IX · Strangers','Act X · The First Shore','Act XI · The Deep','Act XII · Home Fires','Act XIII · The Siege','Act XIV · One Mote','Act XV · Undertow','Act XVI · Measured','Act XVII · White Sails','Act XVIII · The Audit','Act XIX · The White Road','Act XX · Kell','Act XXI · Hush','Act XXII · The Press','Act XXIII · Flood Year','Act XXIV · Tithe','Act XXV · Homeward','Act XXVI · Every Shore','Act XXVII · The Flower','Act XXVIII · The Asking'];
+const ACTS=['','Act I · Negligible','Act II · Winter Term','Act III · Spring Draft','Act IV · Measured','Act V · Second Papers','Act VI · Walk-ins','Act VII · The Black Stone','Act VIII · Given','Act IX · Strangers','Act X · The First Shore','Act XI · The Deep','Act XII · Home Fires','Act XIII · The Siege','Act XIV · One Mote','Act XV · Undertow','Act XVI · Measured','Act XVII · White Sails','Act XVIII · The Audit','Act XIX · The White Road','Act XX · Kell','Act XXI · Hush','Act XXII · The Press','Act XXIII · Flood Year','Act XXIV · Tithe','Act XXV · Homeward','Act XXVI · Every Shore','Act XXVII · The Flower','Act XXVIII · The Asking'];
 const SPL=()=>(ASC.spells&&ASC.spells.list&&ASC.spells.list.length?ASC.spells.list:FBS.list);
 
 const WEAP=[{n:'Work gloves',a:0,c:0},{n:'Wire-wrapped ring',a:4,c:150},{n:"Clerk's brass ring",a:9,c:420},{n:'Warden-issue focus band',a:15,c:950},{n:'Old Collegium focus',a:22,c:1900},{n:'Seamglass ring',a:31,c:3400},{n:'Ledger-steel band',a:42,c:5800}];
@@ -98,11 +98,15 @@ SET.smooth=false;SET.light=true;let LOWFX=0;const qTop=()=>QMAX,lowFx=()=>0;
 let P=null;
 /* world hooks: js/world.js (crew, chapter stars, rematches, journal, town, feats, Ren's lines, street events) */
 const HK=ASC.hk=ASC.hk||{};function hk(n,a,b,c){const f=HK[n];if(typeof f==='function')try{return f(a,b,c)}catch(e){console.warn('hk',n,e)}}
-function fresh(name){return{v:2,chv:2,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null,ms:{},msf:{},ws:{},out:{},home:{},kp:{}}}
+function fresh(name){return{v:2,chv:3,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,sp:0,sk:{},w:0,a:0,pot:2,nas:1,nasGift:1,flags:{},knows:[],gd:{},gained:{},logs:[],pw:{},titles:[],jd:{},seenTut:0,inv:[],eq:{},mat:{},box:{},stall:null,ms:{},msf:{},ws:{},out:{},home:{},kp:{}}}
 /* tidy a save: bad numbers, negative counts, broken or doubled items (a doubled item id is how dupes happen) */
 /* saves from before the academy opening (no chv): P.ch counted old chapters only. Mid Act I (c1 done, c2-c6 not all
    done) starts again at the first academy chapter; later saves land right after the last old chapter they finished. */
-function migCh(p){if(p.chv===2)return;const ix=id=>CHAP.findIndex(x=>x.id===id);if(ix('ka2')<0)return;p.chv=2;const k=p.ch|0;if(k<=0)return;
+/* chv 3 (Dec 22 story revamp): winter and spring term chapters (ids kw*, ks*) were added between the old ones. A chv 2 save's P.ch
+   counted the chapter list without them; it moves to the same chapter by id, and the new ones before it show as "New". */
+function migCh3(p){p.chv=3;const old=CHAP.filter(c=>!/^k[ws]\d/.test(c.id)),map=k=>{const c=old[k|0];return c?CHAP.indexOf(c):CHAP.length};
+  const k=p.ch|0;if(k<=0)return;const was=p.ch;p.ch=map(k);if(p.ch!==was){p.flags=p.flags||{};p.flags.ka_new=1}/* chapters were rewritten, so a mid-chapter step number no longer points at the same moment: restart that chapter from its top */if(p.cp)p.cp=null}
+function migCh(p){if(p.chv===3)return;if(p.chv===2){migCh3(p);return}const ix=id=>CHAP.findIndex(x=>x.id===id);if(ix('ka2')<0)return;p.chv=3;const k=p.ch|0;if(k<=0)return;
   if(k<=5){p.ch=ix('c1')+1;p.cp=null;return}
   let a=ix('c'+(k+1));if(a<0){a=ix('c'+k);if(a<0)return;a++}p.ch=a;p.flags=p.flags||{};p.flags.ka_new=1;
   if(p.cp){if(p.cp.ch===k&&ix('c'+(k+1))===p.ch)p.cp.ch=p.ch;else p.cp=null}}

@@ -218,7 +218,7 @@
 ["nar","{N} kneels down without deciding to. He puts his hand flat on the glass."],
 ["nar","Down in the light, something notices."],
 ["nar","It comes up toward his hand, slowly, from very far down. Not a face. Not a shape. Just attention, the way you can feel somebody look at you across a room. It stops under his palm, and it knows him."],
-["think","Of course it knows me. The piece of the wall Dad put in me came from here first. Everything did."],
+["think","Of course it knows me. Everyone's light comes from down here first. Mine's just the one nobody ever put a lid on."],
 ["nar","It doesn't feel like being known by a person. It feels like being sniffed by something enormous that has been hit too many times to trust a hand."],
 ["me","It's shaking."],
 ["a8_aran","It's not angry. It's scared."],
@@ -644,12 +644,12 @@
 {"L":"me","R":"a8_aran"},
 ["me","Dad. Look at the wall."],
 ["nar","Along the top of the Saltgate, where there has never been anything but stone and the Company's old oil lamps, there's a row of brass. New lamps. Ninety of them, squat and shining, every one with a round mouth turned toward the city."],
-["think","I know exactly what those are. I was in the court the night they voted on them."],
+["think","I know exactly what those are. Grell's lamps. He swore he'd put them up if the giving ever fell short."],
 ["nar","On the deck behind him, two thousand iron people look at a row of brass mouths on the wall of the city that was meant to be different, and go very quiet."],
 {"gain":{"gold":2100,"xp":7000}},
 ["log","Gave Marrow to the sea. Kept the spear for the Company."],
 ["log","The Wake was the Hunter. They chained it again. I killed it this time."],
-["log","Home. There are Levy lamps on the Saltgate."]
+["log","Home. Grell's lamps are up on the Saltgate."]
 ]}
 ],
 "jobs":[{"id":"j_a10_pipes","tip":"Some of Orrel's drinkers survived. Break more pipes off the Deep.","name":"Broken Straws","giver":"hanne","req":50,"area":"seam","tier":35,"mission":"clear","time":0,"waves":[[["knight",18],["golem",4]],[["mage",12],["knight",12]],[["golem",6],["spider",14]]],"boss":null,"reward":{"gold":1100,"xp":3300},"intro":[["hanne","Thirty-nine drinkers left. I made a list. Obviously. Let's make it thirty-eight."]]}],

@@ -48,7 +48,7 @@ function openChapters(){
   let lastAct=0;
   const rows=CHAP.map((c,i)=>{const done=i<P.ch,cur=i===P.ch,lock=i>P.ch||(cur&&!chOK(c));
     const head=c.act&&c.act!==lastAct?`<div class="sec">${esc(ACTS[c.act]||('Act '+c.act))}</div>`:'';lastAct=c.act||lastAct;
-    return p2PartHead(i)+head+`<div class="card gc ${lock&&!done?'lock':''} ${cur?'cur':''}">${uiIco(done?'book':lock?'lock':'scroll',done?'':cur?'cur':'')}<div class="tx"><b>${chLbl(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${done&&P.flags&&P.flags.ka_new&&/^k[ab]\d/.test(c.id)?'<span class="tagp">New</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
+    return p2PartHead(i)+head+`<div class="card gc ${lock&&!done?'lock':''} ${cur?'cur':''}">${uiIco(done?'book':lock?'lock':'scroll',done?'':cur?'cur':'')}<div class="tx"><b>${chLbl(c)}. ${esc(c.title)}</b><small>${done?'<span class="tagp">Done</span>':''}${done&&P.flags&&P.flags.ka_new&&/^k[abws]\d/.test(c.id)?'<span class="tagp">New</span>':''}${esc(fillN(c.blurb||''))}${cur&&!chOK(c)?' · '+chLockTxt(c):''}${hk('chRow',i,done)||''}</small></div>${(done||(cur&&!lock))?`<div class="bcol"><button class="btn ${cur?'p':''}" data-c="${i}">${done?'Replay':'Play'}</button>${hk('chBtn',i,done)||''}</div>`:''}</div>`}).join('');
   sheet('Chapters',(hk('chHead')||'')+(rows||'<p>No story found.</p>'),b=>{b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('click',()=>{closeSheet();startChapter(+x.dataset.c,true)}));hk('chBind',b)});
 }
 function shopHtml(){

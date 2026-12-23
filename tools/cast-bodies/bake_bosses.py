@@ -5,6 +5,8 @@ Sources (all CC-BY-SA; credits in Settings > Credits):
   - Flare (flarerpg.org) enemy art by Clint Bellanger and the Flare team: fantasycore + empyrean_campaign mods
     of https://github.com/flareteam/flare-game (images/enemies, animations/enemies).
   - "Wolf monsters animated" by Danimal, base model by Micket, fur textures by Poss (opengameart.org/content/wolf-monsters-animated).
+  - Flare-format monsters from the Flare mod github.com/igorko/flare-mod-noname (CC-BY-SA 3.0): put its new_game_mod
+    folder (or a link to it) inside the flare-game mods folder. The horse and werewolf are by Vwolfdog (opengameart.org).
 Usage:
     python3 tools/cast-bodies/bake_bosses.py /path/to/flare-game /path/to/wolfs-folder [boss_id ...]
 Reads bosses.json; writes src/assets/cast/b_<boss>.webp and src/js/sprites/boss-bodies.js."""
@@ -156,7 +158,8 @@ def main():
     if os.path.exists(jsf):
         t = open(jsf).read(); i = t.find('/*DATA*/') + 8; j = t.find('/*END*/')
         if i > 7 and j > i: old = json.loads(t[i:j])
-    data = {}
+    # keep bodies that other tools wrote into the same file (the three.js bosses from tools/boss3d/pack.py)
+    data = {k: v for k, v in old.items() if k not in bs}
     for bid, b in bs.items():
         if bid.startswith('_'): continue
         if ONLY and bid not in ONLY and bid in old: data[bid] = old[bid]; continue
@@ -164,6 +167,8 @@ def main():
     with open(jsf, 'w') as f:
         f.write('/* Monster boss bodies: Flare (flarerpg.org) enemy art by Clint Bellanger and the Flare team, CC-BY-SA 3.0;\n'
                 '   wolves: "Wolf monsters animated" by Danimal, Micket and Poss (OpenGameArt), CC-BY-SA 3.0/4.0.\n'
+                '   Rime Stag (horse) and Examiner (steel armour): from github.com/igorko/flare-mod-noname (horse by Vwolfdog), CC-BY-SA 3.0.\n'
+                '   Bosses from chapter 37 on (not in bosses.json) were modelled with three.js by tools/boss3d and are kept as they are.\n'
                 '   Recoloured and baked per boss by tools/cast-bodies/bake_bosses.py. Sheets load on demand from en/cast/. */\n'
                 '(function(){var A=window.ASC=window.ASC||{};A.BOSSB=/*DATA*/' + json.dumps(data, separators=(',', ':')) + '/*END*/;})();\n')
 

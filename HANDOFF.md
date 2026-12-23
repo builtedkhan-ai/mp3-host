@@ -484,12 +484,29 @@ Z asked for a real mine: Ren walks in, explores, and physically swings a pickaxe
 - **Balance (Brutal, avg gear, 10 fights each at chapters 7, 11, 13, 16, 23, 29, 34, 42, 46, 66, 91):** the bot beats the Groaner 18 of 110 times (about 16%, 1 to 3 wins of 10 everywhere), no hit over 45% of health. `BM` in mine.js corrects chapters where the copied story boss is weak; the borders (13, 20, 26) are steep, so resample both sides when BRK changes. Caves on the way are lighter: the bot clears a level's caves most times.
 - **Left alone on purpose:** the Workshop's own pick recipes, and mining in the outings.
 
-## 29. The light kit for Part 3: first trial, not open to players (Dec 22)
+## 29. Story revamp, revamp job 1 (Dec 23)
 
-- **Files:** `src/js/spark.js` (`ASC.spark`), check `tools/playtest/spark.js`. Off unless the address has `?spark=1`; then nothing is saved. No story in here.
-- **Plan:** `/mnt/project-files/measured-world/plan.md`, sections 3, 8, 12 and 13. This is the start of build job 1.
-- **Works:** marks that stay 12 seconds (4 at most), a glow bar filled by hits (double in a mark), swing, finish, dodge (a last-moment one leaves a mark), Blink to the mark the stick points at, Daybreak, Sunlance bouncing from mark to mark, and foes that are cloaked, run at light or eat it.
-- **Stand-ins to replace:** the Greywood, its foes, Ren's body and the motes' numbers. All art here was already in the game.
-- **Try it:** serve the repo, open `en/?spark=1`, Continue, then run `ASC.spark.start()` in the console.
-- **Frame time (computer slowed 4x, no graphics chip):** the light adds little; a crowd of 12 foes is what costs, with or without it. Not tested on a phone.
-- **Not built:** the lead, weapon kinds, the opening, colour wave, Lowmeadow, cards, the door on the title screen (waits on Z).
+Parts One and Two were rewritten again around Z's new premise. No plot here (Z: no spoilers). Writers' material is in project files under `measured-revamp/` (names with SPOILERS hold plot): `SPOILERS-story-plan.md` (premise and canon), `story/SPOILERS-lead-plan.md` (chapter plan and order), `story/CONTINUITY-revamp.md`, `story/flags/`, `story/new/<id>.json` (every chapter as written), `story/newspec.json` (battles, gains and stats of the new chapters, cast and bosses) and `story/tools/` (`check.js` checks chapters, `merge.js` writes old-id chapters into `src/js/story/`, `parts.js` regenerates `academy-w.js` and `academy-s.js`, `text.js` prints a chapter as plain text).
+- **New chapters:** 18 more academy chapters, woven between the old ones: `kw1`-`kw10` (Act II, now "Winter Term", file `story/academy-w.js`) and `ks1`-`ks8` (Act III, now "Spring Draft", `story/academy-s.js`). Both files are generated: edit `story/new/` and `newspec.json`, then `node <project files>/measured-revamp/story/tools/parts.js src/`. The hub "New" tag reads `/^k[abws]\d/`.
+- **Saves:** `fresh()` now writes `chv:3`. `migCh3` (engine/01) moves a chv-2 save to the same chapter by id (skipping the new ones, sets `flags.ka_new`) and drops a mid-chapter checkpoint, because the rewritten chapters have different steps, so that chapter starts again from its top.
+- **New cast and bosses:** `ka_corbel`, `ka_nell`, `ka_cass`, `ka_quietman` (PEOPLE in `world.js`, open from `kw1`). Bosses `kw_rimestag`, `kw_quietman`, `kw_sexton`, `kw_examiner`, `ks_charcoal`, `ks_cass`. Bodies are downloaded and baked like the others (`tools/cast-bodies`, credits in engine/08); portraits are CC0 Velázquez crops (`tools/portraits/vel`). Boss drops in `loot.js` BSIG reuse the academy uniques.
+- **Brutal:** the six new bosses, CH=2 `bossall` on chapters 23, 25, 31, 34, 38 and 40 (0-based), `avg` gear: bot wins about 1 in 4 over 60 runs, noisy per boss; biggest hit 45%. Job 9's retune should include them.
+- **Other text:** `extras.js` rebuilt (23 extra scenes; flags `wexBought`, `paidOdile`, `vargaTea`, `bran_doubt`, `bran_quiet`, `varga_bold`, `varga_fooled`, `wex_quiet`, `wex_sold` are no longer set), `recap.js` (new act and chapter lines; the `ka7w` outcome line stays), LORE and PEOPLE in `world.js`, titles in `core.js`, Hanne's barks (engine/05). Five academy room backdrops were added to `art-hq.js` (drawn in code, Z's exception for story backdrops).
+- **Part Three:** Part Two ends the way the plan says; Part Three has a new lead and is the world plan's job. The bridge between them is not written here.
+- **Tools:** see `/mnt/project-files/measured-tools/README.md` (setup, Graphify, Defuddle, playtests). Context Mode does not load in helper sessions.
+
+## 30. Part 3, first piece: the opening and a quarter of Lowmeadow (Dec 23). Built, not open to players
+
+- **Not live on purpose:** Z decided that Part 3 opens only after Part 2 is finished. The code is on its own branch. `ASC.P3DOOR` (the hub button) stays off; `?p3=1` turns it on for tests. **Before this ever goes to main, take the `?p3=1` line out of `play.js`** or leave the branch unmerged until the door may open. Then the way in is the bridge after Part 2, not the button.
+- **Plan:** `/mnt/project-files/measured-world/plan.md`, sections 3, 8, 12 and 13 (build job 1). Names no story here; plot is only in the SPOILERS file.
+- **Files:** `src/js/p3/land.js` (map, ground, props, walls), `hero.js` (weapons, light, dodge, his body), `play.js` (save, foes, rooms, places, secrets, cards, hearth, drawing), `icons.js`, `src/css/p3.css`. Every hook is wrapped and returns early unless `B.p3`.
+- **Save:** its own key `msr.p3`. Ren's save is swapped out while playing and put back in `HK.hub`; the bot checks it is untouched.
+- **Timers:** inside `play.js` use `later()`, never `setTimeout`: it dies when the visit ends. A bare timer once opened the land inside the first room.
+- **Foes stay where you can reach them:** `boxed()` keeps them in their room or shut yard.
+- **Light comes back fast (14 a second) when nobody is awake near you**, slow in a fight, so a puzzle never makes you wait.
+- **Brutal numbers:** `BR9` (land), `BR0` (rooms under the ground), `bh`/`bd` on each beast; waves get two more foes. No hit over 45% of health (`HK.outHurt`).
+- **Bots:** `tools/playtest/p3.js` (plays it from the start), `p3-trials.js` (win rate of one fight, fast clock: `BRUTAL=1 ONLY=hearth,crater N=16`), `p3-look.js` (pictures).
+- **Win rates, Dec 23, 16 tries each, Brutal:** first yard 69%, fold about 50%, mill 31%, wheat 25%, farm 25%, the two beasts 13%, the rooms underground about 50%. Normal: 94 to 100%.
+- **Art:** `tools/world-art/README.md` names every source and licence. After moving anything in `land.js`, run `node tools/world-art/vista.js` again: it makes the map picture.
+- **Frame time:** at 4x slowed a frame costs about half of an old fight with 14 foes. A real iPhone is untested.
+- **Not built:** the rest of Lowmeadow, the bridge from Part 2, voices and music of its own, road cards.

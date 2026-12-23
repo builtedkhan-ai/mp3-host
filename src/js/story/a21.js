@@ -72,7 +72,7 @@
 ["me","I'll add it to the list."],
 ["nar","Orrel walks out onto the floor. The lamps don't move. Her mark is a ticket and they can read it."],
 ["nar","{N} walks out after her. On the fourth tile, every lamp in the hall turns its head at once, with a grinding sound like old men getting up from chairs."],
-["nar","His light. The stolen sliver in it. Every plate he's ever touched has gone cold under him, because his light won't be kept. This floor knows exactly what that means."],
+["nar","His light. The light with no ceiling in it. Every plate he's ever touched has gone cold under him, because his light won't be kept. This floor knows exactly what that means."],
 ["crowd","Unlisted light on the floor! Hold the beams on it!"],
 ["nar","White beams come down out of the lamps, hot enough to blister paint. Up on the gallery the Pruners swing their hooks. Out of the side doors, rustling, come things folded out of paper, stitched with brass wire, stalking on ledger-roll legs, with a numbered plate for a face."],
 {"music":"battle"},
@@ -493,6 +493,8 @@
 ["nar","{N} lets go of one mote. Just one. He's been holding it the whole fight, packed down small and still, heavier than any Lancet he's ever thrown. It goes into Mercer's chest from a hand's width away, and bursts there, inside, all at once, in a ring."],
 ["nar","Mercer's ribs open outward like the staves of a barrel. He stays standing for a moment, which is like him. He looks down. There is blood on the white floor, a lot of it, in a wide bright fan."],
 ["p2_mercer","They'll want that cleaned."],
+["nar","His eyes come up off the floor, to {N}. Not to the wound. To him. For once in his life, Mercer looks almost sorry for somebody."],
+["p2_mercer","They'll come for you anyway. Not us. Them."],
 ["nar","Then his knees go. He falls forward into the gutter, face down in the stream of light running south. His blood goes along the groove with it, pink, then red, and the little brass gate at the crossing flicks it neatly into the mouth of the south pipe, with everything else."],
 ["nar","His sword hand opens. The pale hooked sword lies on the tile. His fingers don't move again."],
 {"music":"sad"},
@@ -512,7 +514,7 @@
 ["think","A quarter turn, and hold."],
 {"gain":{"gold":3920,"xp":13760}},
 ["log","Mercer's dead. Sorting floor, under the heart. One mote, held the whole fight. He cut me to the bone on the left shoulder first."],
-["log","His last words were about the floor. I thought it would feel like something. It doesn't. Pia's still dead."]
+["log","His last words were about the floor. Then: they'll come for you anyway, not us, them. He didn't say who. I thought it would feel like something. It doesn't. Pia's still dead."]
 ]},
 {"id":"c149","act":22,"title":"Opening","req":100,"blurb":"A brass wheel nobody has ever turned, and a black sea that has never once been lit.",
 "steps":[

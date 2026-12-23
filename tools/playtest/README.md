@@ -73,3 +73,9 @@ chapter id (the academy opening shifts Part 1 numbers).
 a reload, and screenshots every tab into `<out>/workshop-<por|lan>/`. Prints OK/FAIL lines and exits 1 on any failure or page error.
 - `outings.js por|lan grey|culv|tide [out] [lose]`: walks one outing place end to end (lamps, nodes, hidden rooms, lord, home or a loss, results, reload).
 - `outings-workshop.js por|lan`: Workshop hookup for outings (tools, pouch, Map wall, meals, lures, bombs).
+
+## Part 3 (not open to players)
+
+    node tools/playtest/p3.js /tmp/p3bot              # plays it from the first room; SECS, ONLY=place, STATE=json, BRUTAL=1, PIC=0
+    BRUTAL=1 ONLY=hearth,crater N=16 node tools/playtest/p3-trials.js   # win rate of single fights on a fast clock
+    node tools/playtest/p3-look.js /tmp/out script.js   # pictures

@@ -320,6 +320,7 @@
   // Boss signature drops (D4 style): each late boss has its own items. They drop more often from that boss.
   var BSIG = {
     ka_scrape: ['k_coat'], ka_coalwife: ['k_match'], ka_thorne_b: ['k_tide'], kb_gristle: ['k_toll'], kb_brassback: ['k_gate'], kb_drowneel: ['k_brine', 'k_ferry'],
+    kw_rimestag: ['k_coat'], kw_quietman: ['k_match'], kw_sexton: ['k_toll'], kw_examiner: ['k_gate'], ks_charcoal: ['k_match', 'k_coat'], ks_cass: ['k_tide', 'k_ferry'],
     a13_commodore: ['k_spy', 's_wall_1'], a6_senn_b: ['k_sound'], a8_corvo_b: ['k_hook'], a8_ossery_b: ['k_hook'], a10_seren_b: ['s_gold_3', 's_gold_2'], a10_seren_c: ['s_gold_3', 's_gold_0'], a12_weigher_b: ['k_weight', 's_gold_1'], a13_vask_b: ['k_spy', 's_wall_0'],
     a6_grell: ['k_gavel'], a6_senn: ['k_sound'], a6_hairline: ['k_crack'], a6_ledger: ['k_ledger'], a6_breach: ['k_breach'], a6_sounding: ['k_sound'], a6_zero: ['k_wick'],
     a7_daws: ['k_arm'], a7_arm: ['k_arm'], a7_kindled: ['k_ledger'], a7_lantern: ['k_lure'], a7_highwater: ['k_hiwat'], a7_unbound: ['k_wick', 'r_flare'], a7_twothousand: ['k_names'],

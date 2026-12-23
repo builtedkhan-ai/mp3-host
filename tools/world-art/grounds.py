@@ -5,7 +5,7 @@ import os, re, sys, json, subprocess, urllib.request, io
 import numpy as np
 from PIL import Image
 G = {'grass': 'Grass 001', 'meadow': 'Ground 037', 'dry': 'Withered Grass', 'path': 'Park Dirt', 'farm': 'Farm Furrows', 'rock': 'Rocky Trail', 'bed': 'Ganges River Pebbles', 'yard': 'Grassy Cobblestone', 'cell': 'Cobblestone Floor 06', 'cwall': 'Castle Brick 01'}
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '..', 'src/assets/img/world'); D = os.path.join(os.environ.get('WORLD_SRC', '/home/user/art3'), 'gr'); RAW = 'https://raw.githubusercontent.com/zuujis-cc0/'
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '..', '..', 'src/assets/cast'); D = os.path.join(os.environ.get('WORLD_SRC', '/home/user/art3'), 'gr'); RAW = 'https://raw.githubusercontent.com/zuujis-cc0/'
 def url(u): return urllib.request.urlopen(u, timeout=60).read()
 def cat():
     p = os.path.join(D, 'cat.json')
@@ -24,5 +24,5 @@ def main():
         one = [f for f in fs if re.search(r'/(1k|1K-JPG)/', f)] or fs; c = [f for f in one if re.search(r'(_Color\.|_diff(use)?_|_col_|_albedo)', f, re.I) and f.endswith(('.jpg', '.png'))][0]; ao = [f for f in one if re.search(r'(AmbientOcclusion|_ao_)', f) and f.endswith(('.jpg', '.png'))]
         a = np.asarray(Image.open(io.BytesIO(url(RAW + repo + '/main/' + c))).convert('RGB').resize((1024, 1024))).astype(float)
         if ao: a *= np.asarray(Image.open(io.BytesIO(url(RAW + repo + '/main/' + ao[0]))).convert('L').resize((1024, 1024)))[..., None] / 255 * .5 + .5
-        im = Image.fromarray(a.clip(0, 255).astype('uint8')).resize((512, 512), Image.LANCZOS); f = os.path.join(OUT, 'g_' + k + '.webp'); im.save(f, 'WEBP', quality=78, method=6); print(k, n, aid, os.path.getsize(f) // 1024, 'KB', flush=True)
+        im = Image.fromarray(a.clip(0, 255).astype('uint8')).resize((512, 512), Image.LANCZOS); f = os.path.join(OUT, 'w_g_' + k + '.webp'); im.save(f, 'WEBP', quality=78, method=6); print(k, n, aid, os.path.getsize(f) // 1024, 'KB', flush=True)
 if __name__ == '__main__': main()

@@ -495,9 +495,11 @@ Parts One and Two were rewritten again around Z's new premise. No plot here (Z: 
 - **Part Three:** Part Two ends the way the plan says; Part Three has a new lead and is the world plan's job. The bridge between them is not written here.
 - **Tools:** see `/mnt/project-files/measured-tools/README.md` (setup, Graphify, Defuddle, playtests). Context Mode does not load in helper sessions.
 
-## 30. Part 3, first piece: the opening and a quarter of Lowmeadow (Dec 23). Built, not open to players
+## 30. Part 3, first piece: the opening and a quarter of Lowmeadow (Dec 23). Open from the menu
 
-- **Not live on purpose:** Z decided that Part 3 opens only after Part 2 is finished. The code is on its own branch. `ASC.P3DOOR` (the hub button) stays off; `?p3=1` turns it on for tests. **Before this ever goes to main, take the `?p3=1` line out of `play.js`** or leave the branch unmerged until the door may open. Then the way in is the bridge after Part 2, not the button.
+- **Way in (Z, Dec 23: "On the menu add a button to go to part 3"):** a Part 3 button on the title screen (`#tP3`) and on the hub (`#mP3`), both made by `button()` in `play.js`. `open()` fetches Part 3's 22 files (7.3 MB, `cast/w_*`, `cast/h_*`) the first time, with a bar, then starts; after that it plays offline. Nobody who leaves the button alone downloads them. The page itself grew by about 0.4 MB of code.
+- **Way out:** pause, "Save and leave". The engine's `toHub` asks `ASC.p3.exit()` first, which puts Ren's P back and opens the title or the hub, whichever he came from. `tools/playtest/p3-door.js` checks all of it (his save unchanged, save code, no save at all, sideways, offline, no internet).
+- **Save code and backup file** carry Part 3 as one extra field `p3` (`ASC.p3.pack` / `unpack`); old codes load as before and leave Part 3 alone.
 - **Plan:** `/mnt/project-files/measured-world/plan.md`, sections 3, 8, 12 and 13 (build job 1). Names no story here; plot is only in the SPOILERS file.
 - **Files:** `src/js/p3/land.js` (map, ground, props, walls), `hero.js` (weapons, light, dodge, his body), `play.js` (save, foes, rooms, places, secrets, cards, hearth, drawing), `icons.js`, `src/css/p3.css`. Every hook is wrapped and returns early unless `B.p3`.
 - **Save:** its own key `msr.p3`. Ren's save is swapped out while playing and put back in `HK.hub`; the bot checks it is untouched.

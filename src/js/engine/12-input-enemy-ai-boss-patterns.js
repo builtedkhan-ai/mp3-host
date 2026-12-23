@@ -25,7 +25,7 @@ $('nasB').addEventListener('pointerdown',e=>{e.preventDefault();useNaswar()});
 $('pzB').addEventListener('click',()=>pause(true));
 $('pzR').addEventListener('click',()=>pause(false));
 $('pzQ').addEventListener('click',()=>{if(!B)return;pause(false);B.ended=1;try{B.S&&B.S.destroy()}catch(e){}B=null;toHub('Back on Lantern Row. You can pick it up again from the story button.')});
-function pause(on){if(!B||B.ended)return;B.paused=on;show('pause',on);atkHeld=false;joy.id=null;au.sfx('ui')}
+function pause(on){if(!B||B.ended)return;$('pzQ').textContent=B.p3?'Save and leave':'Back to Lantern Row';B.paused=on;show('pause',on);atkHeld=false;joy.id=null;au.sfx('ui')}
 addEventListener('keydown',e=>{
   if(e.target&&e.target.tagName==='INPUT')return;
   keys[e.key.length===1?e.key.toLowerCase():e.key]=true;

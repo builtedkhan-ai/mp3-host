@@ -45,3 +45,9 @@ body.p3 .sk.atk i{background:linear-gradient(#2a1808,#4a2c0c)!important;width:50
 body.p3 #hud .hpw{padding-left:44px;min-height:40px}
 body.p3 #hud .hpw::before{left:4px;top:0;width:34px;height:34px;border-radius:0;background:linear-gradient(180deg,#ffd0c8,#ff4a4a 50%,#a01820);box-shadow:none;-webkit-mask:var(--ic-heart) center/contain no-repeat;mask:var(--ic-heart) center/contain no-repeat}
 body.p3 #hud .hpw::after{display:none}
+/* the way in: title screen and hub */
+.p3go{border-color:#c9a45e!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}.p3go b{color:#ffe2a0;font-weight:600}.p3go small{font:italic 13px/1.2 Spectral,serif;color:#cbbd9c;letter-spacing:0;text-transform:none}
+#hub .menu #mP3{grid-column:1/-1;order:0!important;min-height:50px!important;padding:6px!important}
+@media (orientation:landscape) and (max-height:500px){#title .row{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important;width:min(700px,100%)!important}}
+#p3Load{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 45%,#15161c,#050609 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#d6cfbf}
+#p3Load>b{font:600 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffe2a0}#p3Load>div{width:min(260px,70vw);height:6px;border:1px solid #8a6c34;border-radius:3px;overflow:hidden;background:#0a0a0c}#p3Load i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c98a2a,#fff0c0);transition:width .25s}#p3Load p{margin:0;max-width:22em;font:italic 16px/1.4 Spectral,serif}

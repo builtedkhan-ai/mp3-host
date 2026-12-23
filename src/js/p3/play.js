@@ -49,7 +49,7 @@ const api={
 const awake=()=>T?E().B.en.filter(e=>e.hp>0&&!e.sleep):[];
 
 /* ---------- start and leave ---------- */
-function start(o){o=o||{};if(!init()||ASC.p3.on)return false;const e=E();S=o.fresh?fresh():load();P0=D().P;const q=D().fresh('Lead');q.v=2;q.tier=0;q.pot=S.pot;q.nas=0;q.seenTut=1;q.flags=Object.assign({},P0&&P0.flags,{umT2:1});q.kit='blade';q.w=0;ASC.p3.on=true;D().P=q;try{D().gearDirty()}catch(_){}
+function start(o){o=o||{};if(!init()||ASC.p3.on)return false;const e=E();S=o.fresh?fresh():load();P0=D().P;const q=D().fresh('Lead');q.v=2;q.tier=0;q.pot=S.pot;q.nas=0;q.seenTut=1;q.flags=Object.assign({},P0&&P0.flags,{umT2:1,tutF:1,tutH:1,tutPot:1,tutAll:0});q.kit='blade';q.w=0;ASC.p3.on=true;D().P=q;try{D().gearDirty()}catch(_){}
   /* read every creature sheet now, so the first one you meet never makes the game skip */
   if(!start.pre){start.pre=1;const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');start.im=Object.values(ASC.WORLDB).map(b=>{const i=new Image();i.src=b.u;i.decode&&i.decode().then(()=>x.drawImage(i,0,0,1,1)).catch(()=>{});return i})}
   const L=LD().L;T={L,t:0,p3:1,obj:'',noMotes:0,glass:[],hits:[],acts:[],packs:[],marks:0,act:null,lock:0,dead:0,fx:[],say:null,D:{drain:{ic:'x'}},step:null,sign:null,birds:[]};L.hue=[];L.block=[];
@@ -57,10 +57,22 @@ function start(o){o=o||{};if(!init()||ASC.p3.on)return false;const e=E();S=o.fre
   e.startBattle(Q,()=>{});const B=e.B;if(!B)return false;B.out=T;B.p3=1;B._noEl=1;B.banner=null;$('banner').style.opacity=0;B.p.max=maxhp();B.p.hp=B.p.max;document.body.classList.add('p3');H().start(S);hudOn();
   for(const k in S.lit)if(S.lit[k])L.hue.push({x:LD().L.places[k].x,y:LD().L.places[k].y,r:HUE});
   setup();if(S.step<9)cellar();else land(S.safe||HATCH);save();return true}
-function leave(){if(T)E().toHub()}
-(function(){const o=HK.hub;HK.hub=function(){if(!ASC.p3.on){if(o)o();return door()}save();H().stop();document.body.classList.remove('p3');hud&&hud.classList.add('hide');over(0);LD().drop();ASC.p3.on=false;T=null;D().P=P0;P0=null;try{D().gearDirty();E().refreshHub()}catch(_){}if(o)o();door()}})();
-/* the way in from the hub. Shut until Z says how early it may open: set ASC.P3DOOR (or ?p3=1) */
-function door(){if(!ASC.P3DOOR)return;const m=document.querySelector('#hub .menu');if(!m||$('mP3'))return;const b=document.createElement('button');b.id='mP3';b.className='mb';b.innerHTML='<span>Lowmeadow</span>';b.addEventListener('click',()=>start());m.prepend(b)}
+function leave(){if(T)E().toHub()} // the engine's toHub asks exit() first
+/* leaving: Ren's own save goes back in his hands first, then the screen you came from (the title, or his street) opens */
+let from='hub',DL=null;
+function exit(){if(!ASC.p3.on)return false;save();H().stop();document.body.classList.remove('p3');hud&&hud.classList.add('hide');over(0);white(0);if(cd)cd.className='';if(bv)bv.className='';LD().drop();ASC.p3.on=false;T=null;D().P=P0;P0=null;try{D().gearDirty()}catch(_){}
+  if(from==='title')E().toTitle();else E().toHub();return true}
+/* the way in: a button on the title screen and one on the hub. Everything Part 3 needs is fetched the first time it opens (about 7 MB), never before */
+const FILES=()=>[ASC.WORLDP.u,'cast/w_vista.webp'].concat(Object.values(ASC.WORLDB).map(b=>b.u),Object.values(ASC.HERO).map(b=>b.u),['grass','meadow','dry','path','farm','rock','bed','yard','cell','cwall'].map(k=>'cast/w_g_'+k+'.webp'));
+function open(w){if(ASC.p3.on||DL)return;from=w;const l=FILES();let n=0,bad=0;const q=l.slice(),el=document.createElement('div');el.id='p3Load';el.innerHTML='<b>Part 3</b><div><i></i></div><p>Getting it ready</p><button class="btn hide">Back</button>';document.body.appendChild(el);DL=el;const done=()=>{el.remove();DL=null},t0=Date.now();const back=el.querySelector('button');back.onclick=()=>{done();E().au.sfx('ui')};setTimeout(()=>back.classList.remove('hide'),2500);
+  const one=async u=>{for(let i=0;i<3&&DL===el;i++){try{const r=await fetch(u);if(r.ok){await r.arrayBuffer();n++;el.querySelector('i').style.width=Math.round(100*n/l.length)+'%';return}}catch(_){}await new Promise(r=>setTimeout(r,700))}bad++;q.length=0};
+  const run=async()=>{while(q.length&&DL===el)await one(q.shift())};
+  Promise.all([run(),run(),run(),run()]).then(()=>{if(DL!==el)return;if(bad){el.querySelector('p').textContent='Part 3 needs the internet the first time you open it. After that it plays offline.';back.classList.remove('hide');E().au.sfx('deny');return}done();start()})}
+function button(){const title=E()&&document.querySelector('#title .row'),has=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));return !!(s&&(s.step>0||s.kills>0))}catch(_){return false}})();
+  if(title&&!$('tP3')){const b=document.createElement('button');b.id='tP3';b.className='btn p3go';b.addEventListener('click',()=>{const a=E().au;a.init();a.on();a.sfx('select');open('title')});title.appendChild(b)}
+  const m=document.querySelector('#hub .menu');if(m&&!$('mP3')){const b=document.createElement('button');b.id='mP3';b.className='btn p3go';b.addEventListener('click',()=>{E().au.sfx('select');open('hub')});m.appendChild(b)}
+  for(const id of['tP3','mP3']){const b=$(id);if(b)b.innerHTML='<b>'+(has?'Continue Part 3':'Part 3')+'</b><small>Open world, still being built</small>'}}
+(function(){const o=HK.hub;HK.hub=function(){if(ASC.p3.on)return;if(o)o();button()}})();
 
 /* ---------- small helpers: things you walk up to, things that shine, waves of foes ---------- */
 const HATCH={x:4500,y:8250},HUE=3300;
@@ -303,7 +315,10 @@ function hearthMenu(){heal();const e=E(),row=(id,n,d,c,ok)=>`<div class="p3r"><d
   e.B.paused=true;e.sheet('The hearth',html,el=>{el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;if(f==='map'){e.closeSheet();e.B.paused=false;bigView();return}if(f==='edge'){S.ore.co-=ed;S.edge++}if(f==='fl'){S.ore.sn-=8;S.fl++;S.pot=E().P.pot=S.fl}if(f==='pk'){S.ore.cu-=10;S.pick=1}if(f==='card'){S.coin-=20;S.cards.pop();S.due++;e.closeSheet();e.B.paused=false;save();return}E().au.sfx('unlock');save();paint();hearthMenu()})});
   const t=setInterval(()=>{if(!T){clearInterval(t);return}if(!e.isOpen()){clearInterval(t);if(!T.lock)e.B.paused=false}},200)}
 
-ASC.p3=Object.assign(api,{on:false,start,leave,save,S:()=>S,T:()=>T,act:doAct,take,cards:()=>cd&&cd.className==='on'?[...cd.querySelectorAll('button')].map(b=>b.dataset.k):null,view:()=>bv&&bv.className==='on',closeView(){if(bv)bv.querySelector('button').onclick()},go(x,y){const B=E().B;B.p.x=x;B.p.y=y;B.cam.x=x;B.cam.y=y-30},CARDS,BEAST,FOES,finish,learn,xp,fresh,dbg:{land,packs,beast,foe,lightUp,out,setS(s){S=s}}});
+ASC.p3=Object.assign(api,{on:false,open,exit,button,
+  /* Part 3 travels inside the save code and the backup file as one extra field */
+  pack(sv){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.v===1)return Object.assign({},sv,{p3:s})}catch(_){}return sv},
+  unpack(sv){if(sv&&sv.p3){try{if(sv.p3.v===1&&Array.isArray(sv.p3.own))localStorage.setItem(KEY,JSON.stringify(sv.p3))}catch(_){}delete sv.p3}return sv},start,leave,save,S:()=>S,T:()=>T,act:doAct,take,cards:()=>cd&&cd.className==='on'?[...cd.querySelectorAll('button')].map(b=>b.dataset.k):null,view:()=>bv&&bv.className==='on',closeView(){if(bv)bv.querySelector('button').onclick()},go(x,y){const B=E().B;B.p.x=x;B.p.y=y;B.cam.x=x;B.cam.y=y-30},CARDS,BEAST,FOES,finish,learn,xp,fresh,dbg:{land,packs,beast,foe,lightUp,out,setS(s){S=s}}});
 (ASC.credits=ASC.credits||[]).push({t:'Lowmeadow',d:'All downloaded, only photographed and cut to size. The lead: Flare art by Clint Bellanger and the Flare team (CC BY-SA 3.0). Creatures: scarecrow by Lucian Pavel (CC BY 3.0), roach by Varkalandar (CC BY-SA 3.0), vampire bat by Danimal, squirrel and forest monster by Čestmír Dammer, giant by Ragnar Random (CC0). Buildings: windmill by Enetheru (CC BY-SA 3.0), ruins by Glitch Squirrel (CC BY 4.0), house by _Creature_, shack by AnyRPG, bridge by JamesWhite (CC0). Trees, rocks, plants and grounds: Poly Haven and ambientCG (CC0). Icons: game-icons.net by Lorc and Delapouite (CC BY 3.0).',s:'opengameart.org/content/scarecrow-character · /roach-game-ready-and-animated · /vampire-bat-animated · /undead-squirrel-animated · /forest-monster · /giant-mutant · /windmill-1 · /spring-ruins-lite · /psx-style-medieval-house · /medieval-shack · /stone-bridge-0 · flarerpg.org · polyhaven.com · ambientcg.com · game-icons.net'});
-if(/[?&]p3=1/.test(location.search))ASC.P3DOOR=1;
+setTimeout(button,0);
 })();

@@ -8,8 +8,8 @@ const ASC=window.ASC=window.ASC||{},hyp=Math.hypot,TAU=6.2832,clamp=(v,a,b)=>v<a
 function rng(s){s=(s|0)||1;return function(){s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const W=9000,H=9000,RX=9500,AW=11300,CELL=400;
 const G={};['grass','meadow','dry','path','farm','rock','bed','yard','cell','cwall'].forEach(k=>G[k]=null);
-G.grass='@asset:img/world/g_grass.webp';G.meadow='@asset:img/world/g_meadow.webp';G.dry='@asset:img/world/g_dry.webp';G.path='@asset:img/world/g_path.webp';G.farm='@asset:img/world/g_farm.webp';
-G.rock='@asset:img/world/g_rock.webp';G.bed='@asset:img/world/g_bed.webp';G.yard='@asset:img/world/g_yard.webp';G.cell='@asset:img/world/g_cell.webp';G.cwall='@asset:img/world/g_cwall.webp';
+G.grass='cast/w_g_grass.webp';G.meadow='cast/w_g_meadow.webp';G.dry='cast/w_g_dry.webp';G.path='cast/w_g_path.webp';G.farm='cast/w_g_farm.webp';
+G.rock='cast/w_g_rock.webp';G.bed='cast/w_g_bed.webp';G.yard='cast/w_g_yard.webp';G.cell='cast/w_g_cell.webp';G.cwall='cast/w_g_cwall.webp';
 
 /* ---------- the layout ---------- */
 const ROADS=[

@@ -56,7 +56,7 @@ idbGet().then(r=>{const loc=ls.get(SKEY,null);if(!r||!valid(r.save))return;
 function fileName(sv){const d=new Date(),p=n=>String(n).padStart(2,'0');
   return 'measured-'+String(sv.name||'save').replace(/[^\w-]+/g,'')+'-lv'+(sv.lv||1)+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'.json'}
 async function backupOut(msg){const sv=curSave();if(!valid(sv)){E.toast('No save yet. Start a game first.');return}
-  const body=JSON.stringify({game:'measured',v:1,at:Date.now(),name:sv.name,lv:sv.lv,ch:sv.ch,save:sv});
+  const body=JSON.stringify({game:'measured',v:1,at:Date.now(),name:sv.name,lv:sv.lv,ch:sv.ch,save:ASC.p3?ASC.p3.pack(sv):sv});
   const name=fileName(sv);let f=null;try{f=new File([body],name,{type:'application/json'})}catch(e){}
   const done=()=>{phSet('bkAt',Date.now());if(msg)msg.textContent='Saved. Keep it in iCloud Drive or Files.';sfx('unlock')};
   if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
@@ -69,7 +69,7 @@ function backupIn(msg,btn){const inp=document.createElement('input');inp.type='f
     r.onload=()=>{const sv=parse(r.result);if(!valid(sv)){if(msg)msg.textContent='That file is not a Measured save.';sfx('deny');return}
       const cur=ls.get(SKEY,null);
       if(valid(cur)&&btn&&!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Replace?';if(msg)msg.textContent='This replaces '+esc(cur.name)+' (Lv '+(cur.lv||1)+') with '+esc(sv.name)+' (Lv '+(sv.lv||1)+'). Tap Replace, then pick the file again.';return}
-      useSave(sv)};
+      if(ASC.p3)ASC.p3.unpack(sv);useSave(sv)};
     r.readAsText(f)};
   inp.click()}
 const ago=t=>{if(!t)return 'never';const d=Math.floor((Date.now()-t)/864e5);return d<1?'today':d===1?'yesterday':d+' days ago'};

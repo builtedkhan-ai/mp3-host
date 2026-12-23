@@ -121,7 +121,7 @@ function openCredits(){const c=ASC.SPR_CR||{authors:[],licenses:[]};
 /* save codes carry a check number, so an edited code is refused. Old MSR1 codes still load if they were made before MSR2 existed. */
 function scSum(b){let h=0x811c9dc5;const t='ren|canal|'+b;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(36)}
 function saveCodeOut(){if(P)save();const sv=store.get(SKEY,null);if(!sv){toast(STX.scNone);return}
-  let code='';try{const b=btoa(unescape(encodeURIComponent(JSON.stringify(sv))));code='MSR2:'+b+'.'+scSum(b)}catch(e){toast(STX.scBad);return}
+  let code='';try{const b=btoa(unescape(encodeURIComponent(JSON.stringify(ASC.p3?ASC.p3.pack(sv):sv))));code='MSR2:'+b+'.'+scSum(b)}catch(e){toast(STX.scBad);return}
   sheet(STX.scT,`<div class="note">${STX.scCopyN}</div><textarea id="scTx" readonly style="width:100%;height:150px;font:12px monospace;background:#111;color:#ddd;border:1px solid var(--line);border-radius:5px;padding:8px;box-sizing:border-box">${code}</textarea><button class="btn p wide" id="scGo" style="margin-top:8px">${STX.scCopy}</button><p class="fcost" id="scMsg"></p>`,
   b=>{const t=b.querySelector('#scTx'),m=b.querySelector('#scMsg');b.querySelector('#scGo').addEventListener('click',()=>{t.focus();t.select();t.setSelectionRange(0,code.length);let ok=false;
     const done=()=>{m.textContent=STX.scCopied;au.sfx('unlock')},fail=()=>{try{ok=document.execCommand('copy')}catch(e){}if(ok)done();else m.textContent=STX.scSel};
@@ -134,5 +134,5 @@ function saveCodeIn(){let armed=false;
       sv=JSON.parse(decodeURIComponent(escape(atob(b))));if(i2<0&&!(sv&&sv.at<1797321600000))sv=null}catch(e){sv=null}
     if(!sv||typeof sv!=='object'||!sv.name||!Array.isArray(sv.inv||[])){m.textContent=STX.scBad;au.sfx('deny');return}
     if(store.get(SKEY,null)&&!armed){armed=true;btn.textContent=STX.scSure;return}
-    sv.at=Date.now();try{cleanSave(sv)}catch(e){m.textContent=STX.scBad;return}store.set(SKEY,sv);P=null;closeSheet();toTitle();au.sfx('rankup');toast(STX.scOk(sv.name));setTimeout(()=>{try{pushCloud()}catch(e){}},500)})})}
+    if(ASC.p3)ASC.p3.unpack(sv);sv.at=Date.now();try{cleanSave(sv)}catch(e){m.textContent=STX.scBad;return}store.set(SKEY,sv);P=null;closeSheet();toTitle();au.sfx('rankup');toast(STX.scOk(sv.name));setTimeout(()=>{try{pushCloud()}catch(e){}},500)})})}
 

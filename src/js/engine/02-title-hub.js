@@ -1,7 +1,7 @@
 /* ================= TITLE ================= */
 /* gilt look pass (job 3): framed icon box and reward chip from js/ui-gilt.js (ASC.ui); plain text if that file is missing */
 const uiIco=(n,c)=>ASC.ui&&ASC.ui.gi?ASC.ui.gi(n,c):'',uiChip=(n,t,c)=>ASC.ui&&ASC.ui.chip?ASC.ui.chip(n,t,c):' '+t;
-function toTitle(){setMode('title');const sv=load();$('tCont').classList.toggle('hide',!sv);tPapers(sv);au.music('title')}
+function toTitle(){setMode('title');const sv=load();$('tCont').classList.toggle('hide',!sv);tPapers(sv);au.music('title');if(ASC.p3)ASC.p3.button()}
 /* title screen: a small papers card for the saved game, like the one on the home screen (job 3) */
 function tPapers(sv){try{let e=$('tPap');const row=$('tCont')&&$('tCont').parentElement;if(!row)return;
   if(!e){e=document.createElement('div');e.id='tPap';e.className='tpap';row.parentElement.insertBefore(e,row)}
@@ -18,7 +18,7 @@ $('tNew').addEventListener('click',()=>{au.init();au.on();au.sfx('select');
 $('tCont').addEventListener('click',()=>{au.init();au.on();au.sfx('select');P=load();if(!P){toTitle();return}if(!hk('cont',toHub))toHub()});
 
 /* ================= HUB ================= */
-function toHub(msg){closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();setTimeout(()=>{try{const c=P&&CHAP[P.ch];if(c)cbWarm(cbFights(c.steps))}catch(_){}},2500);if(msg)toast(msg);if(P&&!(P.flags&&P.flags.umT2))setTimeout(umOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);setTimeout(()=>{try{memTrim()}catch(e){}},1200);hk('toHub',msg)}
+function toHub(msg){if(ASC.p3&&ASC.p3.on&&ASC.p3.exit())return;closeSheet();SC=null;setMode('hub');au.music('hub');refreshHub();save();setTimeout(()=>{try{const c=P&&CHAP[P.ch];if(c)cbWarm(cbFights(c.steps))}catch(_){}},2500);if(msg)toast(msg);if(P&&!(P.flags&&P.flags.umT2))setTimeout(umOffer,msg?1600:500);if(P&&(!P.kit||KITK.indexOf(P.kit)<0))setTimeout(kitOffer,msg?1700:600);setTimeout(bkHub,msg?2600:1300);if(P&&P.flags&&P.flags.mkPend)setTimeout(mkAfter,msg?4200:2600);setTimeout(()=>{try{memTrim()}catch(e){}},1200);hk('toHub',msg)}
 function bagDot(){const b=$('mBag');if(b)b.classList.toggle('dot',!!(P&&P.newN))}
 function refreshHub(){bagDot();
   $('hRk').textContent=rmOff();rmBtn();

@@ -105,7 +105,7 @@ function fresh(name){return{v:2,chv:3,name,lv:1,xp:0,tier:0,ch:0,cp:null,gold:0,
 /* chv 3 (Dec 22 story revamp): winter and spring term chapters (ids kw*, ks*) were added between the old ones. A chv 2 save's P.ch
    counted the chapter list without them; it moves to the same chapter by id, and the new ones before it show as "New". */
 function migCh3(p){p.chv=3;const old=CHAP.filter(c=>!/^k[ws]\d/.test(c.id)),map=k=>{const c=old[k|0];return c?CHAP.indexOf(c):CHAP.length};
-  const k=p.ch|0;if(k<=0)return;const was=p.ch;p.ch=map(k);if(p.ch!==was){p.flags=p.flags||{};p.flags.ka_new=1}if(p.cp&&p.cp.ch!=null)p.cp.ch=map(p.cp.ch)}
+  const k=p.ch|0;if(k<=0)return;const was=p.ch;p.ch=map(k);if(p.ch!==was){p.flags=p.flags||{};p.flags.ka_new=1}/* chapters were rewritten, so a mid-chapter step number no longer points at the same moment: restart that chapter from its top */if(p.cp)p.cp=null}
 function migCh(p){if(p.chv===3)return;if(p.chv===2){migCh3(p);return}const ix=id=>CHAP.findIndex(x=>x.id===id);if(ix('ka2')<0)return;p.chv=3;const k=p.ch|0;if(k<=0)return;
   if(k<=5){p.ch=ix('c1')+1;p.cp=null;return}
   let a=ix('c'+(k+1));if(a<0){a=ix('c'+k);if(a<0)return;a++}p.ch=a;p.flags=p.flags||{};p.flags.ka_new=1;

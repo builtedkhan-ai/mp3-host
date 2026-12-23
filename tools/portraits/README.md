@@ -86,3 +86,6 @@ Z wanted the academy faces closer to Part 1's painted look. All 35 Flare paintin
 The other three academy faces stay NGA paintings (below).
 - Source: haldric.png (1500x1500, plain light-grey background).
 - `nichol/cut.py <source.png> <out.png> x0 y0 size`: flood-fills the grey from the edges, un-blends it from edge pixels (no light halo), mild grade like the other faces, 576px. Langley used crop `411 71 540` on a 0.8-scale copy of the source (1193px wide, the painting's left edge at x=161), so the head sits near the top like Part 1.
+
+## Later academy faces (Dec 23, 2026)
+ka_corbel, ka_nell, ka_cass and ka_quietman come from "30 painted portraits" by Snabisch on OpenGameArt (opengameart.org/content/30-painted-portraits, CC0): 256px crops of public-domain Diego Velázquez paintings (female_02, female_05, female_01, male_09). `vel/cut.py src out [copper]` cuts them out with OpenCV GrabCut (pip opencv-python-headless), fades the clothing at the bottom, regrades and places them at 576px like the other academy faces; `RBG=x,y` marks a top-right patch as background when the cut keeps some. The NGA and Wikimedia hosts could not be reached from the cloud computer that day.

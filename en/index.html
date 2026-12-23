@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="measured-build" content="measured-en-38370928e2">
+<meta name="measured-build" content="measured-en-18f80dfadc">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -47219,7 +47219,7 @@ function build(){if(L)return L;const PR=ASC.WORLDP.S,r=rng(20261);L={w:W,h:H,AW,
   L.wheat={x0:1300,y0:4850,x1:2200,y1:5660};{const w=L.wheat;L.cut=[[1750,5700],[1750,5480],[1480,5480],[1480,5200],[1700,5200],[1700,5340],[1960,5340],[1960,5050],[1620,5050],[1620,4960],[1400,4960]];
     for(let y=w.y0;y<w.y1;y+=36)for(let x=w.x0;x<w.x1;x+=62){const X=x+r()*30-15+((y/36)&1)*30,Y=y+r()*16;if(pd(X,Y,L.cut)<46||hyp(X-1750,Y-5200)<0)continue;add('tall'+pick(0,6),X,Y,0,{tall:1,s:1.05+r()*.25})}}
   // water keeps you out except on the bridges
-  for(const b of BRIDGES)add('bridge2',b[0],b[1]+66,0,{flat:1,top:1});
+  for(const b of BRIDGES)for(const o of [4,98])add('bridge2',b[0],b[1]+o,0,{flat:1,top:1,s:1.15}); // two spans, so it reaches both banks
   // edge of what is open: plainly shut roads, thick trees
   add('boul0',5080,640,60,{s:1.3});add('rock1',4990,690,44,{s:1.3});add('rock4',5180,680,44,{s:1.3});add('log0',5080,760,30);
   for(let i=0;i<130;i++){for(const [x,y] of[[70+r()*90,i*70],[W-70-r()*90,i*70],[i*70,120+r()*120],[i*70,H-60-r()*70]])if(roadD(x,y)>90&&riverD(x,y)>150)add(['oak','ash','fir','bent'][pick(0,4)]+(pick(0,2)),x,y,18)}

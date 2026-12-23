@@ -92,7 +92,7 @@ function adR(){return Math.min(2.2,(P&&P.adp&&P.adp.r)||1)}
 /* balance 2026-12-15: total push capped at 2.6x. Bot tests showed it could reach 6x+ in one survive fight and wipe even well-geared players */
 function adMul(){return Math.min(2.6,adR()*(1+((B&&B.ad&&B.ad.surge)||0))*((B&&B.ad&&B.ad.pw)||1))}
 function chal(){const c=SET.ch==null?1:SET.ch;return{c,hp:[1,1.5,2.2][c]||1,dmg:[1,1.35,1.8][c]||1,el:[0,.05,.15][c]||0,rw:[1,1.15,1.5][c]||1}}
-function adOn(){return !!(B&&B.ad&&!(B.q&&B.q.uber))}
+function adOn(){return !!(B&&B.ad&&!B.p3&&!(B.q&&B.q.uber))}
 /* live power check: time how long each normal monster lives; if they die too fast, new ones come stronger and more often elite */
 function adTick(dt){if(!adOn()||B.ended)return;const a=B.ad;a.pt=(a.pt||0)+dt;const L=a.tt||[];if(a.pt>=8&&L.length<3){a.pt=0;a.tt=[];const ag=B.en.filter(e=>e.hp>0&&!e.boss).map(e=>B.t-e.born).sort((x,y)=>x-y);if(ag.length&&ag[ag.length>>1]>5)a.pw=clamp(Math.round((a.pw-.12)*100)/100,.85,3);return}if(!(L.length>=6||(a.pt>=4&&L.length>=4)))return;a.pt=0;const s=L.slice(-10).sort((x,y)=>x-y),m=s[s.length>>1];let d=0;if(m<1.2)d=.25;else if(m<2)d=.15;else if(m<3)d=.07;else if(m>6)d=-.08;a.tt=[];if(!d)return;const o=a.pw;a.pw=clamp(Math.round((a.pw+d)*100)/100,.85,1.6);if(a.pw>o&&a.pw>=1.25&&!a.pwB){a.pwB=1;banner(ADX.pw,ADX.pwD,1.6)}}
 function adUpdate(won,lostOk){if(!B||!B.ad||(B.q&&B.q.uber))return null;P.adp=P.adp||{r:1,n:0};const hpf=B.p.max?B.p.hp/B.p.max:0;P.adp.pw=Math.round(((B.ad.pw||1)-(won?(hpf<.25?.25:0):.5))*100)/100;let d=0;

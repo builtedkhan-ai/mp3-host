@@ -213,6 +213,7 @@ function drawPlayer(){
   if(asOn().ward&&!(B.awT>0)){g.strokeStyle='rgba(255,166,58,.5)';g.lineWidth=2;g.beginPath();g.ellipse(p.x,p.y,24,9,0,0,6.283);g.stroke()}
   const s=sprGet('me'),hurt=p.hitT>0&&Math.floor(p.hitT*20)%2;
   const lft=kitLift();if(lft){g.save();g.translate(0,-lft)}try{
+  if(B.heroDraw&&B.heroDraw(g,p,hurt))return; // Part 3's lead
   if(drawRen(p,hurt))return;
   if(s){const mv=Math.hypot(p.vx,p.vy)>25;let dir;
     if(p.castT>0&&p.aimA!=null)dir=dir4(Math.cos(p.aimA),Math.sin(p.aimA));else if(mv)dir=dir4(p.vx,p.vy);else dir=p.sdir!=null?p.sdir:2;p.sdir=dir;

@@ -122,7 +122,7 @@ function cleanSave(p){migCh(p);const n=(v,lo,hi)=>{v=+v;if(!isFinite(v))v=lo;ret
   let um=0;for(const k of Object.keys(p.eq)){const it=byU[p.eq[k]];if(it&&it.r>=6){if(um)delete p.eq[k];um=1}}
   for(const f of (ASC.saveClean||[]))try{f(p)}catch(e){console.warn('saveClean',e)}return p}
 function load(){gearDirty();const s=store.get(SKEY,null);if(!s||typeof s!=='object'||!s.name)return null;const p=cleanSave(Object.assign(fresh(s.name),s,s.chv?{}:{chv:0}));if(p.eq&&p.eq.charm){if(!p.eq.amulet)p.eq.amulet=p.eq.charm;delete p.eq.charm}(p.inv||[]).forEach(x=>{if(x.s==='charm')x.s='amulet'});p.box=p.box||{};if(!s.nasGift){p.nasGift=1;p.nas=(s.nas||0)+2}if(ASC.loot&&ASC.loot.migrate)ASC.loot.migrate(p);return p}
-function save(){if(TR)return;if(P){P.at=Date.now();store.set(SKEY,P);pushCloud()}}
+function save(){if(TR)return;if(ASC.p3&&ASC.p3.on){ASC.p3.save();return} /* Part 3 (js/p3/) has its own lead and its own save */ if(P){P.at=Date.now();store.set(SKEY,P);pushCloud()}}
 /* cloud save: the phone's own storage can be wiped (app updates, iOS clean-ups), so each save is also kept
    in the player's private slot on the artifact's server. On start, whichever copy is newer wins. */
 let cloud=null,cloudT=0,cloudPend=false,cloudState='off';

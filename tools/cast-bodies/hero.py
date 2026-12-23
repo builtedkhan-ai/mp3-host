@@ -12,7 +12,7 @@ B.ANIMS = [('stance', 4), ('run', 8), ('swing', 4), ('block', 2), ('hit', 2), ('
 LOOK = {"sex": "male", "skin": "#c08a63", "hair": "#8a6236", "head": ["head_short"],
         "chest": ["mage_vest_alt2", {}], "legs": ["cloth_pants", {"cloth": "#4a4238"}],
         "feet": ["leather_boots", {"cloth": "#4a3423"}], "hands": ["leather_gloves", {"cloth": "#4a3423"}]}
-WEAPONS = {'sword': {'main': 'shortsword', 'off': 'buckler'}, 'hammer': {'main': 'war_hammer'}, 'bow': {'main': 'longbow'}}
+WEAPONS = {'sword': {'main': 'shortsword', 'off': 'buckler'}, 'hammer': {'main': 'war_hammer'}, 'bow': {'main': 'longbow'}, 'bare': {}}
 def fit(w): return dict(LOOK, **WEAPONS[w])
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[2] == 'preview':
